@@ -29,8 +29,10 @@ MAP = {
     "intercheck": ("R35", "TN18", "null interventions as a check of fact extraction"),
     "loadweight": ("R34", "TN19", "loss weighted by the load-bearing label"),
     "ruleverify": ("R41 (first version)", "-", "step-wise arms INVALID (stop-string bug); greedy, sc5, sym_full valid"),
-    "ruleverify2": ("R41b", "-", "fixed step-wise verifier with a rule table"),
-    "propagate": ("R43", "-", "propagation of do-interventions on the reasoning state"),
+    "ruleverify2": ("R41b", "TN21", "fixed step-wise verifier with a rule table"),
+    "propagate": ("R43", "TN22", "propagation of do-interventions on the reasoning state (synthetic tasks)"),
+    "gsmprop": ("R44", "TN23", "propagation of do-interventions on GSM8K chains, result-only (exact implied answers)"),
+    "gsmprop_operand": ("R45", "TN24", "consistent interventions (operand and result changed together)"),
     "kaggle_main": ("early", "-", "first Kaggle outputs"),
 }
 

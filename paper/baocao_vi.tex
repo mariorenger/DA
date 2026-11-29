@@ -58,7 +58,7 @@
 \title{\textbf{Read, Not Reasoned?}\\[4pt]
 \large Báo cáo chi tiết bằng tiếng Việt: thiết kế thí nghiệm, phương pháp và kết quả}
 \author{Nguyễn Nam Hán \quad·\quad GVHD: PGS.TS. Nguyễn Thị Kim Anh}
-\date{Bản cập nhật có kết quả các round 10 đến 44}
+\date{Bản cập nhật có kết quả các round 10 đến 45}
 
 \begin{document}
 \maketitle
@@ -192,6 +192,8 @@ G8 & Mô hình fine-tune lan truyền can thiệp lên trạng thái (tác vụ 
    & 91--100\%, repair tối đa 6.1\% \\
 G9 & Chuỗi GSM8K là chất trung gian nhân quả: \textcolor{luc}{\textbf{đạt}}
    & Lan truyền 67--77\%; câu nhắc đổi sang repair 48--91\% \\
+G10 & Lan truyền nhiều hơn khi phương trình vẫn đúng: \textcolor{doxam}{\textbf{không}}
+   & Chênh lệch $-4.2$ đến $+2.8$ điểm; câu nhắc đổi sang repair 51--97\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -213,7 +215,7 @@ G1--G5 chỉ ra việc chép số sai là hành vi mặc định, thử đổi n
 giới hạn của cơ chế vừa dạy.
 
 \paragraph{Đối chiếu với ký hiệu trong slide.} R1 = TN1, R2 = TN2, R3 = TN3, R4 = TN4, R5 = TN5, D1--D3 =
-TN6, F1 = TN7, F2 = TN8, F3 = TN9, F4 = TN14, E1 = TN10, E2 = TN11, E3 = TN12, E4 = TN13, G1 = TN15, G2 = TN16, G3 = TN17, G4 = TN18, G5 = TN19, G6 = TN20, G7 = TN21, G8 = TN22, G9 = TN23.
+TN6, F1 = TN7, F2 = TN8, F3 = TN9, F4 = TN14, E1 = TN10, E2 = TN11, E3 = TN12, E4 = TN13, G1 = TN15, G2 = TN16, G3 = TN17, G4 = TN18, G5 = TN19, G6 = TN20, G7 = TN21, G8 = TN22, G9 = TN23, G10 = TN24.
 
 % ==================================================================================
 \section{Bài toán và mô hình nhân quả}
@@ -2012,6 +2014,41 @@ copy test (R3, E4, G1) và phù hợp với giả thuyết rằng mô hình khô
 seed; chỉ chuỗi có phương trình (khoảng một nửa); so khớp toán hạng theo giá trị; can thiệp chưa giữ hai vế khớp.
 \end{ketluan}
 
+\subsection{G10: can thiệp nhất quán, đổi toán hạng và kết quả cùng lúc (TN24)}
+
+\paragraph{Giả thuyết.} Ở G9 bước bị can thiệp chứa phương trình hai vế không khớp; nếu phần other là mô hình nhận ra
+sự không khớp đó thì can thiệp giữ phương trình đúng (đổi toán hạng đầu tiên và viết kết quả mới đúng với nó, ví dụ
+\texttt{3 + 4 = 7} thành \texttt{1 + 4 = 5}) sẽ được lan truyền nhiều hơn. Đáp án suy ra tính như ở G9.
+
+\begin{table}[h]
+\centering\small
+\caption{G10: tỷ lệ (\%) pooled của nhóm gốc và của nhóm có câu nhắc.}
+\begin{tabular}{lccccc}
+\toprule
+ & Propagate, chỉ đổi kết quả & Propagate, đổi nhất quán & Repair, đổi nhất quán & Có câu nhắc: propagate & Có câu nhắc: repair \\
+\midrule
+Qwen2.5-1.5B & 66.7 & 62.5 & 10.2 & 9.9 & 51.2 \\
+Qwen3-1.7B & 71.2 & 73.9 & 9.6 & 0.7 & 92.6 \\
+Qwen2.5-3B & 76.9 & 77.2 & 5.8 & 20.5 & 67.4 \\
+Qwen3-4B & 76.3 & 79.1 & 8.6 & 0.8 & 96.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cachdoc}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Giả thuyết không đạt: tỷ lệ lan truyền khi giữ phương trình đúng chênh lệch $-4.2$ đến $+2.8$ điểm so với chỉ đổi
+  kết quả (cần $+5$), khoảng tin cậy chồng nhau ở mọi mô hình.
+\item Câu nhắc tăng sửa lại 41--88 điểm (ngưỡng 30 điểm), cao hơn ở can thiệp chỉ đổi kết quả ở ba trong bốn mô hình.
+\end{itemize}
+\end{cachdoc}
+
+\begin{ketluan}
+Mô hình tin giá trị viết ra dù phương trình bên cạnh sai hay đúng, và không kiểm tra nguồn gốc của toán hạng nếu không
+được nhắc; khả năng nhận ra cả hai loại lỗi có sẵn, câu nhắc kích hoạt nó. Hạn chế: toán hạng bị đổi là toán hạng
+nguyên đầu tiên (có thể đến từ câu hỏi hoặc từ bước trước), một seed, chỉ bước có phương trình.
+\end{ketluan}
+
 % ==================================================================================
 \section{Những chỗ đã tự sửa trong quá trình làm}
 
@@ -2131,8 +2168,8 @@ Notebook Round 37 cho 3B & Dựng từ file cũ, thiếu phép đo lỗi tự nh
 \item \textbf{Sức chứa mỗi bước viết ra}: xác định bằng thực nghiệm không dựa vào fine-tuning liệu có giới
   hạn thật không.
 \item \textbf{RAG}: kiểm chứng F3 và F4 với retriever thật.
-\item \textbf{Can thiệp giữ hai vế khớp}: đổi toán hạng và kết quả cùng lúc để tách việc tin kết quả khỏi việc tin phép tính
-  (G9); mô hình lớn hơn và các tác vụ ngoài GSM8K.
+\item \textbf{Mô hình lớn hơn và nhiều seed}: đo lan truyền ở 7B, 14B (bản 4-bit) và các tác vụ ngoài GSM8K; thêm seed cho
+  G9 và G10.
 \item \textbf{Lỗi tự nhiên}: lấy nhiều lần tính lại cho mỗi chuỗi sai (rejection sampling) để có đủ mẫu dương, rồi
   kiểm tra có phát hiện được lỗi suy luận thật không.
 \item \textbf{Bài báo}: dựng bài báo thứ nhất quanh phép đo có ground truth, chẩn đoán đọc không suy luận,
@@ -2170,7 +2207,7 @@ Số liệu G2, G3 & \texttt{results/cuedistill/}, \texttt{results/cuedistill\_c
 Số liệu G4 & \texttt{results/intercheck/} (\texttt{hgcd/intercheck.py}, \texttt{tools/analyze\_intercheck.py}) \\
 Số liệu G7 & \texttt{results/ruleverify2/} (\texttt{hgcd/ruleverify.py}, \texttt{tools/analyze\_ruleverify.py}) \\
 Số liệu G8 & \texttt{results/propagate/} (\texttt{hgcd/propagate.py}, \texttt{tools/analyze\_propagate.py}) \\
-Số liệu G9 & \texttt{results/gsmprop/} (\texttt{hgcd/gsmprop.py}) \\
+Số liệu G9, G10 & \texttt{results/gsmprop/}, \texttt{results/gsmprop\_operand/} (\texttt{hgcd/gsmprop.py}) \\
 Số liệu G5 & \texttt{results/loadweight/} (\texttt{hgcd/loadweight.py}, \texttt{tools/analyze\_loadweight.py}) \\
 Nhật ký đăng ký trước các round 14 đến 32 & \texttt{REVIEW.md} \\
 Kế hoạch và định vị đóng góp & \texttt{docs/contribution\_plan.md}, \texttt{docs/related\_work\_positioning.md} \\

@@ -246,6 +246,32 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7\\
 \end{frame}
 
 %% ============================================================================
+\begin{frame}[shrink]{Round 45. Can thiệp nhất quán: đổi toán hạng và kết quả cùng lúc}
+\small
+\textbf{Câu hỏi còn mở của Round 44.} Bước bị can thiệp chứa phương trình hai vế không khớp, nên phần other có thể là mô hình nhận ra sự không khớp. Round 45 giữ phương trình đúng: đổi toán hạng đầu tiên và viết kết quả mới đúng với nó (ví dụ \ex{3 + 4 = 7} thành \ex{1 + 4 = 5}); phương trình giờ mâu thuẫn với văn bản mà toán hạng đến từ đó.\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.6cm}Q{1.6cm}Q{1.6cm}Q{1.6cm}@{}}
+\toprule
+\textbf{Propagate của nhóm gốc (\%)} & \textbf{Chỉ đổi kết quả} & \textbf{Đổi nhất quán} & \textbf{Chênh lệch} & \textbf{Repair khi có câu nhắc}\\
+\midrule
+Qwen2.5-1.5B & 66.7 & 62.5 & $-4.2$ & 51.2\\
+Qwen3-1.7B & 71.2 & 73.9 & $+2.7$ & 92.6\\
+Qwen2.5-3B & 76.9 & 77.2 & $+0.3$ & 67.4\\
+Qwen3-4B & 76.3 & 79.1 & $+2.8$ & 96.7\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Giả thuyết (lan truyền nhiều hơn ít nhất 5 điểm khi giữ phương trình đúng) không đạt ở cả bốn mô hình; hai kiểu can thiệp cho tỷ lệ lan truyền như nhau (62 đến 79\%).
+  \item Câu nhắc: sửa lại tăng 41 đến 88 điểm (ngưỡng 30 điểm) ở bốn mô hình, và lan truyền còn 0.7 đến 20.5\%.
+\end{itemize}
+\ketluan{Mô hình không kiểm tra phép tính bên cạnh kết quả viết ra, cũng không kiểm tra nguồn của toán hạng, nếu không được nhắc. Khả năng nhận ra cả hai loại lỗi có sẵn.}
+\end{frame}
+
+%% ============================================================================
 \begin{frame}[shrink]{Kết luận, hạn chế và liên hệ với các kết quả trước}
 \small
 \textbf{Kết luận.}
@@ -264,7 +290,7 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7\\
 \vspace{3pt}
 \textbf{Bước tiếp theo.}
 \begin{itemize}
-  \item Can thiệp giữ hai vế khớp (đổi toán hạng và kết quả cùng lúc) để tách việc tin kết quả khỏi việc tin phép tính.
+  \item Đã làm ở Round 45: can thiệp giữ hai vế khớp cho cùng kết luận.
   \item Mô hình lớn hơn (7B, 14B bản 4-bit) và các tác vụ ngoài GSM8K.
   \item Cập nhật slide và báo cáo chính với Round 41b đến 44.
 \end{itemize}

@@ -1548,6 +1548,33 @@ Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8\\
 \ketluan{Việc chép giá trị đã viết là thực thi trung thực, kể cả ở ngôn ngữ tự nhiên; thứ thiếu là bước kiểm tra, và một câu nhắc kích hoạt nó. Phát biểu lại kết quả copy test (TN3, TN13, TN15).}
 \end{frame}
 
+%% ============================================================================ TN24
+\begin{frame}[shrink]{TN24. Can thiệp nhất quán: đổi toán hạng và kết quả cùng lúc}
+\small
+\textbf{Giả thuyết.} Ở TN23 bước bị can thiệp chứa phương trình hai vế không khớp. Nếu phần other là mô hình nhận ra sự không khớp đó, can thiệp giữ phương trình đúng (đổi toán hạng đầu tiên và viết kết quả mới đúng với nó) sẽ được lan truyền nhiều hơn.\par
+\textbf{Thiết kế.} Như TN23 (cùng 600 câu, ba vị trí), chỉ khác kiểu can thiệp. Ví dụ \ex{3 + 4 = 7} thành \ex{1 + 4 = 5}; đáp án suy ra tính như cũ. Nhóm gốc và nhóm có câu nhắc.\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.5cm}Q{1.5cm}Q{1.5cm}Q{1.5cm}Q{1.5cm}@{}}
+\toprule
+\textbf{Gốc, pooled (\%)} & \textbf{Propagate, chỉ đổi kết quả} & \textbf{Propagate, đổi nhất quán} & \textbf{Repair, đổi nhất quán} & \textbf{Có câu nhắc: propagate} & \textbf{Có câu nhắc: repair}\\
+\midrule
+Qwen2.5-1.5B & 66.7 & 62.5 & 10.2 & 9.9 & 51.2\\
+Qwen3-1.7B & 71.2 & 73.9 & 9.6 & 0.7 & 92.6\\
+Qwen2.5-3B & 76.9 & 77.2 & 5.8 & 20.5 & 67.4\\
+Qwen3-4B & 76.3 & 79.1 & 8.6 & 0.8 & 96.7\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Giả thuyết không đạt: tỷ lệ lan truyền khi giữ phương trình đúng chênh lệch $-4.2$ đến $+2.8$ điểm so với chỉ đổi kết quả (cần $+5$); khoảng tin cậy chồng nhau ở mọi mô hình.
+  \item Câu nhắc tăng sửa lại 41 đến 88 điểm, cao hơn ở can thiệp chỉ đổi kết quả ở ba trong bốn mô hình.
+\end{itemize}
+\ketluan{Mô hình tin giá trị viết ra dù phương trình bên cạnh sai hay đúng, và không kiểm tra nguồn gốc của toán hạng nếu không được nhắc. Khả năng nhận ra cả hai loại lỗi có sẵn: câu nhắc kích hoạt nó.}
+\end{frame}
+
 \section{Tổng hợp và kết luận}
 %% ============================================================================
 \begin{frame}[shrink]{Tổng hợp kết quả (1): TN1 đến TN9}
@@ -1586,7 +1613,7 @@ TN14 & TN9 lặp lại ở 7B và 8B & Quy tắc không đạt ở cả hai & B�
 \end{tabularx}
 \end{frame}
 
-\begin{frame}[shrink]{Tổng hợp kết quả (3): TN15 đến TN23}
+\begin{frame}[shrink]{Tổng hợp kết quả (3): TN15 đến TN24}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
 \begin{tabularx}{\textwidth}{@{}P{0.9cm}YP{4.8cm}P{1.6cm}@{}}
@@ -1602,6 +1629,7 @@ TN20 & Học phát hiện và sửa lỗi của chính mô hình & Không học 
 TN21 & Bảng luật ngoài kiểm tra từng bước sửa lỗi của mô hình & Hơn tự đọc tối đa $+1.0$ điểm; sửa 2.8 đến 10.7\%; bảng hỏng 10\% hại 5 đến 12.5 điểm & Bác bỏ\\
 TN22 & Mô hình fine-tune lan truyền can thiệp lên trạng thái (tổng hợp) & 91 đến 100\%; repair tối đa 6.1\% & Chấp nhận\\
 TN23 & Chuỗi GSM8K là chất trung gian nhân quả & Lan truyền 67 đến 77\%; câu nhắc đổi sang repair 48 đến 91\% & Chấp nhận\\
+TN24 & Lan truyền nhiều hơn khi phương trình vẫn đúng & Chênh lệch $-4.2$ đến $+2.8$ điểm; câu nhắc đổi sang repair 51 đến 97\% & Bác bỏ giả thuyết, giữ kết luận\\
 \bottomrule
 \end{tabularx}
 \end{frame}
@@ -1683,7 +1711,7 @@ TN13 & \code{hgcd/scalecopy.py}, \code{results/scale/}, \code{tools/analyze\_sel
 TN15 & \code{hgcd/waitfix.py}, \code{results/waitfix/}\\
 TN21 & \code{hgcd/ruleverify.py}, \code{results/ruleverify2/}, \code{tools/analyze\_ruleverify.py}\\
 TN22 & \code{hgcd/propagate.py}, \code{results/propagate/}, \code{tools/analyze\_propagate.py}\\
-TN23 & \code{hgcd/gsmprop.py}, \code{results/gsmprop/}\\
+TN23, TN24 & \code{hgcd/gsmprop.py}, \code{results/gsmprop/}, \code{results/gsmprop\_operand/}\\
 TN16, TN17, TN20 & \code{hgcd/cuedistill.py}, \code{results/cuedistill/}, \code{results/cuedistill\_cond/}, \code{results/cuedistill\_nat/}\\
 TN18 & \code{hgcd/intercheck.py}, \code{results/intercheck/}, \code{tools/analyze\_intercheck.py}\\
 TN19 & \code{hgcd/loadweight.py}, \code{results/loadweight/}, \code{tools/analyze\_loadweight.py}\\
