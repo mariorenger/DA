@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "outdir": "/kaggle/working/results/propagate_q3-4b",
+ "tasks": [
+  "cumsum",
+  "pointer",
+  "swap"
+ ],
+ "arms": [
+  "fs",
+  "sft"
+ ],
+ "n_train": 3000,
+ "n_eval": 60,
+ "bs": 12,
+ "lr": 0.0002,
+ "epochs": 2.0,
+ "mb": 4,
+ "accum": 4,
+ "seed": 0,
+ "device_map": null
+}
