@@ -832,6 +832,15 @@ NOTEBOOKS = {
     "g": {"0": [("q25-3b", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6"))],
           "1": [("q3-4b", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--mb", "2", "--accum", "8"))]},
 }""",
+    # round 45 (see REVIEW.md, pre-registered): consistent interventions (an operand and the result changed together)
+    "R45_gsmprop2_a": """{
+    "g": {"0": [("q25-1.5b_op", "Qwen/Qwen2.5-1.5B-Instruct", "gsmprop", ("--bs", "8", "--mode", "operand", "--arms", "base", "base_cue"))],
+          "1": [("q3-1.7b_op", "Qwen/Qwen3-1.7B", "gsmprop", ("--bs", "8", "--mode", "operand", "--arms", "base", "base_cue"))]},
+}""",
+    "R45_gsmprop2_b": """{
+    "g": {"0": [("q25-3b_op", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6", "--mode", "operand", "--arms", "base", "base_cue"))],
+          "1": [("q3-4b_op", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--mode", "operand", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 

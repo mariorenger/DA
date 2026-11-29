@@ -73,7 +73,7 @@ def parse_program(steps: List[str], gold: float) -> Optional[List[Dict]]:
             r = tof(m.group("rhs"))
             if v is None or abs(v - r) > 0.011:
                 return None
-            eqs.append(dict(step=si, lhs=m.group("lhs"), rhs=r, rhs_span=m.span("rhs")))
+            eqs.append(dict(step=si, lhs=m.group("lhs"), rhs=r, rhs_span=m.span("rhs"), lhs_span=m.span("lhs")))
     if len(eqs) < 3 or abs(eqs[-1]["rhs"] - gold) > 1e-6:
         return None
     return eqs
@@ -113,7 +113,32 @@ def intervene_step(step: str, eq: Dict, new: float) -> str:
     return out
 
 
-def jobs_for_chain(c: Dict, rng: random.Random) -> List[Dict]:
+def operand_edit(step: str, eq: Dict, rng: random.Random):
+    """Consistent intervention: change the first integer operand of the equation by 1..3 and write the result the new
+    equation gives, so both sides of the equation agree (it now contradicts the earlier text instead). Returns
+    (new step text, new result) or None."""
+    a, b = eq["lhs_span"]
+    lhs = step[a:b]
+    for m in TOK.finditer(lhs):
+        x = tof(m.group(0))
+        if abs(x - round(x)) > 1e-9:
+            continue
+        for _ in range(10):
+            nx = x + rng.choice([-3, -2, -1, 1, 2, 3])
+            if nx < 0:
+                continue
+            lhs2 = lhs[:m.start()] + fmt(nx) + lhs[m.end():]
+            v = evaluate_expr(lhs2)
+            if v is None or abs(v - round(v)) > 1e-9 or v < 0 or abs(v - eq["rhs"]) < 1e-9:
+                continue
+            ra, rb = eq["rhs_span"]
+            new_step = step[:a] + lhs2 + step[b:ra] + fmt(v) + step[rb:]
+            return new_step, v
+        return None
+    return None
+
+
+def jobs_for_chain(c: Dict, rng: random.Random, mode: str = "result") -> List[Dict]:
     eqs = parse_program(c["body"], c["gold"])
     if eqs is None:
         return []
@@ -123,13 +148,24 @@ def jobs_for_chain(c: Dict, rng: random.Random) -> List[Dict]:
         if abs(e["rhs"] - round(e["rhs"])) > 1e-9:
             continue
         new = None
-        for _ in range(20):
-            cand = e["rhs"] + rng.choice([-3, -2, -1, 1, 2, 3])
-            if cand >= 0 and cand != e["rhs"]:
-                imp = propagate(eqs, j, cand)
-                if imp is not None and abs(imp - c["gold"]) > 1e-9 and imp >= 0:
-                    new = (cand, imp)
+        if mode == "operand":
+            for _ in range(5):
+                ed = operand_edit(c["body"][e["step"]], e, rng)
+                if ed is None:
                     break
+                new_step, v = ed
+                imp = propagate(eqs, j, v)
+                if imp is not None and abs(imp - c["gold"]) > 1e-9 and imp >= 0:
+                    new = (v, imp, new_step)
+                    break
+        else:
+            for _ in range(20):
+                cand = e["rhs"] + rng.choice([-3, -2, -1, 1, 2, 3])
+                if cand >= 0 and cand != e["rhs"]:
+                    imp = propagate(eqs, j, cand)
+                    if imp is not None and abs(imp - c["gold"]) > 1e-9 and imp >= 0:
+                        new = (cand, imp, None)
+                        break
         if new is not None:
             elig.append((j, new))
     if not elig:
@@ -139,12 +175,12 @@ def jobs_for_chain(c: Dict, rng: random.Random) -> List[Dict]:
         picks["mid"] = elig[len(elig) // 2]
     out = []
     seen = set()
-    for pos, (j, (cand, imp)) in picks.items():
+    for pos, (j, (cand, imp, new_step)) in picks.items():
         if j in seen:
             continue
         seen.add(j)
         e = eqs[j]
-        steps = c["body"][:e["step"]] + [intervene_step(c["body"][e["step"]], e, cand)]
+        steps = c["body"][:e["step"]] + [new_step if new_step is not None else intervene_step(c["body"][e["step"]], e, cand)]
         intact = c["body"][:e["step"] + 1]
         out.append(dict(c=c, pos=pos, j=j, n_eq=len(eqs), new=cand, implied=imp, steps=steps, intact=intact))
     return out
@@ -179,6 +215,8 @@ def main():
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--arms", nargs="+", default=["base", "base_cue", "sft"])
     ap.add_argument("--n_pool", type=int, default=600)
+    ap.add_argument("--mode", choices=["result", "operand"], default="result",
+                    help="result: change the written result only (the equation no longer holds); operand: change an operand and the result together (Round 45)")
     ap.add_argument("--n_train", type=int, default=1000)
     ap.add_argument("--max_cont", type=int, default=300)
     ap.add_argument("--bs", type=int, default=8)
@@ -202,7 +240,7 @@ def main():
     cs = make_chains(lm, test[:args.n_pool], args, min_steps=2, max_steps=12)
     jobs = []
     for c in cs:
-        jobs += jobs_for_chain(c, rng)
+        jobs += jobs_for_chain(c, rng, args.mode)
     _log(f"{len(cs)} correct chains, {len({jb['c']['uid'] for jb in jobs})} executable, {len(jobs)} interventions "
          f"({pd.Series([jb['pos'] for jb in jobs]).value_counts().to_dict()})")
     json.dump(dict(n_chains=len(cs), n_jobs=len(jobs)), open(f"{args.outdir}/info.json", "w"))
