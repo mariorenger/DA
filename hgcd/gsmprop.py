@@ -226,12 +226,13 @@ def main():
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device_map", default=None)
+    ap.add_argument("--load_in_4bit", action="store_true")
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     json.dump(vars(args), open(f"{args.outdir}/args.json", "w"), indent=1)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
-    lm = LM(args.model, device_map=args.device_map)
+    lm = LM(args.model, device_map=args.device_map, load_in_4bit=args.load_in_4bit)
     _log(f"loaded {args.model}")
     train = load_gsm8k("train")
     random.Random(args.seed).shuffle(train)
@@ -251,7 +252,7 @@ def main():
             del lm
             gc.collect()
             torch.cuda.empty_cache()
-            lm = LM(args.model, device_map=args.device_map)
+            lm = LM(args.model, device_map=args.device_map, load_in_4bit=args.load_in_4bit)
             if train_cs is None:
                 train_cs = make_chains(lm, train[:args.n_train], args, min_steps=1, max_steps=12)
             from .cftrain import train_sft

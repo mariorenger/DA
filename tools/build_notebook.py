@@ -857,6 +857,11 @@ NOTEBOOKS = {
     "f": {"0": [("smollm2-1.7b", "HuggingFaceTB/SmolLM2-1.7B-Instruct", "gsmprop", ("--bs", "8", "--n_pool", "900", "--arms", "base", "base_cue"))],
           "1": [("phi35-mini", "microsoft/Phi-3.5-mini-instruct", "gsmprop", ("--bs", "6", "--n_pool", "700", "--arms", "base", "base_cue"))]},
 }""",
+    # round 48 (see REVIEW.md, pre-registered): the GSM8K propagation at 14B (4-bit)
+    "R48_gsm14b": """{
+    "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "gsmprop",
+                   ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 
