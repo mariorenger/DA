@@ -1978,6 +1978,7 @@ Qwen2.5-1.5B & 66.7 & 11.0 & 16.0 & 48.0 & 66.4 \\
 Qwen3-1.7B & 71.2 & 11.2 & 8.3 & 83.7 & 70.1 \\
 Qwen2.5-3B & 76.9 & 8.2 & 36.5 & 53.3 & 75.1 \\
 Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8 \\
+Qwen2.5-7B & 78.6 & 9.5 & 15.5 & 79.2 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2003,6 +2004,8 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7 \\
   tăng repair 37--80 điểm; fine-tune khác gốc tối đa 1.8 điểm; can thiệp ở đầu lan truyền ít hơn ở cuối 17--24 điểm.
 \item Mô hình tin kết quả viết ra hơn phép tính bên cạnh: bước bị can thiệp chứa phương trình hai vế không khớp, vậy mà
   mô hình vẫn lan truyền giá trị mới.
+\item Seed thứ hai (Round 46) lặp lại trên bốn mô hình đầu: tỷ lệ lan truyền lệch 0.4--2.5 điểm, câu nhắc tăng repair
+  35--81 điểm. Qwen2.5-7B (một seed) cho cùng kết luận: lan truyền 78.6\%, repair 9.5\%, không chuyển sang tự tính lại.
 \item Phần other (12--22\%) gồm sai số tính toán sau can thiệp và đáp án không khớp cả đáp án suy ra lẫn đáp án gốc.
 \end{itemize}
 \end{cachdoc}
@@ -2031,6 +2034,7 @@ Qwen2.5-1.5B & 66.7 & 62.5 & 10.2 & 9.9 & 51.2 \\
 Qwen3-1.7B & 71.2 & 73.9 & 9.6 & 0.7 & 92.6 \\
 Qwen2.5-3B & 76.9 & 77.2 & 5.8 & 20.5 & 67.4 \\
 Qwen3-4B & 76.3 & 79.1 & 8.6 & 0.8 & 96.7 \\
+Qwen2.5-7B & 78.6 & 77.5 & 9.9 & 4.5 & 91.5 \\
 \bottomrule
 \end{tabular}
 \end{table}

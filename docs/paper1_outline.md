@@ -68,4 +68,6 @@ Các round 33 đến 45 đổi trọng tâm so với các mục 2 đến 12 (bà
 
 **Giới hạn cần ghi.** Một seed ở Round 41b, 43, 44, 45; chỉ chuỗi có phương trình (khoảng một nửa); mô hình đến 4B cho Round 44 và 45 (7B ở Round 33); tác vụ tổng hợp ở Round 43; toán hạng bị đổi là toán hạng đầu; chưa có mô hình frontier.
 
-**Còn thiếu trước khi viết bản thảo.** (1) Seed thứ hai cho Round 44, 45; (2) Round 44 ở 7B và 14B (4-bit); (3) một tác vụ ngôn ngữ tự nhiên thứ hai ngoài GSM8K có phương trình (ví dụ MATH rút gọn hoặc bài toán đổi đơn vị); (4) so sánh trực tiếp với một phép đo graded (LIFT hoặc adding mistakes) trên cùng dữ liệu để cho thấy cái mà đáp án suy ra chính xác tách được; (5) frontier qua API (cần ngân sách).
+**Đã xong từ 29/11 (Round 46):** seed thứ hai cho Round 44 trên bốn mô hình nhỏ (lệch 0.4 đến 2.5 điểm) và Qwen2.5-7B (lan truyền 78.6%, repair 9.5%; không chuyển sang tự tính lại).
+
+**Còn thiếu trước khi viết bản thảo.** (1) Seed thứ hai cho Round 45 và cho 7B; (2) Round 44 ở 14B (4-bit); (3) một tác vụ ngôn ngữ tự nhiên thứ hai ngoài GSM8K có phương trình (ví dụ MATH rút gọn hoặc bài toán đổi đơn vị); (4) so sánh trực tiếp với một phép đo graded (LIFT hoặc adding mistakes) trên cùng dữ liệu để cho thấy cái mà đáp án suy ra chính xác tách được; (5) frontier qua API (cần ngân sách).

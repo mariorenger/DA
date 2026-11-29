@@ -193,9 +193,10 @@ Qwen2.5-1.5B & 66.7 & 11.0 & 22.3 & 16.0 & 48.0 & 36.0\\
 Qwen3-1.7B & 71.2 & 11.2 & 17.6 & 8.3 & 83.7 & 8.1\\
 Qwen2.5-3B & 76.9 & 8.2 & 14.9 & 36.5 & 53.3 & 10.2\\
 Qwen3-4B & 76.3 & 11.4 & 12.3 & 5.5 & 91.3 & 3.2\\
+Qwen2.5-7B & 78.6 & 9.5 & 11.9 & 15.5 & 79.2 & 5.3\\
 \bottomrule
 \end{tabularx}
-\nguon{Pooled trên ba vị trí; khoảng tin cậy 95\% của tỷ lệ propagate của nhóm gốc: [61.7, 71.7], [66.9, 75.2], [73.5, 80.6], [72.8, 79.7]. Độ đúng khi giữ nguyên tiền tố: 97 đến 100\%.}
+\nguon{Pooled trên ba vị trí. Seed thứ hai (Round 46) lặp lại trên bốn mô hình đầu: lệch 0.4 đến 2.5 điểm; Qwen2.5-7B (một seed) cho cùng kết luận. Khoảng tin cậy 95\% của tỷ lệ propagate của nhóm gốc: [61.7, 71.7], [66.9, 75.2], [73.5, 80.6], [72.8, 79.7]. Độ đúng khi giữ nguyên tiền tố: 97 đến 100\%.}
 \begin{columns}[T,onlytextwidth]
 \column{0.5\textwidth}
 \small
@@ -260,6 +261,7 @@ Qwen2.5-1.5B & 66.7 & 62.5 & $-4.2$ & 51.2\\
 Qwen3-1.7B & 71.2 & 73.9 & $+2.7$ & 92.6\\
 Qwen2.5-3B & 76.9 & 77.2 & $+0.3$ & 67.4\\
 Qwen3-4B & 76.3 & 79.1 & $+2.8$ & 96.7\\
+Qwen2.5-7B & 78.6 & 77.5 & $-1.1$ & 91.5\\
 \bottomrule
 \end{tabularx}
 \small
@@ -291,7 +293,7 @@ Qwen3-4B & 76.3 & 79.1 & $+2.8$ & 96.7\\
 \textbf{Bước tiếp theo.}
 \begin{itemize}
   \item Đã làm ở Round 45: can thiệp giữ hai vế khớp cho cùng kết luận.
-  \item Mô hình lớn hơn (7B, 14B bản 4-bit) và các tác vụ ngoài GSM8K.
+  \item Mô hình lớn hơn: Qwen2.5-7B đã đo (lan truyền 78.6\%, sửa lại 9.5\%, không chuyển sang tự tính lại); 14B bản 4-bit và các tác vụ ngoài GSM8K còn lại.
   \item Cập nhật slide và báo cáo chính với Round 41b đến 44.
 \end{itemize}
 \end{frame}
