@@ -1,0 +1,273 @@
+%% ============================================================================
+%% Lan truyền can thiệp lên trạng thái suy luận (Round 43 và 44).
+%% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
+%% Biên dịch: pdfLaTeX hoặc tectonic, chạy 2 lần.
+%% Nếu có beamerthemehust.sty cùng thư mục thì dùng theme HUST, nếu không dùng theme đơn giản.
+%% Thuật ngữ chuyên ngành giữ tiếng Anh (masking, intervention, ground truth, composition, ...).
+%% ============================================================================
+\documentclass[aspectratio=169,t,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,
+  boxleg/.style={legend image code/.code={\draw[##1,draw=none] (0cm,-0.07cm) rectangle (0.22cm,0.07cm);}},
+  every axis legend/.append style={/tikz/every even column/.append style={column sep=8pt}}}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{bar1}{HTML}{9CA3AF}
+\definecolor{bar2}{HTML}{4B5563}
+\definecolor{bar3}{HTML}{1F3A5F}
+
+\newif\ifhusttheme
+\IfFileExists{beamerthemehust.sty}{\hustthemetrue}{\hustthemefalse}
+\ifhusttheme
+  \usetheme{hust}
+\else
+  \usetheme{default}
+  \setbeamercolor{structure}{fg=ink}
+  \setbeamercolor{normal text}{fg=ink}
+  \setbeamercolor{frametitle}{fg=ink}
+  \setbeamercolor{title}{fg=ink}
+  \setbeamercolor{subtitle}{fg=mid}
+  \setbeamertemplate{itemize items}[circle]
+  \setbeamertemplate{enumerate items}[default]
+  \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+  \setbeamertemplate{frametitle}{%
+    \vspace{3mm}\hspace*{1mm}\usebeamerfont{frametitle}\insertframetitle\par
+    \vspace{1mm}{\color{light}\rule{\textwidth}{0.6pt}}\par\vspace{1mm}}
+  \setbeamertemplate{footline}{%
+    \hfill{\tiny\color{mid}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2mm}}
+  \setbeamertemplate{title page}{%
+    \vspace*{0.8cm}
+    {\LARGE\bfseries\inserttitle\par}
+    \vspace{0.3cm}
+    {\large\color{mid}\insertsubtitle\par}
+    \vspace{0.6cm}
+    {\small\insertauthor\par}
+    \vspace{0.4cm}
+    {\small\color{mid}\insertdate\par}}
+  \makeatletter\define@key{beamerframe}{Title}[true]{}\makeatother
+\fi
+\beamertemplatenavigationsymbolsempty
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+
+\newcommand{\ketluan}[1]{\par\vspace{5pt}\noindent{\color{light}\rule{\linewidth}{0.5pt}}\par\vspace{2pt}\noindent{\small\textbf{Kết luận.} #1}}
+\newcommand{\nguon}[1]{\par\vspace{2pt}{\tiny\color{mid}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ex}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\dn}{\mathrm{do}_{\text{naive}}}
+\newcommand{\dt}{\mathrm{do}_{\text{total}}}
+
+\title[Lan truyền can thiệp]{Chuỗi suy luận có là chất trung gian nhân quả của đáp án không}
+\subtitle{Can thiệp lên trạng thái suy luận với đáp án suy ra chính xác, trên tác vụ tổng hợp và trên GSM8K}
+\author[Nguyễn Nam Hán]{Nguyễn Nam Hán}
+\date{Ngày 29 tháng 11 năm 2026}
+
+\begin{document}
+
+\begin{frame}[noframenumbering,Title]
+\titlepage
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Vấn đề và ý tưởng}
+\small
+\textbf{Vấn đề.} Các kết quả trước cho thấy mô hình chép số sai ở cuối chuỗi (TN3, TN13, TN15). Có hai cách hiểu: mô hình không suy luận mà chỉ đọc, hoặc mô hình thực thi trung thực những gì được viết nhưng không kiểm tra lại.\par
+\textbf{Ý tưởng.} Một chuỗi suy luận là mô hình nhân quả của phép tính nếu mỗi trạng thái viết ra là hàm của trạng thái trước. Khi đó can thiệp $\mathrm{do}(\text{trạng thái}_i = v')$ có tác dụng suy ra được chính xác lên đáp án. So đáp án của mô hình với đáp án suy ra tách được ba hành vi:
+\begin{itemize}
+  \item \textbf{propagate:} đáp án bằng đáp án suy ra từ trạng thái bị sửa, tức chuỗi là phép tính thật.
+  \item \textbf{repair:} đáp án trở về giá trị gốc, tức mô hình bỏ qua trạng thái viết ra và tính lại.
+  \item \textbf{other:} hỗn hợp, sai số tính toán hoặc không phân tích được.
+\end{itemize}
+\vspace{2pt}
+\textbf{Khác với các công trình hiện có.} Lanham et al. (adding mistakes), Project Ariadne và LIFT đo đáp án thay đổi bao nhiêu sau can thiệp; chưa so với đáp án suy ra chính xác nên không phân biệt được lan truyền với sửa lại.
+\par\vspace{3pt}
+\textbf{Hai thí nghiệm.} Round 43: tác vụ tổng hợp có trạng thái rõ. Round 44: chuỗi ngôn ngữ tự nhiên của chính mô hình trên GSM8K.
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 43. Thiết kế: ba tác vụ có trạng thái chính xác}
+\small
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{1.6cm}YP{5.2cm}@{}}
+\toprule
+\textbf{Tác vụ} & \textbf{Trạng thái viết ra} & \textbf{Đáp án suy ra sau do$(\text{trạng thái}_i = v')$}\\
+\midrule
+Cộng dồn & Tổng sau mỗi lần cộng (số từ 1 đến 5) & $v' + (T_k - T_i)$\\
+Con trỏ & Nút sau mỗi lần đi theo mũi tên (24 nút) & $f^{k-i}(v')$ với $v'$ là nút khác\\
+Hoán vị & Sắp xếp 5 chữ số sau mỗi phép đổi chỗ & Áp dụng các phép đổi chỗ còn lại lên $v'$\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{4pt}
+\begin{itemize}
+  \item Chuỗi dạng \ex{a , b , c} rồi \ex{Answer: x}. Can thiệp ở đầu, giữa và cuối chuỗi, độ sâu 6, 8, 12. Mô hình viết tiếp tự do; mục có đáp án suy ra trùng đáp án gốc bị loại.
+  \item Hai nhóm: fine-tune (LoRA trên chuỗi, 3000 mục, 2 epoch) và chỉ nhắc ba ví dụ. Đối chứng: giữ nguyên tiền tố, đo độ đúng của phần viết tiếp (100\% ở mô hình fine-tune).
+  \item Bốn mô hình: Qwen2.5-1.5B, Qwen2.5-3B, Qwen3-1.7B, Qwen3-4B; 60 mục mỗi ô, một seed.
+\end{itemize}
+\vspace{2pt}
+\textbf{Ngưỡng đăng ký trước.} Mô hình fine-tune lan truyền ít nhất 80\% (cộng dồn và con trỏ) ở ít nhất 3 trong 4 mô hình; nhóm chỉ nhắc ví dụ kém ít nhất 20 điểm; thăm dò: can thiệp ở cuối lan truyền nhiều hơn ở đầu ít nhất 15 điểm.
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 43. Kết quả: mô hình fine-tune thực thi chuỗi viết ra}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.8cm}Q{1.8cm}Q{1.8cm}Q{1.8cm}@{}}
+\toprule
+\textbf{Propagate, trung bình ba vị trí (\%)} & \textbf{Qwen2.5-1.5B} & \textbf{Qwen3-1.7B} & \textbf{Qwen2.5-3B} & \textbf{Qwen3-4B}\\
+\midrule
+Cộng dồn, fine-tune & 99.8 & 96.9 & 100 & 97.8\\
+Con trỏ, fine-tune & 91.1 & 91.5 & 94.4 & 97.6\\
+Hoán vị, fine-tune & 100 & 100 & 100 & 99.8\\
+Con trỏ, vị trí giữa & 75.0 & 75.6 & 84.4 & 92.8\\
+\midrule
+Cộng dồn, chỉ nhắc ví dụ & 0.6 & 38.1 & 5.6 & 72.4\\
+Con trỏ, chỉ nhắc ví dụ & 20.6 & 56.7 & 11.9 & 34.4\\
+\bottomrule
+\end{tabularx}
+\nguon{Tỷ lệ repair tối đa 6.1\% ở mọi ô của mô hình fine-tune. Độ đúng của phần viết tiếp khi giữ nguyên tiền tố: 100\% (fine-tune); chỉ nhắc ví dụ: 0.7 đến 85\%, nên so sánh với nhóm này đo khả năng thực hiện.}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Mô hình fine-tune lan truyền can thiệp tới đáp án trong 91 đến 100\% trường hợp và gần như không sửa lại: chuỗi viết ra là chất trung gian nhân quả.
+  \item Ngoại lệ ở giữa chuỗi con trỏ: một phần mô hình dừng sớm và trả lời bằng chính giá trị bị can thiệp, như thể chuỗi đã kết thúc; tỷ lệ này giảm khi mô hình lớn hơn.
+  \item Giả thuyết về vị trí không đạt: tỷ lệ lan truyền cao ở cả đầu và cuối.
+\end{itemize}
+\ketluan{Ngưỡng đăng ký trước đạt ở cả bốn mô hình. Trên tác vụ có trạng thái rõ, việc theo giá trị đã viết là thực thi trung thực, không phải thiếu năng lực.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 44. Thiết kế: chuỗi ngôn ngữ tự nhiên trên GSM8K}
+\small
+\textbf{Từ chuỗi thành chương trình.} Mỗi chuỗi đúng do mô hình tự viết được tách thành các phương trình ở mỗi bước (ví dụ \ex{3 + 4 = 7}, \ex{16 - 7 = 9}, \ex{9 * 2 = 18}). Mỗi phương trình được kiểm tra, và phương trình cuối phải ra đáp án gốc.\par
+\vspace{3pt}
+\textbf{Can thiệp và đáp án suy ra.} Thay kết quả của một phương trình giữa chuỗi bằng giá trị khác (cộng hoặc trừ 1 đến 3); các phương trình sau được tính lại bằng cách thế giá trị mới vào mọi chỗ nó được dùng làm toán hạng, theo thứ tự.
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{3.0cm}Y@{}}
+\toprule
+\textbf{Ví dụ} & \textbf{Chuỗi}\\
+\midrule
+Gốc & \ex{3 + 4 = 7}; \ex{16 - 7 = 9}; \ex{9 * 2 = 18} (đáp án 18)\\
+Can thiệp: kết quả đầu thành 8 & \ex{3 + 4 = 8}; mô hình viết tiếp\\
+Đáp án suy ra & $16 - 8 = 8$, $8 \cdot 2 = 16$, nên \textbf{16}\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Vị trí: phương trình đầu, một phương trình giữa, và phương trình cuối trước phương trình cuối cùng. Bỏ qua mục không ảnh hưởng tới đáp án hoặc đáp án suy ra trùng đáp án gốc. Chương trình được kiểm thử bằng chuỗi có đáp án biết trước.
+  \item Ba nhóm: gốc (viết tiếp tự do), gốc kèm câu \ex{Wait, let me double-check the calculation.} sau bước bị can thiệp, và fine-tune trên chuỗi đúng của chính mô hình.
+  \item Số mục: 381 đến 562 can thiệp mỗi mô hình (156 đến 234 chuỗi chạy được).
+\end{itemize}
+\vspace{2pt}
+\textbf{Ngưỡng đăng ký trước.} Gốc lan truyền ít nhất 50\% và sửa lại nhiều nhất 30\%; câu nhắc làm sửa lại tăng ít nhất 30 điểm; fine-tune trong 15 điểm so với gốc; thăm dò: đầu chuỗi lan truyền ít hơn cuối ít nhất 10 điểm.
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 44. Kết quả: chuỗi tự nhiên cũng là chất trung gian nhân quả}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.35cm}Q{1.35cm}Q{1.35cm}Q{1.35cm}Q{1.35cm}Q{1.35cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Gốc}} & \multicolumn{3}{c}{\textbf{Gốc kèm câu nhắc}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Pooled (\%)} & \textbf{Propagate} & \textbf{Repair} & \textbf{Other} & \textbf{Propagate} & \textbf{Repair} & \textbf{Other}\\
+\midrule
+Qwen2.5-1.5B & 66.7 & 11.0 & 22.3 & 16.0 & 48.0 & 36.0\\
+Qwen3-1.7B & 71.2 & 11.2 & 17.6 & 8.3 & 83.7 & 8.1\\
+Qwen2.5-3B & 76.9 & 8.2 & 14.9 & 36.5 & 53.3 & 10.2\\
+Qwen3-4B & 76.3 & 11.4 & 12.3 & 5.5 & 91.3 & 3.2\\
+\bottomrule
+\end{tabularx}
+\nguon{Pooled trên ba vị trí; khoảng tin cậy 95\% của tỷ lệ propagate của nhóm gốc: [61.7, 71.7], [66.9, 75.2], [73.5, 80.6], [72.8, 79.7]. Độ đúng khi giữ nguyên tiền tố: 97 đến 100\%.}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\small
+\begin{itemize}
+  \item Nhóm gốc lan truyền 67 đến 77\% và sửa lại chỉ 8 đến 11\%, dù bước bị can thiệp chứa một phương trình hai vế không khớp: mô hình tin kết quả viết ra hơn phép tính bên cạnh.
+  \item Câu nhắc đổi hành vi: sửa lại tăng 37 đến 80 điểm.
+  \item Fine-tune trên chuỗi của chính mô hình không đổi kết quả (khác nhóm gốc tối đa 1.8 điểm).
+\end{itemize}
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=3.9cm, bar width=5pt, ymin=0, ymax=100,
+  symbolic x coords={1.5B,Q3-1.7B,3B,Q3-4B}, xtick=data, x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={Repair (\%)}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\scriptsize,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(1.5B,11.0)(Q3-1.7B,11.2)(3B,8.2)(Q3-4B,11.4)};
+\addplot[fill=bar3,draw=none] coordinates {(1.5B,48.0)(Q3-1.7B,83.7)(3B,53.3)(Q3-4B,91.3)};
+\legend{Gốc,Có câu nhắc}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\ketluan{Cả bốn ngưỡng đăng ký trước đạt ở bốn mô hình. Việc chép giá trị đã viết là thực thi trung thực; thứ còn thiếu là bước kiểm tra, và một câu nhắc đủ để kích hoạt nó.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 44. Vị trí can thiệp}
+\small
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.8cm}Q{1.8cm}Q{1.8cm}Q{2.4cm}@{}}
+\toprule
+\textbf{Propagate của nhóm gốc (\%)} & \textbf{Đầu chuỗi} & \textbf{Giữa chuỗi} & \textbf{Cuối chuỗi} & \textbf{Cuối trừ đầu (điểm)}\\
+\midrule
+Qwen2.5-1.5B & 59.6 & 45.8 & 83.7 & 24.1\\
+Qwen3-1.7B & 60.8 & 68.5 & 83.3 & 22.5\\
+Qwen2.5-3B & 68.5 & 71.7 & 88.5 & 20.0\\
+Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{4pt}
+\begin{itemize}
+  \item Can thiệp ở đầu chuỗi lan truyền ít hơn ở cuối 17 đến 24 điểm ở cả bốn mô hình, đạt giả thuyết thăm dò (ít nhất 10 điểm). Can thiệp sớm có nhiều bước hơn để mô hình lệch khỏi giá trị viết ra, hoặc sửa lại.
+  \item Phần other (12 đến 22\%) gồm sai số tính toán sau can thiệp và đáp án không khớp cả đáp án suy ra lẫn đáp án gốc.
+  \item Ở tác vụ tổng hợp (Round 43) mô hình fine-tune lan truyền gần như hoàn toàn ở cả đầu và cuối, nên hiệu ứng vị trí ở ngôn ngữ tự nhiên là của việc tính toán dài, không phải của cơ chế.
+\end{itemize}
+\ketluan{Chuỗi tự nhiên lan truyền kém hơn chuỗi tổng hợp (67 đến 77\% so với 91 đến 100\%), chủ yếu vì can thiệp sớm; vẫn là cơ chế trung gian rõ ràng.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Kết luận, hạn chế và liên hệ với các kết quả trước}
+\small
+\textbf{Kết luận.}
+\begin{itemize}
+  \item Chuỗi viết ra là chất trung gian nhân quả của đáp án, ở tác vụ tổng hợp (91 đến 100\% lan truyền, mô hình fine-tune) và ở chuỗi ngôn ngữ tự nhiên GSM8K (67 đến 77\%, mô hình gốc).
+  \item Phát biểu lại các kết quả trước: việc chép số sai ở cuối chuỗi (TN3, TN13, TN15) là thực thi trung thực giá trị được viết, không phải mô hình không dùng chuỗi. Thứ thiếu là bước kiểm tra, và một câu nhắc kích hoạt nó (sửa lại tăng 37 đến 80 điểm).
+  \item Giả thuyết của giảng viên hướng dẫn, phát biểu lại: mô hình không tự kiểm tra suy luận của chính nó. Ủng hộ bởi sự chênh lệch giữa propagate (mặc định) và repair (khi được nhắc).
+\end{itemize}
+\vspace{3pt}
+\textbf{Hạn chế.}
+\begin{itemize}
+  \item Một seed; Round 44 chỉ dùng chuỗi có phương trình (khoảng một nửa số chuỗi đúng) và so khớp toán hạng theo giá trị.
+  \item Bước bị can thiệp chứa phương trình hai vế không khớp; chưa kiểm tra can thiệp tinh tế hơn (đổi toán hạng ở bước trước, giữ hai vế khớp).
+  \item Tác vụ tổng hợp có trạng thái rõ; mô hình chỉ nhắc ví dụ phần lớn không làm được tác vụ.
+\end{itemize}
+\vspace{3pt}
+\textbf{Bước tiếp theo.}
+\begin{itemize}
+  \item Can thiệp giữ hai vế khớp (đổi toán hạng và kết quả cùng lúc) để tách việc tin kết quả khỏi việc tin phép tính.
+  \item Mô hình lớn hơn (7B, 14B bản 4-bit) và các tác vụ ngoài GSM8K.
+  \item Cập nhật slide và báo cáo chính với Round 41b đến 44.
+\end{itemize}
+\end{frame}
+
+\end{document}
