@@ -58,7 +58,7 @@
 \title{\textbf{Read, Not Reasoned?}\\[4pt]
 \large Báo cáo chi tiết bằng tiếng Việt: thiết kế thí nghiệm, phương pháp và kết quả}
 \author{Nguyễn Nam Hán \quad·\quad GVHD: PGS.TS. Nguyễn Thị Kim Anh}
-\date{Bản cập nhật có kết quả các round 10 đến 40}
+\date{Bản cập nhật có kết quả các round 10 đến 44}
 
 \begin{document}
 \maketitle
@@ -96,6 +96,14 @@ mặc định khi đáp án phải được đọc ra ngay sau chuỗi. Một c�
 loại mâu thuẫn được chèn ở Qwen3-1.7B (99.5\% so với 0.0\%) nhưng không nhận ra lỗi tự nhiên của mô
 hình (3.3\%), nên chưa phải phát hiện lỗi suy luận. Trọng số loss theo bước chịu tải không cải thiện
 fine-tuning, và can thiệp lên văn bản đa dạng hơn lấy mẫu nhưng không phát hiện được lỗi trích fact.
+
+Các round 41 đến 44 trả lời giả thuyết rằng mô hình cần thông tin ngoài để suy luận nhân quả. Bảng luật composition
+dùng làm bộ kiểm tra từng bước không giúp (hơn tự đọc tối đa 1.0 điểm), vì 63--86\% lỗi của chuỗi có cấu trúc là đọc
+sai fact từ truyện; bảng luật sai 10\% còn làm hại 5--12.5 điểm. Ngược lại, can thiệp lên trạng thái suy luận với đáp
+án suy ra chính xác cho thấy chuỗi viết ra là chất trung gian nhân quả: mô hình fine-tune lan truyền can thiệp tới đáp
+án trong 91--100\% (tác vụ tổng hợp), và mô hình gốc lan truyền 67--77\% trên chuỗi GSM8K. Việc chép số sai vì vậy là
+thực thi trung thực giá trị được viết, thứ thiếu là bước kiểm tra, mà một câu nhắc đủ để kích hoạt (sửa lại tăng 37--80
+điểm).
 \end{abstract}
 
 \tableofcontents
@@ -178,6 +186,12 @@ G5 & Trọng số loss theo bước chịu tải: \textcolor{doxam}{\textbf{khô
    & Chênh lệch trong nhiễu; thiết lập không có chỗ cải thiện \\
 G6 & Học phát hiện và sửa lỗi của chính mô hình: \textcolor{doxam}{\textbf{không học được}}
    & Câu nhắc chỉ sửa 7--14\% chuỗi sai tự nhiên; chỉ 11--37 mẫu dương mỗi mô hình \\
+G7 & Bảng luật ngoài kiểm tra từng bước: \textcolor{doxam}{\textbf{không giúp}}
+   & Hơn tự đọc tối đa $+1.0$ điểm; sửa 2.8--10.7\%; 63--86\% lỗi là đọc sai fact; bảng hỏng 10\% hại 5--12.5 điểm \\
+G8 & Mô hình fine-tune lan truyền can thiệp lên trạng thái (tác vụ tổng hợp): \textcolor{luc}{\textbf{đạt}}
+   & 91--100\%, repair tối đa 6.1\% \\
+G9 & Chuỗi GSM8K là chất trung gian nhân quả: \textcolor{luc}{\textbf{đạt}}
+   & Lan truyền 67--77\%; câu nhắc đổi sang repair 48--91\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -199,7 +213,7 @@ G1--G5 chỉ ra việc chép số sai là hành vi mặc định, thử đổi n
 giới hạn của cơ chế vừa dạy.
 
 \paragraph{Đối chiếu với ký hiệu trong slide.} R1 = TN1, R2 = TN2, R3 = TN3, R4 = TN4, R5 = TN5, D1--D3 =
-TN6, F1 = TN7, F2 = TN8, F3 = TN9, F4 = TN14, E1 = TN10, E2 = TN11, E3 = TN12, E4 = TN13, G1 = TN15, G2 = TN16, G3 = TN17, G4 = TN18, G5 = TN19, G6 = TN20.
+TN6, F1 = TN7, F2 = TN8, F3 = TN9, F4 = TN14, E1 = TN10, E2 = TN11, E3 = TN12, E4 = TN13, G1 = TN15, G2 = TN16, G3 = TN17, G4 = TN18, G5 = TN19, G6 = TN20, G7 = TN21, G8 = TN22, G9 = TN23.
 
 % ==================================================================================
 \section{Bài toán và mô hình nhân quả}
@@ -1841,6 +1855,163 @@ Qwen3-4B & 123 & 11 (8.9\%) & $-0.6$ & $+1.0$ \\
 \end{itemize}
 \end{cachdoc}
 
+\subsection{G7: bảng luật ngoài làm bộ kiểm tra từng bước (TN21)}
+
+\paragraph{Giả thuyết.} Tri thức ngoài (bảng composition suy ra chỉ từ truyện huấn luyện CLUTRR) kiểm tra từng bước
+của chuỗi fine-tune sửa được lỗi của chính mô hình nhiều hơn mức 7--14\% của việc tự tính lại (G6).
+
+\paragraph{Thiết kế.} Mô hình fine-tune viết chuỗi từng hop; sau mỗi hop có dòng quan hệ chạy $c_i$ phải bằng
+$\mathrm{table}(c_{i-1}, r_i)$. Nếu sai thì sinh lại tối đa 5 lần, rồi thay bằng giá trị của bảng. So với tự đọc,
+self-consistency (5 chuỗi), ghép các hop sau khi viết xong (sym), và hai bảng chất lượng thấp (5\% dữ liệu huấn
+luyện; 10\% luật bị hỏng). Truyện dài 5--8 hop (độ dài chưa thấy khi huấn luyện), 200 truyện, một seed. Lần chạy đầu
+có lỗi code (điều kiện dừng sinh chữ khớp với phần cuối của prompt và cắt mọi bước sau bước đầu); lỗi phát hiện khi các
+nhóm cho điểm giống hệt nhau và không có bước nào bị đánh dấu, đã sửa và chạy lại.
+
+\begin{table}[h]
+\centering\small
+\caption{G7: độ đúng (\%) trên truyện dài.}
+\begin{tabular}{lcccccc}
+\toprule
+ & Tự đọc & Sym & Kiểm tra từng bước & Sửa đúng & Bảng 5\% & Bảng hỏng 10\% \\
+\midrule
+Qwen2.5-1.5B & 38.0 & 36.5 & 35.5 & 5.6 & 35.0 & 30.0 \\
+Qwen3-1.7B & 44.0 & 51.0 & 45.0 & 10.7 & 45.5 & 34.5 \\
+Qwen2.5-3B & 49.0 & 51.0 & 47.0 & 2.9 & 47.5 & 44.0 \\
+Qwen3-4B & 64.0 & 65.0 & 61.5 & 2.8 & 62.0 & 51.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{G7: phân loại lỗi của chuỗi tự viết (truyện dài).}
+\begin{tabular}{lccc}
+\toprule
+ & Số lỗi & Lỗi composition & Lỗi hop \\
+\midrule
+Qwen2.5-1.5B & 124 & 28 & 95 \\
+Qwen3-1.7B & 112 & 34 & 71 \\
+Qwen2.5-3B & 102 & 18 & 80 \\
+Qwen3-4B & 72 & 6 & 62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cachdoc}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Ngưỡng đăng ký trước không đạt ở cả ba điều kiện: hơn tự đọc tối đa $+1.0$ điểm (cần 5), sửa đúng 2.8--10.7\%
+  (cần 25\%); riêng bảng hỏng 10\% thấp hơn bảng đầy đủ 3.0--10.5 điểm ở cả bốn mô hình, bảng thiếu luật thì không.
+\item Lý do: lỗi hop (một hop viết ra không phải hop gốc) chiếm 63--86\% số lỗi và tăng khi mô hình lớn hơn; lỗi
+  composition, phần duy nhất bảng luật thấy được, giảm còn 8\% ở Qwen3-4B.
+\item Chỉ việc ghép các hop của chính mô hình bằng bảng luật sau khi viết xong có ích ở mô hình nhỏ ($+7.0$ điểm ở
+  Qwen3-1.7B); bảng sai phá 22--38\% đáp án đúng.
+\end{itemize}
+\end{cachdoc}
+
+\begin{ketluan}
+Tri thức ngoài kiểu composition chưa đủ để sửa lỗi của chính mô hình: nút thắt đã chuyển từ composition sang đọc đúng
+fact từ truyện, và tri thức không chính xác còn tệ hơn không dùng. Bộ kiểm tra phải nhìn thấy fact của truyện.
+\end{ketluan}
+
+\subsection{G8: lan truyền can thiệp lên trạng thái suy luận, tác vụ tổng hợp (TN22)}
+
+\paragraph{Ý tưởng.} Chuỗi suy luận là mô hình nhân quả của phép tính nếu mỗi trạng thái viết ra là hàm của trạng
+thái trước, khi đó can thiệp $\mathrm{do}(\text{trạng thái}_i = v')$ có tác dụng suy ra được chính xác lên đáp án. So
+với đáp án suy ra tách được ba hành vi: \emph{propagate} (đáp án bằng đáp án suy ra), \emph{repair} (trở về đáp án gốc,
+mô hình bỏ qua trạng thái viết ra và tính lại), \emph{other}. Các công trình hiện có (Lanham et al., Project Ariadne,
+LIFT) đo đáp án thay đổi bao nhiêu, chưa so với đáp án suy ra chính xác.
+
+\paragraph{Thiết kế.} Ba tác vụ: cộng dồn, đi theo con trỏ trên 24 nút, hoán vị 5 chữ số. Chuỗi dạng \texttt{a , b , c}
+rồi \texttt{Answer: x}. Can thiệp ở đầu, giữa và cuối chuỗi (độ sâu 6, 8, 12); mô hình viết tiếp tự do; mục có đáp án
+suy ra trùng đáp án gốc bị loại. Hai nhóm: fine-tune (LoRA trên chuỗi, 3000 mục, 2 epoch) và chỉ nhắc ba ví dụ. Đối
+chứng: giữ nguyên tiền tố (độ đúng 100\% ở mô hình fine-tune). Bốn mô hình, 60 mục mỗi ô, một seed.
+
+\begin{table}[h]
+\centering\small
+\caption{G8: tỷ lệ propagate (\%) của mô hình fine-tune, trung bình ba vị trí.}
+\begin{tabular}{lcccc}
+\toprule
+ & Q2.5-1.5B & Q3-1.7B & Q2.5-3B & Q3-4B \\
+\midrule
+Cộng dồn & 99.8 & 96.9 & 100 & 97.8 \\
+Con trỏ & 91.1 & 91.5 & 94.4 & 97.6 \\
+Hoán vị & 100 & 100 & 100 & 99.8 \\
+Con trỏ, vị trí giữa & 75.0 & 75.6 & 84.4 & 92.8 \\
+\midrule
+Cộng dồn, chỉ nhắc ví dụ & 0.6 & 38.1 & 5.6 & 72.4 \\
+Con trỏ, chỉ nhắc ví dụ & 20.6 & 56.7 & 11.9 & 34.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cachdoc}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Mô hình fine-tune lan truyền can thiệp tới đáp án trong 91--100\% và gần như không sửa lại (repair tối đa
+  6.1\%): chuỗi viết ra là chất trung gian nhân quả. Ngưỡng đăng ký trước đạt ở cả bốn mô hình.
+\item Ngoại lệ ở giữa chuỗi con trỏ: mô hình dừng sớm và trả lời bằng chính giá trị bị can thiệp, như thể chuỗi đã
+  kết thúc; tỷ lệ này giảm khi mô hình lớn hơn.
+\item Mô hình chỉ nhắc ví dụ phần lớn không làm được tác vụ (độ đúng 0.7--85\%), nên so sánh đo khả năng thực hiện
+  chứ không phải khác biệt cơ chế. Giả thuyết thăm dò về vị trí không đạt (tỷ lệ cao ở cả đầu và cuối).
+\end{itemize}
+\end{cachdoc}
+
+\subsection{G9: lan truyền can thiệp lên kết quả trung gian của chuỗi GSM8K (TN23)}
+
+\paragraph{Thiết kế.} Chuỗi đúng do chính mô hình viết được tách thành chương trình các phương trình ở mỗi bước (ví dụ
+\texttt{3 + 4 = 7}, \texttt{16 - 7 = 9}, \texttt{9 * 2 = 18}); mỗi phương trình được kiểm tra và phương trình cuối phải ra
+đáp án gốc. Thay kết quả của một phương trình giữa chuỗi bằng giá trị khác (cộng hoặc trừ 1 đến 3), đáp án suy ra tính
+chính xác bằng cách thế giá trị mới vào mọi chỗ được dùng làm toán hạng và tính lại các phương trình sau (ví dụ kết
+quả đầu thành 8 cho $16-8=8$, $8\cdot 2=16$). Vị trí: phương trình đầu, một phương trình giữa và phương trình cuối
+trước phương trình cuối cùng. Ba nhóm: gốc (viết tiếp tự do), gốc kèm câu \texttt{Wait, let me double-check the
+calculation.} sau bước bị can thiệp, và fine-tune trên chuỗi đúng của chính mô hình. 381--562 can thiệp mỗi mô hình.
+
+\begin{table}[h]
+\centering\small
+\caption{G9: tỷ lệ (\%) pooled trên ba vị trí.}
+\begin{tabular}{lccccc}
+\toprule
+ & Gốc: propagate & Gốc: repair & Có câu nhắc: propagate & Có câu nhắc: repair & Fine-tune: propagate \\
+\midrule
+Qwen2.5-1.5B & 66.7 & 11.0 & 16.0 & 48.0 & 66.4 \\
+Qwen3-1.7B & 71.2 & 11.2 & 8.3 & 83.7 & 70.1 \\
+Qwen2.5-3B & 76.9 & 8.2 & 36.5 & 53.3 & 75.1 \\
+Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{G9: tỷ lệ propagate (\%) của nhóm gốc theo vị trí can thiệp.}
+\begin{tabular}{lcccc}
+\toprule
+ & Đầu & Giữa & Cuối & Cuối trừ đầu \\
+\midrule
+Qwen2.5-1.5B & 59.6 & 45.8 & 83.7 & 24.1 \\
+Qwen3-1.7B & 60.8 & 68.5 & 83.3 & 22.5 \\
+Qwen2.5-3B & 68.5 & 71.7 & 88.5 & 20.0 \\
+Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cachdoc}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Cả bốn ngưỡng đăng ký trước đạt ở bốn mô hình: gốc lan truyền ít nhất 50\% và sửa lại nhiều nhất 30\%; câu nhắc
+  tăng repair 37--80 điểm; fine-tune khác gốc tối đa 1.8 điểm; can thiệp ở đầu lan truyền ít hơn ở cuối 17--24 điểm.
+\item Mô hình tin kết quả viết ra hơn phép tính bên cạnh: bước bị can thiệp chứa phương trình hai vế không khớp, vậy mà
+  mô hình vẫn lan truyền giá trị mới.
+\item Phần other (12--22\%) gồm sai số tính toán sau can thiệp và đáp án không khớp cả đáp án suy ra lẫn đáp án gốc.
+\end{itemize}
+\end{cachdoc}
+
+\begin{ketluan}
+Việc chép giá trị đã viết là thực thi trung thực, kể cả ở chuỗi ngôn ngữ tự nhiên, không phải mô hình không dùng chuỗi.
+Thứ thiếu là bước kiểm tra; một câu nhắc kích hoạt nó (sửa lại tăng 37--80 điểm). Điều này phát biểu lại kết quả
+copy test (R3, E4, G1) và phù hợp với giả thuyết rằng mô hình không tự kiểm tra suy luận của chính nó. Hạn chế: một
+seed; chỉ chuỗi có phương trình (khoảng một nửa); so khớp toán hạng theo giá trị; can thiệp chưa giữ hai vế khớp.
+\end{ketluan}
+
 % ==================================================================================
 \section{Những chỗ đã tự sửa trong quá trình làm}
 
@@ -1867,7 +2038,8 @@ Cộng modulo 10 (E3) & Mô hình không hội tụ ở mọi ngân sách & Lo�
 Copy test 7B chỉ 10\% (E4) & Chỉ tính trên câu tự giải đúng, lệch $-12.6$ điểm & Báo cáo tỷ lệ chung 22.9\% \\
 Lợi ích abstain của F3 & Không lặp lại ở 7B và 8B & Giới hạn phát biểu ở 3B và 4B \\
 Hai lần đẩy cùng một notebook lên nhiều tài khoản Kaggle & Vòng thử lại đẩy trùng & Xóa bản trùng; về sau đẩy từng tài khoản riêng \\
-Copy test là bất lực của mô hình (R3, E4) & Một câu nhắc tính lại giảm chép từ 85--100\% xuống 1--54\% (G1) & Phát biểu lại: hành vi mặc định khi đọc đáp án ngay sau chuỗi \\
+Copy test là bất lực của mô hình (R3, E4) & Một câu nhắc tính lại giảm chép từ 85--100\% xuống 1--54\% (G1); chép giá trị đã viết là thực thi trung thực (G8, G9) & Phát biểu lại: hành vi mặc định, thứ thiếu là bước kiểm tra \\
+Bộ kiểm tra bằng bảng luật cho Round 41 (G7) & Lỗi code: điều kiện dừng sinh chữ khớp với phần cuối của prompt, cắt mọi bước sau bước đầu; các nhóm cho điểm giống hệt nhau & Sửa và chạy lại; kết quả bản đầu của các nhóm này bị loại \\
 Cơ chế kích hoạt phát hiện được mâu thuẫn (G3) & Chỉ nhận ra loại lỗi được chèn, không nhận ra lỗi tự nhiên (3.3\%) & Phát biểu giới hạn, không gọi là phát hiện lỗi suy luận \\
 Notebook Round 37 cho 3B & Dựng từ file cũ, thiếu phép đo lỗi tự nhiên; Qwen3-4B hết bộ nhớ GPU & Chạy lại ở Round 39 (Qwen3-4B đạt đầy đủ ngưỡng chọn lọc) \\
 \bottomrule
@@ -1907,7 +2079,10 @@ Notebook Round 37 cho 3B & Dựng từ file cũ, thiếu phép đo lỗi tự nh
 \item Một giới hạn thật của sức chứa mỗi bước viết ra (E3): thực nghiệm dựa vào fine-tuning không quyết
   định được.
 \item Copy test trên mô hình rất lớn (GPT-5, Claude Opus) chưa chạy vì cần ngân sách API.
+\item Chuỗi viết ra là chất trung gian nhân quả của đáp án (G8, G9): mô hình fine-tune lan truyền can thiệp 91--100\%
+  (tác vụ tổng hợp), mô hình gốc 67--77\% (GSM8K); thứ thiếu là bước kiểm tra, câu nhắc kích hoạt nó.
 \item Cơ chế kích hoạt tính lại nhận ra lỗi tự nhiên của mô hình (G3, G6): chưa, chỉ nhận ra loại lỗi được chèn; chưa biết liệu nhiều mẫu dương hơn có đủ không.
+\item Tri thức ngoài kiểu bảng luật giúp được mô hình (G7): chưa ở 1.5B đến 4B, vì lỗi chủ yếu là đọc sai fact.
 \item Chưa có phương pháp nào cải thiện đầu ra mô hình ở phần chẩn đoán; đóng góp hiện tại là phép đo,
   chẩn đoán, một cách đổi hành vi mặc định (G1, G2) và các kết quả âm có kiểm soát.
 \end{itemize}
@@ -1956,6 +2131,8 @@ Notebook Round 37 cho 3B & Dựng từ file cũ, thiếu phép đo lỗi tự nh
 \item \textbf{Sức chứa mỗi bước viết ra}: xác định bằng thực nghiệm không dựa vào fine-tuning liệu có giới
   hạn thật không.
 \item \textbf{RAG}: kiểm chứng F3 và F4 với retriever thật.
+\item \textbf{Can thiệp giữ hai vế khớp}: đổi toán hạng và kết quả cùng lúc để tách việc tin kết quả khỏi việc tin phép tính
+  (G9); mô hình lớn hơn và các tác vụ ngoài GSM8K.
 \item \textbf{Lỗi tự nhiên}: lấy nhiều lần tính lại cho mỗi chuỗi sai (rejection sampling) để có đủ mẫu dương, rồi
   kiểm tra có phát hiện được lỗi suy luận thật không.
 \item \textbf{Bài báo}: dựng bài báo thứ nhất quanh phép đo có ground truth, chẩn đoán đọc không suy luận,
@@ -1991,6 +2168,9 @@ Số liệu E4 & \texttt{results/scale/}, \texttt{tools/analyze\_selection\_gap.
 Số liệu G1 & \texttt{results/waitfix/} (\texttt{hgcd/waitfix.py}) \\
 Số liệu G2, G3 & \texttt{results/cuedistill/}, \texttt{results/cuedistill\_cond/} (\texttt{hgcd/cuedistill.py}) \\
 Số liệu G4 & \texttt{results/intercheck/} (\texttt{hgcd/intercheck.py}, \texttt{tools/analyze\_intercheck.py}) \\
+Số liệu G7 & \texttt{results/ruleverify2/} (\texttt{hgcd/ruleverify.py}, \texttt{tools/analyze\_ruleverify.py}) \\
+Số liệu G8 & \texttt{results/propagate/} (\texttt{hgcd/propagate.py}, \texttt{tools/analyze\_propagate.py}) \\
+Số liệu G9 & \texttt{results/gsmprop/} (\texttt{hgcd/gsmprop.py}) \\
 Số liệu G5 & \texttt{results/loadweight/} (\texttt{hgcd/loadweight.py}, \texttt{tools/analyze\_loadweight.py}) \\
 Nhật ký đăng ký trước các round 14 đến 32 & \texttt{REVIEW.md} \\
 Kế hoạch và định vị đóng góp & \texttt{docs/contribution\_plan.md}, \texttt{docs/related\_work\_positioning.md} \\
