@@ -274,6 +274,36 @@ Qwen2.5-7B & 78.6 & 77.5 & $-1.1$ & 91.5\\
 \end{frame}
 
 %% ============================================================================
+\begin{frame}[shrink]{Đáp án suy ra chính xác tách được điều mà phép đo nhị phân không tách được}
+\small
+\textbf{So sánh.} Phép đo nhị phân kiểu adding mistakes (Lanham et al.) coi một can thiệp là có ảnh hưởng nếu đáp án cuối khác đáp án gốc. Phép đo của chúng tôi chỉ tính propagate khi đáp án bằng đáp án suy ra chính xác.\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.6cm}Q{1.6cm}Q{1.8cm}Q{1.8cm}@{}}
+\toprule
+\textbf{Chuỗi GSM8K, chỉ đổi kết quả (\%)} & \textbf{Đáp án đổi} & \textbf{Propagate chính xác} & \textbf{Đổi nhưng không là đáp án suy ra} & \textbf{Phần đổi là đáp án suy ra}\\
+\midrule
+Qwen2.5-1.5B, gốc & 89.0 & 66.7 & 22.3 & 74.9\\
+Qwen2.5-1.5B, có câu nhắc & 52.0 & 16.0 & 36.0 & 30.8\\
+Qwen3-1.7B, gốc & 88.8 & 71.2 & 17.6 & 80.2\\
+Qwen2.5-3B, gốc & 91.8 & 76.9 & 14.9 & 83.8\\
+Qwen3-4B, gốc & 88.6 & 76.3 & 12.3 & 86.1\\
+Qwen2.5-7B, gốc & 90.5 & 78.6 & 11.9 & 86.9\\
+Qwen2.5-3B, có câu nhắc & 46.7 & 36.5 & 10.2 & 78.2\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Phép đo nhị phân đánh giá cao việc lan truyền 12 đến 22 điểm ở nhóm gốc và đến 36 điểm khi có câu nhắc: một đáp án đổi vì lý do khác (sai số sau can thiệp, tính lại một phần) vẫn bị tính là được trung gian.
+  \item Khi có câu nhắc ở Qwen2.5-1.5B, 52\% đáp án đổi nhưng chỉ 31\% trong số đó là đáp án suy ra.
+  \item Phép đo graded kiểu LIFT (độ giảm log-xác suất) chưa được chạy; kết luận chỉ nêu cho phép đo nhị phân.
+\end{itemize}
+\ketluan{Đáp án suy ra chính xác phân biệt được mô hình mang can thiệp tới đáp án với mô hình chỉ bị nhiễu. Đây là thông tin mà các phép đo hiện có không cho.}
+\end{frame}
+
+%% ============================================================================
 \begin{frame}[shrink]{Kết luận, hạn chế và liên hệ với các kết quả trước}
 \small
 \textbf{Kết luận.}

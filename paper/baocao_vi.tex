@@ -2006,6 +2006,10 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7 \\
   mô hình vẫn lan truyền giá trị mới.
 \item Seed thứ hai (Round 46) lặp lại trên bốn mô hình đầu: tỷ lệ lan truyền lệch 0.4--2.5 điểm, câu nhắc tăng repair
   35--81 điểm. Qwen2.5-7B (một seed) cho cùng kết luận: lan truyền 78.6\%, repair 9.5\%, không chuyển sang tự tính lại.
+\item Phép đo nhị phân kiểu adding mistakes (đáp án đổi hay không) đánh giá cao việc lan truyền 12--22 điểm ở nhóm gốc và đến 36
+  điểm khi có câu nhắc (Qwen2.5-1.5B: 52\% đáp án đổi nhưng chỉ 16\% là đáp án suy ra), vì một đáp án đổi do lý do khác vẫn
+  bị tính là được trung gian; đáp án suy ra chính xác tách được hai trường hợp. (Phân tích sau khi có dữ liệu; phép đo graded
+  kiểu LIFT chưa chạy.)
 \item Phần other (12--22\%) gồm sai số tính toán sau can thiệp và đáp án không khớp cả đáp án suy ra lẫn đáp án gốc.
 \end{itemize}
 \end{cachdoc}
