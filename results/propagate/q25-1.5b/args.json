@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "outdir": "/kaggle/working/results/propagate_q25-1.5b",
+ "tasks": [
+  "cumsum",
+  "pointer",
+  "swap"
+ ],
+ "arms": [
+  "fs",
+  "sft"
+ ],
+ "n_train": 3000,
+ "n_eval": 60,
+ "bs": 16,
+ "lr": 0.0002,
+ "epochs": 2.0,
+ "mb": 8,
+ "accum": 2,
+ "seed": 0,
+ "device_map": null
+}
