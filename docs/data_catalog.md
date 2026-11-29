@@ -12,6 +12,7 @@ Sinh bởi `tools/build_data_catalog.py`. Mỗi thư mục trong `results/` ứn
 | `results/cuedistill/` | R36 | TN16 | distilling the recompute cue | 30 | 2976 | `args.json`, `clean_base.csv`, `clean_base_cue.csv`, `clean_dist_intact.csv`, `clean_dist_mix.csv`, `copy.csv` |
 | `results/cuedistill_cond/` | R37-R39 | TN17 | conditional trigger; natural wrong chains | 47 | 3111 | `args.json`, `clean_base.csv`, `clean_cond_mix.csv`, `copy.csv`, `info.json`, `summary.csv` |
 | `results/cuedistill_nat/` | R40 | TN20 | trigger trained on the model's own wrong chains | 28 | 2604 | `args.json`, `clean_base.csv`, `clean_nat_cond.csv`, `clean_nat_mix.csv`, `copy.csv`, `info.json` |
+| `results/cuedistill_s1/` | ? | ? |  | 14 | 1329 | `args.json`, `clean_base.csv`, `clean_base_cue.csv`, `clean_dist_mix.csv`, `copy.csv`, `info.json` |
 | `results/decoding/` | R5 | TN5 | decoding interventions (HGCD, CAD, calibration) | 39 | 3296 | `alpha_sweep_dev.csv`, `clutrr_decisions.csv`, `config.json`, `estimators.csv`, `musique_decisions.csv`, `summary.json` |
 | `results/egen/` | R10b | TN7 | chains on MuSiQue and 2WikiMultihopQA | 18 | 1482 | `analysis.csv`, `config.json`, `decisions.csv`, `summary.csv`, `summary.json`, `summary_from_kernel_log.csv` |
 | `results/hall/` | R13 | TN9, TN14 | abstention and context faithfulness (MuSiQue); 7B and 8B check | 52 | 8504 | `abstain_metrics.csv`, `analysis.csv`, `config.json`, `decisions.csv`, `summary.csv`, `summary.json` |
@@ -20,15 +21,16 @@ Sinh bởi `tools/build_data_catalog.py`. Mỗi thư mục trong `results/` ứn
 | `results/loadweight/` | R34 | TN19 | loss weighted by the load-bearing label | 8 | 1899 | `args.json`, `info.json`, `sft_eval.csv`, `sft_summary.csv` |
 | `results/mediation_n500/` | R4 | TN4 | exact mediation analysis on MuSiQue, n = 500 | 16 | 1328 | `config.json`, `musique_decisions.csv`, `summary.json` |
 | `results/pilot_cpu/` | pilot | - | pilot runs on CPU (early development) | 15 | 102 | `alpha_sweep_dev.csv`, `clutrr_decisions.csv`, `config.json`, `estimators.csv`, `musique_decisions.csv`, `summary.json` |
+| `results/propagate/` | R43 | - | propagation of do-interventions on the reasoning state | 6 | 678 | `args.json`, `info.json`, `propagate.csv` |
 | `results/reliance_v1/` | R1-R3 pilot | TN1 to TN3 | first estimator benchmark and copy test | 3 | 10 | `positions.csv` |
 | `results/reliance_v2/` | R1-R3 | TN1 to TN3 | estimator benchmark, volume-matched mask control, copy test (0.5B to 7B) | 45 | 4121 | `auc.csv`, `config.json`, `copy_wrong.csv`, `estimators.csv`, `positions_ci.csv`, `r1_triviality.csv` |
 | `results/ruleverify/` | R41 (first version) | - | step-wise arms INVALID (stop-string bug); greedy, sc5, sym_full valid | 12 | 861 | `args.json`, `info.json`, `ruleverify.csv` |
-| `results/ruleverify2/` | R41b | - | fixed step-wise verifier with a rule table | 6 | 431 | `args.json`, `info.json`, `ruleverify.csv` |
+| `results/ruleverify2/` | R41b | - | fixed step-wise verifier with a rule table | 12 | 862 | `args.json`, `info.json`, `ruleverify.csv` |
 | `results/scale/` | R18 | TN13 | copy rate of a wrong stated result, 0.5B to 32B | 34 | 342 | `analysis_scale.csv`, `args.json`, `copy.csv`, `info.json` |
 | `results/stride/` | R20-R31 | TN12 | hop capacity per written step (pointer, cumsum, swap), budgets | 136 | 1473 | `analysis_stride.csv`, `args.json`, `stride_eval.csv` |
 | `results/waitfix/` | R33 | TN15 | recheck cue after the chain (seed 0) | 18 | 916 | `args.json`, `info.json`, `wait.csv` |
 | `results/waitfix_s1/` | R42 | TN15 | recheck cue, second seed | 18 | 913 | `args.json`, `info.json`, `wait.csv` |
 
-Tổng: 1023 file, 100809 KB.
+Tổng: 1049 file, 103247 KB.
 
 Công cụ phân tích: `tools/analyze_*.py` (mỗi round một script), dựng hình: `tools/make_figs.py`, dựng notebook Kaggle: `tools/build_notebook.py`. Mã thí nghiệm: `hgcd/`. Mọi số liệu trong slide và báo cáo có thể tái lập từ các CSV ở đây.

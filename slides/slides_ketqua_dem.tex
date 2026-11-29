@@ -1,0 +1,274 @@
+%% ============================================================================
+%% Tổng hợp kết quả nghiên cứu tự động qua đêm (Round 41b, 42, 43).
+%% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
+%% Biên dịch: pdfLaTeX hoặc tectonic, chạy 2 lần.
+%% Nếu có beamerthemehust.sty cùng thư mục thì dùng theme HUST, nếu không dùng theme đơn giản.
+%% Thuật ngữ chuyên ngành giữ tiếng Anh (masking, intervention, ground truth, composition, ...).
+%% ============================================================================
+\documentclass[aspectratio=169,t,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,
+  boxleg/.style={legend image code/.code={\draw[##1,draw=none] (0cm,-0.07cm) rectangle (0.22cm,0.07cm);}},
+  every axis legend/.append style={/tikz/every even column/.append style={column sep=8pt}}}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{bar1}{HTML}{9CA3AF}
+\definecolor{bar2}{HTML}{4B5563}
+\definecolor{bar3}{HTML}{1F3A5F}
+
+\newif\ifhusttheme
+\IfFileExists{beamerthemehust.sty}{\hustthemetrue}{\hustthemefalse}
+\ifhusttheme
+  \usetheme{hust}
+\else
+  \usetheme{default}
+  \setbeamercolor{structure}{fg=ink}
+  \setbeamercolor{normal text}{fg=ink}
+  \setbeamercolor{frametitle}{fg=ink}
+  \setbeamercolor{title}{fg=ink}
+  \setbeamercolor{subtitle}{fg=mid}
+  \setbeamertemplate{itemize items}[circle]
+  \setbeamertemplate{enumerate items}[default]
+  \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+  \setbeamertemplate{frametitle}{%
+    \vspace{3mm}\hspace*{1mm}\usebeamerfont{frametitle}\insertframetitle\par
+    \vspace{1mm}{\color{light}\rule{\textwidth}{0.6pt}}\par\vspace{1mm}}
+  \setbeamertemplate{footline}{%
+    \hfill{\tiny\color{mid}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2mm}}
+  \setbeamertemplate{title page}{%
+    \vspace*{0.8cm}
+    {\LARGE\bfseries\inserttitle\par}
+    \vspace{0.3cm}
+    {\large\color{mid}\insertsubtitle\par}
+    \vspace{0.6cm}
+    {\small\insertauthor\par}
+    \vspace{0.4cm}
+    {\small\color{mid}\insertdate\par}}
+  \makeatletter\define@key{beamerframe}{Title}[true]{}\makeatother
+\fi
+\beamertemplatenavigationsymbolsempty
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+
+\newcommand{\ketluan}[1]{\par\vspace{5pt}\noindent{\color{light}\rule{\linewidth}{0.5pt}}\par\vspace{2pt}\noindent{\small\textbf{Kết luận.} #1}}
+\newcommand{\nguon}[1]{\par\vspace{2pt}{\tiny\color{mid}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ex}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\dn}{\mathrm{do}_{\text{naive}}}
+\newcommand{\dt}{\mathrm{do}_{\text{total}}}
+
+\title[Kết quả qua đêm]{Kết quả nghiên cứu qua đêm}
+\subtitle{Tri thức ngoài, độ lặp lại của kết quả chính và lan truyền can thiệp trên trạng thái suy luận}
+\author[Nguyễn Nam Hán]{Nguyễn Nam Hán}
+\date{Ngày 29 tháng 11 năm 2026}
+
+\begin{document}
+
+\begin{frame}[noframenumbering,Title]
+\titlepage
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Tóm tắt}
+\small
+\textbf{Ba nhóm kết quả mới.}
+\begin{itemize}
+  \item \textbf{Tri thức ngoài (Round 41).} Bảng luật composition dùng làm bộ kiểm tra từng bước không cải thiện kết quả ở cả bốn mô hình từ 1.5B đến 4B. Lý do: lỗi của mô hình chủ yếu là đọc sai fact từ truyện (63 đến 86\% lỗi), không phải lỗi composition. Bảng luật sai 10\% còn làm hại 5 đến 12.5 điểm.
+  \item \textbf{Độ lặp lại (Round 42).} Hai kết quả trung tâm của giai đoạn 6 lặp lại ở seed thứ hai: câu nhắc tính lại giảm chép số sai, và chưng cất đưa hành vi đó thành mặc định.
+  \item \textbf{Lan truyền can thiệp (Round 43).} Mô hình fine-tune trên chuỗi viết ra thực thi đúng chuỗi đó: can thiệp lên trạng thái được lan truyền tới đáp án trong 91 đến 100\% trường hợp, gần như không sửa lại.
+\end{itemize}
+\vspace{3pt}
+\textbf{Đang chạy.} Round 43 cho Qwen2.5-3B và Qwen3-4B; Round 44: can thiệp lên kết quả trung gian của chuỗi ngôn ngữ tự nhiên trên GSM8K với đáp án suy ra chính xác.
+\ketluan{Tri thức ngoài kiểu composition chưa đủ cho giả thuyết LLM cần thông tin ngoài để suy luận nhân quả: nút thắt đã chuyển từ composition sang đọc fact. Trên tác vụ có trạng thái rõ, chuỗi viết ra là chất trung gian nhân quả của mô hình đã fine-tune.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 41. Bảng luật làm bộ kiểm tra từng bước: thiết kế}
+\small
+\textbf{Câu hỏi.} Giả thuyết của giảng viên hướng dẫn: mô hình không tự kiểm tra được suy luận của chính nó, cần thông tin ngoài. Round 40 cho thấy mô hình tự tính lại chỉ sửa được 7 đến 14\% lỗi tự nhiên. Tri thức ngoài có sửa được nhiều hơn không?\par
+\textbf{Tri thức ngoài.} Bảng composition (ví dụ con trai của con trai là cháu nội) suy ra chỉ từ các truyện huấn luyện CLUTRR, bằng đếm tần suất với ngưỡng độ thuần 0.9 và suy luận ngược. Không dùng LLM, không dùng truyện kiểm thử.\par
+\textbf{Cách dùng.}
+\begin{itemize}
+  \item Mô hình fine-tune viết chuỗi từng hop; sau mỗi hop có dòng quan hệ chạy ($c_i$).
+  \item Bảng luật kiểm tra $c_i = \mathrm{table}(c_{i-1}, r_i)$. Nếu sai thì sinh lại tối đa 5 lần; nếu vẫn sai thì thay bằng giá trị của bảng luật.
+  \item So với tự đọc, self-consistency (5 chuỗi), và ghép các hop của chính mô hình bằng bảng luật sau khi viết xong (sym).
+  \item Ba chất lượng tri thức: bảng đầy đủ, bảng dựng từ 5\% dữ liệu, bảng bị hỏng 10\% luật.
+\end{itemize}
+\vspace{2pt}
+\textbf{Ngưỡng đăng ký trước.} Hơn tự đọc ít nhất 5 điểm và hơn self-consistency ít nhất 3 điểm; sửa đúng ít nhất 25\% câu mô hình làm sai; bảng chất lượng thấp tệ hơn bảng đầy đủ ít nhất 3 điểm. Bốn mô hình, truyện dài 5 đến 8 hop (độ dài chưa thấy khi huấn luyện).
+\nguon{Lần chạy đầu có lỗi trong code (điều kiện dừng sinh chữ khớp với phần cuối của prompt, cắt mọi bước sau bước đầu); đã phát hiện, sửa và chạy lại; các số dưới đây là của bản sửa.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 41. Kết quả: kiểm tra bằng bảng luật không cải thiện}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.2cm}Q{1.4cm}Q{1.4cm}Q{1.4cm}Q{1.4cm}Q{1.4cm}@{}}
+\toprule
+\textbf{Độ đúng truyện dài (\%)} & \textbf{Tự đọc} & \textbf{Sau khi viết (sym)} & \textbf{Kiểm tra từng bước} & \textbf{Sửa đúng (\%)} & \textbf{Bảng hỏng 10\%}\\
+\midrule
+Qwen2.5-1.5B & 38.0 & 36.5 & 35.5 & 5.6 & 30.0\\
+Qwen3-1.7B & 44.0 & 51.0 & 45.0 & 10.7 & 34.5\\
+Qwen2.5-3B & 49.0 & 51.0 & 47.0 & 2.9 & 44.0\\
+Qwen3-4B & 64.0 & 65.0 & 61.5 & 2.8 & 51.5\\
+\bottomrule
+\end{tabularx}
+\nguon{Một seed; 200 truyện dài. Sửa đúng: tỷ lệ truyện mô hình tự đọc sai nhưng đúng sau kiểm tra. Khoảng tin cậy 95\% của chênh lệch kiểm tra từng bước so với tự đọc đều chứa 0, riêng bảng hỏng thấp hơn có ý nghĩa (từ $-5.0$ đến $-12.5$ điểm).}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Cả ba ngưỡng đăng ký trước đều không đạt ở bước kiểm tra từng bước: hơn tự đọc tối đa $+1.0$ điểm, sửa đúng 2.8 đến 10.7\% (ngưỡng 25\%).
+  \item Chỉ việc ghép các hop của chính mô hình bằng bảng luật sau khi viết xong có ích ở mô hình nhỏ: $+7.0$ [$+2.0$, $+12.0$] ở Qwen3-1.7B.
+  \item Bảng bị hỏng 10\% làm phá 22 đến 38\% đáp án đúng; bảng thiếu luật (5\% dữ liệu) không hại.
+\end{itemize}
+\ketluan{Tri thức ngoài không chính xác còn tệ hơn không dùng. Ở các mô hình này, bảng luật chính xác cũng không có gì để sửa.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 41. Vì sao: lỗi chuyển từ composition sang đọc fact}
+\small
+\textbf{Phân loại lỗi của chuỗi tự viết (truyện dài).} Lỗi composition: một dòng quan hệ chạy mâu thuẫn với bảng luật. Lỗi hop: một hop viết ra không phải hop gốc.\par
+\vspace{4pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}YQ{1.2cm}Q{1.2cm}Q{1.3cm}@{}}
+\toprule
+ & \textbf{Số lỗi} & \textbf{Lỗi composition} & \textbf{Lỗi hop}\\
+\midrule
+Qwen2.5-1.5B & 124 & 28 & 95\\
+Qwen3-1.7B & 112 & 34 & 71\\
+Qwen2.5-3B & 102 & 18 & 80\\
+Qwen3-4B & 72 & 6 & 62\\
+\bottomrule
+\end{tabularx}
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=9pt, ymin=0, ymax=100,
+  symbolic x coords={1.5B,Q3-1.7B,3B,Q3-4B}, xtick=data, x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={Phần trăm lỗi}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(1.5B,23)(Q3-1.7B,30)(3B,18)(Q3-4B,8)};
+\addplot[fill=bar3,draw=none] coordinates {(1.5B,77)(Q3-1.7B,63)(3B,78)(Q3-4B,86)};
+\legend{Composition,Hop}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\begin{itemize}
+  \item Phần lỗi hop chiếm đa số ở mọi mô hình và tăng khi mô hình lớn hơn (86\% ở Qwen3-4B).
+  \item Một bảng composition chỉ chạm tới phần lỗi composition, tối đa 8 đến 30\% lỗi.
+\end{itemize}
+\ketluan{Nút thắt của chuỗi có cấu trúc đã chuyển từ composition sang đọc đúng fact từ truyện. Bộ kiểm tra phải nhìn thấy fact của truyện, không chỉ các luật.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 42. Hai kết quả trung tâm lặp lại ở seed thứ hai}
+\small
+\textbf{Kiểm tra lại.} Seed thứ hai (câu hỏi, số sai chèn vào và mẫu huấn luyện khác) cho câu nhắc tính lại (TN15) và chưng cất (TN16).\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{2.4cm}Q{2.4cm}Q{2.4cm}Q{2.4cm}@{}}
+\toprule
+\textbf{Tỷ lệ chép số sai (\%)} & \textbf{Đọc ngay, seed 0} & \textbf{Đọc ngay, seed 1} & \textbf{Recompute, seed 0} & \textbf{Recompute, seed 1}\\
+\midrule
+Qwen2.5-3B & 92.0 & 91.5 & 8.0 & 8.5\\
+Qwen2.5-7B & 84.7 & 80.0 & 10.7 & 12.0\\
+Qwen3-1.7B & 100.0 & 99.0 & 32.0 & 36.4\\
+Qwen3-4B & 88.4 & 90.4 & 48.7 & 39.9\\
+\bottomrule
+\end{tabularx}
+\nguon{Tất cả mô hình trong hai seed khớp nhau trong khoảng 5 điểm; câu trung tính (neutral) không đổi quá 4 điểm.}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Chưng cất cụm nhắc: tỷ lệ chép giảm 91 điểm (Qwen2.5-3B, 93.0 xuống 2.0) và 89 điểm (Qwen3-1.7B, 100 xuống 11.0); thay đổi độ đúng bài sạch khác seed 0 tối đa 2.4 điểm (ngưỡng 4 điểm).
+  \item Bất thường của Qwen2.5-3B với cụm wait (vẫn chép 50.3\%, seed 0: 54.0\%) lặp lại: đây là đặc tính của mô hình và cách diễn đạt, không phải nhiễu.
+\end{itemize}
+\ketluan{Việc chép số sai là hành vi mặc định, và có thể đổi bằng câu nhắc hoặc tự chưng cất. Kết quả đứng vững ở hai seed.}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 43. Mô hình có lan truyền can thiệp lên trạng thái suy luận không}
+\small
+\textbf{Ý tưởng.} Chuỗi suy luận là mô hình nhân quả của phép tính nếu mỗi trạng thái viết ra là hàm của trạng thái trước. Khi can thiệp $\mathrm{do}(\text{trạng thái}_i = v')$, đáp án suy ra chính xác được tính sẵn, nên phân biệt được ba hành vi:
+\begin{itemize}
+  \item \textbf{propagate:} đáp án bằng đáp án suy ra (chuỗi là phép tính thật).
+  \item \textbf{repair:} đáp án trở về giá trị gốc (mô hình bỏ qua trạng thái viết ra và tính lại).
+  \item \textbf{other:} hỗn hợp hoặc sai ngẫu nhiên.
+\end{itemize}
+Các công trình hiện có (Lanham et al., Project Ariadne, LIFT) chỉ đo đáp án thay đổi bao nhiêu, chưa so với đáp án suy ra chính xác.\par
+\vspace{3pt}
+\textbf{Thiết kế.} Ba tác vụ có trạng thái chính xác: cộng dồn, đi theo con trỏ trên 24 nút, hoán vị 5 chữ số. Chuỗi dạng \ex{a , b , c} rồi \ex{Answer: x}. Can thiệp ở đầu, giữa, cuối chuỗi (độ sâu 6, 8, 12); mô hình viết tiếp tự do. Hai nhóm: fine-tune (LoRA trên chuỗi) và chỉ nhắc ba ví dụ. Một đối chứng giữ nguyên tiền tố.\par
+\vspace{3pt}
+\textbf{Ngưỡng đăng ký trước.} Mô hình fine-tune lan truyền ít nhất 80\% (cộng dồn và con trỏ, ít nhất 3 trong 4 mô hình); nhóm chỉ nhắc ví dụ kém ít nhất 20 điểm; giả thuyết thăm dò: can thiệp ở cuối chuỗi lan truyền nhiều hơn ở đầu ít nhất 15 điểm.
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Round 43. Kết quả: mô hình fine-tune thực thi chuỗi viết ra}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.5cm}Q{1.5cm}Q{1.5cm}Q{1.5cm}Q{1.5cm}Q{1.5cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Qwen2.5-1.5B (fine-tune)}} & \multicolumn{3}{c}{\textbf{Qwen3-1.7B (fine-tune)}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Tỷ lệ propagate (\%)} & \textbf{Đầu} & \textbf{Giữa} & \textbf{Cuối} & \textbf{Đầu} & \textbf{Giữa} & \textbf{Cuối}\\
+\midrule
+Cộng dồn & 100 & 99.4 & 100 & 90.6 & 100 & 100\\
+Con trỏ & 98.9 & \textbf{75.0} & 99.4 & 99.4 & \textbf{75.6} & 99.4\\
+Hoán vị & 100 & 100 & 100 & 100 & 100 & 100\\
+\bottomrule
+\end{tabularx}
+\nguon{60 mục mỗi ô, ba độ sâu, một seed. Độ đúng của phần viết tiếp khi giữ nguyên tiền tố: 100\% trên cả ba tác vụ. Tỷ lệ repair (đáp án trở về giá trị gốc): từ 0 đến 4.4\% mọi ô.}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Mô hình fine-tune lan truyền can thiệp tới đáp án trong 91 đến 100\% trường hợp và gần như không sửa lại. Chuỗi viết ra thật sự là chất trung gian nhân quả cho mô hình này.
+  \item Ngoại lệ: ở giữa chuỗi của bài toán con trỏ, 21 đến 22\% trường hợp thuộc nhóm khác; trong đó khoảng 2 phần 3 mô hình trả lời bằng chính giá trị bị can thiệp, như thể chuỗi đã kết thúc.
+  \item Mô hình chỉ được nhắc ví dụ phần lớn không làm được tác vụ (độ đúng 0.7 đến 55\%), nên so sánh với nhóm này đo khả năng thực hiện chứ không phải khác biệt cơ chế.
+\end{itemize}
+\ketluan{Ở tác vụ có trạng thái rõ, việc chép giá trị đã viết là thực thi trung thực, khác với việc chép số sai ở cuối chuỗi ngôn ngữ tự nhiên (Round 33). Ngưỡng đăng ký trước đạt ở hai mô hình đã có; giả thuyết về vị trí không đạt (tỷ lệ cao ở cả đầu và cuối).}
+\end{frame}
+
+%% ============================================================================
+\begin{frame}[shrink]{Tổng hợp, hạn chế và bước tiếp theo}
+\small
+\textbf{Tổng hợp.}
+\begin{itemize}
+  \item Giả thuyết của giảng viên hướng dẫn, phát biểu lại: mô hình không tự kiểm tra được suy luận của chính nó. Ủng hộ: tính lại chỉ sửa 7 đến 14\% lỗi tự nhiên (Round 40); bảng luật ngoài không sửa được vì lỗi nằm ở đọc fact (Round 41).
+  \item Chưa ủng hộ toàn phần: fine-tuning dạy được composition (TN7); mô hình fine-tune thực thi trung thực chuỗi viết ra (Round 43).
+  \item Cái giá của tri thức ngoài: bảng luật sai 10\% làm hại 5 đến 12.5 điểm, nên chất lượng tri thức là điều kiện, không phải chi tiết.
+\end{itemize}
+\vspace{3pt}
+\textbf{Hạn chế.}
+\begin{itemize}
+  \item Một seed ở Round 41 và 43; bảng luật chỉ dùng được ở miền có tập quan hệ đóng (CLUTRR).
+  \item Round 43 dùng tác vụ tổng hợp, trạng thái rõ; kết quả chưa nói về ngôn ngữ tự nhiên (Round 44 kiểm tra trên GSM8K).
+  \item Round 43 chưa có Qwen2.5-3B và Qwen3-4B.
+\end{itemize}
+\vspace{3pt}
+\textbf{Đang chạy và bước tiếp theo.}
+\begin{itemize}
+  \item Round 44: can thiệp lên kết quả trung gian của chuỗi GSM8K, đáp án suy ra chính xác từ chương trình phương trình; so mô hình gốc, gốc kèm câu nhắc, và fine-tune.
+  \item Bộ kiểm tra nhìn thấy fact của truyện (không chỉ luật) cho CLUTRR, vì lỗi hop chiếm đa số.
+  \item Cập nhật slide và báo cáo chính với các round 41b đến 44.
+\end{itemize}
+\end{frame}
+
+\end{document}
