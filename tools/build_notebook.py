@@ -852,6 +852,11 @@ NOTEBOOKS = {
     "g": {"0,1": [("q25-7b", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--arms", "base", "base_cue")),
                   ("q25-7b_op", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--mode", "operand", "--arms", "base", "base_cue"))]},
 }""",
+    # round 47 (see REVIEW.md, pre-registered): the GSM8K propagation in two other model families
+    "R47_family": """{
+    "f": {"0": [("smollm2-1.7b", "HuggingFaceTB/SmolLM2-1.7B-Instruct", "gsmprop", ("--bs", "8", "--n_pool", "900", "--arms", "base", "base_cue"))],
+          "1": [("phi35-mini", "microsoft/Phi-3.5-mini-instruct", "gsmprop", ("--bs", "6", "--n_pool", "700", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 
