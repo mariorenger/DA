@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -74,6 +74,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("ruleverify") else
                [sys.executable, "-m", "hgcd.propagate", "--model", model, "--outdir", out, *extra]
                if preset.startswith("propagate") else
+               [sys.executable, "-m", "hgcd.gsmprop", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("gsmprop") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -820,6 +822,15 @@ NOTEBOOKS = {
     "R41b_rule_b": """{
     "r": {"0": [("q25-3b", "Qwen/Qwen2.5-3B-Instruct", "ruleverify", ("--n_train", "2000", "--bs", "6"))],
           "1": [("q3-4b", "Qwen/Qwen3-4B", "ruleverify", ("--n_train", "2000", "--bs", "6"))]},
+}""",
+    # round 44 (see REVIEW.md, pre-registered): propagation of do-interventions on GSM8K chains, exact implied answers
+    "R44_gsmprop_a": """{
+    "g": {"0": [("q25-1.5b", "Qwen/Qwen2.5-1.5B-Instruct", "gsmprop", ("--bs", "8"))],
+          "1": [("q3-1.7b", "Qwen/Qwen3-1.7B", "gsmprop", ("--bs", "8"))]},
+}""",
+    "R44_gsmprop_b": """{
+    "g": {"0": [("q25-3b", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6"))],
+          "1": [("q3-4b", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--mb", "2", "--accum", "8"))]},
 }""",
 }
 
