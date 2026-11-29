@@ -51,3 +51,21 @@ Còn lại và có thể làm trục mới của bài: (a) ước lượng sức
 
 ## 12. Hình cuối của bài (15/11/2026): bài đo lường và phương pháp, không phải bài "hiện tượng mới"
 Sau Round 31 và 32: (1) biên của bước nhảy được giải dịch lên theo mỗi lần tăng 3× ngân sách (Qwen3-1.7B bước 8: 0.31 → 0.64 → 0.99; Qwen2.5-1.5B bước 6: 0.495 → 0.987), nên "sức chứa" qua SFT không xác định được ở ngân sách tiếp cận được; (2) trái lại mức giảm độ đúng của chuỗi GSM8K bị cắt không thu hẹp khi tăng 3× dữ liệu (random40: −24.0 và −33.4 so với −22.6 và −39.4), nên kết quả cắt chuỗi đứng vững; (3) các kết quả không dựa vào SFT (copy test, kiểm chứng điểm bước, bias PNS) không bị ảnh hưởng. Bản tóm tắt nháp bằng tiếng Anh ở `docs/paper1_abstract_draft.md`. Thiếu: mô hình frontier cho copy test (cần ngân sách API), một seed thứ hai cho Round 32, và đọc kỹ lại phần liên quan của BAPO/Lee để trích dẫn. Đã đến lúc viết bản thảo.
+
+## 13. Cập nhật 29/11/2026: trục mới của bài sau các round 33 đến 45
+Các round 33 đến 45 đổi trọng tâm so với các mục 2 đến 12 (bài cắt chuỗi và sức chứa). Trục mới, chắc hơn và liên quan trực tiếp đến câu hỏi nhân quả của luận văn:
+
+**Tên làm việc.** *Faithful execution without verification: language models carry interventions on their own reasoning state to the answer, and do not check them unless cued.*
+
+**Phát biểu chính (mỗi ý có round và ngưỡng đăng ký trước).**
+1. **Chép số sai là hành vi mặc định khi đọc đáp án ngay sau chuỗi, không phải bất lực** (Round 33, hai seed): một câu nhắc tính lại hạ tỷ lệ chép từ 80–100% xuống 8–36%; câu trung tính không đổi (−3 đến −7 điểm). Chưng cất tự động (Round 36, hai seed) đưa hành vi thành mặc định, chi phí tùy mô hình.
+2. **Chuỗi viết ra là chất trung gian nhân quả** (Round 43, 44, 45): can thiệp do(trạng thái = v') với đáp án suy ra chính xác. Mô hình fine-tune lan truyền 91–100% trên ba tác vụ tổng hợp; mô hình gốc lan truyền 67–79% trên chuỗi GSM8K và sửa lại chỉ 6–11%; kết quả như nhau khi phương trình bên cạnh sai hay đúng (Round 45), và fine-tune trên chuỗi của chính mô hình không đổi (Round 44). Một câu nhắc đổi hành vi sang tính lại (repair 48–97%).
+3. **Mô hình không tự kiểm tra lỗi của chính nó** (Round 37–40): cơ chế kích hoạt học được chọn lọc với lỗi chèn ở hai mô hình Qwen3 (99.5 so với 0%), không nhận ra lỗi tự nhiên (2–3%); tính lại chỉ sửa 7–14% chuỗi sai tự nhiên.
+4. **Tri thức ngoài kiểu composition không sửa được lỗi** (Round 41b): lỗi chuyển sang đọc sai fact (63–86% lỗi), bảng luật sai 10% làm hại 5–12.5 điểm.
+5. **Các phép đo bước trong literature không đáng tin khi đối chiếu ground truth** (Round 14–19, giữ từ bản cũ): LOO 0.66–0.81, entropy dưới 0.5; cắt chuỗi theo điểm mất độ đúng.
+
+**Điểm mới so với literature.** (a) Đáp án suy ra chính xác từ do-intervention, tách lan truyền với sửa lại (Lanham, Project Ariadne, LIFT chỉ đo mức đáp án dịch chuyển); (b) hai phát biểu cùng một cơ chế: chép số sai và lan truyền can thiệp là thực thi trung thực, thiếu bước kiểm tra, và câu nhắc kích hoạt nó; (c) kiểm chứng ngược bằng ground truth các phép đo bước và tri thức ngoài.
+
+**Giới hạn cần ghi.** Một seed ở Round 41b, 43, 44, 45; chỉ chuỗi có phương trình (khoảng một nửa); mô hình đến 4B cho Round 44 và 45 (7B ở Round 33); tác vụ tổng hợp ở Round 43; toán hạng bị đổi là toán hạng đầu; chưa có mô hình frontier.
+
+**Còn thiếu trước khi viết bản thảo.** (1) Seed thứ hai cho Round 44, 45; (2) Round 44 ở 7B và 14B (4-bit); (3) một tác vụ ngôn ngữ tự nhiên thứ hai ngoài GSM8K có phương trình (ví dụ MATH rút gọn hoặc bài toán đổi đơn vị); (4) so sánh trực tiếp với một phép đo graded (LIFT hoặc adding mistakes) trên cùng dữ liệu để cho thấy cái mà đáp án suy ra chính xác tách được; (5) frontier qua API (cần ngân sách).
