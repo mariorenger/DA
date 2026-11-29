@@ -33,6 +33,7 @@ MAP = {
     "propagate": ("R43", "TN22", "propagation of do-interventions on the reasoning state (synthetic tasks)"),
     "gsmprop": ("R44", "TN23", "propagation of do-interventions on GSM8K chains, result-only (exact implied answers)"),
     "gsmprop_s1": ("R46", "TN23", "second seed of the GSM8K propagation (result-only)"),
+    "gsmprop_family": ("R47", "TN23", "GSM8K propagation in other model families (SmolLM2, Phi-3.5-mini)"),
     "gsmprop_operand": ("R45", "TN24", "consistent interventions (operand and result changed together)"),
     "kaggle_main": ("early", "-", "first Kaggle outputs"),
 }

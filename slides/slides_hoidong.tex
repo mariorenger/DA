@@ -1538,12 +1538,14 @@ Qwen3-1.7B & 71.2 & 11.2 & 8.3 & 83.7 & 70.1\\
 Qwen2.5-3B & 76.9 & 8.2 & 36.5 & 53.3 & 75.1\\
 Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8\\
 Qwen2.5-7B & 78.6 & 9.5 & 15.5 & 79.2 & --\\
+Phi-3.5-mini & 77.5 & 6.8 & 19.3 & 72.4 & --\\
+SmolLM2-1.7B & 61.8 & 4.5 & 22.0 & 39.7 & --\\
 \bottomrule
 \end{tabularx}
 \nguon{Đơn vị \%, pooled trên ba vị trí; một seed. Propagate của nhóm gốc ở đầu và cuối chuỗi: 59.6 và 83.7 (1.5B), 60.8 và 83.3 (Qwen3-1.7B), 68.5 và 88.5 (3B), 68.8 và 85.5 (Qwen3-4B).}
 \small
 \begin{itemize}
-  \item Seed thứ hai (Round 46) lặp lại: tỷ lệ lan truyền lệch 0.4 đến 2.5 điểm; Qwen2.5-7B (một seed, hàng cuối bảng) cho cùng kết luận, không chuyển sang tự tính lại.
+  \item Seed thứ hai (Round 46) lặp lại: tỷ lệ lan truyền lệch 0.4 đến 2.5 điểm; Qwen2.5-7B và hai họ mô hình khác (Phi-3.5-mini, SmolLM2-1.7B; một seed, các hàng cuối bảng) cho cùng kết luận, không chuyển sang tự tính lại; SmolLM2 sát ngưỡng thông tin (độ đúng tiền tố 79.9\%).
   \item Cả bốn ngưỡng đăng ký trước đạt ở bốn mô hình: gốc lan truyền ít nhất 50\% và sửa lại nhiều nhất 30\%; câu nhắc tăng repair ít nhất 30 điểm (37 đến 80 điểm); fine-tune trong 15 điểm (tối đa 1.8 điểm); đầu chuỗi lan truyền ít hơn cuối ít nhất 10 điểm.
   \item Mô hình tin kết quả viết ra hơn phép tính bên cạnh (bước bị can thiệp chứa phương trình hai vế không khớp).
 \end{itemize}

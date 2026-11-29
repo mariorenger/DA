@@ -1979,6 +1979,8 @@ Qwen3-1.7B & 71.2 & 11.2 & 8.3 & 83.7 & 70.1 \\
 Qwen2.5-3B & 76.9 & 8.2 & 36.5 & 53.3 & 75.1 \\
 Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8 \\
 Qwen2.5-7B & 78.6 & 9.5 & 15.5 & 79.2 & -- \\
+Phi-3.5-mini & 77.5 & 6.8 & 19.3 & 72.4 & -- \\
+SmolLM2-1.7B & 61.8 & 4.5 & 22.0 & 39.7 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2005,7 +2007,9 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7 \\
 \item Mô hình tin kết quả viết ra hơn phép tính bên cạnh: bước bị can thiệp chứa phương trình hai vế không khớp, vậy mà
   mô hình vẫn lan truyền giá trị mới.
 \item Seed thứ hai (Round 46) lặp lại trên bốn mô hình đầu: tỷ lệ lan truyền lệch 0.4--2.5 điểm, câu nhắc tăng repair
-  35--81 điểm. Qwen2.5-7B (một seed) cho cùng kết luận: lan truyền 78.6\%, repair 9.5\%, không chuyển sang tự tính lại.
+  35--81 điểm. Qwen2.5-7B (một seed) cho cùng kết luận: lan truyền 78.6\%, repair 9.5\%, không chuyển sang tự tính lại. Hai họ mô hình khác
+  cũng vậy (Round 47): Phi-3.5-mini lan truyền 77.5\%, repair 6.8\%, câu nhắc tăng repair 65.6 điểm; SmolLM2-1.7B lan truyền
+  61.8\%, repair 4.5\%, câu nhắc tăng repair 35.2 điểm (độ đúng khi giữ nguyên tiền tố 79.9\%, sát ngưỡng thông tin 80\%).
 \item Phép đo nhị phân kiểu adding mistakes (đáp án đổi hay không) đánh giá cao việc lan truyền 12--22 điểm ở nhóm gốc và đến 36
   điểm khi có câu nhắc (Qwen2.5-1.5B: 52\% đáp án đổi nhưng chỉ 16\% là đáp án suy ra), vì một đáp án đổi do lý do khác vẫn
   bị tính là được trung gian; đáp án suy ra chính xác tách được hai trường hợp. (Phân tích sau khi có dữ liệu; phép đo graded

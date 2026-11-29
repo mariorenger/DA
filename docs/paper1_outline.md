@@ -70,4 +70,6 @@ Các round 33 đến 45 đổi trọng tâm so với các mục 2 đến 12 (bà
 
 **Đã xong từ 29/11 (Round 46):** seed thứ hai cho Round 44 trên bốn mô hình nhỏ (lệch 0.4 đến 2.5 điểm) và Qwen2.5-7B (lan truyền 78.6%, repair 9.5%; không chuyển sang tự tính lại).
 
-**Còn thiếu trước khi viết bản thảo.** (1) Seed thứ hai cho Round 45 và cho 7B; (2) Round 44 ở 14B (4-bit); (3) một tác vụ ngôn ngữ tự nhiên thứ hai ngoài GSM8K có phương trình (ví dụ MATH rút gọn hoặc bài toán đổi đơn vị); (4) so sánh với phép đo graded kiểu LIFT (log-xác suất) trên cùng dữ liệu; phiên bản nhị phân kiểu adding mistakes đã có (phân tích sau, REVIEW.md): đánh giá cao việc lan truyền 12–22 điểm ở nhóm gốc và đến 36 điểm khi có câu nhắc; (5) frontier qua API (cần ngân sách).
+Round 47: hai họ mô hình khác (Phi-3.5-mini lan truyền 77.5%, repair 6.8%; SmolLM2-1.7B 61.8% và 4.5%, sát ngưỡng thông tin), nên kết quả không chỉ ở họ Qwen.
+
+**Còn thiếu trước khi viết bản thảo.** (1) Seed thứ hai cho Round 45 và cho 7B và hai họ mới; (2) Round 44 ở 14B (4-bit); (3) một tác vụ ngôn ngữ tự nhiên thứ hai ngoài GSM8K có phương trình (ví dụ MATH rút gọn hoặc bài toán đổi đơn vị); (4) so sánh với phép đo graded kiểu LIFT (log-xác suất) trên cùng dữ liệu; phiên bản nhị phân kiểu adding mistakes đã có (phân tích sau, REVIEW.md): đánh giá cao việc lan truyền 12–22 điểm ở nhóm gốc và đến 36 điểm khi có câu nhắc; (5) frontier qua API (cần ngân sách).
