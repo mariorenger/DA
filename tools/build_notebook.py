@@ -841,6 +841,17 @@ NOTEBOOKS = {
     "g": {"0": [("q25-3b_op", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6", "--mode", "operand", "--arms", "base", "base_cue"))],
           "1": [("q3-4b_op", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--mode", "operand", "--arms", "base", "base_cue"))]},
 }""",
+    # round 46 (see REVIEW.md, pre-registered): second seed for the GSM8K propagation (Round 44) and the 7B model
+    "R46_gsmseed": """{
+    "g": {"0": [("q25-1.5b_s1", "Qwen/Qwen2.5-1.5B-Instruct", "gsmprop", ("--bs", "8", "--seed", "1", "--arms", "base", "base_cue")),
+                ("q25-3b_s1", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6", "--seed", "1", "--arms", "base", "base_cue"))],
+          "1": [("q3-1.7b_s1", "Qwen/Qwen3-1.7B", "gsmprop", ("--bs", "8", "--seed", "1", "--arms", "base", "base_cue")),
+                ("q3-4b_s1", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--seed", "1", "--arms", "base", "base_cue"))]},
+}""",
+    "R46_gsm7b": """{
+    "g": {"0,1": [("q25-7b", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--arms", "base", "base_cue")),
+                  ("q25-7b_op", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--mode", "operand", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 
