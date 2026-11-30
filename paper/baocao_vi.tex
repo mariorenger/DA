@@ -1979,6 +1979,7 @@ Qwen3-1.7B & 71.2 & 11.2 & 8.3 & 83.7 & 70.1 \\
 Qwen2.5-3B & 76.9 & 8.2 & 36.5 & 53.3 & 75.1 \\
 Qwen3-4B & 76.3 & 11.4 & 5.5 & 91.3 & 75.8 \\
 Qwen2.5-7B & 78.6 & 9.5 & 15.5 & 79.2 & -- \\
+Qwen2.5-14B (4-bit) & 68.8 & 19.4 & 8.5 & 88.5 & -- \\
 Phi-3.5-mini & 77.5 & 6.8 & 19.3 & 72.4 & -- \\
 SmolLM2-1.7B & 61.8 & 4.5 & 22.0 & 39.7 & -- \\
 \bottomrule
@@ -2010,6 +2011,8 @@ Qwen3-4B & 68.8 & 73.8 & 85.5 & 16.7 \\
   35--81 điểm. Qwen2.5-7B (một seed) cho cùng kết luận: lan truyền 78.6\%, repair 9.5\%, không chuyển sang tự tính lại. Hai họ mô hình khác
   cũng vậy (Round 47): Phi-3.5-mini lan truyền 77.5\%, repair 6.8\%, câu nhắc tăng repair 65.6 điểm; SmolLM2-1.7B lan truyền
   61.8\%, repair 4.5\%, câu nhắc tăng repair 35.2 điểm (độ đúng khi giữ nguyên tiền tố 79.9\%, sát ngưỡng thông tin 80\%).
+\item Qwen2.5-14B bản 4-bit (Round 48, một seed): lan truyền 68.8\%, repair 19.4\%, câu nhắc tăng repair 69.1 điểm. Không chuyển
+  sang tự tính lại làm mặc định, nhưng tỷ lệ repair là lớn nhất trong chuỗi và chưa tách được khỏi lượng tử hóa 4-bit.
 \item Phép đo nhị phân kiểu adding mistakes (đáp án đổi hay không) đánh giá cao việc lan truyền 12--22 điểm ở nhóm gốc và đến 36
   điểm khi có câu nhắc (Qwen2.5-1.5B: 52\% đáp án đổi nhưng chỉ 16\% là đáp án suy ra), vì một đáp án đổi do lý do khác vẫn
   bị tính là được trung gian; đáp án suy ra chính xác tách được hai trường hợp. (Phân tích sau khi có dữ liệu; phép đo graded
@@ -2052,6 +2055,8 @@ Qwen2.5-7B & 78.6 & 77.5 & 9.9 & 4.5 & 91.5 \\
 \item Giả thuyết không đạt: tỷ lệ lan truyền khi giữ phương trình đúng chênh lệch $-4.2$ đến $+2.8$ điểm so với chỉ đổi
   kết quả (cần $+5$), khoảng tin cậy chồng nhau ở mọi mô hình.
 \item Câu nhắc tăng sửa lại 41--88 điểm (ngưỡng 30 điểm), cao hơn ở can thiệp chỉ đổi kết quả ở ba trong bốn mô hình.
+\item Seed thứ hai (Round 49) lặp lại: lan truyền lệch seed đầu 0.9--1.8 điểm và lệch kiểu chỉ đổi kết quả 0.7--2.4 điểm; câu nhắc
+  tăng repair 44--87 điểm.
 \end{itemize}
 \end{cachdoc}
 
