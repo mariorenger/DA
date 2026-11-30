@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -80,6 +80,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("probedetect") else
                [sys.executable, "-m", "hgcd.vote", "--model", model, "--outdir", out, *extra]
                if preset.startswith("vote") else
+               [sys.executable, "-m", "hgcd.cladder", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("cladder") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -910,6 +912,10 @@ NOTEBOOKS = {
     "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "vote", ("--bs", "2", "--fbs", "1", "--device_map", "auto", "--load_in_4bit",
                    "--n_train_q", "200", "--per_type", "84", "--N", "4"))]},
 }""",
+    # round 54 (see REVIEW.md, pre-registered): the LLM translates, a general causal engine reasons (CLadder)
+    "R54_cladder_a": """{
+    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "cladder", ("--bs", "4", "--device_map", "auto", "--n_eval", "300"))]},
+}""",
 }
 
 
@@ -923,6 +929,7 @@ def build_one(name, phases):
     cells = [nbf.v4.new_markdown_cell(INTRO),
              nbf.v4.new_code_cell("!pip -q uninstall -y torchao 2>/dev/null | tail -1\n"
                                   "!pip -q install -U \"transformers>=4.44\" accelerate scikit-learn peft bitsandbytes 2>/dev/null | tail -1\n"
+                                  "!pip -q install y0==0.2.11 2>/dev/null | tail -1\n"
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]
