@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -78,6 +78,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("gsmprop") else
                [sys.executable, "-m", "hgcd.probedetect", "--model", model, "--outdir", out, *extra]
                if preset.startswith("probedetect") else
+               [sys.executable, "-m", "hgcd.vote", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("vote") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -898,6 +900,15 @@ NOTEBOOKS = {
     "R52_probe_c": """{
     "g": {"0,1": [("nemo-12b", "mistralai/Mistral-Nemo-Instruct-2407", "probedetect",
                    ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--n_train_q", "400", "--max_hours", "9"))]},
+}""",
+    # round 53 (see REVIEW.md, pre-registered): confidence- and probe-weighted voting over sampled chains
+    "R53_vote_a": """{
+    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "vote", ("--bs", "4", "--fbs", "2", "--device_map", "auto",
+                   "--n_train_q", "300", "--per_type", "134", "--N", "4"))]},
+}""",
+    "R53_vote_b": """{
+    "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "vote", ("--bs", "2", "--fbs", "1", "--device_map", "auto", "--load_in_4bit",
+                   "--n_train_q", "200", "--per_type", "84", "--N", "4"))]},
 }""",
 }
 

@@ -48,7 +48,7 @@ def _log(msg: str):
 # ----------------------------------------------------------------------------- features
 
 @torch.no_grad()
-def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optional[List[str]] = None):
+def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optional[List[str]] = None, lens: bool = True):
     """Hidden state of the last token at the given layers (n, len(layers), d) float16, and the surprisal of the last step:
     teacher-forced [mean, min, sum] log-probability of its tokens (n, 3), from the same forward pass."""
     tok = lm.tok
@@ -83,7 +83,7 @@ def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optiona
                 # logit lens: the next-token distribution read from each layer; mean log-prob of the written tokens and
                 # top-1 agreement with the final layer (no training, no labels)
                 ls = np.zeros((len(layers), 2))
-                if norm is not None and head is not None:
+                if lens and norm is not None and head is not None:
                     top = lg.argmax(-1)
                     for k, l in enumerate(layers):
                         if l == 0:
