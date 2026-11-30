@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -76,6 +76,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("propagate") else
                [sys.executable, "-m", "hgcd.gsmprop", "--model", model, "--outdir", out, *extra]
                if preset.startswith("gsmprop") else
+               [sys.executable, "-m", "hgcd.probedetect", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("probedetect") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -884,6 +886,18 @@ NOTEBOOKS = {
     "g": {"0,1": [("q25-7b_det", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--arms", "check", "base_cue")),
                   ("q25-7b_detop", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--mode", "operand", "--arms", "check")),
                   ("q25-7b-4bit", "Qwen/Qwen2.5-7B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--arms", "base", "base_cue"))]},
+}""",
+    # round 52 (see REVIEW.md, pre-registered): hidden-state detector of a wrong step, trained on do-interventions
+    "R52_probe_a": """{
+    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "probedetect", ("--bs", "4", "--fbs", "4", "--device_map", "auto", "--max_hours", "8"))]},
+}""",
+    "R52_probe_b": """{
+    "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "probedetect",
+                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--max_hours", "9"))]},
+}""",
+    "R52_probe_c": """{
+    "g": {"0,1": [("nemo-12b", "mistralai/Mistral-Nemo-Instruct-2407", "probedetect",
+                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--max_hours", "9"))]},
 }""",
 }
 
