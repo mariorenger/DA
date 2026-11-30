@@ -15,9 +15,10 @@ Sinh bởi `tools/build_data_catalog.py`. Mỗi thư mục trong `results/` ứn
 | `results/cuedistill_s1/` | ? | ? |  | 14 | 1329 | `args.json`, `clean_base.csv`, `clean_base_cue.csv`, `clean_dist_mix.csv`, `copy.csv`, `info.json` |
 | `results/decoding/` | R5 | TN5 | decoding interventions (HGCD, CAD, calibration) | 39 | 3296 | `alpha_sweep_dev.csv`, `clutrr_decisions.csv`, `config.json`, `estimators.csv`, `musique_decisions.csv`, `summary.json` |
 | `results/egen/` | R10b | TN7 | chains on MuSiQue and 2WikiMultihopQA | 18 | 1482 | `analysis.csv`, `config.json`, `decisions.csv`, `summary.csv`, `summary.json`, `summary_from_kernel_log.csv` |
-| `results/gsmprop/` | R44 | TN23 | propagation of do-interventions on GSM8K chains, result-only (exact implied answers) | 16 | 842 | `args.json`, `changed_vs_propagate.csv`, `gsmprop.csv`, `info.json` |
+| `results/gsmprop/` | R44 | TN23 | propagation of do-interventions on GSM8K chains, result-only (exact implied answers) | 19 | 926 | `args.json`, `changed_vs_propagate.csv`, `gsmprop.csv`, `info.json` |
 | `results/gsmprop_family/` | R47 | TN23 | GSM8K propagation in other model families (SmolLM2, Phi-3.5-mini) | 6 | 298 | `args.json`, `gsmprop.csv`, `info.json` |
 | `results/gsmprop_operand/` | R45 | TN24 | consistent interventions (operand and result changed together) | 15 | 548 | `args.json`, `gsmprop.csv`, `info.json` |
+| `results/gsmprop_operand_s1/` | R49 | TN24 | second seed of the consistent interventions | 12 | 455 | `args.json`, `gsmprop.csv`, `info.json` |
 | `results/gsmprop_s1/` | R46 | TN23 | second seed of the GSM8K propagation (result-only) | 12 | 502 | `args.json`, `gsmprop.csv`, `info.json` |
 | `results/hall/` | R13 | TN9, TN14 | abstention and context faithfulness (MuSiQue); 7B and 8B check | 52 | 8504 | `abstain_metrics.csv`, `analysis.csv`, `config.json`, `decisions.csv`, `summary.csv`, `summary.json` |
 | `results/intercheck/` | R35 | TN18 | null interventions as a check of fact extraction | 10 | 325 | `args.json`, `intercheck.csv` |
@@ -35,6 +36,6 @@ Sinh bởi `tools/build_data_catalog.py`. Mỗi thư mục trong `results/` ứn
 | `results/waitfix/` | R33 | TN15 | recheck cue after the chain (seed 0) | 18 | 916 | `args.json`, `info.json`, `wait.csv` |
 | `results/waitfix_s1/` | R42 | TN15 | recheck cue, second seed | 18 | 913 | `args.json`, `info.json`, `wait.csv` |
 
-Tổng: 1104 file, 106115 KB.
+Tổng: 1119 file, 106654 KB.
 
 Công cụ phân tích: `tools/analyze_*.py` (mỗi round một script), dựng hình: `tools/make_figs.py`, dựng notebook Kaggle: `tools/build_notebook.py`. Mã thí nghiệm: `hgcd/`. Mọi số liệu trong slide và báo cáo có thể tái lập từ các CSV ở đây.

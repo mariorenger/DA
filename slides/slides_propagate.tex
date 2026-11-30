@@ -194,6 +194,7 @@ Qwen3-1.7B & 71.2 & 11.2 & 17.6 & 8.3 & 83.7 & 8.1\\
 Qwen2.5-3B & 76.9 & 8.2 & 14.9 & 36.5 & 53.3 & 10.2\\
 Qwen3-4B & 76.3 & 11.4 & 12.3 & 5.5 & 91.3 & 3.2\\
 Qwen2.5-7B & 78.6 & 9.5 & 11.9 & 15.5 & 79.2 & 5.3\\
+Qwen2.5-14B (4-bit) & 68.8 & 19.4 & 11.8 & 8.5 & 88.5 & 2.9\\
 Phi-3.5-mini & 77.5 & 6.8 & 15.6 & 19.3 & 72.4 & 8.3\\
 SmolLM2-1.7B & 61.8 & 4.5 & 33.7 & 22.0 & 39.7 & 38.4\\
 \bottomrule
@@ -271,6 +272,7 @@ Qwen2.5-7B & 78.6 & 77.5 & $-1.1$ & 91.5\\
 \begin{itemize}
   \item Giả thuyết (lan truyền nhiều hơn ít nhất 5 điểm khi giữ phương trình đúng) không đạt ở cả bốn mô hình; hai kiểu can thiệp cho tỷ lệ lan truyền như nhau (62 đến 79\%).
   \item Câu nhắc: sửa lại tăng 41 đến 88 điểm (ngưỡng 30 điểm) ở bốn mô hình, và lan truyền còn 0.7 đến 20.5\%.
+  \item Seed thứ hai (Round 49) lặp lại: lan truyền khi giữ phương trình đúng lệch seed đầu 0.9 đến 1.8 điểm và lệch kiểu chỉ đổi kết quả 0.7 đến 2.4 điểm; câu nhắc tăng sửa lại 44 đến 87 điểm.
 \end{itemize}
 \ketluan{Mô hình không kiểm tra phép tính bên cạnh kết quả viết ra, cũng không kiểm tra nguồn của toán hạng, nếu không được nhắc. Khả năng nhận ra cả hai loại lỗi có sẵn.}
 \end{frame}
@@ -325,7 +327,7 @@ Qwen2.5-3B, có câu nhắc & 46.7 & 36.5 & 10.2 & 78.2\\
 \textbf{Bước tiếp theo.}
 \begin{itemize}
   \item Đã làm ở Round 45: can thiệp giữ hai vế khớp cho cùng kết luận.
-  \item Mô hình lớn hơn: Qwen2.5-7B đã đo (lan truyền 78.6\%, sửa lại 9.5\%, không chuyển sang tự tính lại); 14B bản 4-bit và các tác vụ ngoài GSM8K còn lại.
+  \item Mô hình lớn hơn: Qwen2.5-7B (lan truyền 78.6\%, sửa lại 9.5\%) và Qwen2.5-14B bản 4-bit (68.8\% và 19.4\%) đã đo: chưa chuyển sang tự tính lại làm mặc định, nhưng ở 14B có dấu hiệu sửa lại nhiều hơn mà chưa tách được khỏi ảnh hưởng của lượng tử hóa; các tác vụ ngoài GSM8K còn lại.
   \item Cập nhật slide và báo cáo chính với Round 41b đến 44.
 \end{itemize}
 \end{frame}
