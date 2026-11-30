@@ -889,15 +889,15 @@ NOTEBOOKS = {
 }""",
     # round 52 (see REVIEW.md, pre-registered): hidden-state detector of a wrong step, trained on do-interventions
     "R52_probe_a": """{
-    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "probedetect", ("--bs", "4", "--fbs", "4", "--device_map", "auto", "--max_hours", "8"))]},
+    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "probedetect", ("--bs", "4", "--fbs", "4", "--device_map", "auto", "--n_train_q", "400", "--max_hours", "6"))]},
 }""",
     "R52_probe_b": """{
     "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "probedetect",
-                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--max_hours", "9"))]},
+                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--n_train_q", "400", "--max_hours", "9"))]},
 }""",
     "R52_probe_c": """{
     "g": {"0,1": [("nemo-12b", "mistralai/Mistral-Nemo-Instruct-2407", "probedetect",
-                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--max_hours", "9"))]},
+                   ("--bs", "4", "--fbs", "2", "--device_map", "auto", "--load_in_4bit", "--n_train_q", "400", "--max_hours", "9"))]},
 }""",
 }
 
