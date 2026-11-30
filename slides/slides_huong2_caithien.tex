@@ -97,7 +97,7 @@
   \item Kiểm tra trích fact bằng intervention rỗng (Round 35) và trọng số loss (Round 34)
   \item Thay đổi phạm vi theo ràng buộc của người dùng
   \item Bộ phát hiện trên hidden state dùng để kích hoạt tính lại (Round 52)
-  \item Bỏ phiếu có trọng số trên các chuỗi lấy mẫu (Round 53, đang chạy)
+  \item Bỏ phiếu có trọng số trên các chuỗi lấy mẫu (Round 53) và LLM dịch cộng engine nhân quả (Round 54)
   \item Bài học, định vị so với tài liệu, hướng tiếp theo
 \end{enumerate}
 \end{frame}
@@ -664,14 +664,76 @@ H-V3 (R53), hidden state vượt confidence & Weighted vote theo probe hơn weig
 \end{itemize}
 \end{frame}
 
-\begin{frame}[c]{Round 53. Kết quả}
+\begin{frame}[shrink]{Round 53. Kết quả trên Qwen3-8B}
+\small
+402 bài GSM-Plus, N = 4 mẫu ở nhiệt độ 0.7. Chênh lệch so với majority vote kèm khoảng tin cậy 95\% bootstrap ghép cặp (điểm phần trăm).
+\vspace{0.2cm}
+
 \centering
-{\Large\bfseries Kết quả đang chờ\par}
-\vspace{0.4cm}
-{\small Round 53 đã đăng ký trước và đang chạy trên Qwen3-8B và Qwen2.5-14B-Instruct.\par}
-{\small Trang này sẽ được thay bằng bảng độ đúng của các nhánh, khoảng tin cậy ghép cặp và verdict của H-V1 (R53) đến H-V3 (R53).\par}
-\vspace{0.3cm}
-{\scriptsize\color{mid}Không có con số nào được báo cáo trước khi có verdict trong REVIEW.md.\par}
+\begin{tabular}{lrr}
+\toprule
+Nhánh & Độ đúng (\%) & So với majority \\
+\midrule
+Greedy & 82.8 & $-1.0$ [$-3.2$, $+1.2$] \\
+Majority vote & 83.8 & 0 \\
+Weighted vote theo probe & 84.6 & $+0.7$ [$-0.2$, $+2.0$] \\
+Best-of-N theo probe & 82.1 & $-1.7$ [$-4.0$, $+0.5$] \\
+Weighted vote theo surprisal & 83.8 & $0.0$ [$-1.2$, $+1.5$] \\
+Best-of-N theo conf & 84.3 & $+0.5$ [$-1.2$, $+2.2$] \\
+Oracle (có ít nhất một mẫu đúng) & 89.1 & $+5.2$ [$+3.2$, $+7.7$] \\
+\bottomrule
+\end{tabular}
+
+\raggedright
+\begin{itemize}
+  \item H-V1 (R53), H-V2 (R53), H-V3 (R53) đều không đạt ở Qwen3-8B. Theo quy tắc đọc đã ghi, đây là không phát hiện được mức tăng ở cỡ mẫu này.
+  \item Qwen2.5-14B-Instruct (NF4): \nguon{đang chạy, xem REVIEW.md}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[shrink]{Round 53. Phân tích trong phạm vi từng câu hỏi}
+\small
+\begin{itemize}
+  \item Chỉ 56 trong 402 bài có cả mẫu đúng và mẫu sai. Việc chọn mẫu chỉ đổi được đáp án ở những bài này.
+  \item AUROC ghép cặp giữa mẫu đúng và mẫu sai của cùng một câu hỏi:
+\end{itemize}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Điểm & AUROC gộp các câu & AUROC trong từng câu [95\%] \\
+\midrule
+Probe hidden state & 0.695 & 0.503 [0.398, 0.608] \\
+Surprisal & 0.663 & 0.596 [0.495, 0.704] \\
+Conf & 0.600 & 0.552 \\
+\bottomrule
+\end{tabular}
+\raggedright
+\ketluan{AUROC gộp của probe đến từ việc phân biệt câu dễ với câu khó. Probe mã hóa độ khó của câu hỏi, không phân biệt chuỗi đúng với chuỗi sai của cùng một câu, nên không thể cải thiện bỏ phiếu. Tín hiệu mức chuỗi mô tả ở Round 52 có cùng nhiễu gộp và được rút lại.}
+\end{frame}
+
+\section{Round 54. LLM dịch, engine nhân quả suy luận}
+\begin{frame}[shrink]{Round 54. Phương pháp (đăng ký trước)}
+\small
+\begin{itemize}
+  \item Giả thuyết của thầy hướng dẫn: LLM cần công cụ ngoài để suy luận nhân quả. Bài CLadder báo cáo bước yếu nhất là estimand.
+  \item Mô hình chỉ dịch đề bài sang JSON: đồ thị, biến không quan sát, loại truy vấn, treatment, outcome, các xác suất đã cho, chiều so sánh.
+  \item Engine tổng quát (\texttt{hgcd/causalengine.py}): định danh bằng y0, tập điều chỉnh theo tiêu chuẩn backdoor, công thức mediation và ETT kiểm tra bằng d-separation, tỷ số Wald khi có biến công cụ, oracle xác suất. Không có mã riêng cho câu chuyện hay đồ thị nào.
+  \item Cổng CPU trên bản phân tích chuẩn của 7110 bài số: khi engine trả lời, quyết định khớp 99.5\% (ngưỡng 98\%); engine trả lời 89.7\% số bài không mơ hồ.
+  \item Qwen3-8B, CLadder v1.5 anticommonsense, 300 bài. Nhánh plain, engine (quay về plain khi engine không trả lời), gold\_engine (trần).
+  \item H-C1: engine hơn plain ít nhất 5 điểm. H-C2: trên loại truy vấn số hơn ít nhất 8 điểm. H-C3: phân rã lỗi theo bước dịch.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[shrink]{Round 54. Kết quả}
+\small
+\begin{itemize}
+  \item Số báo cáo: plain 20.3\%, engine 32.7\%, chênh $+12.3$ [$+8.3$, $+16.3$]. Con số này không hợp lệ.
+  \item Baseline plain bị hỏng: 57.7\% câu trả lời không có yes hoặc no đọc được vì chuỗi suy luận vượt giới hạn 700 token. Ở 127 bài đọc được, plain đúng 48.0\%, bằng mức ngẫu nhiên.
+  \item Engine đúng 51.7\% trong 89 bài nó trả lời, cũng bằng mức ngẫu nhiên. Mức tăng đến từ việc trả lời ở nơi plain không trả lời. H-C1 và H-C2 được rút lại.
+  \item H-C3: JSON hợp lệ 99.3\%, nhưng loại truy vấn chỉ đúng 16\%. Mô hình gán gần như mọi câu là marginal, đúng loại của ví dụ mẫu thứ hai, thay vì phân loại estimand.
+  \item Trần gold\_engine 99.5\%: gần như toàn bộ khoảng cách nằm ở bước dịch truy vấn nhân quả.
+\end{itemize}
+\ketluan{Ở lượt này engine ngoài không cải thiện suy luận nhân quả của Qwen3-8B vì mô hình không xác định được đại lượng nhân quả được hỏi. Phép thử công bằng cần một ví dụ mẫu cho mỗi loại truy vấn, baseline buộc đưa đáp án cuối, và ngân sách dài hơn; chưa chạy vì hết giờ GPU.}
 \end{frame}
 
 %% ============================================================================
