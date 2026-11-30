@@ -37,6 +37,9 @@ from .lm import LM
 
 T0 = time.time()
 CUE = "Wait, let me double-check the calculation."
+CUE2 = "Let me recompute each step of the calculation from the start."
+CUES = {"base_cue": CUE, "base_recompute": CUE2}
+CHECK = "Is the calculation in the last step above correct? Answer yes or no:"
 NUM = r"\d[\d,]*\.?\d*"
 EQ = re.compile(r"(?P<lhs>(?:\(?\s*\$?" + NUM + r"\s*\)?\s*[\+\-\*/x×]\s*)+\(?\s*\$?" + NUM + r"\s*\)?)\s*=\s*\$?(?P<rhs>-?" + NUM + r")")
 TOK = re.compile(NUM)
@@ -189,8 +192,8 @@ def jobs_for_chain(c: Dict, rng: random.Random, mode: str = "result") -> List[Di
 def run_arm(lm: LM, arm: str, jobs: List[Dict], args) -> List[Dict]:
     rows = []
     for cond in ["intervened", "intact"]:
-        cue = (arm == "base_cue")
-        ps = [prefix(lm, jb["c"]["q"], jb["steps"] if cond == "intervened" else jb["intact"]) + ((CUE + "\n\n") if cue else "")
+        cue = CUES.get(arm)
+        ps = [prefix(lm, jb["c"]["q"], jb["steps"] if cond == "intervened" else jb["intact"]) + ((cue + "\n\n") if cue else "")
               for jb in jobs]
         outs = gen(lm, ps, args, max_new=args.max_cont, bs=args.bs)
         for jb, o in zip(jobs, outs):
@@ -206,6 +209,21 @@ def run_arm(lm: LM, arm: str, jobs: List[Dict], args) -> List[Dict]:
     d = pd.DataFrame(rows)
     for cond, g in d.groupby("cond"):
         _log(f"[{arm} {cond}] n={len(g)} " + " ".join(f"{k}={100 * v:.1f}" for k, v in g.cls.value_counts(normalize=True).items()))
+    return rows
+
+
+def run_check(lm: LM, jobs: List[Dict], args) -> List[Dict]:
+    """Detection test (Round 50): after the (intervened or intact) prefix the model is asked whether the calculation of the
+    last step is correct; the score is log p(" no") - log p(" yes") of the next token. No text is generated."""
+    rows = []
+    for cond in ["intervened", "intact"]:
+        for jb in jobs:
+            ps = prefix(lm, jb["c"]["q"], jb["steps"] if cond == "intervened" else jb["intact"]) + CHECK
+            lp = lm.score(ps, [" yes", " no"])
+            rows.append(dict(arm="check", cond=cond, uid=jb["c"]["uid"], pos=jb["pos"], j=jb["j"], score=float(lp[1] - lp[0]),
+                             p_yes=float(np.exp(lp[0])), p_no=float(np.exp(lp[1]))))
+    d = pd.DataFrame(rows)
+    _log("[check] mean score intervened %.2f intact %.2f" % (d[d.cond == "intervened"].score.mean(), d[d.cond == "intact"].score.mean()))
     return rows
 
 
@@ -259,7 +277,7 @@ def main():
             data = [(prefix(lm, c["q"], []), "\n\n".join(c["body"]) + f"\n\nThe answer is {_fmt_gold(c['gold'])}.")
                     for c in train_cs]
             _log(f"[sft] {train_sft(lm, data, args)}")
-        rows += run_arm(lm, arm, jobs, args)
+        rows += run_check(lm, jobs, args) if arm == "check" else run_arm(lm, arm, jobs, args)
         pd.DataFrame(rows).to_csv(f"{args.outdir}/gsmprop.csv", index=False)
     _log("done")
 
