@@ -862,6 +862,13 @@ NOTEBOOKS = {
     "g": {"0,1": [("q25-14b", "Qwen/Qwen2.5-14B-Instruct", "gsmprop",
                    ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--arms", "base", "base_cue"))]},
 }""",
+    # round 49 (see REVIEW.md, pre-registered): second seed for the consistent interventions (Round 45)
+    "R49_op_s1": """{
+    "g": {"0": [("q25-1.5b_op_s1", "Qwen/Qwen2.5-1.5B-Instruct", "gsmprop", ("--bs", "8", "--seed", "1", "--mode", "operand", "--arms", "base", "base_cue")),
+                ("q25-3b_op_s1", "Qwen/Qwen2.5-3B-Instruct", "gsmprop", ("--bs", "6", "--seed", "1", "--mode", "operand", "--arms", "base", "base_cue"))],
+          "1": [("q3-1.7b_op_s1", "Qwen/Qwen3-1.7B", "gsmprop", ("--bs", "8", "--seed", "1", "--mode", "operand", "--arms", "base", "base_cue")),
+                ("q3-4b_op_s1", "Qwen/Qwen3-4B", "gsmprop", ("--bs", "6", "--seed", "1", "--mode", "operand", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 
