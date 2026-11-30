@@ -687,7 +687,7 @@ Oracle (có ít nhất một mẫu đúng) & 89.1 & $+5.2$ [$+3.2$, $+7.7$] \\
 \raggedright
 \begin{itemize}
   \item H-V1 (R53), H-V2 (R53), H-V3 (R53) đều không đạt ở Qwen3-8B. Theo quy tắc đọc đã ghi, đây là không phát hiện được mức tăng ở cỡ mẫu này.
-  \item Qwen2.5-14B-Instruct (NF4): \nguon{đang chạy, xem REVIEW.md}.
+  \item Qwen2.5-14B-Instruct (NF4), 252 bài: greedy 84.9, majority 86.1, mọi nhánh weighted vote, best-of-N và nửa trên theo surprisal hoặc probe đạt 87.3 ($+1.2$, khoảng tin cậy chứa 0), oracle 91.3. H-V1 (R53) đến H-V3 (R53) không đạt.
 \end{itemize}
 \end{frame}
 
@@ -708,7 +708,9 @@ Conf & 0.600 & 0.552 \\
 \bottomrule
 \end{tabular}
 \raggedright
-\ketluan{AUROC gộp của probe đến từ việc phân biệt câu dễ với câu khó. Probe mã hóa độ khó của câu hỏi, không phân biệt chuỗi đúng với chuỗi sai của cùng một câu, nên không thể cải thiện bỏ phiếu. Tín hiệu mức chuỗi mô tả ở Round 52 có cùng nhiễu gộp và được rút lại.}
+Qwen2.5-14B (38 câu hỗn hợp trong 252): probe 0.688 [0.580, 0.785], surprisal 0.672 [0.533, 0.781]. Ở 14B cả hai điểm có tín hiệu trong từng câu, và probe không hơn surprisal.
+
+\ketluan{Ở 8B, AUROC gộp của probe đến từ việc phân biệt câu dễ với câu khó. Probe mã hóa độ khó của câu hỏi, không phân biệt chuỗi đúng với chuỗi sai của cùng một câu, nên không thể cải thiện bỏ phiếu. Tín hiệu mức chuỗi mô tả ở Round 52 có cùng nhiễu gộp và được rút lại.}
 \end{frame}
 
 \section{Round 54. LLM dịch, engine nhân quả suy luận}
