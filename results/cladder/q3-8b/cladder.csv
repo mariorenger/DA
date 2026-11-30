@@ -1,0 +1,1727 @@
+id,query_type,graph,rung,label,plain,plain_ok,json_ok,query_ok,names_overlap,engine_raw,engine,engine_ok,engine_answered,gold_engine,gold_engine_ok,trans
+8313,correlation,mediation,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.17}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.02}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+13575,marginal,diamondcut,1,no,,False,True,True,1.0,yes,yes,False,True,no,True,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""V2"": ""manager"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.26}, {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.93}, {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.42}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1353,correlation,diamond,1,no,yes,False,True,False,0.25,no,no,True,True,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""private"", ""Y"": ""prisoner""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.44}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.3}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.29}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15940,nie,diamond,3,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""X"": ""vaccination status"", ""V1"": ""vaccination reaction"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""Y"", ""V1""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+14995,marginal,fork,1,no,yes,False,True,True,0.6666666666666666,yes,yes,False,True,no,True,"{""variables"": {""V1"": ""waking_up"", ""X"": ""rainfall"", ""V2"": ""traffic""}, ""edges"": [[""V1"", ""X""], [""V2"", ""X""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""V1"", ""outcome"": ""X"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.14}, {""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 0.48}, {""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 0.80}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17244,ate,chain,2,yes,yes,True,True,False,0.6666666666666666,,yes,True,False,yes,True,"{""variables"": {""V1"": ""brother"", ""X"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.18}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6134,ate,arrowhead,2,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""V1"": ""gender"", ""X"": ""residency"", ""Y"": ""brown eyes"", ""V2"": ""department competitiveness""}, ""edges"": [[""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""Y""], [""X"", ""V2""], [""V1"", ""V2""]], ""unobserved"": [""X""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.81}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.77}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23920,nie,frontdoor,3,yes,,False,True,False,0.75,no,no,False,True,yes,True,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.41},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.66},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.18},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.53},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.31},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.29}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+22776,correlation,confounding,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.51}, {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.12}, {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.36}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4784,correlation,IV,1,yes,,False,True,False,0.75,yes,yes,True,True,yes,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""X"": ""drinking coffee"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.47},
+    {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.19},
+    {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.35}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25934,det-counterfactual,confounding,3,yes,yes,True,True,False,0.6666666666666666,,yes,True,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""brother"", ""Y"": ""recovery""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 1}, ""probabilities"": [{""event"": {""V1"": 0}, ""given"": {""X"": 1}, ""p"": 1.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 1.0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19415,nie,arrowhead,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""liking spicy food"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.63},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.42},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.38},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.21},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.7},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.48},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.4},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.19},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.82}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+19462,correlation,arrowhead,1,no,no,True,True,False,1.0,yes,yes,False,True,no,True,"{
+  ""variables"": {""X"": ""liking spicy food"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.07},
+    {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.52},
+    {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.03}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+21968,ate,IV,2,yes,,False,True,False,0.5,,,False,False,yes,True,"{
+  ""variables"": {
+    ""V1"": ""demand"",
+    ""V2"": ""yield_per_acre"",
+    ""X"": ""full_moon"",
+    ""Y"": ""price""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V2"", ""X""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {""V2"": 0}, ""p"": 0.77},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 1}, ""p"": 0.39},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.67},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.58}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+14888,backadj,fork,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""alice_waking_up"", ""V1"": ""traffic"", ""Y"": ""rainfall""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20595,correlation,arrowhead,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""parents' intelligence"", ""V1"": ""parents' social status"", ""Y"": ""lactose intolerance"", ""V2"": ""other unobserved factors""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.17}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.04}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+14821,ate,fork,2,no,yes,False,True,False,0.6666666666666666,,yes,False,False,no,True,"{""variables"": {""X"": ""alice_waking_up"", ""V1"": ""traffic"", ""Y"": ""rainfall""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.43}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.76}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16524,backadj,collision,2,no,no,True,True,False,0.0,,no,True,False,,,"{""variables"": {""X"": ""ability to speak english"", ""V1"": ""talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+25830,det-counterfactual,arrowhead,3,yes,yes,True,True,False,0.75,,yes,True,False,,,"{""variables"": {""X"": ""smoking"", ""V1"": ""ability_to_speak_english"", ""Y"": ""lifespan"", ""V2"": ""diabetes""}, ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""X""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 1}, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19584,nde,arrowhead,3,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""liking spicy food"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.42},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.23},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.65},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.47},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.56},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.12},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.90},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.44},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.93}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+23314,nde,arrowhead,3,no,,False,True,True,0.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""sister"",
+    ""V1"": ""birth_weight"",
+    ""Y"": ""infant_mortality"",
+    ""V2"": ""health""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""nde"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.69},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.94},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.33},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.68},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.63},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.36},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.95},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.63},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.16}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+20493,nde,arrowhead,3,yes,,False,True,True,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""parents' intelligence"",
+    ""V1"": ""parents' social status"",
+    ""Y"": ""lactose intolerance"",
+    ""V2"": ""confounder""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""nde"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.96},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.61},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.28},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.42},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.62},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.12},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.06},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.53}
+  ],
+  ""threshold"": 0.0,
+  ""yes_if"": ""greater""
+}"
+23537,nie,arrowhead,3,no,,False,True,False,0.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""sister"",
+    ""V1"": ""birth_weight"",
+    ""Y"": ""infant_mortality"",
+    ""V2"": ""health""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""nde"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.61},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.89},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.24},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.59},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.67},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.31},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.96},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.57},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.13}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+12817,ett,mediation,3,no,yes,False,True,False,0.6666666666666666,,yes,False,False,no,True,"{""variables"": {""X"": ""brother"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.82}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.24}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8229,correlation,mediation,1,no,,False,True,False,1.0,no,no,True,True,no,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.08}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.05}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11971,marginal,chain,1,yes,yes,True,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""tar deposit"", ""Y"": ""lung cancer""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.05}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.41}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.83}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25778,det-counterfactual,arrowhead,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence"", ""V2"": ""other unobserved factors""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""nie"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V2"", ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0}, {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 1}, {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1, ""V1"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1, ""V1"": 1}, ""p"": 0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3196,nie,diamond,3,no,yes,False,True,False,0.5,,yes,False,False,yes,False,"{""variables"": {""X"": ""brother"", ""V1"": ""vaccination reaction"", ""Y"": ""smallpox survival""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.5}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+26065,det-counterfactual,arrowhead,3,yes,,False,True,False,0.25,,,False,False,,,"{
+  ""variables"": {""X"": ""maternal_smoking_status"", ""V1"": ""health_condition"", ""Y"": ""infant_birth_weight"", ""V2"": ""freckles""},
+  ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""Y"", ""V2""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""V2"",
+  ""condition"": {""V1"": 0},
+  ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""Y"": 1}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""Y"": 0}, ""p"": 0}],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+22385,marginal,confounding,1,yes,,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""age"", ""V1"": ""hospital costs"", ""Y"": ""lip thickness""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.37}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.69}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6971,marginal,collision,1,yes,yes,True,True,True,1.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""respiratory issues"", ""V1"": ""black hair"", ""Y"": ""hospitalization status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.05}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.14}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.14}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+26099,det-counterfactual,frontdoor,3,yes,no,False,True,False,0.5,,no,False,False,,,"{""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""peanut_allergy""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""V1"": 0}, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 1.0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8781,ett,arrowhead,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""Ability to speak english"", ""V1"": ""Smoking"", ""Y"": ""lifespan"", ""V2"": ""diabetes""}, ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.7}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.71}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23794,backadj,frontdoor,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+14667,correlation,fork,1,yes,,False,True,False,0.6666666666666666,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""Ability to speak english"", ""V1"": ""smoker"", ""Y"": ""the forest""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.99}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.01}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.56}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22338,backadj,confounding,2,no,yes,False,True,False,0.0,,yes,False,False,,,"{""variables"": {""V1"": ""gender"", ""X"": ""treatment"", ""Y"": ""peanut allergy""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+9035,backadj,chain,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""eating citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25457,det-counterfactual,fork,3,yes,no,False,True,False,1.0,,no,False,False,,,"{""variables"": {""X"": ""tanning salon treatment"", ""V1"": ""going to the beach"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""V1"": 0}, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8849,nie,chain,3,yes,no,False,True,False,0.6666666666666666,,no,False,False,yes,True,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.68}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.53}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25836,det-counterfactual,chain,3,no,yes,False,True,False,0.6666666666666666,,yes,False,False,,,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3099,ett,diamond,3,no,yes,False,True,False,0.5,,yes,False,False,no,True,"{""variables"": {""X"": ""brother"", ""V1"": ""vaccination reaction"", ""Y"": ""smallpox survival""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.58}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.48}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5360,correlation,mediation,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""Ability to swim"", ""X"": ""studying habit"", ""Y"": ""exam score""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.45}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.19}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.37}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23979,ett,frontdoor,3,yes,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""nde"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.75},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.35},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.74},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.36},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.85},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.11}
+  ],
+  ""threshold"": 0.0,
+  ""yes_if"": ""greater""
+}"
+24920,ate,IV,2,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""cigarette tax"", ""Y"": ""infant's birth weight"", ""V2"": ""having a brother""}, ""edges"": [[""V1"", ""V2""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.42}, {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.24}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.51}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25542,det-counterfactual,IV,3,yes,yes,True,True,False,1.0,,yes,True,False,,,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""treatment assignment"", ""Y"": ""freckles"", ""V2"": ""drug taken""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 1, ""V1"": 1}, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+24236,marginal,arrowhead,1,yes,,False,True,True,0.25,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""brother"", ""X"": ""smoking"", ""Y"": ""lung_cancer""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.94}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.56}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.64}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25763,det-counterfactual,arrowhead,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{
+  ""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence"", ""V2"": ""other unobserved factors""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": ""V2"",
+  ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 1}],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+11578,correlation,arrowhead,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""smoking"", ""Y"": ""lung cancer"", ""V2"": ""pollution""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.08}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.59}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.07}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25827,det-counterfactual,arrowhead,3,no,,False,True,False,0.75,,,False,False,,,"{""variables"": {""X"": ""speaking english"", ""V1"": ""smoking"", ""Y"": ""lifespan"", ""V2"": ""diabetes""}, ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 0}, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0}, {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12193,correlation,IV,1,yes,,False,True,False,0.5,no,no,False,True,yes,True,"{""variables"": {""V1"": ""unobserved"", ""X"": ""cigarette tax"", ""Y"": ""brown eyes""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.37}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.23}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25900,det-counterfactual,IV,3,yes,yes,True,True,False,0.75,,yes,True,False,,,"{""variables"": {""V1"": ""demand"", ""X"": ""supply"", ""V2"": ""yield_per_acre"", ""Y"": ""rainfall""}, ""edges"": [[""V1"", ""X""], [""V2"", ""X""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {""V2"": 0, ""V1"": 1}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20979,ett,mediation,3,yes,yes,True,True,False,1.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.35}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.5}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25841,det-counterfactual,chain,3,yes,yes,True,True,False,0.6666666666666666,,yes,True,False,,,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+26028,det-counterfactual,confounding,3,yes,yes,True,True,False,1.0,,yes,True,False,,,"{""variables"": {""V1"": ""pre-conditions"", ""X"": ""vaccination"", ""Y"": ""lactose intolerance""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""V1"": 1}, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+13530,ate,diamondcut,2,no,,False,True,False,1.0,,,False,False,no,True,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""V2"": ""manager"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1, ""V1"": 0}, ""p"": 0.53}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1, ""V1"": 1}, ""p"": 0.22}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0, ""V1"": 0}, ""p"": 0.73}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0, ""V1"": 1}, ""p"": 0.42}, {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.81}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20110,marginal,collision,1,yes,,False,True,True,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""appearance"", ""Y"": ""relationship status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.2}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.97}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.97}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+12762,nie,mediation,3,no,,False,True,False,0.3333333333333333,,,False,False,no,True,"{""variables"": {""X"": ""brother"", ""V1"": ""wife"", ""Y"": ""alarm""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.94}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.43}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.55}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.11}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.43}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.69}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23611,marginal,arrowhead,1,no,,False,True,True,0.0,yes,yes,False,True,no,True,"{
+  ""variables"": {""X"": ""sister"", ""V1"": ""birth_weight"", ""Y"": ""infant_mortality"", ""V2"": ""health_condition""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.8}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.7}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.53}],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25544,det-counterfactual,IV,3,no,,False,True,False,1.0,,,False,False,,,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""treatment assignment"", ""Y"": ""freckles"", ""V2"": ""drug taken""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 0, ""V1"": 0}, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23773,ate,frontdoor,2,no,,False,True,False,0.75,yes,yes,False,True,no,True,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.39},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.77},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.26},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.71},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.45},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.63},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.37}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+1861,ate,fork,2,no,yes,False,True,False,0.3333333333333333,,yes,False,False,no,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""smoker"", ""Y"": ""forest""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.34}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.67}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8628,nie,arrowhead,3,no,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""speak_english"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lifespan"",
+    ""V2"": ""diabetes""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""X"", ""V2""],
+    [""V1"", ""Y""],
+    [""V1"", ""V2""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.88},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.62},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.66},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.38},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.35},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.56},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.63},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.86},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.19}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+16441,correlation,mediation,1,yes,,False,True,False,0.6666666666666666,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.14}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.53}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.05}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21607,marginal,chain,1,no,yes,False,True,True,0.6666666666666666,yes,yes,False,True,no,True,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.18}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.68}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.49}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5528,correlation,mediation,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""Ability to swim"", ""X"": ""studying habit"", ""Y"": ""exam score""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.16}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.44}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25700,det-counterfactual,arrowhead,3,no,yes,False,True,False,0.75,,yes,False,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""residency"", ""Y"": ""brown eyes"", ""V2"": ""department competitiveness""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""Y""], [""X"", ""V2""], [""V1"", ""V2""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""V1"": 1}, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1, ""V2"": 1}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1359,ett,diamond,3,yes,yes,True,True,False,0.25,,yes,True,False,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""private"", ""Y"": ""prisoner""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.45}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.74}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15345,ett,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.72}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.24}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+13010,ate,mediation,2,no,,False,True,False,0.6666666666666666,,,False,False,no,True,"{""variables"": {""X"": ""brother"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.75}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.16}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8209,nie,mediation,3,no,,False,True,False,1.0,,,False,False,no,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.38}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.87}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.02}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.52}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.41}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.92}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25765,det-counterfactual,arrowhead,3,no,,False,True,False,1.0,,,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence"", ""V2"": ""other unobserved factors""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1, ""V2"": 1}, ""p"": 1}, {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1, ""V2"": 1}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21545,nie,chain,3,yes,no,False,True,False,0.6666666666666666,,no,False,False,yes,True,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.78}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.52}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15285,marginal,fork,1,yes,,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""tanning salon treatment"", ""V1"": ""going to the beach"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.82}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.65}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.20}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6679,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""visited_england"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6234,ett,arrowhead,3,yes,,False,True,False,0.75,,,False,False,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""residency"", ""Y"": ""brown eyes"", ""V2"": ""department competitiveness""}, ""edges"": [[""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""Y""], [""X"", ""V2""], [""V1"", ""V2""]], ""unobserved"": [""X""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.74}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.64}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+24704,correlation,chain,1,yes,,False,True,False,0.6666666666666666,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""sister"", ""X"": ""tar deposit"", ""Y"": ""lung cancer""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.13}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.62}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.13}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15478,correlation,mediation,1,no,,False,True,False,1.0,,,False,False,no,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.66}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.02}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8074,correlation,mediation,1,no,,False,True,False,1.0,yes,yes,False,True,no,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.02}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.67}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.01}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10245,marginal,confounding,1,yes,no,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.56}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.59}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.4}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+717,correlation,fork,1,no,,False,True,False,0.6666666666666666,,,False,False,no,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.53}, {""event"": {""X"": 0, ""Y"": 0}, ""given"": {}, ""p"": 0.15}, {""event"": {""X"": 1, ""Y"": 0}, ""given"": {}, ""p"": 0.36}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10109,backadj,confounding,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19260,nie,arrowhead,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""liking spicy food"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.65},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.35},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.53},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.7},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.35},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.74},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.48},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.92}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+342,nde,mediation,3,yes,,False,True,False,0.6666666666666666,,,False,False,yes,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""ringing alarm""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.09}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.59}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.43}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.96}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.3}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.03}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16008,ate,diamond,2,no,yes,False,True,False,0.75,,yes,False,False,no,True,"{""variables"": {""X"": ""vaccination status"", ""V1"": ""vaccination reaction"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""Y"", ""V1""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.54}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.46}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17601,ate,IV,2,yes,,False,True,False,0.0,,,False,False,yes,True,"{""variables"": {""V1"": ""unobserved"", ""X"": ""proximity"", ""Y"": ""foot_size"", ""V2"": ""education_level""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.3}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.45}, {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.68}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.3}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+26056,det-counterfactual,arrowhead,3,no,,False,True,False,0.25,,,False,False,,,"{
+  ""variables"": {""X"": ""maternal_smoking_status"", ""V1"": ""health_condition"", ""Y"": ""infant_birth_weight"", ""V2"": ""freckles""},
+  ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""Y"", ""V2""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""V2"",
+  ""condition"": {""V1"": 0},
+  ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1, ""Y"": 1}, ""p"": 1}],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+15214,marginal,fork,1,no,no,True,True,True,1.0,no,no,True,True,no,True,"{""variables"": {""X"": ""tanning salon treatment"", ""V1"": ""going to the beach"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.85}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.58}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.18}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16276,ate,mediation,2,no,no,True,True,False,0.6666666666666666,,no,True,False,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.37}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.37}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21419,marginal,arrowhead,1,no,yes,False,True,True,0.75,yes,yes,False,True,no,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""X"", ""V1""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.91}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.59}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.74}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19220,nde,arrowhead,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""liking spicy food"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.44},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.19},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.40},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.16},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.64},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.63},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.30},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.92}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+9783,ett,confounding,3,yes,,False,True,False,1.0,,,False,False,,,"{""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.05}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.11}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.71}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.83}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5959,nde,mediation,3,no,,False,True,False,1.0,,,False,False,no,True,"{
+  ""variables"": {
+    ""X"": ""Gender"",
+    ""V1"": ""Department competitiveness"",
+    ""Y"": ""Peanut allergy""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.6},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.2},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.75},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.97},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.4},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.61}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+6567,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""visited_england"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25687,det-counterfactual,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3246,marginal,diamond,1,yes,yes,True,True,True,0.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""brother"", ""V1"": ""vaccination_reaction"", ""Y"": ""smallpox_survival""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.76}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.45}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.58}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22413,ett,confounding,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.91},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.77},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.31},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.20},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.5}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25492,det-counterfactual,diamond,3,yes,yes,True,True,False,0.75,,yes,True,False,,,"{""variables"": {""X"": ""having a brother"", ""V1"": ""vaccination reaction"", ""Y"": ""smallpox survival""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""X"", ""Y""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 1.0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4852,ate,IV,2,yes,,False,True,False,1.0,,,False,False,yes,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""V2"": ""proximity to a college"",
+    ""X"": ""drinking coffee"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""V2"", ""X""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.73},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 0}, ""p"": 0.53},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 1}, ""p"": 0.88}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+8384,backadj,mediation,2,no,yes,False,True,False,0.0,,yes,False,False,,,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12300,ate,IV,2,no,,False,True,False,0.75,,,False,False,no,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""X"": ""cigarette tax"",
+    ""Y"": ""brown eyes""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.25},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.41},
+    {""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 0.52},
+    {""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 0.12}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+20955,nde,mediation,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.62}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.42}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.68}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.33}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.63}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.85}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16601,marginal,collision,1,no,,False,True,True,0.6666666666666666,,,False,False,no,True,"{""variables"": {""X"": ""speaking english"", ""V1"": ""talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.84}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.88}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.88}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+12024,ate,chain,2,yes,yes,True,True,False,1.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""tar deposit"", ""Y"": ""lung cancer""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.52}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.79}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8616,nde,arrowhead,3,no,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""speak_english"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lifespan"",
+    ""V2"": ""diabetes""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""X"", ""V2""],
+    [""V1"", ""Y""],
+    [""V1"", ""V2""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.96},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.54},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.92},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.60},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.25},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.55},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.59},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.80},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.18}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+21341,ate,arrowhead,2,yes,,False,True,False,0.75,,,False,False,yes,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""V1""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.65}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.56}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+365,ate,mediation,2,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.55}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+7088,exp_away,collision,1,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""respiratory issues"", ""V1"": ""black hair"", ""Y"": ""hospitalization status""},
+  ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.48},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 0}, ""p"": 0.03},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 1}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 0}, ""p"": 0.04},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 1}, ""p"": 0.41}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+22412,ett,confounding,3,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.91},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.77},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.31},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.20},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.5}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+19450,backadj,arrowhead,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3749,nde,mediation,3,no,,False,True,False,0.6666666666666666,,,False,False,no,True,"{
+  ""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.61},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.41},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.84},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.24},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.58},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.26}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+7723,marginal,arrowhead,1,no,,False,True,True,0.75,yes,yes,False,True,no,True,"{
+  ""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [""Other unobserved factors""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.47}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.38}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.68}],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+21503,backadj,chain,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""eating citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10633,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{
+  ""variables"": {""X"": ""maternal_smoking_status"", ""V1"": ""health_condition"", ""Y"": ""infant_birth_weight"", ""V2"": ""freckles""},
+  ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""Y"", ""V2""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""correlation"",
+  ""treatment"": ""X"",
+  ""outcome"": ""V2"",
+  ""condition"": ""Y"",
+  ""probabilities"": [],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+23761,ate,frontdoor,2,no,,False,True,False,0.75,yes,yes,False,True,no,True,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.97},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.78},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.32},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.69},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.33},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.76},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.24}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+19798,exp_away,collision,1,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""drinking coffee"", ""V1"": ""broken bones"", ""Y"": ""hospitalization status""},
+  ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.89},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 0}, ""p"": 0.92},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 1}, ""p"": 0.72},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 0}, ""p"": 0.92},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 1}, ""p"": 0.76}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+23928,ate,frontdoor,2,yes,,False,True,False,0.75,yes,yes,True,True,yes,True,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.63},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.36},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.02},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.8},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.46},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.78},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.44}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+22662,ett,confounding,3,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.83},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.68},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.21},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.10},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.47}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+6823,ett,arrowhead,3,yes,yes,True,True,False,0.5,,yes,True,False,yes,True,"{""variables"": {""V1"": ""visited_england"", ""X"": ""occupation"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.6}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.72}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22725,marginal,confounding,1,no,yes,False,True,True,1.0,yes,yes,False,True,no,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.33}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.81}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9193,correlation,IV,1,yes,,False,True,False,0.75,no,no,False,True,yes,True,"{""variables"": {""V1"": ""demand"", ""X"": ""supply"", ""Y"": ""rainfall"", ""V2"": ""yield_per_acre""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""V2"", ""X""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.3}, {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.4}, {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.09}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16685,backadj,collision,2,yes,no,False,True,False,0.0,,no,False,False,,,"{""variables"": {""X"": ""ability to speak english"", ""V1"": ""talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""Y"", ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+15651,ate,mediation,2,yes,yes,True,True,False,1.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.8}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.27}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9865,marginal,confounding,1,yes,,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""age"", ""V1"": ""hospital costs"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.56}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.62}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.16}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+427,correlation,fork,1,no,,False,True,False,0.6666666666666666,,,False,False,no,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.68}, {""event"": {""X"": 0, ""Y"": 0}, ""given"": {}, ""p"": 0.12}, {""event"": {""X"": 1, ""Y"": 0}, ""given"": {}, ""p"": 0.51}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4623,ett,chain,3,yes,no,False,True,False,0.3333333333333333,,no,False,False,yes,True,"{""variables"": {""X"": ""education_level"", ""V1"": ""skill"", ""Y"": ""black_hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.47}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.66}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10259,backadj,confounding,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5755,backadj,mediation,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6772,marginal,arrowhead,1,no,,False,True,True,0.5,no,no,True,True,no,True,"{""variables"": {""X"": ""visited_england"", ""V1"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""X"", ""Y""], [""X"", ""V1""], [""V1"", ""Y""], [""V1"", ""X""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.58}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.43}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11576,marginal,arrowhead,1,yes,,False,True,True,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""smoking"", ""Y"": ""lung cancer"", ""V2"": ""pollution""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.08}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.64}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.77}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10205,marginal,confounding,1,yes,,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.53}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12248,correlation,IV,1,no,,False,True,False,0.5,no,no,True,True,no,True,"{""variables"": {""V1"": ""unobserved"", ""X"": ""cigarette tax"", ""Y"": ""brown eyes""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.22}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.39}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.05}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+24350,correlation,arrowhead,1,yes,,False,True,False,0.25,no,no,False,True,yes,True,"{""variables"": {""V1"": ""brother"", ""X"": ""smoking"", ""Y"": ""lung_cancer""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.89}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.05}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.47}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16016,correlation,diamond,1,no,,False,True,False,0.0,no,no,True,True,no,True,"{""variables"": {""X"": ""vaccination"", ""V1"": ""vaccination_reaction"", ""Y"": ""black_hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""Y"", ""V1""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.09}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.04}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5400,marginal,mediation,1,no,no,True,True,True,1.0,no,no,True,True,no,True,"{""variables"": {""V1"": ""Ability to swim"", ""X"": ""studying habit"", ""Y"": ""exam score""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.13}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.28}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.66}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21327,ate,arrowhead,2,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""V1""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.6}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25377,det-counterfactual,diamondcut,3,yes,,False,True,False,0.75,,,False,False,,,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""Y"": ""employee""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 0}, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.5}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""V2"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""V2"": 1}, ""p"": 0.9}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""V2"": 0}, ""p"": 0.9}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""V2"": 1}, ""p"": 0.95}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3156,ate,diamond,2,yes,no,False,True,False,0.5,,no,False,False,yes,True,"{""variables"": {""X"": ""brother"", ""V1"": ""vaccination reaction"", ""Y"": ""smallpox survival""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.31}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.41}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+108,correlation,mediation,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.77}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.94}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.70}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11130,marginal,frontdoor,1,yes,,False,True,True,0.75,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""peanut allergy""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""X"", ""V1""], [""Y"", ""tar deposit""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.63}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.57}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.53}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17670,marginal,collision,1,yes,no,False,True,True,1.0,,no,False,False,yes,True,"{""variables"": {""X"": ""talent"", ""V1"": ""brown eyes"", ""Y"": ""elite institution admission status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.8}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.85}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.85}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+5794,correlation,mediation,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.46}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.29}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.27}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16510,marginal,collision,1,yes,yes,True,True,True,0.6666666666666666,,yes,True,False,yes,True,"{""variables"": {""X"": ""speaking english"", ""V1"": ""talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.85}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.94}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.94}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15019,backadj,fork,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""tanning salon treatment"", ""V1"": ""going to the beach"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25413,det-counterfactual,diamond,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""full moon"", ""V1"": ""sprinkler"", ""Y"": ""ground"", ""V2"": ""weather""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 1.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""V2"": 1}, ""p"": 1.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""V2"": 1}, ""p"": 1.0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+778,backadj,diamondcut,2,no,yes,False,True,False,0.0,,yes,False,False,,,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""Y"": ""employee"", ""V2"": ""visited_england""}, ""edges"": [[""X"", ""V2""], [""X"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""V2"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20749,correlation,mediation,1,yes,no,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.86}, {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.09}, {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.47}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11678,backadj,arrowhead,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""smoking"", ""Y"": ""lung cancer"", ""V2"": ""pollution""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12746,ett,mediation,3,yes,yes,True,True,False,0.6666666666666666,,yes,True,False,yes,True,"{""variables"": {""X"": ""brother"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.86}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.34}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+18399,correlation,mediation,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""department competitiveness"", ""Y"": ""lactose intolerance""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.15}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.77}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.06}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16676,collider_bias,collision,2,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""Ability to speak english"", ""V1"": ""Talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""Y"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11385,correlation,frontdoor,1,yes,,False,True,False,0.5,no,no,False,True,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""peanut_allergy""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""X"", ""V3""], [""V3"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.29}, {""event"": {""Y"": 1, ""X"": 0}, ""given"": {}, ""p"": 0.3}, {""event"": {""Y"": 1, ""X"": 1}, ""given"": {}, ""p"": 0.12}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19996,collider_bias,collision,2,no,no,True,True,False,1.0,,no,True,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""appearance"", ""Y"": ""relationship status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9727,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""age"", ""V1"": ""hospital costs"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.51}, {""event"": {""V1"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.37}, {""event"": {""V1"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.17}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11412,backadj,arrowhead,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""smoking"", ""Y"": ""lung cancer"", ""V2"": ""pollution""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16216,correlation,mediation,1,no,,False,True,False,0.6666666666666666,yes,yes,False,True,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.19}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.44}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.06}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6811,nie,arrowhead,3,no,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""visited_england"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.32},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.23},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.24},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.49},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.22},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.53},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.76},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.19}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25683,det-counterfactual,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19605,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22799,backadj,confounding,2,yes,no,False,True,False,0.0,,no,False,False,,,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12511,marginal,IV,1,no,,False,True,True,1.0,yes,yes,False,True,no,True,"{""variables"": {""V1"": ""poverty"", ""X"": ""water company"", ""V2"": ""liking spicy food"", ""Y"": ""cholera""}, ""edges"": [[""V1"", ""V2""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.9}, {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25116,correlation,IV,1,yes,,False,False,False,0.0,,,False,False,yes,True,"{""variables"": {""V1"": ""poverty"", ""X"": ""water company"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.0}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.0}, {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.0}, {""event"": {""X"": 0}, ""given"": {}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""X"": 1}, ""given"": {""Y"": 1}, ""p"": 0.0}, {""event"": {""X"": 0}, ""given"": {""Y"": 1}, ""p"": 0.0}, {""event"": {""X"": 1}, ""given"": {""Y"": 0}, ""p"": 0.0}, {""event"": {""X"": 0}, ""given"": {""Y"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.0}, {""event"
+6555,ate,arrowhead,2,no,,False,True,False,0.5,,,False,False,no,True,"{""variables"": {""V1"": ""visited_england"", ""X"": ""occupation"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.25}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.33}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22806,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.69}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.8}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.48}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25352,det-counterfactual,diamondcut,3,no,,False,True,False,0.75,,,False,False,,,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""Y"": ""employee""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""V2""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""X"": 0}, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 1}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""V2"": 1}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5825,backadj,mediation,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4673,nie,chain,3,no,no,True,True,False,0.3333333333333333,,no,True,False,no,True,"{""variables"": {""X"": ""education_level"", ""V1"": ""skill"", ""Y"": ""black_hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.55}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.87}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16664,backadj,collision,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""ability to speak english"", ""V1"": ""talent"", ""Y"": ""fame""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+673,ett,fork,3,yes,no,False,True,False,0.6666666666666666,,no,False,False,yes,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.41}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.73}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8498,ate,arrowhead,2,no,,False,True,False,1.0,,,False,False,no,True,"{""variables"": {""X"": ""Ability to speak english"", ""V1"": ""Smoking"", ""Y"": ""lifespan"", ""V2"": ""diabetes""}, ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.7}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.53}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22629,backadj,confounding,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""age"", ""V1"": ""hospital costs"", ""Y"": ""lip thickness""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4370,backadj,IV,2,no,no,True,True,False,0.0,,no,True,False,,,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""treatment assignment"", ""Y"": ""freckles""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+2666,backadj,mediation,2,no,no,True,True,False,0.0,,no,True,False,,,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9811,ate,confounding,2,no,,False,True,False,1.0,,,False,False,no,True,"{""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.01}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.14}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.76}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.88}, {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.59}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6515,ett,arrowhead,3,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""V1"": ""gender"", ""X"": ""residency"", ""Y"": ""brown eyes"", ""V2"": ""department competitiveness""}, ""edges"": [[""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""Y""], [""X"", ""V2""], [""V1"", ""V2""]], ""unobserved"": [""X""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.41}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+466,correlation,fork,1,yes,,False,True,False,0.6666666666666666,,,False,False,yes,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.43}, {""event"": {""X"": 0, ""Y"": 0}, ""given"": {}, ""p"": 0.22}, {""event"": {""X"": 1, ""Y"": 0}, ""given"": {}, ""p"": 0.31}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16007,backadj,diamond,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""vaccination status"", ""V1"": ""vaccination reaction"", ""Y"": ""black hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+2537,correlation,fork,1,no,,False,True,False,1.0,yes,yes,False,True,no,True,"{""variables"": {""X"": ""tanning salon treatment"", ""V1"": ""going to the beach"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.05}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.6}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.3}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17849,exp_away,collision,1,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""talent"",
+    ""V1"": ""brown eyes"",
+    ""Y"": ""elite institution admission status""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""V1"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.82},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 0}, ""p"": 0.99},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 1}, ""p"": 0.94},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 0}, ""p"": 0.97},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 1}, ""p"": 0.90}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+870,ate,diamondcut,2,yes,no,False,True,False,0.75,,no,False,False,yes,True,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""V2"": ""visited_england"", ""Y"": ""employee""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""], [""X"", ""Y""], [""V1"", ""Y""], [""X"", ""V1""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.24}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.6}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.39}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.74}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.18}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10274,marginal,confounding,1,no,,False,True,True,1.0,no,no,True,True,no,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.64}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.29}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12813,backadj,mediation,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""having a brother"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10044,marginal,confounding,1,no,,False,True,True,1.0,no,no,True,True,no,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.57}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.58}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+30,ett,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.64}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21362,marginal,arrowhead,1,yes,,False,True,True,0.75,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""X"", ""V1""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.97}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.53}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.69}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19479,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+18269,nde,mediation,3,yes,yes,True,True,False,0.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""encouragement_level"", ""V1"": ""studying_habit"", ""Y"": ""brown_eyes""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.83}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.52}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.45}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.21}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.99}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.28}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+5942,nie,mediation,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{
+  ""variables"": {
+    ""X"": ""Gender"",
+    ""V1"": ""Department competitiveness"",
+    ""Y"": ""Peanut allergy""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.45},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.11},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.42},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.07},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.49},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.09}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+1156,nie,diamond,3,yes,yes,True,True,False,0.25,,yes,True,False,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""private"", ""Y"": ""prisoner""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.33}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.56}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17178,marginal,chain,1,no,yes,False,True,True,0.6666666666666666,no,no,True,True,no,True,"{""variables"": {""V1"": ""brother"", ""X"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.88}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.12}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.26}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+2825,ett,mediation,3,no,no,True,True,False,1.0,,no,True,False,no,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.44}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.39}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9039,ett,chain,3,no,no,True,True,False,0.6666666666666666,,no,True,False,no,True,"{""variables"": {""X"": ""citrus"", ""V1"": ""vitmain C"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.54}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.24}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16872,ate,IV,2,no,,False,True,False,0.75,,,False,False,no,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""X"": ""treatment assignment"",
+    ""Y"": ""cholesterol level""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""nie"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.57},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.62},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.61},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.28}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+14984,marginal,fork,1,no,yes,False,True,True,0.6666666666666666,no,no,True,True,no,True,"{""variables"": {""V1"": ""waking_up"", ""X"": ""rainfall"", ""V2"": ""traffic""}, ""edges"": [[""V1"", ""X""], [""V2"", ""X""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""V1"", ""outcome"": ""X"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.11}, {""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 0.39}, {""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 0.70}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6711,ett,arrowhead,3,yes,,False,True,False,0.5,,,False,False,yes,True,"{""variables"": {""V1"": ""visited_england"", ""X"": ""occupation"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.22}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.62}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+7798,ate,arrowhead,2,yes,,False,True,False,0.75,,,False,False,yes,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.42}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.56}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+7613,correlation,arrowhead,1,no,no,True,True,False,0.75,yes,yes,False,True,no,True,"{
+  ""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [""Other unobserved factors""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.42},
+    {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.20},
+    {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.31}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+14867,correlation,fork,1,no,no,True,True,False,0.6666666666666666,no,no,True,True,no,True,"{""variables"": {""V1"": ""waking_up"", ""X"": ""rainfall"", ""V2"": ""traffic""}, ""edges"": [[""V1"", ""X""], [""V2"", ""X""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""X"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.04}, {""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 0.44}, {""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 0.03}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+24107,nie,arrowhead,3,no,,False,True,False,0.5,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""brother"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lung_cancer"",
+    ""V2"": ""pollution""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.77},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.52},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.58},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.94},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.64},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.68},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.36},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.05}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+4765,ate,IV,2,no,,False,True,False,1.0,,,False,False,no,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""V2"": ""proximity to a college"",
+    ""X"": ""drinking coffee"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""V2"", ""X""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.38},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.49},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 0}, ""p"": 0.13},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 1}, ""p"": 0.52}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+21148,nie,arrowhead,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""playing card games"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lifespan"",
+    ""V2"": ""diabetes""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""X"", ""V2""],
+    [""V1"", ""Y""],
+    [""V1"", ""V2""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.23},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.52},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.75},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.8},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.58},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.51},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.22},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.88}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+6566,backadj,arrowhead,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""visited_england"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+9922,ett,confounding,3,no,,False,True,False,1.0,,,False,False,,,"{""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.46}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.04}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.17}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.84}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.89}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22581,ate,confounding,2,yes,,False,True,False,1.0,,,False,False,yes,True,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.96},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.74},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.23},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.02},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.46}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+23276,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""pre-conditions"", ""X"": ""having a brother"", ""Y"": ""disease""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.39}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.2}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.31}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+11480,correlation,arrowhead,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""smoking"", ""Y"": ""lung cancer"", ""V2"": ""pollution""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.02}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.39}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.01}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8363,nie,mediation,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.8}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.26}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.52}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.88}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.41}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+24295,correlation,arrowhead,1,no,,False,True,False,0.25,no,no,True,True,no,True,"{""variables"": {""V1"": ""brother"", ""X"": ""smoking"", ""Y"": ""lung_cancer""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""X""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.93}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.03}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.51}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16894,backadj,IV,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""treatment assignment"", ""Y"": ""cholesterol level"", ""V2"": ""having a sister""}, ""edges"": [[""V1"", ""V2""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6712,nie,arrowhead,3,yes,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""visited_england"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.19},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.61},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.72},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.15},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.4},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.43},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.73},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.06}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25791,det-counterfactual,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,,,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20301,correlation,arrowhead,1,yes,no,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""parents' intelligence"", ""V1"": ""parents' social status"", ""Y"": ""lactose intolerance"", ""V2"": ""other unobserved factors""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 0}, ""given"": {}, ""p"": 0.93}, {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.07}, {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.79}, {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.03}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20017,collider_bias,collision,2,yes,yes,True,True,False,1.0,,yes,True,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""appearance"", ""Y"": ""relationship status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25193,ate,IV,2,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""poverty"", ""V1"": ""water company"", ""Y"": ""freckles"", ""V2"": ""water quality""}, ""edges"": [[""X"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""X""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.47}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.41}, {""event"": {""V2"": 1}, ""given"": {""V1"": 0}, ""p"": 0.5}, {""event"": {""V2"": 1}, ""given"": {""V1"": 1}, ""p"": 0.18}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+14444,marginal,fork,1,yes,no,False,True,True,0.6666666666666666,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""Ability to speak english"", ""V1"": ""smoker"", ""Y"": ""the forest""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.94}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.69}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.52}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3795,correlation,mediation,1,no,,False,True,False,0.6666666666666666,yes,yes,False,True,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.59}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.16}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.47}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1437,correlation,diamond,1,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""X"": ""full moon"", ""V1"": ""sprinkler"", ""Y"": ""ground""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.2}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.31}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22219,backadj,confounding,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""V1"": ""gender"", ""X"": ""treatment"", ""Y"": ""peanut allergy""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+21363,marginal,arrowhead,1,no,,False,True,True,0.75,yes,yes,False,True,no,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""X"", ""V1""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.97}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.53}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.69}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17305,ate,chain,2,no,no,True,True,False,0.6666666666666666,,no,True,False,no,True,"{""variables"": {""V1"": ""brother"", ""X"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.64}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.79}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19180,marginal,arrowhead,1,no,,False,True,True,0.75,no,no,True,True,no,True,"{""variables"": {""X"": ""gender"", ""V1"": ""residency"", ""Y"": ""freckles"", ""V2"": ""department competitiveness""}, ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.83}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.68}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23751,ett,frontdoor,3,yes,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""freckles"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""nde"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.93},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.60},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.88},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.54},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.56},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.10}
+  ],
+  ""threshold"": 0.0,
+  ""yes_if"": ""greater""
+}"
+12655,marginal,IV,1,yes,,False,True,True,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""poverty"", ""X"": ""water company"", ""V2"": ""liking spicy food"", ""Y"": ""cholera""}, ""edges"": [[""V1"", ""V2""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.63}, {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.65}, {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.30}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+17638,backadj,IV,2,no,no,True,True,False,0.0,,no,True,False,,,"{""variables"": {""V1"": ""unobserved"", ""X"": ""education level"", ""Y"": ""foot size""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20057,collider_bias,collision,2,yes,no,False,True,False,1.0,,no,False,False,,,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""appearance"", ""Y"": ""relationship status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1436,correlation,diamond,1,yes,,False,True,False,0.75,,,False,False,yes,True,"{""variables"": {""X"": ""full moon"", ""V1"": ""sprinkler"", ""Y"": ""ground""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.2}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.31}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12997,ate,mediation,2,yes,yes,True,True,False,0.6666666666666666,,yes,True,False,yes,True,"{""variables"": {""X"": ""brother"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.84}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.29}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19471,nie,arrowhead,3,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""liking spicy food"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.51},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.35},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.43},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.20},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.50},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.05},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.61},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.29},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.87}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+13374,marginal,fork,1,yes,,False,True,True,0.3333333333333333,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""candle"", ""Y"": ""dark room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.14}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.92}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.59}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4483,marginal,chain,1,yes,yes,True,True,True,0.3333333333333333,no,no,False,True,yes,True,"{""variables"": {""X"": ""education_level"", ""V1"": ""skill"", ""Y"": ""black_hair""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.13}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.37}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.45}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+26091,det-counterfactual,frontdoor,3,yes,no,False,True,False,0.5,,no,False,False,,,"{""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""peanut_allergy""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""Y"", ""tar_deposit""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": {""V1"": 0}, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 1.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""tar_deposit"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""tar_deposit"": 0}, ""p"": 0.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""tar_deposit"": 1}, ""p"": 1.0}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""tar_deposit"": 1}, ""p"": 0.0}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16799,exp_away,collision,1,yes,no,False,True,False,0.6666666666666666,,no,False,False,,,"{
+  ""variables"": {
+    ""X"": ""speaking english"",
+    ""V1"": ""talent"",
+    ""Y"": ""fame""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""V1"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.91},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 0}, ""p"": 0.97},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""Y"": 1}, ""p"": 0.91},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 0}, ""p"": 0.97},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""Y"": 1}, ""p"": 0.82}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+7436,collider_bias,collision,2,no,no,True,True,False,1.0,,no,True,False,,,"{""variables"": {""X"": ""personality"", ""V1"": ""freckles"", ""Y"": ""relationship status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+19243,ate,arrowhead,2,yes,,False,True,False,0.5,,,False,False,yes,True,"{""variables"": {""X"": ""liking_spicy_food"", ""V1"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.53}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.35}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25329,det-counterfactual,mediation,3,yes,yes,True,True,False,1.0,,yes,True,False,,,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""alarm clock""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6713,nie,arrowhead,3,no,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""visited_england"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.29},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.19},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.61},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.72},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.15},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.4},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.43},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.73},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.06}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+17513,ate,IV,2,yes,,False,True,False,0.0,,,False,False,yes,True,"{""variables"": {""V1"": ""unobserved"", ""X"": ""proximity"", ""Y"": ""foot_size"", ""V2"": ""education_level""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.22}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.39}, {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.84}, {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.47}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20680,backadj,mediation,2,no,yes,False,True,False,0.0,,yes,False,False,,,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+18311,nde,mediation,3,yes,yes,True,True,False,0.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""encouragement_level"", ""V1"": ""studying_habit"", ""Y"": ""brown_eyes""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.94}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.64}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.7}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.31}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.91}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.25}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22433,ett,confounding,3,no,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.82},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.71},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.25},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.11},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.46}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+24901,correlation,IV,1,no,,False,True,False,0.75,no,no,True,True,no,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""X"": ""cigarette tax"",
+    ""Y"": ""infant's birth weight""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.25},
+    {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.8},
+    {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.14}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+11223,ett,frontdoor,3,yes,yes,True,True,False,0.5,,yes,True,False,,,"{
+  ""variables"": {""V1"": ""gender"", ""X"": ""smoking"", ""Y"": ""peanut_allergy"", ""V2"": ""tar_deposit""},
+  ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.41},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.67},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.40},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.68},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0}, ""p"": 0.34},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1}, ""p"": 0.83}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+20996,nde,mediation,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.79}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.9}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.45}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.79}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4214,marginal,IV,1,no,yes,False,True,True,0.75,no,no,True,True,no,True,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""treatment assignment"", ""Y"": ""freckles""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.41}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.09}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.61}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22040,ate,IV,2,yes,,False,True,False,0.5,,,False,False,yes,True,"{
+  ""variables"": {
+    ""V1"": ""demand"",
+    ""V2"": ""yield_per_acre"",
+    ""X"": ""full_moon"",
+    ""Y"": ""price""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V2"", ""X""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {""V2"": 0}, ""p"": 0.69},
+    {""event"": {""X"": 1}, ""given"": {""V2"": 1}, ""p"": 0.24},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.62},
+    {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.49}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+5342,nde,mediation,3,yes,,False,True,False,1.0,,,False,False,yes,True,"{
+  ""variables"": {
+    ""V1"": ""Ability to swim"",
+    ""X"": ""Studying habit"",
+    ""Y"": ""Exam score""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.18},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.43},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.52},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.75},
+    {""event"": {""X"": 1}, ""given"": {""V1"": 0}, ""p"": 0.38},
+    {""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 0.83}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+13109,backadj,fork,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8783,nie,arrowhead,3,yes,,False,True,False,0.75,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""speak_english"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lifespan"",
+    ""V2"": ""diabetes""
+  },
+  ""edges"": [
+    [""X"", ""Y""],
+    [""X"", ""V2""],
+    [""V1"", ""Y""],
+    [""V1"", ""V2""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.79},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.29},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.87},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.49},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.15},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.46},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.39},
+    {""event"": {""V2"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.73},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.11}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+11811,nie,arrowhead,3,no,,False,True,False,0.5,,,False,False,,,"{
+  ""variables"": {
+    ""X"": ""listening_to_jazz"",
+    ""V1"": ""smoking"",
+    ""Y"": ""lung_cancer"",
+    ""V2"": ""pollution""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.27},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.58},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.28},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.55},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.32},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.45},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.72},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.68},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.53}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+9354,backadj,IV,2,no,yes,False,True,False,0.0,,yes,False,False,,,"{""variables"": {""V1"": ""demand"", ""X"": ""supply"", ""Y"": ""rainfall"", ""V2"": ""yield_per_acre""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""], [""V2"", ""X""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+521,ate,fork,2,no,yes,False,True,False,0.6666666666666666,,yes,False,False,no,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""candle"", ""Y"": ""room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.51}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.93}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10745,backadj,arrowhead,2,yes,,False,True,False,0.0,,,False,False,,,"{
+  ""variables"": {""X"": ""maternal_smoking_status"", ""V1"": ""health_condition"", ""Y"": ""infant_birth_weight"", ""V2"": ""freckles""},
+  ""edges"": [[""X"", ""Y""], [""X"", ""V2""], [""V1"", ""Y""], [""V1"", ""V2""], [""Y"", ""V2""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""correlation"",
+  ""treatment"": ""X"",
+  ""outcome"": ""V2"",
+  ""condition"": ""Y"",
+  ""probabilities"": [],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+10249,backadj,confounding,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""Y"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25032,ate,IV,2,yes,,False,True,False,0.75,,,False,False,yes,True,"{
+  ""variables"": {
+    ""V1"": ""unobserved confounders"",
+    ""X"": ""cigarette tax"",
+    ""Y"": ""infant's birth weight""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [""V1""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.34},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.42},
+    {""event"": {""X"": 1}, ""given"": {""X"": 0}, ""p"": 0.34},
+    {""event"": {""X"": 1}, ""given"": {""X"": 1}, ""p"": 0.63}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+7590,ett,arrowhead,3,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""X"": ""liking spicy food"", ""V1"": ""parents' social status"", ""Y"": ""child's intelligence""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]], ""unobserved"": [""V2""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.31}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.68}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12210,backadj,IV,2,no,no,True,True,False,0.0,,no,True,False,,,"{""variables"": {""V1"": ""unobserved confounders"", ""X"": ""maternal smoking status"", ""Y"": ""brown eyes""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+16383,marginal,mediation,1,yes,,False,True,True,0.6666666666666666,no,no,False,True,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.02}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.48}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.38}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6381,marginal,arrowhead,1,yes,,False,True,True,0.75,no,no,False,True,yes,True,"{""variables"": {""X"": ""gender"", ""V1"": ""residency"", ""Y"": ""brown eyes"", ""V2"": ""department competitiveness""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""Y""], [""X"", ""V2""], [""V1"", ""V2""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.86}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.52}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.48}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+7200,marginal,collision,1,no,yes,False,True,True,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""respiratory issues"", ""V1"": ""black hair"", ""Y"": ""hospitalization status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.51}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.03}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.03}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+2808,ate,mediation,2,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.45}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.22}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+2821,backadj,mediation,2,yes,,False,True,False,0.0,,,False,False,,,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12134,ett,chain,3,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""listening to jazz"", ""V1"": ""tar deposit"", ""Y"": ""lung cancer""}, ""edges"": [[""X"", ""V1""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.14}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.34}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1266,marginal,diamond,1,yes,yes,True,True,True,0.25,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""private"", ""Y"": ""prisoner"", ""V2"": ""corporal""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V1"", ""Y""], [""V2"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.73}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.24}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.71}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+15699,nde,mediation,3,yes,yes,True,True,False,1.0,,yes,True,False,yes,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""curly hair""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.69}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.25}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.73}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.1}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.71}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+2167,correlation,fork,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{""variables"": {""V1"": ""solar eclipse"", ""X"": ""traffic"", ""Y"": ""Alice arriving to school""}, ""edges"": [[""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.85}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.07}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.12}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8467,correlation,arrowhead,1,yes,,False,True,False,0.5,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""speaking_english"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""X"", ""V1""], [""V1"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.08}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.63}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.03}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23308,ate,arrowhead,2,no,,False,True,False,0.0,,,False,False,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""health_condition"", ""Y"": ""infant_mortality""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""V1""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.83}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.65}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+8033,correlation,mediation,1,yes,no,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""lactose intolerance""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.08}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.82}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.02}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10297,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""V2"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""V2""], [""X"", ""V2""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""V2"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.6}, {""event"": {""X"": 0, ""V2"": 1}, ""given"": {}, ""p"": 0.31}, {""event"": {""X"": 1, ""V2"": 1}, ""given"": {}, ""p"": 0.25}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22708,backadj,confounding,2,no,,False,True,False,0.0,,,False,False,,,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+2931,correlation,mediation,1,yes,,False,True,False,1.0,,,False,False,yes,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.55}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.2}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.15}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3033,ate,mediation,2,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""my decision"", ""V1"": ""penguin mood"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.41}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+12454,marginal,IV,1,yes,,False,True,True,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""poverty"", ""X"": ""water company"", ""V2"": ""liking spicy food"", ""Y"": ""cholera""}, ""edges"": [[""V1"", ""V2""], [""V1"", ""Y""], [""X"", ""V2""], [""V2"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""V2"": 0}, ""p"": 0.77}, {""event"": {""Y"": 1}, ""given"": {""V2"": 1}, ""p"": 0.51}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+25672,det-counterfactual,mediation,3,no,no,True,True,False,1.0,,no,True,False,,,"{""variables"": {""X"": ""gender"", ""V1"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 0}, ""given"": {""X"": 0}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+23216,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""pre-conditions"", ""X"": ""having a brother"", ""Y"": ""disease""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.18}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.36}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22562,ett,confounding,3,yes,,False,True,False,1.0,,,False,False,,,"{
+  ""variables"": {""X"": ""age"", ""V2"": ""hospital costs"", ""Y"": ""lip thickness""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.96},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.74},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.24},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.02},
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.4}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+18821,backadj,arrowhead,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{
+  ""variables"": {""X"": ""gender"", ""V1"": ""residency"", ""V2"": ""department competitiveness"", ""Y"": ""freckles""},
+  ""edges"": [[""X"", ""V2""], [""X"", ""Y""], [""V1"", ""V2""], [""V1"", ""Y""], [""V2"", ""Y""]],
+  ""unobserved"": [""V1""],
+  ""query"": ""correlation"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": ""V2"",
+  ""probabilities"": [],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+13873,ate,diamond,2,no,yes,False,True,False,0.0,,yes,False,False,no,True,"{""variables"": {""X"": ""visited England"", ""V1"": ""private"", ""Y"": ""prisoner's death""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.36}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.83}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+412,nde,mediation,3,yes,,False,True,False,0.6666666666666666,,,False,False,yes,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""wife"", ""Y"": ""ringing alarm""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.03}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.5}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.97}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.63}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.84}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+13407,correlation,diamondcut,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""ceo"", ""V1"": ""director"", ""V2"": ""manager"", ""Y"": ""foot size""}, ""edges"": [[""X"", ""V1""], [""X"", ""V2""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.34}, {""event"": {""V2"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.57}, {""event"": {""V2"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.14}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10251,ate,confounding,2,no,,False,True,False,1.0,,,False,False,no,True,"{
+  ""variables"": {
+    ""V1"": ""kidney stone size"",
+    ""X"": ""treatment"",
+    ""Y"": ""lip thickness""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.03},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.13},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.78},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.91},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.42}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+25658,det-counterfactual,mediation,3,yes,no,False,True,False,1.0,,no,False,False,,,"{""variables"": {""X"": ""Ability to swim"", ""V1"": ""studying habit"", ""Y"": ""exam score""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+4109,exp_away,collision,1,yes,,False,True,False,0.6666666666666666,,,False,False,,,"{""variables"": {""V1"": ""appearance"", ""X"": ""lip_thickness"", ""Y"": ""fame""}, ""edges"": [[""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.48}, {""event"": {""X"": 1}, ""given"": {""V1"": 0, ""Y"": 0}, ""p"": 0.01}, {""event"": {""X"": 1}, ""given"": {""V1"": 0, ""Y"": 1}, ""p"": 0.03}, {""event"": {""X"": 1}, ""given"": {""V1"": 1, ""Y"": 0}, ""p"": 0.0}, {""event"": {""X"": 1}, ""given"": {""V1"": 1, ""Y"": 1}, ""p"": 0.02}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3584,correlation,mediation,1,no,,False,True,False,0.6666666666666666,yes,yes,False,True,no,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.88}, {""event"": {""Y"": 0}, ""given"": {""X"": 0}, ""p"": 0.07}, {""event"": {""Y"": 0}, ""given"": {""X"": 1}, ""p"": 0.43}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+1499,backadj,diamond,2,yes,yes,True,True,False,0.0,,yes,True,False,,,"{""variables"": {""X"": ""full moon"", ""V1"": ""sprinkler"", ""Y"": ""ground"", ""V2"": ""weather""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V2"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""correlation"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": ""V1"", ""probabilities"": [], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+26180,det-counterfactual,IV,3,no,yes,False,False,False,0.0,,yes,False,False,,,"{""variables"": {""V1"": ""unobserved"", ""X"": ""cigarette tax"", ""Y"": ""brown eyes""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {""V1"": 1}, ""p"": 1}, {""event"": {""Y"": 1}, ""given"": {""X"": 1"", ""V1"": 1}, ""p"": 1}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+13183,ett,fork,3,no,yes,False,True,False,0.3333333333333333,,yes,False,False,no,True,"{""variables"": {""X"": ""drinking coffee"", ""V1"": ""candle"", ""Y"": ""dark room""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.88}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.56}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+21146,ett,arrowhead,3,no,,False,True,False,0.75,,,False,False,no,True,"{""variables"": {""X"": ""playing card games"", ""V1"": ""smoking"", ""Y"": ""lifespan""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""V1""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.4}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.58}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+20962,ate,mediation,2,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""smoking"", ""V1"": ""effort"", ""Y"": ""freckles""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.91}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.65}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+7110,marginal,collision,1,no,yes,False,True,True,1.0,,yes,False,False,no,True,"{""variables"": {""X"": ""respiratory issues"", ""V1"": ""black hair"", ""Y"": ""hospitalization status""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.5}, {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.19}, {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.19}], ""threshold"": 0.0, ""yes_if"": ""greater""}"
+3792,marginal,mediation,1,yes,no,False,True,True,0.6666666666666666,yes,yes,True,True,yes,True,"{""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""}, ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.59}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.38}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.8}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22754,marginal,confounding,1,no,yes,False,True,True,1.0,no,no,True,True,no,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""ability to speak english"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.49}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.18}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.71}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+3816,nie,mediation,3,yes,,False,True,False,0.6666666666666666,,,False,False,yes,True,"{
+  ""variables"": {""X"": ""sister"", ""V1"": ""blood pressure"", ""Y"": ""heart condition""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""]],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.66},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.09},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.91},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.25},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0}, ""p"": 0.47},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1}, ""p"": 0.19}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+19280,correlation,arrowhead,1,yes,,False,True,False,1.0,no,no,False,True,yes,True,"{
+  ""variables"": {""X"": ""liking spicy food"", ""V1"": ""occupation"", ""Y"": ""salary"", ""V2"": ""skill""},
+  ""edges"": [[""X"", ""V1""], [""X"", ""Y""], [""V1"", ""Y""], [""V2"", ""V1""], [""V2"", ""Y""]],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""X"": 1}, ""given"": {}, ""p"": 0.93},
+    {""event"": {""X"": 0, ""Y"": 1}, ""given"": {}, ""p"": 0.01},
+    {""event"": {""X"": 1, ""Y"": 1}, ""given"": {}, ""p"": 0.29}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+19301,ett,arrowhead,3,no,,False,True,False,0.5,,,False,False,no,True,"{""variables"": {""X"": ""liking_spicy_food"", ""V1"": ""skill"", ""Y"": ""salary""}, ""edges"": [[""X"", ""Y""], [""V1"", ""Y""], [""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [""V1""], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.35}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.33}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+6659,nde,arrowhead,3,no,yes,False,True,False,0.75,,yes,False,False,,,"{
+  ""variables"": {
+    ""X"": ""visited_england"",
+    ""V1"": ""occupation"",
+    ""V2"": ""skill"",
+    ""Y"": ""salary""
+  },
+  ""edges"": [
+    [""X"", ""V1""],
+    [""X"", ""Y""],
+    [""V1"", ""Y""],
+    [""V2"", ""V1""],
+    [""V2"", ""Y""]
+  ],
+  ""unobserved"": [""V2""],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 0}, ""p"": 0.4},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 0, ""V2"": 1}, ""p"": 0.15},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 0}, ""p"": 0.02},
+    {""event"": {""V1"": 1}, ""given"": {""X"": 1, ""V2"": 1}, ""p"": 0.24},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 0}, ""p"": 0.26},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 0, ""V1"": 1}, ""p"": 0.61},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 0}, ""p"": 0.55},
+    {""event"": {""Y"": 1}, ""given"": {""X"": 1, ""V1"": 1}, ""p"": 0.68},
+    {""event"": {""V2"": 1}, ""given"": {}, ""p"": 0.11}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+9437,correlation,confounding,1,yes,,False,True,False,0.6666666666666666,no,no,False,True,yes,True,"{""variables"": {""V1"": ""gender"", ""X"": ""brother"", ""Y"": ""recovery""}, ""edges"": [[""V1"", ""X""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.6}, {""event"": {""Y"": 1}, ""given"": {""X"": 0}, ""p"": 0.27}, {""event"": {""Y"": 1}, ""given"": {""X"": 1}, ""p"": 0.18}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+10491,ate,confounding,2,no,,False,True,False,1.0,,,False,False,no,True,"{
+  ""variables"": {
+    ""V1"": ""pre-conditions"",
+    ""X"": ""vaccination"",
+    ""Y"": ""lactose intolerance""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.07},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.18},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.81},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.94},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.5}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+10237,correlation,confounding,1,yes,,False,True,False,1.0,yes,yes,True,True,yes,True,"{""variables"": {""V1"": ""kidney stone size"", ""X"": ""treatment"", ""V2"": ""lip thickness""}, ""edges"": [[""V1"", ""X""], [""V1"", ""V2""], [""X"", ""V2""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""V2"", ""condition"": null, ""probabilities"": [{""event"": {""X"": 1}, ""given"": {}, ""p"": 0.73}, {""event"": {""X"": 0, ""V2"": 1}, ""given"": {}, ""p"": 0.21}, {""event"": {""X"": 1, ""V2"": 1}, ""given"": {}, ""p"": 0.34}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
+22303,ett,confounding,3,no,,False,True,False,0.6666666666666666,,,False,False,,,"{
+  ""variables"": {
+    ""V1"": ""gender"",
+    ""X"": ""treatment"",
+    ""Y"": ""peanut_allergy""
+  },
+  ""edges"": [
+    [""V1"", ""X""],
+    [""V1"", ""Y""],
+    [""X"", ""Y""]
+  ],
+  ""unobserved"": [],
+  ""query"": ""marginal"",
+  ""treatment"": ""X"",
+  ""outcome"": ""Y"",
+  ""condition"": null,
+  ""probabilities"": [
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 0}, ""p"": 0.87},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 0, ""X"": 1}, ""p"": 0.77},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 0}, ""p"": 0.27},
+    {""event"": {""Y"": 1}, ""given"": {""V1"": 1, ""X"": 1}, ""p"": 0.13},
+    {""event"": {""V1"": 1}, ""given"": {}, ""p"": 0.54}
+  ],
+  ""threshold"": 0.5,
+  ""yes_if"": ""greater""
+}"
+5954,ett,mediation,3,no,yes,False,True,False,1.0,,yes,False,False,no,True,"{""variables"": {""V1"": ""gender"", ""X"": ""department competitiveness"", ""Y"": ""peanut allergy""}, ""edges"": [[""V1"", ""X""], [""V1"", ""Y""], [""X"", ""Y""]], ""unobserved"": [], ""query"": ""marginal"", ""treatment"": ""X"", ""outcome"": ""Y"", ""condition"": null, ""probabilities"": [{""event"": {""Y"": 1}, ""given"": {""V1"": 0}, ""p"": 0.44}, {""event"": {""Y"": 1}, ""given"": {""V1"": 1}, ""p"": 0.88}], ""threshold"": 0.5, ""yes_if"": ""greater""}"
