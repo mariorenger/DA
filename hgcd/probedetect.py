@@ -54,7 +54,9 @@ def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optiona
     tok = lm.tok
     n_tail = len(tok("a\n\n", add_special_tokens=False).input_ids) - len(tok("a", add_special_tokens=False).input_ids)
     spans = [len(tok(t, add_special_tokens=False).input_ids) if t else 0 for t in (lasts or [""] * len(prompts))]
-    X, S = [], []
+    X, S, LS = [], [], []
+    base = lm.model.model if hasattr(lm.model, "model") else None
+    norm, head = (getattr(base, "norm", None), getattr(lm.model, "lm_head", None))
     i = 0
     while i < len(prompts):
         try:
@@ -71,11 +73,26 @@ def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optiona
             for b, n in enumerate(sp):
                 if n < 1:
                     S.append([0.0, 0.0, 0.0])
+                    LS.append(np.zeros((len(layers), 2)))
                     continue
                 a, e = L - n_tail - n, L - n_tail                     # absolute token range of the last step
                 lg = o.logits[b, a - 1 - (L - K): e - 1 - (L - K)].float().log_softmax(-1)
-                lp = lg.gather(1, enc.input_ids[b, a:e].unsqueeze(1)).squeeze(1)
+                ids = enc.input_ids[b, a:e]
+                lp = lg.gather(1, ids.unsqueeze(1).to(lg.device)).squeeze(1)
                 S.append([float(lp.mean()), float(lp.min()), float(lp.sum())])
+                # logit lens: the next-token distribution read from each layer; mean log-prob of the written tokens and
+                # top-1 agreement with the final layer (no training, no labels)
+                ls = np.zeros((len(layers), 2))
+                if norm is not None and head is not None:
+                    top = lg.argmax(-1)
+                    for k, l in enumerate(layers):
+                        if l == 0:
+                            continue
+                        h = o.hidden_states[l][b, a - 1: e - 1].to(head.weight.device)
+                        z = head(norm.to(h.device)(h) if norm.weight.device != h.device else norm(h)).float().log_softmax(-1)
+                        ls[k, 0] = float(z.gather(1, ids.unsqueeze(1).to(z.device)).mean())
+                        ls[k, 1] = float((z.argmax(-1).to(top.device) == top).float().mean())
+                LS.append(ls)
             i += bs
             del o
         except torch.cuda.OutOfMemoryError:
@@ -83,7 +100,7 @@ def feats(lm: LM, prompts: List[str], layers: List[int], bs: int, lasts: Optiona
             if bs == 1:
                 raise
             bs = max(1, bs // 2)
-    return torch.cat(X).numpy(), np.array(S)
+    return torch.cat(X).numpy(), np.array(S), np.array(LS)
 
 
 def surface(step: str, frac: float) -> List[float]:
@@ -133,8 +150,8 @@ def build_rows(lm: LM, chains: List[Dict], mode: str, rng: random.Random, layers
             surf.append(surface(steps[-1], len(steps) / max(1, len(jb["c"]["body"]))))
             lasts.append(steps[-1])
     _log(f"[{tag}/{mode}] {len(jobs)} jobs, {len(prompts)} prefixes")
-    X, SP = feats(lm, prompts, layers, args.fbs, lasts)
-    return dict(X=X, y=np.array(labels), uid=np.array(uids), S=np.array(surf, dtype=np.float64), SP=SP)
+    X, SP, LS = feats(lm, prompts, layers, args.fbs, lasts)
+    return dict(X=X, y=np.array(labels), uid=np.array(uids), S=np.array(surf, dtype=np.float64), SP=SP, LS=LS)
 
 
 def step_slip(steps: List[str]) -> Optional[int]:
@@ -241,10 +258,10 @@ def main():
         return pr, np.array(meta), lasts
 
     pr, nat_meta, lasts = step_rows(nat)
-    NX, NSP = feats(lm, pr, layers, args.fbs, lasts)
+    NX, NSP, NLS = feats(lm, pr, layers, args.fbs, lasts)
     _log(f"natural step prefixes {len(pr)}")
     pr, out_meta, lasts = step_rows(tr_all, 2, random.Random(args.seed + 4))
-    OX, OSP = feats(lm, pr, layers, args.fbs, lasts)
+    OX, OSP, _ = feats(lm, pr, layers, args.fbs, lasts)
     out_y = out_meta[:, 4].astype(int)
     out_uid = np.array([tr_all[int(ci)]["uid"] for ci in out_meta[:, 0]])
     _log(f"outcome-probe rows {len(out_y)} ({int(out_y.sum())} from wrong chains)")
@@ -289,6 +306,20 @@ def main():
             r0 = res[-2]
             _log(f"layer {l} {fam}: " + " ".join(f"{k}={r0[k]:.3f}" for k in ["val", "test_result", "test_operand", "nat_slip", "nat_chain"])
                  + f" | shuffled test_result={res[-1]['test_result']:.3f}")
+    # label-free arms (no training): logit-lens surprisal and disagreement with the final layer, per layer
+    for li, l in enumerate(layers):
+        if l == 0:
+            continue
+        for name, f in [("lens_lp", lambda A, li=li: -A[:, li, 0]), ("lens_agree", lambda A, li=li: 1 - A[:, li, 1])]:
+            z = f(TR["LS"])
+            row = dict(family=name, layer=l, shuffled=False, val=auroc(z[isv & (TR["y"] == 1)], z[isv & (TR["y"] == 0)]))
+            for m in ["result", "operand"]:
+                zz = f(TE[m]["LS"])
+                row[f"test_{m}"] = auroc(zz[TE[m]["y"] == 1], zz[TE[m]["y"] == 0])
+            row.update(nat_eval(f(NLS)))
+            res.append(row)
+            scorers[(name, l)] = f
+        _log(f"layer {l} lens: " + " ".join(f"{r['family']}: val={r['val']:.3f} slip={r['nat_slip']:.3f}" for r in res[-2:]))
     # baselines that need no hidden state: surface features and surprisal of the step (off-policy detector), same training data
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
@@ -309,17 +340,19 @@ def main():
 
     # ---- thresholds and triggers per family (selected on validation only)
     sel, trig = {}, {}
-    for fam in ["interv", "outcome"]:
+    for fam in ["interv", "outcome", "lens_lp"]:
         dd = D[(D.family == fam) & (~D.shuffled) & (D.layer > 0)]
         bl = int(dd.loc[dd.val.idxmax(), "layer"])
         li = layers.index(bl)
         sc = scorers[(fam, bl)]
         if fam == "interv":
             neg = sc(TR["X"][isv & (TR["y"] == 0), li])
-        else:
+        elif fam == "outcome":
             neg = sc(OX[isv_o & (out_y == 0), li])
+        else:
+            neg = sc(TR["LS"][isv & (TR["y"] == 0)])
         tau = float(np.quantile(neg, 1 - args.fpr))
-        z = sc(NX[:, li])
+        z = sc(NX[:, li]) if fam != "lens_lp" else sc(NLS)
         first = {}
         for c, t, v in zip(ci_arr, t_arr, z):
             if v > tau and int(c) not in first:
@@ -344,9 +377,11 @@ def main():
         return flags
 
     rr = random.Random(args.seed + 3)
-    arms = {"probe_cue": list(trig["interv"].items()), "probe_cue_out": list(trig["outcome"].items())}
+    arms = {"probe_cue": list(trig["interv"].items()), "probe_cue_out": list(trig["outcome"].items()),
+            "lens_cue": list(trig["lens_lp"].items())}
     arms["rand_cue"] = [(ci, rr.randint(0, max(0, len(nat[ci]["body"]) - 2))) for ci, _ in arms["probe_cue"]]
     arms["rand_cue_out"] = [(ci, rr.randint(0, max(0, len(nat[ci]["body"]) - 2))) for ci, _ in arms["probe_cue_out"]]
+    arms["rand_cue_lens"] = [(ci, rr.randint(0, max(0, len(nat[ci]["body"]) - 2))) for ci, _ in arms["lens_cue"]]
     arms["oracle_cue"] = [(ci, c["slip"]) for ci, c in enumerate(nat) if (not c["ok"]) and c["slip"] is not None]
     arms["cue_last"] = [(ci, len(c["body"]) - 1) for ci, c in enumerate(nat)]      # after the last body step, before the answer line
     rows = []
