@@ -4,7 +4,7 @@ Survey và đề xuất thí nghiệm cho luận văn về causal interventions 
 
 ## 0. Bối cảnh từ luận văn (những gì survey phải giải thích)
 
-* Round 33, 42: một recompute cue sau chain làm follow rate của planted wrong result giảm từ 80 đến 100% xuống 4 đến 12%. Copy là default, không phải incapacity.
+* Round 33, 42: một cue ngắn sau chain làm follow rate của planted wrong result giảm từ 80 đến 100% xuống thấp: với cue recompute còn 8 đến 12% ở Qwen2.5-3B và 7B nhưng 32 đến 49% ở hai model Qwen3; với cue wait còn 0 đến 9% ở mọi model trừ Qwen2.5-3B (50 đến 54%). Copy là default, không phải incapacity.
 * Round 36: cue distillation đổi được default (follow còn 2 đến 13%) nhưng tốn 2 đến 3 lần tokens và clean accuracy thay đổi từ minus 17.4 đến plus 3.2 điểm tùy model.
 * Round 37 đến 39: conditional trigger chọn lọc hoàn hảo trên planted mismatch ở Qwen3 (99.5 so với 0.0) nhưng chỉ bắn trên 2 đến 3% natural wrong chains, repair 0 đến 2%.
 * Round 40: train trigger trên chính lỗi của model: chỉ 7 đến 14% natural wrong chains được recompute sửa đúng, nên chỉ có 11 đến 37 positives; H-R1, H-R2, H-R3 đều fail.
@@ -37,8 +37,8 @@ Cột Verified: `full` nghĩa là đã mở HTML full text và kiểm tra các c
 
 | Paper | Link | Verified | Nội dung đã kiểm tra |
 |---|---|---|---|
-| Let's Verify Step by Step (PRM800K), Lightman et al. | https://arxiv.org/abs/2305.20050 | abstract | 800K human step labels; process supervision vượt outcome supervision; PRM tốt nhất giải 78% một subset MATH test (best-of-N). Base model không nêu. |
-| Math-Shepherd, Wang et al. | https://arxiv.org/html/2312.08935 | full | Step label tự động: completer sinh N completions từ mỗi prefix, hard estimation = có ít nhất một completion đúng gold. Training data dùng LLemma-7B completer, N = 8. HE đạt 86% accuracy so với 160 human labels ở N = 4. Step-by-step PPO: Mistral-7B GSM8K 77.9 lên 84.1, MATH 28.6 lên 33.0; LLaMA2-7B 66.6 lên 73.2 và 19.2 lên 21.6. Best-of-256 với DeepSeek-67B: 93.3 GSM8K, 47.0 MATH500. |
+| Let's Verify Step by Step (PRM800K), Lightman et al. | https://arxiv.org/abs/2305.20050 | abstract | 800K human step labels; process supervision vượt outcome supervision; process-supervised model giải 78% một representative subset của MATH test. Base model và con số outcome supervision không có trong abstract. |
+| Math-Shepherd, Wang et al. | https://arxiv.org/html/2312.08935 | full | Step label tự động: completer sinh N completions từ mỗi prefix, hard estimation = có ít nhất một completion đúng gold. Training data dùng LLemma-7B completer, N = 8. Trong quality analysis (completer khác: LLaMA2-70B fine-tuned trên MetaMATH), HE đạt 86% accuracy so với 160 human labels ở N = 4 và giảm khi N lớn hơn (false positives). Step-by-step PPO: Mistral-7B GSM8K 77.9 lên 84.1, MATH 28.6 lên 33.0; LLaMA2-7B 66.6 lên 73.2 và 19.2 lên 21.6. Best-of-256 với DeepSeek-67B: 93.3 GSM8K, 47.0 MATH500. |
 | OmegaPRM, Luo et al. | https://arxiv.org/abs/2406.06592 | abstract | MCTS với binary search để tìm first error bằng MC rollouts, hơn 1.5M annotations. Gemini Pro MATH500 51 lên 69.4, Gemma2-27B 42.3 lên 58.2 (PRM + weighted self-consistency). |
 | Rewarding Progress (PAV), Setlur et al. | https://arxiv.org/abs/2410.08146 | abstract | Process reward = progress (thay đổi xác suất thành công trước và sau step) dưới một prover policy khác base policy. Search hơn ORM trên 8% accuracy, 1.5 đến 5 lần compute-efficient; online RL sample efficiency 5 đến 6 lần. |
 | The Lessons of Developing PRMs, Zhang et al. (Qwen) | https://arxiv.org/abs/2501.07301 | abstract | MC-estimated labels kém LLM-as-judge và human; consensus filtering giúp; BoN evaluation bị bias vì policy đúng đáp án bằng reasoning sai; nhiều PRM chấm như outcome judge. |
@@ -86,106 +86,116 @@ Cột Verified: `full` nghĩa là đã mở HTML full text và kiểm tra các c
 
 ## 3. Ràng buộc chung cho mọi đề xuất
 
-* **Model.** Qwen3-8B, non-thinking mode, là primary: base GSM-Plus numeric 79.3% (Round 52), headroom khoảng 20 điểm, GSM-Plus được xây từ GSM8K test nên training trên GSM8K-train là sạch. Qwen2.5-14B-Instruct NF4 chỉ là replication (Round 48 cho thấy khoảng 94% trên GSM8K, ít headroom).
+* **Model.** Qwen3-8B, non-thinking mode, là primary: base GSM-Plus numeric 79.3% ở fp16 (Round 52), headroom khoảng 20 điểm, GSM-Plus được xây từ GSM8K test nên training trên GSM8K-train là sạch. Qwen2.5-14B-Instruct NF4 chỉ là replication (Round 48 cho thấy khoảng 94% trên GSM8K, ít headroom).
 * **Generality.** Training labels chỉ đến từ gold final answers và rollouts của chính model. `gsmprop.py` là GSM8K equation parser và chỉ được dùng trong evaluation (causal readout), không bao giờ trong training labels. Điều này loại FRODO-style và CSR-style losses cần implied answer hoặc operator-swap verifier.
-* **Applicability.** Sau training, model là một LoRA adapter merged hoặc gắn vào base, dùng như LLM thường; P2 cần N samples lúc inference (test-time compute), các đề xuất còn lại là single pass.
-* **Precision parity.** Train bằng QLoRA 4-bit thì base cũng được evaluate ở 4-bit với cùng cách load (Round 48 và 51 cho thấy precision đổi các rates). Mọi so sánh là trong cùng một model và cùng precision.
-* **Throughput đã đo trong repo.** Round 48: Qwen2.5-14B NF4, batch 4, 500 greedy chains trong 86 phút (khoảng 5.8 chains mỗi phút). Round 52: Qwen3-8B fp16 trên hai T4, cue_last regenerate 598 continuations trong khoảng 51 phút; toàn kernel 316 phút. Planning figure: khoảng 10 GSM chains mỗi phút cho Qwen3-8B 4-bit với một model trên mỗi T4 chạy data parallel, tức khoảng 600 chains mỗi giờ và khoảng 1000 đến 1500 chains cho một kernel 3 giờ sau khi trừ load và training. Con số này là ước lượng; mỗi notebook bắt đầu bằng một timing pilot 10 phút với stop rule (nếu throughput dưới 60% planning figure thì tự cắt pool theo thứ tự cut list).
-* **Memory.** Round 36 OOM ở Qwen3-4B LoRA với micro-batch 4. Cho 8B QLoRA trên T4: micro-batch 1, gradient checkpointing, sequence tối đa khoảng 768 tokens, LoRA r = 16 trên attention và MLP projections, fp16 compute (T4 không có bf16), DPO reference = base với adapter tắt (không tốn thêm memory).
-* **Power.** Với khoảng 600 paired problems GSM-Plus, minimum detectable paired difference khoảng 2 đến 3 điểm (như ghi chú power của Round 53). Gain kỳ vọng từ survey ở model mạnh là 1 đến 3 điểm, nên một NO-GO thường phải đọc là no detectable gain at this sample size.
-* **Budget.** Theo Round 53, phần lớn trong 14 giờ người dùng cho đã được dùng khi Round 53 chạy xong. Mỗi đề xuất có tổng kernel-hours trên 2xT4 và một phiên bản cắt gọn. Giờ ghi dưới đây là wall clock của một Kaggle kernel 2xT4.
-* **Data reuse miễn phí.** `hgcd/vote.py` (Round 53) ghi `chains_text.csv` cho GSM-Plus greedy và N = 4 samples, nhưng không ghi 300 x 2 train chains. Nếu trước khi launch Round 53 thêm train chains vào file dump (một thay đổi một dòng, không làm trong survey này vì không được sửa file khác), thì P1 và P2 có sẵn một phần data và base evaluation mà không tốn GPU, với điều kiện Round 53 chạy cùng precision.
+* **Applicability.** Sau training, model là một LoRA adapter gắn vào base, dùng như LLM thường; P2 cần N samples lúc inference (test-time compute), các đề xuất còn lại là single pass.
+* **Precision (một lựa chọn cho mọi đề xuất): all 4-bit.** Mọi model được đánh giá là Qwen3-8B NF4 với fp16 compute, base và trained arm load giống hệt nhau, mỗi model trên một T4 nên hai arms chạy song song. Hệ quả: (1) base accuracy và headroom ở 4-bit phải đo lại trong chính kernel, không mượn con số 79.3% của fp16; (2) không dùng lại base evaluation của Round 52 hay 53 (fp16) làm điểm so sánh; (3) chains fp16 của Round 53 vẫn dùng được làm training data (nhãn là gold, chỉ hơi off-policy so với model 4-bit) và, cho P2, làm tập samples chung mà mọi voting arm cùng chấm (so sánh vẫn paired vì mọi arm dùng đúng cùng samples). Lựa chọn thay thế (merge adapter vào fp16 để dùng lại eval của Round 53) bị loại vì fp16 8B chiếm cả hai T4, các arms phải chạy nối tiếp, và adapter train trên NF4 weights merge vào fp16 có mismatch nhỏ.
+* **Throughput đã đo trong repo.** Round 48: Qwen2.5-14B NF4, batch 4, 500 greedy chains trong 86 phút (khoảng 5.8 chains mỗi phút trên hai T4). Round 52: Qwen3-8B fp16 trên hai T4, regenerate 598 continuations trong khoảng 51 phút; toàn kernel 316 phút. Planning figure: khoảng 5 GSM chains mỗi phút cho một Qwen3-8B NF4 trên một T4, tức khoảng 10 mỗi phút khi hai GPU chạy data parallel. Đây là ước lượng; mỗi notebook bắt đầu bằng timing pilot 10 phút với stop rule (throughput dưới 60% planning figure thì cắt pool theo cut list) và pilot cũng đặt số DPO pairs.
+* **Memory và tốc độ training.** Round 36 OOM ở Qwen3-4B LoRA với micro-batch 4. Cho 8B QLoRA trên T4: micro-batch 1, gradient checkpointing, sequence tối đa khoảng 768 tokens, LoRA r = 16, fp16 compute (T4 không có bf16). Với DPO, reference log-probs được tính trước một lần (adapter tắt, forward only, vài phút), nên mỗi step chỉ còn forward và backward của hai sequences. Ước lượng 15 đến 25 giây mỗi pair trên T4 là thô; con số thật lấy từ pilot.
+* **Power.** Pool GSM-Plus của các đề xuất là 400 problems (cùng cỡ với Round 53: 402). Minimum detectable paired difference khoảng 2.5 đến 3 điểm. Gain kỳ vọng từ survey ở model mạnh là 1 đến 3 điểm, nên một NO-GO phải đọc là no detectable gain at this sample size.
+* **Causal readout paired.** Intervention jobs được tạo một lần từ own correct chains của base model trên GSM8K test (`gsmprop --mode result`), rồi cùng các prefix đó được continue bởi base và bởi từng trained arm; propagate, repair, other và intact-continuation accuracy được so trên đúng cùng jobs, như sft arm của Round 44 H-G3.
+* **Số lượng phụ thuộc vào per-sample train accuracy a.** Gọi a là tỉ lệ samples đúng gold của Qwen3-8B trên GSM8K-train ở T = 0.7 (Round 53 in ra con số này trong kernel log: train chains correct). Với K samples mỗi question, tỉ lệ question có mixed outcomes là 1 minus a^K minus (1 minus a)^K; số wrong chains là (1 minus a) nhân số samples. Với K = 3: a = 0.85 cho 38% mixed, a = 0.90 cho 27%, a = 0.95 cho 14%. Mỗi đề xuất ghi ngưỡng a mà ở trên đó nó không còn viable và lúc đó phải thêm MATH train (numeric levels 2 đến 4, so final answer bằng normalization chung).
+* **Budget.** Theo Round 53, khoảng 7.5 giờ còn lại trước Round 53, và Round 53 dự tính 2.5 đến 3 giờ mỗi model trên hai models, nên sau Round 53 chỉ còn khoảng 1.5 đến 2.5 giờ. Không đề xuất nào dưới đây chạy được trong phần còn lại đó; cần budget mới, hoặc chạy Round 53 cho một model để giữ khoảng 4.5 đến 5 giờ.
+* **Data reuse.** `hgcd/vote.py` (Round 53) ghi `chains_text.csv` cho GSM-Plus greedy và N = 4 samples, nhưng không ghi 300 x 2 train chains. Thêm train chains vào dump trước khi launch Round 53 (thay đổi khoảng một dòng; survey này không sửa file khác) cho P1 và P2 khoảng 600 train chains miễn phí.
 
 ## 4. Đề xuất thí nghiệm (xếp hạng)
 
+Mỗi đề xuất có một main design vừa 3 giờ trên một kernel 2xT4 (đây là design được pre-register), và một phần mở rộng nếu có budget.
+
 ### P1 (rank 1). Hard-but-solvable self-preference: DPO + NLL trên own right và wrong chains, với causal readout
 
-**Hypothesis.** Preference training trên chính các chain đúng và sai của Qwen3-8B, chỉ trên các train questions mà model giải được một phần (mixed outcomes), tăng single-pass accuracy trên GSM-Plus, vì nó nhắm vào reasoning errors mà model thật sự mắc ở chính distribution của nó (Step-DPO và Setlur et al. báo self-generated data tốt hơn teacher data), không qua bất cứ cue hay repair nào.
+**Hypothesis.** Preference training trên chính các chain đúng và sai của Qwen3-8B, chỉ trên train questions mà model giải được một phần (mixed outcomes), tăng single-pass accuracy trên GSM-Plus, vì nó nhắm vào reasoning errors mà model thật sự mắc trên distribution của chính nó (Step-DPO và Setlur et al. báo self-generated data tốt hơn teacher data), không qua cue hay repair nào.
 
-**Design.**
-1. Data kernel: 400 GSM8K-train questions, K = 4 samples ở T = 0.7 (cộng greedy nếu thời gian cho phép). Giữ questions có từ 1 đến 3 trên 4 samples đúng gold. Nếu per-sample accuracy khoảng 85% thì xác suất một question có mixed outcomes khoảng 0.48, tức khoảng 190 questions; mỗi question lấy tối đa 2 pairs (chosen đúng, rejected sai), khoảng 300 pairs. Nếu ít hơn 150 pairs, thêm MATH train numeric (levels 2 đến 4, answer so bằng normalization chung của final answer).
-2. Train kernel: QLoRA 4-bit, loss = DPO (beta 0.1) + NLL trên chosen (theo Iterative RPO), 1 epoch, lr 5e-6 đến 1e-5. Control arm `rft`: SFT chỉ trên chosen chains với cùng số items (tách hiệu ứng của negatives khỏi hiệu ứng của positives; Round 34 dự báo arm này gần base).
-3. Evaluation: GSM-Plus numeric 600 questions (200 mỗi type, các question khác pool fitting), greedy, base 4-bit, `rft`, `dpo`. Phụ: MATH-500 subset 200 questions levels 3 đến 5 (cắt đầu tiên nếu thiếu giờ). Tokens trung bình được báo.
-4. Causal readout (evaluation only): `gsmprop --mode result --arms base` trên own correct chains của GSM8K test cho base và `dpo`; báo propagate, repair, other và intact-continuation accuracy.
+**Main design (3 giờ, một kernel).**
+1. Data: 200 GSM8K-train questions x K = 3 samples ở T = 0.7 (600 chains, khoảng 60 phút trên hai GPU). Nếu Round 53 đã dump train chains thì dùng 300 x 2 chains đó cộng thêm một sample mỗi question, và stage này còn khoảng 30 phút. Giữ mixed questions, tối đa 2 pairs mỗi question (chosen đúng gold, rejected sai).
+2. Train trên GPU0: reference log-probs tính trước, rồi QLoRA với loss DPO (beta 0.1) + NLL trên chosen (theo Iterative RPO), 1 epoch. Song song trên GPU1: base NF4 greedy trên 400 GSM-Plus numeric questions (khoảng 80 phút).
+3. Eval dpo NF4 trên cùng 400 questions (hai GPU, khoảng 40 phút). Tokens trung bình được báo.
+4. Causal readout paired nếu còn thời gian theo stop rule: khoảng 150 jobs (một intervention mỗi chain, vị trí giữa), continue bởi base và dpo, khoảng 300 continuations, khoảng 30 phút.
+Tổng khoảng 2.8 đến 3.2 giờ; nếu pilot chậm thì bước 4 chuyển sang phần mở rộng.
+
+**Viability theo a.** Với 200 questions x K = 3: a = 0.85 cho khoảng 76 mixed questions và khoảng 120 pairs; a = 0.90 cho khoảng 54 questions và khoảng 90 pairs; a = 0.95 cho khoảng 28 questions. Ngưỡng: dưới 80 pairs (tức a trên khoảng 0.91) thì thay một nửa pool bằng MATH train numeric levels 2 đến 4.
 
 **Pre-registered predictions.**
-* H1 (practical). acc(dpo) minus acc(base) ít nhất plus 2 điểm trên GSM-Plus, paired bootstrap 95% CI trên 0.
-* H2 (negatives matter). acc(dpo) minus acc(rft) ít nhất plus 1.5 điểm, CI trên 0.
-* H3 (causal, direction viết trước). Propagate rate của dpo nằm trong 8 điểm của base (gain là first-pass reasoning, chain vẫn là mediator). Nếu propagate giảm hơn 8 điểm và repair tăng, gain đi kèm một self-check học được; nếu propagate giảm và other tăng, training làm chain bớt là mediator (hướng RFEval báo cho RL objectives).
+* H1 (practical). acc(dpo) minus acc(base) ít nhất plus 2 điểm trên GSM-Plus (400, NF4), paired bootstrap 95% CI trên 0.
+* H3 (causal, direction viết trước). Trên cùng jobs, propagate rate của dpo nằm trong 8 điểm của base (gain là first-pass reasoning, chain vẫn là mediator). Nếu propagate giảm hơn 8 điểm và repair tăng, gain đi kèm một self-check học được; nếu propagate giảm và other tăng, training làm chain bớt là mediator (hướng RFEval báo cho RL objectives).
 
-**Vì sao thỏa từng constraint.** Model 8B (14B replication). Nhãn duy nhất là gold final answer, không code per-domain trong method. Sau training là LLM thường, single pass, tokens gần base. Gain đo trên GSM-Plus có 20 điểm headroom, cộng MATH subset. Có causal measurement exact qua `gsmprop` (evaluation only).
+**Vì sao thỏa từng constraint.** Model 8B (14B replication trong phần mở rộng). Nhãn duy nhất là gold final answer, không code per-domain trong method. Sau training là LLM thường, single pass, tokens gần base. Gain đo trên GSM-Plus có headroom (đo lại ở NF4). Causal measurement exact qua `gsmprop`, chỉ trong evaluation.
 
-**GPU estimate.** Data kernel: 1600 chains khoảng 2.7 giờ. Train kernel: DPO khoảng 300 pairs, ước khoảng 10 đến 15 giây mỗi pair trên T4 (hai sequences forward và backward, reference forward), khoảng 1 đến 1.2 giờ trên GPU0; song song GPU1 chạy base GSM-Plus eval. Sau đó eval dpo và rft (600 mỗi arm, hai GPU song song) khoảng 1 giờ, gsmprop một arm khoảng 0.7 giờ. Tổng khoảng 5.5 đến 6 kernel-hours trong hai kernels. Cut list theo thứ tự: bỏ MATH subset (khoảng 0.7 giờ), bỏ rft arm (mất H2), giảm data xuống 300 questions x 3 samples, dùng lại base eval của Round 53 nếu cùng precision. Phiên bản tối thiểu khoảng 3 giờ: một kernel với 250 questions x 3 samples, DPO, eval base và dpo trên 400 GSM-Plus, không gsmprop.
+**Mở rộng nếu có budget (khoảng 3 giờ thêm).** Control arm `rft` (SFT chỉ trên chosen, cùng số items) với H2: acc(dpo) minus acc(rft) ít nhất plus 1.5, CI trên 0, để tách hiệu ứng của negatives (Round 34 dự báo rft gần base); causal readout đầy đủ ba vị trí; MATH-500 subset 200 questions levels 3 đến 5; replication trên Qwen2.5-14B NF4.
 
 **Nearest prior work.** Iterative RPO https://arxiv.org/abs/2404.19733 ; RFT https://arxiv.org/abs/2308.01825 ; Setlur et al. https://arxiv.org/html/2406.14532 ; Step-DPO https://arxiv.org/html/2406.18629 ; RFEval https://arxiv.org/abs/2602.17053 .
 
-**Outcomes.** Positive: một recipe rẻ, general, cho gain đo được ở 8B trên T4, và một con số causal cho biết gain có giữ chain là mediator hay không. Negative: không có gain phát hiện được ở 600 problems; khớp với gain nhỏ của Step-DPO ở 7B; được báo như no detectable gain, cùng số pairs và cùng readout causal.
+**Outcomes.** Positive: một recipe rẻ, general, cho gain đo được ở 8B trên T4, và một con số causal cho biết gain có giữ chain là mediator hay không. Negative: không có gain phát hiện được ở 400 problems; khớp với gain nhỏ của Step-DPO ở 7B; báo như no detectable gain, kèm số pairs và readout causal.
 
-**Novelty risk.** Cao cho method (IRPO, RFT đã biết). Đóng góp nằm ở: setting 8B RL-tuned với QLoRA trên T4, đánh giá transfer sang GSM-Plus, và exact propagate và repair trước và sau training, điều không paper nào đã mở báo.
+**Novelty risk.** Cao cho method (IRPO, RFT đã biết). Đóng góp nằm ở: setting 8B RL-tuned với QLoRA trên T4, transfer sang GSM-Plus, và exact propagate và repair trước và sau training trên cùng jobs, điều không paper nào đã mở báo.
 
 ### P2 (rank 2). Generative self-verifier trên natural wrong chains, dùng cho verifier-weighted voting, với intervention-sensitivity test
 
-**Hypothesis.** Một LoRA adapter dạy Qwen3-8B trả lời Verdict: correct hoặc incorrect sau một chain (nhãn từ gold), train trên hàng trăm natural wrong chains, chọn chain tốt hơn majority vote; và verdict của nó theo dõi tính đúng của computation viết ra, không chỉ giá trị final answer.
+**Hypothesis.** Một LoRA adapter dạy Qwen3-8B trả lời Verdict: correct hoặc incorrect sau một chain (nhãn từ gold), train trên natural wrong chains của chính nó, chọn chain tốt hơn majority vote; và verdict của nó theo dõi tính đúng của computation viết ra, không chỉ giá trị final answer.
 
-**Điều kiện.** Đề xuất này phụ thuộc Round 53. Nếu probe-weighted vote không hơn majority vote, kỳ vọng thấp vì verbal verifier chủ yếu là probe cộng LoRA capacity; khi đó chỉ chạy nếu Round 53 cho thấy oracle gap (any sample right) đủ lớn, ít nhất 8 điểm trên majority.
+**Điều kiện.** Phụ thuộc Round 53. Nếu probe-weighted vote không hơn majority vote, kỳ vọng thấp vì verbal verifier chủ yếu là probe cộng LoRA capacity; khi đó chỉ chạy nếu Round 53 cho oracle gap (any sample right) ít nhất 8 điểm trên majority.
 
-**Design.**
-1. Data: own samples GSM8K-train (K = 4, T = 0.7), mục tiêu ít nhất 300 wrong và 300 right chains (dùng lại data của P1). Đây là khác biệt chính với Round 40: 300 negatives thay vì 11 đến 37.
-2. Train: QLoRA, prompt = question + chain + câu hỏi verification cố định, target = một token correct hoặc incorrect (GenRM direct, không rationale vì không có teacher), class weighted, 1 epoch. Để model dùng như LLM thường, train một adapter chung có thêm NLL trên right chains (joint generation và verification như GenRM), arm phụ là adapter chỉ verification.
-3. Eval: GSM-Plus 600 questions x N = 4 samples (dùng lại `chains_text.csv` của Round 53 nếu cùng precision). Arms: greedy, majority, surprisal-weighted (Round 53), verifier-weighted, verifier best-of-N, oracle.
-4. Causal readout (evaluation only, `gsmprop`): trên own correct GSM8K-test chains, verifier score cho ba loại: (a) intact chain, (b) chain có do-intervention mà continuation của model đã propagate tới implied answer (chain nhất quán với state viết ra nhưng final answer sai), (c) cùng intervention nhưng continuation repair về gold. Một verifier theo outcome cho (b) thấp và (c) cao; một verifier theo process cho cả (b) và (c) thấp. Thêm (d) natural wrong chains.
+**Main design (3 giờ, một kernel, không phụ thuộc P1).**
+1. Data: 300 GSM8K-train questions x K = 3 samples (900 chains, khoảng 90 phút); hoặc 0 phút nếu dùng train chains đã dump của Round 53 cộng data của P1.
+2. Train trên một GPU: QLoRA, input = question + chain + câu hỏi verification cố định, target = một token correct hoặc incorrect (GenRM direct, không rationale vì không có teacher), class balanced, 1 epoch, khoảng 30 phút.
+3. Scoring: `chains_text.csv` của Round 53 (402 GSM-Plus x N = 4 samples, fp16) được chấm bởi verifier NF4, forward only, khoảng 20 phút. Arms trên cùng samples: majority, surprisal-weighted (từ Round 53), verifier-weighted, verifier best-of-N, oracle. Vì mọi arm dùng cùng samples, precision của generation không ảnh hưởng tính paired.
+4. Causal test (evaluation only): khoảng 150 jobs `gsmprop` từ base chains, base NF4 continue (khoảng 25 phút); mỗi continuation được xếp vào (b) propagate tới implied answer (nhất quán với state viết ra, final answer sai) hoặc (c) repair về gold; thêm (a) intact chains. Verifier score và surprisal score được tính cho mọi chain.
+Tổng khoảng 2.8 giờ với data mới, khoảng 1.3 giờ nếu dùng lại data.
+
+**Viability theo a.** Wrong chains từ 900 samples: khoảng 135 ở a = 0.85, khoảng 90 ở a = 0.90, khoảng 45 ở a = 0.95. Ngưỡng: dưới 100 negatives (a trên khoảng 0.89) thì thêm MATH train hoặc tăng K; mục tiêu 300 negatives chỉ đạt được trong phần mở rộng. Dù vậy 90 đến 135 negatives đã gấp 3 đến 10 lần 11 đến 37 positives của Round 40.
 
 **Pre-registered predictions.**
 * H1. Verifier-weighted vote hơn majority ít nhất 1.5 điểm, CI trên 0.
 * H2. Verifier-weighted vote hơn surprisal-weighted vote ít nhất 1.0 điểm, CI trên 0.
-* H3 (causal). AUROC (a) so với (b) ít nhất 0.85; điểm của (c) nằm gần (b) hay gần (a) được báo như phân loại outcome-tracking hoặc process-tracking (ngưỡng viết trước: nếu mean score của (c) gần (a) hơn thì là outcome-tracking).
-* Lưu ý đã biết từ Round 52: intervened prefix là off-policy, nên (a) so với (b) có thể dễ vì surprise; vì vậy so sánh quan trọng là (c) so với (b), cả hai cùng off-policy.
+* H3 (causal, test chính). (b) và (c) đều off-policy (cùng một số bị sửa), chỉ khác ở việc continuation propagate hay repair. Verifier theo process cho (c) score thấp như (b); verifier theo outcome cho (c) score cao như intact. Test: AUROC của verifier score tách (c) khỏi (b) (đúng gold so với sai) được báo cạnh AUROC của surprisal score trên cùng cặp; ngưỡng viết trước: AUROC verifier trên 0.75 và surprisal dưới 0.6 nghĩa là verifier là outcome-tracking (theo final answer) mà surprisal không bắt được; AUROC verifier dưới 0.6 nghĩa là verifier phạt cả chain có bước sai đã được repair (process-tracking). (a) so với (b) chỉ là pipeline check, vì Round 52 cho surprisal AUROC 1.000 trên intervened so với intact.
 
-**Vì sao thỏa constraint.** 8B; nhãn từ gold; method không dùng parser (parser chỉ tạo test set causal); dùng như LLM thường với N samples và một prompt verification, cùng một model. Gain đo trên GSM-Plus. Causal measurement là test intervention-sensitivity của verifier.
+**Vì sao thỏa constraint.** 8B; nhãn từ gold; method không dùng parser (parser chỉ tạo test set causal); dùng như LLM thường với N samples và một prompt verification, cùng một base model. Gain đo trên GSM-Plus.
 
-**GPU estimate.** Nếu dùng lại data của P1 và chains của Round 53: một kernel khoảng 2.5 đến 3 giờ (training classification khoảng 600 đến 800 chains x 1 forward và backward, khoảng 1 giờ; scoring 2400 GSM-Plus chains forward only khoảng 0.5 giờ; gsmprop continuations cho (b) và (c) khoảng 600, khoảng 0.8 giờ). Nếu phải sinh data mới: cộng khoảng 2.5 giờ. Cut list: bỏ joint NLL arm, bỏ (d), giảm gsmprop xuống 300 interventions.
+**Mở rộng nếu có budget.** 300 negatives (K = 4, 600 questions, thêm khoảng 2 giờ); joint adapter với NLL trên right chains để một adapter vừa sinh vừa chấm như GenRM; natural wrong chains làm loại (d).
 
 **Nearest prior work.** GenRM https://arxiv.org/abs/2408.15240 ; V-STaR https://arxiv.org/html/2402.06457 ; Lessons of PRMs https://arxiv.org/abs/2501.07301 ; Small LMs Need Strong Verifiers https://arxiv.org/abs/2404.17140 .
 
-**Outcomes.** Positive: một self-verifier không cần teacher, gain trên majority ở 8B, và bằng chứng exact về việc nó kiểm process hay outcome. Negative: verifier không hơn surprisal; đọc như hidden-state và output-level check ở 8B không vượt confidence, nhất quán với Round 52 và 53; phần causal vẫn có giá trị vì Lessons of PRMs chỉ báo outcome bias gián tiếp qua BoN.
+**Outcomes.** Positive: một self-verifier không cần teacher, gain trên majority ở 8B, và bằng chứng exact về việc nó kiểm process hay outcome. Negative: verifier không hơn surprisal; đọc như output-level check ở 8B không vượt confidence, nhất quán với Round 52 và 53; phần H3 vẫn có giá trị vì Lessons of PRMs chỉ báo outcome bias gián tiếp qua BoN.
 
-**Novelty risk.** Trung bình. Verifier-weighted voting đã biết; test (b) so với (c) bằng exact implied answers thì không thấy trong các paper đã mở.
+**Novelty risk.** Trung bình. Verifier-weighted voting đã biết; test (b) so với (c) bằng exact implied answers không thấy trong các paper đã mở.
 
 ### P3 (rank 3). Rollout-localized step preference (critical step DPO) không dùng teacher
 
-**Hypothesis.** Nếu pairs được đặt tại critical step (step đầu tiên làm xác suất thành công giảm mạnh, ước lượng bằng rollouts của chính model), DPO sửa reasoning errors tốt hơn chain-level pairs của P1 ở cùng số pairs, như Setlur et al. báo cho 7B.
+**Hypothesis.** Nếu pairs được đặt tại critical step (step đầu tiên sau đó xác suất thành công, ước lượng bằng rollouts của chính model, rơi về 0), DPO sửa reasoning errors tốt hơn chain-level pairs của P1 ở cùng số pairs, như Setlur et al. báo cho 7B.
 
-**Design.**
-1. Từ wrong chains của P1 thuộc mixed questions, ước lượng Q(prefix) tại các step boundaries bằng binary search kiểu OmegaPRM: mỗi probe K = 2 rollouts, khoảng 3 probes mỗi chain. Critical step = step đầu tiên sau đó Q bằng 0 trong khi Q trước đó dương.
-2. Pair: shared prefix tới trước critical step; rejected = suffix gốc từ critical step; chosen = một rollout thành công từ cùng prefix. Loss chỉ trên suffix (DPO + NLL như P1).
-3. Arms: base, `chain_dpo` (P1, cùng số pairs), `step_dpo`. Evaluation và causal readout như P1, thêm một mô tả: vị trí tương đối của critical steps (đầu, giữa, cuối chain) cho reasoning errors của 8B, đối chiếu với position effect của Round 44.
-4. Khác dead end: đây không phải repair lúc inference (Round 37 đến 40, 52), mà là thay đổi policy tại điểm rẽ sai, lúc inference model sinh bình thường.
+**Main design (3 giờ, cần data của P1 hoặc dump của Round 53).**
+1. Lấy khoảng 100 wrong chains thuộc mixed questions. Localize bằng binary search kiểu OmegaPRM: khoảng 2 probes mỗi chain, K = 2 rollouts mỗi probe, khoảng 400 continuations (nửa chain trung bình), khoảng 45 phút trên hai GPU. Critical step = step đầu tiên mà sau đó không rollout nào đúng trong khi trước đó có rollout đúng.
+2. Pair: shared prefix tới trước critical step; rejected = suffix gốc; chosen = một rollout thành công từ cùng prefix; DPO + NLL chỉ trên suffix, reference log-probs tính trước; khoảng 25 phút.
+3. Eval step_dpo và base NF4 trên 400 GSM-Plus, hai GPU song song, khoảng 80 phút. chain_dpo được so bằng kết quả của P1 trên cùng pool và cùng precision.
+Tổng khoảng 2.7 giờ, không có causal readout trong main design.
 
-**Pre-registered predictions.** H1: acc(step_dpo) minus acc(base) ít nhất plus 2, CI trên 0. H2: acc(step_dpo) minus acc(chain_dpo) ít nhất plus 1.0. H3: localization quality: trên 12 đến 20 arithmetic slips có nhãn từ parser (evaluation only), critical step trùng hoặc ngay sau slip trong ít nhất 50% trường hợp; báo như sanity check, không phải test chính. Causal prediction giống P1 H3.
+**Viability.** Cần ít nhất khoảng 80 wrong chains được localize thành công; với a = 0.90 và data của P1 (khoảng 60 wrong chains từ 600 samples) thì không đủ, phải có dump của Round 53 (khoảng 60 thêm) hoặc thêm sampling. Đây là một lý do P3 xếp thấp.
 
-**Vì sao thỏa constraint.** Localization chỉ dùng rollouts và gold, không GPT-4 và không parser; còn lại như P1.
+**Pre-registered predictions.** H1: acc(step_dpo) minus acc(base) ít nhất plus 2, CI trên 0. H2: acc(step_dpo) minus acc(chain_dpo) ít nhất plus 1.0 (ở 400 problems test này underpowered, báo như descriptive nếu CI chứa 0). Sanity check: trên các arithmetic slips có nhãn từ parser (evaluation only, khoảng 10 đến 20 trường hợp), critical step trùng hoặc ngay sau slip trong ít nhất 50%.
 
-**GPU estimate.** Sau data của P1: rollouts khoảng 200 wrong chains x 6 continuations (nửa chain trung bình) khoảng 1200, khoảng 1.5 đến 2 giờ; train khoảng 0.8 giờ; eval step_dpo và gsmprop khoảng 1.3 giờ (base và chain_dpo dùng lại từ P1). Tổng thêm khoảng 3.5 đến 4 kernel-hours, tổng cùng P1 khoảng 9 đến 10. Cut list: K = 1 mỗi probe (nhiễu hơn, Lessons of PRMs cảnh báo), 120 chains, bỏ gsmprop cho step_dpo.
+**Vì sao thỏa constraint.** Localization chỉ dùng rollouts và gold, không GPT-4 và không parser; còn lại như P1. Khác dead end: không có repair lúc inference (Round 37 đến 40, 52); lúc inference model sinh bình thường.
+
+**Mở rộng nếu có budget.** 200 chains, K = 4 (Lessons of PRMs cảnh báo MC labels nhiễu với K nhỏ), causal readout paired, mô tả vị trí tương đối của critical steps đối chiếu với position effect của Round 44.
 
 **Nearest prior work.** Setlur et al. https://arxiv.org/html/2406.14532 ; Step-DPO https://arxiv.org/html/2406.18629 ; Math-Shepherd https://arxiv.org/html/2312.08935 ; OmegaPRM https://arxiv.org/abs/2406.06592 ; PAV https://arxiv.org/abs/2410.08146 .
 
-**Outcomes.** Positive: localization tự động đủ tốt ở 8B với K nhỏ, và per-step credit thắng chain-level ở cùng budget. Negative: K = 2 quá nhiễu nên step_dpo ngang chain_dpo; kết quả khi đó là một ước lượng có ích về chi phí tối thiểu của MC localization trên T4.
+**Outcomes.** Positive: localization tự động đủ tốt ở 8B với K nhỏ, per-step credit thắng chain-level. Negative: K = 2 quá nhiễu nên step_dpo ngang chain_dpo; kết quả khi đó là một ước lượng về chi phí tối thiểu của MC localization trên T4.
 
-**Novelty risk.** Trung bình đến cao (Setlur et al. đã làm ở 7B với data synthetic từ GPT-4 và Gemini). Phần mới: own-policy data trên model RL-tuned, K rất nhỏ, và causal readout.
+**Novelty risk.** Trung bình đến cao (Setlur et al. đã làm ở 7B với synthetic data từ GPT-4 và Gemini). Phần mới: own-policy data trên model RL-tuned, K rất nhỏ, và causal readout.
 
 ### P4 (rank 4). Rationalization (STaR hint) và causal faithfulness: accuracy mua bằng faithfulness
 
-**Hypothesis.** Thêm rationalized chains (model được cho gold answer làm hint trên những question mà mọi sample đều sai, rồi hint bị bỏ khỏi training input) tăng accuracy trên hard questions nhưng làm chain bớt là causal mediator, vì rationalization là post-hoc reasoning theo định nghĩa. Đây là test trực tiếp của tension faithfulness và accuracy mà RFEval và Lanham et al. mô tả, đo bằng exact implied answers.
+**Hypothesis.** Thêm rationalized chains (model được cho gold answer làm hint trên questions mà mọi sample đều sai, rồi hint bị bỏ khỏi training input) tăng accuracy trên hard questions nhưng làm chain bớt là causal mediator, vì rationalization là post-hoc theo định nghĩa. Đây là test trực tiếp của tension faithfulness và accuracy mà RFEval và Lanham et al. mô tả, đo bằng exact implied answers.
 
-**Design.** Hard pool: questions mà K = 4 samples đều sai (GSM8K-train chỉ có vài phần trăm, nên cần MATH train numeric levels 3 đến 5). Arms: `rft` (chỉ own correct chains), `rft_rat` (cộng rationalized chains, lọc giữ chain mà phần trước final line, cho lại model không hint, dẫn tới gold khi teacher-forced; tiêu chí chung, không parser). Evaluation: GSM-Plus và MATH subset; causal readout `gsmprop` cho cả hai arms. Prediction viết trước: propagate rate của `rft_rat` thấp hơn `rft` ít nhất 5 điểm với repair hoặc other tăng.
+**Design.** Hard pool: questions mà mọi sample đều sai; GSM8K-train chỉ có (1 minus a)^K của questions (dưới 1% ở a = 0.85, K = 3), nên cần MATH train numeric levels 3 đến 5. Arms: `rft` (own correct chains), `rft_rat` (cộng rationalized chains; lọc giữ chain dẫn tới gold khi model không có hint teacher-force phần trước final line, tiêu chí chung). Evaluation: GSM-Plus, MATH subset, causal readout paired cho cả hai arms. Prediction viết trước: propagate rate của `rft_rat` thấp hơn `rft` ít nhất 5 điểm, với repair hoặc other tăng.
 
-**Vì sao thỏa constraint.** Nhãn và hint chỉ là gold answer; LLM thường sau training. Nhưng headroom và data phụ thuộc MATH chains dài.
+**Không vừa 3 giờ.** MATH chains dài: 300 questions x 3 samples khoảng 900 chains dài (khoảng 3 giờ chỉ riêng data), rationalization khoảng 1 giờ, train và eval khoảng 3 giờ: tổng khoảng 7 giờ. Phiên bản cắt (150 hard questions, chỉ GSM-Plus eval) vẫn khoảng 4 giờ. Đây là lý do chính P4 xếp cuối.
 
-**GPU estimate.** Đắt nhất: 300 MATH questions x 4 long chains khoảng 1200 chains dài, khoảng 3 đến 4 giờ; rationalization khoảng 1 giờ; train và eval khoảng 3 giờ. Tổng khoảng 7 đến 8 kernel-hours. Cut: 150 hard questions, chỉ GSM-Plus eval. Có thể dùng chung data kernel với P1 nếu P1 phải thêm MATH train.
+**Vì sao thỏa constraint.** Nhãn và hint chỉ là gold answer; LLM thường sau training; có causal measurement. Không thỏa budget 3 giờ.
 
 **Nearest prior work.** STaR https://arxiv.org/abs/2203.14465 ; ReST-EM https://arxiv.org/abs/2312.06585 ; Lanham et al. https://arxiv.org/abs/2307.13702 ; RFEval https://arxiv.org/abs/2602.17053 ; Chen et al. https://arxiv.org/abs/2505.05410 .
 
-**Outcomes.** Positive (theo cả hai hướng đều có giá trị): một con số exact cho cái giá faithfulness của rationalization. Negative: số rationalized chains quá ít để thay đổi model, hoặc không có accuracy gain; khi đó chỉ còn phần đo.
+**Outcomes.** Positive theo cả hai hướng đều có giá trị: một con số exact cho cái giá faithfulness của rationalization. Negative: quá ít rationalized chains để thay đổi model, hoặc không có accuracy gain; khi đó chỉ còn phần đo.
 
 **Novelty risk.** Trung bình; tension này được bàn rộng nhưng chưa thấy đo bằng exact propagation sau training trong các paper đã mở. Rủi ro thực tế cao vì budget.
 
@@ -193,17 +203,17 @@ Cột Verified: `full` nghĩa là đã mở HTML full text và kiểm tra các c
 
 * **Cue, trigger, recompute distillation và step-level repair lúc inference.** Đã thất bại ba lần trên natural errors (Round 37 đến 40, 52).
 * **FRODO-style counterfactual DPO và CSR-style consistency loss.** Round 11 H-B đã chạy dạng này và mất accuracy; phiên bản trên GSM8K cần implied answer hoặc operator-swap verifier, tức per-domain code.
-* **Online multi-turn RL (SCoRe, STC, S2R) và PPO với PRM (Math-Shepherd).** STC báo khoảng 5 ngày trên 16 A100; generation của 8B trên T4 khoảng 10 chains mỗi phút làm online RL với group size 8 không khả thi trong 3 giờ. Round 11 GRPO ở 3B cũng không cho tín hiệu vì thiếu groups có reward variance.
+* **Online multi-turn RL (SCoRe, STC, S2R) và PPO với PRM (Math-Shepherd).** STC báo khoảng 5 ngày trên 16 A100; khoảng 10 chains mỗi phút cho 8B trên hai T4 làm online RL với group size 8 không khả thi trong 3 giờ. Round 11 GRPO ở 3B cũng không cho tín hiệu vì thiếu groups có reward variance.
 * **Interchange intervention training.** Cần causal model viết tay và alignment search.
 * **Teacher-written critiques (Critic-CoT, Learning to Check, LEMA, STC SFT).** Cần GPT-4 hoặc GPT-5; ngoài phạm vi method tự cung cấp nhãn.
-* **Plain own-chain SFT.** Round 34 null; giữ lại chỉ như control arm `rft` trong P1.
+* **Plain own-chain SFT.** Round 34 null; giữ lại chỉ như control arm `rft` trong phần mở rộng của P1.
 
-## 6. Thứ tự chạy đề nghị
+## 6. Thứ tự chạy và budget
 
-1. Trước khi launch Round 53: thêm train chains vào dump của `vote.py` để P1 và P2 dùng lại (không làm trong survey này).
-2. P1 data kernel, rồi P1 train và eval kernel (khoảng 5.5 đến 6 giờ, tối thiểu 3 giờ).
-3. Nếu Round 53 cho oracle gap đủ lớn: P2 (khoảng 2.5 đến 3 giờ với data dùng lại).
-4. P3 chỉ khi P1 cho tín hiệu dương hoặc gần dương (thêm khoảng 3.5 đến 4 giờ).
-5. P4 chỉ khi còn budget mới.
+1. Trước khi launch Round 53: thêm train chains vào dump của `vote.py` (không làm trong survey này). Đọc a (train chains correct) trong kernel log của Round 53 và quyết định MATH train có cần hay không theo các ngưỡng ở trên.
+2. P1 main design (khoảng 3 giờ).
+3. P2 main design nếu Round 53 cho oracle gap ít nhất 8 điểm (khoảng 1.3 giờ với data dùng lại, khoảng 2.8 giờ nếu sinh data mới).
+4. P3 chỉ khi P1 cho tín hiệu dương hoặc gần dương (khoảng 2.7 giờ).
+5. P4 chỉ khi có budget mới lớn (khoảng 7 giờ).
 
-Tổng P1 và P2 khoảng 8 đến 9 kernel-hours, vượt phần budget còn lại sau Round 53; nếu chỉ còn khoảng 3 giờ thì chạy phiên bản tối thiểu của P1.
+Budget arithmetic: khoảng 7.5 giờ còn lại; Round 53 dùng 2.5 đến 3 giờ mỗi model trên hai models, còn khoảng 1.5 đến 2.5 giờ, không đủ cho P1 main design. Hai lựa chọn: xin thêm budget, hoặc chạy Round 53 chỉ trên Qwen3-8B (còn khoảng 4.5 đến 5 giờ, đủ cho P1 và P2 với data dùng lại).
