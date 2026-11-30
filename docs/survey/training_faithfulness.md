@@ -109,8 +109,8 @@ Cột Verified: `full` nghĩa là đã mở HTML full text và kiểm tra các c
 4. Causal readout (evaluation only): `gsmprop --mode result --arms base` trên own correct chains của GSM8K test cho base và `dpo`; báo propagate, repair, other và intact-continuation accuracy.
 
 **Pre-registered predictions.**
-* H1 (practical). acc(dpo) − acc(base) ít nhất plus 2 điểm trên GSM-Plus, paired bootstrap 95% CI trên 0.
-* H2 (negatives matter). acc(dpo) − acc(rft) ít nhất plus 1.5 điểm, CI trên 0.
+* H1 (practical). acc(dpo) minus acc(base) ít nhất plus 2 điểm trên GSM-Plus, paired bootstrap 95% CI trên 0.
+* H2 (negatives matter). acc(dpo) minus acc(rft) ít nhất plus 1.5 điểm, CI trên 0.
 * H3 (causal, direction viết trước). Propagate rate của dpo nằm trong 8 điểm của base (gain là first-pass reasoning, chain vẫn là mediator). Nếu propagate giảm hơn 8 điểm và repair tăng, gain đi kèm một self-check học được; nếu propagate giảm và other tăng, training làm chain bớt là mediator (hướng RFEval báo cho RL objectives).
 
 **Vì sao thỏa từng constraint.** Model 8B (14B replication). Nhãn duy nhất là gold final answer, không code per-domain trong method. Sau training là LLM thường, single pass, tokens gần base. Gain đo trên GSM-Plus có 20 điểm headroom, cộng MATH subset. Có causal measurement exact qua `gsmprop` (evaluation only).
@@ -161,7 +161,7 @@ Cột Verified: `full` nghĩa là đã mở HTML full text và kiểm tra các c
 3. Arms: base, `chain_dpo` (P1, cùng số pairs), `step_dpo`. Evaluation và causal readout như P1, thêm một mô tả: vị trí tương đối của critical steps (đầu, giữa, cuối chain) cho reasoning errors của 8B, đối chiếu với position effect của Round 44.
 4. Khác dead end: đây không phải repair lúc inference (Round 37 đến 40, 52), mà là thay đổi policy tại điểm rẽ sai, lúc inference model sinh bình thường.
 
-**Pre-registered predictions.** H1: acc(step_dpo) − acc(base) ít nhất plus 2, CI trên 0. H2: acc(step_dpo) − acc(chain_dpo) ít nhất plus 1.0. H3: localization quality: trên 12 đến 20 arithmetic slips có nhãn từ parser (evaluation only), critical step trùng hoặc ngay sau slip trong ít nhất 50% trường hợp; báo như sanity check, không phải test chính. Causal prediction giống P1 H3.
+**Pre-registered predictions.** H1: acc(step_dpo) minus acc(base) ít nhất plus 2, CI trên 0. H2: acc(step_dpo) minus acc(chain_dpo) ít nhất plus 1.0. H3: localization quality: trên 12 đến 20 arithmetic slips có nhãn từ parser (evaluation only), critical step trùng hoặc ngay sau slip trong ít nhất 50% trường hợp; báo như sanity check, không phải test chính. Causal prediction giống P1 H3.
 
 **Vì sao thỏa constraint.** Localization chỉ dùng rollouts và gold, không GPT-4 và không parser; còn lại như P1.
 
