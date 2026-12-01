@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -86,6 +86,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("clsq") else
                [sys.executable, "-m", "hgcd.vote2", "--model", model, "--outdir", out, *extra]
                if preset.startswith("selvote") else
+               [sys.executable, "-m", "hgcd.cladder3", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("cl3") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -946,6 +948,14 @@ NOTEBOOKS = {
           "1": [("q25-14b_s3", "Qwen/Qwen2.5-14B-Instruct", "selvote", ("--load_in_4bit", "--device_map", "cuda:0", "--n_problems", "680", "--n_shards", "4", "--shard", "3", "--fbs", "4", "--max_hours", "8.3"))]},
 }""",
 
+    # round 57 (docs/prereg/R57_A.md; freeze after the Round 56 verdict): thinking translator at 14B against a thinking plain baseline
+    "R57_cl3_q14": """{
+    "g": {"0": [("q3-14b_plain", "Qwen/Qwen3-14B", "cl3", ("--bs", "4", "--load_in_4bit", "--arms", "plain_think", "--plain_tokens", "2048", "--deadline_min", "600"))],
+          "1": [("q3-14b_pipe", "Qwen/Qwen3-14B", "cl3", ("--bs", "4", "--load_in_4bit", "--arms", "pipeline", "--think_tokens", "1000", "--trans_tokens", "700", "--deadline_min", "600"))]},
+}""",
+    "R57_cl3_q8plain": """{
+    "g": {"0,1": [("q3-8b_plain", "Qwen/Qwen3-8B", "cl3", ("--bs", "4", "--device_map", "auto", "--arms", "plain_think", "--plain_tokens", "2048", "--deadline_min", "600"))]},
+}""",
 }
 
 

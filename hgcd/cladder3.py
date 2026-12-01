@@ -150,6 +150,8 @@ def engine3(j: Optional[dict]) -> Optional[str]:
         q = j.get("query")
         X, Y = str(j.get("treatment", "X")), str(j.get("outcome", "Y"))
         if q == "backadj":
+            if "adjust1" not in j or "adjust2" not in j:        # a translation without the two sets is not answered
+                return None
             edges = [tuple(map(str, e)) for e in j["edges"] if len(e) == 2]
             return backadj_answer(edges, X, Y, [str(v) for v in j.get("adjust1") or []], [str(v) for v in j.get("adjust2") or []])
         if q == "det-counterfactual":
@@ -182,6 +184,8 @@ def boot(a, b, seed=0, B=2000):
 def summarize(d: pd.DataFrame) -> dict:
     """All registered quantities from one merged table (used by main and by tools/analyze_r57.py)."""
     summ = dict(gold_engine_answered=float(d.gold_engine.notna().mean()),
+                gold_backadj_strict_acc=float((d.gold_engine_strict.dropna() == d.label[d.gold_engine_strict.notna()]).mean())
+                if "gold_engine_strict" in d and d.gold_engine_strict.notna().any() else None,
                 gold_engine_acc=float(d.gold_engine_ok.dropna().astype(float).mean()) if d.gold_engine_ok.notna().any() else None)
     for k in ("plain_nothink", "plain_think"):
         if k + "_ok" in d:
@@ -214,6 +218,10 @@ def summarize(d: pd.DataFrame) -> dict:
     summ["answered_only"] = dict(n=len(ans), engine=float(ans.engine_raw_ok.astype(float).mean()) if len(ans) else None,
                                  plain_think=float(ans.plain_think_ok.mean()) if len(ans) else None)
     summ["answered_only"]["diff"], summ["answered_only"]["ci"] = boot(ans.engine_raw_ok.astype(float), ans.plain_think_ok)
+    if "engine_strict" in d:                                           # backadj with the strict rule (no tie-break)
+        ba = d[(d.query_type == "backadj") & d.engine_strict.notna()]
+        summ["backadj_strict_engine_acc"] = float((ba.engine_strict == ba.label).mean()) if len(ba) else None
+        summ["backadj_tiebreak_engine_acc"] = float((ba.engine_raw == ba.label).mean()) if len(ba) else None
     summ["by_type"] = d.groupby("query_type")[["plain_think_ok", "engine_ok", "answered", "q_ok"]].mean().round(3).to_dict()
     return summ
 
@@ -269,13 +277,15 @@ def main():
         _log(f"plain non-thinking done (forced {nf})")
 
     if "plain_think" in args.arms:                                      # the pipeline falls back to it (here or in tools/analyze_r57.py)
-        pps = [think_prompt(lm, q, "End with Answer: yes or Answer: no.") for q in ev.prompt]
+        # exactly the Round 55 plain prompt (question + step by step + Answer line), with thinking switched on
+        pps = [lm.prompt([{"role": "user", "content": q + "\nThink step by step, then end with Answer: yes or Answer: no."}],
+                         thinking=has_thinking(lm)) for q in ev.prompt]
         o = gen(lm, pps, args.bs, args.plain_tokens)
         pa = lambda t: parse_yes(after_think(t)) if "</think>" in t or not has_thinking(lm) else None
         o, nf, nt = gen_forced(lm, pps, o, args.bs, pa, "Answer:")
         res["plain_think"] = [parse_yes(after_think(x)) for x in o]
         res["plain_think_raw"] = [x[-400:] for x in o]
-        stats.update(think_forced=nf, think_truncated=nt)
+        stats.update(think_forced=nf, think_truncated=nt, think_forced_rate=nf / n, think_truncated_rate=nt / n)
         _log(f"plain thinking done (forced {nf}, of which thinking cut at the cap {nt})")
 
     if "pipeline" in args.arms:
@@ -313,7 +323,7 @@ def main():
                     if dpred[i] is None:
                         j = None
             eng.append(engine3(j) if j is not None and qpred[i] is not None else None)
-        res.update(qpred=qpred, dpred=dpred, engine_raw=eng, trans=[t[:2000] for t in trans], qraw=[x[-300:] for x in qo])
+        res.update(qpred=qpred, dpred=dpred, engine_raw=eng, json=js, trans=[t[:2000] for t in trans], qraw=[x[-300:] for x in qo])
         _log("pipeline done")
 
     rows = []
@@ -326,9 +336,19 @@ def main():
             if k in res:
                 row[k] = res[k][i]
                 row[k + "_ok"] = res[k][i] == r.label
+        if gj is not None and r.query_type == "backadj":                   # audit of the post-hoc tie-break rule
+            row["gold_engine_strict"] = backadj_answer([tuple(x) for x in gj["edges"]], "X", "Y", gj["adjust1"], gj["adjust2"],
+                                                       prefer_smaller=False)
         if "engine_raw" in res:
             e = res["engine_raw"][i]
             fin = e if e is not None else row.get("plain_think")          # None when plain_think runs in another job
+            if res["qpred"][i] == "backadj" and e is not None:
+                j = dict(res["json"][i] or {})
+                try:
+                    row["engine_strict"] = backadj_answer([tuple(map(str, x)) for x in j["edges"] if len(x) == 2], str(j.get("treatment", "X")),
+                                                          str(j.get("outcome", "Y")), j["adjust1"], j["adjust2"], prefer_smaller=False)
+                except Exception:
+                    row["engine_strict"] = None
             row.update(qpred=res["qpred"][i], q_ok=res["qpred"][i] == r.query_type, dpred=res["dpred"][i],
                        d_ok=(res["dpred"][i] == row["gold_yes_if"]) if row["gold_yes_if"] and res["dpred"][i] else None,
                        engine_raw=e, answered=e is not None, engine_raw_ok=(e == r.label) if e is not None else None,
