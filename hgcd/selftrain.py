@@ -363,14 +363,23 @@ def stage_eval(lm, args):
     items = _shard(load_gsmplus(PLUS_TYPES, args.per_type, args.eval_seed), args)
     if args.eval_limit:
         items = items[:args.eval_limit]           # the first batches of the shard, identical to the full run
-    outs = gen(lm, [prefix(lm, it["q"], []) for it in items], args, max_new=args.max_new)
+    assert args.chunk % args.bs == 0, "--chunk must be a multiple of --bs (identical greedy batches across arms)"
     rows = []
-    for it, o in zip(items, outs):
-        a = parse_answer(o)
-        rows.append(dict(tag=args.tag, shard=args.shard, uid=it["uid"], gold=it["gold"], ans=a, ok=_ok(a, it["gold"]),
-                         n_tok=len(lm.tok(o, add_special_tokens=False).input_ids), text=o))
+    path = f"{args.outdir}/eval_{args.tag}_shard{args.shard}.csv"
+    t_start = time.time()
+    for s in range(0, len(items), args.chunk):
+        if _hours() > args.max_hours:
+            _log(f"[eval {args.tag}] STOP at max_hours after {s} of {len(items)} items")
+            break
+        ch = items[s:s + args.chunk]
+        outs = gen(lm, [prefix(lm, it["q"], []) for it in ch], args, max_new=args.max_new)
+        for it, o in zip(ch, outs):
+            a = parse_answer(o)
+            rows.append(dict(tag=args.tag, shard=args.shard, uid=it["uid"], gold=it["gold"], ans=a, ok=_ok(a, it["gold"]),
+                             n_tok=len(lm.tok(o, add_special_tokens=False).input_ids), text=o))
+        pd.DataFrame(rows).to_csv(path, index=False)
+        _log(f"[eval {args.tag}] {len(rows)}/{len(items)} ({len(rows) / max(1e-9, (time.time() - t_start) / 60):.1f} items/min)")
     d = pd.DataFrame(rows)
-    d.to_csv(f"{args.outdir}/eval_{args.tag}_shard{args.shard}.csv", index=False)
     _log(f"[eval {args.tag}] shard {args.shard}: n={len(d)} acc={d.ok.mean():.3f} parse={d.ans.notna().mean():.3f} "
          f"tokens={d.n_tok.mean():.0f}")
 

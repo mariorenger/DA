@@ -151,7 +151,7 @@ def projections(k, rng, B=300):
 
 
 # ----------------------------------------------------------------------------- simulator
-def simulate(fit, kind, N, auc, rho, n_q=60000, seed=0, w_temp=1.0):
+def simulate(fit, kind, N, auc, rho, n_q=60000, seed=0, w_temp=1.0, keep_raw=False):
     """Per question: p from the fit; each sample right with prob p; a wrong sample takes the dominant wrong answer with
     prob rho, else a unique answer; score right ~ N(d, 1), wrong ~ N(0, 1), d = sqrt(2) Phi^-1(auc).
     Returns per-question accuracy (expected over the tie-break) of each arm."""
@@ -184,7 +184,28 @@ def simulate(fit, kind, N, auc, rho, n_q=60000, seed=0, w_temp=1.0):
     np.put_along_axis(mask, keep, 1.0, 1)
     arms["top50"] = vote_acc(mask)
     arms["mixed"] = (right.any(1) & ~right.all(1)).astype(float)
+    if keep_raw:
+        arms["_raw"] = (code, s, right)
     return arms
+
+
+def simulate_matched(fit, kind, auc, rho, n_q=60000, seed=5):
+    """H-C3: weighted vote on the first 8 of 16 samples against majority on all 16 (same question, same samples)."""
+    a16 = simulate(fit, kind, 16, auc, rho, n_q=n_q, seed=seed, keep_raw=True)
+    code, s, right = a16["_raw"]
+    n = len(code)
+
+    def vote_acc(c, w):
+        N = c.shape[1]
+        tot = np.zeros((n, 18))
+        for j in range(N):
+            np.add.at(tot, (np.arange(n), c[:, j]), w[:, j])
+        mx = tot.max(1, keepdims=True)
+        win = np.isclose(tot, mx) & (tot > 0)
+        return win[:, 0] / win.sum(1)
+    s8 = s[:, :8]
+    z = (s8 - s8.mean(1, keepdims=True)) / (s8.std(1, keepdims=True) + 1e-9)
+    return dict(majority=vote_acc(code, np.ones_like(s)), wvote=vote_acc(code[:, :8], np.exp(z)))
 
 
 def summarise(arms):
@@ -251,6 +272,12 @@ def main():
                     S["rule_power_wvote_thr0"] = {n: rule_power(arms, "wvote", n, 0.0) for n in BUDGET_N}
                 sims[lab][N] = S
         R["sim"] = sims
+        R["sim_matched_wvote8_vs_majority16"] = {}
+        for lab, auc in [("auc", cfg["auc"]), ("lit_0.590", 0.590), ("lit_0.623", 0.623)]:
+            mm = simulate_matched(fit, kind, auc, rho)
+            R["sim_matched_wvote8_vs_majority16"][lab] = dict(
+                gain=round(100 * float((mm["wvote"] - mm["majority"]).mean()), 2),
+                rule_power_thr05={n: rule_power(mm, "wvote", n, 0.5) for n in BUDGET_N})
         report[m] = R
     json.dump(report, sys.stdout, indent=1, default=float)
 
