@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = {"q3-8b": dict(auc=0.596, auc_lo=0.495, auc_hi=0.704),
           "q25-14b": dict(auc=0.672, auc_lo=0.533, auc_hi=0.781)}
 NS = [4, 8, 16]
-BUDGET_N = [300, 500, 750, 1000, 1500, 2000, 3000]
+BUDGET_N = [300, 500, 680, 1000, 1200, 1500, 2000, 3000]
 
 
 # ----------------------------------------------------------------------------- data
@@ -238,20 +238,20 @@ def main():
         kind = "mix" if fit["mix"]["nll"] < fit["bb"]["nll"] - 2 else "bb"
         R["sim_kind"] = kind
         sims = {}
-        for lab, auc in [("auc", cfg["auc"]), ("auc_lo", cfg["auc_lo"]), ("auc_hi", cfg["auc_hi"]), ("perfect", 1.0)]:
+        for lab, auc in [("auc", cfg["auc"]), ("auc_lo", cfg["auc_lo"]), ("auc_hi", cfg["auc_hi"]),
+                         ("lit_0.590", 0.590), ("lit_0.623", 0.623), ("perfect", 1.0)]:
             sims[lab] = {}
             for N in NS:
                 arms = simulate(fit, kind, N, auc, rho, seed=N)
                 S = summarise(arms)
                 S["mde80_wvote"] = {n: round(mde(S["sd_wvote"], n), 2) for n in BUDGET_N}
                 S["mde80_best"] = {n: round(mde(S["sd_best"], n), 2) for n in BUDGET_N}
-                if lab in ("auc", "auc_hi"):
+                if lab in ("auc", "auc_hi", "lit_0.590", "lit_0.623"):
                     S["rule_power_wvote_thr1"] = {n: rule_power(arms, "wvote", n, 1.0) for n in BUDGET_N}
                     S["rule_power_wvote_thr0"] = {n: rule_power(arms, "wvote", n, 0.0) for n in BUDGET_N}
                 sims[lab][N] = S
         R["sim"] = sims
         report[m] = R
-    # pooled over both models (same arm, one test on all problems): power of the pooled gain at the point AUROC
     json.dump(report, sys.stdout, indent=1, default=float)
 
 

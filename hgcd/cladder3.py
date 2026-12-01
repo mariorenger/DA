@@ -90,10 +90,20 @@ def last_dir(t: str) -> Optional[str]:
     return ms[-1] if ms else None
 
 
+DEADLINE = {"min": None, "skipped": 0}       # past the deadline no batch is started (Kaggle discards a session at 12 h)
+
+
 def gen(lm, prompts, bs, max_new):
     out = []
     for s in range(0, len(prompts), bs):
+        if DEADLINE["min"] is not None and (time.time() - T0) / 60 > DEADLINE["min"]:
+            k = len(prompts[s:s + bs])
+            out += [""] * k
+            DEADLINE["skipped"] += k
+            continue
         out += lm.generate(prompts[s:s + bs], max_new_tokens=max_new, batch_size=bs, stop="<|im_end|>")
+        if s == 0:
+            _log(f"  first batch of {len(prompts)} prompts done (cap {max_new} tokens)")
     return out
 
 
@@ -169,6 +179,45 @@ def boot(a, b, seed=0, B=2000):
     return float((a - b).mean()), [float(np.quantile(diff, .025)), float(np.quantile(diff, .975))]
 
 
+def summarize(d: pd.DataFrame) -> dict:
+    """All registered quantities from one merged table (used by main and by tools/analyze_r57.py)."""
+    summ = dict(gold_engine_answered=float(d.gold_engine.notna().mean()),
+                gold_engine_acc=float(d.gold_engine_ok.dropna().astype(float).mean()) if d.gold_engine_ok.notna().any() else None)
+    for k in ("plain_nothink", "plain_think"):
+        if k + "_ok" in d:
+            summ["acc_" + k] = float(d[k + "_ok"].mean())
+            summ[k + "_parsed"] = float(d[k].notna().mean())
+            summ[k + "_yes_rate"] = float((d[k] == "yes").mean())
+    if "engine_raw" not in d:
+        return summ
+    num, non = d[~d.query_type.isin(NONNUM)], d[d.query_type.isin(NONNUM)]
+    ans = d[d.answered.astype(bool)]
+    summ.update(answered=float(d.answered.mean()), qtype_acc=float(d.q_ok.mean()),
+                qtype_acc_numeric=float(num.q_ok.mean()) if len(num) else None,
+                qtype_acc_nonnumeric=float(non.q_ok.mean()) if len(non) else None,
+                dir_acc_numeric=float(num.d_ok.dropna().astype(float).mean()) if num.d_ok.notna().any() else None,
+                dir_coverage_numeric=float(num.d_ok.notna().mean()) if len(num) else None,
+                json_ok=float(np.mean([extract_json(str(t)) is not None for t in d.trans])),
+                engine_acc_when_answered=float(ans.engine_raw_ok.astype(float).mean()) if len(ans) else None,
+                nonnumeric_answered=float(non.answered.mean()) if len(non) else None)
+    if "plain_think_ok" not in d:
+        return summ
+    fin = d.engine_raw.where(d.engine_raw.notna(), d.plain_think)          # fallback: the thinking plain answer
+    d = d.assign(engine=fin, engine_ok=fin == d.label)
+    num, non, ans = d[~d.query_type.isin(NONNUM)], d[d.query_type.isin(NONNUM)], d[d.answered.astype(bool)]
+    summ["acc_engine"] = float(d.engine_ok.mean())
+    summ["diff"], summ["ci"] = boot(d.engine_ok, d.plain_think_ok)
+    for name, sub in (("numeric", num), ("nonnumeric", non)):
+        summ[name] = dict(n=len(sub), plain_think=float(sub.plain_think_ok.mean()) if len(sub) else None,
+                          engine=float(sub.engine_ok.mean()) if len(sub) else None)
+        summ[name]["diff"], summ[name]["ci"] = boot(sub.engine_ok, sub.plain_think_ok)
+    summ["answered_only"] = dict(n=len(ans), engine=float(ans.engine_raw_ok.astype(float).mean()) if len(ans) else None,
+                                 plain_think=float(ans.plain_think_ok.mean()) if len(ans) else None)
+    summ["answered_only"]["diff"], summ["answered_only"]["ci"] = boot(ans.engine_raw_ok.astype(float), ans.plain_think_ok)
+    summ["by_type"] = d.groupby("query_type")[["plain_think_ok", "engine_ok", "answered", "q_ok"]].mean().round(3).to_dict()
+    return summ
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -183,11 +232,14 @@ def main():
     ap.add_argument("--think_tokens", type=int, default=1200, help="each thinking classification")
     ap.add_argument("--trans_tokens", type=int, default=700)
     ap.add_argument("--arms", nargs="+", default=["plain_think", "pipeline"], choices=["plain_think", "plain_nothink", "pipeline"])
+    ap.add_argument("--deadline_min", type=float, default=None,
+                    help="start no generation batch after this many minutes; skipped prompts are counted (validity condition)")
     ap.add_argument("--check_ids", default="r55", choices=["r55", "none"],
                     help="r55: assert the evaluation items are the Round 54 to 56 items (anticommonsense, seed 0, 300)")
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     json.dump(vars(args), open(f"{args.outdir}/args.json", "w"), indent=1)
+    DEADLINE["min"] = args.deadline_min
     split_df = load(args.split)
     ev = split_df.sample(frac=1.0, random_state=args.seed).head(args.n_eval).reset_index(drop=True)
     if args.check_ids == "r55":
@@ -216,7 +268,7 @@ def main():
         stats["nothink_forced"] = nf
         _log(f"plain non-thinking done (forced {nf})")
 
-    if "plain_think" in args.arms or "pipeline" in args.arms:          # the pipeline falls back to the thinking plain answer
+    if "plain_think" in args.arms:                                      # the pipeline falls back to it (here or in tools/analyze_r57.py)
         pps = [think_prompt(lm, q, "End with Answer: yes or Answer: no.") for q in ev.prompt]
         o = gen(lm, pps, args.bs, args.plain_tokens)
         pa = lambda t: parse_yes(after_think(t)) if "</think>" in t or not has_thinking(lm) else None
@@ -276,7 +328,7 @@ def main():
                 row[k + "_ok"] = res[k][i] == r.label
         if "engine_raw" in res:
             e = res["engine_raw"][i]
-            fin = e if e is not None else row.get("plain_think")
+            fin = e if e is not None else row.get("plain_think")          # None when plain_think runs in another job
             row.update(qpred=res["qpred"][i], q_ok=res["qpred"][i] == r.query_type, dpred=res["dpred"][i],
                        d_ok=(res["dpred"][i] == row["gold_yes_if"]) if row["gold_yes_if"] and res["dpred"][i] else None,
                        engine_raw=e, answered=e is not None, engine_raw_ok=(e == r.label) if e is not None else None,
@@ -284,34 +336,8 @@ def main():
         rows.append(row)
     d = pd.DataFrame(rows)
     d.to_csv(f"{args.outdir}/cladder3.csv", index=False)
-    summ = dict(n=n, model=args.model, split=args.split, native_thinking=has_thinking(lm), stats=stats,
-                gold_engine_answered=float(d.gold_engine.notna().mean()),
-                gold_engine_acc=float(d.gold_engine_ok.dropna().astype(float).mean()) if d.gold_engine_ok.notna().any() else None)
-    for k in ("plain_nothink", "plain_think"):
-        if k + "_ok" in d:
-            summ["acc_" + k] = float(d[k + "_ok"].mean())
-            summ[k + "_parsed"] = float(d[k].notna().mean())
-            summ[k + "_yes_rate"] = float((d[k] == "yes").mean())
-    if "engine_ok" in d:
-        num, non = d[~d.query_type.isin(NONNUM)], d[d.query_type.isin(NONNUM)]
-        ans = d[d.answered]
-        summ.update(acc_engine=float(d.engine_ok.mean()), answered=float(d.answered.mean()),
-                    qtype_acc=float(d.q_ok.mean()), qtype_acc_numeric=float(num.q_ok.mean()) if len(num) else None,
-                    dir_acc_numeric=float(num.d_ok.dropna().astype(float).mean()) if num.d_ok.notna().any() else None,
-                    dir_coverage_numeric=float(num.d_ok.notna().mean()) if len(num) else None,
-                    json_ok=float(np.mean([extract_json(t) is not None for t in d.trans])),
-                    engine_acc_when_answered=float(ans.engine_raw_ok.astype(float).mean()) if len(ans) else None)
-        summ["diff"], summ["ci"] = boot(d.engine_ok, d.plain_think_ok)
-        summ["numeric"] = dict(n=len(num), plain_think=float(num.plain_think_ok.mean()) if len(num) else None,
-                               engine=float(num.engine_ok.mean()) if len(num) else None)
-        summ["numeric"]["diff"], summ["numeric"]["ci"] = boot(num.engine_ok, num.plain_think_ok)
-        summ["nonnumeric"] = dict(n=len(non), plain_think=float(non.plain_think_ok.mean()) if len(non) else None,
-                                  engine=float(non.engine_ok.mean()) if len(non) else None,
-                                  answered=float(non.answered.mean()) if len(non) else None)
-        summ["nonnumeric"]["diff"], summ["nonnumeric"]["ci"] = boot(non.engine_ok, non.plain_think_ok)
-        summ["answered_only"] = dict(n=len(ans))
-        summ["answered_only"]["diff"], summ["answered_only"]["ci"] = boot(ans.engine_raw_ok.astype(bool), ans.plain_think_ok)
-        summ["by_type"] = d.groupby("query_type")[["plain_think_ok", "engine_ok", "answered", "q_ok"]].mean().round(3).to_dict()
+    summ = dict(n=n, model=args.model, split=args.split, native_thinking=has_thinking(lm), stats=stats, **summarize(d))
+    summ["stats"]["deadline_skipped"] = DEADLINE["skipped"]
     json.dump(summ, open(f"{args.outdir}/summary.json", "w"), indent=1, default=str)
     _log(json.dumps({k: v for k, v in summ.items() if k != "by_type"}, default=str)[:1500])
     _log("done")
