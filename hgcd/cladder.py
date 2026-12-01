@@ -91,12 +91,13 @@ def classify_prompt(lm, q):
     return lm.prompt([{"role": "user", "content": QDEF + "\n\nQuestion:\n" + q}])
 
 
+QRE = re.compile(r"(?<![a-z_-])(" + "|".join(re.escape(q) for q in sorted(QTYPES, key=len, reverse=True)) + r")(?![a-z_-])")
+
+
 def parse_qtype(text):
-    t = text.strip().lower()
-    for qt in sorted(QTYPES, key=len, reverse=True):
-        if qt in t:
-            return qt
-    return None
+    """First query-type name in the answer (whole word), so an echoed list does not pick the longest name."""
+    m = QRE.search(text.strip().lower())
+    return m.group(1) if m else None
 
 
 def translate_prompt(lm, demos, q, qtype=None):
