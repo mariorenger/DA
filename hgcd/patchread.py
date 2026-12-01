@@ -56,18 +56,18 @@ def _layers(lm: LM):
     raise RuntimeError("decoder layers not found")
 
 
-def first_use(jb: Dict) -> Optional[Tuple[int, int]]:
-    """(equation index k, char offset of the operand inside its step) of the first later equation that uses the true value."""
+def first_use(jb: Dict) -> Optional[Tuple[int, int, int]]:
+    """(equation index k, char offset and length of the operand inside its step) of the first later equation using the value."""
     eqs, j = jb["eqs"], jb["j"]
     old = eqs[j]["rhs"]
     for k in range(j + 1, len(eqs)):
         e = eqs[k]
         a, _ = e["lhs_span"]
         st = jb["body"][e["step"]]
-        for m in TOK.finditer(st[a:a + (e["lhs_span"][1] - a)]):
+        for m in TOK.finditer(st[a:e["lhs_span"][1]]):
             try:
                 if abs(tof(m.group(0)) - old) < 1e-9:
-                    return k, a + m.start()
+                    return k, a + m.start(), len(m.group(0).rstrip("."))
             except ValueError:
                 continue
     return None
@@ -84,14 +84,14 @@ def build(lm: LM, jb: Dict, edit: str, readout: str):
     fu = first_use(jb)
     if fu is None:
         return None
-    k, off = fu
+    k, off, olen = fu
     if readout == "copy":
         ek = jb["eqs"][k]
         if ek["step"] == si:
             return None
         mid = "".join(s + "\n\n" for s in jb["body"][si + 1:ek["step"]]) + jb["body"][ek["step"]][:off]
         cands = (fmt(ed["new"]), fmt(jb["true"]))
-        after = jb["body"][ek["step"]][off + len(fmt(jb["true"])):][:1]
+        after = jb["body"][ek["step"]][off + olen:][:1]
         cands = tuple(x + after for x in cands)
     else:
         if k != len(jb["eqs"]) - 1 or jb["eqs"][k]["step"] == si:

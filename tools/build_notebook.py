@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -84,6 +84,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("cladder") else
                [sys.executable, "-m", "hgcd.cladder_cls", "--model", model, "--outdir", out, *extra]
                if preset.startswith("clsq") else
+               [sys.executable, "-m", "hgcd.vote2", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("selvote") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -934,6 +936,16 @@ NOTEBOOKS = {
     "g": {"0,1": [("q25-14b_op", "Qwen/Qwen2.5-14B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--mode", "operand", "--arms", "base", "base_cue")),
                   ("q25-14b_s1", "Qwen/Qwen2.5-14B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--seed", "1", "--arms", "base", "base_cue"))]},
 }""",
+    # round 59 (docs/prereg/R59_C.md, REVIEW.md): generate once, subsample later, label-free selection (14B first)
+    "R59_C_q14_a": """{
+    "g": {"0": [("q25-14b_s0", "Qwen/Qwen2.5-14B-Instruct", "selvote", ("--load_in_4bit", "--device_map", "cuda:0", "--n_problems", "680", "--n_shards", "4", "--shard", "0", "--fbs", "4", "--max_hours", "8.3"))],
+          "1": [("q25-14b_s1", "Qwen/Qwen2.5-14B-Instruct", "selvote", ("--load_in_4bit", "--device_map", "cuda:0", "--n_problems", "680", "--n_shards", "4", "--shard", "1", "--fbs", "4", "--max_hours", "8.3"))]},
+}""",
+    "R59_C_q14_b": """{
+    "g": {"0": [("q25-14b_s2", "Qwen/Qwen2.5-14B-Instruct", "selvote", ("--load_in_4bit", "--device_map", "cuda:0", "--n_problems", "680", "--n_shards", "4", "--shard", "2", "--fbs", "4", "--max_hours", "8.3"))],
+          "1": [("q25-14b_s3", "Qwen/Qwen2.5-14B-Instruct", "selvote", ("--load_in_4bit", "--device_map", "cuda:0", "--n_problems", "680", "--n_shards", "4", "--shard", "3", "--fbs", "4", "--max_hours", "8.3"))]},
+}""",
+
 }
 
 

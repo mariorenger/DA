@@ -89,6 +89,10 @@ Power của quy tắc quyết định đã đăng ký (gain quan sát ít nhất
 
 Ở N = 4 cùng quy tắc có power 0.09 (8B) và 0.62 (14B) ngay cả với 680 bài, và chỉ khoảng 0.06 (8B, 402 bài) và 0.3 (14B, 252 bài) ở cỡ mẫu của Round 53, giải thích vì sao Round 53 không thấy gì. Kết luận cho thiết kế: 14B với khoảng 680 bài là đủ nếu AUROC trong câu hỏi không thấp hơn khoảng 0.62; 8B cần 1200 bài để power đạt khoảng 0.7 và vẫn nhạy với winner curse của AUROC 0.596 (khoảng tin cậy chạm 0.5).
 
+Power của so sánh compute có lợi cho majority (weighted vote trên 8 sample đầu so với majority trên cả 16 sample, quy tắc gain ít nhất cộng 0.5 và cận dưới lớn hơn 0): 14B lợi ích mô phỏng cộng 1.9 (AUROC 0.672), cộng 1.2 (0.623), cộng 0.8 (0.590), power ở 680 bài 0.80, 0.43, 0.21; 8B lợi ích cộng 0.75 (0.596) và cộng 1.1 (0.623), power ở 1200 bài 0.31 và 0.60. So sánh này yếu hơn H-C1 về power, nên pre-registration dùng nó làm kiểm định phụ và đọc H-C1 như matched compute chỉ khi chi phí chấm điểm r không quá 0.25 và majority bão hoà.
+
+Kiểm tra tách rời: mọi uid của Round 53 (402 và 252) và của Round 52 (598) nằm trong tập bị loại của `hgcd/vote2.py`, và không uid nào xuất hiện trong danh sách 1200 bài của Round 59 (đã chạy kiểm tra).
+
 Rủi ro chính được ghi lại: (a) winner curse, vì AUROC 0.672 được đo trên 38 bài và literature cho giá trị trung bình thấp hơn (CISC: response probability 59.0%, P(True) 62.3%, Qwen2.5-14B trên GSM8K với P(True) 65.5%); (b) simulator giả định điểm của chain đúng và sai có phân phối chuẩn cùng phương sai và độc lập với độ khó; (c) tỉ lệ mixed ở N = 16 có khoảng tin cậy rộng (18.7 đến 34.4% ở 14B).
 
 ## 6. Literature 2025 đến 2026 về confidence-weighted self-consistency ở 7B đến 14B (đã mở trang)
