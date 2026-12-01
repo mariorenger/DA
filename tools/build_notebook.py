@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -82,6 +82,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("vote") else
                [sys.executable, "-m", "hgcd.cladder", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cladder") else
+               [sys.executable, "-m", "hgcd.cladder_cls", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("clsq") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -919,6 +921,10 @@ NOTEBOOKS = {
     # round 55 (see REVIEW.md, pre-registered): fair test of Round 54
     "R55_cladder_v2": """{
     "g": {"0,1": [("q3-8b_v2", "Qwen/Qwen3-8B", "cladder", ("--bs", "4", "--device_map", "auto", "--n_eval", "300", "--v2", "--plain_tokens", "1500"))]},
+}""",
+    # round 56 (see REVIEW.md, pre-registered): query type and direction as separate classifications
+    "R56_cls": """{
+    "g": {"0,1": [("q3-8b_cls", "Qwen/Qwen3-8B", "clsq", ("--bs", "4", "--device_map", "auto", "--think_tokens", "1200"))]},
 }""",
 }
 
