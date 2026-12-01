@@ -738,6 +738,32 @@ Qwen2.5-14B (38 câu hỗn hợp trong 252): probe 0.688 [0.580, 0.785], surpris
 \ketluan{Ở lượt này engine ngoài không cải thiện suy luận nhân quả của Qwen3-8B vì mô hình không xác định được đại lượng nhân quả được hỏi. Phép thử công bằng cần một ví dụ mẫu cho mỗi loại truy vấn, baseline buộc đưa đáp án cuối, và ngân sách dài hơn; chưa chạy vì hết giờ GPU.}
 \end{frame}
 
+\begin{frame}[shrink]{Round 55. Phép thử công bằng: kết quả}
+\small
+Qwen3-8B, cùng 300 bài anticommonsense, thêm bước phân loại loại truy vấn bằng định nghĩa, bốn ví dụ mẫu, baseline có 1500 token và buộc đưa đáp án cuối.
+\vspace{0.1cm}
+\centering
+\begin{tabular}{lrr}
+\toprule
+ & Round 54 & Round 55 \\
+\midrule
+Baseline plain đọc được (\%) & 42.3 & 100 \\
+Độ đúng plain (\%) & 20.3 (không hợp lệ) & 52.7 \\
+Độ đúng engine (\%) & 32.7 & 53.0 \\
+Loại truy vấn đúng (\%) & 16.0 & 28.7 \\
+Trần gold\_engine (\%) & 99.5 & 99.5 \\
+\bottomrule
+\end{tabular}
+
+\raggedright
+\begin{itemize}
+  \item H-C4 không đạt: loại truy vấn đúng 28.7\% (ngưỡng 70\%). H-C5 không đạt: engine hơn plain $+0.3$ [$-4.3$, $+4.7$] (ngưỡng 5). H-C6 không đạt: $+0.4$ trên các loại số (ngưỡng 8).
+  \item Mô hình gán phần lớn câu ate, correlation, ett, marginal, nie là nde: nó đọc hình thức bề mặt (từ chỉ trung gian, treatment), không đọc đại lượng được hỏi. Chỉ backadj (43 trên 43) và det-counterfactual (25 trên 30) được nhận ra.
+  \item Plain không thinking đạt 52.7\% so với 50\% ngẫu nhiên và trả lời yes ở 71\% số bài.
+\end{itemize}
+\ketluan{Thiết kế LLM dịch cộng engine nhân quả không cho mức cải thiện đo được ở 8B không thinking, vì bước xác định đại lượng nhân quả được hỏi chỉ đúng 28.7\%. Phân rã lỗi sạch: trần engine 99.5\%, JSON 99.7\%. Bước tiếp theo đã ghi nhưng chưa chạy (thinking, dịch bằng 14B, fine-tune bộ phân loại) cần thêm giờ GPU.}
+\end{frame}
+
 %% ============================================================================
 \section{Tổng hợp}
 \begin{frame}[shrink]{Bài học: vì sao sửa lỗi mức bước thất bại trên lỗi tự nhiên}
