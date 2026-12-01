@@ -916,6 +916,10 @@ NOTEBOOKS = {
     "R54_cladder_a": """{
     "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "cladder", ("--bs", "4", "--device_map", "auto", "--n_eval", "300"))]},
 }""",
+    # round 55 (see REVIEW.md, pre-registered): fair test of Round 54
+    "R55_cladder_v2": """{
+    "g": {"0,1": [("q3-8b_v2", "Qwen/Qwen3-8B", "cladder", ("--bs", "4", "--device_map", "auto", "--n_eval", "300", "--v2", "--plain_tokens", "1500"))]},
+}""",
 }
 
 

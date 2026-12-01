@@ -73,11 +73,40 @@ INSTR = ("Translate the causal question into JSON. Name the treatment X, the out
          "asked about exceeds the threshold, else less). Output only the JSON.")
 
 
-def translate_prompt(lm, demos, q):
+QDEF = """Classify the causal question into exactly one query type (Pearl's ladder of causation):
+marginal: whether an outcome is more or less likely than not overall, no comparison of a treatment.
+correlation: how the chance of the outcome differs when the treatment is merely observed (association).
+ate: whether the treatment causally increases or decreases the outcome in the whole population.
+ett: the effect of the treatment for those who actually received (or did not receive) it.
+nde: the effect of the treatment on the outcome that does not go through the mediator (mediation disregarded or held fixed).
+nie: the effect of the treatment on the outcome that goes through the mediator.
+backadj: whether it is more correct to look at the relation directly or case by case according to another variable.
+det-counterfactual: a deterministic world with stated causes; would the outcome be different if the treatment were different.
+exp_away: within a group selected on a common effect, whether the chance of one cause changes when the other cause is present.
+collider_bias: within a group selected on a common effect, whether an observed correlation means one variable affects the other.
+Answer with the query type name only."""
+
+
+def classify_prompt(lm, q):
+    return lm.prompt([{"role": "user", "content": QDEF + "\n\nQuestion:\n" + q}])
+
+
+def parse_qtype(text):
+    t = text.strip().lower()
+    for qt in sorted(QTYPES, key=len, reverse=True):
+        if qt in t:
+            return qt
+    return None
+
+
+def translate_prompt(lm, demos, q, qtype=None):
+    """With qtype (Round 55) the query type is given, so the demonstrations cannot be copied for it."""
     msgs = []
+    hint = lambda t: ("" if t is None else f"\nThe query type is {t}.")
     for dq, dj in demos:
-        msgs += [{"role": "user", "content": INSTR + "\n\n" + dq}, {"role": "assistant", "content": json.dumps(dj)}]
-    msgs.append({"role": "user", "content": INSTR + "\n\n" + q})
+        msgs += [{"role": "user", "content": INSTR + "\n\n" + dq + hint(dj["query"] if qtype else None)},
+                 {"role": "assistant", "content": json.dumps(dj)}]
+    msgs.append({"role": "user", "content": INSTR + "\n\n" + q + hint(qtype)})
     return lm.prompt(msgs)
 
 
@@ -143,6 +172,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device_map", default=None)
     ap.add_argument("--load_in_4bit", action="store_true")
+    ap.add_argument("--v2", action="store_true", help="Round 55: query-type classification step, longer plain budget with a forced final answer")
+    ap.add_argument("--plain_tokens", type=int, default=700)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     json.dump(vars(args), open(f"{args.outdir}/args.json", "w"), indent=1)
@@ -150,7 +181,8 @@ def main():
     full = load("full_v1.5_default.csv")
     pool = full[~full.story_id.isin(set(ev.story_id))]
     demos = []
-    for qt, g in [("nde", "mediation"), ("marginal", "confounding")]:
+    dem_spec = [("nde", "mediation"), ("marginal", "confounding")] + ([("ate", "frontdoor"), ("correlation", "fork")] if args.v2 else [])
+    for qt, g in dem_spec:
         for _, r in pool[(pool.query_type == qt) & (pool.graph_id == g)].iterrows():
             dj = demo_json(r)
             if dj is not None:
@@ -158,14 +190,30 @@ def main():
                 break
     lm = LM(args.model, device_map=args.device_map, load_in_4bit=args.load_in_4bit)
     _log(f"loaded {args.model}; {len(ev)} eval items, {len(demos)} demos")
-    plain = gen(lm, [plain_prompt(lm, q) for q in ev.prompt], args.bs, 700)
-    _log("plain done")
-    trans = gen(lm, [translate_prompt(lm, demos, q) for q in ev.prompt], args.bs, 700)
+    pps = [plain_prompt(lm, q) for q in ev.prompt]
+    plain = gen(lm, pps, args.bs, args.plain_tokens)
+    n_forced = 0
+    if args.v2:                                       # forced final answer where the chain did not give one
+        miss = [i for i, o in enumerate(plain) if parse_yes(o) is None]
+        if miss:
+            fp = [pps[i] + plain[i].rstrip() + "\n\nAnswer:" for i in miss]
+            fo = gen(lm, fp, args.bs, 4)
+            for i, o in zip(miss, fo):
+                plain[i] = plain[i] + "\n\nAnswer:" + o
+            n_forced = len(miss)
+    _log(f"plain done (forced final answer in {n_forced})")
+    qpred = [None] * len(ev)
+    if args.v2:
+        qpred = [parse_qtype(o) for o in gen(lm, [classify_prompt(lm, q) for q in ev.prompt], args.bs, 12)]
+        _log(f"query types classified: {100 * np.mean([a == b for a, b in zip(qpred, ev.query_type)]):.1f}% right")
+    trans = gen(lm, [translate_prompt(lm, demos, q, qt) for q, qt in zip(ev.prompt, qpred)], args.bs, 700)
     _log("translations done")
     rows = []
     for i, r in ev.iterrows():
         p = parse_yes(plain[i])
         j = extract_json(trans[i])
+        if j is not None and qpred[i] is not None:
+            j["query"] = qpred[i]
         e = engine_answer(j) if j else None
         ge = None
         if r.query_type not in ("backadj", "det-counterfactual"):
@@ -175,6 +223,7 @@ def main():
         names_j = {str(v).lower() for v in ((j or {}).get("variables") or {}).values()}
         rows.append(dict(id=r.id, query_type=r.query_type, graph=r.graph_id, rung=r.rung, label=r.label,
                          plain=p, plain_ok=p == r.label, json_ok=j is not None, query_ok=bool(j) and j.get("query") == r.query_type,
+                         qpred=qpred[i],
                          names_overlap=len(names_g & names_j) / max(1, len(names_g)),
                          engine_raw=e, engine=e if e is not None else p, engine_ok=(e if e is not None else p) == r.label,
                          engine_answered=e is not None, gold_engine=ge, gold_engine_ok=ge == r.label if ge else None,
@@ -186,7 +235,8 @@ def main():
     idx = rs.randint(0, len(d), (2000, len(d)))
     diff = (a[idx] - b[idx]).mean(1)
     num = d[~d.query_type.isin(["backadj", "det-counterfactual"])]
-    summ = dict(n=len(d), acc_plain=float(b.mean()), acc_engine=float(a.mean()),
+    summ = dict(n=len(d), acc_plain=float(b.mean()), acc_engine=float(a.mean()), plain_parsed=float(d.plain.notna().mean()),
+                n_forced=n_forced, qclass_acc=float(np.mean([x == y for x, y in zip(qpred, ev.query_type)])) if args.v2 else None,
                 diff=float((a - b).mean()), ci=[float(np.quantile(diff, .025)), float(np.quantile(diff, .975))],
                 numeric=dict(n=len(num), plain=float(num.plain_ok.mean()), engine=float(num.engine_ok.mean())),
                 answered=float(d.engine_answered.mean()), json_ok=float(d.json_ok.mean()), query_ok=float(d.query_ok.mean()),
