@@ -368,7 +368,7 @@ def stage_eval(lm, args):
     path = f"{args.outdir}/eval_{args.tag}_shard{args.shard}.csv"
     t_start = time.time()
     for s in range(0, len(items), args.chunk):
-        if _hours() > args.max_hours:
+        if _hours() > min(args.max_hours, args.eval_hours or args.max_hours):
             _log(f"[eval {args.tag}] STOP at max_hours after {s} of {len(items)} items")
             break
         ch = items[s:s + args.chunk]
@@ -389,14 +389,21 @@ def stage_prop(lm, args):
     if not jobs:
         _log("[prop] no jobs")
         return
-    rows = run_arm(lm, "base", jobs, args)       # arm "base": free continuation, no cue
-    keys = [jb["key"] for jb in jobs]
-    for i, r in enumerate(rows):
-        r["key"] = keys[i % len(jobs)]
-        r["tag"] = args.tag
-        r["arm"] = args.tag
-        r["shard"] = args.shard
-    pd.DataFrame(rows).to_csv(f"{args.outdir}/prop_{args.tag}_shard{args.shard}.csv", index=False)
+    rows = []
+    for s in range(0, len(jobs), args.chunk):    # chunked so that --max_hours bounds this stage too
+        if _hours() > args.max_hours:
+            _log(f"[prop {args.tag}] STOP at max_hours after {s} of {len(jobs)} jobs")
+            break
+        ch = jobs[s:s + args.chunk]
+        part = run_arm(lm, "base", ch, args)     # arm "base": free continuation, no cue
+        for i, r in enumerate(part):
+            r["key"] = ch[i % len(ch)]["key"]
+            r["tag"] = args.tag
+            r["arm"] = args.tag
+            r["shard"] = args.shard
+        rows += part
+        pd.DataFrame(rows).to_csv(f"{args.outdir}/prop_{args.tag}_shard{args.shard}.csv", index=False)
+        _log(f"[prop {args.tag}] {min(s + args.chunk, len(jobs))}/{len(jobs)} jobs")
 
 
 # ----------------------------------------------------------------------------- stage: analyze (CPU, no model)
@@ -513,6 +520,7 @@ def main():
     ap.add_argument("--per_type", type=int, default=500)
     ap.add_argument("--eval_seed", type=int, default=58)
     ap.add_argument("--eval_limit", type=int, default=0)
+    ap.add_argument("--eval_hours", type=float, default=0, help="earlier stop for eval so that prop in the same process keeps time")
     # training (fixed in the pre-registration; no tuning)
     ap.add_argument("--pairs_per_q", type=int, default=4)
     ap.add_argument("--rft_per_q", type=int, default=4)

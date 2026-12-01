@@ -9,10 +9,11 @@ the written result), two readouts whose correct token is known exactly:
           LD = log p(implied answer) - log p(gold answer).
 Runs: intact prefix (LD_ok), edited prefix (LD_ed), edited prefix with the residual-stream OUTPUT of decoder layer l
 replaced at the token positions of the written number by its value in the intact run (LD_l), for every --stride-th layer.
-Restoration r_l = (LD_ed - LD_l) / (LD_ed - LD_ok): 1 means the intact number at layer l alone restores the intact readout.
+Restoration r_l = (LD_ed - LD_l) / (LD_ed - LD_ok): 1 means the intact number at layer l alone restores the intact readout;
+restore_true is the same ratio for log p(true readout) alone, the measure used for the value-specific control.
 Controls at each layer: (post) the same number of positions AFTER the number in the edited step (the value may already have
 been moved there); (other) the number positions of the matched run patched with the activations of the UNMATCHED run, a
-different wrong value, whose restoration toward the gold readout should stay near 0 if the read is value specific.
+different wrong value, whose restore_true (toward the true readout) should stay near 0 if the read is value specific.
 Pairs whose intact and edited token sequences differ in length or outside the number span are skipped (Qwen tokenizes
 digits one by one, so an edit with the same number of digits aligns).
 
@@ -194,9 +195,14 @@ def run_job(lm: LM, P: Patcher, jb: Dict, edit: str, readout: str, layer_ids: Li
             lp = cand_lp(lm, ids_ed, cands, t_ed)
             ld = lp[0] - lp[1]
             den = ld_ed - ld_ok
+            dt = lp_ok[1] - lp_ed[1]
             rows.append(dict(uid=jb["uid"], j=jb["j"], si=jb["si"], kind=jb["kind"], edit=edit, readout=readout,
                              patch=kind, layer=l, n_pos=len(pp), ld_ok=ld_ok, ld_ed=ld_ed, ld=ld,
-                             restore=(ld_ed - ld) / den if abs(den) > 1e-6 else float("nan"), skipped=""))
+                             lp_new=lp[0], lp_true=lp[1], lp_true_ok=lp_ok[1], lp_true_ed=lp_ed[1],
+                             restore=(ld_ed - ld) / den if abs(den) > 1e-6 else float("nan"),
+                             # restoration of the log-probability of the TRUE readout alone: the value-specific measure
+                             # (a patch from another wrong value can lower log p(new) without raising log p(true))
+                             restore_true=(lp[1] - lp_ed[1]) / dt if abs(dt) > 1e-6 else float("nan"), skipped=""))
         P.mode, P.src = None, {}
     return rows
 
