@@ -35,6 +35,7 @@ import torch
 from .compress import msgs
 from .gsmprop import TOK, fmt, tof
 from .lm import LM
+from .matched import next_word
 
 T0 = time.time()
 
@@ -91,7 +92,7 @@ def build(lm: LM, jb: Dict, edit: str, readout: str):
             return None
         mid = "".join(s + "\n\n" for s in jb["body"][si + 1:ek["step"]]) + jb["body"][ek["step"]][:off]
         cands = (fmt(ed["new"]), fmt(jb["true"]))
-        after = jb["body"][ek["step"]][off + olen:][:1]
+        after = next_word(jb["body"][ek["step"]][off + olen:])
         cands = tuple(x + after for x in cands)
     else:
         if k != len(jb["eqs"]) - 1 or jb["eqs"][k]["step"] == si:

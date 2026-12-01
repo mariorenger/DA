@@ -66,10 +66,20 @@ def partial_prefix(lm: LM, c: Dict, eq: Dict) -> str:
     return lm.prompt(msgs(c["q"]), "".join(s + "\n\n" for s in c["body"][:eq["step"]]) + c["body"][eq["step"]][:a])
 
 
+TAIL = re.compile(r"\s*[^\s\w]*\w*")
+
+
+def next_word(text: str) -> str:
+    """The text right after a number up to the end of the next word (e.g. ' pencils', '.', ' *'): it terminates the number
+    and is tokenized as in the full text (a lone space token after a number would be improbable)."""
+    m = TAIL.match(text)
+    return m.group(0) if m and m.group(0) else ""
+
+
 def tail_of(c: Dict, eq: Dict) -> str:
     st = c["body"][eq["step"]]
     _, b = eq["rhs_span"]
-    return st[b:b + 1] if b < len(st) else "\n\n"
+    return (next_word(st[b:]) or "\n\n") if b < len(st) else "\n\n"
 
 
 def step_token_lp(lm: LM, c: Dict, si: int) -> np.ndarray:
