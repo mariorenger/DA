@@ -139,7 +139,7 @@ def score_positions(lm: LM, cs: List[Dict], rng: random.Random, args) -> List[Di
         if key not in step_cache:
             step_cache[key] = step_token_lp(lm, c, e["step"])
         st_lp = step_cache[key]
-        thr = float(st_lp.min())
+        thr = float(st_lp.min()) - args.match_slack
         lpd = {v: float(x) for v, x in zip(vals, lp)}
         ok = [v for v in cand if lpd[v] >= thr]
         best = max(ok, key=lambda v: lpd[v]) if ok else None
@@ -149,7 +149,7 @@ def score_positions(lm: LM, cs: List[Dict], rng: random.Random, args) -> List[Di
             if eligible(eqs, j, v, c["gold"]) is not None:
                 um = v
                 break
-        p.update(true=true, lp_true=lpd[true], step_min=thr, step_mean=float(st_lp.mean()), n_cand=len(cand),
+        p.update(true=true, lp_true=lpd[true], step_min=float(st_lp.min()), step_mean=float(st_lp.mean()), n_cand=len(cand),
                  n_sampled_distinct=len(set(sampled) - {true}), frac_sampled_true=float(np.mean([v == true for v in sampled])) if sampled else float("nan"),
                  best_alt=max(cand, key=lambda v: lpd[v]) if cand else None,
                  lp_best_alt=max(lpd[v] for v in cand) if cand else float("nan"),
@@ -348,6 +348,8 @@ def main():
     ap.add_argument("--device_map", default=None)
     ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--no_det", action="store_true")
+    ap.add_argument("--match_slack", type=float, default=0.0,
+                    help="nats below the intact step min-logp still counted as matched (0 = registered rule; >0 only for code checks)")
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     json.dump(vars(args), open(f"{args.outdir}/args.json", "w"), indent=1)
