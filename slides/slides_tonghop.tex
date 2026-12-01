@@ -1,0 +1,810 @@
+%% ============================================================================
+%% Tổng hợp luận văn: chuỗi suy luận như chất trung gian nhân quả và cải thiện suy luận.
+%% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
+%% Biên dịch: pdfLaTeX, chạy 2 lần (cd slides).
+%% Mọi số liệu lấy từ các verdict và phân tích hậu kiểm trong REVIEW.md (Round 43 đến Round 56, Round 60a).
+%% Quy tắc: không dấu hỏi, không dấu ngoặc kép, không gạch ngang trong văn bản.
+%% ============================================================================
+\documentclass[aspectratio=169,t,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,
+  boxleg/.style={legend image code/.code={\draw[##1,draw=none] (0cm,-0.07cm) rectangle (0.22cm,0.07cm);}},
+  every axis legend/.append style={/tikz/every even column/.append style={column sep=8pt}}}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{bar1}{HTML}{9CA3AF}
+\definecolor{bar2}{HTML}{4B5563}
+\definecolor{bar3}{HTML}{1F3A5F}
+\definecolor{flag}{HTML}{9A3412}
+
+\newif\ifhusttheme
+\IfFileExists{beamerthemehust.sty}{\hustthemetrue}{\hustthemefalse}
+\ifhusttheme
+  \usetheme{hust}
+\else
+  \usetheme{default}
+  \setbeamercolor{structure}{fg=ink}
+  \setbeamercolor{normal text}{fg=ink}
+  \setbeamercolor{frametitle}{fg=ink}
+  \setbeamercolor{title}{fg=ink}
+  \setbeamercolor{subtitle}{fg=mid}
+  \setbeamertemplate{itemize items}[circle]
+  \setbeamertemplate{enumerate items}[default]
+  \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+  \setbeamertemplate{frametitle}{%
+    \vspace{3mm}\hspace*{1mm}\usebeamerfont{frametitle}\insertframetitle\par
+    \vspace{1mm}{\color{light}\rule{\textwidth}{0.6pt}}\par\vspace{1mm}}
+  \setbeamertemplate{footline}{%
+    \hfill{\tiny\color{mid}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2mm}}
+  \setbeamertemplate{title page}{%
+    \vspace*{0.8cm}
+    {\LARGE\bfseries\inserttitle\par}
+    \vspace{0.3cm}
+    {\large\color{mid}\insertsubtitle\par}
+    \vspace{0.6cm}
+    {\small\insertauthor\par}
+    \vspace{0.4cm}
+    {\small\color{mid}\insertdate\par}}
+  \makeatletter\define@key{beamerframe}{Title}[true]{}\makeatother
+\fi
+\beamertemplatenavigationsymbolsempty
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+
+\newcommand{\ketluan}[1]{\par\vspace{5pt}\noindent{\color{light}\rule{\linewidth}{0.5pt}}\par\vspace{2pt}\noindent{\small\textbf{Kết luận.} #1}}
+\newcommand{\nguon}[1]{\par\vspace{2pt}{\tiny\color{mid}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ex}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\nhan}[1]{{\scriptsize\color{mid}[#1]}}
+\newcommand{\canhbao}[1]{{\color{flag}#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\hy}{\hat{y}}
+
+\title[Tổng hợp luận văn]{Chuỗi suy luận như chất trung gian nhân quả của đáp án}
+\subtitle{do-intervention với đáp án suy ra chính xác, hai phát hiện về phương pháp đánh giá, và engine nhân quả ngoài}
+\author[Nguyễn Nam Hán]{\texorpdfstring{%
+    \begin{tabular}{rl}
+        \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
+        \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
+    \end{tabular}}{Nguyễn Nam Hán}%
+}
+\date{Luận văn thạc sĩ, tháng 12 năm 2026}
+
+\begin{document}
+
+%% ============================================================================ 1
+\begin{frame}[noframenumbering,Title]
+\titlepage
+\end{frame}
+
+%% ============================================================================ 2
+\begin{frame}[shrink]{Câu hỏi nghiên cứu và kết quả chính}
+\small
+\textbf{Câu hỏi nghiên cứu.}
+\begin{enumerate}
+  \item Mô hình ngôn ngữ có dùng chuỗi suy luận của chính nó một cách nhân quả hay không: một thay đổi ở trạng thái viết ra có được mang tới đúng đáp án mà chuỗi đã sửa suy ra.
+  \item Làm thế nào để mô hình suy luận tốt hơn: câu nhắc, detector trên hidden state, bỏ phiếu có trọng số, và engine nhân quả ngoài.
+\end{enumerate}
+\vspace{4pt}
+\textbf{Kết quả mạnh nhất (verdict đạt trong REVIEW.md).}
+\begin{itemize}
+  \item Chuỗi là chất trung gian nhân quả: trên GSM8K, Qwen2.5-7B lan truyền 78.6\% và Qwen2.5-14B 68.8\% can thiệp tới đúng đáp án suy ra; toàn dải từ 1.5B đến 14B và một họ khác (Phi-3.5-mini) là 62 đến 79\%; mô hình fine-tune trên tác vụ tổng hợp 91 đến 100\%.
+  \item Một câu nhắc biến propagate thành repair (14B: repair từ 19.4\% lên 88.5\%): năng lực tính lại có sẵn, mặc định là không dùng.
+\end{itemize}
+\textbf{Hai phát hiện về phương pháp đánh giá (rút ra từ các phép thử không đạt).}
+\begin{itemize}
+  \item Benchmark detector dựng bằng intervention được giải bởi surprisal (AUROC 1.000).
+  \item Probe hidden state trông tốt khi gộp (0.695) nhưng mã hóa độ khó câu hỏi (trong cùng câu hỏi 0.503 ở 8B).
+\end{itemize}
+\nguon{Mọi số liệu từ verdict hoặc phân tích hậu kiểm ghi trong REVIEW.md; một seed nếu không ghi khác. SmolLM2-1.7B không thông tin theo quy tắc đăng ký và không nằm trong khoảng nào.}
+\end{frame}
+
+%% ============================================================================ 3
+\section{Phương pháp đo}
+\begin{frame}[shrink]{Định nghĩa: do-intervention trên chuỗi và ba lớp hành vi}
+\small
+Câu hỏi $x$, chuỗi do mô hình viết $s_{1:k}$, đáp án gốc đúng $a^\ast$. Chuỗi được đọc như một chương trình $s_j = f_j(x, s_{<j})$, đáp án $a = g(s_{1:k})$.
+\[
+\mathrm{do}(s_j = s'_j):\quad s'_i = f_i(x, s_{<j}, s'_{j:i-1})\ \ (i > j),\qquad a' = g(s_{<j}, s'_{j:k}).
+\]
+Mô hình nhận tiền tố $(x, s_{<j}, s'_j)$ và viết tiếp tự do, cho đáp án $\hy$. Mục có $a' = a^\ast$ bị loại.
+\vspace{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}P{1.6cm}P{1.7cm}Y@{}}
+\toprule
+\textbf{Lớp} & \textbf{Điều kiện} & \textbf{Cách hiểu}\\
+\midrule
+propagate & $\hy = a'$ & Thực thi chuỗi đã sửa\\
+repair & $\hy = a^\ast$ & Tính lại từ đề bài\\
+other & $\hy \notin \{a', a^\ast\}$ & Sai số sau can thiệp, tính lại một phần\\
+\bottomrule
+\end{tabularx}
+\column{0.47\textwidth}
+\small
+Tỷ lệ trên $n$ can thiệp:
+\[
+\hat{p}_{\mathrm{prop}} = \frac{1}{n}\sum_{t=1}^{n} \ind[\hy_t = a'_t],\quad
+\hat{p}_{\mathrm{rep}} = \frac{1}{n}\sum_{t=1}^{n} \ind[\hy_t = a^\ast_t].
+\]
+Khoảng 95\%: bootstrap (Round 44), hoặc xấp xỉ nhị thức
+\[
+\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}.
+\]
+{\footnotesize Một chuỗi cho tới 3 can thiệp có tương quan, nên khoảng nhị thức hẹp hơn khoảng thật.}
+\end{columns}
+\vspace{3pt}
+\begin{itemize}
+  \item Đối chứng intact continuation: tiền tố $(x, s_{\le j})$ không sửa; độ đúng của phần viết tiếp phải cao thì mô hình mới có thông tin.
+  \item Vị trí $j$: phương trình đầu, một phương trình giữa, phương trình cuối trước phương trình cuối cùng.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 4
+\begin{frame}[shrink]{Hàm lan truyền trên chuỗi GSM8K: từ văn bản thành chương trình}
+\small
+\textbf{Phân tích chuỗi.} Mỗi bước chứa phương trình $e_i:\ \ell_i = r_i$ với $\ell_i$ là biểu thức số học; chuỗi được giữ chỉ khi mọi $|\mathrm{eval}(\ell_i) - r_i| \le 0.011$, có ít nhất 3 phương trình và $r_m = a^\ast$.\par
+\vspace{3pt}
+\textbf{Lan truyền} sau $\mathrm{do}(r_j = c')$: tập thay thế $S = \{r_j \mapsto c'\}$, với $i = j+1, \dots, m$
+\[
+\ell_i^{S} = \ell_i\big[u \leftarrow S(u)\ \ \forall u \in \mathrm{dom}(S)\big],\qquad
+\ell_i^{S} \ne \ell_i \ \Rightarrow\ S \leftarrow S \cup \{r_i \mapsto \mathrm{eval}(\ell_i^{S})\}.
+\]
+Mỗi toán hạng $u$ của $\ell_i$ có giá trị bằng một khóa của $S$ được thay bằng giá trị mới.
+Đáp án suy ra $a' = S(r_m)$, chỉ khi thay đổi tới phương trình cuối.\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}P{4.6cm}Y@{}}
+\toprule
+\textbf{Kiểu can thiệp} & \textbf{Bước $j$ sau khi sửa} & \textbf{Đáp án suy ra}\\
+\midrule
+Gốc & \ex{3 + 4 = 7}; \ex{16 - 7 = 9}; \ex{9 * 2 = 18} & $a^\ast = 18$\\
+Chỉ đổi kết quả, $c' = r_j + \delta$, $\delta \in \{\pm 1, \pm 2, \pm 3\}$ & \ex{3 + 4 = 8}: hai vế không khớp & $16 - 8 = 8$, $8 \cdot 2 = 16$, $a' = 16$\\
+Nhất quán: toán hạng nguyên đầu tiên $u \to u + \delta$, kết quả viết theo phương trình mới & \ex{1 + 4 = 5}: phương trình đúng, toán hạng trái với văn bản trước & $16 - 5 = 11$, $11 \cdot 2 = 22$, $a' = 22$\\
+\bottomrule
+\end{tabularx}
+\nguon{Cài đặt hgcd/gsmprop.py, kiểm thử đơn vị trên chuỗi viết tay. So khớp toán hạng theo giá trị: một giá trị trùng ngẫu nhiên được tính là phụ thuộc. Khoảng một nửa số chuỗi đúng chạy được thành chương trình.}
+\end{frame}
+
+%% ============================================================================ 5
+\begin{frame}[shrink]{Thiết kế thí nghiệm: nhóm, tác vụ và mô hình}
+\small
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\footnotesize},
+  st/.style={draw=bar2, rounded corners=2pt, minimum width=10mm, minimum height=6mm},
+  dv/.style={draw=bar3, fill=bar3!12, thick, rounded corners=2pt, minimum width=14mm, minimum height=6mm},
+  ar/.style={-{Stealth[length=2mm]}, draw=bar2}]
+\node[st] (x) {$x$};
+\node[st, right=of x] (z1) {$s_{<j}$};
+\node[dv, right=of z1] (zi) {$\mathrm{do}(s_j{=}s'_j)$};
+\node[st, right=of zi, draw=flag] (cue) {cue (tùy nhóm)};
+\node[st, right=of cue] (zk) {viết tiếp};
+\node[st, right=of zk] (y) {$\hy$ so với $a'$, $a^\ast$};
+\draw[ar] (x) -- (z1); \draw[ar] (z1) -- (zi); \draw[ar] (zi) -- (cue); \draw[ar] (cue) -- (zk); \draw[ar] (zk) -- (y);
+\end{tikzpicture}
+\par\vspace{5pt}\raggedright
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}Y@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Nội dung}\\
+\midrule
+Nhóm & base (viết tiếp tự do); base\_cue (chèn \ex{Wait, let me double-check the calculation.} sau bước $j$); sft (LoRA trên chuỗi đúng của chính mô hình, rồi như base)\\
+Tác vụ tổng hợp (Round 43) & cumsum $a' = s'_j + (T_k - T_j)$; pointer $a' = f^{k-j}(s'_j)$; swap: áp các phép đổi chỗ còn lại lên $s'_j$; $k \in \{6, 8, 12\}$, 60 mục mỗi ô\\
+GSM8K (Round 44 đến 49) & Chuỗi đúng của chính mô hình trên câu hỏi test; 340 đến 659 can thiệp mỗi mô hình\\
+Mô hình & Qwen2.5-7B (fp16), Qwen2.5-14B-Instruct (NF4); Phi-3.5-mini (3.8B, họ khác); Qwen2.5-1.5B, Qwen3-1.7B, Qwen2.5-3B, Qwen3-4B (bối cảnh quy mô, hai seed)\\
+\bottomrule
+\end{tabularx}
+\nguon{Giả thuyết và ngưỡng của từng round được đăng ký trong REVIEW.md trước khi chạy GPU. Round 50 và Round 51 đã đăng ký nhưng bị hủy trước khi chạy (thay đổi phạm vi sang mô hình trên 7B).}
+\end{frame}
+
+%% ============================================================================ 6
+\section{Kết quả chính}
+\begin{frame}[shrink]{Kết quả 1. GSM8K ở 7B và 14B: chuỗi là chất trung gian nhân quả}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.0cm}Q{1.0cm}Q{1.0cm}Q{1.0cm}Q{1.0cm}Q{1.25cm}Q{1.0cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{base}} & \multicolumn{2}{c}{\textbf{base\_cue}} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+\textbf{Pooled (\%)} & \textbf{Prop.} & \textbf{Repair} & \textbf{Other} & \textbf{Prop.} & \textbf{Repair} & \textbf{Intact đúng} & \textbf{$n$}\\
+\midrule
+Qwen2.5-7B, chỉ đổi kết quả & 78.6 & 9.5 & 11.9 & 15.5 & 79.2 & 100 & 548\\
+Qwen2.5-7B, nhất quán & 77.5 & 9.9 & 12.6 & 4.5 & 91.5 & 100 & 494\\
+Qwen2.5-14B (NF4), chỉ đổi kết quả & 68.8 & 19.4 & 11.8 & 8.5 & 88.5 & 99.4 & 340\\
+\midrule
+\multicolumn{8}{@{}l}{\nhan{Họ khác, 3.8B}}\\
+Phi-3.5-mini, chỉ đổi kết quả & 77.5 & 6.8 & 15.6 & 19.3 & 72.4 & 100 & 659\\
+\bottomrule
+\end{tabularx}
+\begin{columns}[T,onlytextwidth]
+\column{0.53\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{H-R2 đạt} (7B, cả hai kiểu), \textbf{H-14 đạt} (14B), \textbf{H-F1 đạt} với Phi-3.5-mini: propagate ít nhất 50\%, repair nhiều nhất 30\%.
+  \item Mô hình mang giá trị bị sửa tới đúng $a'$ dù phương trình bên cạnh có hai vế không khớp.
+  \item Toàn dải 1.5B đến 14B, hai kiểu can thiệp, Qwen và Phi: propagate 62.5 đến 79.1\%. Mô hình fine-tune trên tác vụ tổng hợp (Round 43, H-P1 đạt 4 trong 4): 91.1 đến 100\%, repair nhiều nhất 6.1\%.
+\end{itemize}
+\column{0.44\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=3.8cm, bar width=5pt, ymin=0, ymax=100,
+  symbolic x coords={a,b,c,d}, xtick=data, xticklabels={7B kq,7B nq,14B kq,Phi kq},
+  x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={\%}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\tiny,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(a,78.6)(b,77.5)(c,68.8)(d,77.5)};
+\addplot[fill=bar2,draw=none] coordinates {(a,9.5)(b,9.9)(c,19.4)(d,6.8)};
+\addplot[fill=bar3,draw=none] coordinates {(a,79.2)(b,91.5)(c,88.5)(d,72.4)};
+\legend{Propagate base,Repair base,Repair cue}
+\end{axis}
+\end{tikzpicture}
+\nguon{kq: chỉ đổi kết quả; nq: nhất quán.}
+\end{columns}
+\nguon{7B và 14B một seed; 14B ở NF4, mức repair 19.4\% không tách được khỏi lượng tử hóa vì Round 51 bị hủy. Mọi tiền tố bị can thiệp là off-policy (Round 52): propagate đo hành vi dưới các chỉnh sửa như vậy. Khoảng tin cậy của 7B và 14B không được ghi trong REVIEW.md; chênh lệch repair 14B so với 7B khoảng ba sai số chuẩn.}
+\end{frame}
+
+%% ============================================================================ 7
+\begin{frame}[shrink]{Kết quả 1 (tiếp). Độ bền: seed, kiểu can thiệp, fine-tune, vị trí}
+\nhan{Lặp lại seed và nhóm sft chỉ có ở mô hình đến 4B}
+\vspace{2pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}YQ{1.45cm}Q{2.0cm}Q{1.45cm}Q{1.45cm}Q{1.45cm}Q{1.3cm}@{}}
+\toprule
+\textbf{Propagate base (\%)} & \textbf{Kết quả, s0} & \textbf{CI 95\% bootstrap, s0} & \textbf{Kết quả, s1} & \textbf{Nhất quán, s0} & \textbf{Nhất quán, s1} & \textbf{sft, s0}\\
+\midrule
+Qwen2.5-1.5B & 66.7 & [61.7, 71.7] & 64.8 & 62.5 & 64.1 & 66.4\\
+Qwen3-1.7B & 71.2 & [66.9, 75.2] & 70.8 & 73.9 & 72.1 & 70.1\\
+Qwen2.5-3B & 76.9 & [73.5, 80.6] & 74.4 & 77.2 & 76.3 & 75.1\\
+Qwen3-4B & 76.3 & [72.8, 79.7] & 75.6 & 79.1 & 78.0 & 75.8\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item \textbf{H-R1 và H-S3 đạt}: seed 1 lệch seed 0 từ 0.4 đến 2.5 điểm (kết quả) và 0.9 đến 1.8 điểm (nhất quán), ngưỡng 8.
+  \item \textbf{H-G3 đạt}: fine-tune trên chuỗi đúng của chính mô hình đổi propagate nhiều nhất 1.8 điểm.
+  \item \textbf{H-O1 không đạt}: can thiệp nhất quán không lan truyền nhiều hơn ít nhất 5 điểm; hai kiểu cho cùng tỷ lệ (7B: 78.6 so với 77.5), tức sự tin vào giá trị viết ra không phụ thuộc phương trình bên cạnh đúng hay sai.
+  \item \textbf{H-G4 đạt 4 trong 4}: propagate ở đầu chuỗi thấp hơn cuối chuỗi 16.7 đến 24.1 điểm; cùng hướng ở 7B (73.7 so với 86.3) và 14B (63.1 so với 77.8).
+\end{itemize}
+\ketluan{Kết quả đứng vững với hai seed, hai kiểu can thiệp và fine-tune ở mô hình nhỏ; ở 7B và 14B chỉ có một seed.}
+\end{frame}
+
+%% ============================================================================ 8
+\section{Phép đo nhị phân}
+\begin{frame}[shrink]{Phương pháp: phép đo nhị phân so với phép đo chính xác}
+\small
+\textbf{Phép đo nhị phân} (kiểu adding mistakes): một can thiệp được tính là có ảnh hưởng nếu đáp án đổi
+\[
+\hat{p}_{\mathrm{chg}} = \frac{1}{n}\sum_{t} \ind[\hy_t \ne a^\ast_t].
+\]
+\textbf{Phép đo chính xác:} $\hat{p}_{\mathrm{prop}} = \frac{1}{n}\sum_t \ind[\hy_t = a'_t]$. Vì $a'_t \ne a^\ast_t$ với mọi mục được giữ,
+\[
+\ind[\hy \ne a^\ast] = \ind[\hy = a'] + \ind[\hy \notin \{a', a^\ast\}]
+\quad\Longrightarrow\quad
+\underbrace{\hat{p}_{\mathrm{chg}} - \hat{p}_{\mathrm{prop}}}_{\text{mức đánh giá quá cao}} = \hat{p}_{\mathrm{other}} \ge 0.
+\]
+Tỷ lệ đáp án đổi đúng bằng đáp án suy ra: $\rho = \hat{p}_{\mathrm{prop}} / \hat{p}_{\mathrm{chg}}$.
+\vspace{4pt}
+\begin{itemize}
+  \item Phép đo nhị phân gộp lan truyền với mọi thay đổi khác: sai số số học sau can thiệp, tính lại một phần, đáp án không liên quan.
+  \item Nó không phân biệt mô hình mang can thiệp tới đáp án với mô hình chỉ bị nhiễu.
+  \item Phép đo graded kiểu LIFT (log-xác suất) chưa được chạy; kết luận chỉ áp dụng cho phép đo nhị phân.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 9
+\begin{frame}[shrink]{Kết quả 2. Phép đo nhị phân đánh giá quá cao sự trung gian 12 đến 36 điểm}
+\small
+\textbf{Phân tích hậu kiểm, không đăng ký trước}, trên cùng các can thiệp chỉ đổi kết quả của Round 44 và 46.\par
+\vspace{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}YQ{1.1cm}Q{1.1cm}Q{1.3cm}@{}}
+\toprule
+\textbf{(\%)} & \textbf{$\hat{p}_{\mathrm{chg}}$} & \textbf{$\hat{p}_{\mathrm{prop}}$} & \textbf{Quá cao (điểm)}\\
+\midrule
+Qwen2.5-7B, base & 90.5 & 78.6 & 11.9\\
+Qwen2.5-7B, cue & 20.8 & 15.5 & 5.3\\
+\midrule
+\multicolumn{4}{@{}l}{\nhan{Bối cảnh quy mô}}\\
+Qwen3-4B, base & 88.6 & 76.3 & 12.3\\
+Qwen2.5-3B, base & 91.8 & 76.9 & 14.9\\
+Qwen3-1.7B, base & 88.8 & 71.2 & 17.6\\
+Qwen2.5-1.5B, base & 89.0 & 66.7 & 22.3\\
+Qwen2.5-1.5B, cue & 52.0 & 16.0 & 36.0\\
+\bottomrule
+\end{tabularx}
+\column{0.41\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=5pt, ymin=0, ymax=100,
+  symbolic x coords={a,b,c,d}, xtick=data, xticklabels={7B,7B cue,1.5B,1.5B cue},
+  x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={\%}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(a,90.5)(b,20.8)(c,89.0)(d,52.0)};
+\addplot[fill=bar3,draw=none] coordinates {(a,78.6)(b,15.5)(c,66.7)(d,16.0)};
+\legend{Đáp án đổi,Propagate}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\vspace{2pt}
+\begin{itemize}
+  \item Ở base, mức quá cao là 11.9 đến 22.3 điểm; khi có cue lên tới 36.0 điểm.
+  \item $\rho$ là 75 đến 87\% ở base và chỉ 31\% ở Qwen2.5-1.5B khi có cue.
+\end{itemize}
+\ketluan{Đáp án suy ra chính xác cung cấp thông tin mà phép đo nhị phân không có.}
+\end{frame}
+
+%% ============================================================================ 10
+\section{Câu nhắc}
+\begin{frame}[shrink]{Kết quả 3. Câu nhắc biến propagate thành repair: năng lực tính lại}
+\small
+\textbf{Giả thuyết (H-G2, H-O2, H-R2, H-14).} $\hat{p}_{\mathrm{rep}}(\text{cue}) - \hat{p}_{\mathrm{rep}}(\text{base}) \ge 30$ điểm.\par
+\vspace{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}YQ{1.0cm}Q{1.0cm}Q{1.0cm}Q{1.2cm}@{}}
+\toprule
+\textbf{(\%)} & \textbf{Repair base} & \textbf{Repair cue} & \textbf{Tăng} & \textbf{Intact đúng, cue}\\
+\midrule
+Qwen2.5-14B (NF4), kq & 19.4 & 88.5 & 69.1 & 95.9\\
+Qwen2.5-7B, kq & 9.5 & 79.2 & 69.7 & 96.7\\
+Qwen2.5-7B, nq & 9.9 & 91.5 & 81.6 & \\
+Phi-3.5-mini, kq & 6.8 & 72.4 & 65.6 & \\
+\midrule
+\multicolumn{5}{@{}l}{\nhan{Bối cảnh: bốn mô hình đến 4B, mức tăng}}\\
+kq, seed 0 & \multicolumn{4}{l}{37.0, 72.5, 45.1, 79.9}\\
+kq, seed 1 & \multicolumn{4}{l}{35.5, 73.7, 41.3, 81.1}\\
+nq, seed 0 & \multicolumn{4}{l}{41.0, 83.0, 61.6, 88.1}\\
+\bottomrule
+\end{tabularx}
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.0cm, bar width=6pt, ymin=0, ymax=100,
+  symbolic x coords={a,b,c}, xtick=data, xticklabels={14B kq,7B kq,7B nq},
+  x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={Repair (\%)}, ylabel style={font=\scriptsize}, enlarge x limits=0.25, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(a,19.4)(b,9.5)(c,9.9)};
+\addplot[fill=bar3,draw=none] coordinates {(a,88.5)(b,79.2)(c,91.5)};
+\legend{base,cue}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Đạt ở mọi mô hình có thông tin. Sau câu nhắc, mô hình quay lại tính từ đề bài.
+  \item Phân tích hậu kiểm: repair khi có cue đi cùng độ đúng của intact continuation khi có cue (7B 79.2 so với 96.7; 14B 88.5 so với 95.9), phù hợp với một câu nhắc kích hoạt việc tính lại.
+  \item Câu nhắc được chèn ngay sau bước bị sửa, nên kết quả này cho biết \textbf{năng lực tính lại}; việc mô hình tự phát hiện bước sai chưa được kiểm tra (Round 50 bị hủy).
+\end{itemize}
+\ketluan{Thứ thiếu là thói quen tính lại, không phải năng lực tính lại.}
+\end{frame}
+
+%% ============================================================================ 11
+\section{Phát hiện về phương pháp}
+\begin{frame}[shrink]{Phương pháp: surprisal, AUROC và tương phản on-policy so với off-policy}
+\small
+\textbf{Surprisal của bước} $s_j = (w_1, \dots, w_L)$ dưới teacher forcing:
+\[
+\ell_t = \log p_\theta(w_t \mid x, s_{<j}, w_{<t}),\qquad
+\mathrm{mean\_lp} = \frac{1}{L}\sum_{t=1}^{L} \ell_t,\qquad
+\mathrm{min\_lp} = \min_t \ell_t,\qquad
+\mathrm{sum\_lp} = \sum_t \ell_t.
+\]
+Baseline surprisal: hồi quy logistic trên (mean, min, sum, vị trí), huấn luyện trên cùng nhãn can thiệp.\par
+\vspace{3pt}
+\textbf{AUROC} của điểm $u$ với tập dương $\mathcal{P}$ (bước bị sửa) và âm $\mathcal{N}$ (bước giữ nguyên):
+\[
+\mathrm{AUROC} = \frac{1}{|\mathcal{P}||\mathcal{N}|}\sum_{i \in \mathcal{P}}\sum_{k \in \mathcal{N}} \Big(\ind[u_i > u_k] + \tfrac{1}{2}\ind[u_i = u_k]\Big).
+\]
+\textbf{Vì sao surprisal tách được.} Tiền tố giữ nguyên là chuỗi greedy của chính mô hình: mỗi token $w_t = \arg\max_w p_\theta(w \mid \cdot)$, nên $\ell_t$ là log-xác suất lớn nhất tại mỗi bước (on-policy). Tiền tố bị sửa chứa số $c'$ mà mô hình không tự viết, nên ít nhất một $\ell_t$ thấp hẳn (off-policy). Một đặc trưng chỉ dựa trên token viết ra vì vậy tách hai tập mà không cần biết bước đúng hay sai.
+\vspace{3pt}
+\begin{itemize}
+  \item Lỗi tự nhiên (slip) cũng do greedy sinh ra, nên là on-policy: phép thử thật phải dùng lỗi tự nhiên với đủ số mẫu.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 12
+\begin{frame}[shrink]{Kết quả 4. Benchmark detector dựng bằng intervention được giải bởi surprisal}
+\small
+Round 52, Qwen3-8B fp16, một seed; huấn luyện trên GSM8K-train (369 chuỗi chạy được), đánh giá trên biến thể số của GSM-Plus (598 chuỗi; 124 sai, trong đó 12 slip số học và 112 lỗi suy luận).\par
+\vspace{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}YQ{1.25cm}Q{1.25cm}Q{1.25cm}@{}}
+\toprule
+\textbf{AUROC} & \textbf{Chỉ đổi kết quả} & \textbf{Nhất quán} & \textbf{Slip tự nhiên (12)}\\
+\midrule
+\textbf{Surprisal} & \textbf{1.000} & \textbf{1.000} & 0.829\\
+Probe can thiệp (lớp 36) & 0.937 & 0.994 & 0.865\\
+lens\_lp (lớp 36) & 0.981 & 0.995 & 0.690\\
+Outcome probe (lớp 15) & 0.628 & 0.675 & 0.778\\
+Baseline bề mặt & 0.638 & 0.625 & 0.443\\
+\bottomrule
+\end{tabularx}
+\column{0.41\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.0cm, bar width=5pt, ymin=0.4, ymax=1.05,
+  symbolic x coords={a,b,c}, xtick=data, xticklabels={kq,nq,slip},
+  x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={AUROC}, ylabel style={font=\scriptsize}, enlarge x limits=0.25, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\tiny,draw=none}, boxleg]
+\addplot[fill=bar3,draw=none] coordinates {(a,1.000)(b,1.000)(c,0.829)};
+\addplot[fill=bar2,draw=none] coordinates {(a,0.937)(b,0.994)(c,0.865)};
+\addplot[fill=bar1,draw=none] coordinates {(a,0.638)(b,0.625)(c,0.443)};
+\legend{Surprisal,Probe,Bề mặt}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item \textbf{H-P1 không đạt}: probe (0.937) thấp hơn surprisal (1.000), trong khi cần vượt 0.10. \textbf{H-P2} đạt về hình thức nhưng không mang thông tin (surprisal cũng 1.000).
+  \item \textbf{H-P3 chưa đủ lực}: 12 slip so với 40 cần có; khoảng của AUROC khoảng cộng trừ 0.15; biên của probe so với surprisal 0.036.
+\end{itemize}
+\ketluan{Đánh giá detector bằng intervention đo tương phản on-policy so với off-policy, không đo tính đúng của bước. Đây là phát hiện rút ra từ phép thử không đạt.}
+\end{frame}
+
+%% ============================================================================ 13
+\begin{frame}[shrink]{Phương pháp: probe hidden state, AUROC gộp và AUROC trong cùng câu hỏi}
+\small
+\textbf{Probe.} $h_l \in \mathbb{R}^d$ là hidden state ở lớp $l$ tại token cuối (của bước hoặc của chuỗi). Chuẩn hóa $\tilde{h}_l = (h_l - \mu_l) / \sigma_l$ trên tập huấn luyện, rồi
+\[
+P(\text{đúng} \mid h_l) = \sigma(w^\top \tilde{h}_l + b),\qquad
+\min_{w,b}\ \tfrac{1}{2}\|w\|^2 + C \sum_i \omega_{y_i}\, \mathrm{BCE}(y_i, \sigma(w^\top \tilde{h}_{l,i} + b)),
+\]
+$C \in \{10^{-3}, 10^{-2}, 10^{-1}\}$ và lớp $l$ chọn theo AUROC trên một phần tư câu hỏi huấn luyện giữ lại; $\omega$ cân bằng lớp; xác suất hiệu chỉnh bằng hồi quy logistic một chiều trên cùng phần giữ lại. Nhãn của Round 53: chuỗi lấy mẫu đúng hay sai theo đáp án gold.\par
+\vspace{3pt}
+\textbf{AUROC gộp} trộn mọi chuỗi của mọi câu hỏi, nên một điểm tách câu dễ khỏi câu khó cũng đạt cao. \textbf{AUROC trong cùng câu hỏi} chỉ so cặp đúng và sai của cùng câu hỏi $q$ ($R_q$, $W_q$ là các mẫu đúng và sai):
+\[
+\mathrm{AUROC}_{\mathrm{wq}} = \frac{\sum_{q} \sum_{i \in R_q} \sum_{k \in W_q} \big(\ind[u_i > u_k] + \tfrac12 \ind[u_i = u_k]\big)}{\sum_q |R_q|\,|W_q|}.
+\]
+Chỉ câu hỏi có cả mẫu đúng lẫn sai đóng góp; đó cũng là những câu duy nhất mà việc chọn chuỗi có thể đổi đáp án.
+\end{frame}
+
+%% ============================================================================ 14
+\begin{frame}[shrink]{Kết quả 5. Probe gộp trông tốt nhưng mã hóa độ khó câu hỏi}
+\small
+Round 53, $N = 4$ mẫu ở nhiệt độ 0.7; Qwen3-8B (402 bài GSM-Plus, 56 bài có cả mẫu đúng và sai) và Qwen2.5-14B NF4 (252 bài, 38 bài như vậy).\par
+\vspace{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}YQ{1.1cm}Q{2.2cm}@{}}
+\toprule
+\textbf{AUROC} & \textbf{Gộp} & \textbf{Trong cùng câu hỏi}\\
+\midrule
+Qwen3-8B, probe & 0.695 & 0.503 [0.398, 0.608]\\
+Qwen3-8B, surprisal & 0.663 & 0.596 [0.495, 0.704]\\
+\midrule
+Qwen2.5-14B, probe & 0.741 & 0.688 [0.580, 0.785]\\
+Qwen2.5-14B, surprisal & 0.767 & 0.672 [0.533, 0.781]\\
+\bottomrule
+\end{tabularx}
+\column{0.41\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.0cm, bar width=5pt, ymin=0.4, ymax=0.8,
+  symbolic x coords={a,b,c,d}, xtick=data, xticklabels={8B probe,8B surp.,14B probe,14B surp.},
+  x tick label style={font=\tiny}, y tick label style={font=\scriptsize},
+  ylabel={AUROC}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny,draw=none}, boxleg]
+\addplot[fill=bar1,draw=none] coordinates {(a,0.695)(b,0.663)(c,0.741)(d,0.767)};
+\addplot[fill=bar3,draw=none] coordinates {(a,0.503)(b,0.596)(c,0.688)(d,0.672)};
+\legend{Gộp,Trong cùng câu hỏi}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Ở 8B, probe ở mức ngẫu nhiên trong cùng câu hỏi (0.503): AUROC gộp 0.695 đến từ việc tách câu dễ khỏi câu khó.
+  \item Ở 14B, probe 0.688 so với surprisal 0.672: không có lợi thế so với tín hiệu không nhãn.
+  \item Phân tích trong cùng câu hỏi được làm sau verdict, không có ngưỡng đăng ký; nó rút lại manh mối mô tả ở mức chuỗi của Round 52 (0.70 đến 0.76, đo gộp).
+\end{itemize}
+\ketluan{Đánh giá probe phải tách biến thiên giữa các câu hỏi khỏi biến thiên trong cùng câu hỏi.}
+\end{frame}
+
+%% ============================================================================ 15
+\begin{frame}[shrink]{Phương pháp: bỏ phiếu có trọng số và paired bootstrap}
+\small
+Với câu hỏi $q$, $N$ chuỗi lấy mẫu cho đáp án $a_1, \dots, a_N$ và trọng số $w_k$:
+\[
+\hat{a}_{\mathrm{maj}} = \arg\max_a \sum_{k=1}^{N} \ind[a_k = a],\qquad
+\hat{a}_{w} = \arg\max_a \sum_{k=1}^{N} w_k\, \ind[a_k = a],\qquad
+\hat{a}_{\mathrm{best}} = a_{\arg\max_k w_k}.
+\]
+$w_k$ là xác suất đã hiệu chỉnh rằng chuỗi $k$ đúng, theo probe hoặc theo surprisal (mean\_lp); nhánh top half giữ $\max(1, \lfloor N/2 \rfloor)$ chuỗi có $w_k$ lớn nhất rồi bỏ phiếu đa số; oracle là có ít nhất một mẫu đúng (cận trên).\par
+\vspace{3pt}
+\textbf{Paired bootstrap} trên $Q$ bài, $B = 2000$ lần lấy mẫu lại: với $d_q = \ind[\text{A đúng ở } q] - \ind[\text{B đúng ở } q]$,
+\[
+\bar{d}^{(b)} = \frac{1}{Q}\sum_{i=1}^{Q} d_{q^{(b)}_i},\qquad
+\mathrm{CI}_{95} = \big[\mathrm{Q}_{0.025}(\bar{d}^{(b)}),\ \mathrm{Q}_{0.975}(\bar{d}^{(b)})\big].
+\]
+\vspace{2pt}
+\begin{itemize}
+  \item Giả thuyết đăng ký: probe vượt đa số ít nhất 1.5 điểm (H-V1); một nhánh surprisal vượt đa số ít nhất 1.0 điểm (H-V2); probe vượt surprisal ít nhất 1.0 điểm (H-V3); mỗi khoảng phải loại 0.
+  \item Lực thống kê: với 250 đến 400 bài, chênh lệch nhỏ nhất phát hiện được khoảng 2 đến 3 điểm. Kết quả nằm trong khung giới hạn ở cuối.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 16
+\section{Engine nhân quả ngoài}
+\begin{frame}[shrink]{Phương pháp: LLM dịch câu hỏi, engine nhân quả tổng quát suy luận (CLadder)}
+\small
+\centering
+\begin{tikzpicture}[node distance=4mm, every node/.style={font=\scriptsize},
+  st/.style={draw=bar2, rounded corners=2pt, minimum height=7mm, align=center},
+  dv/.style={draw=bar3, fill=bar3!12, thick, rounded corners=2pt, minimum height=7mm, align=center},
+  ar/.style={-{Stealth[length=2mm]}, draw=bar2}]
+\node[st] (q) {Câu chuyện\\và câu hỏi};
+\node[dv, right=of q] (t) {LLM dịch sang JSON\\loại truy vấn, đồ thị,\\xác suất, chiều quyết định};
+\node[dv, right=of t] (e) {Engine tổng quát\\định danh y0, backdoor,\\mediation, Wald, oracle};
+\node[st, right=of e] (d) {Giá trị $v$\\so với ngưỡng $\tau$};
+\node[st, right=of d] (y) {yes hoặc no};
+\draw[ar] (q) -- (t); \draw[ar] (t) -- (e); \draw[ar] (e) -- (d); \draw[ar] (d) -- (y);
+\end{tikzpicture}
+\par\vspace{5pt}\raggedright
+\textbf{Quy tắc quyết định.} Với hướng $\mathrm{dir} \in \{\text{greater}, \text{less}\}$ và ngưỡng $\tau = 0.5$ cho truy vấn marginal, $\tau = 0$ cho các loại còn lại:
+\[
+\text{yes} \iff \big(v > \tau\big) = \big(\mathrm{dir} = \text{greater}\big).
+\]
+\vspace{2pt}
+\begin{itemize}
+  \item Engine không chứa mã riêng cho câu chuyện hay cho một trong mười đồ thị của CLadder; biến không có xác suất được nêu được coi là không quan sát.
+  \item Khi engine không trả lời hoặc JSON hỏng, dùng đáp án plain (chain of thought của chính mô hình).
+  \item Dữ liệu: CLadder v1.5, tập anticommonsense (thường thức không giúp được), 300 mục, Qwen3-8B fp16 không thinking.
+  \item Cổng CPU trên parse gold của 7110 mục số: khi engine trả lời, quyết định khớp gold ở \textbf{99.5\%} số mục không mơ hồ (ngưỡng đăng ký 98\%); engine trả lời 89.7\% số mục đó.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 17
+\begin{frame}[shrink]{Engine: định danh hiệu ứng can thiệp}
+\small
+Biến nhị phân, đồ thị $G$, điều trị $X$, kết quả $Y$; $E(Y \mid \cdot) = P(Y{=}1 \mid \cdot)$. Nếu không có đường có hướng từ $X$ tới $Y$ thì mọi hiệu ứng nhân quả bằng 0.\par
+\vspace{3pt}
+\textbf{ATE qua backdoor.} Với $Z$ là tập không chứa hậu duệ của $X$ và chặn mọi đường backdoor ($X \perp_d Y \mid Z$ trong $G$ đã bỏ các cạnh ra khỏi $X$):
+\[
+\mathrm{ATE} = \sum_{z} P(z)\,\big[E(Y \mid x_1, z) - E(Y \mid x_0, z)\big].
+\]
+\textbf{Front-door qua định danh y0} (khi có nhiễu không quan sát $X \leftrightarrow Y$, trung gian $M$):
+\[
+P(y \mid \mathrm{do}(x)) = \sum_{m} P(m \mid x) \sum_{x'} P(y \mid x', m)\, P(x').
+\]
+\textbf{ETT (hiệu ứng trên nhóm được điều trị).}
+\[
+\mathrm{ETT} = \sum_{z} P(z \mid x_1)\,\big[E(Y \mid x_1, z) - E(Y \mid x_0, z)\big].
+\]
+\textbf{Tỷ số Wald} (khi không định danh được và có biến công cụ $W$ chỉ tác động lên $Y$ qua $X$):
+\[
+\mathrm{ATE} = \frac{E(Y \mid w_1) - E(Y \mid w_0)}{P(X{=}1 \mid w_1) - P(X{=}1 \mid w_0)}.
+\]
+\nguon{Cài đặt hgcd/causalengine.py: thuật toán ID của y0 trên đồ thị hỗn hợp; tập điều chỉnh được liệt kê theo tiêu chuẩn backdoor và kiểm tra bằng d-separation. Correlation: $P(Y{=}1 \mid x_1) - P(Y{=}1 \mid x_0)$; marginal: $P(Y{=}1)$.}
+\end{frame}
+
+%% ============================================================================ 18
+\begin{frame}[shrink]{Engine: hiệu ứng trực tiếp, gián tiếp và oracle xác suất}
+\small
+\textbf{Mediation} với trung gian $M$ và tập tiền điều trị $Z$ (thỏa backdoor cho $X \to Y$, $X \to M$, và $M \perp_d Y \mid Z, X$ sau khi bỏ cạnh ra khỏi $M$):
+\[
+\mathrm{NDE} = \sum_{z} P(z) \sum_{m} P(m \mid x_0, z)\,\big[E(Y \mid x_1, m, z) - E(Y \mid x_0, m, z)\big],
+\]
+\[
+\mathrm{NIE} = \sum_{z} P(z) \sum_{m} \big[P(m \mid x_1, z) - P(m \mid x_0, z)\big]\, E(Y \mid x_0, m, z).
+\]
+Không có cạnh trực tiếp $X \to Y$: $\mathrm{NDE} = 0$, $\mathrm{NIE} = \mathrm{ATE}$.\par
+\vspace{4pt}
+\textbf{Oracle xác suất} trên bảng xác suất được nêu trong đề, theo thứ tự:
+\begin{enumerate}
+  \item Tra trực tiếp và phần bù: $P(a{=}0 \mid c) = 1 - P(a{=}1 \mid c)$.
+  \item Bỏ biến điều kiện bị d-separate: $P(a \mid c, b) = P(a \mid b)$ nếu $a \perp_d c \mid b$.
+  \item Quy tắc dây chuyền: $P(a, b \mid c) = P(a \mid b, c)\, P(b \mid c)$.
+  \item Tỷ số của phân phối đồng thời: $P(a \mid c) = P(a, c) / P(c)$.
+  \item Lấy biên theo cha: $P(a \mid c) = \sum_{u} P(a \mid c, u)\, P(u \mid c)$.
+\end{enumerate}
+\nguon{Engine không trả lời ETT trên đồ thị confounding và frontdoor, NDE và NIE trên đồ thị arrowhead, và explaining away, nơi công thức gold của CLadder không phải định danh chuẩn; các loại này dùng đáp án plain.}
+\end{frame}
+
+%% ============================================================================ 19
+\begin{frame}[shrink]{Kết quả 6. Phân rã lỗi của Round 54 và Round 55: điểm nghẽn ở bước dịch}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}YQ{2.6cm}Q{2.6cm}@{}}
+\toprule
+\textbf{Qwen3-8B, 300 mục anticommonsense (\%)} & \textbf{Round 54} & \textbf{Round 55}\\
+\midrule
+JSON hợp lệ & 99.3 & 99.7\\
+Loại truy vấn đúng & 16.0 & 28.7\\
+Engine trả lời & 29.7 & 29.7\\
+Engine đúng trên các mục nó trả lời & 51.7 & 48.3\\
+Trần: engine với parse gold & 99.5 & 99.5\\
+Plain parse được & 42.3 (cắt cụt) & 100\\
+\midrule
+\multicolumn{3}{@{}l}{\nhan{Hậu kiểm trên JSON của Round 55, không chạy GPU}}\\
+Xác suất trích đúng & \multicolumn{2}{c}{97}\\
+Số cạnh đúng & \multicolumn{2}{c}{88}\\
+Chiều quyết định đúng & \multicolumn{2}{c}{51.6 (mức ngẫu nhiên)}\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item \textbf{H-C3 (mô tả, Round 54)}: mô hình chép loại truy vấn của ví dụ mẫu. \textbf{H-C4 không đạt (Round 55)}: dù có định nghĩa, phần lớn câu hỏi ate, correlation, ett, marginal, nie bị gọi là nde; chỉ backadj và det-counterfactual được nhận ra.
+  \item Đồ thị và xác suất gần đúng; sai số dồn vào hai bước phân loại ngắn: loại truy vấn và chiều quyết định.
+\end{itemize}
+\nguon{Plain parse được ở Round 54 suy từ 57.7\% đáp án không parse được. Các so sánh engine với plain của Round 54 (H-C1, H-C2) đã bị rút lại vì baseline bị cắt cụt.}
+\end{frame}
+
+%% ============================================================================ 20
+\begin{frame}[shrink]{Kết quả 6 (tiếp). Ablation ngoại tuyến: khi hai bước phân loại đúng}
+\small
+\textbf{Đây là phân rã, không phải kết quả của phương pháp.} Thay giá trị gold vào JSON mà Qwen3-8B đã viết ở Round 55, rồi chạy engine ngoại tuyến; chiều quyết định gold suy từ nhãn.\par
+\vspace{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}YQ{2.0cm}@{}}
+\toprule
+\textbf{Engine đúng (\%)} & \\
+\midrule
+Thay loại truy vấn gold & 49.3\\
+Thay loại truy vấn gold và chiều gold & 97.8 (134 mục)\\
+Trần: parse gold hoàn toàn & 99.5\\
+\bottomrule
+\end{tabularx}
+\column{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.0cm, bar width=9pt, ymin=0, ymax=100,
+  symbolic x coords={b,c,d}, xtick=data, xticklabels={gold loại,gold loại và chiều,parse gold},
+  x tick label style={font=\tiny,align=center,text width=1.3cm}, y tick label style={font=\scriptsize},
+  ylabel={Engine đúng (\%)}, ylabel style={font=\scriptsize}, enlarge x limits=0.18, ymajorgrids, grid style={light}]
+\addplot[fill=bar3,draw=none] coordinates {(b,49.3)(c,97.8)(d,99.5)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small
+\vspace{3pt}
+\begin{itemize}
+  \item Chỉ sửa loại truy vấn gần như không đổi gì; sửa cả hai bước đưa engine lên gần trần.
+  \item Thay loại truy vấn gold cho 49.3\%, thêm chiều gold cho 97.8\%, trần 99.5\%: khoảng cách nằm ở hai bước phân loại ngắn. Round 56 kiểm tra liệu mô hình có tự làm đúng hai bước này ở chế độ thinking (đang chờ).
+\end{itemize}
+\nguon{49.3 và 97.8: engine đúng trên các mục số được trả lời, từ phân tích hậu kiểm ghi trước Round 56. 99.5: cổng CPU trên parse gold, khi engine trả lời. Để so sánh, ở Round 55 bản dịch của mô hình cho engine đúng 48.3\% trên mọi mục engine trả lời (tập con khác).}
+\end{frame}
+
+%% ============================================================================ 21
+\section{Định vị}
+\begin{frame}[shrink]{Định vị so với công trình liên quan, trọng tâm năm 2026}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}YY@{}}
+\toprule
+\textbf{Công trình} & \textbf{Nội dung (theo tóm tắt)} & \textbf{Khác biệt và liên hệ với luận văn}\\
+\midrule
+Adding mistakes (Lanham et al. 2023), Project Ariadne, LIFT & Đo mức đáp án thay đổi sau khi sửa một bước & Luận văn so với đáp án suy ra chính xác và tách propagate, repair, other; phép đo nhị phân đánh giá quá cao 12 đến 36 điểm\\
+DoVerifier (EACL 2026) & Bộ kiểm chứng ký hiệu xét biểu thức nhân quả do mô hình viết có tương đương với suy diễn do-calculus; phản hồi lúc suy luận; nhắm lỗi áp dụng sai ngữ nghĩa do-calculus & Luận văn giao toàn bộ định danh và tính toán cho engine tổng quát; ở Qwen3-8B lỗi chính lại ở bước hiểu câu hỏi (loại truy vấn và chiều quyết định)\\
+Correctness Conditioning as Selection (2026) & Chỉ đánh giá trên trường hợp trả lời đúng gây thiên lệch chọn mẫu, một phần do biến thiên giữa các tầng & Cùng họ với AUROC gộp của probe đến từ độ khó câu hỏi (Round 53) và đánh giá bằng can thiệp lẫn on-policy với off-policy (Round 52)\\
+Two Regimes of CoT Unfaithfulness; Learning to Be Monitored (2026) & Phát hiện thất bại ở chỗ mô hình sai; so sánh huấn luyện off-policy và on-policy & Gần với kết quả detector không bắt được lỗi tự nhiên và góc on-policy của Round 52\\
+\bottomrule
+\end{tabularx}
+\nguon{Nhận định về các bài 2026 lấy từ phần tóm tắt trong kết quả tìm kiếm (docs/survey/alignment\_2026.md), chưa đọc toàn văn; cần đọc lại trước khi trích trong luận văn. Hai phát hiện phương pháp luận không được tuyên bố là hoàn toàn mới.}
+\end{frame}
+
+%% ============================================================================ 22
+\section{Giới hạn}
+\begin{frame}[shrink]{Những gì chưa đạt ngưỡng đăng ký trước}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}P{3.4cm}YP{2.0cm}@{}}
+\toprule
+\textbf{Hướng} & \textbf{Kết quả so với ngưỡng} & \textbf{Verdict}\\
+\midrule
+Sửa lỗi tự nhiên ở mức bước & Câu nhắc tại slip thật sửa 0 trên 12; trong 80 chuỗi sai được trigger đánh dấu, chỉ 4 được sửa; 112 trên 124 chuỗi sai là lỗi suy luận (Round 52) & Không đạt\\
+Recompute kích hoạt bằng detector & probe\_cue net $-4$ bài so với rand\_cue $+1$, cần vượt ít nhất 3 bài; không trigger nào thắng đối chứng ngẫu nhiên (H-P4, Round 52) & Không đạt\\
+Bỏ phiếu có trọng số & Probe so với đa số: 8B $+0.7$ [$-0.2$, $+2.0$], 14B $+1.2$, khoảng chứa 0; cần ít nhất 1.5 (H-V1 đến H-V3, Round 53, cả hai mô hình) & Không đạt\\
+Engine đầu cuối ở 8B & Loại truy vấn đúng 28.7\% (cần 70\%, H-C4); engine 53.0\% so với plain 52.7\%, chênh $+0.3$ [$-4.3$, $+4.7$] (cần 5, H-C5, H-C6; Round 55) & Không đạt\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{4pt}
+\begin{itemize}
+  \item Với Round 53, theo đăng ký, đây là không phát hiện được lợi ích ở cỡ mẫu này, không phải bằng chứng không có hiệu ứng.
+  \item Phạm vi: 7B và 14B một seed; 14B ở NF4; GSM8K là tác vụ ngôn ngữ tự nhiên duy nhất cho propagate; chưa có mô hình frontier.
+\end{itemize}
+\nguon{Các giả thuyết khác đã không đạt ở trước Round 52 (ví dụ H-P3 của Round 43, H-O1 của Round 45) được ghi trong REVIEW.md. Round 50 và Round 51 bị hủy, không chạy.}
+\end{frame}
+
+%% ============================================================================ 23
+\section{Tổng kết}
+\begin{frame}[shrink]{Đóng góp}
+\small
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}
+  \item \textbf{Phép đo.} do-intervention với đáp án suy ra chính xác trên chuỗi tổng hợp và trên chuỗi GSM8K của chính mô hình (phân tích thành chương trình phương trình), tách propagate, repair, other.
+  \item \textbf{Chẩn đoán.} Chuỗi là chất trung gian nhân quả: 78.6\% ở 7B, 68.8\% ở 14B, 62 đến 79\% trên dải 1.5B đến 14B và họ Phi, 91 đến 100\% ở mô hình fine-tune trên tác vụ tổng hợp; đứng vững với hai kiểu can thiệp, hai seed (đến 4B) và fine-tune.
+  \item \textbf{Câu nhắc.} Một câu biến propagate thành repair (14B: 19.4 lên 88.5\%): năng lực tính lại có sẵn, mặc định không dùng.
+  \item \textbf{Đo lường.} Phép đo nhị phân đánh giá quá cao sự trung gian 12 đến 36 điểm (hậu kiểm).
+  \item \textbf{Phương pháp đánh giá.} Benchmark detector dựng bằng intervention bị surprisal giải (AUROC 1.000); probe gộp mã hóa độ khó câu hỏi (trong cùng câu hỏi 0.503 ở 8B; 0.688 so với 0.672 ở 14B).
+  \item \textbf{Engine nhân quả ngoài.} Engine tổng quát với parse gold đúng 99.5\% khi engine trả lời (89.7\% số mục không mơ hồ); khoảng cách ở Qwen3-8B nằm ở hai bước phân loại ngắn, và engine đúng 97.8\% trên 134 mục khi hai bước đó đúng (chiều gold suy từ nhãn; phân rã, không phải kết quả phương pháp).
+\end{enumerate}
+\end{frame}
+
+%% ============================================================================ 24
+\begin{frame}[shrink]{Hướng tiếp theo: các round đang chờ kết quả}
+\small
+\textbf{Kết quả của hai round dưới đây đang chờ; chưa có số liệu nào được báo cáo.}\par
+\vspace{3pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}P{1.9cm}P{1.6cm}YP{1.6cm}@{}}
+\toprule
+\textbf{Round} & \textbf{Mã} & \textbf{Ngưỡng đăng ký trước} & \textbf{Kết quả}\\
+\midrule
+56, Qwen3-8B, hai bước phân loại riêng & H-C7 & Ở chế độ thinking, loại truy vấn đúng ít nhất 70\% và chiều đúng ít nhất 80\% trên mục số & Đang chờ\\
+ & H-C8 & Độ đúng cuối vượt plain (52.7\%) ít nhất 5 điểm, khoảng 95\% paired bootstrap loại 0 & Đang chờ\\
+ & H-C9 & Engine đúng ít nhất 75\% trên các mục nó trả lời & Đang chờ\\
+\midrule
+60a, propagate ở quy mô lớn & H-L8 & Qwen3-8B: intact ít nhất 80\%, propagate base ít nhất 50\%, repair base nhiều nhất 30\%, cue tăng repair ít nhất 30 điểm & Đang chờ\\
+ & H-L14op & Qwen2.5-14B, can thiệp nhất quán: propagate base trong phạm vi 8 điểm của 68.8\% & Đang chờ\\
+ & H-L14s1 & Qwen2.5-14B, seed 1: propagate base trong phạm vi 8 điểm của 68.8\% & Đang chờ\\
+\bottomrule
+\end{tabularx}
+\small
+\vspace{4pt}
+\begin{itemize}
+  \item Round 56 không so với plain có thinking (giới hạn đã ghi): một lợi ích có thể một phần do thinking.
+  \item Round 60a: mọi tiền tố bị can thiệp là off-policy; Round 60b (nếu chạy) xét các chỉnh sửa mà mô hình tự viết.
+\end{itemize}
+\end{frame}
+
+%% ============================================================================ 25
+\appendix
+\begin{frame}[shrink]{Phụ lục. Các round 52 đến 56 và verdict}
+\footnotesize
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\textwidth}{@{}P{1.2cm}P{4.2cm}Y@{}}
+\toprule
+\textbf{Round} & \textbf{Nội dung} & \textbf{Verdict}\\
+\midrule
+52 & Detector hidden state trên do-intervention, Qwen3-8B & H-P1, H-P4, H-L1 không đạt; H-P2 đạt về hình thức, không mang thông tin; H-P3 chưa đủ lực (12 slip)\\
+53 & Bỏ phiếu theo probe và surprisal, Qwen3-8B và Qwen2.5-14B & H-V1, H-V2, H-V3 không đạt ở cả hai mô hình; không phát hiện được lợi ích so với đa số ở $N = 4$\\
+54 & LLM dịch, engine nhân quả suy luận (CLadder) & H-C1, H-C2 rút lại do baseline bị cắt cụt; H-C3 mô tả: loại truy vấn đúng 16.0\%, trần 99.5\%\\
+55 & Phép thử công bằng: bước phân loại loại truy vấn, baseline hợp lệ & H-C4, H-C5, H-C6 không đạt: loại truy vấn 28.7\%, engine hơn plain 0.3 điểm\\
+56 & Hai bước dịch thất bại thành hai phép phân loại riêng & Đăng ký trước; kết quả đang chờ\\
+\bottomrule
+\end{tabularx}
+\nguon{Round 50 (phép thử phát hiện ở mức đầu ra) và Round 51 (Qwen2.5-7B bản 4-bit) đã đăng ký nhưng bị hủy trước khi chạy do thay đổi phạm vi sang mô hình trên 7B.}
+\end{frame}
+
+\end{document}
