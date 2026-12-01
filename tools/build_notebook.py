@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -88,6 +88,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("selvote") else
                [sys.executable, "-m", "hgcd.cladder3", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cl3") else
+               [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("selftrain") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
                if preset.startswith("loadweight") else
                [sys.executable, "-m", "hgcd.egen", "--model", model, "--outdir", out, *extra]
@@ -956,6 +958,47 @@ NOTEBOOKS = {
     "R57_cl3_q8plain": """{
     "g": {"0,1": [("q3-8b_plain", "Qwen/Qwen3-8B", "cl3", ("--bs", "4", "--device_map", "auto", "--arms", "plain_think", "--plain_tokens", "2048", "--deadline_min", "600"))]},
 }""",
+    # round 58 (see docs/prereg/R58_B.md, draft): self-training of Qwen3-8B on its own chains
+    "R58_data_a": """{
+    "g": {"0": [("q3-8b_data0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "sample", "--shard", "0", "--n_shards", "2",
+                 "--n_train_q", "1600", "--K1", "2", "--K2", "6", "--temp", "0.8", "--bs", "8", "--max_hours", "6"))],
+          "1": [("q3-8b_data1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "sample", "--shard", "1", "--n_shards", "2",
+                 "--n_train_q", "1600", "--K1", "2", "--K2", "6", "--temp", "0.8", "--bs", "8", "--max_hours", "6"))]},
+}""",
+    "R58_data_b": """{
+    "g": {"0": [("q3-8b_base0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "propjobs", "eval", "prop", "--tag", "base",
+                 "--shard", "0", "--n_shards", "2", "--n_pool", "600", "--per_type", "500", "--bs", "8", "--eval_hours", "4.5", "--max_hours", "6"))],
+          "1": [("q3-8b_base1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "propjobs", "eval", "prop", "--tag", "base",
+                 "--shard", "1", "--n_shards", "2", "--n_pool", "600", "--per_type", "500", "--bs", "8", "--eval_hours", "4.5", "--max_hours", "6"))]},
+}""",
+    "R58_rft": """{
+    "train": {"0": [("q3-8b_rft", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "train", "--arm", "dpo", "--beta", "0",
+                     "--train_glob", "/kaggle/input/**/selftrain_q3-8b_data*/train_chains.jsonl", "--max_hours", "3.0"))],
+              "1": [("q3-8b_rft_chk", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "--tag", "base_recheck",
+                     "--shard", "0", "--n_shards", "2", "--per_type", "500", "--eval_limit", "96", "--bs", "8"))]},
+    "eval": {"0": [("q3-8b_rft_e0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "rft",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_rft/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "0", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))],
+             "1": [("q3-8b_rft_e1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "rft",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_rft/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
+}""",
+    "R58_dpo": """{
+    "train": {"0": [("q3-8b_dpo", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "train", "--arm", "dpo",
+                     "--train_glob", "/kaggle/input/**/selftrain_q3-8b_data*/train_chains.jsonl", "--max_hours", "3.0"))],
+              "1": [("q3-8b_dpo_chk", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "--tag", "base_recheck",
+                     "--shard", "0", "--n_shards", "2", "--per_type", "500", "--eval_limit", "96", "--bs", "8"))]},
+    "eval": {"0": [("q3-8b_dpo_e0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "0", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))],
+             "1": [("q3-8b_dpo_e1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
+}"""
 }
 
 
