@@ -926,6 +926,14 @@ NOTEBOOKS = {
     "R56_cls": """{
     "g": {"0,1": [("q3-8b_cls", "Qwen/Qwen3-8B", "clsq", ("--bs", "4", "--device_map", "auto", "--think_tokens", "1200"))]},
 }""",
+    # round 60a (see REVIEW.md, pre-registered): propagation at large scale
+    "R60a_q3_8b": """{
+    "g": {"0,1": [("q3-8b", "Qwen/Qwen3-8B", "gsmprop", ("--bs", "4", "--device_map", "auto", "--n_pool", "500", "--arms", "base", "base_cue"))]},
+}""",
+    "R60a_q25_14b": """{
+    "g": {"0,1": [("q25-14b_op", "Qwen/Qwen2.5-14B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--mode", "operand", "--arms", "base", "base_cue")),
+                  ("q25-14b_s1", "Qwen/Qwen2.5-14B-Instruct", "gsmprop", ("--bs", "4", "--device_map", "auto", "--load_in_4bit", "--n_pool", "500", "--seed", "1", "--arms", "base", "base_cue"))]},
+}""",
 }
 
 
