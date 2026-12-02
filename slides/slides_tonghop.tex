@@ -698,7 +698,7 @@ Trần: parse gold hoàn toàn & 99.5\\
 \vspace{3pt}
 \begin{itemize}
   \item Chỉ sửa loại truy vấn gần như không đổi gì; sửa cả hai bước đưa engine lên gần trần.
-  \item Thay loại truy vấn gold cho 49.3\%, thêm chiều gold cho 97.8\%, trần 99.5\%: khoảng cách nằm ở hai bước phân loại ngắn. Round 56 kiểm tra liệu mô hình có tự làm đúng hai bước này ở chế độ thinking (đang chờ).
+  \item Thay loại truy vấn gold cho 49.3\%, thêm chiều gold cho 97.8\%, trần 99.5\%: khoảng cách nằm ở hai bước phân loại ngắn. Round 56 kiểm tra liệu Qwen3-8B tự làm đúng hai bước này: không đạt (loại truy vấn 30.0\%, chiều 50.7\% ở chế độ thinking; engine chỉ hơn plain 2.0 điểm, khoảng tin cậy chứa 0).
 \end{itemize}
 \nguon{49.3 và 97.8: engine đúng trên các mục số được trả lời, từ phân tích hậu kiểm ghi trước Round 56. 99.5: cổng CPU trên parse gold, khi engine trả lời. Để so sánh, ở Round 55 bản dịch của mô hình cho engine đúng 48.3\% trên mọi mục engine trả lời (tập con khác).}
 \end{frame}
@@ -761,30 +761,30 @@ Engine đầu cuối ở 8B & Loại truy vấn đúng 28.7\% (cần 70\%, H-C4)
 \end{frame}
 
 %% ============================================================================ 24
-\begin{frame}[shrink]{Hướng tiếp theo: các round đang chờ kết quả}
+\begin{frame}[shrink]{Round 56 và Round 60a: kết quả}
 \small
-\textbf{Kết quả của hai round dưới đây đang chờ; chưa có số liệu nào được báo cáo.}\par
-\vspace{3pt}
 \footnotesize
 \renewcommand{\arraystretch}{1.28}
-\begin{tabularx}{\textwidth}{@{}P{1.9cm}P{1.6cm}YP{1.6cm}@{}}
+\begin{tabularx}{\textwidth}{@{}P{1.9cm}P{1.5cm}YP{2.9cm}@{}}
 \toprule
 \textbf{Round} & \textbf{Mã} & \textbf{Ngưỡng đăng ký trước} & \textbf{Kết quả}\\
 \midrule
-56, Qwen3-8B, hai bước phân loại riêng & H-C7 & Ở chế độ thinking, loại truy vấn đúng ít nhất 70\% và chiều đúng ít nhất 80\% trên mục số & Đang chờ\\
- & H-C8 & Độ đúng cuối vượt plain (52.7\%) ít nhất 5 điểm, khoảng 95\% paired bootstrap loại 0 & Đang chờ\\
- & H-C9 & Engine đúng ít nhất 75\% trên các mục nó trả lời & Đang chờ\\
+56, Qwen3-8B thinking & H-C7 & Loại truy vấn đúng ít nhất 70\%, chiều đúng ít nhất 80\% & Không đạt: 30.0\% và 50.7\%\\
+ & H-C8 & Độ đúng cuối vượt plain (52.7\%) ít nhất 5 điểm, khoảng 95\% loại 0 & Không đạt: $+2.0$ [$-2.7$, $+6.7$]\\
+ & H-C9 & Engine đúng ít nhất 75\% trên các mục nó trả lời & Không đạt: 53.6\%\\
 \midrule
-60a, propagate ở quy mô lớn & H-L8 & Qwen3-8B: intact ít nhất 80\%, propagate base ít nhất 50\%, repair base nhiều nhất 30\%, cue tăng repair ít nhất 30 điểm & Đang chờ\\
- & H-L14op & Qwen2.5-14B, can thiệp nhất quán: propagate base trong phạm vi 8 điểm của 68.8\% & Đang chờ\\
- & H-L14s1 & Qwen2.5-14B, seed 1: propagate base trong phạm vi 8 điểm của 68.8\% & Đang chờ\\
+60a, Qwen3-8B & H-L8 & Intact ít nhất 80\%, propagate ít nhất 50\%, repair nhiều nhất 30\%, cue tăng repair ít nhất 30 điểm & Đạt: 100\%, 75.4\%, 12.2\%, $+73.4$\\
+60a, Qwen2.5-14B & H-L14op & Can thiệp nhất quán: propagate trong phạm vi 8 điểm của 68.8\% & Đạt: 66.8\%\\
+ & H-L14s1 & Seed 1: propagate trong phạm vi 8 điểm của 68.8\% & Đạt: 67.0\%\\
 \bottomrule
 \end{tabularx}
 \small
 \vspace{4pt}
 \begin{itemize}
-  \item Round 56 không so với plain có thinking (giới hạn đã ghi): một lợi ích có thể một phần do thinking.
-  \item Round 60a: mọi tiền tố bị can thiệp là off-policy; Round 60b (nếu chạy) xét các chỉnh sửa mà mô hình tự viết.
+  \item Ở 14B, ba lần chạy cho propagate 68.8, 66.8, 67.0\% và repair 19.4, 20.1, 21.1\%; repair sau câu nhắc 88.5, 96.3, 90.1\%. Hai loại can thiệp và hai seed cho cùng hành vi.
+  \item Round 56: phân loại bằng thinking không cải thiện loại truy vấn (28.7 lên 30.0\%). Chiều so sánh ở mức ngẫu nhiên; một nguyên nhân có thể là quy ước dấu của đại lượng không suy ra được từ câu hỏi, chưa kiểm tra. Round 56 không so với plain có thinking.
+  \item Round 60a: mọi tiền tố bị can thiệp là off-policy; tỷ lệ mô tả hành vi dưới các chỉnh sửa như vậy.
+  \item Round 59 (chọn mẫu $N = 16$, Qwen2.5-14B) và Round 58 (tự huấn luyện, giai đoạn dữ liệu đã xong) chưa có kết quả.
 \end{itemize}
 \end{frame}
 
@@ -801,7 +801,7 @@ Engine đầu cuối ở 8B & Loại truy vấn đúng 28.7\% (cần 70\%, H-C4)
 53 & Bỏ phiếu theo probe và surprisal, Qwen3-8B và Qwen2.5-14B & H-V1, H-V2, H-V3 không đạt ở cả hai mô hình; không phát hiện được lợi ích so với đa số ở $N = 4$\\
 54 & LLM dịch, engine nhân quả suy luận (CLadder) & H-C1, H-C2 rút lại do baseline bị cắt cụt; H-C3 mô tả: loại truy vấn đúng 16.0\%, trần 99.5\%\\
 55 & Phép thử công bằng: bước phân loại loại truy vấn, baseline hợp lệ & H-C4, H-C5, H-C6 không đạt: loại truy vấn 28.7\%, engine hơn plain 0.3 điểm\\
-56 & Hai bước dịch thất bại thành hai phép phân loại riêng & Đăng ký trước; kết quả đang chờ\\
+56 & Hai bước dịch thất bại thành hai phép phân loại riêng & H-C7, H-C8, H-C9 không đạt: loại truy vấn 30.0\%, chiều 50.7\%, engine hơn plain 2.0 điểm (khoảng chứa 0)\\
 \bottomrule
 \end{tabularx}
 \nguon{Round 50 (phép thử phát hiện ở mức đầu ra) và Round 51 (Qwen2.5-7B bản 4-bit) đã đăng ký nhưng bị hủy trước khi chạy do thay đổi phạm vi sang mô hình trên 7B.}
