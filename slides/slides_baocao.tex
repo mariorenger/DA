@@ -64,7 +64,9 @@
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\hl}[1]{\textcolor{rust}{\textbf{#1}}}
-\newcommand{\chot}[1]{\par\vspace{6pt}\noindent\colorbox{sky}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Ý chính.} #1}}}
+\newcommand{\chot}[1]{\par\vspace{5pt}\noindent\colorbox{sky}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Nhận xét.} #1}}}
+\newcommand{\thuattoan}[2]{\noindent\fcolorbox{navy}{soft}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\scriptsize\textbf{#1}\par\vspace{2pt}#2}}}
+\newcommand{\dong}[2]{\makebox[1.2em][r]{\color{mid}#1}\hspace{0.6em}#2\par}
 \tikzset{
   box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=white},
   node/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\scriptsize},
@@ -73,8 +75,8 @@
   red/.style={-{Latex[length=2mm]}, rust, thick},
 }
 
-\title{Can thiệp nhân quả trên chuỗi suy luận và engine nhân quả cho mô hình ngôn ngữ lớn}
-\subtitle{Chuỗi suy luận là chất trung gian của đáp án, và tri thức nhân quả đặt ngoài mô hình}
+\title{Can thiệp nhân quả trên chuỗi suy luận và suy luận nhân quả có hỗ trợ của engine định danh cho mô hình ngôn ngữ lớn}
+\subtitle{Phân tích chuỗi suy luận như chất trung gian nhân quả và tích hợp engine định danh nhân quả}
 \author{\begin{tabular}{rl}
 \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
 \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
@@ -88,210 +90,272 @@
 \end{frame}
 
 %% ============================================================================
-\begin{frame}{Tổng quan luận văn trong một hình}
-\small
-\begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-\node[box, text width=3.4cm, fill=soft] (p) {\textbf{Vấn đề}\\[2pt] Mô hình viết chuỗi suy luận rồi trả lời. Chuỗi có thật sự là nguyên nhân của đáp án, và mô hình có tự kiểm tra chuỗi của mình không};
-\node[box, text width=3.4cm, right=0.7cm of p, fill=sky] (m1) {\textbf{Phương pháp 1: đo}\\[2pt] Can thiệp $do(\cdot)$ lên một bước của chuỗi, biết trước đáp án mà chuỗi đã sửa phải cho};
-\node[box, text width=3.4cm, right=0.7cm of m1, fill=sand] (f) {\textbf{Phát hiện}\\[2pt] Chuỗi là chất trung gian nhân quả. Mô hình thực thi trung thực nhưng không kiểm tra, và tín hiệu nội tại quá yếu để tự sửa};
-\node[box, text width=11.6cm, below=0.65cm of m1, fill=mint] (m2) {\textbf{Phương pháp 2: cải thiện}\quad Đặt tri thức nhân quả ra ngoài mô hình. Mô hình chỉ làm việc nó làm tốt là hiểu câu hỏi và dịch sang dạng hình thức; một engine do-calculus tổng quát làm phần định danh và tính toán. Đánh giá trên câu hỏi nhân quả trái thường thức, mô hình 8B và 14B.};
-\draw[arr] (p) -- (m1); \draw[arr] (m1) -- (f);
-\draw[arr] (f.south) |- ($(m2.north east)+(-1.2,0.32)$) -- ($(m2.north east)+(-1.2,0)$);
-\end{tikzpicture}
-\end{center}
-\vspace{4pt}
-Luận văn trả lời hai câu hỏi nối tiếp nhau. Câu hỏi thứ nhất là chẩn đoán: mô hình ngôn ngữ có dùng chuỗi suy luận của chính nó một cách nhân quả hay không. Câu trả lời dẫn tới câu hỏi thứ hai: nếu mô hình thực thi đúng những gì nó viết ra nhưng không tự kiểm tra, thì nguồn kiểm chứng phải nằm ngoài mô hình, và với câu hỏi nhân quả, nguồn đó là một engine định danh và tính toán đại lượng nhân quả.
-\end{frame}
+\section{Giới thiệu}
 
-%% ============================================================================
-\section{Bối cảnh và câu hỏi nghiên cứu}
-
-\begin{frame}{Bối cảnh}
+\begin{frame}{Bối cảnh nghiên cứu}
 \small
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
-\textbf{Chuỗi suy luận và tính trung thực.} Với Chain-of-Thought, mô hình viết các bước $s_1, \dots, s_k$ rồi đưa đáp án $a$. Độ đúng tăng, nhưng một chuỗi hợp lý không chứng minh đáp án được tính từ chuỗi đó. Mô hình có thể đi lối tắt và viết chuỗi như một lời giải thích đi kèm. Các phép đo hiện có, như xóa một bước rồi xem đáp án có đổi, chỉ cho biết đáp án có bị ảnh hưởng, không cho biết đáp án có đổi đúng theo cách chuỗi đã sửa đòi hỏi.
+\textbf{Tính trung thực của chuỗi suy luận.} Với Chain-of-Thought, mô hình viết các bước $s_1, \dots, s_k$ rồi đưa đáp án $a$. Độ đúng tăng, song một chuỗi hợp lý không chứng minh đáp án được tính từ chuỗi đó. Các phép đo hiện có, như xóa một bước, thêm lỗi hay lấy mẫu lại phần sau, chỉ cho biết đáp án có bị ảnh hưởng hay không. Chúng chưa được kiểm chứng trên dữ liệu có hiệu ứng thật biết trước, và không phân biệt được mô hình thực thi chuỗi đã sửa với mô hình chỉ bị nhiễu.
 
 \vspace{6pt}
-\textbf{Suy luận nhân quả.} Câu hỏi nhân quả theo thang của Pearl gồm ba bậc: liên kết, can thiệp và phản thực. Trả lời đúng đòi hỏi đọc đồ thị nhân quả, chọn công thức định danh và tính trên các xác suất. Các mô hình mở cỡ 8B đạt khoảng 55 đến 60\% trên CLadder, gần mức đoán vì nhãn cân bằng.
+\textbf{Suy luận nhân quả của mô hình ngôn ngữ.} Câu hỏi nhân quả đòi hỏi đọc đồ thị, chọn công thức định danh và tính trên phân phối quan sát. Các mô hình mở cỡ 8B đạt khoảng 55 đến 60\% trên CLadder, gần mức đoán vì nhãn cân bằng.
 \end{column}
 \begin{column}{0.47\textwidth}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
-\node[box, text width=5.6cm, fill=soft] (a) {\textbf{Bậc 1. Liên kết}\quad $P(y \mid x)$\\ Người uống cà phê có hay mất ngủ hơn};
-\node[box, text width=5.6cm, fill=sky, below=0.25cm of a] (b) {\textbf{Bậc 2. Can thiệp}\quad $P(y \mid do(x))$\\ Nếu buộc mọi người uống cà phê thì tỷ lệ mất ngủ đổi thế nào};
-\node[box, text width=5.6cm, fill=sand, below=0.25cm of b] (c) {\textbf{Bậc 3. Phản thực}\quad $P(y_{x} \mid x', y')$\\ Người này không uống cà phê và ngủ ngon; nếu đã uống thì sao};
+\node[box, text width=5.6cm, fill=soft] (a) {\textbf{Bậc 1. Liên kết}\quad $P(y \mid x)$\\ quan sát và tương quan};
+\node[box, text width=5.6cm, fill=sky, below=0.25cm of a] (b) {\textbf{Bậc 2. Can thiệp}\quad $P(y \mid do(x))$\\ hiệu ứng của một tác động chủ động};
+\node[box, text width=5.6cm, fill=sand, below=0.25cm of b] (c) {\textbf{Bậc 3. Phản thực}\quad $P(y_{x} \mid x', y')$\\ điều sẽ xảy ra với cùng cá thể nếu khác đi};
 \end{tikzpicture}
 \end{center}
 \vspace{2pt}
-{\scriptsize\color{mid} Thang nhân quả của Pearl. Bậc càng cao càng cần nhiều giả thiết về cơ chế, và càng không thể trả lời bằng tương quan quan sát được.}
+{\scriptsize\color{mid} Thang nhân quả của Pearl. Luận văn dùng toán tử $do(\cdot)$ theo hai cách: làm công cụ đo, khi can thiệp lên chuỗi suy luận của mô hình, và làm đối tượng suy luận, khi mô hình phải trả lời câu hỏi nhân quả.}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Câu hỏi nghiên cứu, mục tiêu và đóng góp}
+\begin{frame}{Câu hỏi nghiên cứu và đóng góp}
 \small
-\textbf{RQ1.} Khi một bước trung gian mà mô hình đã viết bị thay đổi, mô hình có mang thay đổi đó tới đúng đáp án mà chuỗi đã sửa suy ra không, và khi nào mô hình tự tính lại.
+\textbf{RQ1.} Khi một bước trung gian mà mô hình đã viết bị thay đổi, mô hình có mang thay đổi đó tới đúng đáp án mà chuỗi đã sửa suy ra không, và trong điều kiện nào mô hình tự tính lại.
 
-\textbf{RQ2.} Với mô hình lớn hơn 7B, đặt tri thức nhân quả vào một engine bên ngoài có làm mô hình trả lời câu hỏi nhân quả tốt hơn baseline mạnh nhất có cùng chi phí không.
+\textbf{RQ2.} Với mô hình lớn hơn 7B, việc đặt tri thức nhân quả vào một engine định danh bên ngoài có cải thiện độ đúng trên câu hỏi nhân quả so với baseline mạnh nhất có cùng chi phí không.
 
-\vspace{6pt}
-\begin{tabularx}{\textwidth}{@{}P{3.3cm}Y@{}}
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}Y@{}}
 \toprule
 Đóng góp & Nội dung \\
 \midrule
-Phép đo & Can thiệp $do(\cdot)$ trên chuỗi GSM8K của chính mô hình, với đáp án ngụ ý tính được chính xác nhờ chuyển chuỗi thành chương trình; tách ba hành vi propagate, repair, other. \\
-Phát hiện chẩn đoán & 75 đến 79\% can thiệp được mang tới đúng đáp án ngụ ý ở 7B và 8B, khoảng 67\% ở 14B; một câu nhắc đưa tỷ lệ tự sửa lên 86 đến 96\%. \\
-Phát hiện về đánh giá & Phép đo nhị phân đánh giá quá cao sự trung gian 12 đến 36 điểm; benchmark detector dựng bằng can thiệp bị giải bởi surprisal; tín hiệu tự tin nội tại không đủ để chọn đáp án. \\
-Phương pháp cải thiện & Truy hồi lời giải mẫu, mô hình dịch câu hỏi sang dạng hình thức, engine do-calculus tổng quát tính đáp án. \\
+Giao thức đo & Can thiệp $do(\cdot)$ trên chuỗi GSM8K của chính mô hình, chuyển chuỗi thành chương trình để tính chính xác đáp án ngụ ý; phân loại propagate, repair, other; hai giao thức can thiệp và đối chứng intact continuation. \\
+Kết quả chẩn đoán & Trên 8 mô hình của 3 họ từ 1.5B đến 14B, 67 đến 79\% can thiệp được mang tới đúng đáp án ngụ ý; một câu nhắc tính lại nâng tỷ lệ tự sửa lên 72 đến 96\% ở các mô hình từ 3.8B. \\
+Phương pháp luận & Định lượng mức đánh giá quá cao của phép đo nhị phân; chỉ ra benchmark detector dựng bằng can thiệp bị giải bởi surprisal; tách AUROC trong cùng câu hỏi khỏi AUROC gộp; phát hiện lỗi cắt câu hỏi trong các file test CLadder. \\
+Engine định danh & Hệ truy hồi, dịch sang biểu diễn hình thức và engine do-calculus tổng quát cho mười loại truy vấn; trần 95.8\% trên parse đúng; thiết kế đánh giá tách câu chuyện với baseline cùng chi phí. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+\end{frame}
+
+\begin{frame}{Tổng quan hệ thống thực nghiệm}
+\small
+Toàn bộ nghiên cứu gồm hơn 60 thực nghiệm. Với mỗi thực nghiệm, giả thuyết, chỉ số và ngưỡng chấp nhận được ghi trước khi chạy trên GPU; kết quả âm được báo cáo cùng mức chi tiết với kết quả dương.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.3cm} P{2.6cm} P{3.0cm} Y@{}}
+\toprule
+Nhóm thực nghiệm & Dữ liệu & Mô hình & Quy mô \\
+\midrule
+Kiểm chứng phép đo hiện có & CLUTRR, MuSiQue, GSM8K & Qwen2.5 0.5B đến 7B, SmolLM2 & 150 đến 500 câu mỗi mô hình, can thiệp có hiệu ứng biết trước \\
+Chép kết quả sai và câu nhắc & GSM8K & Qwen2.5 0.5B đến 32B, Qwen3 & 150 đến 200 câu mỗi mô hình, bốn điều kiện đọc \\
+Lan truyền can thiệp & GSM8K test & 8 mô hình, 3 họ, 1.5B đến 14B & 298 đến 659 can thiệp mỗi lần chạy, 2 giao thức, 2 seed \\
+Tín hiệu nội tại & GSM8K, GSM-Plus & Qwen3-8B, Qwen2.5-14B & probe trên mọi lớp; bỏ phiếu trên 10880 chuỗi \\
+Engine định danh & CLadder v1.5 & Qwen3-8B, Qwen3-14B & 1319 câu đánh giá, 5444 lời giải mẫu, bảy hệ so sánh \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{6pt}
+Tài nguyên tính toán là hai GPU T4 16 GB trên Kaggle cho mỗi phiên, tối đa 12 giờ; mô hình 14B và 32B chạy ở dạng lượng tử hóa NF4. Mọi khoảng tin cậy là 95\% bằng bootstrap theo câu hỏi hoặc theo cụm câu chuyện.
 \end{frame}
 
 %% ============================================================================
-\section{Phương pháp 1: đo vai trò nhân quả của chuỗi suy luận}
+\section{Cơ sở lý thuyết}
 
-\begin{frame}{Ý tưởng: nếu chuỗi là nguyên nhân, sửa chuỗi phải đổi đáp án theo đúng cách}
+\begin{frame}{Mô hình nhân quả cấu trúc và toán tử can thiệp}
 \small
+Một mô hình nhân quả cấu trúc gồm các biến $V = \{V_1, \dots, V_n\}$, biến ngoại sinh $U$ và các phương trình $V_i = f_i(\mathrm{pa}(V_i), U_i)$. Đồ thị $G$ có cạnh $V_j \to V_i$ khi $V_j \in \mathrm{pa}(V_i)$. Can thiệp $do(X = x)$ thay phương trình của $X$ bằng hằng số $x$ và giữ nguyên các phương trình khác:
+\[
+P(y \mid do(x)) = \sum_{z} P(y \mid x, z)\, P(z) \qquad \text{khi } Z \text{ thỏa tiêu chuẩn backdoor đối với } (X, Y).
+\]
+Tập $Z$ thỏa tiêu chuẩn backdoor khi không chứa hậu duệ của $X$ và chặn mọi đường từ $X$ tới $Y$ đi vào $X$, tức $(Y \perp\!\!\!\perp X \mid Z)$ trong đồ thị $G_{\underline{X}}$ bỏ các cạnh đi ra từ $X$. Khi có biến ẩn, thuật toán ID của Shpitser và Pearl quyết định đại lượng có định danh được hay không và trả về biểu thức trên phân phối quan sát.
+
+\vspace{4pt}
+Các đại lượng phản thực dùng trong luận văn:
+\[
+\mathrm{ETT} = \mathbb{E}[Y_{1} - Y_{0} \mid X{=}1], \quad
+\mathrm{NDE} = \mathbb{E}[Y_{1, M_0} - Y_{0, M_0}], \quad
+\mathrm{NIE} = \mathbb{E}[Y_{0, M_1} - Y_{0, M_0}],
+\]
+với công thức trung gian $\mathrm{NDE} = \sum_{z}\sum_{m} P(z)\, P(m \mid X{=}0, z)\,\big[\mathbb{E}(Y \mid 1, m, z) - \mathbb{E}(Y \mid 0, m, z)\big]$ khi $Z$ chặn nhiễu giữa $X$, trung gian $M$ và $Y$.
+\end{frame}
+
+\begin{frame}{Các phép đo tính trung thực của chuỗi suy luận và hạn chế}
+\small
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.0cm} Y P{4.2cm}@{}}
+\toprule
+Phép đo & Định nghĩa & Hạn chế quan sát được \\
+\midrule
+Xóa một bước & $\Delta_i = p(y^* \mid x, z) - p(y^* \mid x, z_{\setminus i})$ & Mù với bước bridge khi bước sau còn ghi đáp án: $\Delta \approx 0$, AUROC 0.46 đến 0.71 \\
+Xóa bước và hậu duệ & che bước $i$ và mọi bước dùng kết quả của nó & Đo việc đáp án có nằm trong chuỗi hơn là vai trò của bước \\
+Lấy mẫu lại & $\mathrm{PN}_i = 1 - \Pr[\hat y = y^* \mid do(s_i'), \text{viết tiếp}]$ & Lệch đúng bằng $1 - b(j)$, $b(j)$ là tỷ lệ tự viết tiếp đúng \\
+Thêm lỗi, đo nhị phân & $\ind[\hat y \ne a^*]$ sau khi sửa một bước & Gộp thực thi và bị nhiễu; quá cao 12 đến 36 điểm \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{6pt}
+Các hạn chế trên được xác lập bằng các can thiệp có hiệu ứng thật biết trước: bước không liên quan và placebo có hiệu ứng bằng 0; bước ghi sẵn đáp án sai phân biệt mô hình đọc đáp án với mô hình suy luận. Ví dụ, khi một bước cuối ghi sẵn đáp án sai, Qwen2.5 1.5B, 3B, 7B, 14B chép theo ở 99.5, 92.0, 85.5 và 66.0\% số câu chúng tự giải đúng.
+
+\chot{Một phép đo tốt phải biết trước đáp án mà chuỗi đã sửa đòi hỏi. Đây là thiết kế của giao thức ở chương sau.}
+\end{frame}
+
+%% ============================================================================
+\section{Giao thức can thiệp trên chuỗi suy luận}
+
+\begin{frame}{Mô hình hình thức của giao thức}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
 \node[node] (x) {$x$};
-\node[node, right=1.1cm of x] (s1) {$s_1$};
-\node[node, right=1.1cm of s1, fill=sand, draw=rust] (s2) {$s_2$};
-\node[node, right=1.1cm of s2] (s3) {$s_3$};
-\node[node, right=1.1cm of s3] (a) {$a$};
+\node[node, right=0.8cm of x] (s1) {$s_1$};
+\node[node, right=0.8cm of s1, fill=sand, draw=rust] (s2) {$s_2$};
+\node[node, right=0.8cm of s2] (s3) {$s_3$};
+\node[node, right=0.8cm of s3] (a) {$a$};
 \draw[arr] (x) -- (s1); \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (a);
-\draw[arr] (x) to[bend left=28] (s2); \draw[arr] (x) to[bend left=32] (s3);
-\draw[arr, dashed, grey] (x) to[bend right=25] node[below, font=\tiny, text=mid]{lối tắt không qua chuỗi} (a);
-\node[above=0.35cm of s2, text=rust, font=\scriptsize] {$do(s_2 = s_2')$};
+\draw[arr] (x) to[bend left=30] (s2); \draw[arr] (x) to[bend left=34] (s3);
+\draw[arr, dashed, grey] (x) to[bend right=24] (a);
+\node[above=0.3cm of s2, text=rust] {$do(s_2 = s_2')$};
+\node[below=0.55cm of s2, text=mid, font=\tiny] {đường nét đứt: lối tắt không qua chuỗi};
 \end{tikzpicture}
 \end{center}
-Ta coi việc sinh chuỗi là một mô hình nhân quả cấu trúc. Nếu đáp án thực sự được tính qua chuỗi, khi ta ép một trạng thái nhận giá trị khác thì đáp án phải đổi sang đúng giá trị mà chuỗi đã sửa suy ra. Nếu mô hình đi lối tắt từ $x$ tới $a$, đáp án giữ nguyên. Nếu mô hình có thói quen kiểm tra, nó phát hiện bước bị sửa và tính lại đáp án đúng. Điều kiện then chốt là \hl{biết chính xác đáp án ngụ ý} sau can thiệp; trên bài toán số học, ta làm được điều đó bằng cách đọc chuỗi như một chương trình.
-\chot{Ba hành vi có thể xảy ra phân biệt được ba giả thuyết: chuỗi là nguyên nhân và được thực thi, chuỗi bị bỏ qua, hoặc chuỗi được kiểm tra.}
-\end{frame}
-
-\begin{frame}{Hình thức hóa}
-\small
-Cho câu hỏi $x$, mô hình viết chuỗi $s_{1:k}$ và đáp án đúng $a^*$. Chuỗi được đọc như một chương trình trong đó mỗi trạng thái là hàm của câu hỏi và các trạng thái trước:
+\end{column}
+\begin{column}{0.5\textwidth}
+Chuỗi được đọc như một chương trình:
 \[
 s_j = f_j(x, s_{<j}), \qquad a = g(s_{1:k}).
 \]
-Can thiệp lên trạng thái thứ $j$ thay giá trị và để các hàm phía sau tự lan truyền:
+Can thiệp lên trạng thái $j$ và lan truyền:
 \[
-do(s_j = s_j'):\qquad s_i' = f_i\big(x,\, s_{<j},\, s'_{j:i-1}\big)\ \text{ với } i > j, \qquad a' = g\big(s_{<j},\, s'_{j:k}\big).
+s_i' = f_i(x, s_{<j}, s'_{j:i-1}),\ i > j; \quad a' = g(s_{<j}, s'_{j:k}).
 \]
-Mô hình nhận tiền tố gồm câu hỏi, các bước trước và bước đã sửa, $(x, s_{<j}, s_j')$, rồi viết tiếp tự do cho tới đáp án $\hat y$. Mỗi lần can thiệp được xếp vào đúng một lớp:
-\[
-\textbf{propagate}:\ \hat y = a' \qquad\quad \textbf{repair}:\ \hat y = a^* \qquad\quad \textbf{other}:\ \hat y \notin \{a', a^*\}.
-\]
-Trên $n$ can thiệp, các tỷ lệ là $\hat p_{\text{prop}} = \frac1n \sum_{t} \ind[\hat y_t = a'_t]$ và $\hat p_{\text{rep}} = \frac1n \sum_t \ind[\hat y_t = a^*_t]$, với khoảng tin cậy 95\% bằng bootstrap theo câu hỏi. Can thiệp có $a' = a^*$ bị loại vì không phân biệt được hai hành vi.
-
+\end{column}
+\end{columns}
 \vspace{4pt}
-\textbf{Đối chứng.} Với tiền tố không sửa $(x, s_{\le j})$, phần viết tiếp phải đúng từ 80\% trở lên; khi đó repair thấp nghĩa là không kiểm tra, không phải không biết tính.
+Mô hình nhận tiền tố $(x, s_{<j}, s_j')$ và viết tiếp tự do tới đáp án $\hat y$. Mỗi can thiệp thuộc đúng một lớp
+\[
+\text{propagate}: \hat y = a', \qquad \text{repair}: \hat y = a^*, \qquad \text{other}: \hat y \notin \{a', a^*\},
+\]
+với tỷ lệ $\hat p_c = \frac1n \sum_t \ind[\mathrm{cls}_t = c]$. Ba lớp tương ứng ba giả thuyết về vai trò của chuỗi: được thực thi, được kiểm tra, hoặc không được dùng ổn định. Can thiệp có $a' = a^*$ bị loại. Đối chứng intact continuation cho cùng tiền tố không sửa; độ đúng của nó phải từ 80\% thì repair thấp mới được diễn giải là không kiểm tra.
 \end{frame}
 
-\begin{frame}{Từ văn bản đến chương trình: một ví dụ GSM8K}
+\begin{frame}{Quy trình thực hiện}
 \small
-\textit{Toulouse có số cừu gấp đôi Charleston. Charleston có số cừu gấp 4 lần Seattle. Seattle có 20 con. Cả ba thành phố có bao nhiêu con cừu.}
-
-\vspace{6pt}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-\node[box, text width=4.3cm, align=left, fill=soft] (c) {\textbf{Chuỗi mô hình viết}\\[2pt]
-Charleston có $4 \times 20 = 80$ con.\\ Toulouse có $2 \times 80 = 160$ con.\\ Tổng cộng $20 + 160 + 80 = 260$ con.\\ Đáp án: 260};
-\node[box, text width=4.6cm, align=left, right=1.0cm of c, fill=sky] (p) {\textbf{Chương trình trích ra}\\[2pt]
-$e_1:\ 4 \times 20 \;\to\; r_1 = 80$\\ $e_2:\ 2 \times r_1 \;\to\; r_2 = 160$\\ $e_3:\ 20 + r_2 + r_1 \;\to\; r_3 = 260$\\ $a^* = r_3$};
-\draw[arr] (c) -- node[above, font=\tiny]{phân tích} (p);
-\end{tikzpicture}
-\end{center}
-\vspace{4pt}
-Mỗi bước có một phương trình $\ell_i = r_i$ với $\ell_i$ là biểu thức số học. Một chuỗi được giữ khi mọi phương trình tính đúng, $|\mathrm{eval}(\ell_i) - r_i| \le 0.011$, có ít nhất ba phương trình và kết quả cuối bằng đáp án đúng. Một giá trị xuất hiện lại ở bước sau được nối thành tham chiếu tới kết quả trước, nên chương trình biểu diễn đúng đồ thị phụ thuộc giữa các bước. Ở các mô hình 7B đến 14B, từ 30 đến 54\% chuỗi đúng thỏa các điều kiện này.
-\end{frame}
-
-\begin{frame}{Lan truyền can thiệp và ba hành vi}
-\small
-\textbf{Thuật toán.} Bắt đầu với tập thay thế $S = \{r_j \mapsto c'\}$. Với $i = j+1, \dots, m$, thay mọi tham chiếu trong $\ell_i$ theo $S$; nếu biểu thức đổi thì tính lại và thêm kết quả mới vào $S$:
-\[
-\ell_i^S = \ell_i\big[u \leftarrow S(u)\ \forall u \in \mathrm{dom}(S)\big], \qquad \ell_i^S \ne \ell_i \;\Rightarrow\; S \leftarrow S \cup \{r_i \mapsto \mathrm{eval}(\ell_i^S)\}, \qquad a' = S(r_m).
-\]
-\begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-\node[box, text width=4.0cm, align=left, fill=sand] (t) {\textbf{Tiền tố đưa cho mô hình}\\[2pt] Charleston có $4 \times 20 = $ \hl{82} con.\\ \textit{mô hình viết tiếp từ đây}};
-\node[box, text width=5.6cm, align=left, right=0.9cm of t, fill=white] (o) {
-\textcolor{navy}{\textbf{propagate}}\quad $2 \times 82 = 164$, $20 + 164 + 82 = \mathbf{266} = a'$\\[3pt]
-\textcolor{leaf}{\textbf{repair}}\quad nhận ra $4 \times 20 = 80$, cho $\mathbf{260} = a^*$\\[3pt]
-\textcolor{mid}{\textbf{other}}\quad một số khác, ví dụ 264};
-\draw[arr] (t) -- (o);
+\begin{tikzpicture}[font=\scriptsize, node distance=0.25cm]
+\node[box, text width=1.85cm, minimum height=1.25cm, fill=soft] (a) {\textbf{1. Sinh chuỗi}\\ greedy, 2 ví dụ định dạng, GSM8K test};
+\node[box, text width=1.85cm, minimum height=1.25cm, right=of a, fill=soft] (b) {\textbf{2. Lọc}\\ đáp án đúng, có phương trình};
+\node[box, text width=1.85cm, minimum height=1.25cm, right=of b, fill=sky] (c) {\textbf{3. Phân tích}\\ phương trình, đồ thị phụ thuộc};
+\node[box, text width=1.85cm, minimum height=1.25cm, right=of c, fill=sky] (d) {\textbf{4. Can thiệp}\\ vị trí, giá trị, đáp án ngụ ý};
+\node[box, text width=1.85cm, minimum height=1.25cm, right=of d, fill=sand] (e) {\textbf{5. Viết tiếp}\\ base, có câu nhắc, intact};
+\node[box, text width=1.85cm, minimum height=1.25cm, right=of e, fill=mint] (f) {\textbf{6. Phân loại}\\ và bootstrap theo câu};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
 \end{tikzpicture}
 \end{center}
 \vspace{2pt}
-Trong ví dụ, giá trị sửa $r_1 = 82$ lan sang hai chỗ phía sau, nên đáp án ngụ ý là 266 chứ không chỉ lệch 2 đơn vị. Đây là thứ một phép đo nhị phân không phân biệt được: cả 266 và 264 đều là đáp án đổi, nhưng chỉ 266 cho thấy mô hình thực thi chuỗi đã sửa.
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.0cm} Y@{}}
+\toprule
+Bước & Chi tiết kỹ thuật \\
+\midrule
+Lọc & Giữ chuỗi có đáp án đúng, mọi phương trình $\ell_i = r_i$ thỏa $|\mathrm{eval}(\ell_i) - r_i| \le 0.011$, ít nhất ba phương trình, phương trình cuối cho đáp án. Tỷ lệ giữ: 42\% ở Qwen2.5-7B, 54\% ở Qwen3-8B, 30\% ở Qwen2.5-14B. \\
+Đồ thị phụ thuộc & Mỗi số trong $\ell_i$ trùng với một kết quả $r_k$, $k < i$, được nối thành tham chiếu $r_k$; số còn lại là hằng số từ đề bài. \\
+Can thiệp & Ba vị trí: phương trình đầu, một phương trình giữa, phương trình kế cuối. Giá trị $c' = r_j + \delta$, $\delta \in \{\pm1, \pm2, \pm3\}$, loại khi $a' = a^*$ hoặc $a'$ không nguyên. \\
+Tiền tố & Gồm câu hỏi, các bước trước và bước bị sửa với nguyên phần chữ; giao thức operand sửa thêm một toán hạng để $\ell_j$ vẫn đúng về số học. \\
+Viết tiếp & Greedy, tối đa 300 token, trích đáp án từ dòng kết luận. Arm có câu nhắc chèn sau bước bị sửa câu \textit{Wait, let me double-check the calculation.} \\
+\bottomrule
+\end{tabularx}}
+\end{frame}
+
+\begin{frame}{Thuật toán lan truyền can thiệp và ví dụ}
+\small
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\thuattoan{Thuật toán 1. Đáp án ngụ ý sau can thiệp}{
+\dong{1}{\textbf{vào:} chương trình $(\ell_i, r_i)_{i=1}^m$, vị trí $j$, giá trị $c'$}
+\dong{2}{$S \leftarrow \{r_j \mapsto c'\}$}
+\dong{3}{\textbf{for} $i = j+1, \dots, m$}
+\dong{4}{\quad $\ell_i^S \leftarrow \ell_i[u \leftarrow S(u),\ \forall u \in \mathrm{dom}(S)]$}
+\dong{5}{\quad \textbf{if} $\ell_i^S \ne \ell_i$: $S \leftarrow S \cup \{r_i \mapsto \mathrm{eval}(\ell_i^S)\}$}
+\dong{6}{\textbf{ra:} $a' = S(r_m)$ nếu $r_m \in \mathrm{dom}(S)$, ngược lại $r_m$}}
+
+\vspace{6pt}
+Vì tham chiếu được nối theo giá trị, một kết quả dùng lại ở nhiều bước được lan truyền tới mọi nơi nó xuất hiện.
+\end{column}
+\begin{column}{0.5\textwidth}
+{\footnotesize\textit{Toulouse có số cừu gấp đôi Charleston, Charleston gấp 4 lần Seattle, Seattle có 20 con. Cả ba có bao nhiêu con.}}
 
 \vspace{4pt}
-\textbf{Thiết kế can thiệp.} Giá trị mới là kết quả đúng cộng hoặc trừ 1 đến 3. Vị trí can thiệp là phương trình đầu, một phương trình giữa và phương trình kế cuối. Hai giao thức: chỉ sửa kết quả, hoặc sửa đồng thời một toán hạng và kết quả để phương trình đó vẫn đúng về số học.
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}c Y Y@{}}
+\toprule
+$i$ & chuỗi gốc & sau $do(r_1 = 82)$ \\
+\midrule
+1 & $4 \times 20 = 80$ & \hl{82} \\
+2 & $2 \times r_1 = 160$ & $2 \times 82 = 164$ \\
+3 & $20 + r_2 + r_1 = 260$ & $20 + 164 + 82 = 266$ \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+{\footnotesize Mô hình đọc tiếp từ ``Charleston có $4 \times 20 = 82$ con.'' Viết 266 là \textbf{propagate}, viết 260 là \textbf{repair}, một số khác như 264 là \textbf{other}. Phép đo nhị phân coi 266 và 264 như nhau.}
+\end{column}
+\end{columns}
 \end{frame}
 
 %% ============================================================================
 \section{Kết quả chẩn đoán}
 
-\begin{frame}{Chuỗi là chất trung gian nhân quả của đáp án}
+\begin{frame}{Kết quả lan truyền can thiệp theo mô hình}
+\small
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{1.0cm} Q{1.0cm} Q{2.6cm} Q{1.3cm} Q{1.3cm} Q{2.0cm}@{}}
+\toprule
+Mô hình & câu & can thiệp & propagate [CI 95\%] & repair & other & repair khi nhắc \\
+\midrule
+Qwen2.5-1.5B & 156 & 381 & 66.7 [60.9, 72.3] & 11.0 & 22.3 & 48.0 \\
+Qwen3-1.7B & 194 & 472 & 71.2 [66.3, 76.2] & 11.2 & 17.6 & 83.7 \\
+Qwen2.5-3B & 200 & 490 & 76.9 [72.6, 81.4] & 8.2 & 14.9 & 53.3 \\
+Phi-3.5-mini 3.8B & 265 & 659 & 77.5 [73.3, 81.6] & 6.8 & 15.6 & 72.4 \\
+Qwen3-4B & 234 & 562 & 76.3 [71.9, 80.6] & 11.4 & 12.3 & 91.3 \\
+Qwen2.5-7B & 228 & 548 & 78.6 [74.1, 83.0] & 9.5 & 11.9 & 79.2 \\
+\textbf{Qwen3-8B} & 242 & 605 & 75.4 [71.1, 79.4] & 12.2 & 12.4 & 85.6 \\
+\textbf{Qwen2.5-14B} NF4 & 141 & 340 & 68.8 [62.7, 74.9] & 19.4 & 11.8 & 88.5 \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+{\scriptsize\color{mid} Giao thức chỉ sửa kết quả, seed 0. CI bằng bootstrap theo câu hỏi, 2000 lần. Intact continuation đúng 97.1 đến 100\%. SmolLM2-1.7B có intact 79.9\%, dưới ngưỡng 80\%, nên không đưa vào bảng.}
+
+\vspace{4pt}
+Propagate chiếm đa số ở mọi mô hình, repair không quá 20\%; mức repair 19.4\% ở 14B chưa tách được khỏi ảnh hưởng của NF4.
+\chot{Đáp án được tính qua trạng thái viết ra: mô hình thực thi chuỗi đã sửa thay vì đối chiếu với đề bài.}
+\end{frame}
+
+\begin{frame}{Độ vững của kết quả lan truyền}
 \small
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
-\begin{tikzpicture}
-\begin{axis}[ybar stacked, bar width=11pt, width=7.6cm, height=5.6cm, ymin=0, ymax=100, ylabel={\% can thiệp}, ylabel style={font=\scriptsize},
-  symbolic x coords={Q2.5-1.5B,Q3-1.7B,Q2.5-3B,Q3-4B,Q2.5-7B,Q3-8B,Q2.5-14B}, xtick=data, x tick label style={font=\tiny, rotate=35, anchor=east},
-  y tick label style={font=\tiny}, legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none}]
-\addplot[fill=navy, draw=none] coordinates {(Q2.5-1.5B,66.7) (Q3-1.7B,71.2) (Q2.5-3B,76.9) (Q3-4B,76.3) (Q2.5-7B,78.6) (Q3-8B,75.4) (Q2.5-14B,68.8)};
-\addplot[fill=leaf, draw=none] coordinates {(Q2.5-1.5B,11.0) (Q3-1.7B,11.2) (Q2.5-3B,8.2) (Q3-4B,11.4) (Q2.5-7B,9.5) (Q3-8B,12.2) (Q2.5-14B,19.4)};
-\addplot[fill=light, draw=none] coordinates {(Q2.5-1.5B,22.3) (Q3-1.7B,17.6) (Q2.5-3B,14.9) (Q3-4B,12.3) (Q2.5-7B,11.9) (Q3-8B,12.4) (Q2.5-14B,11.8)};
-\legend{propagate, repair, other}
-\end{axis}
-\end{tikzpicture}
-\end{column}
-\begin{column}{0.43\textwidth}
-Trên chuỗi đúng của chính mô hình, đa số can thiệp được mang tới đúng đáp án ngụ ý $a'$. Mô hình chỉ tự sửa trong 8 đến 19\% trường hợp, dù khi không bị can thiệp nó viết tiếp đúng 97 đến 100\%.
-
-\vspace{6pt}
-\begin{tabularx}{\linewidth}{@{}Y Q{1.1cm} Q{1.1cm}@{}}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}Y Q{1.25cm} Q{1.25cm} Q{1.35cm}@{}}
 \toprule
-Mô hình & prop. & repair \\
+propagate (\%) & kết quả, seed 0 & kết quả, seed 1 & toán hạng, seed 0 \\
 \midrule
-Qwen2.5-7B & 78.6 & 9.5 \\
-Qwen3-8B & 75.4 & 12.2 \\
-Qwen2.5-14B & 68.8 & 19.4 \\
+Qwen2.5-1.5B & 66.7 & 64.8 & 62.5 \\
+Qwen3-1.7B & 71.2 & 70.8 & 73.9 \\
+Qwen2.5-3B & 76.9 & 74.4 & 77.2 \\
+Qwen3-4B & 76.3 & 75.6 & 79.1 \\
+Qwen2.5-7B & 78.6 & & 77.5 \\
+Qwen2.5-14B & 68.8 & 67.0 & 66.8 \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \vspace{4pt}
-{\scriptsize Mỗi mô hình 340 đến 605 can thiệp trên GSM8K-test; khoảng tin cậy 95\% của propagate rộng khoảng $\pm 4$ điểm.}
+{\footnotesize Seed 1 dùng câu hỏi và giá trị can thiệp khác. Chênh lệch giữa hai seed từ 0.4 đến 2.5 điểm, giữa hai giao thức từ 0.3 đến 4.2 điểm.}
 \end{column}
-\end{columns}
-\chot{Trạng thái viết ra là chất trung gian nhân quả của đáp án; mô hình thực thi chuỗi một cách trung thực nhưng không kiểm tra nó.}
-\end{frame}
-
-\begin{frame}{Kết quả đứng vững qua kiểu can thiệp, seed, họ mô hình và vị trí}
-\small
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\begin{tabularx}{\linewidth}{@{}Y Q{1.6cm}@{}}
-\toprule
-Điều kiện & propagate (\%) \\
-\midrule
-Qwen2.5-7B, chỉ sửa kết quả & 78.6 \\
-Qwen2.5-7B, sửa toán hạng và kết quả & 77.5 \\
-Qwen2.5-14B, kết quả, seed 0 & 68.8 \\
-Qwen2.5-14B, toán hạng, seed 0 & 66.8 \\
-Qwen2.5-14B, kết quả, seed 1 & 67.0 \\
-Phi-3.5-mini, họ mô hình khác & 77.5 \\
-Mô hình fine-tune, tác vụ tổng hợp & 91 đến 100 \\
-\bottomrule
-\end{tabularx}
-\end{column}
-\begin{column}{0.45\textwidth}
+\begin{column}{0.42\textwidth}
 \begin{tikzpicture}
-\begin{axis}[width=6.4cm, height=4.6cm, ymin=50, ymax=95, ylabel={propagate (\%)}, ylabel style={font=\scriptsize},
+\begin{axis}[width=6.0cm, height=4.4cm, ymin=50, ymax=95, ylabel={propagate (\%)}, ylabel style={font=\scriptsize},
   symbolic x coords={đầu,giữa,kế cuối}, xtick=data, x tick label style={font=\scriptsize}, y tick label style={font=\tiny},
   legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=none}]
 \addplot[navy, thick, mark=*] coordinates {(đầu,73.7) (giữa,74.1) (kế cuối,86.3)};
@@ -302,294 +366,249 @@ Mô hình fine-tune, tác vụ tổng hợp & 91 đến 100 \\
 \end{column}
 \end{columns}
 \vspace{4pt}
-Can thiệp nhất quán, trong đó phương trình bị sửa vẫn đúng về số học, cho tỷ lệ gần như cũ, nên mô hình không phản ứng với một phép tính sai mà với giá trị được viết ra. Ba lần chạy ở 14B nằm trong khoảng 2 điểm. Can thiệp càng gần cuối chuỗi càng được lan truyền nhiều, phù hợp với việc ít bước còn lại để mô hình đối chiếu với đề bài.
+Giao thức toán hạng giữ phương trình bị sửa đúng về số học, ví dụ $4 \times 20.5 = 82$, nên một mô hình kiểm tra tính đúng của phép tính cục bộ không còn tín hiệu để phát hiện. Tỷ lệ gần như không đổi cho thấy mô hình không phản ứng với phép tính sai mà dùng giá trị được viết ra. Can thiệp ở phương trình kế cuối được lan truyền nhiều hơn 12 đến 15 điểm so với phương trình đầu.
 \end{frame}
 
-\begin{frame}{Năng lực tính lại có sẵn nhưng không được dùng}
+\begin{frame}{Tác động của câu nhắc kiểm tra lại}
 \small
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
 \begin{tikzpicture}
-\begin{axis}[ybar, bar width=9pt, width=7.6cm, height=5.2cm, ymin=0, ymax=100, ylabel={tỷ lệ repair (\%)}, ylabel style={font=\scriptsize},
-  symbolic x coords={Q2.5-7B,Q3-8B,Q2.5-14B}, xtick=data, x tick label style={font=\scriptsize}, y tick label style={font=\tiny},
-  legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none}, nodes near coords, every node near coord/.append style={font=\tiny}]
-\addplot[fill=grey, draw=none] coordinates {(Q2.5-7B,9.5) (Q3-8B,12.2) (Q2.5-14B,19.4)};
-\addplot[fill=leaf, draw=none] coordinates {(Q2.5-7B,79.2) (Q3-8B,85.6) (Q2.5-14B,88.5)};
-\legend{không nhắc, có câu nhắc tính lại}
+\begin{axis}[ybar, bar width=8pt, width=7.6cm, height=5.0cm, ymin=0, ymax=100, ylabel={\%}, ylabel style={font=\scriptsize},
+  symbolic x coords={Q2.5-7B,Q3-8B,Q2.5-14B,Q2.5-14B op.}, xtick=data, x tick label style={font=\tiny}, y tick label style={font=\tiny},
+  legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none}, nodes near coords, every node near coord/.append style={font=\tiny}]
+\addplot[fill=navy, draw=none] coordinates {(Q2.5-7B,78.6) (Q3-8B,75.4) (Q2.5-14B,68.8) (Q2.5-14B op.,66.8)};
+\addplot[fill=leaf, draw=none] coordinates {(Q2.5-7B,9.5) (Q3-8B,12.2) (Q2.5-14B,19.4) (Q2.5-14B op.,20.1)};
+\addplot[fill=grey, draw=none] coordinates {(Q2.5-7B,15.5) (Q3-8B,11.7) (Q2.5-14B,8.5) (Q2.5-14B op.,0.7)};
+\addplot[fill=rust, draw=none] coordinates {(Q2.5-7B,79.2) (Q3-8B,85.6) (Q2.5-14B,88.5) (Q2.5-14B op.,96.3)};
+\legend{prop., repair, prop. khi nhắc, repair khi nhắc}
 \end{axis}
 \end{tikzpicture}
 \end{column}
 \begin{column}{0.43\textwidth}
-Sau tiền tố bị sửa, ta chèn đúng một câu yêu cầu mô hình kiểm tra lại các phép tính trước khi trả lời. Tỷ lệ repair tăng 66 đến 73 điểm, propagate giảm còn 8 đến 16\%. Một câu trung tính có cùng số token không tạo ra hiệu ứng này, nên nguyên nhân không phải là việc sinh thêm token.
+Câu \textit{Wait, let me double-check the calculation.} được chèn sau bước bị sửa. Ở các mô hình từ 7B, tỷ lệ repair tăng 66 đến 76 điểm và propagate giảm còn dưới 16\%. Độ đúng intact giữ ở 95.6 đến 99.3\%, nên câu nhắc không làm hỏng chuỗi đúng.
 
 \vspace{6pt}
-Kết hợp với trang trước, hành vi của mô hình được mô tả gọn: \textbf{thực thi trung thực, không kiểm tra trừ khi được nhắc}. Mô hình có đủ năng lực phát hiện mâu thuẫn, nhưng chế độ mặc định khi đọc tiếp một chuỗi là tin vào những gì đã viết.
+Một câu trung tính có cùng số token, \textit{Let me restate the result.}, không tạo hiệu ứng này trong thực nghiệm chép kết quả sai: tỷ lệ chép ở 1.5B là 99.0\% với câu trung tính so với 5.5\% với câu kiểm tra.
 \end{column}
 \end{columns}
-\chot{Vấn đề không nằm ở năng lực tính toán mà ở việc kiểm chứng; điều này gợi ý đặt nguồn kiểm chứng ở ngoài mô hình.}
+\chot{Năng lực phát hiện mâu thuẫn có sẵn trong mô hình nhưng không được kích hoạt mặc định. Vấn đề là kiểm chứng, không phải tính toán.}
 \end{frame}
 
-\begin{frame}{Vì sao cần đáp án ngụ ý chính xác}
+\begin{frame}{So sánh với phép đo nhị phân}
 \small
-Phép đo nhị phân, dùng rộng rãi trong các nghiên cứu về tính trung thực của chuỗi suy luận, coi một can thiệp là có ảnh hưởng khi đáp án cuối khác đáp án gốc. Với đáp án ngụ ý, ta tách được đại lượng đó thành hai phần:
+Với đáp án ngụ ý, đại lượng mà phép đo nhị phân ước lượng tách thành hai phần:
 \[
-\underbrace{\Pr[\hat y \ne a^*]}_{\text{phép đo nhị phân}} \;=\; \underbrace{\Pr[\hat y = a']}_{\text{thực thi chuỗi đã sửa}} \;+\; \underbrace{\Pr[\hat y \notin \{a', a^*\}]}_{\text{bị nhiễu}}.
+\underbrace{\Pr[\hat y \ne a^*]}_{\text{phép đo nhị phân}} \;=\; \underbrace{\Pr[\hat y = a']}_{\text{propagate}} \;+\; \underbrace{\Pr[\hat y \notin \{a', a^*\}]}_{\text{other}}.
 \]
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[xbar stacked, bar width=7pt, width=11cm, height=3.5cm, xmin=0, xmax=100, xlabel={\% can thiệp có đáp án đổi}, xlabel style={font=\scriptsize},
-  symbolic y coords={Q2.5-1.5B có nhắc, Q2.5-1.5B, Q2.5-3B, Q2.5-7B}, ytick=data, y tick label style={font=\scriptsize}, x tick label style={font=\tiny},
+\begin{axis}[xbar stacked, bar width=7pt, width=11cm, height=3.6cm, xmin=0, xmax=100, xlabel={\% can thiệp có đáp án đổi}, xlabel style={font=\scriptsize},
+  symbolic y coords={Q2.5-1.5B có nhắc, Q2.5-1.5B, Q2.5-3B, Q3-4B, Q2.5-7B}, ytick=data, y tick label style={font=\scriptsize}, x tick label style={font=\tiny},
   legend style={font=\tiny, at={(0.98,0.03)}, anchor=south east, draw=none}]
-\addplot[fill=navy, draw=none] coordinates {(16.0,Q2.5-1.5B có nhắc) (66.7,Q2.5-1.5B) (76.9,Q2.5-3B) (78.6,Q2.5-7B)};
-\addplot[fill=rust, draw=none] coordinates {(36.0,Q2.5-1.5B có nhắc) (22.3,Q2.5-1.5B) (14.9,Q2.5-3B) (11.9,Q2.5-7B)};
-\legend{bằng đúng $a'$, đổi sang số khác}
+\addplot[fill=navy, draw=none] coordinates {(16.0,Q2.5-1.5B có nhắc) (66.7,Q2.5-1.5B) (76.9,Q2.5-3B) (76.3,Q3-4B) (78.6,Q2.5-7B)};
+\addplot[fill=rust, draw=none] coordinates {(36.0,Q2.5-1.5B có nhắc) (22.3,Q2.5-1.5B) (14.9,Q2.5-3B) (12.3,Q3-4B) (11.9,Q2.5-7B)};
+\legend{bằng $a'$, số khác}
 \end{axis}
 \end{tikzpicture}
 \end{center}
-Phần màu đỏ là các đáp án đổi vì một lý do khác, như một lỗi tính sau can thiệp hay một lần tính lại dở dang. Phép đo nhị phân đếm chúng là trung gian, nên đánh giá quá cao sự trung gian 12 đến 22 điểm ở mô hình không nhắc và tới 36 điểm khi có câu nhắc.
+Phép đo nhị phân đếm cả phần màu đỏ là trung gian, nên đánh giá quá cao 12 đến 22 điểm ở mô hình không nhắc và 36 điểm khi có câu nhắc. Chỉ 31\% đáp án đổi ở Qwen2.5-1.5B có nhắc bằng đúng $a'$, nên kết luận dựa trên phép đo nhị phân về mô hình này sẽ sai về bản chất.
 \end{frame}
 
-\begin{frame}{Tín hiệu nội tại không đủ để mô hình tự sửa}
+\begin{frame}{Tín hiệu nội tại của mô hình}
 \small
-Hướng tự nhiên tiếp theo là đọc tín hiệu bên trong mô hình để phát hiện bước sai hoặc chọn chuỗi tốt nhất. Ở 8B và 14B hướng này không mang lại cải thiện.
+Từ kết quả trên, ta kiểm tra liệu mô hình có mang tín hiệu nội tại đủ để tự phát hiện bước sai hoặc tự chọn chuỗi đúng.
 
 \vspace{3pt}
-\begin{tabularx}{\textwidth}{@{}P{4.0cm} Y@{}}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.5cm} Y P{4.4cm}@{}}
 \toprule
-Thử nghiệm & Kết quả \\
+Thực nghiệm & Thiết lập & Kết quả \\
 \midrule
-Probe hidden state phát hiện bước bị can thiệp, Qwen3-8B & AUROC 0.937, nhưng surprisal không cần nhãn đạt 1.000: phép thử chỉ tách văn bản tự viết khỏi văn bản bị chèn. \\
-Probe dùng để chọn chuỗi khi bỏ phiếu & AUROC gộp 0.695 nhưng trong cùng câu hỏi chỉ 0.503: probe mã hóa độ khó của câu hỏi, không mã hóa tính đúng của chuỗi. \\
-Bỏ phiếu theo log-probability, Qwen2.5-14B, 16 chuỗi, 680 câu & Majority 87.6\%, oracle 92.9\%; weighted vote hơn majority $+0.48$ điểm, khoảng tin cậy $[-0.44, +1.47]$. \\
+Detector bước bị can thiệp & Probe tuyến tính trên hidden state, chọn lớp trên tập validation; Qwen3-8B, 598 chuỗi GSM-Plus & AUROC 0.937 ở lớp 36; surprisal không nhãn 1.000; bề mặt 0.638 \\
+Detector lỗi tự nhiên & cùng probe, 12 lỗi tính thật & 0.865, khoảng tin cậy rộng khoảng $\pm 0.15$, không tách khỏi surprisal 0.829 \\
+Bỏ phiếu theo probe & $N = 4$ mẫu, 402 câu, Qwen3-8B & $+0.7\ [-0.2, +2.0]$ so với majority \\
+Bỏ phiếu theo log-prob & $N = 16$, 680 câu, 10880 chuỗi, Qwen2.5-14B & $+0.48\ [-0.44, +1.47]$; oracle hơn majority 5.3 \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
-\vspace{3pt}
-Đại lượng quyết định là AUROC trong cùng câu hỏi, $\Pr[s(c^+) > s(c^-)]$ với $c^+, c^-$ là chuỗi đúng và sai của cùng một câu hỏi; ở 14B nó chỉ đạt $0.604\ [0.569, 0.640]$.
-\chot{Cải thiện thực sự cần một nguồn kiểm chứng nằm ngoài mô hình, có độ chính xác cao. Với câu hỏi nhân quả, nguồn đó có sẵn: lý thuyết định danh nhân quả.}
+\vspace{4pt}
+Không thiết lập nào cho cải thiện có ý nghĩa thống kê so với majority vote, dù khoảng cách tới oracle là 5 đến 5.3 điểm.
+\end{frame}
+
+\begin{frame}{Hai hiệu ứng gây nhiễu trong đánh giá tín hiệu nội tại}
+\small
+\textbf{On-policy so với off-policy.} Hai kết quả phương pháp luận rút ra từ bảng trước. Surprisal đạt AUROC 1.000 vì tiền tố intact là chuỗi greedy của mô hình còn mọi tiền tố bị sửa chứa một số mô hình không tự viết; benchmark dựng bằng can thiệp vì vậy đo on-policy so với off-policy. 
+
+\vspace{6pt}
+\textbf{Độ khó câu hỏi.} AUROC gộp của probe là 0.695 nhưng trong cùng câu hỏi chỉ còn
+\[
+\mathrm{AUROC}_{\text{within}} = \Pr\big[s(c^+) > s(c^-) \,\big|\, c^+, c^- \text{ cùng câu hỏi}\big] = 0.503\ [0.398, 0.608],
+\]
+tức probe mã hóa độ khó câu hỏi. Ở 14B, log-prob có $\mathrm{AUROC}_{\text{within}} = 0.604\ [0.569, 0.640]$, có tín hiệu nhưng không đủ đổi đa số.
+\vspace{4pt}
+Hệ quả là một detector chỉ có giá trị khi được đánh giá trên lỗi do chính mô hình tạo ra và bằng AUROC trong cùng câu hỏi; cả hai điều kiện này loại bỏ phần lớn tín hiệu quan sát được ở 8B.
+\chot{Cải thiện cần một nguồn kiểm chứng nằm ngoài mô hình. Với câu hỏi nhân quả, nguồn đó là lý thuyết định danh.}
 \end{frame}
 
 %% ============================================================================
-\section{Phương pháp 2: engine nhân quả ngoài mô hình}
+\section{Engine định danh nhân quả}
 
-\begin{frame}{Bài toán: câu hỏi nhân quả mà thường thức không trả lời được}
+\begin{frame}{Bài toán suy luận nhân quả trên CLadder}
 \small
 \begin{columns}[T]
-\begin{column}{0.56\textwidth}
-\textit{Trong một thế giới giả định chỉ có các quan hệ sau. Giới tính tác động trực tiếp lên việc có anh trai và lên khả năng hồi phục. Có anh trai tác động trực tiếp lên khả năng hồi phục. Với bệnh nhân nữ không có anh trai, xác suất hồi phục là 6\%; nữ có anh trai 20\%; nam không có anh trai 71\%; nam có anh trai 88\%. Tỷ lệ nam là 60\%. \textbf{Có anh trai có làm giảm khả năng hồi phục không.}}
+\begin{column}{0.57\textwidth}
+{\footnotesize\textit{Trong một thế giới giả định chỉ có các quan hệ sau. Giới tính tác động trực tiếp lên việc có anh trai và lên khả năng hồi phục. Có anh trai tác động trực tiếp lên khả năng hồi phục. Với bệnh nhân nữ không có anh trai, xác suất hồi phục là 6\%; nữ có anh trai 20\%; nam không có anh trai 71\%; nam có anh trai 88\%. Tỷ lệ nam là 60\%. \textbf{Có anh trai có làm giảm khả năng hồi phục không.}}}
 
 \vspace{6pt}
-Đây là câu hỏi bậc can thiệp của CLadder, bộ dữ liệu sinh từ mô hình nhân quả cấu trúc với mười loại đồ thị và mười loại truy vấn. Ở tập anticommonsense, tên biến trái thường thức nên mô hình phải tính trên các xác suất. Đáp án đúng là \textbf{no}.
+CLadder v1.5 sinh câu hỏi từ mô hình nhân quả cấu trúc nhị phân với mười loại đồ thị và mười loại truy vấn trải ba bậc. Ở tập anticommonsense tên biến trái thường thức, nên đáp án chỉ suy ra được bằng tính toán. Đáp án của câu trên là \textbf{no}.
 \end{column}
-\begin{column}{0.41\textwidth}
+\begin{column}{0.40\textwidth}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
 \node[node] (v) {$V_1$};
-\node[node, below left=1.1cm and 0.8cm of v] (x) {$X$};
-\node[node, below right=1.1cm and 0.8cm of v] (y) {$Y$};
+\node[node, below left=1.0cm and 0.8cm of v] (x) {$X$};
+\node[node, below right=1.0cm and 0.8cm of v] (y) {$Y$};
 \draw[arr] (v) -- (x); \draw[arr] (v) -- (y); \draw[arr] (x) -- (y);
 \node[below=0.1cm of x, font=\tiny, text=mid] {có anh trai};
 \node[below=0.1cm of y, font=\tiny, text=mid] {hồi phục};
 \node[above=0.05cm of v, font=\tiny, text=mid] {giới tính};
 \end{tikzpicture}
 \end{center}
-\vspace{4pt}
-{\scriptsize $V_1$ là biến gây nhiễu: nó tác động lên cả $X$ và $Y$, nên so sánh trực tiếp người có và không có anh trai sẽ trộn lẫn hiệu ứng của giới tính. Câu hỏi đòi hỏi tách hiệu ứng của $X$ bằng điều chỉnh theo $V_1$.}
+{\scriptsize $V_1$ gây nhiễu cho quan hệ $X \to Y$; trả lời đúng đòi hỏi nhận ra $\{V_1\}$ là tập điều chỉnh và tính hiệu ứng trung bình có điều chỉnh.}
 \end{column}
 \end{columns}
+\vspace{6pt}
+{\footnotesize Tập đánh giá 1319 câu gồm marginal 222, backadj 215, correlation 189, ate 177, det-counterfactual 140, ett 124, nie 101, nde 65, exp\_away 43 và collider\_bias 43; theo bậc nhân quả, bậc 1 có 454 câu, bậc 2 có 435 và bậc 3 có 430.}
 \end{frame}
 
-\begin{frame}{Ý tưởng: tách hiểu câu hỏi khỏi tính toán nhân quả}
+\begin{frame}{Kiến trúc hệ thống}
 \small
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize, node distance=0.35cm]
-\node[box, text width=2.1cm, minimum height=1.5cm, fill=soft] (q) {Câu hỏi\\ ngôn ngữ tự nhiên};
-\node[box, text width=2.3cm, minimum height=1.5cm, right=of q, fill=sky] (r) {\textbf{1. Truy hồi}\\ 4 lời giải mẫu có khung câu hỏi gần nhất};
-\node[box, text width=2.3cm, minimum height=1.5cm, right=of r, fill=sky] (t) {\textbf{2. Dịch}\\ LLM viết $K$ bản JSON: đồ thị, loại truy vấn, xác suất, chiều};
-\node[box, text width=2.3cm, minimum height=1.5cm, right=of t, fill=mint] (e) {\textbf{3. Engine}\\ định danh bằng do-calculus và tính đại lượng};
-\node[box, text width=2.0cm, minimum height=1.5cm, right=of e, fill=sand] (v) {\textbf{4. Bỏ phiếu}\\ trên các bản engine chấp nhận};
+\node[box, text width=2.1cm, minimum height=1.6cm, fill=soft] (q) {Câu hỏi $q$\\ ngôn ngữ tự nhiên};
+\node[box, text width=2.3cm, minimum height=1.6cm, right=of q, fill=sky] (r) {\textbf{Truy hồi}\\ $\mathcal{D}(q)$: 4 lời giải mẫu theo khung câu hỏi};
+\node[box, text width=2.3cm, minimum height=1.6cm, right=of r, fill=sky] (t) {\textbf{Dịch}\\ LLM sinh $K$ bản $J_i$ theo lược đồ JSON};
+\node[box, text width=2.3cm, minimum height=1.6cm, right=of t, fill=mint] (e) {\textbf{Engine}\\ định danh $\tau(J_i)$ và quyết định $\hat y_i$};
+\node[box, text width=2.0cm, minimum height=1.6cm, right=of e, fill=sand] (v) {\textbf{Tổng hợp}\\ đa số trên các bản được chấp nhận};
 \draw[arr] (q) -- (r); \draw[arr] (r) -- (t); \draw[arr] (t) -- (e); \draw[arr] (e) -- (v);
-\node[below=0.2cm of t, font=\tiny, text=mid, text width=3cm, align=center] {phần mô hình ngôn ngữ làm};
-\node[below=0.2cm of e, font=\tiny, text=mid, text width=3cm, align=center] {phần tri thức nhân quả làm};
+\draw[arr, dashed] (v.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\tiny, text=mid]{không bản nào được chấp nhận: dùng CoT của cùng mô hình} (q.south);
 \end{tikzpicture}
 \end{center}
-\vspace{4pt}
-Mô hình ngôn ngữ giỏi đọc hiểu nhưng kém ở việc chọn công thức định danh và thực hiện phép tính nhiều bước một cách đáng tin; phần chẩn đoán cho thấy nó cũng không tự kiểm tra các bước của mình. Một engine nhân quả thì ngược lại: chính xác tuyệt đối khi đầu vào đúng, nhưng không đọc được ngôn ngữ tự nhiên. Phương pháp giao cho mỗi bên phần việc nó làm tốt và nối chúng bằng một biểu diễn hình thức trung gian.
+\vspace{6pt}
+Hệ thống tách bài toán thành hai phần có bản chất khác nhau. Phần hiểu ngôn ngữ, gồm nhận dạng biến, cạnh, xác suất, loại truy vấn và chiều của câu hỏi, do mô hình ngôn ngữ đảm nhận. Phần định danh và tính toán do engine đảm nhận, chính xác tuyệt đối khi đầu vào đúng. Hai phần nối với nhau bằng một lược đồ hình thức cố định, nên mọi lỗi đều quy được về một trong hai phía và đo được riêng.
 
 \vspace{4pt}
-Engine không chứa mã riêng cho câu chuyện hay đồ thị nào: nó nhận một đồ thị bất kỳ, một loại truy vấn và một tập xác suất, rồi trả lời bằng các quy tắc định danh tổng quát.
+Engine không chứa quy tắc gắn với một câu chuyện, một miền hay một đồ thị cụ thể. Mô hình ngôn ngữ không được huấn luyện thêm; tri thức nhân quả được cung cấp hoàn toàn qua engine.
 \end{frame}
 
-\begin{frame}{Bước 1: truy hồi lời giải mẫu theo khung câu hỏi}
-\small
-Câu hỏi được rút về một khung bằng cách lấy câu cuối và thay mọi từ nội dung xuất hiện trong phần câu chuyện bằng ký hiệu $V$. Với ví dụ trên:
-\begin{center}
-\colorbox{soft}{\code{Will V a V decrease the chance of V ?}}
-\end{center}
-Khung giữ lại cấu trúc của câu hỏi, tức loại truy vấn và chiều so sánh, và bỏ đi tên biến. Mỗi lời giải mẫu $m$ trong kho được biểu diễn bằng vector TF-IDF trên n-gram độ dài 1 đến 3 của khung, và ta chọn bốn lời giải có độ tương đồng cosine lớn nhất:
-\[
-\mathrm{sim}(q, m) = \frac{\phi(q)^\top \phi(m)}{\lVert \phi(q) \rVert\, \lVert \phi(m) \rVert}, \qquad \mathcal{D}(q) = \operatorname*{top-4}_{m \in \mathcal{M}} \mathrm{sim}(q, m).
-\]
-Kho $\mathcal{M}$ chỉ gồm câu của các câu chuyện khác, kèm lời giải hình thức đúng. Lời giải mẫu gần nhất cùng loại truy vấn ở 95.5\% trường hợp nhưng chỉ cùng đồ thị ở khoảng 20\%, nên mô hình vẫn phải tự đọc đồ thị và xác suất.
-\end{frame}
-
-\begin{frame}{Bước 2: dịch câu hỏi sang biểu diễn hình thức}
+\begin{frame}{Truy hồi lời giải mẫu và lược đồ biểu diễn}
 \small
 \begin{columns}[T]
-\begin{column}{0.52\textwidth}
-Với bốn lời giải mẫu làm ví dụ, mô hình viết một bản dịch $J$ gồm:
+\begin{column}{0.5\textwidth}
+\textbf{Khung câu hỏi.} Lấy câu cuối của đề, thay mọi từ nội dung xuất hiện trong phần câu chuyện bằng $V$:
+\begin{center}
+\colorbox{soft}{\code{\footnotesize Will V a V decrease the chance of V ?}}
+\end{center}
+Mỗi lời giải mẫu $m$ được biểu diễn bằng vector TF-IDF $\phi(m)$ trên n-gram độ dài 1 đến 3 của khung:
+\[
+\mathcal{D}(q) = \operatorname*{top-4}_{m \in \mathcal{M}} \frac{\phi(q)^{\top}\phi(m)}{\lVert\phi(q)\rVert\,\lVert\phi(m)\rVert}.
+\]
+Kho $\mathcal{M}$ chỉ chứa câu của các câu chuyện khác. Lời giải mẫu gần nhất cùng loại truy vấn ở 95.5\% câu, cùng đồ thị ở khoảng 20\%.
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Lược đồ $J$} mà mô hình phải sinh:
 \vspace{2pt}
 
-\begin{tabularx}{\linewidth}{@{}P{1.9cm} Y@{}}
-\toprule
-Trường & Ý nghĩa \\
-\midrule
-variables & biến và tên trong câu chuyện \\
-edges & các tác động trực tiếp \\
-query & một trong mười loại truy vấn \\
-treatment, outcome & $X$ và $Y$ \\
-probabilities & mọi xác suất đã nêu \\
-yes\_if & chiều: yes ứng với đại lượng lớn hơn hay nhỏ hơn ngưỡng \\
-\bottomrule
-\end{tabularx}
-\end{column}
-\begin{column}{0.45\textwidth}
 \colorbox{soft}{\parbox{\linewidth}{\ttfamily\tiny
-\{"edges": [["V1","X"], ["V1","Y"], ["X","Y"]],\\
-\ "query": "ate", "treatment": "X", "outcome": "Y",\\
+\{"variables": \{"V1":"gender","X":"brother","Y":"recovery"\},\\
+\ "edges": [["V1","X"], ["V1","Y"], ["X","Y"]],\\
+\ "unobserved": [], "query": "ate",\\
+\ "treatment": "X", "outcome": "Y",\\
 \ "probabilities": [\\
-\ \ \{"event":\{"Y":1\}, "given":\{"X":0,"V1":0\}, "p":0.06\},\\
-\ \ \{"event":\{"Y":1\}, "given":\{"X":1,"V1":0\}, "p":0.20\},\\
-\ \ \{"event":\{"Y":1\}, "given":\{"X":0,"V1":1\}, "p":0.71\},\\
-\ \ \{"event":\{"Y":1\}, "given":\{"X":1,"V1":1\}, "p":0.88\},\\
-\ \ \{"event":\{"V1":1\}, "given":\{\}, "p":0.60\}],\\
+\ \ \{"event":\{"Y":1\},"given":\{"X":0,"V1":0\},"p":0.06\},\\
+\ \ \{"event":\{"Y":1\},"given":\{"X":1,"V1":0\},"p":0.20\},\\
+\ \ \{"event":\{"Y":1\},"given":\{"X":0,"V1":1\},"p":0.71\},\\
+\ \ \{"event":\{"Y":1\},"given":\{"X":1,"V1":1\},"p":0.88\},\\
+\ \ \{"event":\{"V1":1\},"given":\{\},"p":0.60\}],\\
 \ "yes\_if": "less"\}}}
+
+\vspace{3pt}
+{\scriptsize Loại backadj thêm hai tập điều chỉnh; det-counterfactual thêm phương trình logic, bằng chứng và giá trị can thiệp.}
 \end{column}
 \end{columns}
-\vspace{6pt}
-Câu hỏi hỏi về việc giảm, nên yes ứng với đại lượng nhỏ hơn 0 và bản dịch ghi \code{yes\_if = less}. Bản dịch không chứa đáp án hay công thức; ta lấy mẫu $K = 8$ bản ở nhiệt độ 0.7.
 \end{frame}
 
-\begin{frame}{Bước 3: engine định danh và tính đại lượng nhân quả}
+\begin{frame}{Thuật toán định danh và tính toán của engine}
 \small
 \begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\textbf{Định danh.} Với truy vấn ate, engine tìm một tập $Z$ thỏa tiêu chuẩn backdoor: không chứa hậu duệ của $X$ và chặn mọi đường cửa sau từ $X$ tới $Y$. Kiểm tra bằng d-separation trên đồ thị đã bỏ các cạnh đi ra từ $X$:
-\[
-(X \perp\!\!\!\perp Y \mid Z)_{G_{\underline{X}}} \quad\Longrightarrow\quad Z = \{V_1\} \text{ hợp lệ}.
-\]
-Nếu không có, engine dùng do-calculus qua y0, frontdoor hoặc biến công cụ.
+\begin{column}{0.54\textwidth}
+\thuattoan{Thuật toán 2. Engine$(J)$}{
+\dong{1}{dựng DAG $G$ từ edges; biến ẩn thành cạnh hai chiều}
+\dong{2}{Oracle $\mathcal{O}$ trên bảng xác suất đã nêu}
+\dong{3}{\textbf{case} query \textbf{of}}
+\dong{4}{\ marginal, correlation: $\mathcal{O}(Y)$, $\mathcal{O}(Y\!\mid\!X{=}1) - \mathcal{O}(Y\!\mid\!X{=}0)$}
+\dong{5}{\ ate: \textbf{if} $\neg$ path$(X \to Y)$ \textbf{return} 0}
+\dong{6}{\quad \textbf{for} $Z \subseteq$ non-desc$(X)$ \textbf{if} backdoor$(Z)$:}
+\dong{7}{\quad\quad \textbf{return} $\sum_z \mathcal{O}(z)[\mathcal{O}(y\!\mid\!1,z) - \mathcal{O}(y\!\mid\!0,z)]$}
+\dong{8}{\quad $e \leftarrow \mathrm{ID}(G, X, Y)$ \textbf{if} $e$: \textbf{return} eval$(e, \mathcal{O})$}
+\dong{9}{\quad \textbf{if} instrument $W$: \textbf{return} Wald$(W)$}
+\dong{10}{\ ett: như ate với trọng số $\mathcal{O}(z \mid X{=}1)$}
+\dong{11}{\ nde, nie: công thức trung gian với $Z$ chặn nhiễu}
+\dong{12}{\ backadj: so backdoor$(Z_1)$, backdoor$(Z_2)$}
+\dong{13}{\ det-cf: giải hệ phương trình logic dưới $do$}
+\dong{14}{\ exp\_away, collider\_bias: điều kiện trên hiệu ứng chung}
+\dong{15}{\textbf{return} $\tau$ hoặc từ chối nếu không định danh được}}
 \end{column}
-\begin{column}{0.47\textwidth}
-\textbf{Tính toán.} Công thức điều chỉnh:
-\[
-\mathrm{ATE} = \sum_{v} P(v)\big[P(y \mid X{=}1, v) - P(y \mid X{=}0, v)\big]
-\]
-\[
-= 0.4\,(0.20 - 0.06) + 0.6\,(0.88 - 0.71) = 0.158.
-\]
-\textbf{Quyết định.} Ngưỡng $\theta = 0$ cho truy vấn so sánh và $0.5$ cho truy vấn marginal:
-\[
-\hat y = \text{yes} \iff \big(\tau > \theta\big) = (\text{yes\_if} = \text{greater}).
-\]
-Ở đây $0.158 > 0$ trong khi yes\_if là less, nên $\hat y = $ \textbf{no}, đúng với nhãn.
+\begin{column}{0.43\textwidth}
+\textbf{Oracle xác suất.} Bảng chỉ chứa một số xác suất có điều kiện. $\mathcal{O}(A \mid C)$ được tính đệ quy bằng tra bảng, phần bù, bỏ biến điều kiện độc lập theo d-separation, quy tắc chuỗi, tỷ số của xác suất đồng thời và lấy tổng theo cha của $A$, có giới hạn độ sâu.
+
+\vspace{4pt}
+\textbf{Thuật toán ID} của Shpitser và Pearl, qua thư viện y0, trả về biểu thức của $P(y \mid do(x))$ trên phân phối quan sát; engine đánh giá biểu thức đó bằng $\mathcal{O}$.
+
+\vspace{4pt}
+\textbf{Quyết định.} $\hat y = \text{yes}$ khi và chỉ khi $(\tau > \theta) = (\text{yes\_if} = \text{greater})$, với $\theta = 0.5$ cho marginal và $0$ cho các loại khác.
 \end{column}
 \end{columns}
-
 \end{frame}
 
-\begin{frame}{Engine phủ mọi bậc của thang nhân quả}
-\small
-Cùng một engine trả lời mười loại truy vấn bằng các công cụ định danh tổng quát. Đầu vào luôn là đồ thị, loại truy vấn, cặp tác động và kết quả, và các xác suất đã nêu; không có quy tắc nào gắn với một câu chuyện hay một đồ thị cụ thể.
-\vspace{6pt}
-\begin{tabularx}{\textwidth}{@{}P{3.0cm} Y@{}}
-\toprule
-Loại truy vấn & Công cụ của engine \\
-\midrule
-ate, ett & backdoor, frontdoor, do-calculus, biến công cụ; ett lấy trọng số $P(z \mid X{=}1)$ \\
-nde, nie & công thức trung gian khi có tập chặn nhiễu giữa trung gian và kết quả \\
-backadj & kiểm tra tiêu chuẩn backdoor cho hai tập được đề xuất \\
-det-counterfactual & giải hệ phương trình logic dưới $do(X = x)$ \\
-các loại còn lại & xác suất có điều kiện; collider\_bias bằng 0 khi không có đường $X \to Y$ \\
-\bottomrule
-\end{tabularx}
-\vspace{6pt}
-Khi đồ thị đã dịch không cho phép định danh đại lượng, engine từ chối trả lời thay vì đưa ra một con số không có cơ sở; bản dịch đó bị loại khỏi bỏ phiếu.
-\end{frame}
-
-\begin{frame}{Bước 4: lấy mẫu, chấp nhận và bỏ phiếu}
-\small
-Mỗi bản dịch $J_i$ chỉ được chấp nhận khi vượt qua các kiểm tra không dùng nhãn: JSON hợp lệ, loại truy vấn thuộc mười loại, có chiều yes\_if với truy vấn số, và engine định danh được đại lượng trên đồ thị đã dịch. Đáp án cuối là đa số trên các bản được chấp nhận:
-\[
-\hat y = \operatorname{maj}\big\{\, \hat y_i = \mathrm{Engine}(J_i) \;:\; J_i \text{ được chấp nhận},\ i = 1, \dots, K \,\big\}.
-\]
-Nếu không bản nào được chấp nhận, hệ trả lời bằng chuỗi suy luận thông thường của cùng mô hình, và số token của chuỗi đó được cộng vào chi phí của phương pháp.
-
-\vspace{6pt}
-\begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-\foreach \i/\c/\t in {1/mint/no,2/mint/no,3/sand/{bị loại},4/mint/no,5/mint/yes,6/mint/no,7/sand/{bị loại},8/mint/no}{
-  \node[box, fill=\c, minimum width=1.25cm, minimum height=0.7cm] at (1.45*\i,0) {$J_{\i}$: \t};
-}
-\node[box, fill=sky, minimum width=2.6cm] at (6.5,-1.2) {đa số: \textbf{no} với 5 trên 6 phiếu};
-\end{tikzpicture}
-\end{center}
-Khác với self-consistency, các phiếu đến từ các cách hiểu bài toán khác nhau, còn phép tính trên mỗi cách hiểu là chính xác: lỗi dịch hiếm gặp bị đa số loại bỏ, lỗi tính toán không xảy ra.
-\end{frame}
-
-%% ============================================================================
-\section{Thiết kế đánh giá}
-
-\begin{frame}{Dữ liệu, tách tập và kiểm soát rò rỉ}
+\begin{frame}{Ví dụ tính toán đầy đủ}
 \small
 \begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\textbf{Dữ liệu.} CLadder v1.5, tập anticommonsense lấy từ file đầy đủ, 3129 câu có câu hỏi. Luận văn phát hiện các file test trên Hugging Face bị cắt mất câu hỏi cuối ở toàn bộ 10392 câu, nên không dùng chúng.
+\begin{column}{0.48\textwidth}
+\textbf{Định danh.} Trong $G_{\underline{X}}$, bỏ cạnh $X \to Y$, đường duy nhất từ $X$ tới $Y$ là $X \leftarrow V_1 \to Y$, bị chặn khi điều kiện trên $V_1$:
+\[
+(X \perp\!\!\!\perp Y \mid V_1)_{G_{\underline{X}}} \;\Rightarrow\; Z = \{V_1\}.
+\]
+\textbf{Tính toán.}
+\[
+\begin{aligned}
+\mathrm{ATE} &= \textstyle\sum_{v} P(v)\big[P(y \mid 1, v) - P(y \mid 0, v)\big] \\
+&= 0.4\,(0.20 - 0.06) + 0.6\,(0.88 - 0.71) \\
+&= 0.056 + 0.102 = 0.158.
+\end{aligned}
+\]
+\textbf{Quyết định.} $\tau = 0.158 > 0$, yes\_if $=$ less, nên $\hat y = $ \textbf{no}.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Vì sao mô hình dễ sai.} So sánh trực tiếp hai nhóm cho kết quả khác dấu nếu phân bố giới tính ở hai nhóm lệch nhau, vì nam có tỷ lệ hồi phục cao hơn nhiều. Câu hỏi trái thường thức, nên mô hình không thể dựa vào hiểu biết rằng có anh trai không ảnh hưởng tới hồi phục; nó phải chọn đúng tập điều chỉnh và nhân đúng trọng số.
 
 \vspace{6pt}
-\textbf{Tách theo câu chuyện.} 47 câu chuyện được chia đôi ngẫu nhiên. Tập đánh giá là 1319 câu anticommonsense của 18 câu chuyện thuộc nửa thứ nhất. Kho lời giải mẫu chỉ lấy từ 24 câu chuyện của nửa còn lại, 5444 câu. Không câu chuyện nào xuất hiện ở cả hai phía.
-\end{column}
-\begin{column}{0.47\textwidth}
-\begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-\node[box, fill=sky, text width=2.4cm, minimum height=1.6cm] (a) {\textbf{Nửa A}\\ 23 câu chuyện\\ 1319 câu đánh giá};
-\node[box, fill=sand, text width=2.4cm, minimum height=1.6cm, right=0.4cm of a] (b) {\textbf{Nửa B}\\ 24 câu chuyện\\ 5444 lời giải mẫu};
-\draw[red, dashed] ($(a.north east)!0.5!(b.north west)+(0,0.25)$) -- ($(a.south east)!0.5!(b.south west)+(0,-0.25)$);
-\end{tikzpicture}
-\end{center}
+\textbf{Tổng hợp $K$ bản dịch.}
+\[
+\hat y = \operatorname{maj}\{\mathrm{Engine}(J_i) : J_i \text{ được chấp nhận}\}.
+\]
+Bản dịch được chấp nhận khi JSON hợp lệ, loại truy vấn hợp lệ, có chiều với truy vấn số, và engine định danh được. Bộ lọc không dùng nhãn.
 \end{column}
 \end{columns}
-\vspace{6pt}
-\textbf{Kiểm soát rò rỉ.} Phần mã dựng prompt và gọi engine chỉ nhận ba cột của câu đánh giá: mã câu, nội dung câu hỏi và mã câu chuyện, được kiểm bằng assert. Nhãn, đồ thị đúng và lời giải đúng chỉ được ghép lại ở bước chấm điểm. Chiều yes\_if của lời giải mẫu suy từ nhãn của chính lời giải mẫu, thuộc câu chuyện khác. Mọi tham số như số mẫu $K$ và ngân sách token được chọn trên một tập pilot 150 câu tách riêng.
 \end{frame}
 
-\begin{frame}{Baseline: mỗi baseline tách một nguồn của mức tăng}
-\small
-{\footnotesize\renewcommand{\arraystretch}{0.95}
-\begin{tabularx}{\textwidth}{@{}P{3.4cm} Y P{4.4cm}@{}}
-\toprule
-Hệ & Mô tả & Câu hỏi được trả lời \\
-\midrule
-CoT không thinking & chuỗi suy luận thông thường & mức nền \\
-Thinking & chế độ suy nghĩ dài của Qwen3 & mô hình tự suy nghĩ kỹ có đủ không \\
-Thinking cùng chi phí & thinking cắt đúng ở số token của phương pháp & mức tăng có phải chỉ do tốn nhiều token hơn \\
-Lời giải mẫu dạng văn bản & cùng bốn lời giải mẫu, nhưng là chuỗi suy luận đúng bằng văn bản, không có engine & mức tăng có phải chỉ do ví dụ tốt \\
-Một bản dịch & $K = 1$, dịch greedy & bỏ phiếu trên bản dịch có cần thiết \\
-\textbf{Phương pháp đầy đủ} & $K = 8$ bản dịch, engine, bỏ phiếu & \\
-Đồ thị chưa thấy & như trên nhưng loại mọi lời giải mẫu cùng đồ thị & có tổng quát sang cấu trúc mới \\
-\bottomrule
-\end{tabularx}}
-
-\vspace{6pt}
-\textbf{Tiêu chí thành công, cố định trước khi chạy.} Hơn baseline mạnh nhất trong ba hệ thinking, thinking cùng chi phí và lời giải mẫu dạng văn bản ít nhất 5 điểm, cận dưới khoảng tin cậy trên 0, không tốn nhiều token hơn; lặp lại trên Qwen3-14B. Với 1319 câu, công suất phát hiện mức tăng thật 5 điểm là 0.95.
-\end{frame}
-
-\begin{frame}{Trần của phương pháp: engine trên bản dịch đúng}
+\begin{frame}{Kiểm chứng engine trên biểu diễn đúng}
 \small
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
 {\footnotesize\renewcommand{\arraystretch}{0.9}
-\begin{tabularx}{\linewidth}{@{}Y Q{0.8cm} Q{1.4cm} Q{1.4cm}@{}}
+\begin{tabularx}{\linewidth}{@{}Y Q{0.8cm} Q{1.3cm} Q{1.3cm}@{}}
 \toprule
 Loại truy vấn & $n$ & trả lời (\%) & đúng (\%) \\
 \midrule
@@ -609,34 +628,83 @@ Toàn bộ & 1319 & 93.6 & 92.6 \\
 \end{tabularx}}
 \end{column}
 \begin{column}{0.45\textwidth}
-Đưa lời giải hình thức đúng vào engine cho biết phương pháp đạt tới đâu nếu bước dịch hoàn hảo: engine trả lời 93.6\% số câu, đúng 98.9\% trong số đó, trần 95.8\% khi đoán ngẫu nhiên phần còn lại.
+Đưa biểu diễn đúng của từng câu vào engine cho trần của hệ: engine trả lời 93.6\% số câu, đúng 98.9\% khi trả lời, và đạt 95.8\% khi đoán ngẫu nhiên phần còn lại.
 
 \vspace{6pt}
-Phần không phủ là nde, nie trên đồ thị arrowhead và ett trên confounding, nơi lời giải gốc của bộ dữ liệu dùng công thức không phải phép điều chỉnh hợp lệ; engine từ chối định danh các câu này.
+Phần không phủ là nde và nie trên đồ thị arrowhead và ett trên đồ thị confounding. Ở các câu này lời giải gốc của bộ dữ liệu dùng xác suất không điều kiện trên biến gây nhiễu giữa trung gian và kết quả, không phải phép điều chỉnh hợp lệ; engine từ chối định danh thay vì cho một con số không có cơ sở.
 \end{column}
 \end{columns}
-\chot{Khoảng cách giữa trần 95.8\% và mức 55 đến 60\% của mô hình 8B cho thấy dư địa của phương pháp nằm gần như hoàn toàn ở bước dịch.}
+\chot{Với trần 95.8\% so với mức 55 đến 60\% của mô hình 8B trả lời trực tiếp, dư địa của hệ nằm ở chất lượng bước dịch.}
 \end{frame}
 
-\begin{frame}{Kết quả đánh giá trên Qwen3-8B và Qwen3-14B}
-\small
-Thực nghiệm đánh giá đang chạy trên Kaggle với hai GPU T4: tập pilot 150 câu để cố định ngân sách token, sau đó toàn bộ 1319 câu với bảy hệ ở trang baseline. Bảng kết quả, phân tích theo loại truy vấn và bậc nhân quả, và khoảng tin cậy theo câu và theo cụm câu chuyện sẽ được cập nhật vào trang này khi hoàn tất.
+%% ============================================================================
+\section{Thiết kế đánh giá và kết quả}
 
-\vspace{8pt}
-\begin{tabularx}{\textwidth}{@{}Y Q{2.2cm} Q{2.2cm} Q{2.2cm}@{}}
+\begin{frame}{Dữ liệu, tách tập và kiểm soát rò rỉ}
+\small
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\textbf{Chất lượng dữ liệu.} Các file test của CLadder trên Hugging Face bị cắt mất câu hỏi cuối ở toàn bộ 10392 câu, và mã câu của chúng không trỏ tới cùng câu trong file đầy đủ: trong 3238 mã trùng, chỉ 12.3\% cùng loại truy vấn và 49.4\% cùng nhãn. Đánh giá dùng file đầy đủ, 3129 câu anticommonsense có câu hỏi.
+
+\vspace{6pt}
+\textbf{Tách theo câu chuyện.} 47 câu chuyện được hoán vị với seed 0 và chia đôi. Tập đánh giá gồm 1319 câu của 18 câu chuyện thuộc nửa A; kho lời giải mẫu gồm 5444 câu của 24 câu chuyện thuộc nửa B.
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\node[box, fill=sky, text width=2.2cm, minimum height=1.5cm] (a) {\textbf{Nửa A}\\ 1319 câu đánh giá\\ 18 câu chuyện};
+\node[box, fill=sand, text width=2.2cm, minimum height=1.5cm, right=0.35cm of a] (b) {\textbf{Nửa B}\\ 5444 lời giải mẫu\\ 24 câu chuyện};
+\draw[red, dashed] ($(a.north east)!0.5!(b.north west)+(0,0.25)$) -- ($(a.south east)!0.5!(b.south west)+(0,-0.25)$);
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+\vspace{4pt}
+\textbf{Kiểm soát rò rỉ.} Hàm dựng prompt và engine chỉ nhận ba cột của câu đánh giá là mã câu, đề bài và mã câu chuyện, được kiểm bằng assert trong mã nguồn. Nhãn, đồ thị và lời giải đúng chỉ được ghép lại khi chấm điểm. Chiều yes\_if của lời giải mẫu suy từ nhãn của chính nó. Số mẫu $K$ và ngân sách token được cố định trên một tập pilot 150 câu thuộc hai câu chuyện khác.
+\end{frame}
+
+\begin{frame}{Hệ so sánh và tiêu chí kiểm định}
+\small
+{\footnotesize\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm} Y P{4.3cm}@{}}
 \toprule
-Hệ & Độ đúng & Token mỗi câu & Chênh lệch \\
+Hệ & Mô tả & Nguồn của mức tăng được kiểm \\
+\midrule
+CoT không thinking & chuỗi suy luận thông thường, 1500 token & mức nền \\
+Thinking & chế độ suy nghĩ dài của Qwen3 & mô hình tự suy nghĩ kỹ \\
+Thinking cùng chi phí & thinking cắt ở số token của hệ đề xuất & lượng tính toán \\
+Lời giải mẫu dạng văn bản & cùng bốn lời giải mẫu dưới dạng chuỗi suy luận đúng, không engine & chất lượng ví dụ \\
+Một bản dịch & $K = 1$, greedy & tổng hợp nhiều bản dịch \\
+\textbf{Hệ đề xuất} & $K = 8$ bản dịch, $T = 0.7$, engine, đa số & \\
+Đồ thị chưa thấy & loại mọi lời giải mẫu cùng đồ thị & tổng quát hóa cấu trúc \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{6pt}
+\textbf{Giả thuyết chính.} $\mathrm{acc}(\text{đề xuất}) - \max\{\mathrm{acc}(\text{thinking}), \mathrm{acc}(\text{cùng chi phí}), \mathrm{acc}(\text{mẫu văn bản})\} \ge 5$ điểm, cận dưới paired bootstrap 95\% với 10000 lần lấy mẫu lại trên 0, và số token trung bình không vượt baseline cùng chi phí. Mức tăng được quy cho engine khi hệ đề xuất hơn lời giải mẫu dạng văn bản ít nhất 3 điểm. Với $n = 1319$ và tỷ lệ cặp bất đồng 25\%, nửa độ rộng khoảng tin cậy khoảng 2.7 điểm và công suất phát hiện mức tăng thật 5 điểm là 0.95. Kết quả được lặp lại trên Qwen3-14B.
+\end{frame}
+
+\begin{frame}{Kết quả đánh giá}
+\small
+Thực nghiệm đánh giá trên Qwen3-8B đang chạy, với tập pilot để cố định ngân sách token rồi toàn bộ 1319 câu. Bảng được cập nhật khi hoàn tất, kèm phân tích theo loại truy vấn, theo bậc nhân quả và bootstrap theo cụm câu chuyện.
+
+\vspace{6pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{2.3cm} Q{2.3cm} Q{3.0cm}@{}}
+\toprule
+Hệ & Độ đúng (\%) & Token mỗi câu & Chênh lệch [CI 95\%] \\
 \midrule
 CoT không thinking & & & \\
 Thinking & & & \\
 Thinking cùng chi phí & & & \\
 Lời giải mẫu dạng văn bản & & & \\
 Một bản dịch & & & \\
-Phương pháp đầy đủ & & & \\
+Hệ đề xuất & & & \\
 Đồ thị chưa thấy & & & \\
-Trần: engine trên bản dịch đúng & 95.8 & 0 & \\
+\midrule
+Trần: engine trên biểu diễn đúng & 95.8 & & \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \end{frame}
 
 %% ============================================================================
@@ -644,50 +712,52 @@ Trần: engine trên bản dịch đúng & 95.8 & 0 & \\
 
 \begin{frame}{Hạn chế}
 \small
-Phần chẩn đoán dùng GSM8K là tác vụ ngôn ngữ tự nhiên duy nhất có đáp án ngụ ý chính xác, và chỉ 30 đến 54\% chuỗi đúng của các mô hình 7B đến 14B chuyển được thành chương trình. Mọi tiền tố bị can thiệp chứa một giá trị mà mô hình không tự viết, nên tỷ lệ propagate mô tả hành vi của mô hình dưới các chỉnh sửa như vậy; nó không khẳng định mô hình sẽ hành xử giống hệt với lỗi do chính nó tạo ra. Mô hình 14B chạy ở dạng lượng tử hóa 4-bit.
+Giao thức chẩn đoán dùng GSM8K, tác vụ ngôn ngữ tự nhiên duy nhất có đáp án ngụ ý chính xác, và chỉ 30 đến 54\% chuỗi đúng của các mô hình 7B đến 14B chuyển được thành chương trình. Mọi tiền tố bị can thiệp chứa một giá trị mô hình không tự viết, nên tỷ lệ propagate mô tả hành vi dưới các chỉnh sửa như vậy và không khẳng định mô hình hành xử giống hệt với lỗi do chính nó tạo ra. Mô hình 14B chạy ở dạng NF4, và một số kết quả có một seed.
 
 \vspace{6pt}
-Phần cải thiện dùng CLadder, một bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan với nhau, nên ngoài bootstrap theo câu, luận văn báo bootstrap theo cụm câu chuyện.
+Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện.
 \end{frame}
 
 \begin{frame}{Kết luận và hướng phát triển}
 \small
-Luận văn đề xuất một phép đo can thiệp có đáp án ngụ ý chính xác cho chuỗi suy luận và dùng nó để chỉ ra rằng chuỗi viết ra là chất trung gian nhân quả của đáp án ở các mô hình từ 1.5B tới 14B. Mô hình thực thi trung thực trạng thái đã bị sửa, chỉ tính lại khi được nhắc, và các tín hiệu nội tại của nó không đủ mạnh để tự phát hiện hay tự chọn đáp án đúng. Kết luận này cũng cho thấy phép đo nhị phân phổ biến đánh giá quá cao sự trung gian và benchmark detector dựng bằng can thiệp có thể bị giải tầm thường.
+Luận văn đề xuất một giao thức can thiệp có đáp án ngụ ý chính xác cho chuỗi suy luận và dùng nó để chỉ ra rằng chuỗi viết ra là chất trung gian nhân quả của đáp án ở tám mô hình thuộc ba họ, từ 1.5B tới 14B, với kết quả lặp lại qua hai giao thức và hai seed. Mô hình thực thi trung thực trạng thái đã bị sửa và chỉ tính lại khi được nhắc. Ba kết quả phương pháp luận đi kèm: phép đo nhị phân đánh giá quá cao sự trung gian, benchmark detector dựng bằng can thiệp có thể bị giải tầm thường, và AUROC gộp có thể phản ánh độ khó câu hỏi thay vì tính đúng.
 
 \vspace{6pt}
-Từ chẩn đoán đó, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả: mô hình ngôn ngữ dịch câu hỏi sang một biểu diễn hình thức, một engine do-calculus tổng quát định danh và tính đáp án, và bỏ phiếu trên nhiều bản dịch loại bỏ lỗi dịch hiếm gặp. Thiết kế đánh giá tách câu chuyện, kiểm soát rò rỉ và so với baseline cùng chi phí, nên mức tăng đo được có thể quy cho từng thành phần.
+Vì tín hiệu nội tại không đủ để mô hình tự kiểm chứng, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả. Hệ truy hồi, dịch sang lược đồ hình thức và engine định danh tổng quát đạt trần 95.8\% trên biểu diễn đúng, và được đánh giá với tách câu chuyện, kiểm soát rò rỉ và baseline cùng chi phí, cho phép quy mức tăng cho từng thành phần.
 
 \vspace{6pt}
-Hướng phát triển gồm huấn luyện riêng bước dịch để mô hình nhỏ hơn đạt độ chính xác dịch cao, mở rộng engine sang câu hỏi nhân quả trên dữ liệu bảng thật, và dùng engine như một bộ kiểm chứng trong quá trình huấn luyện tăng cường.
+Hướng phát triển gồm huấn luyện riêng bước dịch bằng QLoRA và so với huấn luyện đầu cuối trên đồ thị chưa thấy, mở rộng engine sang câu hỏi nhân quả trên dữ liệu bảng thật với các thiết kế DiD, RDD và biến công cụ, và dùng engine làm bộ kiểm chứng trong huấn luyện tăng cường.
 \end{frame}
 
 %% ============================================================================
 \appendix
 \section*{Phụ lục}
 
-\begin{frame}{Phụ lục A. Các thực nghiệm nền dẫn tới thiết kế cuối}
+\begin{frame}{Phụ lục A. Các thực nghiệm nền}
 \small
+{\footnotesize
 \begin{tabularx}{\textwidth}{@{}P{3.6cm} Y@{}}
 \toprule
-Thực nghiệm & Kết quả và vai trò trong luận văn \\
+Thực nghiệm & Kết quả \\
 \midrule
-Kiểm chứng phép đo bằng can thiệp có hiệu ứng biết trước & Xóa một bước mù với bước bridge; lấy mẫu lại với baseline cố định lệch đúng bằng $1 - b(j)$. Dẫn tới yêu cầu đáp án ngụ ý chính xác. \\
-Chép kết quả sai ghi sẵn & Mô hình chép số sai ở 99.5\%, 85.5\%, 66\% số câu tự giải được ở 1.5B, 7B, 14B; một câu nhắc tính lại hạ mạnh tỷ lệ này. Dẫn tới phép thử propagate và repair. \\
-Giải mã tương phản trên đồ thị suy luận & Không khác CoT, $|\Delta| \le 1.7$ điểm. Can thiệp ở bước giải mã cuối không sửa được lỗi suy luận. \\
-Bảng luật hợp thành trên CLUTRR & Hơn self-consistency 21 đến 37 điểm khi bảng luật làm phép hợp thành. Tiền thân của ý tưởng engine ngoài mô hình. \\
-Điểm quan trọng của bước để cắt chuỗi & Không dự đoán giá trị huấn luyện của bước; mức mất độ đúng theo số bước bị gộp, $r = -0.86$. \\
-Dạy abstain trong hỏi đáp có tài liệu & Có tác dụng ở 3B và 4B, không lặp lại ở 7B và 8B. \\
+Kiểm chứng phép đo trên CLUTRR và MuSiQue, 0.5B đến 7B & Xóa một bước có $\Delta$ từ $-3.9$ đến $6.5$ điểm trên bước bridge; xóa bước và hậu duệ 41 đến 67 điểm; placebo và token che không quá 7.3 điểm. \\
+Lấy mẫu lại với baseline cố định & Bước không liên quan nhận điểm ngang bước cần thiết, 76.3 so với 75.7 ở 1.5B; baseline theo vị trí đưa về $-0.3$. \\
+Phân tích trung gian của distractor, Qwen2.5-3B, 500 câu MuSiQue & TIE $-5.0$ điểm, NDE $-0.6$ với CoT: distractor gây hại qua chuỗi. \\
+Giải mã tương phản trên đồ thị suy luận & Bằng CoT, $|\Delta| \le 1.7$ điểm, $p \ge 0.6$. \\
+Bảng luật hợp thành trên CLUTRR & Hơn self-consistency 10 mẫu 21 đến 37 điểm; ablation đổi bên hợp thành $+13.3$, $+25.9$, $+35.4$ ở 1.5B, 3B, 7B. \\
+Điểm quan trọng của bước để cắt chuỗi, GSM8K & AUROC leave-one-out 0.66 đến 0.81; mức mất sau fine-tuning theo số bước bị gộp, $r = -0.86$ trên 59 cách cắt. \\
+Dạy abstain trong hỏi đáp có tài liệu & Tăng abstain từ 0 lên 60 đến 71\% ở 3B và 4B; không lặp lại ở 7B và 8B. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \end{frame}
 
 \begin{frame}{Phụ lục B. Quy trình thống kê}
 \small
-Mọi giả thuyết, chỉ số và ngưỡng chấp nhận được ghi trước khi chạy trên GPU, và kết quả âm được báo cáo cùng mức với kết quả dương. So sánh hai hệ trên cùng tập câu dùng paired bootstrap với 10000 lần lấy mẫu lại:
+So sánh hai hệ $A$, $B$ trên cùng $n$ câu dùng paired bootstrap:
 \[
 \hat\delta = \frac1n \sum_{t=1}^n \big(\ind[\hat y^{A}_t = y_t] - \ind[\hat y^{B}_t = y_t]\big), \qquad \mathrm{CI}_{95} = \big[q_{0.025}(\hat\delta^{*}),\ q_{0.975}(\hat\delta^{*})\big],
 \]
-trong đó $\hat\delta^{*}$ tính trên các mẫu lấy lại có hoàn lại từ $n$ câu. Khi các câu tương quan theo câu chuyện, bootstrap theo cụm lấy lại cả câu chuyện thay vì từng câu. AUROC trong cùng câu hỏi chỉ so cặp chuỗi đúng và sai của cùng một câu hỏi, nên loại bỏ ảnh hưởng của độ khó câu hỏi. Công suất được tính trước từ tỷ lệ cặp bất đồng dự kiến giữa hai hệ.
+với $\hat\delta^{*}$ tính trên các mẫu lấy lại có hoàn lại. Khi đơn vị quan sát tương quan theo nhóm, như các can thiệp của cùng một câu hỏi hay các câu của cùng một câu chuyện, bootstrap lấy lại cả nhóm. AUROC trong cùng câu hỏi chỉ so các cặp chuỗi đúng và sai của cùng một câu hỏi. Công suất được tính trước từ tỷ lệ cặp bất đồng dự kiến; khi nhiều giả thuyết phụ được kiểm cùng lúc, giá trị $p$ được hiệu chỉnh theo Holm.
 \end{frame}
 
 \end{document}
