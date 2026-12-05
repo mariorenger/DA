@@ -1003,6 +1003,36 @@ NOTEBOOKS = {
                     "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
                     "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
 }""",
+    # round 58 replication (REVIEW.md, H-B6): dpo arm with training seed 1
+    "R58_dpo_s1": """{
+    "train": {"0": [("q3-8b_dpo_s1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "train", "--arm", "dpo", "--seed", "1",
+                     "--train_glob", "/kaggle/input/**/selftrain_q3-8b_data*/train_chains.jsonl", "--max_hours", "3.0"))],
+              "1": [("q3-8b_dpo_s1_chk", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "--tag", "base_recheck",
+                     "--shard", "0", "--n_shards", "2", "--per_type", "500", "--eval_limit", "96", "--bs", "8"))]},
+    "eval": {"0": [("q3-8b_dpo_s1_e0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo_s1",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo_s1/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "0", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))],
+             "1": [("q3-8b_dpo_s1_e1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo_s1",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo_s1/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
+}""",
+    # round 58 replication (REVIEW.md, H-B6): dpo arm with training seed 2
+    "R58_dpo_s2": """{
+    "train": {"0": [("q3-8b_dpo_s2", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "train", "--arm", "dpo", "--seed", "2",
+                     "--train_glob", "/kaggle/input/**/selftrain_q3-8b_data*/train_chains.jsonl", "--max_hours", "3.0"))],
+              "1": [("q3-8b_dpo_s2_chk", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "--tag", "base_recheck",
+                     "--shard", "0", "--n_shards", "2", "--per_type", "500", "--eval_limit", "96", "--bs", "8"))]},
+    "eval": {"0": [("q3-8b_dpo_s2_e0", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo_s2",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo_s2/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "0", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))],
+             "1": [("q3-8b_dpo_s2_e1", "Qwen/Qwen3-8B", "selftrain", ("--load_in_4bit", "--stages", "eval", "prop", "--tag", "dpo_s2",
+                    "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo_s2/adapter",
+                    "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
+                    "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
+}""",
     # round 61 (REVIEW.md; docs/survey/phase2/EVAL_1.md section 5): retrieval + translation + causal engine, CLadder with the question
     # round 61 report shards (REVIEW.md pilot verdict and amendment): K=4, think 12288, cap 1000, max_len 14336 are the cladder4 defaults
     "R61_s0": """{
