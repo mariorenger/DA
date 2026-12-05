@@ -11,6 +11,7 @@ Quy tắc chung cho mọi trục: mô hình chỉ từ 8B trở lên; đăng ký
 
 ## Trục 2. Khám phá cấu trúc nhân quả
 - **Corr2Cause** (chưa kiểm số liệu và định dạng): từ các phát biểu tương quan suy ra có quan hệ nhân quả hay không. Engine tương ứng là bộ suy diễn cấu trúc (d-separation, thuật toán kiểu PC trên tập phát biểu độc lập có điều kiện). Phần việc: viết bộ suy diễn này, đo trần trên CPU trước khi dùng GPU.
+- **Kiểm tra CPU ngày 05/12 (HF `causalnlp/corr2cause`, tập test 1162 câu, nhãn hợp lệ chỉ 15.5%, 2 đến 6 biến):** mọi câu chỉ có ba kiểu phát biểu ("A correlates with B", "A is independent of B", "A and B are independent given C") và sáu mẫu giả thuyết (parent, child, non-parent ancestor, non-child descendant, has_collider, has_confounder). Một bộ phân tích cú pháp bằng biểu thức chính quy cộng suy diễn lớp tương đương Markov sẽ giải gần như hoàn toàn mà không cần mô hình ngôn ngữ, nên mức tăng trên tập gốc là hệ quả của ngôn ngữ khuôn mẫu, đúng loại cải thiện quá dễ mà người dùng đã cảnh báo. Kết luận: **hạ ưu tiên**; chỉ đáng chạy trên các tập nhiễu loạn có sẵn (`perturbation_by_paraphrasing_*`, `perturbation_by_refactorization_*`), nơi bước dịch không còn tầm thường. Việc cần làm trước khi quyết định: đọc tập paraphrase, đo bằng CPU xem biểu thức chính quy còn parse được bao nhiêu phần; chỉ khi dưới 80% thì bước dịch bằng mô hình mới có nội dung nghiên cứu.
 - **Cặp nhân quả Tübingen** đã bị loại ở khảo sát D (108 cặp, tác vụ khám phá), chỉ giữ làm phụ lục nếu cần.
 
 ## Trục 3. Câu hỏi nhân quả trên dữ liệu thật
