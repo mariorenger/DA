@@ -1914,3 +1914,14 @@ Own chains of Qwen3-8B NF4 on GSM8K-train (800 questions per shard, 2296 chains 
 
 ### Round 59 status at the stop time
 The two 14B kernels (`ngpnguyen/hgcd-r59-c-q14-a`, `hgcd-r59-c-q14-b-test`) were still running at 2026-12-02 01:24 UTC; no result was collected, so H-C1 to H-C5 are undecided. The monitor was switched off at the stop time; the kernels continue and their outputs can be collected with the commands of `docs/prereg/R59_C.md` section 6.
+
+### Round 59 verdicts, Qwen2.5-14B-Instruct NF4 (`results/vote2/q25-14b/`; 680 GSM-Plus questions, 16 chains each, 10880 chains; four shards, 350 to 418 minutes per process; collected 2026-12-05)
+Per-chain accuracy 83.5%. Majority at N = 4, 8, 16: 86.2, 87.2, 87.6%; oracle 90.5, 92.1, 92.9%; mixed questions 15.9, 22.3, 27.9%. Scoring cost 0.126 of generation (below the registered 0.25).
+- **H-C1 fails.** Weighted vote by mean token log-probability at N = 16: 88.1%, +0.48 [−0.44, +1.47] over majority (p = 0.34), registered at least +1.0 with the lower bound above 0.
+- **H-C3 fails.** Weighted vote at N = 8 (87.2%) is 0.4 below majority at N = 16 (87.6%).
+- **H-C4 fails for every score after Holm.** Largest: P(True) +0.92 [0.00, +1.91], p 0.055, Holm 0.27; tail log-probability +0.62, tail confidence +0.62, lowest group +0.48, minimum +0.18. Best-of-N is below majority for every score (−1.4 to −3.4 at N = 16); top-half filtering is within ±0.8.
+- **H-C5 holds.** Within-question AUROC of mean log-probability on the 190 mixed questions at N = 16: 0.604 [0.569, 0.640]; the other scores 0.557 to 0.660 (P(True) 0.660 [0.622, 0.700]).
+- Reading as registered: the label-free signal exists inside a question (H-C5) but does not turn into a one-point gain at this size (H-C1 fails). With an oracle headroom of 5.3 points and 28% mixed questions, an AUROC near 0.6 cannot move the vote. Direction C (label-free selection) is closed at 14B with a powered negative result; the 8B arm (H-C2) is not run, by the rule of section 5 of `docs/prereg/R59_C.md`.
+
+## Phase 2 (2026-12-05): goals restated by the user
+Recorded in `docs/goals_phase2.md`: models above 7B only; causal LLM; a practical, measurable improvement (auxiliary knowledge, or causal questions over tables); priority to runs that improve a model over runs that only confirm a phenomenon. Three survey agents (A causal QA with tools, B auxiliary knowledge, C intervention-based gains) write to `docs/survey/phase2/`; an evaluation agent checks fit before any new GPU run. Round 58 arm kernels (`m81extend/hgcd-r58-rft`, `hgcd-r58-dpo`) launched on 2026-12-05 with the data kernels as inputs, as pre-registered.

@@ -1,0 +1,22 @@
+# Mục tiêu giai đoạn 2 (ghi ngày 05/12/2026 theo yêu cầu của người dùng)
+
+## 1. Mục tiêu bắt buộc
+1. **Mô hình lớn hơn 7B.** Mọi thí nghiệm mới và mọi kết luận chỉ dùng mô hình 8B, 14B, 32B (Qwen3-8B, Qwen3-14B, Qwen2.5-14B-Instruct, Qwen2.5-32B ở NF4 nếu vừa bộ nhớ). Không dùng 0.5B đến 7B.
+2. **Causal LLM.** Đề tài nằm trong suy luận nhân quả với mô hình ngôn ngữ: hoặc mô hình trả lời câu hỏi nhân quả (CLadder, Corr2Cause, các câu hỏi can thiệp và phản thực), hoặc mô hình dùng tri thức nhân quả (đồ thị, bảng, engine do-calculus) để trả lời tốt hơn, hoặc phân tích can thiệp trên chuỗi suy luận làm nền cho phương pháp.
+3. **Ứng dụng thực tế, có mức cải thiện đo được.** Kết quả cuối là một phương pháp làm mô hình tốt hơn trên một tác vụ thật, đo bằng độ đúng với khoảng tin cậy, so với baseline mạnh cùng chi phí. Hai dạng được ưu tiên: (a) cải thiện mô hình bằng tri thức phụ (RAG, đồ thị tri thức, bảng luật, engine ngoài); (b) suy luận nhân quả trên dữ liệu bảng (causal tabular: mô hình đọc bảng số liệu và trả lời câu hỏi nhân quả, có engine thống kê hỗ trợ).
+4. **Ưu tiên chạy thứ mang lại cải thiện.** Không chạy thêm thí nghiệm chỉ để chứng minh một hiện tượng đã có. Phần chẩn đoán (round 1 đến 60a) đã đủ làm nền.
+
+## 2. Tài nguyên
+Kaggle 2×T4 (16 GB mỗi GPU), phiên tối đa 12 giờ, quota 30 giờ GPU mỗi tuần mỗi tài khoản. Bốn tài khoản; ưu tiên m81extend và mario123475, sau đó nguyenpn và ngpnguyen. Token chỉ truyền qua biến môi trường trên dòng lệnh, không ghi vào file.
+
+## 3. Quy trình
+1. Khảo sát paper A* (ba agent song song), đề xuất phương án cải tiến có số liệu nền.
+2. Một agent đánh giá tính phù hợp với mục 1 trước khi chạy.
+3. Đăng ký giả thuyết và ngưỡng trong REVIEW.md trước khi chạy GPU.
+4. Chạy, ghi verdict, lặp lại cho tới khi agent đánh giá kết luận mục tiêu đã đạt.
+5. Viết lại bộ slide luận văn: từ đầu tới cuối, công thức, minh họa can thiệp, số liệu; văn phong nghiên cứu, không dùng ngoặc đơn chú thích và gạch đầu dòng kiểu văn bản máy sinh.
+
+## 4. Kết quả nền đã có (tóm tắt, chi tiết trong REVIEW.md)
+- Chuỗi suy luận là chất trung gian nhân quả của đáp án: propagate 75.4% (Qwen3-8B), 67 đến 69% (Qwen2.5-14B, ba lần chạy); một câu nhắc tính lại chuyển propagate thành repair (85.6% ở 8B, 88 đến 96% ở 14B).
+- Các hướng cải thiện đã thử ở mô hình ≥ 8B và không đạt: detector hidden state (R52), bỏ phiếu có trọng số theo probe (R53) và theo log-prob ở N = 16 (R59: +0.48 [−0.44, +1.47] so với majority 87.6% ở 14B), LLM dịch câu hỏi CLadder cho engine nhân quả (R54 đến R56: loại truy vấn chỉ đúng 28.7 đến 30%, engine hơn plain +0.3 đến +2.0 điểm, khoảng chứa 0; nếu loại truy vấn và chiều đúng thì engine đúng 97.8%).
+- Đang chạy: R58, tự huấn luyện Qwen3-8B (rft, dpo) trên chuỗi của chính nó.

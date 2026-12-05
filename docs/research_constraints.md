@@ -10,3 +10,4 @@ type: feedback
 Why: user wants a practical result reportable at the scale real users run.
 5. Kaggle accounts available (tokens only in conversation, never written): mario123475, m81extend, ngpnguyen, nguyenpn; 2 GPU sessions each. On 2026-12-01 the user allowed running freely and 4 parallel research agents (agents never receive tokens; the main session pushes).
 6. Kaggle has a weekly GPU quota of 30 h per account: mario123475 reached it on 2026-12-01 (push refused). Plan kernel hours per account; check the push error before assuming a slot is free.
+7. 2026-12-05: phase-2 goals in docs/goals_phase2.md. Account priority: m81extend and mario123475 first, then nguyenpn and ngpnguyen.
