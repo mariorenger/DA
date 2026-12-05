@@ -18,6 +18,11 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 4. Nghiên cứu liên tục, tự chủ, không hỏi lại người dùng, cho tới khi một agent đánh giá kết luận mục tiêu đã đạt. Hết quota hoặc hết token thì dừng, ghi trạng thái, và chạy tiếp khi người dùng đưa token mới.
 5. Khi đạt mục tiêu, viết lại bộ slide luận văn (mục 4).
 
+## 3b. Nhịp làm việc (người dùng yêu cầu 05/12/2026)
+- Làm gối nhau, không ngồi chờ kernel: trong lúc GPU chạy, làm việc CPU có ích (kiểm tra code, mở rộng engine, phân tích, chuẩn bị notebook kế tiếp, viết slide).
+- Ghi mọi kết quả, kể cả kiểm tra CPU và kết quả âm, vào `docs/worklog.md` (ngày giờ, việc, số liệu, file).
+- Khảo sát: bình thường tối đa 3 agent song song; khi giới hạn sử dụng Claude sắp hết thì giảm còn 1 đến 2 agent.
+
 ## 4. Yêu cầu bộ slide cuối
 - Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
 - Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.

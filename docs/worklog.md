@@ -1,0 +1,11 @@
+# Nhật ký công việc giai đoạn 2 (mọi kết quả, kể cả kiểm tra CPU)
+
+| Thời điểm (UTC) | Việc | Kết quả | File |
+|---|---|---|---|
+| 05/12 | Thu kết quả R59 (14B, N = 16) | H-C1 không đạt (+0.48 [−0.44, +1.47]); H-C5 đạt (AUROC 0.604) | `results/vote2/q25-14b/` |
+| 05/12 | Ba agent khảo sát A, B, C | Đề xuất xếp hạng; phát hiện file test CLadder thiếu câu hỏi | `docs/survey/phase2/` |
+| 05/12 | Kiểm tra lỗi CLadder (CPU) | 0% prompt test có dấu "?", 100% ở file full; id hai file không cùng item (cùng loại truy vấn 12%, cùng nhãn 49%) | REVIEW.md, mục Correction |
+| 05/12 | Agent đánh giá EVAL_1 | P1 GO có cổng pilot; P2, P3 NO-GO; tiêu chí đạt mục tiêu | `docs/survey/phase2/EVAL_1.md` |
+| 05/12 | Tập R61 và trần engine (CPU) | R 1319 item, 18 story; pool 5444 demo; trần: trả lời 84.0%, đúng 98.8%; demo top-1 cùng loại truy vấn 95.5% | `hgcd/cladder4.py` |
+| 05/12 | Smoke test cladder4 (CPU, 0.5B) | Mọi arm chạy hết, không lỗi; chỉ kiểm tra code | scratchpad |
+| 05/12 | Push R58 rft, dpo (m81extend); R61 pilot (mario123475) | đang chạy | `docs/gpu_budget.md` |
