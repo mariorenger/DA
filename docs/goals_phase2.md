@@ -18,5 +18,6 @@ Kaggle 2×T4 (16 GB mỗi GPU), phiên tối đa 12 giờ, quota 30 giờ GPU m�
 
 ## 4. Kết quả nền đã có (tóm tắt, chi tiết trong REVIEW.md)
 - Chuỗi suy luận là chất trung gian nhân quả của đáp án: propagate 75.4% (Qwen3-8B), 67 đến 69% (Qwen2.5-14B, ba lần chạy); một câu nhắc tính lại chuyển propagate thành repair (85.6% ở 8B, 88 đến 96% ở 14B).
-- Các hướng cải thiện đã thử ở mô hình ≥ 8B và không đạt: detector hidden state (R52), bỏ phiếu có trọng số theo probe (R53) và theo log-prob ở N = 16 (R59: +0.48 [−0.44, +1.47] so với majority 87.6% ở 14B), LLM dịch câu hỏi CLadder cho engine nhân quả (R54 đến R56: loại truy vấn chỉ đúng 28.7 đến 30%, engine hơn plain +0.3 đến +2.0 điểm, khoảng chứa 0; nếu loại truy vấn và chiều đúng thì engine đúng 97.8%).
+- Các hướng cải thiện đã thử ở mô hình ≥ 8B và không đạt: detector hidden state (R52), bỏ phiếu có trọng số theo probe (R53) và theo log-prob ở N = 16 (R59: +0.48 [−0.44, +1.47] so với majority 87.6% ở 14B).
+- Round 54 đến 56 (LLM dịch câu hỏi CLadder cho engine nhân quả) đã chạy trên prompt thiếu câu hỏi do lỗi của file test trên HF; các số của bước dịch và baseline đã bị rút lại (REVIEW.md, 05/12/2026). Trần của engine trên parse vàng vẫn đúng: trả lời 84% item anticommonsense, đúng 98.8%. Round 61 chạy lại hướng này trên dữ liệu có câu hỏi.
 - Đang chạy: R58, tự huấn luyện Qwen3-8B (rft, dpo) trên chuỗi của chính nó.

@@ -260,9 +260,9 @@ def main():
     if args.check_ids == "r55":
         assert hashlib.sha1(",".join(map(str, ev.id)).encode()).hexdigest() == R55_IDS_SHA1, "items differ from Round 55"
     full = load("full_v1.5_default.csv")
-    pool = full[~full.story_id.isin(set(ev.story_id))]                # demonstrations
+    pool = full[~full.story_id.isin(set(ev.story_id))]                # demonstrations: stories outside the evaluation set (as Round 55)
     if args.demo_split:
-        pool = pool[pool.question_property == args.demo_split]: stories outside the evaluation set (as Round 55)
+        pool = pool[pool.question_property == args.demo_split]
     demos = []
     for qt, g in [("nde", "mediation"), ("marginal", "confounding"), ("ate", "frontdoor"), ("correlation", "fork"),
                   ("backadj", "confounding"), ("det-counterfactual", "mediation")]:

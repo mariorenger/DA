@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -88,6 +88,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("selvote") else
                [sys.executable, "-m", "hgcd.cladder3", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cl3") else
+               [sys.executable, "-m", "hgcd.cladder4", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("ccl4") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("selftrain") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]
@@ -998,8 +1000,15 @@ NOTEBOOKS = {
                     "--adapter", "/kaggle/working/results/selftrain_q3-8b_dpo/adapter",
                     "--jobs_glob", "/kaggle/input/**/selftrain_q3-8b_base*/jobs_shard{shard}.json",
                     "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
+}""",
+    # round 61 (REVIEW.md; docs/survey/phase2/EVAL_1.md section 5): retrieval + translation + causal engine, CLadder with the question
+    "R61_pilot": """{
+    "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
+                   "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
 }"""
 }
+
+VLLM_NOTEBOOKS = ("R61",)   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
@@ -1013,6 +1022,7 @@ def build_one(name, phases):
              nbf.v4.new_code_cell("!pip -q uninstall -y torchao 2>/dev/null | tail -1\n"
                                   "!pip -q install -U \"transformers>=4.44\" accelerate scikit-learn peft bitsandbytes 2>/dev/null | tail -1\n"
                                   "!pip -q install y0==0.2.11 2>/dev/null | tail -1\n"
+                                  + ("!pip -q install vllm 2>&1 | tail -2\n" if name.startswith(VLLM_NOTEBOOKS) else "") +
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]

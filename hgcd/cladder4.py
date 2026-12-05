@@ -1,0 +1,412 @@
+"""Round 61: retrieved solved demonstrations, LLM translation and a general causal engine on CLadder v1.5 items WITH the
+question sentence (full_v1.5_default.csv; the test-*.csv files of the hub lack the question, see REVIEW.md, 2026-12-05).
+
+Design: docs/survey/phase2/EVAL_1.md section 5 (pre-registered in REVIEW.md, Round 61).
+  data      anticommonsense items of full_v1.5_default.csv; story split over all 47 story_ids (numpy default_rng(0) shuffle of
+            the sorted ids, first half = half A). Report set R: every anticommonsense item of half A. Demonstration pool P:
+            every item, any question_property, of the stories outside half A. Pilot: 150 anticommonsense items of half B,
+            demonstrations from the half-B stories that hold no pilot item.
+  leakage   the evaluation frame handed to every prompt builder and to the engine holds only id, prompt and story_id
+            (assert); gold columns are joined back only for scoring. The demonstration yes_if comes from the demonstration's
+            own label. Retrieval uses the masked question skeleton of the evaluation prompt only.
+  arms      B1 plain_nothink (CoT, forced answer); B2 plain_think (thinking, forced answer); B3 think_cap (thinking cut at a
+            token cap set from the method's cost, forced answer) or think_sc (majority over m thinking samples); B4
+            demo_text (the same four retrieved demonstrations solved by their gold reasoning text, no engine); M1 ret1 (one
+            greedy translation, engine); M2 retK (K sampled translations, majority over engine-answered ones); M2-OOD
+            retK_ood (as M2, demonstrations from other graphs only); fallback of M1, M2, M2-OOD is the B1 answer, and B1
+            tokens are added to their cost. ceiling: gold JSON through the engine (no model).
+
+    python -m hgcd.cladder4 --model Qwen/Qwen3-8B --set pilot --arms plain_think ret1 retK --outdir out
+    smoke (code check only): python -m hgcd.cladder4 --model Qwen/Qwen2.5-0.5B-Instruct --set pilot --n 4 --backend hf \
+        --arms plain_nothink ret1 retK demo_text --K 2 --nothink_tokens 32 --trans_tokens 64 --outdir /tmp/c4
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import time
+from collections import Counter
+from typing import List, Optional
+
+import numpy as np
+import pandas as pd
+
+from .cladder import QTYPES, extract_json, load, parse_yes, threshold
+from .cladder3 import INSTR3, NONNUM, demo_json3, engine3
+
+T0 = time.time()
+EVAL_COLS = ["id", "prompt", "story_id"]
+
+
+def _log(msg):
+    print(f"[{(time.time() - T0) / 60:6.1f} min] {msg}", flush=True)
+
+
+# ----------------------------------------------------------------------------- data, split, retrieval
+
+def split_q(s: str):
+    parts = re.split(r"(?<=[.!?])\s+", s.strip())
+    return " ".join(parts[:-1]), parts[-1]
+
+
+STOP = set("the a of is to if we when than it more less for people who would does will be by and or not in on that this there "
+           "case method use correct overall likely chance larger smaller increase decrease affect positively negatively through "
+           "effect observing see person did do had have has how understand what whether then".split())
+
+
+def skeleton(prompt: str) -> str:
+    """The question sentence with every content word that also occurs in the story replaced by V."""
+    ctx, q = split_q(prompt)
+    vocab = {w.lower() for w in re.findall(r"[A-Za-z]+", ctx)}
+    return " ".join("V" if (w.lower() in vocab and w.lower() not in STOP) else w for w in re.findall(r"[A-Za-z]+|\S", q))
+
+
+def make_sets(full: pd.DataFrame, which: str, n: Optional[int], seed: int = 0):
+    """Returns (eval frame with gold, demonstration pool). which: report | pilot."""
+    st = sorted(full.story_id.unique())
+    rng = np.random.default_rng(0)
+    rng.shuffle(st)
+    A = set(st[:len(st) // 2])
+    anti = full[full.question_property == "anticommonsense"]
+    if which == "report":
+        ev, pool = anti[anti.story_id.isin(A)], full[~full.story_id.isin(A)]
+    else:
+        b = anti[~anti.story_id.isin(A)]
+        bst = sorted(b.story_id.unique())
+        np.random.default_rng(1).shuffle(bst)
+        ps, k = [], 0
+        for s in bst:                                   # smallest set of half-B stories holding 150 anticommonsense items
+            ps.append(s)
+            k += (b.story_id == s).sum()
+            if k >= 150:
+                break
+        ev = b[b.story_id.isin(ps)].sample(n=150, random_state=0)
+        pool = full[~full.story_id.isin(A) & ~full.story_id.isin(ps)]
+    if n:
+        ev = ev.sample(n=min(n, len(ev)), random_state=seed)
+    ev = ev.sort_values("id").reset_index(drop=True)
+    assert all("?" in q for q in ev.prompt)
+    assert not set(ev.story_id) & set(pool.story_id)
+    return ev, pool.reset_index(drop=True)
+
+
+class Retriever:
+    def __init__(self, pool: pd.DataFrame, full: pd.DataFrame):
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        js = [demo_json3(r, full) for r in pool.itertuples()]
+        keep = [i for i, j in enumerate(js) if j is not None]
+        self.pool = pool.iloc[keep].reset_index(drop=True)
+        self.js = [js[i] for i in keep]
+        self.sk = [skeleton(p) for p in self.pool.prompt]
+        self.vec = TfidfVectorizer(ngram_range=(1, 3)).fit(self.sk)
+        self.M = self.vec.transform(self.sk)
+
+    def get(self, prompt: str, k: int = 4, exclude_graph: Optional[str] = None):
+        s = (self.M @ self.vec.transform([skeleton(prompt)]).T).toarray().ravel()
+        if exclude_graph is not None:
+            s = np.where(self.pool.graph_id.values == exclude_graph, -1.0, s)
+        idx = np.argsort(-s, kind="stable")[:k]
+        return [(self.pool.prompt[i], self.js[i], self.pool.reasoning[i], self.pool.label[i]) for i in idx[::-1]]  # best last
+
+
+# ----------------------------------------------------------------------------- generation backends
+
+class Gen:
+    """generate(prompts, max_new, n, temperature) -> list (per prompt) of list (per sample) of (text, n_tokens)."""
+
+    def __init__(self, model, backend="auto", device_map="auto", load_in_4bit=False, max_len=8192, bs=4):
+        from transformers import AutoTokenizer
+        self.tok = AutoTokenizer.from_pretrained(model)
+        self.bs = bs
+        self.kind = None
+        if backend in ("auto", "vllm"):
+            try:
+                from vllm import LLM
+                import torch
+                kw = dict(model=model, dtype="half", tensor_parallel_size=max(1, torch.cuda.device_count()),
+                          max_model_len=max_len, gpu_memory_utilization=0.90, enforce_eager=False, seed=0)
+                if load_in_4bit:
+                    kw.update(quantization="bitsandbytes")
+                self.llm = LLM(**kw)
+                self.kind = "vllm"
+            except Exception as e:                                  # noqa: BLE001
+                if backend == "vllm":
+                    raise
+                _log(f"vllm unavailable ({type(e).__name__}: {str(e)[:200]}); using transformers")
+        if self.kind is None:
+            from .lm import LM
+            self.lm = LM(model, device_map=device_map, load_in_4bit=load_in_4bit)
+            self.kind = "hf"
+        _log(f"backend {self.kind}")
+
+    def thinking_native(self) -> bool:
+        return "enable_thinking" in (getattr(self.tok, "chat_template", None) or "")
+
+    def prompt(self, messages, thinking=False) -> str:
+        kw = {"enable_thinking": bool(thinking)} if self.thinking_native() else {}
+        return self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kw)
+
+    def ntok(self, s: str) -> int:
+        return len(self.tok(s, add_special_tokens=False).input_ids)
+
+    def generate(self, prompts: List[str], max_new: int, n: int = 1, temperature: float = 0.0, seed: int = 0):
+        if not prompts:
+            return []
+        if self.kind == "vllm":
+            from vllm import SamplingParams
+            sp = SamplingParams(n=n, temperature=temperature, top_p=0.95 if temperature > 0 else 1.0,
+                                max_tokens=max_new, seed=seed)
+            outs = self.llm.generate(prompts, sp, use_tqdm=False)
+            return [[(c.text, len(c.token_ids)) for c in o.outputs] for o in outs]
+        res = []
+        for s in range(0, len(prompts), self.bs):
+            chunk = prompts[s:s + self.bs]
+            if n == 1 and temperature == 0:
+                tx = self.lm.generate(chunk, max_new_tokens=max_new, batch_size=self.bs, stop="<|im_end|>")
+                res += [[(t, self.ntok(t))] for t in tx]
+            else:
+                tx = self.lm.generate(chunk, max_new_tokens=max_new, do_sample=True, temperature=temperature, n=n,
+                                      batch_size=self.bs, stop="<|im_end|>")
+                res += [[(t, self.ntok(t)) for t in tx[i * n:(i + 1) * n]] for i in range(len(chunk))]
+        return res
+
+
+# ----------------------------------------------------------------------------- arms
+
+ANS = "\nThink step by step, then end with Answer: yes or Answer: no."
+
+
+def after_think(t: str) -> str:
+    return t.split("</think>")[-1]
+
+
+def answer_of(t: str, thinking: bool) -> Optional[str]:
+    if thinking and "</think>" not in t:
+        return None
+    return parse_yes(after_think(t) if thinking else t)
+
+
+def reasoned(g: Gen, prompts, max_new, thinking, n=1, temperature=0.0):
+    """Reasoned answers with a forced final answer where none parses (closing an open thinking block first)."""
+    outs = g.generate(prompts, max_new, n=n, temperature=temperature)
+    flat = [(i, k) for i in range(len(prompts)) for k in range(len(outs[i]))]
+    miss = [(i, k) for i, k in flat if answer_of(outs[i][k][0], thinking and g.thinking_native()) is None]
+    if miss:
+        fp = []
+        for i, k in miss:
+            t = outs[i][k][0]
+            close = "\n</think>\n\n" if (thinking and g.thinking_native() and "</think>" not in t) else "\n\n"
+            fp.append(prompts[i] + t.rstrip() + close + "Answer:")
+        fo = g.generate(fp, 4)
+        for (i, k), o in zip(miss, fo):
+            t, nt = outs[i][k]
+            close = "\n</think>\n\n" if (thinking and g.thinking_native() and "</think>" not in t) else "\n\n"
+            outs[i][k] = (t + close + "Answer:" + o[0][0], nt + o[0][1])
+    ans = [[parse_yes(after_think(t)) for t, _ in o] for o in outs]
+    toks = [sum(nt for _, nt in o) for o in outs]
+    return ans, toks, len(miss), [o[0][0][-300:] for o in outs]
+
+
+def maj(xs):
+    xs = [x for x in xs if x is not None]
+    if not xs:
+        return None
+    c = Counter(xs).most_common()
+    return c[0][0] if len(c) == 1 or c[0][1] > c[1][1] else xs[0]   # tie: the first sample's answer
+
+
+def translate_msgs(demos, q):
+    msgs = []
+    for dq, dj, _, _ in demos:
+        msgs += [{"role": "user", "content": INSTR3 + "\n\n" + dq}, {"role": "assistant", "content": json.dumps(dj)}]
+    msgs.append({"role": "user", "content": INSTR3 + "\n\n" + q})
+    return msgs
+
+
+def text_msgs(demos, q):
+    msgs = []
+    for dq, _, reas, lab in demos:
+        msgs += [{"role": "user", "content": dq + ANS},
+                 {"role": "assistant", "content": str(reas).strip() + f"\nAnswer: {lab}"}]
+    msgs.append({"role": "user", "content": q + ANS})
+    return msgs
+
+
+def run_engine(j: Optional[dict]) -> Optional[str]:
+    """Label-free acceptance: valid JSON, a known query type, a direction for numeric types, an engine answer."""
+    if not isinstance(j, dict):
+        return None
+    q = j.get("query")
+    if q not in QTYPES:
+        return None
+    j = dict(j)
+    if q not in NONNUM:
+        if j.get("yes_if") not in ("greater", "less"):
+            return None
+        j["threshold"] = threshold(q)
+    return engine3(j)
+
+
+def pipeline(g: Gen, ret: Retriever, ev: pd.DataFrame, K: int, temp: float, max_new: int, ood_graph=None):
+    prompts = [g.prompt(translate_msgs(ret.get(q, 4, None if ood_graph is None else ood_graph[i]), q))
+               for i, q in enumerate(ev.prompt)]
+    outs = g.generate(prompts, max_new, n=K, temperature=temp if K > 1 else 0.0)
+    eng, toks, info = [], [], []
+    for o in outs:
+        js = [extract_json(t) for t, _ in o]
+        es = [run_engine(j) for j in js]
+        eng.append(maj(es))
+        toks.append(sum(nt for _, nt in o))
+        q0 = (js[0] or {}).get("query") if isinstance(js[0], dict) else None
+        info.append(dict(n_json=sum(isinstance(j, dict) for j in js), n_eng=sum(e is not None for e in es), q0=q0,
+                         votes=dict(Counter(e for e in es if e)), j0=json.dumps(js[0])[:1500] if js[0] else None))
+    return eng, toks, info
+
+
+def boot(a, b, B=10000, seed=0, clusters=None):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    rs = np.random.RandomState(seed)
+    if clusters is None:
+        idx = rs.randint(0, len(a), (B, len(a)))
+        diff = (a[idx] - b[idx]).mean(1)
+    else:
+        cl = pd.Series(clusters)
+        groups = [np.where(cl.values == c)[0] for c in cl.unique()]
+        diff = []
+        for _ in range(B):
+            pick = np.concatenate([groups[i] for i in rs.randint(0, len(groups), len(groups))])
+            diff.append((a[pick] - b[pick]).mean())
+        diff = np.array(diff)
+    return float((a - b).mean()), float(np.quantile(diff, .025)), float(np.quantile(diff, .975))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--outdir", required=True)
+    ap.add_argument("--set", default="pilot", choices=["pilot", "report"])
+    ap.add_argument("--n", type=int, default=None)
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--n_shards", type=int, default=1)
+    ap.add_argument("--arms", nargs="+", default=["plain_nothink", "plain_think", "ret1", "retK"],
+                    choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood"])
+    ap.add_argument("--backend", default="auto", choices=["auto", "vllm", "hf"])
+    ap.add_argument("--device_map", default="auto")
+    ap.add_argument("--load_in_4bit", action="store_true")
+    ap.add_argument("--bs", type=int, default=4)
+    ap.add_argument("--max_len", type=int, default=8192)
+    ap.add_argument("--K", type=int, default=8)
+    ap.add_argument("--temp", type=float, default=0.7)
+    ap.add_argument("--nothink_tokens", type=int, default=1500)
+    ap.add_argument("--think_tokens", type=int, default=4096)
+    ap.add_argument("--cap_tokens", type=int, default=2000)
+    ap.add_argument("--sc_m", type=int, default=2)
+    ap.add_argument("--trans_tokens", type=int, default=700)
+    a = ap.parse_args()
+    os.makedirs(a.outdir, exist_ok=True)
+    json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+
+    full = load("full_v1.5_default.csv")
+    gold, pool = make_sets(full, a.set, a.n)
+    gold = gold.iloc[a.shard::a.n_shards].reset_index(drop=True)
+    ev = gold[EVAL_COLS].copy()                                   # the only frame the model side sees
+    assert list(ev.columns) == EVAL_COLS
+    ood_graph = list(gold.graph_id) if "retK_ood" in a.arms else None   # used only to EXCLUDE demonstrations
+    ret = Retriever(pool, full)
+    _log(f"{a.set}: {len(ev)} items, {ev.story_id.nunique()} stories; pool {len(ret.pool)} demonstrations")
+    g = Gen(a.model, a.backend, a.device_map, a.load_in_4bit, a.max_len, a.bs)
+    res, stats = {}, {}
+
+    def save():
+        d = gold[["id", "story_id", "graph_id", "query_type", "rung", "label"]].copy()
+        for k, v in res.items():
+            d[k] = v
+        d.to_csv(f"{a.outdir}/items.csv", index=False)
+        json.dump(stats, open(f"{a.outdir}/stats.json", "w"), indent=1, default=str)
+
+    if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood")):
+        ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}]) for q in ev.prompt],
+                                    a.nothink_tokens, thinking=False)
+        res.update(plain_nothink=[x[0] for x in ans], tok_plain_nothink=tk)
+        stats["plain_nothink_forced"] = nf
+        _log(f"B1 plain non-thinking done, forced {nf}")
+        save()
+    if "plain_think" in a.arms:
+        ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
+                                    a.think_tokens, thinking=True)
+        res.update(plain_think=[x[0] for x in ans], tok_plain_think=tk, raw_plain_think=raw)
+        stats["plain_think_forced"] = nf
+        _log(f"B2 plain thinking done, forced {nf}")
+        save()
+    if "think_cap" in a.arms:
+        ans, tk, nf, _ = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
+                                  a.cap_tokens, thinking=True)
+        res.update(think_cap=[x[0] for x in ans], tok_think_cap=tk)
+        stats["think_cap_forced"] = nf
+        _log(f"B3 thinking capped at {a.cap_tokens} done, forced {nf}")
+        save()
+    if "think_sc" in a.arms:
+        ans, tk, nf, _ = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
+                                  a.think_tokens, thinking=True, n=a.sc_m, temperature=0.6)
+        res.update(think_sc=[maj(x) for x in ans], tok_think_sc=tk)
+        stats["think_sc_forced"] = nf
+        _log(f"B3 thinking self-consistency m={a.sc_m} done")
+        save()
+    if "demo_text" in a.arms:
+        ans, tk, nf, _ = reasoned(g, [g.prompt(text_msgs(ret.get(q, 4), q)) for q in ev.prompt], a.nothink_tokens, thinking=False)
+        res.update(demo_text=[x[0] for x in ans], tok_demo_text=tk)
+        stats["demo_text_forced"] = nf
+        _log(f"B4 demonstrations as text chains done, forced {nf}")
+        save()
+    for arm, K, og in (("ret1", 1, None), ("retK", a.K, None), ("retK_ood", a.K, ood_graph)):
+        if arm not in a.arms:
+            continue
+        eng, tk, info = pipeline(g, ret, ev, K, a.temp, a.trans_tokens, og)
+        fin = [e if e is not None else p for e, p in zip(eng, res["plain_nothink"])]
+        res.update({arm: fin, arm + "_raw": eng, "tok_" + arm: [x + y for x, y in zip(tk, res["tok_plain_nothink"])],
+                    arm + "_info": [json.dumps(x) for x in info]})
+        stats[arm + "_answered"] = float(np.mean([e is not None for e in eng]))
+        stats[arm + "_json_ok"] = float(np.mean([x["n_json"] > 0 for x in info]))
+        stats[arm + "_qtype_ok"] = float(np.mean([x["q0"] == t for x, t in zip(info, gold.query_type)]))
+        _log(f"{arm} done: engine answered {100 * stats[arm + '_answered']:.1f}%")
+        save()
+
+    # scoring (gold joined back only here)
+    ge = [engine3(dict(demo_json3(r, full) or {}, threshold=threshold(r.query_type))) if demo_json3(r, full) else None
+          for r in gold.itertuples()]
+    res["gold_engine"] = ge
+    summ = dict(n=len(gold), stories=int(gold.story_id.nunique()), backend=g.kind, stats=stats,
+                ceiling_answered=float(np.mean([x is not None for x in ge])),
+                ceiling_acc_when_answered=float(np.mean([x == l for x, l in zip(ge, gold.label) if x is not None])) if any(ge) else None)
+    arms = [k for k in ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood") if k in res]
+    for k in arms:
+        ok = np.array([x == l for x, l in zip(res[k], gold.label)], float)
+        summ["acc_" + k] = float(ok.mean())
+        summ["parsed_" + k] = float(np.mean([x is not None for x in res[k]]))
+        summ["tok_" + k] = float(np.mean(res["tok_" + k]))
+        res[k + "_ok"] = ok
+    for k in ("ret1", "retK", "retK_ood"):
+        if k in res:
+            ans = [i for i, e in enumerate(res[k + "_raw"]) if e is not None]
+            summ[k + "_acc_when_answered"] = float(np.mean([res[k + "_raw"][i] == gold.label[i] for i in ans])) if ans else None
+    for m in ("retK", "ret1", "retK_ood"):
+        for b in ("plain_think", "think_cap", "think_sc", "demo_text", "plain_nothink", "ret1"):
+            if m in res and b in res and m != b:
+                summ[f"{m}-{b}"] = boot(res[m + "_ok"], res[b + "_ok"])
+                summ[f"{m}-{b}_story"] = boot(res[m + "_ok"], res[b + "_ok"], B=2000, clusters=list(gold.story_id))
+    d = gold[["id", "story_id", "graph_id", "query_type", "rung", "label"]].copy()
+    for k, v in res.items():
+        d[k] = v
+    d.to_csv(f"{a.outdir}/items.csv", index=False)
+    summ["by_type"] = d.groupby("query_type")[[k + "_ok" for k in arms]].mean().round(3).to_dict()
+    summ["by_rung"] = d.groupby("rung")[[k + "_ok" for k in arms]].mean().round(3).to_dict()
+    json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str)
+    _log(json.dumps({k: v for k, v in summ.items() if k not in ("by_type", "by_rung")}, default=str)[:3000])
+    _log("done")
+
+
+if __name__ == "__main__":
+    main()
