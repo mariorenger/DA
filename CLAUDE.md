@@ -1,0 +1,33 @@
+# Chỉ dẫn cho mọi phiên làm việc trên repo này
+
+Đọc file này trước tiên, sau đó đọc `docs/goals_phase2.md`, `docs/research_constraints.md` và phần cuối của `REVIEW.md` (round mới nhất và mục "Phase 2").
+
+## 1. Người dùng và ngôn ngữ
+Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim Anh. Trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Làm việc trên nhánh `claude/funny-cori-rt5wrv`; không tạo PR nếu không được yêu cầu.
+
+## 2. Mục tiêu giai đoạn 2 (người dùng đặt ngày 05/12/2026)
+1. Chỉ dùng mô hình lớn hơn 7B (8B, 14B, 32B). Không chạy hay kết luận gì mới với mô hình 0.5B đến 7B.
+2. Đề tài là causal LLM: mô hình trả lời câu hỏi nhân quả, hoặc dùng tri thức nhân quả (đồ thị, bảng, engine) để trả lời tốt hơn.
+3. Cần một ứng dụng thực tế có mức cải thiện đo được so với baseline mạnh cùng chi phí. Hai dạng ưu tiên: cải thiện mô hình bằng tri thức phụ, hoặc suy luận nhân quả trên dữ liệu bảng (causal tabular).
+4. Đây là giai đoạn sau của nghiên cứu: người dùng cần kết quả. Ưu tiên chạy những thí nghiệm mang lại cải thiện mô hình. Không chạy thí nghiệm thừa chỉ để chứng minh một hiện tượng đã có.
+
+## 3. Quy trình bắt buộc
+1. Khảo sát paper A* bằng ba agent song song (kết quả ở `docs/survey/phase2/`), rồi đề xuất phương án cải tiến có số liệu nền.
+2. Một agent đánh giá tính phù hợp của đề xuất với mục 2 trước khi chạy Kaggle.
+3. Đăng ký giả thuyết và ngưỡng trong `REVIEW.md` trước khi chạy GPU; ghi verdict sau khi chạy.
+4. Nghiên cứu liên tục, tự chủ, không hỏi lại người dùng, cho tới khi một agent đánh giá kết luận mục tiêu đã đạt. Hết quota hoặc hết token thì dừng, ghi trạng thái, và chạy tiếp khi người dùng đưa token mới.
+5. Khi đạt mục tiêu, viết lại bộ slide luận văn (mục 4).
+
+## 4. Yêu cầu bộ slide cuối
+- Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
+- Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.
+- Thuyết phục, có số liệu từ `REVIEW.md`.
+- Văn phong nghiên cứu chuẩn. Không dùng kiểu viết máy sinh: không chú thích trong ngoặc đơn, không gạch ngang chèn ý, không danh sách gạch đầu dòng vụn.
+
+## 5. Kaggle
+- Bốn tài khoản, mỗi tài khoản 2 phiên GPU và quota 30 giờ GPU mỗi tuần. Ưu tiên m81extend và mario123475; chỉ dùng nguyenpn và ngpnguyen sau khi hai tài khoản đầu hết quota.
+- Token chỉ do người dùng đưa trong hội thoại, chỉ truyền qua biến môi trường `KAGGLE_API_TOKEN` trên dòng lệnh. Không ghi token vào file, commit, prompt của agent hay lịch hẹn.
+- Notebook được sinh bởi `tools/build_notebook.py`; kernel nhận kết quả của kernel khác qua `kernel_sources` trong `kernel-metadata.json`.
+
+## 6. Commit
+Commit và push kết quả sau mỗi bước có ý nghĩa. Không commit file lớn hơn vài chục MB; nén `tokens.jsonl` thành `.gz`.
