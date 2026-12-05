@@ -210,7 +210,7 @@ def reasoned(g: Gen, prompts, max_new, thinking, n=1, temperature=0.0):
     return ans, toks, len(miss), [o[0][0][-300:] for o in outs]
 
 
-ARM_COLS = ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood")
+ARM_COLS = ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood")
 
 
 def with_sentinel(d: pd.DataFrame) -> pd.DataFrame:
@@ -356,17 +356,17 @@ def main():
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n_shards", type=int, default=1)
     ap.add_argument("--arms", nargs="+", default=["plain_nothink", "plain_think", "ret1", "retK"],
-                    choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood"])
+                    choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood"])
     ap.add_argument("--backend", default="auto", choices=["auto", "vllm", "hf"])
     ap.add_argument("--device_map", default="auto")
     ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--bs", type=int, default=4)
-    ap.add_argument("--max_len", type=int, default=8192)
-    ap.add_argument("--K", type=int, default=8)
+    ap.add_argument("--max_len", type=int, default=14336)
+    ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--temp", type=float, default=0.7)
     ap.add_argument("--nothink_tokens", type=int, default=1500)
-    ap.add_argument("--think_tokens", type=int, default=4096)
-    ap.add_argument("--cap_tokens", type=int, default=2000)
+    ap.add_argument("--think_tokens", type=int, default=12288)
+    ap.add_argument("--cap_tokens", type=int, default=1000)
     ap.add_argument("--sc_m", type=int, default=2)
     ap.add_argument("--trans_tokens", type=int, default=700)
     a = ap.parse_args()
@@ -378,7 +378,7 @@ def main():
     gold = gold.iloc[a.shard::a.n_shards].reset_index(drop=True)
     ev = gold[EVAL_COLS].copy()                                   # the only frame the model side sees
     assert list(ev.columns) == EVAL_COLS
-    ood_graph = list(gold.graph_id) if "retK_ood" in a.arms else None   # used only to EXCLUDE demonstrations
+    ood_graph = list(gold.graph_id) if ("retK_ood" in a.arms or "ret1_ood" in a.arms) else None   # used only to EXCLUDE demonstrations
     ret = Retriever(pool, full)
     _log(f"{a.set}: {len(ev)} items, {ev.story_id.nunique()} stories; pool {len(ret.pool)} demonstrations")
     g = Gen(a.model, a.backend, a.device_map, a.load_in_4bit, a.max_len, a.bs)
@@ -391,19 +391,12 @@ def main():
         with_sentinel(d).to_csv(f"{a.outdir}/items.csv", index=False)
         json.dump(stats, open(f"{a.outdir}/stats.json", "w"), indent=1, default=str)
 
-    if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood")):
+    if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood", "ret1_ood")):
         ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}]) for q in ev.prompt],
                                     a.nothink_tokens, thinking=False)
         res.update(plain_nothink=[x[0] for x in ans], tok_plain_nothink=tk)
         stats["plain_nothink_forced"] = nf
         _log(f"B1 plain non-thinking done, forced {nf}")
-        save()
-    if "plain_think" in a.arms:
-        ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
-                                    a.think_tokens, thinking=True)
-        res.update(plain_think=[x[0] for x in ans], tok_plain_think=tk, raw_plain_think=raw)
-        stats["plain_think_forced"] = nf
-        _log(f"B2 plain thinking done, forced {nf}")
         save()
     if "think_cap" in a.arms:
         ans, tk, nf, _ = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
@@ -425,7 +418,7 @@ def main():
         stats["demo_text_forced"] = nf
         _log(f"B4 demonstrations as text chains done, forced {nf}")
         save()
-    for arm, K, og in (("ret1", 1, None), ("retK", a.K, None), ("retK_ood", a.K, ood_graph)):
+    for arm, K, og in (("ret1", 1, None), ("ret1_ood", 1, ood_graph), ("retK", a.K, None), ("retK_ood", a.K, ood_graph)):
         if arm not in a.arms:
             continue
         eng, tk, info = pipeline(g, ret, ev, K, a.temp, a.trans_tokens, og)
@@ -438,6 +431,14 @@ def main():
         _log(f"{arm} done: engine answered {100 * stats[arm + '_answered']:.1f}%")
         save()
 
+    if "plain_think" in a.arms:
+        ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
+                                    a.think_tokens, thinking=True)
+        res.update(plain_think=[x[0] for x in ans], tok_plain_think=tk, raw_plain_think=raw)
+        stats["plain_think_forced"] = nf
+        _log(f"B2 plain thinking (last arm, longest) done, forced {nf}")
+        save()
+
     # scoring (gold joined back only here)
     gj = [demo_json4(r, full) for r in gold.itertuples()]
     ge = [engine4(dict(j, threshold=threshold(r.query_type))) if j else None for j, r in zip(gj, gold.itertuples())]
@@ -445,18 +446,18 @@ def main():
     summ = dict(n=len(gold), stories=int(gold.story_id.nunique()), backend=g.kind, stats=stats,
                 ceiling_answered=float(np.mean([x is not None for x in ge])),
                 ceiling_acc_when_answered=float(np.mean([x == l for x, l in zip(ge, gold.label) if x is not None])) if any(ge) else None)
-    arms = [k for k in ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood") if k in res]
+    arms = [k for k in ARM_COLS if k in res]
     for k in arms:
         ok = np.array([x == l for x, l in zip(res[k], gold.label)], float)
         summ["acc_" + k] = float(ok.mean())
         summ["parsed_" + k] = float(np.mean([x is not None for x in res[k]]))
         summ["tok_" + k] = float(np.mean(res["tok_" + k]))
         res[k + "_ok"] = ok
-    for k in ("ret1", "retK", "retK_ood"):
+    for k in ("ret1", "retK", "retK_ood", "ret1_ood"):
         if k in res:
             ans = [i for i, e in enumerate(res[k + "_raw"]) if e is not None]
             summ[k + "_acc_when_answered"] = float(np.mean([res[k + "_raw"][i] == gold.label[i] for i in ans])) if ans else None
-    for m in ("retK", "ret1", "retK_ood"):
+    for m in ("ret1", "retK", "retK_ood", "ret1_ood"):
         for b in ("plain_think", "think_cap", "think_sc", "demo_text", "plain_nothink", "ret1"):
             if m in res and b in res and m != b:
                 summ[f"{m}-{b}"] = boot(res[m + "_ok"], res[b + "_ok"])

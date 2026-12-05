@@ -1004,6 +1004,19 @@ NOTEBOOKS = {
                     "--shard", "1", "--n_shards", "2", "--per_type", "500", "--bs", "8", "--eval_hours", "3.5", "--max_hours", "5.0"))]},
 }""",
     # round 61 (REVIEW.md; docs/survey/phase2/EVAL_1.md section 5): retrieval + translation + causal engine, CLadder with the question
+    # round 61 report shards (REVIEW.md pilot verdict and amendment): K=4, think 12288, cap 1000, max_len 14336 are the cladder4 defaults
+    "R61_s0": """{
+    "g": {"0,1": [("q3-8b_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
+}""",
+    "R61_s1": """{
+    "g": {"0,1": [("q3-8b_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "1",
+                   "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
+}""",
+    "R61_s2": """{
+    "g": {"0,1": [("q3-8b_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+                   "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
