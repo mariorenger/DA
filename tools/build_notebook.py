@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -90,6 +90,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("cl3") else
                [sys.executable, "-m", "hgcd.cladder4", "--model", model, "--outdir", out, *extra]
                if preset.startswith("ccl4") else
+               [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("cltr") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("selftrain") else
                [sys.executable, "-m", "hgcd.loadweight", "--model", model, "--outdir", out, *extra]

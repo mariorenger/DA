@@ -11,3 +11,4 @@
 | 05/12 | Push R58 rft, dpo (m81extend); R61 pilot (mario123475) | đang chạy | `docs/gpu_budget.md` |
 | 05/12 | Trần engine R61 trên R, cài thêm y0 (CPU) | Không có y0 trần chỉ 84.0%; có y0: trả lời 87.1%, đúng 98.9% |  |
 | 05/12 | Mở rộng engine (engine4, demo_json4): collider_bias = hiệu ứng 0 khi không có đường có hướng; exp_away theo định nghĩa CLadder | Trần: trả lời 93.6%, đúng 98.9% khi trả lời; trần kể cả đoán ngẫu nhiên phần còn lại 95.8%. Còn thiếu nde/nie trên arrowhead (70) và ett trên confounding (14): reasoning vàng dùng công thức không hợp lệ (ví dụ arrowhead có phép tính sai số học), để nguyên | `hgcd/cladder4.py` |
+| 05/12 | Code Stage 2 (hgcd/cltrain.py): QLoRA bộ dịch so với SFT đầu cuối, đồ thị giữ lại IV, frontdoor, diamondcut | Smoke CPU 0.5B hai arm chạy hết (train 2 bước, lưu adapter, đánh giá); chỉ kiểm tra code | `hgcd/cltrain.py` |
