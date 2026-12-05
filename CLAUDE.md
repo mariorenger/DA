@@ -30,6 +30,7 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 
 ## 3d. Tính tổng quát (người dùng hỏi 05/12/2026)
 - CLadder là dữ liệu tổng hợp, nhị phân, khuôn mẫu; không được tuyên bố phương pháp đúng cho mọi miền chỉ dựa trên nó.
+- Danh sách đầy đủ các trục dữ liệu cần chạy (hình thức, khám phá cấu trúc, dữ liệu thật, hỏi đáp nhiều bước dự phòng), trạng thái và thứ tự: `docs/benchmark_axes.md`. Phải chạy đủ các trục có pilot, vì kết quả tốt có thể nằm ở một lĩnh vực chưa đoán trước.
 - Cần ít nhất một bộ thứ hai trên dữ liệu thật (CausalReasoningBenchmark, xem `docs/survey/phase2/D_case_study.md`), sau đó có thể thêm Corr2Cause cho trục khám phá cấu trúc. Phần tổng quát là kiến trúc (dịch sang biểu diễn hình thức, engine định danh); phần đổi theo miền là lược đồ biểu diễn và bộ ước lượng.
 
 ## 4. Yêu cầu bộ slide cuối
