@@ -23,6 +23,11 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Ghi mọi kết quả, kể cả kiểm tra CPU và kết quả âm, vào `docs/worklog.md` (ngày giờ, việc, số liệu, file).
 - Khảo sát: bình thường tối đa 3 agent song song; khi giới hạn sử dụng Claude sắp hết thì giảm còn 1 đến 2 agent.
 
+## 3c. Chọn hướng (người dùng yêu cầu 05/12/2026)
+- Được phép và nên rẽ sang hướng khác tốt hơn khi hướng hiện tại không phù hợp mục tiêu; không đào sâu mãi một kết quả không khả thi.
+- Không theo đuổi các cải thiện quá dễ, quá đơn giản và không mang tính khoa học (ví dụ chỉ viết prompt tốt hơn). Một phương pháp phải có nội dung nghiên cứu: cơ chế, thành phần kiểm chứng được bằng ablation, đối chứng cùng chi phí.
+- Mỗi khi một pilot hoặc verdict cho thấy hướng khó đạt, ghi lý do vào `docs/worklog.md` và chuyển hướng ngay, không chờ người dùng.
+
 ## 4. Yêu cầu bộ slide cuối
 - Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
 - Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.

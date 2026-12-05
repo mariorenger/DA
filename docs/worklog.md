@@ -9,3 +9,5 @@
 | 05/12 | Tập R61 và trần engine (CPU) | R 1319 item, 18 story; pool 5444 demo; trần: trả lời 84.0%, đúng 98.8%; demo top-1 cùng loại truy vấn 95.5% | `hgcd/cladder4.py` |
 | 05/12 | Smoke test cladder4 (CPU, 0.5B) | Mọi arm chạy hết, không lỗi; chỉ kiểm tra code | scratchpad |
 | 05/12 | Push R58 rft, dpo (m81extend); R61 pilot (mario123475) | đang chạy | `docs/gpu_budget.md` |
+| 05/12 | Trần engine R61 trên R, cài thêm y0 (CPU) | Không có y0 trần chỉ 84.0%; có y0: trả lời 87.1%, đúng 98.9% |  |
+| 05/12 | Mở rộng engine (engine4, demo_json4): collider_bias = hiệu ứng 0 khi không có đường có hướng; exp_away theo định nghĩa CLadder | Trần: trả lời 93.6%, đúng 98.9% khi trả lời; trần kể cả đoán ngẫu nhiên phần còn lại 95.8%. Còn thiếu nde/nie trên arrowhead (70) và ett trên confounding (14): reasoning vàng dùng công thức không hợp lệ (ví dụ arrowhead có phép tính sai số học), để nguyên | `hgcd/cladder4.py` |

@@ -96,7 +96,7 @@ def make_sets(full: pd.DataFrame, which: str, n: Optional[int], seed: int = 0):
 class Retriever:
     def __init__(self, pool: pd.DataFrame, full: pd.DataFrame):
         from sklearn.feature_extraction.text import TfidfVectorizer
-        js = [demo_json3(r, full) for r in pool.itertuples()]
+        js = [demo_json4(r, full) for r in pool.itertuples()]
         keep = [i for i, j in enumerate(js) if j is not None]
         self.pool = pool.iloc[keep].reset_index(drop=True)
         self.js = [js[i] for i in keep]
@@ -235,6 +235,57 @@ def text_msgs(demos, q):
     return msgs
 
 
+def demo_json4(r, full) -> Optional[dict]:
+    """demo_json3 plus collider_bias (no probabilities: the asked quantity is the causal effect of X on Y, zero when the
+    graph has no directed path; yes_if follows the demonstration's own label)."""
+    if r.query_type == "collider_bias":
+        lines = [l.strip() for l in str(r.reasoning).strip().split("\n") if l.strip()]
+        names = dict(re.findall(r"([A-Z][0-9]*)\s*=\s*([^;]+?)(?:;|\.$|$)", lines[0]))
+        edges = [e.split("->") for e in lines[1].split(",") if "->" in e]
+        m = re.search(r"\),\s*([A-Z][0-9]*)\s*=", str(r.formal_form))
+        return dict(variables=names, edges=edges, unobserved=[], query="collider_bias", treatment="X", outcome="Y",
+                    condition=m.group(1) if m else None, probabilities=[], threshold=0.0,
+                    yes_if="less" if r.label == "yes" else "greater")
+    return demo_json3(r, full)
+
+
+def engine4(j: dict) -> Optional[str]:
+    """engine3 plus two general rules for the selection-on-a-common-effect questions:
+    collider_bias: the effect of X on Y is 0 when the graph has no directed path from X to Y;
+    exp_away: P(Y | X=1, C=1) - P(Y | C=1), with P(Y | C=1) = sum_x P(X=x) P(Y | X=x, C=1) when P(X | C) is not stated
+    (the estimand as CLadder defines it)."""
+    import networkx as nx
+    from .cladder import to_table
+    from .causalengine import Oracle
+    q = j.get("query")
+    if q in ("collider_bias", "exp_away"):
+        try:
+            edges = [tuple(map(str, e)) for e in j["edges"] if len(e) == 2]
+            X, Y = str(j.get("treatment", "X")), str(j.get("outcome", "Y"))
+            dag = nx.DiGraph(edges)
+            dag.add_nodes_from([X, Y])
+            if q == "collider_bias":
+                v = 0.0 if not nx.has_path(dag, X, Y) else None
+            else:
+                c = j.get("condition")
+                if c is None:
+                    return None
+                orc = Oracle(dag, list(dag.nodes), to_table(j.get("probabilities")))
+                a = orc.p({Y: 1}, {X: 1, c: 1})
+                b = orc.p({Y: 1}, {c: 1})
+                if b is None:
+                    px, y1, y0 = orc.p({X: 1}, {}), a, orc.p({Y: 1}, {X: 0, c: 1})
+                    b = None if None in (px, y1, y0) else px * y1 + (1 - px) * y0
+                v = None if a is None or b is None else a - b
+        except Exception:                                           # noqa: BLE001
+            return None
+        if v is None:
+            return None
+        big = v > float(j.get("threshold", 0.0))
+        return "yes" if big == (j.get("yes_if", "greater") == "greater") else "no"
+    return engine3(j)
+
+
 def run_engine(j: Optional[dict]) -> Optional[str]:
     """Label-free acceptance: valid JSON, a known query type, a direction for numeric types, an engine answer."""
     if not isinstance(j, dict):
@@ -247,7 +298,7 @@ def run_engine(j: Optional[dict]) -> Optional[str]:
         if j.get("yes_if") not in ("greater", "less"):
             return None
         j["threshold"] = threshold(q)
-    return engine3(j)
+    return engine4(j)
 
 
 def pipeline(g: Gen, ret: Retriever, ev: pd.DataFrame, K: int, temp: float, max_new: int, ood_graph=None):
@@ -375,8 +426,8 @@ def main():
         save()
 
     # scoring (gold joined back only here)
-    ge = [engine3(dict(demo_json3(r, full) or {}, threshold=threshold(r.query_type))) if demo_json3(r, full) else None
-          for r in gold.itertuples()]
+    gj = [demo_json4(r, full) for r in gold.itertuples()]
+    ge = [engine4(dict(j, threshold=threshold(r.query_type))) if j else None for j, r in zip(gj, gold.itertuples())]
     res["gold_engine"] = ge
     summ = dict(n=len(gold), stories=int(gold.story_id.nunique()), backend=g.kind, stats=stats,
                 ceiling_answered=float(np.mean([x is not None for x in ge])),
