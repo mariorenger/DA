@@ -242,6 +242,10 @@ def main():
     ap.add_argument("--arms", nargs="+", default=["plain_think", "pipeline"], choices=["plain_think", "plain_nothink", "pipeline"])
     ap.add_argument("--deadline_min", type=float, default=None,
                     help="start no generation batch after this many minutes; skipped prompts are counted (validity condition)")
+    ap.add_argument("--subset", default=None,
+                    help="Round 61: keep only rows of --split whose question_property equals this (use with full_v1.5_default.csv; "
+                         "the test-*.csv files lack the question sentence and their ids do not match the full file)")
+    ap.add_argument("--demo_split", default=None, help="Round 61: demonstrations from rows of the full file with this question_property")
     ap.add_argument("--check_ids", default="r55", choices=["r55", "none"],
                     help="r55: assert the evaluation items are the Round 54 to 56 items (anticommonsense, seed 0, 300)")
     args = ap.parse_args()
@@ -249,11 +253,16 @@ def main():
     json.dump(vars(args), open(f"{args.outdir}/args.json", "w"), indent=1)
     DEADLINE["min"] = args.deadline_min
     split_df = load(args.split)
+    if args.subset:
+        split_df = split_df[split_df.question_property == args.subset].reset_index(drop=True)
+        assert all("?" in q for q in split_df.prompt)
     ev = split_df.sample(frac=1.0, random_state=args.seed).head(args.n_eval).reset_index(drop=True)
     if args.check_ids == "r55":
         assert hashlib.sha1(",".join(map(str, ev.id)).encode()).hexdigest() == R55_IDS_SHA1, "items differ from Round 55"
     full = load("full_v1.5_default.csv")
-    pool = full[~full.story_id.isin(set(ev.story_id))]                # demonstrations: stories outside the evaluation set (as Round 55)
+    pool = full[~full.story_id.isin(set(ev.story_id))]                # demonstrations
+    if args.demo_split:
+        pool = pool[pool.question_property == args.demo_split]: stories outside the evaluation set (as Round 55)
     demos = []
     for qt, g in [("nde", "mediation"), ("marginal", "confounding"), ("ate", "frontdoor"), ("correlation", "fork"),
                   ("backadj", "confounding"), ("det-counterfactual", "mediation")]:
