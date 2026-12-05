@@ -210,6 +210,19 @@ def reasoned(g: Gen, prompts, max_new, thinking, n=1, temperature=0.0):
     return ans, toks, len(miss), [o[0][0][-300:] for o in outs]
 
 
+ARM_COLS = ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood")
+
+
+def with_sentinel(d: pd.DataFrame) -> pd.DataFrame:
+    """An arm that ran but produced no parsable answer is written as "unparsed" (counted wrong); a missing value in an arm
+    column then always means the arm did not run on that id (tools/analyze_r61.py drops only those)."""
+    d = d.copy()
+    for k in ARM_COLS:
+        if k in d:
+            d[k] = d[k].where(d[k].notna(), "unparsed")
+    return d
+
+
 def maj(xs):
     xs = [x for x in xs if x is not None]
     if not xs:
@@ -375,7 +388,7 @@ def main():
         d = gold[["id", "story_id", "graph_id", "query_type", "rung", "label"]].copy()
         for k, v in res.items():
             d[k] = v
-        d.to_csv(f"{a.outdir}/items.csv", index=False)
+        with_sentinel(d).to_csv(f"{a.outdir}/items.csv", index=False)
         json.dump(stats, open(f"{a.outdir}/stats.json", "w"), indent=1, default=str)
 
     if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood")):
@@ -451,7 +464,7 @@ def main():
     d = gold[["id", "story_id", "graph_id", "query_type", "rung", "label"]].copy()
     for k, v in res.items():
         d[k] = v
-    d.to_csv(f"{a.outdir}/items.csv", index=False)
+    with_sentinel(d).to_csv(f"{a.outdir}/items.csv", index=False)
     summ["by_type"] = d.groupby("query_type")[[k + "_ok" for k in arms]].mean().round(3).to_dict()
     summ["by_rung"] = d.groupby("rung")[[k + "_ok" for k in arms]].mean().round(3).to_dict()
     json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str)

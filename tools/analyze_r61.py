@@ -47,7 +47,9 @@ def main():
     d = merge(runs)
     os.makedirs(a.out, exist_ok=True)
     have = [k for k in ARMS if k in d and d[k].notna().any()]
-    full = d.dropna(subset=have, how="any") if have else d          # items every present arm answered or fell back on
+    # a missing value in an arm column means the arm did not run on that id (cladder4 writes "unparsed" for a run without an
+    # answer, which counts as wrong); only the former drops an item
+    full = d.dropna(subset=have, how="any") if have else d
     out = dict(runs=runs, n_items=len(d), n_complete=len(full), arms=have)
     for k in have:
         ok = (full[k] == full.label).astype(float)
