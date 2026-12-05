@@ -1,0 +1,27 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "outdir": "/kaggle/working/results/ccl4_q3-8b_pilot",
+ "set": "pilot",
+ "n": null,
+ "shard": 0,
+ "n_shards": 1,
+ "arms": [
+  "plain_nothink",
+  "plain_think",
+  "demo_text",
+  "ret1",
+  "retK"
+ ],
+ "backend": "auto",
+ "device_map": "auto",
+ "load_in_4bit": false,
+ "bs": 4,
+ "max_len": 10240,
+ "K": 8,
+ "temp": 0.7,
+ "nothink_tokens": 1500,
+ "think_tokens": 6144,
+ "cap_tokens": 2000,
+ "sc_m": 2,
+ "trans_tokens": 700
+}

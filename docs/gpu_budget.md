@@ -13,7 +13,10 @@
 |---|---|---|---|---|---|
 | 05/12 | m81extend | hgcd-r58-rft | ≤ 8.5 | | Round 58, train 3 h rồi eval |
 | 05/12 | m81extend | hgcd-r58-dpo | ≤ 8.5 | | Round 58 |
-| 05/12 | mario123475 | hgcd-r61-pilot | 2 đến 4 | | Round 61 pilot, 150 item, vLLM nếu khởi động được |
+| 05/12 | mario123475 | hgcd-r61-pilot | 2 đến 4 | 1.75 | Round 61 pilot, 150 item, vLLM chạy được; xong 18:47 UTC |
+| 05/12 | mario123475 | hgcd-r61-s0 | 5 đến 8 | | báo cáo shard 0 (440 câu), Qwen3-8B, mọi arm; 18:5x UTC |
+| 05/12 | mario123475 | hgcd-r61-s1 | 5 đến 8 | | báo cáo shard 1 |
+| 05/12 | nguyenpn | hgcd-r61-s2 | 5 đến 8 | | báo cáo shard 2; dùng nguyenpn vì m81extend kín hai phiên (R58) |
 
 ## Kế hoạch tuần 05/12 đến 11/12
 | Tài khoản | Đã giao | Dự kiến thêm | Còn lại |
