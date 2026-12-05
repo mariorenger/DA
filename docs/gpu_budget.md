@@ -1,0 +1,26 @@
+# Ngân sách GPU Kaggle và sổ ghi chạy
+
+## Quy tắc (người dùng yêu cầu ngày 05/12/2026)
+1. Mỗi tài khoản có 30 giờ GPU mỗi tuần và 2 phiên song song. Bốn tài khoản cho tổng 120 giờ mỗi tuần; m81extend và mario123475 dùng trước (60 giờ), nguyenpn và ngpnguyen sau. Ngày làm mới quota phải kiểm tra lại bằng lỗi khi push; khi viết file này giả định tuần chạy từ thứ Bảy 05/12 đến thứ Sáu 11/12.
+2. Trước mỗi lần push: ước lượng số giờ kernel, ghi một dòng vào bảng dưới; sau khi kernel xong, ghi số giờ thật.
+3. Hạn mức mỗi ngày bằng phần quota còn lại chia cho số ngày còn lại của tuần, giữ lại 20% dự phòng cho chạy lại khi lỗi. Không đốt quota vào thí nghiệm chỉ để xác nhận hiện tượng đã có.
+4. Mọi lần chạy lớn có pilot tối đa 2 giờ trước; pilot quyết định ngân sách token sinh và có chạy đầy đủ hay không.
+5. Không để quota tuần trống: từ thứ Năm, nếu một tài khoản còn trên 10 giờ, xếp thí nghiệm có ích kế tiếp theo thứ tự ưu tiên (mục cuối).
+6. Khảo sát tài liệu: phiên chính tự tìm có mục tiêu; chỉ sinh agent khảo sát mới khi mở một hướng mới, để tiết kiệm token hội thoại.
+
+## Sổ ghi (giờ kernel; mỗi kernel 2×T4 tính là một phiên)
+| Ngày | Tài khoản | Kernel | Ước lượng | Thật | Ghi chú |
+|---|---|---|---|---|---|
+| 05/12 | m81extend | hgcd-r58-rft | ≤ 8.5 | | Round 58, train 3 h rồi eval |
+| 05/12 | m81extend | hgcd-r58-dpo | ≤ 8.5 | | Round 58 |
+| 05/12 | mario123475 | hgcd-r61-pilot | 2 đến 4 | | Round 61 pilot, 150 item, vLLM nếu khởi động được |
+
+## Kế hoạch tuần 05/12 đến 11/12
+| Tài khoản | Đã giao | Dự kiến thêm | Còn lại |
+|---|---|---|---|
+| m81extend | ≤ 17 | Round 61 báo cáo, 1 shard, khoảng 6 đến 10 | khoảng 5 dự phòng |
+| mario123475 | ≤ 4 | Round 61 báo cáo, 2 shard, khoảng 12 đến 20 | khoảng 6 dự phòng |
+| nguyenpn | 0 | Round 61 H-P1e (Qwen3-14B) nếu H-P1a đạt, khoảng 15 | 15 |
+| ngpnguyen | 0 | dự phòng; R60b chỉ khi còn quota cuối tuần | 30 |
+
+Thứ tự ưu tiên khi còn quota: Round 61 (8B báo cáo) > Round 61 H-P1e (14B) > case study ứng dụng của engine > R60b.

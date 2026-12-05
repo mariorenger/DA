@@ -27,6 +27,8 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 ## 5. Kaggle
 - Bốn tài khoản, mỗi tài khoản 2 phiên GPU và quota 30 giờ GPU mỗi tuần. Ưu tiên m81extend và mario123475; chỉ dùng nguyenpn và ngpnguyen sau khi hai tài khoản đầu hết quota.
 - Token chỉ do người dùng đưa trong hội thoại, chỉ truyền qua biến môi trường `KAGGLE_API_TOKEN` trên dòng lệnh. Không ghi token vào file, commit, prompt của agent hay lịch hẹn.
+- Ngân sách GPU: theo `docs/gpu_budget.md`. Ước lượng giờ kernel và ghi sổ trước mỗi lần push; chia quota tuần theo ngày, giữ 20% dự phòng; pilot tối đa 2 giờ trước mỗi lần chạy lớn; không để quota tuần trống cuối tuần.
+- Khảo sát: phiên chính tự tìm tài liệu có mục tiêu; chỉ sinh agent khảo sát mới khi mở hướng mới, để không tốn token hội thoại.
 - Notebook được sinh bởi `tools/build_notebook.py`; kernel nhận kết quả của kernel khác qua `kernel_sources` trong `kernel-metadata.json`.
 
 ## 6. Commit
