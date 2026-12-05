@@ -28,6 +28,10 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Không theo đuổi các cải thiện quá dễ, quá đơn giản và không mang tính khoa học (ví dụ chỉ viết prompt tốt hơn). Một phương pháp phải có nội dung nghiên cứu: cơ chế, thành phần kiểm chứng được bằng ablation, đối chứng cùng chi phí.
 - Mỗi khi một pilot hoặc verdict cho thấy hướng khó đạt, ghi lý do vào `docs/worklog.md` và chuyển hướng ngay, không chờ người dùng.
 
+## 3d. Tính tổng quát (người dùng hỏi 05/12/2026)
+- CLadder là dữ liệu tổng hợp, nhị phân, khuôn mẫu; không được tuyên bố phương pháp đúng cho mọi miền chỉ dựa trên nó.
+- Cần ít nhất một bộ thứ hai trên dữ liệu thật (CausalReasoningBenchmark, xem `docs/survey/phase2/D_case_study.md`), sau đó có thể thêm Corr2Cause cho trục khám phá cấu trúc. Phần tổng quát là kiến trúc (dịch sang biểu diễn hình thức, engine định danh); phần đổi theo miền là lược đồ biểu diễn và bộ ước lượng.
+
 ## 4. Yêu cầu bộ slide cuối
 - Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
 - Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.
