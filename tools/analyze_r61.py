@@ -26,6 +26,7 @@ def merge(runs):
         if not os.path.exists(f):
             continue
         d = pd.read_csv(f)
+        d = d.replace("notrun", np.nan)                      # an item a chunked arm did not reach is a missing arm, not a wrong answer
         key = d[["id", "story_id", "graph_id", "query_type", "rung", "label"]]
         base = key if base is None else pd.concat([base, key]).drop_duplicates("id")
         for a in ARMS + ["gold_engine"]:

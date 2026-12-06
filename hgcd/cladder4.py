@@ -421,6 +421,8 @@ def main():
     ap.add_argument("--think_tokens", type=int, default=12288)
     ap.add_argument("--cap_tokens", type=int, default=1000)
     ap.add_argument("--sc_m", type=int, default=2)
+    ap.add_argument("--chunk", type=int, default=60, help="items per generate call of the thinking arm (saved after each)")
+    ap.add_argument("--think_hours", type=float, default=9.0, help="stop starting thinking chunks after this many hours")
     ap.add_argument("--trans_tokens", type=int, default=700)
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
@@ -487,12 +489,25 @@ def main():
         save()
 
     if "plain_think" in a.arms:
-        ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt],
-                                    a.think_tokens, thinking=True)
-        res.update(plain_think=[x[0] for x in ans], tok_plain_think=tk, raw_plain_think=raw)
-        stats["plain_think_forced"] = nf
-        _log(f"B2 plain thinking (last arm, longest) done, forced {nf}")
-        save()
+        # the longest arm runs in chunks and is saved after every chunk, so that a stalled or cancelled kernel keeps what it
+        # finished; "notrun" marks an item not reached yet (tools/analyze_r61.py reads it as a missing arm, not as a wrong answer)
+        pps = [g.prompt([{"role": "user", "content": q + ANS}], thinking=True) for q in ev.prompt]
+        n = len(pps)
+        pa, ptok, praw = ["notrun"] * n, [0] * n, [""] * n
+        stats["plain_think_forced"] = 0
+        t_start = time.time()
+        for st in range(0, n, a.chunk):
+            if (time.time() - t_start) / 3600 > a.think_hours:
+                _log(f"B2 stopped at {st} of {n} items: think_hours reached")
+                break
+            ans, tk, nf, raw = reasoned(g, pps[st:st + a.chunk], a.think_tokens, thinking=True)
+            for j in range(len(ans)):
+                pa[st + j], ptok[st + j], praw[st + j] = ans[j][0], tk[j], raw[j]
+            stats["plain_think_forced"] += nf
+            res.update(plain_think=list(pa), tok_plain_think=list(ptok), raw_plain_think=list(praw))
+            _log(f"B2 chunk {st // a.chunk + 1} of {-(-n // a.chunk)} done, {st + len(ans)} items")
+            save()
+        _log(f"B2 plain thinking (last arm, longest) done, forced {stats['plain_think_forced']}")
 
     # scoring (gold joined back only here)
     gj = [demo_json4(r, full) for r in gold.itertuples()]
@@ -503,6 +518,7 @@ def main():
                 ceiling_acc_when_answered=float(np.mean([x == l for x, l in zip(ge, gold.label) if x is not None])) if any(ge) else None)
     arms = [k for k in ARM_COLS if k in res]
     for k in arms:
+        res[k] = [None if x == "notrun" else x for x in res[k]]               # an arm cut by think_hours counts the missing items as no answer
         ok = np.array([x == l for x, l in zip(res[k], gold.label)], float)
         summ["acc_" + k] = float(ok.mean())
         summ["parsed_" + k] = float(np.mean([x is not None for x in res[k]]))
