@@ -1067,6 +1067,15 @@ NOTEBOOKS = {
           "1": [("q3-8b_e2e", "Qwen/Qwen3-8B", "cltr", ("--load_in_4bit", "--arm", "e2e", "--heldout", "IV",
                   "--n_train", "2000", "--epochs", "1", "--bs", "8", "--max_new", "700", "--train_hours", "5.0"))]},
 }""",
+    # round 61 recovery: shard 0 of 3 (= shards 0 and 3 of 6) re-run for the arms missing after the 12-hour cut
+    "R61_s0a": """{
+    "g": {"0,1": [("q3-8b_s0a", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
+}""",
+    "R61_s0b": """{
+    "g": {"0,1": [("q3-8b_s0b", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
+                   "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
