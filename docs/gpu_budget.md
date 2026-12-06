@@ -35,3 +35,4 @@ Thứ tự ưu tiên khi còn quota: Round 61 (8B báo cáo) > Round 61 H-P1e (1
 | 06/12 | m81extend | hgcd-r62-s0, hgcd-r62-s1 | 5 đến 7 mỗi kernel | | Round 62, đánh giá chéo nửa B (1620 câu, 17 câu chuyện), 3 shard; 05:5x UTC |
 | 06/12 | ngpnguyen | hgcd-r62-s2 | 5 đến 7 | | Round 62 shard 2 |
 | 06/12 | (đã xong) | hgcd-r61-s1 (mario123475), hgcd-r61-s2 (ngpnguyen 5.0 giờ, nguyenpn bản trùng) | | | Round 61; shard 0 còn chạy |
+| 06/12 | nguyenpn | hgcd-r63-trans, hgcd-r63-e2e | 5 đến 6 mỗi kernel | | Round 63, bộ dịch huấn luyện bằng QLoRA so với SFT đầu cuối, đồ thị IV bị giữ lại; 07:2x UTC |
