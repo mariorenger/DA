@@ -32,3 +32,6 @@ Ghi chú: kernel nằm QUEUED rất lâu trên một tài khoản là dấu hi�
 | ngpnguyen | 0 | dự phòng; R60b chỉ khi còn quota cuối tuần | 30 |
 
 Thứ tự ưu tiên khi còn quota: Round 61 (8B báo cáo) > Round 61 H-P1e (14B) > case study ứng dụng của engine > R60b.
+| 06/12 | m81extend | hgcd-r62-s0, hgcd-r62-s1 | 5 đến 7 mỗi kernel | | Round 62, đánh giá chéo nửa B (1620 câu, 17 câu chuyện), 3 shard; 05:5x UTC |
+| 06/12 | ngpnguyen | hgcd-r62-s2 | 5 đến 7 | | Round 62 shard 2 |
+| 06/12 | (đã xong) | hgcd-r61-s1 (mario123475), hgcd-r61-s2 (ngpnguyen 5.0 giờ, nguyenpn bản trùng) | | | Round 61; shard 0 còn chạy |
