@@ -18,7 +18,7 @@
 | 05/12 | mario123475 | hgcd-r61-s1 | 5 đến 8 | | báo cáo shard 1 |
 | 05/12 | nguyenpn | hgcd-r61-s2 | 5 đến 8 | | báo cáo shard 2; dùng nguyenpn vì m81extend kín hai phiên (R58); QUEUED hơn 3 giờ không chạy |
 | 05/12 | m81extend | hgcd-r58-rft, hgcd-r58-dpo | ≤ 8.5 | 3.1 mỗi kernel | Round 58 xong |
-| 05/12 | m81extend | hgcd-r58-dpo-s1, hgcd-r58-dpo-s2 | 3 mỗi kernel | | H-B6 lặp lại với seed huấn luyện 1 và 2; 21:5x UTC |
+| 05/12 | m81extend | hgcd-r58-dpo-s1, hgcd-r58-dpo-s2 | 3 mỗi kernel | khoảng 3.1 mỗi kernel; xong 01:50 UTC 06/12 | H-B6 lặp lại với seed huấn luyện 1 và 2; 21:5x UTC |
 | 05/12 | ngpnguyen | hgcd-r61-s2, hgcd-r61-s0 | 5 đến 8 | | bản dự phòng của shard 2 và 0 vì kernel trên mario123475 và nguyenpn nằm hàng đợi hơn 3 giờ (nghi hết quota tuần); chạy ngay |
 
 Ghi chú: kernel nằm QUEUED rất lâu trên một tài khoản là dấu hiệu hết quota tuần của tài khoản đó; chuyển sang tài khoản khác. Kết quả trùng giữa bản chính và bản dự phòng được gộp theo id trong tools/analyze_r61.py.
