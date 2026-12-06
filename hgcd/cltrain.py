@@ -121,7 +121,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--arm", choices=["trans", "e2e"], required=True)
-    ap.add_argument("--heldout", nargs="*", default=["IV", "frontdoor", "diamondcut"])
+    ap.add_argument("--heldout", nargs="*", default=["IV"])
     ap.add_argument("--n_train", type=int, default=2000)
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--lr", type=float, default=1e-4)

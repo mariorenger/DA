@@ -1060,6 +1060,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_dev_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
 }""",
+    # round 63 (REVIEW.md): trained translator against answer-only fine-tuning, graph IV held out
+    "R63_trans": """{
+    "g": {"0,1": [("q3-8b_trans", "Qwen/Qwen3-8B", "cltr", ("--load_in_4bit", "--device_map", "auto", "--arm", "trans", "--heldout", "IV",
+                   "--n_train", "2000", "--epochs", "1", "--bs", "8", "--max_new", "700", "--train_hours", "4.0"))]},
+}""",
+    "R63_e2e": """{
+    "g": {"0,1": [("q3-8b_e2e", "Qwen/Qwen3-8B", "cltr", ("--load_in_4bit", "--device_map", "auto", "--arm", "e2e", "--heldout", "IV",
+                   "--n_train", "2000", "--epochs", "1", "--bs", "8", "--max_new", "700", "--train_hours", "4.0"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
