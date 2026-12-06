@@ -16,7 +16,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from hgcd.cladder4 import boot  # noqa: E402
 
-ARMS = ["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood"]
+ARMS = ["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"]
 
 
 def merge(runs):
@@ -56,7 +56,7 @@ def main():
         full[k + "_ok"] = ok
         out["acc_" + k] = float(ok.mean())
         out["tok_" + k] = float(full["tok_" + k].mean()) if "tok_" + k in full else None
-    for k in ("ret1", "retK", "retK_ood", "ret1_ood"):
+    for k in ("ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"):
         if k + "_raw" in full:
             raw = full[k + "_raw"]
             ans = raw.notna()
@@ -82,6 +82,9 @@ def main():
     if "retK" in have and "ret1" in have:
         diff, lo, hi = boot(full.retK_ok, full.ret1_ok)
         out["H-P1c"] = dict(diff=diff, ci=[lo, hi], holds=bool(diff >= 0.02 and lo > 0))
+    if "ret1_hint" in have and "ret1" in have:
+        diff, lo, hi = boot(full.ret1_hint_ok, full.ret1_ok)
+        out["hint_minus_ret1"] = dict(diff=diff, ci=[lo, hi])
     if "ret1_ood" in have and base_set:
         best = max(base_set, key=lambda b: out["acc_" + b])
         diff, lo, hi = boot(full.ret1_ood_ok, full[best + "_ok"])

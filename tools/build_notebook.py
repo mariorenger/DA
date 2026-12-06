@@ -1047,6 +1047,19 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
 }""",
+    # round 62 (REVIEW.md): cross-fitted replication on half B and the retrieved query-type hint
+    "R62_s0": """{
+    "g": {"0,1": [("q3-8b_dev_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
+}""",
+    "R62_s1": """{
+    "g": {"0,1": [("q3-8b_dev_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "1",
+                   "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
+}""",
+    "R62_s2": """{
+    "g": {"0,1": [("q3-8b_dev_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+                   "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
