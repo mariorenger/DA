@@ -319,7 +319,40 @@ def engine4(j: dict) -> Optional[str]:
     return engine3(j)
 
 
+ENGINE_STATS = {"calls": 0, "timeouts": 0, "max_s": 0.0}
+ENGINE_TIMEOUT_S = 20
+
+
+class _EngineTimeout(Exception):
+    pass
+
+
+def _on_alarm(signum, frame):
+    raise _EngineTimeout()
+
+
 def run_engine(j: Optional[dict]) -> Optional[str]:
+    """Engine call with a wall-clock limit: an identification that does not finish in ENGINE_TIMEOUT_S seconds is an abstention
+    (the earlier report kernels stalled for hours on one translated graph without any output). Counts are kept in ENGINE_STATS."""
+    import signal
+    ENGINE_STATS["calls"] += 1
+    t0 = time.time()
+    try:
+        signal.signal(signal.SIGALRM, _on_alarm)
+        signal.setitimer(signal.ITIMER_REAL, ENGINE_TIMEOUT_S)
+        try:
+            return _run_engine(j)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+    except _EngineTimeout:
+        ENGINE_STATS["timeouts"] += 1
+        _log(f"engine timeout after {ENGINE_TIMEOUT_S}s on {json.dumps(j)[:300] if isinstance(j, dict) else j}")
+        return None
+    finally:
+        ENGINE_STATS["max_s"] = max(ENGINE_STATS["max_s"], time.time() - t0)
+
+
+def _run_engine(j: Optional[dict]) -> Optional[str]:
     """Label-free acceptance: valid JSON, a known query type, a direction for numeric types, an engine answer."""
     if not isinstance(j, dict):
         return None
@@ -445,6 +478,8 @@ def main():
         fin = [e if e is not None else p for e, p in zip(eng, res["plain_nothink"])]
         res.update({arm: fin, arm + "_raw": eng, "tok_" + arm: [x + y for x, y in zip(tk, res["tok_plain_nothink"])],
                     arm + "_info": [json.dumps(x) for x in info]})
+        stats[arm + "_engine_timeouts"] = ENGINE_STATS["timeouts"]
+        stats[arm + "_engine_max_s"] = round(ENGINE_STATS["max_s"], 2)
         stats[arm + "_answered"] = float(np.mean([e is not None for e in eng]))
         stats[arm + "_json_ok"] = float(np.mean([x["n_json"] > 0 for x in info]))
         stats[arm + "_qtype_ok"] = float(np.mean([x["q0"] == t for x, t in zip(info, gold.query_type)]))

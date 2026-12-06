@@ -1076,6 +1076,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_s0b", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
+    # round 61 recovery with the engine time limit (halves c and d of shard 0)
+    "R61_s0c": """{
+    "g": {"0,1": [("q3-8b_s0c", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
+}""",
+    "R61_s0d": """{
+    "g": {"0,1": [("q3-8b_s0d", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
+                   "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},

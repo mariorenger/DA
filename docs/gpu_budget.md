@@ -38,3 +38,7 @@ Thứ tự ưu tiên khi còn quota: Round 61 (8B báo cáo) > Round 61 H-P1e (1
 | 06/12 | nguyenpn | hgcd-r63-both (trans trên GPU 0, e2e trên GPU 1) | 5 đến 7 | | bản đầu hgcd-r63-trans lỗi sau 3 phút (device_map auto), đã xóa kernel e2e chờ; | Round 63, bộ dịch huấn luyện bằng QLoRA so với SFT đầu cuối, đồ thị IV bị giữ lại; 07:2x UTC |
 | 06/12 | ngpnguyen | hgcd-r61-s0 | | 12.0 (bị hủy ở giới hạn) | shard 0 mất arm ood, K=4, B2; giữ B1, B3, B4, M1 cho 440 câu |
 | 06/12 | mario123475, ngpnguyen | hgcd-r61-s0a, hgcd-r61-s0b | 2 mỗi kernel | | chạy lại arm thiếu của shard 0 (B1, M1-OOD, B2) chia hai nửa; 09:5x UTC |
+| 06/12 | mario123475 | hgcd-r61-s0c | 2 | | bản có giới hạn thời gian engine, nửa 0 của shard 0 (arm B1, M1-OOD, B2); 13:0x UTC |
+| 06/12 | ngpnguyen | hgcd-r61-s0d, hgcd-r62-s2 | 2 và 5 đến 7 | | s0d nửa 3 của shard 0; r62-s2 chạy; đã xóa và đẩy lại các kernel chờ cũ |
+| 06/12 | m81extend | hgcd-r62-s0, hgcd-r62-s1 | 5 đến 7 mỗi kernel | | đẩy lại với giới hạn engine, QUEUED |
+| 06/12 | nguyenpn | hgcd-r63-both | 5 đến 7 | | đẩy lại với giới hạn engine, QUEUED |
