@@ -170,7 +170,23 @@ class Gen:
             from vllm import SamplingParams
             sp = SamplingParams(n=n, temperature=temperature, top_p=0.95 if temperature > 0 else 1.0,
                                 max_tokens=max_new, seed=seed)
-            outs = self.llm.generate(prompts, sp, use_tqdm=False)
+            # watchdog: a vLLM call that does not return (three report kernels stalled for hours inside a generate call, one of them
+            # with an engine that never needed more than 0.04 s) saves what exists and ends the process, so that the kernel
+            # finishes with its partial output instead of being cancelled at the 12-hour limit
+            import concurrent.futures as cf
+            ex = cf.ThreadPoolExecutor(max_workers=1)
+            fut = ex.submit(self.llm.generate, prompts, sp, use_tqdm=False)
+            try:
+                outs = fut.result(timeout=GEN_TIMEOUT_S)
+            except cf.TimeoutError:
+                _log(f"WATCHDOG: a generate call of {len(prompts)} prompts exceeded {GEN_TIMEOUT_S} s; saving and exiting")
+                if HANG_HOOK["fn"] is not None:
+                    try:
+                        HANG_HOOK["fn"]()
+                    except Exception as e:                                  # noqa: BLE001
+                        _log(f"save on hang failed: {e}")
+                os._exit(3)
+            ex.shutdown(wait=False)
             return [[(c.text, len(c.token_ids)) for c in o.outputs] for o in outs]
         res = []
         for s in range(0, len(prompts), self.bs):
@@ -319,6 +335,8 @@ def engine4(j: dict) -> Optional[str]:
     return engine3(j)
 
 
+GEN_TIMEOUT_S = 3600
+HANG_HOOK = {"fn": None}
 ENGINE_STATS = {"calls": 0, "timeouts": 0, "max_s": 0.0}
 ENGINE_TIMEOUT_S = 20
 
@@ -421,6 +439,7 @@ def main():
     ap.add_argument("--think_tokens", type=int, default=12288)
     ap.add_argument("--cap_tokens", type=int, default=1000)
     ap.add_argument("--sc_m", type=int, default=2)
+    ap.add_argument("--gen_timeout_min", type=float, default=60, help="a vLLM generate call longer than this ends the run after a save")
     ap.add_argument("--chunk", type=int, default=60, help="items per generate call of the thinking arm (saved after each)")
     ap.add_argument("--think_hours", type=float, default=9.0, help="stop starting thinking chunks after this many hours")
     ap.add_argument("--trans_tokens", type=int, default=700)
@@ -445,6 +464,9 @@ def main():
             d[k] = v
         with_sentinel(d).to_csv(f"{a.outdir}/items.csv", index=False)
         json.dump(stats, open(f"{a.outdir}/stats.json", "w"), indent=1, default=str)
+    global GEN_TIMEOUT_S
+    GEN_TIMEOUT_S = int(a.gen_timeout_min * 60)
+    HANG_HOOK["fn"] = save
 
     if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint")):
         ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}]) for q in ev.prompt],

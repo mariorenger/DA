@@ -1085,6 +1085,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_s0d", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
+    # round 62 recovery for dev shard 2 after the 12-hour cut: the missing arms in two kernels (watchdog and chunked thinking)
+    "R62_s2b": """{
+    "g": {"0,1": [("q3-8b_dev_s2b", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+                   "--arms", "plain_nothink", "ret1_hint", "ret1_ood"))]},
+}""",
+    "R62_s2c": """{
+    "g": {"0,1": [("q3-8b_dev_s2c", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+                   "--arms", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},

@@ -42,3 +42,6 @@ Thứ tự ưu tiên khi còn quota: Round 61 (8B báo cáo) > Round 61 H-P1e (1
 | 06/12 | ngpnguyen | hgcd-r61-s0d, hgcd-r62-s2 | 2 và 5 đến 7 | | s0d nửa 3 của shard 0; r62-s2 chạy; đã xóa và đẩy lại các kernel chờ cũ |
 | 06/12 | m81extend | hgcd-r62-s0, hgcd-r62-s1 | 5 đến 7 mỗi kernel | | đẩy lại với giới hạn engine, QUEUED |
 | 06/12 | nguyenpn | hgcd-r63-both | 5 đến 7 | | đẩy lại với giới hạn engine, QUEUED |
+| 07/12 | nguyenpn | hgcd-r62-s2b, hgcd-r62-s2c | 2 và 4 | | chạy lại arm thiếu của R62 shard 2 (gợi ý loại truy vấn, đồ thị chưa thấy; thinking theo đợt, có watchdog); ngpnguyen hết hạn mức tuần nên không đẩy được |
+
+Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:00 UTC, giờ kernel đã chạy hoặc đang chạy): ngpnguyen đã hết (push báo Maximum weekly GPU quota reached lúc 02:0x UTC 07/12; kernel hgcd-r61-s0d còn đang chạy); mario123475 khoảng 30 hoặc hơn (pilot 1.75, r61-s0 12 bị hủy, r61-s1 khoảng 5, r61-s0a 12 bị hủy, r61-s0c đang chạy), nên coi như gần hết; m81extend khoảng 20 và còn hai kernel R62 đang chạy (có thể đẩy tới 26 đến 30); nguyenpn khoảng 9 (còn khoảng 21). Bài học: hai kernel bị hủy ở 12 giờ tốn 24 giờ hạn mức mà không cho kết quả; từ nay mọi kernel có watchdog và lưu theo đợt.

@@ -1,0 +1,29 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "outdir": "/kaggle/working/results/ccl4_q3-8b_dev_s2",
+ "set": "dev",
+ "n": null,
+ "shard": 2,
+ "n_shards": 3,
+ "arms": [
+  "plain_nothink",
+  "ret1",
+  "ret1_hint",
+  "demo_text",
+  "think_cap",
+  "ret1_ood",
+  "plain_think"
+ ],
+ "backend": "auto",
+ "device_map": "auto",
+ "load_in_4bit": false,
+ "bs": 4,
+ "max_len": 14336,
+ "K": 4,
+ "temp": 0.7,
+ "nothink_tokens": 1500,
+ "think_tokens": 12288,
+ "cap_tokens": 1000,
+ "sc_m": 2,
+ "trans_tokens": 700
+}
