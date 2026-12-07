@@ -1112,6 +1112,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_s0b2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
                    "--arms", "plain_think"))]},
 }""",
+    # round 62: thinking arm alone for dev shards 0 and 1 (vLLM, fail fast, chunks of 60)
+    "R62v_b2_s0": """{
+    "g": {"0,1": [("q3-8b_dev_s0b2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_think"))]},
+}""",
+    "R62v_b2_s1": """{
+    "g": {"0,1": [("q3-8b_dev_s1b2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "1",
+                   "--arms", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "vllm",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
