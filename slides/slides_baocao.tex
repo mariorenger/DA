@@ -671,40 +671,145 @@ Phần không phủ là nde và nie trên đồ thị arrowhead và ett trên đ
 Hệ & Mô tả & Nguồn của mức tăng được kiểm \\
 \midrule
 CoT không thinking & chuỗi suy luận thông thường, 1500 token & mức nền \\
-Thinking & chế độ suy nghĩ dài của Qwen3 & mô hình tự suy nghĩ kỹ \\
-Thinking cùng chi phí & thinking cắt ở số token của hệ đề xuất & lượng tính toán \\
+Thinking & chế độ suy nghĩ dài của Qwen3, tối đa 12288 token & mô hình tự suy nghĩ kỹ \\
+Thinking cùng chi phí & thinking cắt ở 1000 token, gần chi phí của hệ đề xuất & lượng tính toán \\
 Lời giải mẫu dạng văn bản & cùng bốn lời giải mẫu dưới dạng chuỗi suy luận đúng, không engine & chất lượng ví dụ \\
-Một bản dịch & $K = 1$, greedy & tổng hợp nhiều bản dịch \\
-\textbf{Hệ đề xuất} & $K = 8$ bản dịch, $T = 0.7$, engine, đa số & \\
-Đồ thị chưa thấy & loại mọi lời giải mẫu cùng đồ thị & tổng quát hóa cấu trúc \\
+\textbf{Hệ đề xuất} & một bản dịch greedy cộng engine; câu engine không trả lời dùng đáp án CoT & \\
+Bỏ phiếu & bốn bản dịch lấy mẫu, đa số trên các bản được engine chấp nhận & tổng hợp nhiều bản dịch \\
+Đồ thị chưa thấy & loại mọi lời giải mẫu cùng đồ thị với câu hỏi & tổng quát hóa cấu trúc \\
 \bottomrule
 \end{tabularx}}
 
 \vspace{6pt}
-\textbf{Giả thuyết chính.} $\mathrm{acc}(\text{đề xuất}) - \max\{\mathrm{acc}(\text{thinking}), \mathrm{acc}(\text{cùng chi phí}), \mathrm{acc}(\text{mẫu văn bản})\} \ge 5$ điểm, cận dưới paired bootstrap 95\% với 10000 lần lấy mẫu lại trên 0, và số token trung bình không vượt baseline cùng chi phí. Mức tăng được quy cho engine khi hệ đề xuất hơn lời giải mẫu dạng văn bản ít nhất 3 điểm. Với $n = 1319$ và tỷ lệ cặp bất đồng 25\%, nửa độ rộng khoảng tin cậy khoảng 2.7 điểm và công suất phát hiện mức tăng thật 5 điểm là 0.95. Kết quả được lặp lại trên Qwen3-14B.
+{\footnotesize \textbf{Giả thuyết chính.} $\mathrm{acc}(\text{đề xuất}) - \max\{\mathrm{acc}(\text{thinking}), \mathrm{acc}(\text{cùng chi phí}), \mathrm{acc}(\text{mẫu văn bản})\} \ge 5$ điểm, cận dưới paired bootstrap 95\% với 10000 lần lấy mẫu lại trên 0, và số token trung bình không vượt baseline cùng chi phí. Mức tăng được quy cho engine khi hệ đề xuất hơn lời giải mẫu dạng văn bản ít nhất 3 điểm. Công suất phát hiện mức tăng thật 5 điểm là 0.95 với $n = 1319$. Trên tập pilot 150 câu, bỏ phiếu 8 bản dịch không hơn một bản dịch mà tốn gấp 2.5 lần token, nên hệ chính dùng một bản dịch và bỏ phiếu được kiểm riêng với bốn bản.}
 \end{frame}
 
-\begin{frame}{Kết quả đánh giá}
+\begin{frame}{Kết quả đánh giá trên Qwen3-8B}
 \small
-Thực nghiệm đánh giá trên Qwen3-8B đang chạy, với tập pilot để cố định ngân sách token rồi toàn bộ 1319 câu. Bảng được cập nhật khi hoàn tất, kèm phân tích theo loại truy vấn, theo bậc nhân quả và bootstrap theo cụm câu chuyện.
-
-\vspace{6pt}
 {\footnotesize
-\begin{tabularx}{\textwidth}{@{}Y Q{2.3cm} Q{2.3cm} Q{3.0cm}@{}}
+\begin{tabularx}{\textwidth}{@{}Y Q{1.9cm} Q{1.9cm} Q{3.6cm}@{}}
 \toprule
-Hệ & Độ đúng (\%) & Token mỗi câu & Chênh lệch [CI 95\%] \\
+Hệ & Độ đúng (\%) & Token mỗi câu & Hiệu so với thinking [CI 95\%] \\
 \midrule
-CoT không thinking & & & \\
-Thinking & & & \\
-Thinking cùng chi phí & & & \\
-Lời giải mẫu dạng văn bản & & & \\
-Một bản dịch & & & \\
-Hệ đề xuất & & & \\
-Đồ thị chưa thấy & & & \\
+CoT không thinking & 77.5 & 662 & \\
+Thinking & 79.3 & 2380 & \\
+Thinking cùng chi phí & 72.5 & 982 & \\
+Lời giải mẫu dạng văn bản & 74.3 & 562 & \\
+\textbf{Engine, một bản dịch} & \textbf{90.7} & 851 & $+11.4\ [+8.2, +14.6]$ \\
+Engine, đồ thị chưa thấy & 88.7 & 854 & $+9.4\ [+6.4, +12.5]$ \\
+Engine, bỏ phiếu bốn bản dịch & 90.1 & 1416 & \\
 \midrule
 Trần: engine trên biểu diễn đúng & 95.8 & & \\
 \bottomrule
 \end{tabularx}}
+
+\vspace{4pt}
+{\scriptsize\color{mid} Số liệu tạm trên 879 trong 1319 câu của tập báo cáo (hai shard, đủ 18 câu chuyện). Phần còn lại, gồm thinking đầy đủ trên 440 câu, đang được chạy lại sau khi một kernel bị cắt ở giới hạn thời gian. Với bootstrap theo cụm câu chuyện, hiệu so với thinking là $+11.4\ [+6.4, +17.2]$.}
+
+\vspace{4pt}
+Hệ đề xuất hơn thinking 11.4 điểm với 0.36 lần token, hơn lời giải mẫu văn bản 16.4 điểm, và vẫn hơn thinking 9.4 điểm trên đồ thị chưa thấy. Bỏ phiếu bốn bản không giúp thêm ($-0.6\ [-1.5, +0.3]$). Trên cả 1319 câu, hệ đề xuất đạt 89.8\%.
+\end{frame}
+
+\begin{frame}{Kết quả theo loại truy vấn và theo bậc nhân quả}
+\small
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+{\footnotesize\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\linewidth}{@{}Y Q{0.7cm} Q{0.9cm} Q{0.9cm} Q{0.9cm} Q{0.9cm}@{}}
+\toprule
+Loại truy vấn & $n$ & CoT & Think. & Mẫu văn bản & Engine \\
+\midrule
+backadj & 139 & 44.6 & 41.7 & 45.3 & \textbf{95.7} \\
+collider\_bias & 28 & 53.6 & 50.0 & 50.0 & \textbf{100} \\
+ett & 78 & 62.8 & 59.0 & 48.7 & \textbf{84.6} \\
+nie & 70 & 72.9 & 78.6 & 55.7 & \textbf{85.7} \\
+det-counterfactual & 93 & 77.4 & 73.1 & 72.0 & \textbf{82.8} \\
+nde & 43 & 62.8 & 86.0 & 69.8 & 79.1 \\
+marginal & 141 & 94.3 & 100 & 95.7 & 97.9 \\
+correlation & 143 & 96.5 & 98.6 & 98.6 & 96.5 \\
+exp\_away & 27 & 96.3 & 100 & 88.9 & 96.3 \\
+ate & 117 & 92.3 & 94.0 & 87.2 & 82.9 \\
+\bottomrule
+\end{tabularx}}
+\end{column}
+\begin{column}{0.4\textwidth}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}Y Q{0.6cm} Q{0.9cm} Q{0.9cm}@{}}
+\toprule
+Bậc & $n$ & Think. & Engine \\
+\midrule
+1, liên kết & 311 & 99.4 & 97.1 \\
+2, can thiệp & 284 & 64.1 & 90.8 \\
+3, phản thực & 284 & 72.5 & 83.5 \\
+\bottomrule
+\end{tabularx}}
+\end{column}
+\end{columns}
+\vspace{4pt}
+Mức tăng tập trung ở các loại cần chọn đúng tập điều chỉnh hoặc tính phản thực: backadj từ 42\% lên 96\%, ett từ 59\% lên 85\%. Ở các loại chỉ đòi hỏi đọc xác suất (marginal, correlation) thinking đã đạt gần trần. Loại ate là chỗ engine kém hơn thinking (82.9\% so với 94.0\%), do lỗi dịch chứ không do engine, như trang sau cho thấy.
+\end{frame}
+
+\begin{frame}{Phân tích lỗi của bước dịch}
+\small
+Mỗi bản dịch được so với biểu diễn đúng của câu qua một song ánh giữa các biến, với điều kiện biến xử lý ứng với $X$ và biến kết quả ứng với $Y$. Trên 874 câu, 79 câu (9.0\%) có đáp án cuối sai: 28 câu do engine từ chối rồi đáp án CoT dự phòng sai, 51 câu do engine trả lời sai.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{1.6cm} Q{1.6cm} Q{1.6cm} Q{1.6cm} Q{1.6cm}@{}}
+\toprule
+Thành phần sai đầu tiên & đồ thị & loại truy vấn & chiều & xác suất & không sai \\
+\midrule
+Số câu trong 79 câu sai & 38 & 14 & 5 & 5 & 17 \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Đọc cấu trúc đồ thị từ câu chuyện là nút thắt chính. Ở các loại truy vấn cần đồ thị, chỉ 65.3\% bản dịch có đồ thị đúng hoàn toàn: đồ thị IV 24.7\%, arrowhead 48.6\%, diamond 55.8\%, fork 90.7\%. Khi đồ thị đúng, đáp án đúng 91.9\%; khi sai, 80.5\%. Xác suất gần như không bao giờ là lỗi đầu tiên. Loại truy vấn do chính mô hình gán đúng 96.0\%, trong khi loại truy vấn của lời giải mẫu truy hồi gần nhất đúng 100\% trên 1810 câu của nửa dữ liệu còn lại. Mười bảy câu không có thành phần nào sai là khoảng trống của engine ở nde, nie và ett có lời giải gốc ngoài phạm vi.
+\chot{Nút thắt của hệ nằm ở bước đọc cấu trúc đồ thị, không ở xác suất hay ở engine; cải thiện bước này là hướng tăng độ đúng còn lại.}
+\end{frame}
+
+\begin{frame}{Huấn luyện bộ dịch không hơn truy hồi lời giải mẫu}
+\small
+Từ phân tích lỗi, ta huấn luyện riêng bước dịch: QLoRA trên Qwen3-8B với 2000 câu, đồ thị IV bị giữ lại hoàn toàn khỏi huấn luyện, và so với huấn luyện đầu cuối trên chuỗi suy luận đúng cùng dữ liệu. Tập kiểm tra là 1319 câu, trong đó 241 câu IV.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{2.0cm} Q{2.0cm} Q{2.0cm}@{}}
+\toprule
+Độ đúng (\%) & Tất cả & Không IV & IV, chưa thấy \\
+\midrule
+Bộ dịch huấn luyện cộng engine, không đáp án dự phòng & 80.3 & 83.1 & 67.6 \\
+Huấn luyện đầu cuối trên đáp án & 66.5 & 67.0 & 64.3 \\
+Dịch few-shot truy hồi, không huấn luyện & 89.8 & 91.4 & 83.0 \\
+\midrule
+Bộ dịch huấn luyện cộng đáp án dự phòng, hậu kiểm & 91.2 & 92.2 & 86.7 \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Trên đồ thị chưa thấy, bộ dịch huấn luyện hơn huấn luyện đầu cuối $+3.3\ [-5.0, +11.6]$, dưới ngưỡng đăng ký $+10$, và đọc đúng đồ thị IV chỉ 7.5\% so với 24.7\% của bản few-shot. Với cùng đáp án dự phòng như hệ đề xuất, nó đạt 91.2\%, không phân biệt được với 89.8\% ($+1.4\ [-0.2, +3.0]$); phép so sánh này được chọn sau khi biết kết quả nên chỉ mang tính mô tả. Huấn luyện đầu cuối thấp hơn cả mô hình chưa huấn luyện (76.5\%), gắn với ngân sách 2000 câu.
+\end{frame}
+
+\begin{frame}{Cải thiện độ đúng không dùng engine: tự huấn luyện trên chuỗi của chính mô hình}
+\small
+Để đối chiếu với hướng dùng tri thức ngoài, ta thử cải thiện mô hình bằng chính chuỗi suy luận của nó. Qwen3-8B sinh 4254 chuỗi trên 1600 câu GSM8K huấn luyện; từ 158 câu có cả chuỗi đúng lẫn sai, ta dựng 608 cặp ưa thích và huấn luyện LoRA bằng DPO, so với huấn luyện chỉ trên các chuỗi đúng. Đánh giá trên 1500 câu GSM-Plus, ghép cặp theo câu.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{2.0cm} Q{3.4cm}@{}}
+\toprule
+Hệ & Độ đúng (\%) & Hiệu so với mô hình gốc [CI 95\%] \\
+\midrule
+Mô hình gốc & 75.5 & \\
+Huấn luyện chỉ trên chuỗi đúng & 77.2 & $+1.7\ [+0.7, +2.7]$ \\
+DPO, seed 0 & 81.0 & $+5.5\ [+3.9, +7.0]$ \\
+DPO, seed 1 & 79.5 & $+4.0\ [+2.5, +5.6]$ \\
+DPO, seed 2 & 80.7 & $+5.2\ [+3.6, +6.7]$ \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Mức tăng trung bình ba seed là $+4.9$ điểm, và phần lợi đến từ các chuỗi sai: DPO hơn huấn luyện chỉ trên chuỗi đúng $+3.8\ [+2.4, +5.3]$. Chuỗi viết ra vẫn là chất trung gian của đáp án sau huấn luyện: tỷ lệ propagate giảm 2.0 đến 3.3 điểm và repair tăng 3.3 đến 3.8 điểm. Kết quả giới hạn ở một mô hình, một tập 608 cặp và bài toán số học, không phải câu hỏi nhân quả.
 \end{frame}
 
 %% ============================================================================
@@ -715,18 +820,18 @@ Trần: engine trên biểu diễn đúng & 95.8 & & \\
 Giao thức chẩn đoán dùng GSM8K, tác vụ ngôn ngữ tự nhiên duy nhất có đáp án ngụ ý chính xác, và chỉ 30 đến 54\% chuỗi đúng của các mô hình 7B đến 14B chuyển được thành chương trình. Mọi tiền tố bị can thiệp chứa một giá trị mô hình không tự viết, nên tỷ lệ propagate mô tả hành vi dưới các chỉnh sửa như vậy và không khẳng định mô hình hành xử giống hệt với lỗi do chính nó tạo ra. Mô hình 14B chạy ở dạng NF4, và một số kết quả có một seed.
 
 \vspace{6pt}
-Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện.
+Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện. Kết quả của hệ đề xuất là số liệu tạm trên hai phần ba tập báo cáo và chưa được lặp lại trên mô hình 14B. Toàn bộ kết quả của hệ này nằm trên một bộ dữ liệu tổng hợp, nên chưa có bằng chứng cho dữ liệu nhân quả thật.
 \end{frame}
 
 \begin{frame}{Kết luận và hướng phát triển}
-\small
+\footnotesize
 Luận văn đề xuất một giao thức can thiệp có đáp án ngụ ý chính xác cho chuỗi suy luận và dùng nó để chỉ ra rằng chuỗi viết ra là chất trung gian nhân quả của đáp án ở tám mô hình thuộc ba họ, từ 1.5B tới 14B, với kết quả lặp lại qua hai giao thức và hai seed. Mô hình thực thi trung thực trạng thái đã bị sửa và chỉ tính lại khi được nhắc. Ba kết quả phương pháp luận đi kèm: phép đo nhị phân đánh giá quá cao sự trung gian, benchmark detector dựng bằng can thiệp có thể bị giải tầm thường, và AUROC gộp có thể phản ánh độ khó câu hỏi thay vì tính đúng.
 
 \vspace{6pt}
-Vì tín hiệu nội tại không đủ để mô hình tự kiểm chứng, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả. Hệ truy hồi, dịch sang lược đồ hình thức và engine định danh tổng quát đạt trần 95.8\% trên biểu diễn đúng, và được đánh giá với tách câu chuyện, kiểm soát rò rỉ và baseline cùng chi phí, cho phép quy mức tăng cho từng thành phần.
+Vì tín hiệu nội tại không đủ để mô hình tự kiểm chứng, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả. Hệ truy hồi, dịch sang lược đồ hình thức và engine định danh tổng quát đạt 90.7\% trên hai phần ba tập báo cáo, hơn thinking 11.4 điểm với 0.36 lần token và hơn lời giải mẫu dạng văn bản 16.4 điểm, nên mức tăng đến từ engine. Phân tích lỗi cho thấy nút thắt còn lại là đọc cấu trúc đồ thị; huấn luyện riêng bước dịch với 2000 câu không vượt việc truy hồi bốn lời giải mẫu gần nhất. Để đối chiếu, tự huấn luyện bằng DPO trên chuỗi của chính mô hình tăng độ đúng số học $+4.9$ điểm qua ba seed mà vẫn giữ chuỗi làm chất trung gian.
 
 \vspace{6pt}
-Hướng phát triển gồm huấn luyện riêng bước dịch bằng QLoRA và so với huấn luyện đầu cuối trên đồ thị chưa thấy, mở rộng engine sang câu hỏi nhân quả trên dữ liệu bảng thật với các thiết kế DiD, RDD và biến công cụ, và dùng engine làm bộ kiểm chứng trong huấn luyện tăng cường.
+Hướng phát triển gồm cải thiện việc đọc đồ thị bằng ngân sách huấn luyện lớn hơn hoặc kiểm tra đồ thị qua nhiều bản dịch, kiểm chứng trên các câu chuyện chưa dùng và trên mô hình 14B, mở rộng engine sang câu hỏi nhân quả trên dữ liệu bảng thật với các thiết kế DiD, RDD và biến công cụ, và dùng engine làm bộ kiểm chứng trong huấn luyện tăng cường.
 \end{frame}
 
 %% ============================================================================
