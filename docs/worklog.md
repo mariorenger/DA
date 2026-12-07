@@ -50,3 +50,4 @@
 | 07/12 19:00 | Corr2Cause đóng: trên cả ba phiên bản (gốc, paraphrase, refactorization) 100% giả thiết nằm trong ba mẫu câu, giả thuyết chỉ 4 đến 5 dạng; bước dịch là biểu thức chính quy, không đáng chạy GPU. Lần kiểm tra đầu cho 0% là lỗi của đoạn kiểm tra (mẫu câu thiếu dạng liệt kê có dấu phẩy), đã sửa | `docs/benchmark_axes.md` |
 | 07/12 19:55 | Lượt kiểm tra định kỳ: không còn token Kaggle đầy đủ trong ngữ cảnh (bị tóm tắt), nên không kiểm tra được kernel hgcd-r62v-b2-s0 trên nguyenpn và chưa đẩy được R62v_b2_s1. Cần người dùng gửi lại token (ưu tiên nguyenpn). Không có việc CPU mới ngoài chờ verdict R62. |
 | 07/12 20:50 | Lượt kiểm tra định kỳ: vẫn chưa có token Kaggle trong ngữ cảnh; không kiểm tra hay đẩy kernel. Chờ người dùng gửi lại token (ưu tiên nguyenpn). |
+| 07/12 21:50 | Kiểm tra định kỳ: vẫn thiếu token Kaggle, không có thay đổi. |
