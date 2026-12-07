@@ -1036,28 +1036,28 @@ NOTEBOOKS = {
     # round 61 (REVIEW.md; docs/survey/phase2/EVAL_1.md section 5): retrieval + translation + causal engine, CLadder with the question
     # round 61 report shards (REVIEW.md pilot verdict and amendment): K=4, think 12288, cap 1000, max_len 14336 are the cladder4 defaults
     "R61_s0": """{
-    "g": {"0,1": [("q3-8b_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "0",
+    "g": {"0,1": [("q3-8b_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
                    "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
 }""",
     "R61_s1": """{
-    "g": {"0,1": [("q3-8b_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "1",
+    "g": {"0,1": [("q3-8b_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "1",
                    "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
 }""",
     "R61_s2": """{
-    "g": {"0,1": [("q3-8b_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+    "g": {"0,1": [("q3-8b_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1", "demo_text", "think_cap", "ret1_ood", "retK", "plain_think"))]},
 }""",
     # round 62 (REVIEW.md): cross-fitted replication on half B and the retrieved query-type hint
     "R62_s0": """{
-    "g": {"0,1": [("q3-8b_dev_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "0",
+    "g": {"0,1": [("q3-8b_dev_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
                    "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
 }""",
     "R62_s1": """{
-    "g": {"0,1": [("q3-8b_dev_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "1",
+    "g": {"0,1": [("q3-8b_dev_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "1",
                    "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
 }""",
     "R62_s2": """{
-    "g": {"0,1": [("q3-8b_dev_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+    "g": {"0,1": [("q3-8b_dev_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1", "ret1_hint", "demo_text", "think_cap", "ret1_ood", "plain_think"))]},
 }""",
     # round 63 (REVIEW.md): trained translator against answer-only fine-tuning, graph IV held out
@@ -1069,38 +1069,51 @@ NOTEBOOKS = {
 }""",
     # round 61 recovery: shard 0 of 3 (= shards 0 and 3 of 6) re-run for the arms missing after the 12-hour cut
     "R61_s0a": """{
-    "g": {"0,1": [("q3-8b_s0a", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "0",
+    "g": {"0,1": [("q3-8b_s0a", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "6", "--shard", "0",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
     "R61_s0b": """{
-    "g": {"0,1": [("q3-8b_s0b", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
+    "g": {"0,1": [("q3-8b_s0b", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "6", "--shard", "3",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
     # round 61 recovery with the engine time limit (halves c and d of shard 0)
     "R61_s0c": """{
-    "g": {"0,1": [("q3-8b_s0c", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "0",
+    "g": {"0,1": [("q3-8b_s0c", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "6", "--shard", "0",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
     "R61_s0d": """{
-    "g": {"0,1": [("q3-8b_s0d", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "auto", "--n_shards", "6", "--shard", "3",
+    "g": {"0,1": [("q3-8b_s0d", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "6", "--shard", "3",
                    "--arms", "plain_nothink", "ret1_ood", "plain_think"))]},
 }""",
     # round 62 recovery for dev shard 2 after the 12-hour cut: the missing arms in two kernels (watchdog and chunked thinking)
     "R62_s2b": """{
-    "g": {"0,1": [("q3-8b_dev_s2b", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+    "g": {"0,1": [("q3-8b_dev_s2b", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1_hint", "ret1_ood"))]},
 }""",
     "R62_s2c": """{
-    "g": {"0,1": [("q3-8b_dev_s2c", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "auto", "--n_shards", "3", "--shard", "2",
+    "g": {"0,1": [("q3-8b_dev_s2c", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_think"))]},
 }""",
+    # round 62 recovery on vLLM only (fail fast): hint, other graphs and thinking for each dev shard
+    "R62v_s0": """{
+    "g": {"0,1": [("q3-8b_dev_s0v", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1_hint", "ret1_ood", "plain_think"))]},
+}""",
+    "R62v_s1": """{
+    "g": {"0,1": [("q3-8b_dev_s1v", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "1",
+                   "--arms", "plain_nothink", "ret1_hint", "ret1_ood", "plain_think"))]},
+}""",
+    "R62v_s2": """{
+    "g": {"0,1": [("q3-8b_dev_s2v", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
+                   "--arms", "plain_nothink", "ret1_hint", "ret1_ood", "plain_think"))]},
+}""",
     "R61_pilot": """{
-    "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "auto",
+    "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "vllm",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61",)   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():

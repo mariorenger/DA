@@ -134,19 +134,37 @@ class Gen:
         self.bs = bs
         self.kind = None
         if backend in ("auto", "vllm"):
-            try:
-                from vllm import LLM
-                import torch
-                kw = dict(model=model, dtype="half", tensor_parallel_size=max(1, torch.cuda.device_count()),
-                          max_model_len=max_len, gpu_memory_utilization=0.90, enforce_eager=False, seed=0)
-                if load_in_4bit:
-                    kw.update(quantization="bitsandbytes")
-                self.llm = LLM(**kw)
-                self.kind = "vllm"
-            except Exception as e:                                  # noqa: BLE001
+            # the report kernels that "stalled" had in fact run on the transformers backend, about ten times slower, after
+            # vLLM failed to initialise ("Engine core initialization failed", or no vllm module): initialise with retries on
+            # fresh ports, and with --backend vllm fail at once instead of falling back silently
+            import gc
+            import random as _random
+            last = None
+            for attempt in range(3):
+                try:
+                    os.environ["VLLM_PORT"] = str(_random.randint(20000, 45000))
+                    os.environ["MASTER_PORT"] = str(_random.randint(46000, 60000))
+                    from vllm import LLM
+                    import torch
+                    kw = dict(model=model, dtype="half", tensor_parallel_size=max(1, torch.cuda.device_count()),
+                              max_model_len=max_len, gpu_memory_utilization=0.90, enforce_eager=False, seed=0)
+                    if load_in_4bit:
+                        kw.update(quantization="bitsandbytes")
+                    self.llm = LLM(**kw)
+                    self.kind = "vllm"
+                    break
+                except Exception as e:                              # noqa: BLE001
+                    last = e
+                    _log(f"vllm init attempt {attempt + 1} failed ({type(e).__name__}: {str(e)[:200]})")
+                    if isinstance(e, ModuleNotFoundError):
+                        break
+                    gc.collect()
+                    time.sleep(60 * (attempt + 1))
+            if self.kind is None:
                 if backend == "vllm":
-                    raise
-                _log(f"vllm unavailable ({type(e).__name__}: {str(e)[:200]}); using transformers")
+                    _log("vllm required and unavailable: exiting")
+                    raise SystemExit(4)
+                _log(f"vllm unavailable ({type(last).__name__}); using transformers")
         if self.kind is None:
             from .lm import LM
             self.lm = LM(model, device_map=device_map, load_in_4bit=load_in_4bit)
