@@ -1107,6 +1107,11 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_dev_s2v", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret1_hint", "ret1_ood", "plain_think"))]},
 }""",
+    # round 61: thinking arm for report shard 0 on vLLM (fail fast, chunks of 60)
+    "R61v_s0b2": """{
+    "g": {"0,1": [("q3-8b_s0b2", "Qwen/Qwen3-8B", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_think"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "vllm",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
