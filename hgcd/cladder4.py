@@ -146,8 +146,11 @@ class Gen:
                     os.environ["MASTER_PORT"] = str(_random.randint(46000, 60000))
                     from vllm import LLM
                     import torch
+                    # memory settings by attempt: at 0.90 the CUDA-graph capture sometimes runs out of memory on a T4 (the same
+                    # vLLM 0.34.0 worked on two report shards and failed on others); lower use first, then no graphs
+                    util, eager = ((0.86, False), (0.82, True), (0.76, True))[attempt]
                     kw = dict(model=model, dtype="half", tensor_parallel_size=max(1, torch.cuda.device_count()),
-                              max_model_len=max_len, gpu_memory_utilization=0.90, enforce_eager=False, seed=0)
+                              max_model_len=max_len, gpu_memory_utilization=util, enforce_eager=eager, seed=0)
                     if load_in_4bit:
                         kw.update(quantization="bitsandbytes")
                     self.llm = LLM(**kw)
