@@ -43,9 +43,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--drop", nargs="*", default=[], help="arms to ignore (an arm run on part of the items would shrink the complete set)")
     a = ap.parse_args()
     runs = sorted({r for p in a.runs for r in glob.glob(p)})
     d = merge(runs)
+    for k in a.drop:
+        for c in (k, "tok_" + k, k + "_raw"):
+            if c in d:
+                d = d.drop(columns=[c])
     os.makedirs(a.out, exist_ok=True)
     have = [k for k in ARMS if k in d and d[k].notna().any()]
     # a missing value in an arm column means the arm did not run on that id (cladder4 writes "unparsed" for a run without an
