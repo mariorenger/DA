@@ -74,3 +74,4 @@
 | 08/12 16:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b vẫn QUEUED (khoảng 5 giờ). |
 | 08/12 17:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b vẫn QUEUED (khoảng 6 giờ). |
 | 08/12 18:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b vẫn QUEUED (khoảng 7 giờ). |
+| 08/12 19:55 | `hgcd-r62v-b2-s1` đã RUNNING (nguyenpn, bắt đầu sau khoảng 8 giờ chờ). `hgcd-r64-14b` chạy xong sau 0.2 giờ nhưng thất bại: vLLM bản này không hỗ trợ `quantization="bitsandbytes"` ("Unknown quantization method"), không có kết quả. Sửa: dùng checkpoint AWQ chính thức `Qwen/Qwen3-14B-AWQ`, ghi bổ sung đăng ký ở REVIEW.md (giả thuyết, ngưỡng, tập câu không đổi), đẩy lại phiên bản 2. Log lỗi: results/cladder4/q3-14b_s0_raw/. |

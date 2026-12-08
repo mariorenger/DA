@@ -1,0 +1,26 @@
+{
+ "model": "Qwen/Qwen3-14B",
+ "outdir": "/kaggle/working/results/ccl4_q3-14b_s0_think",
+ "set": "report",
+ "n": null,
+ "shard": 0,
+ "n_shards": 3,
+ "arms": [
+  "plain_think"
+ ],
+ "backend": "vllm",
+ "device_map": "auto",
+ "load_in_4bit": true,
+ "bs": 4,
+ "max_len": 10240,
+ "K": 4,
+ "temp": 0.7,
+ "nothink_tokens": 1500,
+ "think_tokens": 8192,
+ "cap_tokens": 1000,
+ "sc_m": 2,
+ "gen_timeout_min": 60,
+ "chunk": 60,
+ "think_hours": 9.0,
+ "trans_tokens": 700
+}

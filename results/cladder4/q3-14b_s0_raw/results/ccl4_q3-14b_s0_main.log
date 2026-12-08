@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   0.1 min] report: 440 items, 18 stories; pool 5491 demonstrations
+(MainProcess pid=139) INFO 12-08 19:40:22 [startup.py:96] non-default args: {'dtype': 'half', 'max_model_len': 10240, 'gpu_memory_utilization': 0.86, 'disable_log_stats': True, 'quantization': 'bitsandbytes', 'renderer_num_workers': 1, 'model': 'Qwen/Qwen3-14B'}
+(MainProcess pid=139) INFO 12-08 19:40:36 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=139) WARNING 12-08 19:40:36 [model.py:2781] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=139) INFO 12-08 19:40:36 [model.py:2434] Using max model len 10240
+[   0.7 min] vllm init attempt 1 failed (ValidationError: 1 validation error for ModelConfig
+  Value error, Unknown quantization method: bitsandbytes. Must be one of ['awq', 'auto_awq', 'fp8', 'w4afp8', 'fbgemm_fp8', 'modelopt', 'modelopt_fp4', 'modelopt_mxf)
+(MainProcess pid=139) INFO 12-08 19:41:38 [startup.py:96] non-default args: {'dtype': 'half', 'max_model_len': 10240, 'gpu_memory_utilization': 0.82, 'disable_log_stats': True, 'quantization': 'bitsandbytes', 'enforce_eager': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen3-14B'}
+(MainProcess pid=139) INFO 12-08 19:41:38 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=139) WARNING 12-08 19:41:38 [model.py:2781] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=139) INFO 12-08 19:41:38 [model.py:2434] Using max model len 10240
+[   1.7 min] vllm init attempt 2 failed (ValidationError: 1 validation error for ModelConfig
+  Value error, Unknown quantization method: bitsandbytes. Must be one of ['awq', 'auto_awq', 'fp8', 'w4afp8', 'fbgemm_fp8', 'modelopt', 'modelopt_fp4', 'modelopt_mxf)
+(MainProcess pid=139) INFO 12-08 19:43:38 [startup.py:96] non-default args: {'dtype': 'half', 'max_model_len': 10240, 'gpu_memory_utilization': 0.76, 'disable_log_stats': True, 'quantization': 'bitsandbytes', 'enforce_eager': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen3-14B'}
+(MainProcess pid=139) INFO 12-08 19:43:39 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=139) WARNING 12-08 19:43:39 [model.py:2781] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=139) INFO 12-08 19:43:39 [model.py:2434] Using max model len 10240
+[   3.7 min] vllm init attempt 3 failed (ValidationError: 1 validation error for ModelConfig
+  Value error, Unknown quantization method: bitsandbytes. Must be one of ['awq', 'auto_awq', 'fp8', 'w4afp8', 'fbgemm_fp8', 'modelopt', 'modelopt_fp4', 'modelopt_mxf)
+[   6.7 min] vllm required and unavailable: exiting

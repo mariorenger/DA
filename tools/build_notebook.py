@@ -1122,9 +1122,9 @@ NOTEBOOKS = {
                    "--arms", "plain_think"))]},
 }""",
     "R61_14b": """{
-    "g": {"0": [("q3-14b_s0_think", "Qwen/Qwen3-14B", "ccl4", ("--set", "report", "--backend", "vllm", "--load_in_4bit", "--n_shards", "3", "--shard", "0",
+    "g": {"0": [("q3-14b_s0_think", "Qwen/Qwen3-14B-AWQ", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
                    "--arms", "plain_think", "--think_tokens", "8192", "--max_len", "10240"))],
-          "1": [("q3-14b_s0_main", "Qwen/Qwen3-14B", "ccl4", ("--set", "report", "--backend", "vllm", "--load_in_4bit", "--n_shards", "3", "--shard", "0",
+          "1": [("q3-14b_s0_main", "Qwen/Qwen3-14B-AWQ", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
                    "--arms", "plain_nothink", "think_cap", "demo_text", "ret1", "--max_len", "10240"))]},
 }""",
     "R61_pilot": """{
