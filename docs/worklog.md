@@ -68,3 +68,4 @@
 | 08/12 11:50 | Quota tuần: m81extend, ngpnguyen, mario123475 vẫn báo "Maximum weekly GPU quota of 30.00 hours reached"; chỉ nguyenpn còn đẩy được. Đăng ký Round 64 (H-P1e, Qwen3-14B NF4, shard 0 báo cáo 440 câu, B2 giới hạn 8192 token) trong REVIEW.md rồi đẩy `nguyenpn/hgcd-r64-14b` (hai việc trên hai GPU: thinking và các arm còn lại; ước 4 giờ). nguyenpn đang chạy hai kernel (r62v-b2-s1 và r64-14b); nếu hết quota tuần giữa chừng, kernel có thể bị hủy, output một phần sẽ được giữ. |
 | 08/12 11:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b (nguyenpn) vẫn QUEUED; không có việc CPU mới. |
 | 08/12 12:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b vẫn QUEUED (khoảng 1 giờ; kernel b2-s0 trước đó chờ hàng đợi khoảng 10 giờ). Không có việc CPU mới. |
+| 08/12 13:50 | Kiểm tra định kỳ: hgcd-r62v-b2-s1 và hgcd-r64-14b vẫn QUEUED (khoảng 2 giờ). |
