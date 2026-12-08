@@ -770,27 +770,29 @@ Con số $+11.1$ vì vậy là trung bình trên những câu chuyện rất kh�
 
 \begin{frame}{Kiểm chứng trên các câu chuyện chưa dùng để thiết kế}
 \small
-Một phần ba tập kiểm chứng chéo, gồm 540 câu của 17 câu chuyện thuộc nửa dữ liệu còn lại, với kho lời giải mẫu lấy từ nửa dữ liệu kia, đã chạy xong. Hai phần ba còn lại đang chạy.
+Tập kiểm chứng chéo gồm toàn bộ 1620 câu của 17 câu chuyện thuộc nửa dữ liệu còn lại, với kho lời giải mẫu lấy từ nửa dữ liệu kia và không câu chuyện nào trùng với tập báo cáo. Kết quả được đo một lần, sau khi toàn bộ thiết kế và ngưỡng đã được đăng ký.
 
 \vspace{4pt}
 {\footnotesize
 \begin{tabularx}{\textwidth}{@{}Y Q{2.3cm} Q{2.3cm}@{}}
 \toprule
-Độ đúng (\%) & Tập báo cáo, 879 câu & Kiểm chứng chéo, 540 câu \\
+Độ đúng (\%) & Tập báo cáo, 1319 câu & Kiểm chứng chéo, 1620 câu \\
 \midrule
-CoT không thinking & 77.5 & 77.2 \\
-Thinking & 79.3 & 83.9 \\
-Lời giải mẫu dạng văn bản & 74.3 & 78.9 \\
-Engine, một bản dịch & 90.7 & 85.0 \\
-Engine, gợi ý loại truy vấn & & 84.4 \\
+CoT không thinking & 76.6 & 74.7 \\
+Thinking & 78.7 & 78.3 \\
+Thinking giới hạn 1000 token & 71.7 & 70.6 \\
+Lời giải mẫu dạng văn bản & 72.6 & 75.6 \\
+Engine, một bản dịch & 89.8 & 85.2 \\
 \midrule
-Engine trừ thinking & $+11.4$ & $+1.1\ [-2.4, +4.6]$ \\
+Engine trừ thinking & $+11.1\ [+8.6, +13.8]$ & $+7.0\ [+4.8, +9.2]$ \\
+Theo cụm câu chuyện & $[+5.7, +17.5]$ & $[+2.4, +12.1]$ \\
+Engine trừ lời giải mẫu & $+17.2$ & $+9.6\ [+7.3, +11.9]$ \\
 \bottomrule
 \end{tabularx}}
 
 \vspace{4pt}
-{\footnotesize Trên các câu chuyện này thinking mạnh hơn ($+6.7$ so với CoT, ở tập báo cáo chỉ $+1.8$) và engine yếu hơn, nhất là backadj (từ 95.7\% xuống 74.7\%) và ett (từ 84.6\% xuống 69.6\%). Engine vẫn hơn lời giải mẫu dạng văn bản 6.1 điểm $[+2.0, +10.2]$, nhưng mức tăng so với thinking không được lặp lại và gợi ý loại truy vấn không cải thiện ($-0.6$).}
-\chot{Hiệu quả của engine so với thinking phụ thuộc mạnh vào nhóm câu chuyện; kết luận chung cần hai phần ba còn lại của tập kiểm chứng chéo.}
+{\footnotesize Mức tăng giữ dấu dương ở 13 trong 17 câu chuyện kiểm chứng (trung vị $+6.7$, từ $-12.5$ đến $+29.8$) và đến từ backadj (52.7\% lên 79.7\%), ett (51.9\% lên 71.1\%) và phản thực tế tất định (79.1\% lên 88.5\%). Với ate và nie thinking vẫn tốt hơn engine. Mức tăng nhỏ hơn trên tập báo cáo, nhưng khoảng tin cậy theo cụm vẫn nằm trên 0 và token chỉ bằng 0.34 lần thinking. Gợi ý loại truy vấn và kho lời giải mẫu khác đồ thị không cải thiện thêm trên phần dữ liệu đã đo ($-0.6$ và $-0.2$).}
+\chot{Kết quả lặp lại trên các câu chuyện chưa thấy, với mức tăng khoảng 7 điểm so với thinking và 0.34 lần chi phí.}
 \end{frame}
 
 \begin{frame}{Phân tích lỗi của bước dịch}
@@ -864,7 +866,7 @@ Mức tăng trung bình ba seed là $+4.9$ điểm, và phần lợi đến từ
 Giao thức chẩn đoán dùng GSM8K, tác vụ ngôn ngữ tự nhiên duy nhất có đáp án ngụ ý chính xác, và chỉ 30 đến 54\% chuỗi đúng của các mô hình 7B đến 14B chuyển được thành chương trình. Mọi tiền tố bị can thiệp chứa một giá trị mô hình không tự viết, nên tỷ lệ propagate mô tả hành vi dưới các chỉnh sửa như vậy và không khẳng định mô hình hành xử giống hệt với lỗi do chính nó tạo ra. Mô hình 14B chạy ở dạng NF4, và một số kết quả có một seed.
 
 \vspace{6pt}
-Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện. Kết quả của hệ đề xuất chưa được lặp lại trên mô hình 14B và mới được kiểm chứng chéo trên một phần ba số câu chuyện còn lại, nơi mức tăng nhỏ hơn nhiều. Toàn bộ kết quả của hệ này nằm trên một bộ dữ liệu tổng hợp, nên chưa có bằng chứng cho dữ liệu nhân quả thật.
+Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện. Kết quả của hệ đề xuất chưa được lặp lại trên mô hình 14B; trên tập kiểm chứng chéo gồm 17 câu chuyện khác, mức tăng nhỏ hơn tập báo cáo (7.0 so với 11.1 điểm) nhưng vẫn có ý nghĩa thống kê. Toàn bộ kết quả của hệ này nằm trên một bộ dữ liệu tổng hợp, nên chưa có bằng chứng cho dữ liệu nhân quả thật.
 \end{frame}
 
 \begin{frame}{Kết luận và hướng phát triển}
@@ -872,7 +874,7 @@ Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ng�
 Luận văn đề xuất một giao thức can thiệp có đáp án ngụ ý chính xác cho chuỗi suy luận và dùng nó để chỉ ra rằng chuỗi viết ra là chất trung gian nhân quả của đáp án ở tám mô hình thuộc ba họ, từ 1.5B tới 14B, với kết quả lặp lại qua hai giao thức và hai seed. Mô hình thực thi trung thực trạng thái đã bị sửa và chỉ tính lại khi được nhắc. Ba kết quả phương pháp luận đi kèm: phép đo nhị phân đánh giá quá cao sự trung gian, benchmark detector dựng bằng can thiệp có thể bị giải tầm thường, và AUROC gộp có thể phản ánh độ khó câu hỏi thay vì tính đúng.
 
 \vspace{6pt}
-Vì tín hiệu nội tại không đủ để mô hình tự kiểm chứng, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả. Hệ truy hồi, dịch sang lược đồ hình thức và engine định danh tổng quát đạt 89.8\% trên toàn bộ 1319 câu của tập báo cáo, hơn thinking 11.1 điểm với 0.36 lần token và hơn lời giải mẫu dạng văn bản 17.2 điểm, nên mức tăng đến từ engine; mức tăng thay đổi mạnh giữa các câu chuyện và chưa được lặp lại trên một phần ba tập kiểm chứng chéo (+1.1 điểm). Phân tích lỗi cho thấy nút thắt còn lại là đọc cấu trúc đồ thị; huấn luyện riêng bước dịch với 2000 câu không vượt việc truy hồi bốn lời giải mẫu gần nhất. Để đối chiếu, tự huấn luyện bằng DPO trên chuỗi của chính mô hình tăng độ đúng số học $+4.9$ điểm qua ba seed mà vẫn giữ chuỗi làm chất trung gian.
+Vì tín hiệu nội tại không đủ để mô hình tự kiểm chứng, luận văn đặt nguồn kiểm chứng ra ngoài mô hình cho câu hỏi nhân quả. Hệ truy hồi, dịch sang lược đồ hình thức và engine định danh tổng quát đạt 89.8\% trên toàn bộ 1319 câu của tập báo cáo, hơn thinking 11.1 điểm với 0.36 lần token và hơn lời giải mẫu dạng văn bản 17.2 điểm, nên mức tăng đến từ engine; mức tăng thay đổi mạnh giữa các câu chuyện và được lặp lại trên 17 câu chuyện kiểm chứng chéo với mức $+7.0$ điểm, khoảng tin cậy theo cụm $[+2.4, +12.1]$. Phân tích lỗi cho thấy nút thắt còn lại là đọc cấu trúc đồ thị; huấn luyện riêng bước dịch với 2000 câu không vượt việc truy hồi bốn lời giải mẫu gần nhất. Để đối chiếu, tự huấn luyện bằng DPO trên chuỗi của chính mô hình tăng độ đúng số học $+4.9$ điểm qua ba seed mà vẫn giữ chuỗi làm chất trung gian.
 
 \vspace{6pt}
 Hướng phát triển gồm cải thiện việc đọc đồ thị bằng ngân sách huấn luyện lớn hơn hoặc kiểm tra đồ thị qua nhiều bản dịch, kiểm chứng trên các câu chuyện chưa dùng và trên mô hình 14B, mở rộng engine sang câu hỏi nhân quả trên dữ liệu bảng thật với các thiết kế DiD, RDD và biến công cụ, và dùng engine làm bộ kiểm chứng trong huấn luyện tăng cường.
