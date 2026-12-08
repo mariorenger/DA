@@ -49,3 +49,4 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 | 07/12 | nguyenpn | hgcd-r62v-s2 (đang chạy), hgcd-r61-s0b2 | 4 và 3 | | thinking R61 shard 0 trên vLLM (ưu tiên, chặn verdict chính); đã xóa r62v-s0 đang chờ; m81extend và ngpnguyen hết hạn mức, mario123475 coi như hết; nguyenpn còn khoảng 13 giờ |
 | 08/12 | nguyenpn | hgcd-r62v-b2-s0 xong; đẩy hgcd-r62v-b2-s1 | 3.5 | s0: khoảng 3.5 | thinking shard 0 và 1 của tập đánh giá chéo R62; quota nguyenpn còn ước khoảng 5 đến 9 giờ sau s0 và s1, kiểm tra khi push lỗi |
 | 08/12 | nguyenpn | hgcd-r64-14b | 4 | | H-P1e Qwen3-14B NF4, shard 0 báo cáo; chạy song song với r62v-b2-s1; quota tuần nguyenpn không rõ, có thể bị hủy |
+| 08/12 | nguyenpn | hgcd-r62v-b2-s1 xong | 3.5 | khoảng 3.5 | R62 xong; quota nguyenpn còn không rõ, hgcd-r64-14b còn đang chạy |
