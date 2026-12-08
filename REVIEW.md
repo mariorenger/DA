@@ -2036,3 +2036,6 @@ Execution of H-P1e as registered in Round 61, with these fixed choices: Qwen3-14
 
 ### Round 64 amendment (08/12/2026, after a failed start, 0.2 GPU hours)
 The first launch failed at vLLM initialisation on both jobs: this vLLM build rejects `quantization="bitsandbytes"` ("Unknown quantization method"). No result was produced. Amendment before the rerun: Qwen3-14B is loaded as the official AWQ 4-bit checkpoint `Qwen/Qwen3-14B-AWQ` (fp16 compute on T4) instead of NF4; everything else, including hypothesis H-P1e and its threshold (+3.0, lower bound above 0), the item set (report shard 0, 440 items) and the 8192-token cap for B2, is unchanged.
+
+### Round 64 amendment 2 (08/12/2026, after the second failed start, 0.2 GPU hours)
+With AWQ the weights (about 9.5 GB) leave only 0.4 GB of KV cache on one T4 (vLLM error, max length 2624). Rerun as one job on both T4 in tensor parallel (weights split, KV cache sufficient), all five arms sequentially (B1, B3, B4, M1, then B2 with a 4 hour budget, chunked so that an unfinished B2 is reported as such). Hypothesis, threshold, item set and token cap unchanged.

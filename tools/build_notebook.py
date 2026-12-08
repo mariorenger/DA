@@ -1122,10 +1122,9 @@ NOTEBOOKS = {
                    "--arms", "plain_think"))]},
 }""",
     "R61_14b": """{
-    "g": {"0": [("q3-14b_s0_think", "Qwen/Qwen3-14B-AWQ", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
-                   "--arms", "plain_think", "--think_tokens", "8192", "--max_len", "10240"))],
-          "1": [("q3-14b_s0_main", "Qwen/Qwen3-14B-AWQ", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
-                   "--arms", "plain_nothink", "think_cap", "demo_text", "ret1", "--max_len", "10240"))]},
+    "g": {"0,1": [("q3-14b_s0", "Qwen/Qwen3-14B-AWQ", "ccl4", ("--set", "report", "--backend", "vllm", "--n_shards", "3", "--shard", "0",
+                   "--arms", "plain_nothink", "think_cap", "demo_text", "ret1", "plain_think", "--think_tokens", "8192", "--max_len", "10240",
+                   "--think_hours", "4"))]},
 }""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "vllm",
