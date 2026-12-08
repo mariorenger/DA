@@ -64,3 +64,4 @@
 | 08/12 08:50 | Kiểm tra định kỳ: vẫn thiếu token Kaggle, không có thay đổi. |
 | 08/12 09:50 | Kiểm tra định kỳ: vẫn thiếu token Kaggle, không có thay đổi. |
 | 08/12 10:50 | Kiểm tra định kỳ: vẫn thiếu token Kaggle, không có thay đổi. |
+| 08/12 11:30 | Token Kaggle mới nhận. `nguyenpn/hgcd-r62v-b2-s0` xong (thinking shard 0 tập đánh giá chéo, 540 câu, khoảng 3.5 giờ kernel). Gộp shard 0 và 2 (1080 câu, 17 câu chuyện, bốn arm B1/B2/B3/B4 + M1; shard 1 chưa có B2): B1 75.5, B2 79.2 (2509 token), B3 71.3, B4 76.3, M1 85.7 (867 token). M1 trừ B2 = +6.6 [+3.9, +9.3], cụm câu chuyện [+2.6, +10.7], token 0.35; M1 trừ B4 = +9.4 [+6.7, +12.2]. Vượt ngưỡng H-X1 (+5, cận dưới cụm > 0) trên hai phần ba tập; kết quả shard 2 riêng (+1.1) là biến thiên giữa shard, không phải thất bại hệ thống. Đã đẩy `nguyenpn/hgcd-r62v-b2-s1` (thinking shard 1, ước 3.5 giờ). Kết quả: results/cladder4/dev_q3-8b_s0s2/. |
