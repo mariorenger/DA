@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "causci"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -90,6 +90,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("cl3") else
                [sys.executable, "-m", "hgcd.cladder4", "--model", model, "--outdir", out, *extra]
                if preset.startswith("ccl4") else
+               [sys.executable, "-m", "hgcd.causci", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("causci") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cltr") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
@@ -1130,13 +1132,16 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_dev_s2_demos", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret_d0", "ret_d1", "ret_d2"))]},
 }""",
+    "R66_pilot": """{
+    "g": {"0,1": [("q3-8b_causci_dev", "Qwen/Qwen3-8B", "causci", ("--set", "dev", "--backend", "vllm", "--arms", "pot", "pot_demo", "spec"))]},
+}""",
     "R61_pilot": """{
     "g": {"0,1": [("q3-8b_pilot", "Qwen/Qwen3-8B", "ccl4", ("--set", "pilot", "--backend", "vllm",
                    "--arms", "plain_nothink", "plain_think", "demo_text", "ret1", "retK", "--think_tokens", "6144", "--max_len", "10240"))]},
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
@@ -1157,6 +1162,10 @@ def build_one(name, phases):
     for m in MODULES:
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
+    if name.startswith("R66"):                      # the metadata of the tabular items (258 kB) goes along as a data file
+        meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
+        cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
+                                          f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
     cells.append(nbf.v4.new_code_cell("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))
