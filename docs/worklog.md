@@ -120,3 +120,4 @@
 | 09/12 23:50 | Kiểm tra định kỳ: không có kernel chạy, không còn token Kaggle đầy đủ (cần người dùng gửi lại); không có việc CPU mới. Chờ quota tuần (khoảng 12/12) để chạy pilot R66. |
 | 10/12 00:50 | Kiểm tra định kỳ: không có kernel chạy, không còn token Kaggle đầy đủ (cần người dùng gửi lại). CPU: thử hai biến thể khác cho IV trên CauSciBench tổng hợp (2SLS không biến kiểm soát, ước lượng Wald): trong 5% đạt 56.8% cả hai, kém 2SLS có biến kiểm soát (62.2%), nên giữ 2SLS có biến kiểm soát; sai lệch còn lại có thể do hiệu ứng vàng lấy từ mô hình sinh dữ liệu chứ không phải từ chính bộ ước lượng. |
 | 10/12 01:50 | Kiểm tra định kỳ: không có kernel chạy, không còn token Kaggle đầy đủ (cần người dùng gửi lại); không có việc CPU mới đáng làm. |
+| 10/12 02:50 | Kiểm tra định kỳ: không có kernel chạy, không còn token Kaggle đầy đủ (cần người dùng gửi lại); không có việc mới. |
