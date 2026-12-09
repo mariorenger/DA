@@ -32,3 +32,9 @@ if __name__ == "__main__":
     sub = [k for k, g in gold.items() if g["strategy"] in STRATS]
     print("items", len(q), "subset", len(sub), "unscorable", {k: gold[k]["strategy"] for k in bad},
           "scorable in subset", len([k for k in sub if k not in bad]))
+
+
+def paper_of(x):
+    """Correlation group of an item: the paper (research_papers/<design>/<paper>) or the textbook dataset."""
+    parts = Path(x["identification_spec"]).parts
+    return "/".join(parts[1:4])
