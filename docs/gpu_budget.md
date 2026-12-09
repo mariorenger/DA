@@ -50,3 +50,4 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 | 08/12 | nguyenpn | hgcd-r62v-b2-s0 xong; đẩy hgcd-r62v-b2-s1 | 3.5 | s0: khoảng 3.5 | thinking shard 0 và 1 của tập đánh giá chéo R62; quota nguyenpn còn ước khoảng 5 đến 9 giờ sau s0 và s1, kiểm tra khi push lỗi |
 | 08/12 | nguyenpn | hgcd-r64-14b | 4 | | H-P1e Qwen3-14B NF4, shard 0 báo cáo; chạy song song với r62v-b2-s1; quota tuần nguyenpn không rõ, có thể bị hủy |
 | 08/12 | nguyenpn | hgcd-r62v-b2-s1 xong | 3.5 | khoảng 3.5 | R62 xong; quota nguyenpn còn không rõ, hgcd-r64-14b còn đang chạy |
+| 09/12 | nguyenpn | hgcd-r64-14b xong (bản 3) | 4 | khoảng 3.5, cộng 0.4 hai lần lỗi | H-P1e đạt |
