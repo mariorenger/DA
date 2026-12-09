@@ -39,6 +39,7 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Chạy một lần, lưu, dùng lại: khi một thí nghiệm sinh nhiều ứng viên (đặc tả, bản dịch, chuỗi), sinh K ứng viên một lần trên GPU, lưu nguyên văn kèm prompt và mô hình (nén `.gz`, dưới vài chục MB, commit), rồi mọi biến thể bộ kiểm, ablation, placebo, bộ chọn chạy trên CPU với ứng viên đã lưu. Chỉ vòng sửa có phản hồi mới cần sinh lại. Trước khi xin quota, kiểm tra `docs/gpu_budget.md` mục "đầu ra đã lưu" xem đã có ứng viên dùng lại được chưa. Gộp nhiều arm vào một kernel để tránh khởi động vLLM nhiều lần.
 - Cổng CPU trước GPU: mọi hướng mới phải qua cổng đo trần hoặc đo phân biệt bằng CPU và đăng ký ngưỡng trước; cổng hỏng thì rẽ nhánh ngay (mục 3c).
 - Báo cáo trung thực: mỗi kết quả kèm sàn của chỉ số, công suất thống kê, và tách theo chiến lược hoặc nhóm tương quan; không gộp để che sự biến thiên.
+- Khung thống nhất (đề xuất, kiểm chứng, chọn, sửa, chưng cất), nguồn của từng thành phần và phạm vi tính mới được phép tuyên bố: `docs/novelty_and_sources.md`. Các thành phần đều có tiền lệ, không phải tất cả đều là bài A*; không tuyên bố tính mới về thuật toán.
 - Số bộ dữ liệu: CLadder là tổng hợp, CRB là thật; chỉ tuyên bố tổng quát khi có bộ thật thứ hai. Phụ thuộc vào chú thích: hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới (Round 65).
 
 ## 4. Yêu cầu bộ slide cuối
