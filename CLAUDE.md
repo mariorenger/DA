@@ -34,6 +34,13 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Danh sách đầy đủ các trục dữ liệu cần chạy (hình thức, khám phá cấu trúc, dữ liệu thật, hỏi đáp nhiều bước dự phòng), trạng thái và thứ tự: `docs/benchmark_axes.md`. Phải chạy đủ các trục có pilot, vì kết quả tốt có thể nằm ở một lĩnh vực chưa đoán trước.
 - Cần ít nhất một bộ thứ hai trên dữ liệu thật (CausalReasoningBenchmark, xem `docs/survey/phase2/D_case_study.md`), sau đó có thể thêm Corr2Cause cho trục khám phá cấu trúc. Phần tổng quát là kiến trúc (dịch sang biểu diễn hình thức, engine định danh); phần đổi theo miền là lược đồ biểu diễn và bộ ước lượng.
 
+## 3e. Phương pháp nghiên cứu và trạng thái mục tiêu (người dùng yêu cầu 09/12/2026)
+- Mục tiêu giai đoạn 2 trên CLadder đã được agent đánh giá kết luận là đạt (Qwen3-8B và 14B, số liệu ở REVIEW.md Round 61, 62, 64, 65). Người dùng muốn nâng độ phức tạp và tính khoa học, nên hướng hiện tại là kiểm chứng đặc tả định danh bằng công cụ dữ liệu trên dữ liệu bảng thật (CausalReasoningBenchmark, tập con DiD, IV, hiệu chỉnh), rồi một bộ thật thứ hai (CauSciBench phần tổng hợp cộng QRData-CI). Quyết định, cổng CPU và phương án rẽ nhánh nằm ở REVIEW.md mục "Direction decision after survey E".
+- Chạy một lần, lưu, dùng lại: khi một thí nghiệm sinh nhiều ứng viên (đặc tả, bản dịch, chuỗi), sinh K ứng viên một lần trên GPU, lưu nguyên văn kèm prompt và mô hình (nén `.gz`, dưới vài chục MB, commit), rồi mọi biến thể bộ kiểm, ablation, placebo, bộ chọn chạy trên CPU với ứng viên đã lưu. Chỉ vòng sửa có phản hồi mới cần sinh lại. Trước khi xin quota, kiểm tra `docs/gpu_budget.md` mục "đầu ra đã lưu" xem đã có ứng viên dùng lại được chưa. Gộp nhiều arm vào một kernel để tránh khởi động vLLM nhiều lần.
+- Cổng CPU trước GPU: mọi hướng mới phải qua cổng đo trần hoặc đo phân biệt bằng CPU và đăng ký ngưỡng trước; cổng hỏng thì rẽ nhánh ngay (mục 3c).
+- Báo cáo trung thực: mỗi kết quả kèm sàn của chỉ số, công suất thống kê, và tách theo chiến lược hoặc nhóm tương quan; không gộp để che sự biến thiên.
+- Số bộ dữ liệu: CLadder là tổng hợp, CRB là thật; chỉ tuyên bố tổng quát khi có bộ thật thứ hai. Phụ thuộc vào chú thích: hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới (Round 65).
+
 ## 4. Yêu cầu bộ slide cuối
 - Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
 - Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.

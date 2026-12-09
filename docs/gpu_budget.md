@@ -52,3 +52,13 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 | 08/12 | nguyenpn | hgcd-r62v-b2-s1 xong | 3.5 | khoảng 3.5 | R62 xong; quota nguyenpn còn không rõ, hgcd-r64-14b còn đang chạy |
 | 09/12 | nguyenpn | hgcd-r64-14b xong (bản 3) | 4 | khoảng 3.5, cộng 0.4 hai lần lỗi | H-P1e đạt |
 | 09/12 | nguyenpn | hgcd-r65-d | 1.5 | 0.8 | R65 số lời giải mẫu 0, 1, 2 trên dev shard 2 |
+
+
+## Đầu ra đã lưu (dùng lại trước khi xin quota)
+| Thư mục | Nội dung | Dùng lại cho |
+|---|---|---|
+| results/cladder4/dev_q3-8b_all | merged_items.csv, đủ arm B1, B2, B3, B4, M1 trên 1620 câu kiểm chứng chéo | mọi phân tích CPU về chọn bản dịch hoặc quay về thinking |
+| results/cladder4/final_q3-8b | 1319 câu tập báo cáo | tương tự |
+| results/cladder4/final_q3-14b | 440 câu, Qwen3-14B AWQ | tương tự |
+| results/cladder4/dev_q3-8b_s2_demos | arm 0, 1, 2 lời giải mẫu, 540 câu | đường cong theo số chú thích |
+Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt và tên mô hình, nén `.gz`, ghi một dòng vào bảng này.
