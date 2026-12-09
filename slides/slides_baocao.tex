@@ -154,7 +154,7 @@ Engine định danh & CLadder v1.5 & Qwen3-8B, Qwen3-14B & 1319 câu đánh giá
 \end{tabularx}}
 
 \vspace{6pt}
-Tài nguyên tính toán là hai GPU T4 16 GB trên Kaggle cho mỗi phiên, tối đa 12 giờ; mô hình 14B và 32B chạy ở dạng lượng tử hóa NF4. Mọi khoảng tin cậy là 95\% bằng bootstrap theo câu hỏi hoặc theo cụm câu chuyện.
+Tài nguyên tính toán là hai GPU T4 16 GB trên Kaggle cho mỗi phiên, tối đa 12 giờ; mô hình 14B chạy ở dạng lượng tử hóa NF4, riêng thí nghiệm engine trên CLadder dùng điểm kiểm AWQ 4 bit. Mọi khoảng tin cậy là 95\% bằng bootstrap theo câu hỏi hoặc theo cụm câu chuyện.
 \end{frame}
 
 %% ============================================================================
@@ -795,6 +795,29 @@ Engine trừ lời giải mẫu & $+17.2$ & $+9.6\ [+7.3, +11.9]$ \\
 \chot{Kết quả lặp lại trên các câu chuyện chưa thấy, với mức tăng khoảng 7 điểm so với thinking và 0.34 lần chi phí.}
 \end{frame}
 
+\begin{frame}{Lặp lại trên mô hình 14B}
+\small
+Cùng quy trình được chạy trên Qwen3-14B ở dạng lượng tử hóa AWQ 4 bit, trên một phần ba tập báo cáo (440 câu, 18 câu chuyện). Thinking của baseline được giới hạn 8192 token và trung bình chỉ dùng 1452 token nên giới hạn này hầu như không cắt chuỗi.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{2.2cm} Q{2.2cm}@{}}
+\toprule
+Hệ & Độ đúng (\%) & Token trung bình \\
+\midrule
+CoT không thinking & 72.3 & 562 \\
+Thinking & 78.0 & 1452 \\
+Thinking giới hạn 1000 token & 74.3 & 868 \\
+Lời giải mẫu dạng văn bản & 78.4 & 508 \\
+Engine, một bản dịch & 89.8 & 750 \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Engine hơn baseline mạnh nhất, là lời giải mẫu dạng văn bản, $+11.4$ điểm với khoảng tin cậy $[+6.8, +15.9]$ và khoảng theo cụm câu chuyện $[+4.5, +18.9]$, trong khi chỉ dùng 0.52 lần token của thinking. Phần thắng đến từ backadj (từ 55.3\% lên 93.4\%) và ett (từ 65.2\% lên 93.5\%); ở nde engine thấp hơn thinking, đúng với phần mà engine không phủ.
+\chot{Mức tăng so với baseline mạnh nhất cùng chi phí xuất hiện ở cả hai mô hình trên 7B.}
+\end{frame}
+
 \begin{frame}{Phân tích lỗi của bước dịch}
 \small
 Mỗi bản dịch được so với biểu diễn đúng của câu qua một song ánh giữa các biến, với điều kiện biến xử lý ứng với $X$ và biến kết quả ứng với $Y$. Trên 874 câu, 79 câu (9.0\%) có đáp án cuối sai: 28 câu do engine từ chối rồi đáp án CoT dự phòng sai, 51 câu do engine trả lời sai.
@@ -866,7 +889,7 @@ Mức tăng trung bình ba seed là $+4.9$ điểm, và phần lợi đến từ
 Giao thức chẩn đoán dùng GSM8K, tác vụ ngôn ngữ tự nhiên duy nhất có đáp án ngụ ý chính xác, và chỉ 30 đến 54\% chuỗi đúng của các mô hình 7B đến 14B chuyển được thành chương trình. Mọi tiền tố bị can thiệp chứa một giá trị mô hình không tự viết, nên tỷ lệ propagate mô tả hành vi dưới các chỉnh sửa như vậy và không khẳng định mô hình hành xử giống hệt với lỗi do chính nó tạo ra. Mô hình 14B chạy ở dạng NF4, và một số kết quả có một seed.
 
 \vspace{6pt}
-Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện. Kết quả của hệ đề xuất chưa được lặp lại trên mô hình 14B; trên tập kiểm chứng chéo gồm 17 câu chuyện khác, mức tăng nhỏ hơn tập báo cáo (7.0 so với 11.1 điểm) nhưng vẫn có ý nghĩa thống kê. Toàn bộ kết quả của hệ này nằm trên một bộ dữ liệu tổng hợp, nên chưa có bằng chứng cho dữ liệu nhân quả thật.
+Engine được đánh giá trên CLadder, bộ dữ liệu tổng hợp có ngôn ngữ theo khuôn mẫu, nên bước dịch dễ hơn trên văn bản tự do. Engine chỉ trả lời được những gì định danh được từ đồ thị và các xác suất đã cho, và không phủ một phần nhỏ câu nde, nie, ett có lời giải gốc không hợp lệ. Các câu trong cùng câu chuyện tương quan, nên luận văn báo thêm bootstrap theo cụm câu chuyện. Kết quả của hệ đề xuất được lặp lại trên Qwen3-14B chỉ ở một phần ba tập báo cáo và một lần chạy; trên tập kiểm chứng chéo gồm 17 câu chuyện khác, mức tăng nhỏ hơn tập báo cáo (7.0 so với 11.1 điểm) nhưng vẫn có ý nghĩa thống kê. Toàn bộ kết quả của hệ này nằm trên một bộ dữ liệu tổng hợp, nên chưa có bằng chứng cho dữ liệu nhân quả thật.
 \end{frame}
 
 \begin{frame}{Kết luận và hướng phát triển}
