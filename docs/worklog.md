@@ -89,3 +89,4 @@
 | 09/12 05:50 | Kiểm tra định kỳ: không có kernel chạy, không có việc mới; chờ quota tuần đặt lại. |
 | 09/12 06:50 | Kiểm tra định kỳ: không có kernel chạy, không có việc mới; chờ quota tuần đặt lại. |
 | 09/12 07:50 | Kiểm tra định kỳ: không có kernel chạy, không có việc mới; chờ quota tuần đặt lại. |
+| 09/12 08:20 | Ghi vào CLAUDE.md quy tắc chọn mô hình: agent khảo sát dùng haiku, đề xuất phương pháp và đánh giá dùng sonnet hoặc opus (yêu cầu của người dùng). Ba agent khảo sát E_* đã khởi chạy trước quy tắc này nên dùng mô hình mặc định. |

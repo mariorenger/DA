@@ -22,6 +22,7 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Làm gối nhau, không ngồi chờ kernel: trong lúc GPU chạy, làm việc CPU có ích (kiểm tra code, mở rộng engine, phân tích, chuẩn bị notebook kế tiếp, viết slide).
 - Ghi mọi kết quả, kể cả kiểm tra CPU và kết quả âm, vào `docs/worklog.md` (ngày giờ, việc, số liệu, file).
 - Khảo sát: bình thường tối đa 3 agent song song; khi giới hạn sử dụng Claude sắp hết thì giảm còn 1 đến 2 agent.
+- Chọn mô hình cho agent (người dùng yêu cầu 09/12/2026): agent khảo sát tài liệu dùng haiku (tham số `model: "haiku"` của công cụ Agent) vì chỉ đọc và tóm tắt, không cần suy luận sâu. Khi đề xuất phương pháp, thiết kế thí nghiệm hay đánh giá mục tiêu thì dùng sonnet hoặc opus. Trích dẫn từ agent haiku phải kiểm lại nguồn trước khi đưa vào REVIEW.md hoặc slide.
 
 ## 3c. Chọn hướng (người dùng yêu cầu 05/12/2026)
 - Được phép và nên rẽ sang hướng khác tốt hơn khi hướng hiện tại không phù hợp mục tiêu; không đào sâu mãi một kết quả không khả thi.
