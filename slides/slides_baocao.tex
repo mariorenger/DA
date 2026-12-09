@@ -818,6 +818,28 @@ Engine hơn baseline mạnh nhất, là lời giải mẫu dạng văn bản, $+
 \chot{Mức tăng so với baseline mạnh nhất cùng chi phí xuất hiện ở cả hai mô hình trên 7B.}
 \end{frame}
 
+\begin{frame}{Lượng chú thích cần cho bước dịch}
+\small
+Hệ chỉ chạy được khi mô hình đọc đúng loại truy vấn và cấu trúc từ vài lời giải mẫu có chú thích hình thức. Để đo mức phụ thuộc này, bước dịch được chạy với 0, 1, 2 và 4 lời giải mẫu được truy hồi, trên 540 câu của một shard kiểm chứng chéo với Qwen3-8B. Khi engine không trả lời, hệ dùng đáp án CoT.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{1.6cm} Q{1.9cm} Q{1.9cm} Q{2.0cm}@{}}
+\toprule
+Số lời giải mẫu & Độ đúng (\%) & Engine trả lời (\%) & Đúng khi trả lời (\%) & Đọc đúng loại truy vấn (\%) \\
+\midrule
+0, chỉ có lược đồ & 78.3 & 26.3 & 66.2 & 44.3 \\
+1 & 80.0 & 81.5 & 83.6 & 92.0 \\
+2 & 84.3 & 80.6 & 88.5 & 96.9 \\
+4 & 85.0 & 78.7 & 90.6 & \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Hai lời giải mẫu cho độ đúng chỉ kém bốn lời giải mẫu $0.7$ điểm, với khoảng tin cậy $[-3.3, +1.9]$. Không có lời giải mẫu nào thì bước dịch vẫn viết JSON hợp lệ ở 98.5\% số câu nhưng đọc sai loại truy vấn ở hơn một nửa, nên hệ thấp hơn thinking $5.6$ điểm. Chú thích cần thiết vì vậy ít nhưng không bằng không.
+\chot{Một miền mới cần một số ví dụ có chú thích cấu trúc, khoảng hai ví dụ gần câu hỏi cho mỗi truy vấn.}
+\end{frame}
+
 \begin{frame}{Phân tích lỗi của bước dịch}
 \small
 Mỗi bản dịch được so với biểu diễn đúng của câu qua một song ánh giữa các biến, với điều kiện biến xử lý ứng với $X$ và biến kết quả ứng với $Y$. Trên 874 câu, 79 câu (9.0\%) có đáp án cuối sai: 28 câu do engine từ chối rồi đáp án CoT dự phòng sai, 51 câu do engine trả lời sai.
