@@ -16,7 +16,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from hgcd.cladder4 import boot  # noqa: E402
 
-ARMS = ["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"]
+ARMS = ["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2"]
 
 
 def merge(runs):
@@ -62,7 +62,7 @@ def main():
         full[k + "_ok"] = ok
         out["acc_" + k] = float(ok.mean())
         out["tok_" + k] = float(full["tok_" + k].mean()) if "tok_" + k in full else None
-    for k in ("ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"):
+    for k in ("ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2"):
         if k + "_raw" in full:
             raw = full[k + "_raw"]
             ans = raw.notna()

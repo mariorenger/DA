@@ -258,7 +258,7 @@ def reasoned(g: Gen, prompts, max_new, thinking, n=1, temperature=0.0):
     return ans, toks, len(miss), [o[0][0][-300:] for o in outs]
 
 
-ARM_COLS = ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint")
+ARM_COLS = ("plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2")
 
 
 def with_sentinel(d: pd.DataFrame) -> pd.DataFrame:
@@ -292,7 +292,7 @@ def translate_msgs(demos, q, hint: bool = False):
     h = lambda t: f"\nThe query type is {t}." if hint else ""
     for dq, dj, _, _ in demos:
         msgs += [{"role": "user", "content": INSTR3 + "\n\n" + dq + h(dj["query"])}, {"role": "assistant", "content": json.dumps(dj)}]
-    msgs.append({"role": "user", "content": INSTR3 + "\n\n" + q + h(retrieved_type(demos))})
+    msgs.append({"role": "user", "content": INSTR3 + "\n\n" + q + (h(retrieved_type(demos)) if hint else "")})
     return msgs
 
 
@@ -406,8 +406,8 @@ def _run_engine(j: Optional[dict]) -> Optional[str]:
     return engine4(j)
 
 
-def pipeline(g: Gen, ret: Retriever, ev: pd.DataFrame, K: int, temp: float, max_new: int, ood_graph=None, hint: bool = False):
-    prompts = [g.prompt(translate_msgs(ret.get(q, 4, None if ood_graph is None else ood_graph[i]), q, hint))
+def pipeline(g: Gen, ret: Retriever, ev: pd.DataFrame, K: int, temp: float, max_new: int, ood_graph=None, hint: bool = False, nd: int = 4):
+    prompts = [g.prompt(translate_msgs(ret.get(q, nd, None if ood_graph is None else ood_graph[i]), q, hint))
                for i, q in enumerate(ev.prompt)]
     outs = g.generate(prompts, max_new, n=K, temperature=temp if K > 1 else 0.0)
     eng, toks, info = [], [], []
@@ -448,7 +448,7 @@ def main():
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n_shards", type=int, default=1)
     ap.add_argument("--arms", nargs="+", default=["plain_nothink", "plain_think", "ret1", "retK"],
-                    choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"])
+                    choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2"])
     ap.add_argument("--backend", default="auto", choices=["auto", "vllm", "hf"])
     ap.add_argument("--device_map", default="auto")
     ap.add_argument("--load_in_4bit", action="store_true")
@@ -489,7 +489,7 @@ def main():
     GEN_TIMEOUT_S = int(a.gen_timeout_min * 60)
     HANG_HOOK["fn"] = save
 
-    if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint")):
+    if any(x in a.arms for x in ("plain_nothink", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2")):
         ans, tk, nf, raw = reasoned(g, [g.prompt([{"role": "user", "content": q + ANS}]) for q in ev.prompt],
                                     a.nothink_tokens, thinking=False)
         res.update(plain_nothink=[x[0] for x in ans], tok_plain_nothink=tk)
@@ -516,10 +516,12 @@ def main():
         stats["demo_text_forced"] = nf
         _log(f"B4 demonstrations as text chains done, forced {nf}")
         save()
-    for arm, K, og in (("ret1", 1, None), ("ret1_hint", 1, None), ("ret1_ood", 1, ood_graph), ("retK", a.K, None), ("retK_ood", a.K, ood_graph)):
+    for arm, K, og in (("ret1", 1, None), ("ret1_hint", 1, None), ("ret1_ood", 1, ood_graph), ("retK", a.K, None), ("retK_ood", a.K, ood_graph),
+                       ("ret_d0", 1, None), ("ret_d1", 1, None), ("ret_d2", 1, None)):
         if arm not in a.arms:
             continue
-        eng, tk, info = pipeline(g, ret, ev, K, a.temp, a.trans_tokens, og, hint=(arm == "ret1_hint"))
+        eng, tk, info = pipeline(g, ret, ev, K, a.temp, a.trans_tokens, og, hint=(arm == "ret1_hint"),
+                                 nd=int(arm[-1]) if arm.startswith("ret_d") else 4)
         fin = [e if e is not None else p for e, p in zip(eng, res["plain_nothink"])]
         res.update({arm: fin, arm + "_raw": eng, "tok_" + arm: [x + y for x, y in zip(tk, res["tok_plain_nothink"])],
                     arm + "_info": [json.dumps(x) for x in info]})
@@ -567,11 +569,11 @@ def main():
         summ["parsed_" + k] = float(np.mean([x is not None for x in res[k]]))
         summ["tok_" + k] = float(np.mean(res["tok_" + k]))
         res[k + "_ok"] = ok
-    for k in ("ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint"):
+    for k in ("ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2"):
         if k in res:
             ans = [i for i, e in enumerate(res[k + "_raw"]) if e is not None]
             summ[k + "_acc_when_answered"] = float(np.mean([res[k + "_raw"][i] == gold.label[i] for i in ans])) if ans else None
-    for m in ("ret1", "ret1_hint", "retK", "retK_ood", "ret1_ood"):
+    for m in ("ret1", "ret1_hint", "retK", "retK_ood", "ret1_ood", "ret_d0", "ret_d1", "ret_d2"):
         for b in ("plain_think", "think_cap", "think_sc", "demo_text", "plain_nothink", "ret1"):
             if m in res and b in res and m != b:
                 summ[f"{m}-{b}"] = boot(res[m + "_ok"], res[b + "_ok"])

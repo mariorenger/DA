@@ -51,3 +51,4 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 | 08/12 | nguyenpn | hgcd-r64-14b | 4 | | H-P1e Qwen3-14B NF4, shard 0 báo cáo; chạy song song với r62v-b2-s1; quota tuần nguyenpn không rõ, có thể bị hủy |
 | 08/12 | nguyenpn | hgcd-r62v-b2-s1 xong | 3.5 | khoảng 3.5 | R62 xong; quota nguyenpn còn không rõ, hgcd-r64-14b còn đang chạy |
 | 09/12 | nguyenpn | hgcd-r64-14b xong (bản 3) | 4 | khoảng 3.5, cộng 0.4 hai lần lỗi | H-P1e đạt |
+| 09/12 | nguyenpn | hgcd-r65-d | 1.5 | | R65 số lời giải mẫu 0, 1, 2 trên dev shard 2 |
