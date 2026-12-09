@@ -859,6 +859,27 @@ Số câu trong 79 câu sai & 38 & 14 & 5 & 5 & 17 \\
 \chot{Nút thắt của hệ nằm ở bước đọc cấu trúc đồ thị, không ở xác suất hay ở engine; cải thiện bước này là hướng tăng độ đúng còn lại.}
 \end{frame}
 
+\begin{frame}{Lớp quy ước cho các họ công thức engine từ chối}
+\small
+Engine định danh từ chối ba họ câu hỏi: ett trên đồ thị cửa trước, ett có nhiễu khi xác suất của nhiễu theo điều kiện không được nêu, và nde, nie có biến phụ của trung gian. Với các họ này CLadder tính đáp án bằng mẫu công thức riêng mà các con số nêu ra không định danh theo nghĩa chặt. Một lớp quy ước, viết chỉ từ kho lời giải mẫu và gắn cờ trên mỗi câu trả lời, nâng độ khớp nhãn trên kho từ 91.8\% lên 98.5\%. Số liệu dưới đây chạy lại trên bản dịch đã lưu, không thêm token.
+
+\vspace{4pt}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y Q{1.7cm} Q{1.7cm} Q{3.4cm}@{}}
+\toprule
+Tập đánh giá & Trước (\%) & Sau (\%) & Hiệu, khoảng tin cậy theo cụm \\
+\midrule
+Qwen3-8B, tập báo cáo, 1319 câu & 89.84 & 91.36 & $+1.52$ $[+0.08, +3.20]$ \\
+Qwen3-8B, kiểm chứng chéo, 1620 câu & 85.25 & 87.84 & $+2.59$ $[+0.64, +4.77]$ \\
+Qwen3-14B, tập báo cáo, 440 câu & 89.77 & 91.82 & $+2.05$ $[+0.25, +4.32]$ \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+Câu trả lời bằng quy ước chiếm 4.2 đến 6.4\% số câu, đúng 85.7 đến 97.0\% so với 53.6 đến 57.1\% khi dùng CoT dự phòng. Phân tích này làm sau khi biết kết quả chính và không đăng ký trước; các trang trước vẫn dựa trên engine chưa có lớp này, và lớp quy ước không phải bằng chứng cho tính tổng quát.
+\chot{Khoảng trống còn lại của engine trên CLadder là quy ước của bộ dữ liệu, đóng được bằng lớp gắn cờ mà không thêm token.}
+\end{frame}
+
 \begin{frame}{Huấn luyện bộ dịch không hơn truy hồi lời giải mẫu}
 \small
 Từ phân tích lỗi, ta huấn luyện riêng bước dịch: QLoRA trên Qwen3-8B với 2000 câu, đồ thị IV bị giữ lại hoàn toàn khỏi huấn luyện, và so với huấn luyện đầu cuối trên chuỗi suy luận đúng cùng dữ liệu. Tập kiểm tra là 1319 câu, trong đó 241 câu IV.
