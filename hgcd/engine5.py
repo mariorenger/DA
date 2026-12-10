@@ -19,7 +19,6 @@ import networkx as nx
 
 from .cladder import threshold, to_table
 from .causalengine import Oracle
-from .cladder4 import run_engine
 
 
 def _convention_value(j: dict) -> Optional[float]:
@@ -78,18 +77,25 @@ def _convention_value(j: dict) -> Optional[float]:
     return None
 
 
-def answer5(j: Optional[dict]) -> Tuple[Optional[str], Optional[str]]:
-    """(answer, mode); mode is 'principled', 'convention' or None when the engine abstains."""
-    a = run_engine(j)
-    if a is not None:
-        return a, "principled"
+def convention_answer(j: Optional[dict]) -> Optional[str]:
+    """Answer from the convention layer alone (None when it does not apply); the caller has already tried the principled engine."""
     if not isinstance(j, dict) or j.get("query") not in ("ett", "nde", "nie") or j.get("yes_if") not in ("greater", "less"):
-        return None, None
+        return None
     try:
         v = _convention_value(j)
     except Exception:                                                  # noqa: BLE001
-        return None, None
+        return None
     if v is None:
-        return None, None
+        return None
     big = v > threshold(j["query"])
-    return ("yes" if big == (j["yes_if"] == "greater") else "no"), "convention"
+    return "yes" if big == (j["yes_if"] == "greater") else "no"
+
+
+def answer5(j: Optional[dict]) -> Tuple[Optional[str], Optional[str]]:
+    """(answer, mode); mode is 'principled', 'convention' or None when the engine abstains."""
+    from .cladder4 import run_engine
+    a = run_engine(j)
+    if a is not None:
+        return a, "principled"
+    c = convention_answer(j)
+    return (c, "convention") if c is not None else (None, None)

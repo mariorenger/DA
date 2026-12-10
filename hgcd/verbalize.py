@@ -35,25 +35,25 @@ def _graph_words(j) -> str:
 
 
 def explain(j: dict) -> Optional[dict]:
-    """Returns dict(verdict, text, value) or None when the engine abstains."""
-    q = j.get("query")
-    verdict = engine3(j) if q in NONNUM else None
+    """Returns dict(verdict, text, value, mode) or None when the engine abstains. The verdict is the engine's (hgcd.engine5.answer5, the same
+    call the pipeline makes); the number in the text is recomputed only to be shown and is omitted when it is not available."""
+    from .engine5 import _convention_value, answer5
+    q = j.get("query") if isinstance(j, dict) else None
+    verdict, mode = answer5(j)
+    if verdict is None:
+        return None
     value = None
-    if q not in NONNUM:
+    if q not in NONNUM and q in QUANT:
         j = dict(j)
         j["threshold"] = threshold(q)
         edges = [tuple(map(str, e)) for e in j["edges"] if len(e) == 2]
         try:
             value = answer(edges, set(j.get("unobserved") or []), q, j.get("treatment", "X"), j.get("outcome", "Y"),
                            to_table(j.get("probabilities")), j.get("condition"))
+            if value is None and mode == "convention":
+                value = _convention_value(j)
         except Exception:                                      # noqa: BLE001
             value = None
-        if value is None:
-            return None
-        big = value > j["threshold"]
-        verdict = "yes" if big == (j.get("yes_if", "greater") == "greater") else "no"
-    if verdict is None:
-        return None
     nm = j.get("variables") or {}
     X, Y, C = j.get("treatment", "X"), j.get("outcome", "Y"), j.get("condition")
     N = lambda v: nm.get(v, v)
@@ -71,13 +71,17 @@ def explain(j: dict) -> Optional[dict]:
                 lines.append(f"Mediators on the path from {N(X)} to {N(Y)}: {', '.join(map(N, med))}.")
             if q != "correlation" and not nx.has_path(dag, X, Y):
                 lines.append(f"There is no directed path from {N(X)} to {N(Y)}, so the causal effect is zero.")
-        lines.append(f"Computed value: {value:+.3f}.")
+        if value is not None:
+            lines.append(f"Computed value: {value:+.3f}.")
         direction = "greater" if j.get("yes_if", "greater") == "greater" else "less"
-        lines.append(f"The question is answered yes when this value is {direction} than 0.")
+        lines.append(f"The question is answered yes when the quantity is {direction} than {threshold(q):g}.")
     elif q == "backadj":
         lines.append(f"Adjustment sets offered: {{{', '.join(map(N, j.get('adjust1') or [])) or 'none'}}} and "
                      f"{{{', '.join(map(N, j.get('adjust2') or [])) or 'none'}}}; each is tested against the back-door criterion.")
     else:
         lines.append("The counterfactual is solved from the structural equations given the evidence and the intervention.")
+    if mode == "convention":
+        lines.append("Note: the stated numbers do not identify this quantity in the strict sense; it is computed with the "
+                     "estimand template that the CLadder benchmark uses.")
     lines.append(f"Answer: {verdict}.")
-    return dict(verdict=verdict, text="\n".join(lines), value=value)
+    return dict(verdict=verdict, text="\n".join(lines), value=value, mode=mode)

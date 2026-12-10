@@ -358,7 +358,8 @@ def engine4(j: dict) -> Optional[str]:
 
 GEN_TIMEOUT_S = 3600
 HANG_HOOK = {"fn": None}
-ENGINE_STATS = {"calls": 0, "timeouts": 0, "max_s": 0.0}
+ENGINE_STATS = {"calls": 0, "timeouts": 0, "max_s": 0.0, "convention": 0}
+ENGINE_MODE = {"v": 4}                      # 4: registered engine; 5: plus the flagged convention layer of hgcd/engine5.py
 ENGINE_TIMEOUT_S = 20
 
 
@@ -403,7 +404,12 @@ def _run_engine(j: Optional[dict]) -> Optional[str]:
         if j.get("yes_if") not in ("greater", "less"):
             return None
         j["threshold"] = threshold(q)
-    return engine4(j)
+    a = engine4(j)
+    if a is None and ENGINE_MODE["v"] == 5:
+        from .engine5 import convention_answer
+        a = convention_answer(j)
+        ENGINE_STATS["convention"] += a is not None
+    return a
 
 
 def pipeline(g: Gen, ret: Retriever, ev: pd.DataFrame, K: int, temp: float, max_new: int, ood_graph=None, hint: bool = False, nd: int = 4):
@@ -447,6 +453,7 @@ def main():
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n_shards", type=int, default=1)
+    ap.add_argument("--engine", type=int, choices=[4, 5], default=4, help="5 adds the flagged convention layer (exploratory, not the registered engine)")
     ap.add_argument("--arms", nargs="+", default=["plain_nothink", "plain_think", "ret1", "retK"],
                     choices=["plain_nothink", "plain_think", "think_cap", "think_sc", "demo_text", "ret1", "retK", "retK_ood", "ret1_ood", "ret1_hint", "ret_d0", "ret_d1", "ret_d2"])
     ap.add_argument("--backend", default="auto", choices=["auto", "vllm", "hf"])
@@ -465,6 +472,7 @@ def main():
     ap.add_argument("--think_hours", type=float, default=9.0, help="stop starting thinking chunks after this many hours")
     ap.add_argument("--trans_tokens", type=int, default=700)
     a = ap.parse_args()
+    ENGINE_MODE["v"] = a.engine
     os.makedirs(a.outdir, exist_ok=True)
     json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
 
