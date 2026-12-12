@@ -65,4 +65,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 13/12 | nguyenpn | hgcd-r66-pilot | 1.0 | 0.5 (xong 18:18 UTC) | Round 66 pilot (Qwen3-8B, 32 dev, arms pot/pot_demo/spec); chỉ còn token nguyenpn và ngpnguyen; quota tuần mới (reset 12/12) chưa kiểm chứng |
 | results/causci/dev_q3-8b | items.csv.gz (đặc tả JSON do Qwen3-8B sinh, 32 mục dev), stats.json, run.log | phân tích CPU bộ kiểm đặc tả, chọn phương pháp; chưa có mã PoT thô |
 | 13/12 | m81extend | hgcd-causal-a (R68_report) | 0.6 | | Qwen3-8B, 111 mục báo cáo CauSciBench tổng hợp, arm pot và spec, bộ kiểm thiết kế spec_v tính trên CPU; slug cố định theo SLOT=a; tải output trước khi đẩy version mới |
-| 13/12 | mario123475 | hgcd-causal-a (R69_confirm) | 3.0 | | Qwen3-8B, 3302 mục half-A chưa dùng (nonsense, easy, hard, commonsense), arm plain_nothink, demo_text, ret1; engine4 và engine5 trên cùng bản dịch (CPU) |
+| 13/12 | mario123475 | hgcd-causal-a (R69_confirm) | 3.0 | 1.1 | LỖI: WATCHDOG 3600 s ở arm đầu vì một lần generate 3302 câu, không arm nào xong; chạy lại theo 4 shard (R69_s0 đến s3). | Qwen3-8B, 3302 mục half-A chưa dùng (nonsense, easy, hard, commonsense), arm plain_nothink, demo_text, ret1; engine4 và engine5 trên cùng bản dịch (CPU) |
+| 12/12 | mario123475 | hgcd-causal-a (R69_s0) | 1.0 | | R69 lần hai, shard 0 của 4 (826 mục), 3 arm; thiết kế và giả thuyết không đổi |
+| 12/12 | mario123475 | hgcd-causal-b (R69_s1) | 1.0 | | R69 shard 1 của 4 |
+| 12/12 | m81extend | hgcd-causal-b (R69_s2) | 1.0 | | R69 shard 2 của 4 |

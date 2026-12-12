@@ -1132,8 +1132,21 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_dev_s2_demos", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret_d0", "ret_d1", "ret_d2"))]},
 }""",
-    "R69_confirm": """{
-    "g": {"0,1": [("q3-8b_confirm", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--arms", "plain_nothink", "demo_text", "ret1"))]},
+    "R69_s0": """{
+    "g": {"0,1": [("q3-8b_confirm_s0", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--n_shards", "4", "--shard", "0",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
+    "R69_s1": """{
+    "g": {"0,1": [("q3-8b_confirm_s1", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--n_shards", "4", "--shard", "1",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
+    "R69_s2": """{
+    "g": {"0,1": [("q3-8b_confirm_s2", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--n_shards", "4", "--shard", "2",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
+    "R69_s3": """{
+    "g": {"0,1": [("q3-8b_confirm_s3", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--n_shards", "4", "--shard", "3",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
 }""",
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
