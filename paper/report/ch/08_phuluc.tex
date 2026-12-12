@@ -1,0 +1,32 @@
+\appendix
+\section{Thiết lập thực nghiệm và tái lập}
+
+\subsection{Mô hình, phần cứng và tham số giải mã}
+
+Hai mô hình của giai đoạn hai là Qwen3-8B ở độ chính xác đầy đủ và Qwen3-14B lượng tử hóa AWQ 4 bit, chạy bằng vLLM trên máy hai GPU T4 của Kaggle với song song tensor. Giải mã tham lam được dùng cho mọi arm một mẫu. Các arm nhiều mẫu dùng nhiệt độ 0,7 với top-$p$ bằng 0,95. Giới hạn sinh là 1500 token cho chuỗi suy luận không bật chế độ suy nghĩ, 12\,288 token cho suy nghĩ đầy đủ, 1000 token cho suy nghĩ giới hạn, và 700 token cho bước dịch. Độ dài ngữ cảnh tối đa là 14\,336 token. Đợt dữ liệu bảng dùng giới hạn 1500 token cho mã phân tích, 600 token cho đặc tả, và ngữ cảnh 8192 token, với tối đa hai lần sửa mã sau lỗi chạy.
+
+\subsection{Các tập dữ liệu}
+
+\begin{table}[h]
+\centering\small
+\caption{Các tập dữ liệu của giai đoạn hai.}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Tập & Vai trò & $n$ & Ghi chú \\
+\midrule
+CLadder, tập báo cáo & báo cáo, 8B và 14B (440 câu) & 1319 & 18 câu chuyện \\
+CLadder, kiểm chứng chéo & tập quyết định & 1620 & 17 câu chuyện, kho lời giải mẫu lấy từ nửa kia \\
+CLadder, kho lời giải mẫu & truy hồi và phân tích trần & 5491 & không chứa câu của câu chuyện đang đánh giá \\
+CausalReasoningBenchmark & cổng CPU & 126 mục chấm được & ba mục không chấm được bằng bộ chấm gốc \\
+CauSciBench, phần tổng hợp & Round 66 & 143 & 32 phát triển, 111 báo cáo, chia theo mã băm của biến kết quả \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quy trình thống kê}
+
+Mọi khoảng tin cậy dùng 95\% theo phân vị của bootstrap. Bootstrap theo câu dùng 3000 lần lặp với hạt giống cố định. Bootstrap theo cụm lấy mẫu lại câu chuyện với số cụm bằng số câu chuyện, rồi lấy toàn bộ câu của mỗi cụm được chọn. Với dữ liệu bảng, cụm là nhóm theo biến kết quả. So sánh hai hệ dùng hiệu theo từng câu trên cùng các câu, nên mọi so sánh đều có cặp. Phép so sánh với định tuyến ngẫu nhiên lặp 1000 lần với hạt giống 0.
+
+\subsection{Mã và kết quả}
+
+Mã nguồn nằm trong thư mục \code{hgcd}, trong đó \code{cladder4.py} chạy các arm của CLadder, \code{causalengine.py} cùng hàm \code{engine4} trong \code{cladder4.py} là engine định danh, và \code{engine5.py} là lớp quy ước, \code{verbalize.py} và \code{causal\_qa.py} dựng câu trả lời văn bản, và \code{estengine.py} cùng \code{causci.py} là bộ ước lượng và đợt chạy dữ liệu bảng. Các tệp kết quả theo từng đợt nằm ở \code{results/cladder4}, các phép phân tích CPU ở thư mục \code{tools}, và các hình dữ liệu của báo cáo này được sinh bằng \code{tools/report\_figs.py}. Mọi giả thuyết, ngưỡng và phán quyết được ghi theo thứ tự thời gian trong \code{REVIEW.md}, và nhật ký làm việc, gồm cả các kết quả âm, nằm ở \code{docs/worklog.md}.

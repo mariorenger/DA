@@ -1,0 +1,47 @@
+\subsection{Các cấu trúc đồ thị của CLadder}
+
+Các câu hỏi của CLadder được sinh từ một số cấu trúc đồ thị nhỏ, và độ khó của bước dịch thay đổi mạnh theo cấu trúc. Hình~\ref{fig:graphs} vẽ các họ chính. Bước dịch phải khôi phục đúng tập cạnh từ phần văn bản mô tả quan hệ nhân quả, và một cạnh sai làm đổi tập điều chỉnh hợp lệ hoặc làm đổi tính định danh được của đại lượng. Ở các cấu trúc có biến công cụ và đầu mũi tên, tỷ lệ đồ thị được dịch đúng hoàn toàn thấp nhất, và vì vậy lỗi dịch tập trung ở đó.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.8cm, every node/.style={font=\footnotesize}]
+\def\g#1#2#3{\begin{scope}[xshift=#1 cm, yshift=#2 cm]#3\end{scope}}
+% chạc ba (confounding)
+\g{0}{0}{\node[nd] (v) at (0.9,1.2) {$V$}; \node[nd] (x) at (0,0) {$X$}; \node[nd] (y) at (1.8,0) {$Y$}; \draw[arr] (v)--(x); \draw[arr] (v)--(y); \draw[arr] (x)--(y); \node[font=\scriptsize, text=mid] at (0.9,-0.9) {chạc ba};}
+% trung gian
+\g{3.4}{0}{\node[nd] (x) at (0,0) {$X$}; \node[nd] (m) at (0.9,1.2) {$M$}; \node[nd] (y) at (1.8,0) {$Y$}; \draw[arr] (x)--(m); \draw[arr] (m)--(y); \draw[arr] (x)--(y); \node[font=\scriptsize, text=mid] at (0.9,-0.9) {trung gian};}
+% kim cương
+\g{6.8}{0}{\node[nd] (x) at (0,0.6) {$X$}; \node[nd] (a) at (1.2,1.4) {$A$}; \node[nd] (b) at (1.2,-0.2) {$B$}; \node[nd] (y) at (2.4,0.6) {$Y$}; \draw[arr] (x)--(a); \draw[arr] (x)--(b); \draw[arr] (a)--(y); \draw[arr] (b)--(y); \node[font=\scriptsize, text=mid] at (1.2,-0.9) {kim cương};}
+% công cụ
+\g{10.4}{0}{\node[nd] (z) at (0,0.6) {$Z$}; \node[nd] (x) at (1.2,0.6) {$X$}; \node[nd] (y) at (2.4,0.6) {$Y$}; \node[lat] (u) at (1.8,1.8) {$U$}; \draw[arr] (z)--(x); \draw[arr] (x)--(y); \draw[arr, dashed] (u)--(x); \draw[arr, dashed] (u)--(y); \node[font=\scriptsize, text=mid] at (1.2,-0.4) {biến công cụ};}
+% đầu mũi tên
+\g{14.2}{0}{\node[nd] (x) at (0,0.6) {$X$}; \node[nd] (m) at (1.2,1.4) {$M$}; \node[nd] (y) at (2.4,0.6) {$Y$}; \node[nd] (w) at (1.2,-0.2) {$W$}; \draw[arr] (x)--(m); \draw[arr] (m)--(y); \draw[arr] (w)--(m); \draw[arr] (w)--(y); \node[font=\scriptsize, text=mid] at (1.2,-0.9) {đầu mũi tên};}
+% va chạm
+\g{18.0}{0}{\node[nd] (x) at (0,0) {$X$}; \node[nd] (c) at (0.9,1.2) {$C$}; \node[nd] (y) at (1.8,0) {$Y$}; \draw[arr] (x)--(c); \draw[arr] (y)--(c); \node[font=\scriptsize, text=mid] at (0.9,-0.9) {va chạm};}
+\end{tikzpicture}}
+\caption{Các họ cấu trúc đồ thị của CLadder. Nét đứt là biến ẩn. Với chạc ba, tập điều chỉnh $\{V\}$ chặn đường nhiễu. Với cấu trúc công cụ, hiệu ứng định danh qua $Z$ chứ không qua điều chỉnh. Với va chạm, điều kiện trên $C$ tạo liên kết giả giữa $X$ và $Y$.}
+\label{fig:graphs}
+\end{figure}
+
+\subsection{Quy trình cổng CPU trước GPU và dùng lại đầu ra}
+
+Các thí nghiệm của giai đoạn hai theo một quy trình cố định, vẽ ở Hình~\ref{fig:gate}. Mỗi hướng mới phải qua một cổng đo bằng CPU với ngưỡng đăng ký trước. Khi một thí nghiệm sinh nhiều ứng viên, như đặc tả hay bản dịch, các ứng viên được sinh một lần trên GPU và lưu nguyên văn kèm lời nhắc và tên mô hình, rồi mọi biến thể bộ kiểm, ablation và bộ chọn chạy trên CPU với ứng viên đã lưu. Quy trình này giảm số lần khởi động mô hình, cho phép kiểm tra nhiều giả thuyết trên cùng đầu ra, và làm cho việc tái lập các phép phân tích không cần GPU.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.5cm]
+\node[box, fill=soft, text width=2.2cm] (a) {Hướng mới};
+\node[box, fill=sky, text width=2.6cm, right=of a] (b) {Cổng CPU: đo trần hoặc đo phân biệt};
+\node[box, fill=sand, text width=2.6cm, right=of b] (c) {Đăng ký giả thuyết và ngưỡng trong nhật ký};
+\node[box, fill=mint, text width=2.6cm, right=of c] (d) {Đợt thăm dò GPU, tối đa 2 giờ};
+\node[box, fill=mint, text width=2.6cm, right=of d] (e) {Sinh một lần, lưu ứng viên nén};
+\node[box, fill=sky, text width=2.6cm, right=of e] (f) {Ablation, placebo, bộ chọn trên CPU};
+\node[box, fill=soft, text width=2.2cm, right=of f] (g) {Phán quyết ghi lại};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+\draw[red] (b.south) -- ++(0,-0.8) node[below, font=\scriptsize, text=rust] {cổng hỏng: rẽ hướng khác};
+\end{tikzpicture}}
+\caption{Quy trình thí nghiệm. Hướng dữ liệu thật CausalReasoningBenchmark đã dừng ở cổng CPU, và phép định tuyến theo cờ từ chối được đăng ký rồi đo hoàn toàn trên CPU.}
+\label{fig:gate}
+\end{figure}
