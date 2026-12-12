@@ -21,3 +21,11 @@ Chẩn đoán trên chính đặc tả đã lưu chỉ ra nút thắt. Biến x�
 \begin{ketluan}
 Trên dữ liệu bảng, hệ ở quy mô 8 tỷ tham số chưa cho mức tăng so với baseline mạnh. Phần thiếu nằm ở bước chọn thiết kế, không ở bộ ước lượng, và vì vậy hướng tiếp theo hợp lý là bộ kiểm đặc tả dựa trên dữ liệu, được chọn trên các ứng viên đã lưu, thay vì thay đổi bộ ước lượng.
 \end{ketluan}
+
+\subsection{Bộ kiểm thiết kế dựa trên dữ liệu}
+
+Chẩn đoán trên cho thấy hai thất bại có thể nhận ra từ cấu trúc của chính dữ liệu. Thứ nhất, khi biến xử lý nhị phân là hàm bậc thang của một cột số, thiết kế là gián đoạn hồi quy dù đặc tả ghi phương pháp khác, và đây là trường hợp của 4 trong 7 mục gián đoạn hồi quy ở tập phát triển. Thứ hai, khi biến thời gian chỉ có hai giá trị, thiết kế là sai khác trong sai khác hai kỳ và hiệu ứng cố định theo đơn vị không còn thích hợp, và đây là nguyên nhân của cả 4 mục sai ở nhóm này. Hai quy tắc được cố định chỉ dựa trên 32 mục phát triển. Áp dụng vào các đặc tả đã lưu, bộ kiểm thay đổi 8 đặc tả và đưa số mục đúng từ 12 lên 19 trên 32, nhưng đây là tập dùng để thiết kế nên con số này lạc quan theo cấu tạo. Trên 111 mục báo cáo với đặc tả đúng do người gán, bộ kiểm không thay đổi mục nào, tức là không có dương tính giả. Phạm vi của kết quả được giới hạn ở dữ liệu tổng hợp có thiết kế sắc nét, vì cả hai quy tắc dựa vào cách bộ sinh dữ liệu dựng thiết kế.
+
+Một vòng thí nghiệm riêng, đăng ký trước khi chạy, đo bộ kiểm trên 111 mục báo cáo với cùng mô hình. Giả thuyết thứ nhất là bộ kiểm làm tăng ít nhất 3 điểm so với đặc tả chưa kiểm, với cận dưới khoảng tin cậy theo câu lớn hơn 0. Giả thuyết thứ hai là hệ có bộ kiểm hơn Program-of-Thought ít nhất 8 điểm với cận dưới theo nhóm lớn hơn 0 và số token không cao hơn.
+
+\input{ch/06c_r68}

@@ -115,11 +115,11 @@
 \newlabel{eq:sys@cref}{{[equation][12][]12}{[1][15][]15}}
 \newlabel{eq:decomp}{{13}{15}{Mô hình hình thức của hệ và phân rã sai số}{equation.4.13}{}}
 \newlabel{eq:decomp@cref}{{[equation][13][]13}{[1][15][]15}}
-\newlabel{eq:bound}{{14}{15}{Chặn trên bởi bước dịch}{equation.4.14}{}}
+\newlabel{eq:bound}{{14}{15}{Chặn trên bởi bước dịch và lỗi của engine}{equation.4.14}{}}
 \newlabel{eq:bound@cref}{{[equation][14][]14}{[1][15][]15}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.10}Lớp quy ước, được gắn cờ}{16}{subsection.4.10}\protected@file@percent }
 \newlabel{sec:conv}{{4.10}{16}{Lớp quy ước, được gắn cờ}{subsection.4.10}{}}
-\newlabel{sec:conv@cref}{{[subsection][10][4]4.10}{[1][15][]16}}
+\newlabel{sec:conv@cref}{{[subsection][10][4]4.10}{[1][16][]16}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.11}Bộ diễn đạt và câu trả lời có vết}{16}{subsection.4.11}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}Đánh giá trên CLadder}{16}{section.5}\protected@file@percent }
 \newlabel{sec:danhgia}{{5}{16}{Đánh giá trên CLadder}{section.5}{}}
@@ -138,7 +138,7 @@
 \newlabel{tab:xfit@cref}{{[table][4][]4}{[1][17][]18}}
 \@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate engine kém hơn suy nghĩ đầy đủ.}}{18}{figure.caption.20}\protected@file@percent }
 \newlabel{fig:type}{{10}{18}{Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate engine kém hơn suy nghĩ đầy đủ}{figure.caption.20}{}}
-\newlabel{fig:type@cref}{{[figure][10][]10}{[1][17][]18}}
+\newlabel{fig:type@cref}{{[figure][10][]10}{[1][18][]18}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Theo loại truy vấn và theo bậc nhân quả}{18}{subsection.5.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Sự không đồng đều giữa các câu chuyện}{18}{subsection.5.5}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng; thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu.}}{19}{figure.caption.21}\protected@file@percent }
@@ -178,15 +178,15 @@
 \citation{olausson2023linc}
 \citation{ye2023satlm}
 \citation{jin2023cladder}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Bộ kiểm thiết kế dựa trên dữ liệu}{24}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kết quả.}{24}{section*.30}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Thảo luận, hạn chế và kết luận}{24}{section.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Phạm vi được phép tuyên bố}{24}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hạn chế}{24}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hạn chế}{25}{subsection.7.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Việc tiếp theo}{25}{subsection.7.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Kết luận}{25}{subsection.7.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {A}Thiết lập thực nghiệm và tái lập}{25}{appendix.A}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Mô hình, phần cứng và tham số giải mã}{25}{subsection.A.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Các tập dữ liệu}{25}{subsection.A.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Các tập dữ liệu của giai đoạn hai.}}{25}{table.caption.30}\protected@file@percent }
 \bibstyle{plain}
 \bibdata{../refs,refsreport}
 \bibcite{causci2026}{1}
@@ -194,13 +194,15 @@
 \bibcite{cameron2008wild}{3}
 \bibcite{crb2026}{4}
 \bibcite{efron1979bootstrap}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Các tập dữ liệu}{26}{subsection.A.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Các tập dữ liệu của giai đoạn hai.}}{26}{table.caption.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Quy trình thống kê}{26}{subsection.A.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Mã và kết quả}{26}{subsection.A.4}\protected@file@percent }
 \bibcite{huang2006pearl}{6}
 \bibcite{jin2023cladder}{7}
 \bibcite{lee2010rdd}{8}
 \bibcite{olausson2023linc}{9}
 \bibcite{pan2023logiclm}{10}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Quy trình thống kê}{26}{subsection.A.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Mã và kết quả}{26}{subsection.A.4}\protected@file@percent }
 \bibcite{pearl2001direct}{11}
 \bibcite{pearl2009causality}{12}
 \bibcite{rosenbaum1983ps}{13}
