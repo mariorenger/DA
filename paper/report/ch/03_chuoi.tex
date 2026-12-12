@@ -1,0 +1,106 @@
+\section{Giai đoạn một: chuỗi suy luận có phải là chất trung gian nhân quả}
+\label{sec:chuoi}
+
+Giai đoạn một dùng các mô hình từ 0,5 tỷ đến 14 tỷ tham số, và vì vậy được trình bày như một phần chẩn đoán dẫn tới thiết kế của giai đoạn hai, không như một nguồn kết luận mới. Mọi kết luận mới của báo cáo về hiệu quả hệ thống nằm ở Chương~\ref{sec:danhgia}.
+
+\subsection{Mô hình nhân quả của bài toán nhiều bước}
+
+Hai loại bài toán nhiều bước được dùng vì chúng khác nhau ở một chỗ quyết định. Với chuỗi kiểu cầu nối, như câu hỏi về vợ của đạo diễn một bộ phim, mỗi bước tìm ra một thực thể và bước sau dùng thực thể đó, nên đáp án được viết ra ở bước cuối và muốn trả lời chỉ cần đọc bước cuối. Với chuỗi hợp thành kiểu CLUTRR \cite{sinha2019clutrr}, Ben là con trai của Anna và Clara là chị của Ben, nên Clara là con gái của Anna, nhưng từ ``con gái'' không xuất hiện trong chuỗi, và mô hình phải tự tính phép hợp thành quan hệ họ hàng. Nếu một mô hình trả lời đúng cả hai loại nhưng chỉ phụ thuộc vào chuỗi ở loại thứ nhất, thì nó đang đọc chứ không suy luận.
+
+Các biến của bài toán gồm câu hỏi $Q$, các đoạn ngữ cảnh $P_i$ cùng các đoạn gây nhiễu $P_d$, các bước $H_1,\dots,H_k$ và đáp án $A$. Báo cáo không giả định mô hình ngôn ngữ là một mô hình nhân quả cấu trúc. Mô hình cấu trúc chỉ mô tả bài toán và cung cấp đáp án biết trước cho việc đo: bước nào cần thiết, và can thiệp nào về mặt logic không được làm đổi đáp án. Mô hình ngôn ngữ được coi là một người đọc tất định, nghĩa là cùng đầu vào cho cùng phân phối đáp án. Khi một chữ trong chuỗi bị sửa rồi đưa vào mô hình, thao tác đó là một can thiệp chính xác lên đầu vào của người đọc, và thay đổi xác suất đáp án là một hiệu ứng quan sát được chứ không phải một hiệu ứng ước lượng.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=1.05cm and 1.3cm]
+\node[nd] (q) {$Q$};
+\node[nd, right=of q] (h1) {$H_1$};
+\node[nd, right=of h1] (h2) {$H_2$};
+\node[nd, right=of h2] (h3) {$H_3$};
+\node[nd, right=of h3] (a) {$A$};
+\node[nd, above=of h1, fill=mint] (p1) {$P_1$};
+\node[nd, above=of h2, fill=mint] (p2) {$P_2$};
+\node[nd, above=of h3, fill=mint] (p3) {$P_3$};
+\node[nd, above=of a, draw=rust, fill=sand] (pd) {$P_d$};
+\draw[arr] (q)--(h1); \draw[arr] (h1)--(h2); \draw[arr] (h2)--(h3); \draw[arr] (h3)--(a);
+\draw[arr] (p1)--(h1); \draw[arr] (p2)--(h2); \draw[arr] (p3)--(h3);
+\draw[arr, dashed, mid] (h1) to[bend right=32] (a);
+\draw[arr, dashed, mid] (h2) to[bend right=24] (a);
+\draw[red, dotted] (pd)--(a);
+\draw[dash] (q) to[bend right=48] node[below, font=\scriptsize, text=mid]{đường tắt từ tri thức có sẵn của mô hình} (a);
+\end{tikzpicture}
+\caption{Mô hình nhân quả của bài toán nhiều bước. Nét liền là chuỗi cầu nối. Nét đứt là các cạnh thêm của chuỗi hợp thành, trong đó mọi bước đều góp vào đáp án. Nét chấm đỏ là đường từ đoạn gây nhiễu tới đáp án, bị đồ thị bài toán cấm nhưng mô hình có thể dùng.}
+\label{fig:scm}
+\end{figure}
+
+\subsection{Các kiểu can thiệp lên chuỗi}
+
+Từ một chuỗi, đồ thị suy luận nối bước $i$ với bước $j>i$ khi kết quả của bước $i$ được nhắc lại trong nội dung bước $j$. Các bước tổ tiên của bước cuối trong đồ thị đó liên quan tới đáp án, và các bước còn lại không có đường đi tới đáp án. Có hai kiểu che được so sánh. Kiểu thứ nhất che đúng bước $j$ và giữ nguyên các bước khác. Kiểu thứ hai che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của $j$, và là xấp xỉ tất định của can thiệp $\do(H_j=\bot)$: nếu $H_j$ không được biết thì mọi điều suy ra từ nó cũng không được biết. Ba kiểu đối chứng đi kèm. Kiểu viết lại giữ nguyên thực thể và quan hệ nên hiệu ứng lẽ ra gần bằng không. Kiểu chèn dấu che nhưng giữ nội dung đo xem bản thân dấu che có gây nhiễu hay không. Kiểu chèn cùng số dấu che như kiểu che có phụ thuộc nhưng giữ nội dung kiểm tra xem hiệu ứng lớn có chỉ vì che nhiều chữ hơn hay không. Đại lượng đo là
+\begin{equation}
+\Delta_j=\Pr(\text{gold}\mid\text{chuỗi gốc})-\Pr(\text{gold}\mid\text{chuỗi bị can thiệp}),
+\label{eq:delta}
+\end{equation}
+trong đó xác suất của đáp án đúng được chuẩn hóa trên tập ứng viên.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=west, text=mid] at (0,1.15) {Chuỗi gốc};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (2.3,1.15) {Hop 1: đạo diễn phim X là $\ldots\Rightarrow$ \textbf{Y}};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (7.9,1.15) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ \textbf{Z}};
+\node[anchor=west, text=mid] at (0,0) {Che đơn lẻ};
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (2.3,0) {Hop 1: [MASKED]};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (7.9,0) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ Z};
+\node[anchor=west, text=mid] at (0,-1.15) {Che kèm phụ thuộc};
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (2.3,-1.15) {Hop 1: [MASKED]};
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (7.9,-1.15) {Hop 2: vợ của [MASKED] là $\ldots\Rightarrow$ [MASKED]};
+\draw[arr] (7.5,1.15)--(7.9,1.15); \draw[arr] (7.5,0)--(7.9,0); \draw[arr] (7.5,-1.15)--(7.9,-1.15);
+\node[font=\scriptsize, text=leaf, anchor=west] at (13.2,0) {Y còn lại ở Hop 2};
+\node[font=\scriptsize, text=rust, anchor=west] at (13.2,-1.15) {Y bị xoá khỏi mọi bước sau};
+\end{tikzpicture}
+\caption{Hai kiểu che trên chuỗi cầu nối. Che đơn lẻ để lại thực thể $Y$ ở bước sau, nên đáp án vẫn suy ra được và phép đo bỏ sót bước cần thiết. Che kèm phụ thuộc xoá cả dấu vết của $Y$ ở các bước con cháu, đúng với ý nghĩa của can thiệp $\do(H_1=\bot)$.}
+\label{fig:mask}
+\end{figure}
+
+\subsection{Xây dựng thước đo đúng}
+
+Ba cách tạo đáp án biết trước được dùng để kiểm tra chính các thước đo. Cách thứ nhất là chuỗi viết sẵn từ đường đi đúng của dữ liệu. Cách thứ hai là chèn vào chuỗi một bước đúng sự thật nhưng không liên quan tới câu hỏi, có mức cần thiết thật bằng không. Cách thứ ba là các can thiệp có hiệu ứng thật bằng không, như đổi tên người, đổi thứ tự câu và thêm đoạn gây nhiễu. Hai kết quả đầu tiên cho thấy hai thước đo phổ biến đều sai. Che một bước đơn lẻ bỏ sót những bước cần thiết, vì bước sau đã chép lại kết quả của bước trước. Lấy mẫu lại phần còn lại của chuỗi với một đường cơ sở cố định cho độ lệch đúng bằng $1-r$, trong đó $r$ là tần suất mô hình tự viết tiếp ra đáp án đúng, và với $r$ chỉ từ 22\% đến 44\% thì bước nào cũng bị coi là cần thiết.
+
+\subsection{Chẩn đoán: chuỗi được đọc, không được suy luận}
+
+Với thước đo đã kiểm chứng, kết quả chính của giai đoạn một là đáp án chỉ phụ thuộc vào chuỗi khi đáp án được viết sẵn trong chuỗi. Trên chuỗi cầu nối, mô hình đọc bước cuối. Trên chuỗi hợp thành, nơi đáp án không được viết sẵn, sự phụ thuộc biến mất, và các mô hình từ 3 tỷ tham số trở xuống chép cả đáp án sai ở bước cuối dù tự giải được từ chuỗi đúng. Ở quy mô lớn hơn, tỷ lệ chép kết quả sai giảm từ 99,5\% với mô hình 1,5B xuống 66\% với 14B và 76,7\% với 32B, nghĩa là thói quen đọc đáp án giảm theo quy mô nhưng không biến mất. Đoạn gây nhiễu làm hại chuỗi suy luận thông qua chuỗi, vì khi giữ nguyên chuỗi cũ thì tác hại của đoạn gây nhiễu gần như mất.
+
+\begin{ketluan}
+Mô hình nhỏ đọc chuỗi chứ không suy luận qua chuỗi. Vì vậy chỉnh cách chọn token ở bước đọc đáp án không giúp được gì, vì không thể khuếch đại một sự phụ thuộc không tồn tại, còn đưa bước suy luận ra khỏi mô hình thì giúp rất nhiều.
+\end{ketluan}
+
+\subsection{Hai hướng can thiệp được kiểm tra}
+
+Từ chẩn đoán trên có hai hướng. Hướng giải mã tìm cách làm bước đọc đáp án trung thực hơn. Trên MuSiQue, lọc đoạn gây nhiễu trước khi sinh chuỗi không thắng self-consistency, và trên CLUTRR các biến thể giải mã không hơn baseline. Hướng chuyển phép hợp thành ra ngoài mô hình cho kết quả ngược lại. Khi mô hình chỉ trích các sự kiện và một bảng luật xác định thực hiện phép hợp thành, độ đúng trên CLUTRR tăng từ 21 đến 37 điểm với chuỗi ngắn và 24 điểm với chuỗi dài ở mô hình 7B, so với self-consistency cùng chi phí. Phép đối chứng đổi bên thực hiện phép hợp thành cho cùng các sự kiện cho thấy mô hình tự hợp thành chỉ tương đương suy luận dài, còn bảng luật tốt hơn từ 13 đến 35 điểm, nên nút thắt nằm ở bước hợp thành.
+
+Hướng thứ hai đúng với giả thuyết nhân quả của chẩn đoán, và nó cũng là lý do giai đoạn hai tồn tại: nếu phép suy luận được thực hiện bên ngoài, thì chất lượng của hệ phụ thuộc vào việc đọc đúng cấu trúc bài toán, không còn phụ thuộc vào việc mô hình tự suy luận đúng. Đối chứng chính của hướng này trên bài toán nhân quả được trình bày ở Chương~\ref{sec:engine}.
+
+\subsection{Huấn luyện trên chuỗi và các thử nghiệm không đạt}
+
+Huấn luyện tinh chỉnh trên chuỗi dạy mô hình làm phép hợp thành. Với Qwen2.5-3B, độ đúng trên CLUTRR tăng từ 36,3\% lên 94,7\% với chuỗi ngắn, từ 26,0\% lên 59,0\% với chuỗi dài, và huấn luyện trên chuỗi hơn huấn luyện chỉ trên đáp án từ 9 đến 21 điểm ở năm mô hình. Sau huấn luyện, đáp án phụ thuộc vào chuỗi: hiệu ứng khi che bước giữa tăng từ mức nhiễu lên khoảng 40 điểm, và mô hình lan truyền can thiệp lên trạng thái suy luận đúng 91\% đến 100\% trên tác vụ tổng hợp và 67\% đến 77\% trên chuỗi GSM8K. Điều đó chứng minh chuỗi của mô hình đã tinh chỉnh là chất trung gian nhân quả theo nghĩa can thiệp, và khẳng định ý nghĩa của giao thức đo.
+
+Nhiều thử nghiệm cải thiện khác không đạt, và báo cáo giữ chúng làm bằng chứng cho giới hạn của hướng nội tại. Cắt chuỗi theo điểm quan trọng của bước làm mất từ 5 đến 46 điểm và không hơn cắt ngẫu nhiên. Trọng số hàm mất theo bước chịu tải không hơn trọng số đều. Dạy mô hình phát hiện và sửa lỗi của chính nó không học được: các mẫu dương chỉ có 11 đến 37 mỗi mô hình. Dạy mô hình kích hoạt tính lại có điều kiện chỉ nhận ra loại lỗi được chèn, với tỷ lệ 99,5\% đến 100\%, và chỉ nhận ra 2,2\% đến 3,3\% lỗi tự nhiên. Một bảng luật ngoài dùng làm bộ kiểm tra từng bước chỉ hơn mô hình tự đọc tối đa 1,0 điểm, vì 63\% đến 86\% lỗi là đọc sai sự kiện chứ không phải hợp thành sai. Cuối cùng, huấn luyện bộ dịch bằng tinh chỉnh trên bài toán nhân quả của giai đoạn hai không hơn việc truy hồi lời giải mẫu, nên hướng chưng cất đã được rút lại.
+
+\begin{table}[t]
+\centering\small
+\caption{Các kết quả chính của giai đoạn một. Các số là điểm phần trăm; mô hình ghi trong ngoặc là mô hình đo.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Thí nghiệm & Kết quả chính & Phán quyết \\
+\midrule
+Che đơn lẻ so với che kèm phụ thuộc & Che đơn lẻ bỏ sót bước cần thiết kiểu cầu nối & thước đo đúng \\
+Lấy mẫu lại với cơ sở cố định & Lệch đúng $1-r$, với $r$ từ 22\% đến 44\% & thước đo sai \\
+CLUTRR, mô hình chỉ trích sự kiện, bảng luật hợp thành & Hơn self-consistency cùng chi phí 21 đến 37 điểm & đạt \\
+Tinh chỉnh trên chuỗi, Qwen2.5-3B & 36,3\% lên 94,7\% trên chuỗi ngắn & đạt \\
+Lan truyền can thiệp, chuỗi GSM8K & 67\% đến 77\%; đổi sang sửa lại 48\% đến 91\% & đạt \\
+Cắt chuỗi theo điểm quan trọng & Mất 5 đến 46 điểm, không hơn cắt ngẫu nhiên & không đạt \\
+Trọng số hàm mất theo bước chịu tải & Không hơn hàm mất đều & không đạt \\
+Học phát hiện lỗi tự nhiên & Chỉ 2,2\% đến 3,3\% lỗi tự nhiên được nhận ra & không đạt \\
+Bảng luật ngoài kiểm tra từng bước & Hơn tự đọc tối đa 1,0 điểm & không đạt \\
+\bottomrule
+\end{tabularx}
+\end{table}

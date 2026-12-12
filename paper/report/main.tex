@@ -1,0 +1,74 @@
+%% Báo cáo chi tiết: Suy luận nhân quả cho mô hình ngôn ngữ lớn
+%% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
+%% Biên dịch: cd paper/report && pdflatex main && pdflatex main. Hình dữ liệu: python3 tools/report_figs.py
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{caption}\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\usepackage{cleveref}
+
+\definecolor{ink}{HTML}{1F2937}\definecolor{mid}{HTML}{6B7280}\definecolor{light}{HTML}{D1D5DB}
+\definecolor{soft}{HTML}{F3F4F6}\definecolor{navy}{HTML}{1F3A5F}\definecolor{sky}{HTML}{DCE7F3}
+\definecolor{grey}{HTML}{9CA3AF}\definecolor{rust}{HTML}{9A3412}\definecolor{sand}{HTML}{FBEAD9}
+\definecolor{leaf}{HTML}{2F6B3A}\definecolor{mint}{HTML}{E2F0E4}
+
+\tikzset{
+  box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=white, font=\footnotesize},
+  nd/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\footnotesize},
+  lat/.style={circle, draw=grey, dashed, fill=soft, minimum size=7mm, inner sep=0pt, font=\footnotesize},
+  arr/.style={-{Latex[length=2mm]}, navy, thick},
+  red/.style={-{Latex[length=2mm]}, rust, thick},
+  dash/.style={-{Latex[length=2mm]}, mid, dashed, thick},
+}
+\newtcolorbox{khung}[1][]{colback=soft,colframe=navy,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
+\newtcolorbox{ketluan}{colback=sky,colframe=navy!40,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{canhbao}{colback=sand,colframe=rust!60,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\theoremstyle{definition}
+\newtheorem{dinhnghia}{Định nghĩa}[section]
+\newtheorem{menhde}{Mệnh đề}[section]
+\newtheorem{vidu}{Ví dụ}[section]
+\theoremstyle{remark}\newtheorem*{chuy}{Chú ý}
+\newcommand{\do}{\mathrm{do}}
+\newcommand{\Pr}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\hl}[1]{\textcolor{rust}{\textbf{#1}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+
+\title{\textbf{\color{navy}Suy luận nhân quả cho mô hình ngôn ngữ lớn}\\[4pt]\large\color{mid}Can thiệp lên chuỗi suy luận, và engine định danh nhân quả thay vai trò của truy hồi văn bản}
+\author{Nguyễn Nam Hán\\ \small Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Kim Anh}
+\date{Báo cáo chi tiết, tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}\small
+Báo cáo trình bày toàn bộ nghiên cứu theo hai giai đoạn. Giai đoạn một đo xem chuỗi suy luận của mô hình ngôn ngữ có đóng vai chất trung gian nhân quả hay không, bằng can thiệp có đáp án biết trước trên chuỗi, và kết luận rằng mô hình nhỏ đọc chuỗi chứ không suy luận qua chuỗi. Giai đoạn hai chỉ dùng mô hình trên 7B và đặt câu hỏi ngược lại: nếu bước suy luận nhân quả được đưa ra ngoài mô hình, một engine định danh xác định có thay được vai trò của kho văn bản trong hệ hỏi đáp hay không. Mô hình dịch câu hỏi sang một đặc tả hình thức nhờ vài lời giải mẫu có chú thích, engine tính đáp án bằng thuật toán định danh, và câu trả lời bằng ngôn ngữ tự nhiên được dựng lại từ vết tính toán. Trên CLadder, hệ đạt 89,8\% với Qwen3-8B và 89,8\% với Qwen3-14B, hơn baseline mạnh nhất cùng chi phí từ 11 điểm trở lên, với khoảng tin cậy tính theo cụm câu chuyện. Trên dữ liệu bảng thật, cổng thiết kế cho thấy phần định danh do mô hình tự chọn chưa đủ ổn định, và báo cáo trình bày kết quả âm đó cùng các phép đo trần và sàn.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{ch/01_gioithieu}
+\input{ch/02_nentang}
+\input{ch/03_chuoi}
+\input{ch/04_engine}
+\input{ch/05_danhgia}
+\input{ch/06_bang}
+\input{ch/07_ketluan}
+\bibliographystyle{plain}
+\bibliography{../refs}
+\end{document}
