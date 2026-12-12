@@ -184,16 +184,17 @@ def main():
                         {"role": "user", "content": f"The program failed: {err}\nCorrect it and output the full program again."}]
                 t, n2 = gen([g.prompt(msgs)], a.code_tokens)[0][0]; nt += n2
                 val, err = run_code(code_of(t), x["csv"])
-            rows[i][arm] = val; rows[i]["tok_" + arm] = nt
+            rows[i][arm] = val; rows[i]["tok_" + arm] = nt; rows[i][arm + "_raw"] = t
 
     if "pot" in a.arms and not a.oracle: pot("pot", False)
     if "pot_demo" in a.arms and not a.oracle: pot("pot_demo", True)
     if "spec" in a.arms:
         if a.oracle:
-            specs, toks = [x["gold_spec"] for x in ev], [0] * len(ev)
+            specs, toks, raws = [x["gold_spec"] for x in ev], [0] * len(ev), [None] * len(ev)
         else:
             outs = gen([g.prompt(spec_msgs(ret.get(x), x)) for x in ev], 600)
             specs, toks = [json_of(o[0][0]) for o in outs], [o[0][1] for o in outs]
+            raws = [o[0][0] for o in outs]
         for i, (x, s) in enumerate(zip(ev, specs)):
             e = compute(s, x["csv"]) if isinstance(s, dict) else None
             rows[i]["spec_json"] = json.dumps(s) if s else None
@@ -203,8 +204,15 @@ def main():
             fb = rows[i].get("pot")
             rows[i]["spec"] = e if e is not None else fb
             rows[i]["tok_spec"] = toks[i] + (rows[i].get("tok_pot", 0) if e is None else 0)
+            rows[i]["spec_raw"] = raws[i]
+            from .designcheck import verify_all
+            s2, ch = verify_all(s, x["csv"]) if isinstance(s, dict) else (s, False)
+            e2 = compute(s2, x["csv"]) if isinstance(s2, dict) else None
+            rows[i]["spec_v_engine"] = e2; rows[i]["spec_v_changed"] = bool(ch)
+            rows[i]["spec_v"] = e2 if e2 is not None else fb
+            rows[i]["tok_spec_v"] = toks[i] + (rows[i].get("tok_pot", 0) if e2 is None else 0)
     d = pd.DataFrame(rows)
-    for arm in ("pot", "pot_demo", "spec", "spec_engine"):
+    for arm in ("pot", "pot_demo", "spec", "spec_engine", "spec_v", "spec_v_engine"):
         if arm in d: d[arm + "_ok"] = [within(e, g_) for e, g_ in zip(d[arm], d.gold)]
     d.to_csv(f"{a.outdir}/items.csv", index=False)
     summ = {c: float(d[c].mean()) for c in d.columns if c.endswith("_ok")}
