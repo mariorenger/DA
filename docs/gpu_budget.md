@@ -69,3 +69,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 12/12 | mario123475 | hgcd-causal-a (R69_s0) | 1.0 | | R69 lần hai, shard 0 của 4 (826 mục), 3 arm; thiết kế và giả thuyết không đổi |
 | 12/12 | mario123475 | hgcd-causal-b (R69_s1) | 1.0 | | R69 shard 1 của 4 |
 | 12/12 | m81extend | hgcd-causal-b (R69_s2) | 1.0 | | R69 shard 2 của 4 |
+| 12/12 | nguyenpn | hgcd-causal-a (R69_s3) | 1.0 | | R69 shard 3 của 4; dùng nguyenpn vì mario123475 và m81extend kín phiên |
