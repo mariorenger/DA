@@ -1,0 +1,28 @@
+\section{Danh mục giả thuyết đã đăng ký và phán quyết}
+
+Mọi giả thuyết của giai đoạn hai được ghi vào nhật ký nghiên cứu cùng ngưỡng trước khi chạy trên GPU hoặc, với các phép đo hoàn toàn trên CPU, trước khi xem tập quyết định. Bảng dưới đây liệt kê giả thuyết, ngưỡng và phán quyết, kể cả các phán quyết âm. Hai giả thuyết cuối đang được đo vào lúc biên soạn.
+
+\begin{table}[h]
+\centering\small
+\caption{Giả thuyết đăng ký và phán quyết. CI là khoảng tin cậy 95\%; cụm là bootstrap theo câu chuyện hoặc theo nhóm biến kết quả.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Giả thuyết & Ngưỡng đăng ký & Phán quyết \\
+\midrule
+Hệ hơn baseline mạnh nhất, 8B, tập báo cáo & Ít nhất $+5{,}0$, cận dưới lớn hơn 0, token không quá suy nghĩ giới hạn & Đạt: $+11{,}1$ $[+8{,}6;+13{,}8]$, cụm $[+5{,}7;+17{,}5]$, 0,36 lần token \\
+Hơn lời giải mẫu dạng văn bản & Ít nhất $+3{,}0$ & Đạt: $+17{,}2$ \\
+Bỏ phiếu bốn bản dịch & Ít nhất $+2{,}0$ & Không đạt: $-0{,}6$ \\
+Trên đồ thị chưa thấy & Ít nhất $+3{,}0$ & Đạt: $+8{,}9$ \\
+Qwen3-14B & Hơn baseline mạnh nhất & Đạt: $+11{,}4$ $[+6{,}8;+15{,}9]$, cụm $[+4{,}5;+18{,}9]$ \\
+Kiểm chứng chéo, 8B & Hơn baseline mạnh nhất ở các câu chuyện chưa dùng & Đạt: $+7{,}0$ $[+4{,}8;+9{,}2]$, cụm $[+2{,}4;+12{,}1]$ \\
+Hai lời giải mẫu so với bốn & Chênh trong 2,0 điểm & Đạt: $-0{,}7$ $[-3{,}3;+1{,}9]$ \\
+Không lời giải mẫu vượt suy nghĩ đầy đủ & Vượt với cận dưới lớn hơn 0 & Không đạt: 78,3\% \\
+Bộ dịch huấn luyện so với truy hồi & Hơn truy hồi lời giải mẫu & Không đạt \\
+Cổng dữ liệu thật, phân biệt biến kiểm soát & Diện tích dưới đường cong $\ge 0{,}70$ & Không đạt: 0,513 \\
+Đợt thăm dò dữ liệu bảng & Hơn Program-of-Thought ít nhất $+5{,}0$ & Không đạt: $+3{,}1$ \\
+Định tuyến đáp án dự phòng & Ít nhất $+1{,}0$, cận dưới lớn hơn 0 & Không đạt: $+0{,}25$ \\
+Bộ kiểm thiết kế, dữ liệu bảng & Ít nhất $+3{,}0$ so với đặc tả chưa kiểm, và hơn Program-of-Thought ít nhất $+8{,}0$ & Đang chạy \\
+Xác nhận lớp quy ước trên mục chưa dùng & Ít nhất $+1{,}0$, cận dưới cụm lớn hơn 0 & Đang chạy \\
+\bottomrule
+\end{tabularx}
+\end{table}
