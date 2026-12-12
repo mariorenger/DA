@@ -20,6 +20,7 @@ class Canvas:
         self.fig = plt.figure(figsize=((W + 2 * pad) / 2.54, (H + 2 * pad) / 2.54))
         self.ax = self.fig.add_axes([0, 0, 1, 1])
         self.ax.set_xlim(-pad, W + pad); self.ax.set_ylim(-pad, H + pad); self.ax.axis("off")
+        self.boxes = []
         self.texts = []      # (Text, owner_box_bbox or None)
         self.arrows = []     # list of polylines in data coords
         self.warn = []
@@ -37,6 +38,7 @@ class Canvas:
         p = FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw, ls=ls, zorder=2)
         self.ax.add_patch(p)
         bb = Bbox([[x, y], [x + w, y + h]])
+        self.boxes.append(bb)
         tx = x + w / 2 if ha == "center" else x + pad
         if title and s:
             t1 = self.ax.text(tx, y + h - pad, title, fontsize=fs, color=color, ha=ha, va="top", fontweight="bold", zorder=5)
@@ -125,10 +127,31 @@ class Canvas:
                 ix = min(d1.x1, d2.x1) - max(d1.x0, d2.x0); iy = min(d1.y1, d2.y1) - max(d1.y0, d2.y0)
                 if ix > 0.03 and iy > 0.03:
                     self.warn.append(f"[{self.name}] chữ chồng: {t1.get_text()[:25]!r} và {t2.get_text()[:25]!r}")
+        # mũi tên cắt ngang khung không phải điểm đầu hoặc cuối của nó
+        for P in self.arrows:
+            for bb in self.boxes:
+                for a, b in zip(P[:-1], P[1:]):
+                    n = 40
+                    pts = [a + (b - a) * t for t in np.linspace(0, 1, n)]
+                    inside = [bb.x0 + 0.05 < q[0] < bb.x1 - 0.05 and bb.y0 + 0.05 < q[1] < bb.y1 - 0.05 for q in pts]
+                    if any(inside):
+                        self.warn.append(f"[{self.name}] mũi tên đi xuyên khung {bb.bounds}")
+                        break
+        # hai mũi tên cắt nhau (bỏ qua chạm ở đầu mút hoặc chữ T)
+        def seg_x(p1, p2, p3, p4):
+            d = lambda a, b, c: (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+            d1, d2, d3, d4 = d(p3, p4, p1), d(p3, p4, p2), d(p1, p2, p3), d(p1, p2, p4)
+            return d1 * d2 < -1e-9 and d3 * d4 < -1e-9
+        for i, P in enumerate(self.arrows):
+            for Q in self.arrows[i + 1:]:
+                for a, b in zip(P[:-1], P[1:]):
+                    for c_, d_ in zip(Q[:-1], Q[1:]):
+                        if seg_x(a, b, c_, d_):
+                            self.warn.append(f"[{self.name}] hai mũi tên cắt nhau gần {tuple(np.round(a,1))}")
         for P in self.arrows:
             path = Path(P)
             for t, d, o in boxes:
-                shrink = Bbox([[d.x0 + 0.03, d.y0 + 0.03], [d.x1 - 0.03, d.y1 - 0.03]])
+                shrink = Bbox([[d.x0 - 0.08, d.y0 - 0.08], [d.x1 + 0.08, d.y1 + 0.08]])
                 if path.intersects_bbox(shrink, filled=False):
                     self.warn.append(f"[{self.name}] mũi tên cắt chữ: {t.get_text()[:30]!r}")
         return self.warn

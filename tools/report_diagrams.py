@@ -30,15 +30,15 @@ def fig_arch():
         c.text(lx + 0.6, 12.28, lab, fs=7, ha="left")
         lx += 0.6 + 0.145 * len(lab) + 0.5
     y1, h1 = 8.3, 2.3
-    Q = c.box(0.0, y1, 3.1, h1, "câu chuyện nhân quả\nxác suất cho trước\ncâu hỏi yes/no", GREY_F, MID, title="Câu hỏi q", fs=8.5)
-    K = c.box(3.6, 10.85, 3.9, 1.15, "câu hỏi kèm đặc tả đúng", GREY_F, MID, title="Kho lời giải mẫu", fs=8.5)
+    Q = c.box(0.0, y1, 3.1, h1, "câu chuyện,\nxác suất cho trước,\ncâu hỏi yes/no", GREY_F, MID, title="Câu hỏi q", fs=8.5)
+    K = c.box(4.9, 10.85, 3.0, 1.15, "mẫu có đặc tả đúng", GREY_F, MID, title="Kho lời giải mẫu", fs=8)
     R = c.box(4.0, y1, 3.1, h1, "giữ khung câu hỏi\nTF-IDF, cosin\ntop-4 lời giải mẫu", GREEN_F, LEAF, title="Truy hồi", fs=8.5)
     P = c.box(8.0, y1, 3.0, h1, "chỉ dẫn lược đồ\n4 lời giải mẫu\ncâu hỏi q", GREEN_F, LEAF, title="Ghép lời nhắc", fs=8.5)
     L = c.box(11.9, y1, 4.5, h1, "Qwen3-8B hoặc 14B\ntrọng số giữ nguyên\ngiải mã tham lam", BLUE_F, NAVY, title="Bước dịch", fs=8.5)
     for b, n in [(Q, 1), (R, 2), (P, 3), (L, 4)]:
-        badge(c, b["x"], b["y"] + b["h"], n)
+        badge(c, b["x"] + 0.3, b["y"] + b["h"] + 0.38, n)
     c.arrow([Q["r"], R["l"]]); c.arrow([R["r"], P["l"]]); c.arrow([P["r"], L["l"]])
-    c.arrow([K["b"], R["t"]], color=MID)
+    c.arrow([(6.4, 10.85), (6.4, y1 + h1)], color=MID)
     c.arrow([(Q["c"][0], Q["y"]), (Q["c"][0], 7.5), (P["c"][0], 7.5), (P["c"][0], y1)], color=MID,
             label="câu hỏi q đi thẳng vào lời nhắc", lpos=0.5, loff=(0, 0.3), lfs=7, lcolor=MID)
     y2, h2 = 4.3, 2.4
@@ -47,14 +47,14 @@ def fig_arch():
     E = c.box(4.6, y2, 3.2, h2, "thuật toán ID (y0)\noracle xác suất\ntính đại lượng τ", GREEN_F, LEAF, title="Engine định danh", fs=8.5)
     D = c.box(0.0, y2, 3.9, h2, "so τ với ngưỡng\ntheo chiều yes_if\nsuy ra yes hoặc no", GREEN_F, LEAF, title="Quy tắc quyết định", fs=8.5)
     for b, n in [(J, 5), (V, 6), (E, 7), (D, 8)]:
-        badge(c, b["x"], b["y"] + b["h"], n)
+        badge(c, b["x"] + 0.3, b["y"] + b["h"] + 0.38, n)
     c.arrow([(14.3, y1), (14.3, y2 + h2)])
     c.arrow([J["l"], V["r"]]); c.arrow([V["l"], E["r"]]); c.arrow([E["l"], D["r"]])
     y3, h3 = 0.4, 2.3
     A = c.box(0.0, y3, 3.9, h3, "dựng văn bản từ vết\ncờ chế độ gắn kèm", GREEN_F, LEAF, title="Bộ diễn đạt", fs=8.5)
     Ans = c.box(4.6, y3, 4.3, h3, "cấu trúc, đại lượng, giá trị τ\nkết luận yes/no, cờ chế độ", GREY_F, MID, title="Câu trả lời có vết", fs=8.5)
     F = c.box(10.0, y3, 6.4, h3, "suy luận dài của chính mô hình\ncó tính token", SAND_F, RUST, title="Dự phòng", fs=8.5)
-    badge(c, A["x"], A["y"] + A["h"], 9)
+    badge(c, A["x"] + 0.3, A["y"] + A["h"] + 0.38, 9)
     c.arrow([D["b"], A["t"]]); c.arrow([A["r"], Ans["l"]])
     yb = 3.5
     c.arrow([(E["c"][0], y2), (E["c"][0], yb), (13.2, yb), (13.2, y3 + h3)], color=RUST, ls="--")
@@ -80,7 +80,7 @@ def fig_llm():
     c.rect(xa - 0.2, 3.6, wa + 0.4, 3.55, ec=NAVY, ls=":", lw=0.8)
     c.box(xa, 7.7, wa, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
     c.box(xa, 8.9, wa, 1.1, "ma trận d × 151936", BLUE_F, NAVY, title="Đầu ngôn ngữ", fs=8)
-    c.box(xa, 10.4, wa, 1.0, "softmax trên từ vựng", GREEN_F, LEAF, title="Phân phối token kế", fs=8)
+    c.box(xa, 10.4, wa, 1.25, "softmax trên từ vựng", GREEN_F, LEAF, title="Phân phối token kế", fs=8)
     for (y0, y1) in [(1.4, 2.0), (3.1, 3.6), (7.15, 7.7), (8.5, 8.9), (10.0, 10.4)]:
         c.arrow([(xm0, y0), (xm0, y1)])
     c.arrow([(xa, 10.9), (0.25, 10.9), (0.25, 0.9), (xa, 0.9)], color=RUST, ls="--", lw=0.9)
@@ -89,23 +89,23 @@ def fig_llm():
     c.text(xb0 - 0.7, 12.0, "(b) Một lớp giải mã", fs=8.5, weight="bold", ha="left")
     xc, wb = xb0, 4.4
     xm = xc + wb / 2
-    c.text(xm, 0.35, "x, luồng phần dư d chiều", fs=7.5, color=MID)
+    c.text(xm, 0.22, "x, luồng phần dư d chiều", fs=7.5, color=MID)
     c.box(xc, 1.1, wb, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
-    c.box(xc, 2.5, wb, 2.1, "32 đầu truy vấn, 8 đầu khoá\nvà giá trị, RoPE\nmặt nạ nhân quả", BLUE_F, NAVY, title="Chú ý truy vấn nhóm", fs=8)
-    c.node(xm, 5.4, "+", rad=0.32, fc="white", fs=11)
+    c.box(xc, 2.5, wb, 1.8, "32 đầu truy vấn, 8 đầu khoá\nvà giá trị, RoPE\nmặt nạ nhân quả", BLUE_F, NAVY, title="Chú ý truy vấn nhóm", fs=8)
+    c.node(xm, 5.0, "+", rad=0.32, fc="white", fs=11)
     c.box(xc, 6.2, wb, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
     c.box(xc, 7.6, wb, 2.0, "SiLU(W_cổng x) ⊙ (W_lên x)\nrồi W_xuống: d → d_ff → d", BLUE_F, NAVY, title="Truyền thẳng có cổng", fs=8)
     c.node(xm, 10.0, "+", rad=0.32, fc="white", fs=11)
-    for (y0, y1) in [(0.55, 1.1), (1.9, 2.5), (4.6, 5.08), (5.72, 6.2), (7.0, 7.6), (9.6, 9.68), (10.32, 10.95)]:
+    for (y0, y1) in [(0.55, 1.1), (1.9, 2.5), (4.3, 4.68), (5.32, 6.2), (7.0, 7.6), (9.6, 9.68), (10.32, 10.95)]:
         c.arrow([(xm, y0), (xm, y1)])
-    xr = xc + wb + 0.6
-    c.arrow([(xm, 0.8), (xr, 0.8), (xr, 5.4), (xm + 0.32, 5.4)], color=MID, lw=0.9)
-    c.arrow([(xr, 5.4), (xr, 10.0), (xm + 0.32, 10.0)], color=MID, lw=0.9, head=True)
-    c.text(xr + 0.15, 2.9, "đường\ntắt", fs=6.5, color=MID, ha="left")
+    xr1, xr2 = xc + wb + 0.45, xc + wb + 0.95
+    c.ax.plot([xm], [0.8], "o", color=MID, ms=3, zorder=4); c.ax.plot([xm], [5.76], "o", color=MID, ms=3, zorder=4)
+    c.arrow([(xm, 0.8), (xr1, 0.8), (xr1, 5.0), (xm + 0.32, 5.0)], color=MID, lw=0.9)
+    c.arrow([(xm, 5.76), (xr2, 5.76), (xr2, 10.0), (xm + 0.32, 10.0)], color=MID, lw=0.9)
     c.text(xm, 11.4, "x' vào lớp kế tiếp", fs=7.5, color=MID)
     c.line((xa + wa + 0.2, 7.15), (xb0 - 0.4, 11.0), color=LIGHT, ls=":")
     c.line((xa + wa + 0.2, 3.6), (xb0 - 0.4, 0.2), color=LIGHT, ls=":")
-    xt = 12.3
+    xt = 12.6
     c.text(xt, 12.0, "(c) Thông số", fs=8.5, weight="bold", ha="left")
     rows = [("", "8B", "14B"), ("số lớp N", "36", "40"), ("chiều ẩn d", "4096", "5120"), ("đầu truy vấn", "32", "40"),
             ("đầu khoá, giá trị", "8", "8"), ("chiều mỗi đầu", "128", "128"), ("chiều d_ff", "12288", "17408"),
@@ -134,15 +134,15 @@ def fig_attn():
     Wv = c.box(2.4, 4.15, 2.2, 1.0, "d → 8 × 128", BLUE_F, NAVY, title="W_v", fs=7.5)
     c.arrow([(1.5, 5.7), (1.95, 5.7), (1.95, 6.95), (2.4, 6.95)]); c.arrow([(1.95, 5.82), (2.4, 5.82)])
     c.arrow([(1.95, 5.7), (1.95, 4.65), (2.4, 4.65)])
-    N = c.box(5.3, 5.5, 2.3, 1.85, "RoPE trên q và k", BLUE_F, NAVY, title="Chuẩn hoá q, k", fs=7.5)
+    N = c.box(5.3, 5.5, 2.6, 1.85, "RoPE trên q và k", BLUE_F, NAVY, title="Chuẩn hoá q, k", fs=7.5)
     c.arrow([Wq["r"], (5.3, 6.95)]); c.arrow([Wk["r"], (5.3, 5.8)])
-    S = c.box(8.3, 4.3, 3.0, 3.05, "QKᵀ / √128 + M\nsoftmax theo hàng\nnhân với V\nlàm riêng cho từng đầu", GREEN_F, LEAF, title="Điểm chú ý", fs=7.5)
-    c.arrow([(7.6, 6.7), (8.3, 6.7)]); c.arrow([(4.6, 4.65), (8.3, 4.65)])
-    O = c.box(12.0, 5.0, 1.8, 1.6, "d × d", BLUE_F, NAVY, title="W_o", fs=7.5)
-    c.arrow([(11.3, 5.8), (12.0, 5.8)])
-    Y = c.box(14.5, 5.0, 1.9, 1.6, "n × d", GREY_F, MID, title="đầu ra", fs=7.5)
-    c.arrow([(13.8, 5.8), (14.5, 5.8)])
-    c.text(12.9, 4.6, "ghép 32 đầu", fs=6.5, color=MID)
+    S = c.box(8.6, 4.3, 3.0, 3.05, "QKᵀ/√128 + M\nsoftmax từng hàng\nnhân với V\ntừng đầu riêng", GREEN_F, LEAF, title="Điểm chú ý", fs=7.5)
+    c.arrow([(7.9, 6.7), (8.6, 6.7)]); c.arrow([(4.6, 4.65), (8.6, 4.65)])
+    O = c.box(12.3, 5.0, 1.7, 1.6, "d × d", BLUE_F, NAVY, title="W_o", fs=7.5)
+    c.arrow([(11.6, 5.8), (12.3, 5.8)])
+    Y = c.box(14.7, 5.0, 1.7, 1.6, "n × d", GREY_F, MID, title="đầu ra", fs=7.5)
+    c.arrow([(14.0, 5.8), (14.7, 5.8)])
+    c.text(13.15, 4.6, "ghép 32 đầu", fs=6.5, color=MID)
     c.text(0.0, 3.35, "(b) Nhóm đầu truy vấn", fs=8.5, weight="bold", ha="left")
     for g in range(8):
         xg = 0.55 + g * 1.12
@@ -246,8 +246,8 @@ def fig_mask():
     y = 4.0
     for lab, f1, e1, t1, f2, e2, t2 in rows:
         c.text(0.0, y + 0.6, lab, fs=8, ha="left", weight="bold")
-        a = c.box(3.6, y, 5.5, 1.2, t1, f1, e1, fs=7.8)
-        b = c.box(10.2, y, 6.2, 1.2, t2, f2, e2, fs=7.8)
+        a = c.box(3.6, y, 5.0, 1.2, t1, f1, e1, fs=7.8)
+        b = c.box(9.6, y, 6.8, 1.2, t2, f2, e2, fs=7.8)
         c.arrow([a["r"], b["l"]])
         y -= 1.9
     c.text(10.2, 3.55 - 1.9 + 0.0, "", fs=1)
