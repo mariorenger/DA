@@ -172,6 +172,8 @@ Các đáp án qua lớp quy ước phủ 4,2\%, 6,2\% và 6,4\% số câu và �
 
 Một ý tưởng sau khảo sát là dùng cờ từ chối của engine làm tín hiệu cấp thêm tính toán: khi engine từ chối, thay đáp án suy luận ngắn bằng đáp án suy nghĩ đầy đủ đã lưu. Giả thuyết và ngưỡng được đăng ký trước khi chạy trên tập kiểm chứng chéo. Kết quả là không đạt ngưỡng: độ đúng tăng từ 85,25 lên 85,49, hiệu $+0{,}25$ trong khoảng $[-0{,}74;+1{,}23]$ theo câu và $[-1{,}71;+2{,}07]$ theo cụm, với 34 cặp lệch có lợi và 30 có hại, trong khi ngưỡng là $+1{,}0$. Cờ từ chối chọn câu tốt hơn ngẫu nhiên $+1{,}74$ điểm, nên tín hiệu có thông tin, nhưng mức tăng tuyệt đối nằm trong nhiễu. Trên tập báo cáo và với mô hình 14B, hiệu lần lượt là $+1{,}36$ và $+2{,}27$, nhưng đó là các tập đã được nhìn khi thiết kế hoặc thiếu công suất, và báo cáo chỉ coi chúng là manh mối.
 
+\input{ch/05b_r69}
+
 \subsection{Báo cáo trung thực về chỉ số}
 
 Độ đúng của đáp án dự phòng trên các câu engine từ chối là 72,9\%, 66,6\% và 67,2\% trên ba tập, nên nhánh này đã khá xa sàn 52\% của lớp đa số, và phần mức tăng của hệ đến từ các câu mà engine trả lời. Toàn bộ so sánh dùng chung các câu hỏi cho mọi hệ. CLadder là dữ liệu tổng hợp theo khuôn mẫu, các câu cùng câu chuyện không độc lập, và chỉ một họ mô hình được đo. Các điều này giới hạn tuyên bố ở mức: trên CLadder, với Qwen3-8B và 14B, hệ cho độ đúng cao hơn baseline mạnh nhất cùng chi phí, khoảng $+7$ đến $+11$ điểm, ở khoảng một phần ba số token của suy nghĩ đầy đủ.
