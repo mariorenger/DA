@@ -99,3 +99,15 @@ ax.set_xticks(x); ax.set_xticklabels([f"{m}\n{o}/{k}" for m, o, k in zip(meth, o
 ax.set_ylabel("Đúng trong 5% (%)"); ax.set_ylim(0, 118); ax.legend(fontsize=7, frameon=False, ncol=2, loc="upper center"); ax.grid(axis="y", alpha=.25, lw=.5)
 fig.tight_layout(); fig.savefig(f"{OUT}/causci_ceiling.pdf"); plt.close(fig)
 print("ok", os.listdir(OUT))
+
+# Hình 7: kết quả R68 theo phương pháp (results/causci/report_q3-8b/items.csv.gz)
+import gzip
+dd = pd.read_csv(os.path.join(R, "results", "causci", "report_q3-8b", "items.csv.gz"))
+meths = ["ols", "matching", "rdd", "did", "iv", "frontdoor"]; labs = ["ols", "matching", "rdd", "did", "iv", "front-door"]
+fig, ax = plt.subplots(figsize=(6.4, 3.0)); x = np.arange(len(meths)); w = .26
+for i, (k, lab, c) in enumerate([("pot", "Program-of-Thought", GREY), ("spec", "Đặc tả rồi engine", "#7B93B5"), ("spec_v", "Đặc tả, bộ kiểm, engine", NAVY)]):
+    v = [dd[dd.method == m][f"{k}_ok"].astype(float).mean() * 100 for m in meths]
+    ax.bar(x + (i - 1) * w, v, w, label=lab, color=c)
+ax.set_xticks(x); ax.set_xticklabels([f"{l}\n{(dd.method == m).sum()} mục" for l, m in zip(labs, meths)], fontsize=7)
+ax.set_ylabel("Đúng trong 5% (%)"); ax.set_ylim(0, 118); ax.legend(fontsize=7, frameon=False, ncol=3, loc="upper center"); ax.grid(axis="y", alpha=.25, lw=.5)
+fig.tight_layout(); fig.savefig(f"{OUT}/causci_r68.pdf"); plt.close(fig)

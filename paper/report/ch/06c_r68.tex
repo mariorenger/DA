@@ -1,1 +1,14 @@
-\paragraph{Kết quả.} Đang chạy khi báo cáo được biên soạn.
+\subsection{Kết quả của bộ kiểm thiết kế}
+
+Vòng thí nghiệm chạy Qwen3-8B trên 111 mục báo cáo thuộc 84 nhóm, mất khoảng 15 phút GPU. Trên chỉ số ước lượng nằm trong 5\% của hiệu ứng đúng, Program-of-Thought đạt 49,5\% với 184 token mỗi mục. Đặc tả rồi engine, chưa qua bộ kiểm, đạt 60,4\% với 87 token. Cùng các đặc tả đó sau khi qua bộ kiểm đạt 70,3\%, vẫn với 87 token. Biến xử lý và biến kết quả được đọc đúng ở 99,1\% số mục, phương pháp chỉ đúng ở 55,9\%, giống đợt thăm dò, và engine trả lời 95,5\% số mục.
+
+Giả thuyết thứ nhất đạt. Bộ kiểm làm tăng $+9{,}9$ điểm so với đặc tả chưa kiểm, khoảng bootstrap theo mục $[+4{,}5;+16{,}2]$, trong khi ngưỡng là $+3{,}0$ với cận dưới lớn hơn không. Bộ kiểm đổi 20 đặc tả, trong đó 12 trường hợp có lợi và 1 trường hợp có hại. Giả thuyết thứ hai cũng đạt. Hệ có bộ kiểm hơn Program-of-Thought $+20{,}7$ điểm, khoảng theo nhóm biến kết quả $[+11{,}6;+29{,}4]$, trong khi ngưỡng là $+8{,}0$, và số token chỉ bằng 0,47 lần. Phần không phụ thuộc bộ kiểm cũng dương: đặc tả rồi engine hơn Program-of-Thought $+10{,}8$ điểm, khoảng theo nhóm $[+1{,}9;+19{,}6]$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/causci_r68.pdf}
+\caption{Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi.}
+\label{fig:r68}
+\end{figure}
+
+Có bốn giới hạn cần nói cùng với kết quả. Thứ nhất, phép so sánh chỉ với Program-of-Thought một mẫu. Baseline tự nhất quán cùng số token không được chạy, nên không có tuyên bố nào về baseline mạnh nhất. Thứ hai, cả hai quy tắc dựa vào cách bộ sinh dữ liệu dựng thiết kế, nên kết quả áp dụng cho dữ liệu tổng hợp có thiết kế sắc nét và không áp dụng cho nghiên cứu thật. Thứ ba, các lựa chọn bộ ước lượng được cố định sau khi nhìn dữ liệu, nên lợi thế của đặc tả so với Program-of-Thought có phần lạc quan. Thứ tư, phương pháp vẫn được chọn sai ở 44\% số mục, và biến công cụ chỉ đạt 36\%, cửa trước 0\%. Trần với đặc tả đúng là 76,9\%.
