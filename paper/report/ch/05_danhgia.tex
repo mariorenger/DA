@@ -166,7 +166,7 @@ Qwen3-14B, shard 0 & 440 & 89,77 & 91,82 & $+2{,}05\ [+0{,}25;+4{,}32]$ \\
 \end{tabular}
 \end{table}
 
-Các đáp án qua lớp quy ước phủ 4,2\%, 6,2\% và 6,4\% số câu và đúng 92,9\%, 97,0\% và 85,7\%, so với khoảng 55\% của đáp án dự phòng khi engine từ chối. Vì tập này đã được nhìn khi thiết kế lớp quy ước, và không còn câu nào chưa dùng, báo cáo coi đây là bằng chứng khám phá. Một thí nghiệm xác nhận trên các câu chưa dùng, gồm cả bản đổi tên biến vô nghĩa để đo mức phụ thuộc vào khuôn mẫu, là bước tiếp theo.
+Các đáp án qua lớp quy ước phủ 4,2\%, 6,2\% và 6,4\% số câu và đúng 92,9\%, 97,0\% và 85,7\%, so với khoảng 55\% của đáp án dự phòng trên chính các câu đó. Vì tập này đã được nhìn khi thiết kế lớp quy ước, và không còn câu nào chưa dùng, báo cáo coi đây là bằng chứng khám phá. Một thí nghiệm xác nhận trên các câu chưa dùng, gồm cả bản đổi tên biến vô nghĩa để đo mức phụ thuộc vào khuôn mẫu, là bước tiếp theo.
 
 \subsection{Một cải tiến được đăng ký và không đạt: định tuyến đáp án dự phòng}
 
@@ -174,4 +174,4 @@ Một ý tưởng sau khảo sát là dùng cờ từ chối của engine làm t
 
 \subsection{Báo cáo trung thực về chỉ số}
 
-Các độ đúng quanh 55\% của đáp án dự phòng nằm gần sàn của một bài toán nhị phân, nên phần mức tăng của hệ đến từ các câu mà engine trả lời, và toàn bộ so sánh dùng chung các câu hỏi cho mọi hệ. CLadder là dữ liệu tổng hợp theo khuôn mẫu, các câu cùng câu chuyện không độc lập, và chỉ một họ mô hình được đo. Các điều này giới hạn tuyên bố ở mức: trên CLadder, với Qwen3-8B và 14B, hệ cho độ đúng cao hơn baseline mạnh nhất cùng chi phí, khoảng $+7$ đến $+11$ điểm, ở khoảng một phần ba số token của suy nghĩ đầy đủ.
+Độ đúng của đáp án dự phòng trên các câu engine từ chối là 72,9\%, 66,6\% và 67,2\% trên ba tập, nên nhánh này đã khá xa sàn 52\% của lớp đa số, và phần mức tăng của hệ đến từ các câu mà engine trả lời. Toàn bộ so sánh dùng chung các câu hỏi cho mọi hệ. CLadder là dữ liệu tổng hợp theo khuôn mẫu, các câu cùng câu chuyện không độc lập, và chỉ một họ mô hình được đo. Các điều này giới hạn tuyên bố ở mức: trên CLadder, với Qwen3-8B và 14B, hệ cho độ đúng cao hơn baseline mạnh nhất cùng chi phí, khoảng $+7$ đến $+11$ điểm, ở khoảng một phần ba số token của suy nghĩ đầy đủ.

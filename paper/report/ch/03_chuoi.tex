@@ -79,6 +79,30 @@ Từ chẩn đoán trên có hai hướng. Hướng giải mã tìm cách làm b
 
 Hướng thứ hai đúng với giả thuyết nhân quả của chẩn đoán, và nó cũng là lý do giai đoạn hai tồn tại: nếu phép suy luận được thực hiện bên ngoài, thì chất lượng của hệ phụ thuộc vào việc đọc đúng cấu trúc bài toán, không còn phụ thuộc vào việc mô hình tự suy luận đúng. Đối chứng chính của hướng này trên bài toán nhân quả được trình bày ở Chương~\ref{sec:engine}.
 
+\subsection{Lan truyền can thiệp lên trạng thái suy luận}
+
+Với một chuỗi trạng thái $s_1,s_2,\dots,s_k$ trong đó mỗi trạng thái là hàm tất định của trạng thái trước, như cộng dồn hay đi theo con trỏ, chuỗi là mô hình nhân quả của phép tính. Khi đó can thiệp $\dop(s_i=v')$ có tác dụng suy ra được chính xác lên đáp án, ký hiệu $a^{\ast}(v')$, bằng cách chạy tiếp các hàm chuyển trạng thái từ $v'$. Điều này cho phép phân loại hành vi của mô hình khi nó viết tiếp từ chuỗi đã bị can thiệp. Mô hình lan truyền khi đáp án bằng $a^{\ast}(v')$, tức là dùng trạng thái viết ra. Mô hình sửa lại khi đáp án trở về đáp án gốc $a$, tức là bỏ qua trạng thái viết ra và tính lại từ đầu. Mọi trường hợp khác được gọi là khác. Các công trình về tính trung thực của chuỗi đo mức đáp án thay đổi khi chuỗi bị sửa, nhưng chưa so với đáp án suy ra chính xác, và đó là điểm khác của phép đo này.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.9cm]
+\foreach \i/\v in {1/3,2/8,3/11,4/14,5/20} { \node[nd] (a\i) at (\i*1.5,0) {$s_\i$}; \node[font=\scriptsize, text=mid] at (\i*1.5,-0.7) {\v}; }
+\foreach \i/\j in {1/2,2/3,3/4,4/5} { \draw[arr] (a\i)--(a\j); }
+\node[nd, draw=rust, fill=sand] (b3) at (4.5,1.6) {$s_3'$}; \node[font=\scriptsize, text=rust] at (4.5,2.3) {$\dop(s_3=15)$};
+\draw[red] (b3)--(a3);
+\node[nd, draw=rust, fill=sand] (b4) at (6,1.6) {$s_4'$}; \node[nd, draw=rust, fill=sand] (b5) at (7.5,1.6) {$s_5'$};
+\draw[red] (b3)--(b4); \draw[red] (b4)--(b5);
+\node[font=\scriptsize, text=rust] at (6,0.95) {18};\node[font=\scriptsize, text=rust] at (7.5,0.95) {24};
+\node[box, fill=mint, text width=2.3cm] at (11.2,1.6) {\textbf{lan truyền}\\ đáp án $=a^{\ast}=24$};
+\node[box, fill=soft, text width=2.3cm] at (11.2,0) {\textbf{sửa lại}\\ đáp án $=a=20$};
+\end{tikzpicture}}
+\caption{Can thiệp lên trạng thái giữa chuỗi cộng dồn. Chuỗi gốc kết thúc ở 20. Đặt $s_3=15$ thay cho 11 làm các trạng thái sau thành 18 và 24. Mô hình lan truyền nếu trả lời 24, và sửa lại nếu bỏ qua trạng thái bị can thiệp và trả lời 20.}
+\label{fig:prop}
+\end{figure}
+
+Với các mô hình nhỏ tinh chỉnh trên chuỗi, tỷ lệ lan truyền đạt 96,9\% đến 100\% ở tác vụ cộng dồn và hoán vị và 91,1\% đến 97,6\% ở tác vụ con trỏ, và tỷ lệ sửa lại tối đa là 6,1\%. Ngoại lệ là vị trí giữa của chuỗi con trỏ, nơi mô hình dừng sớm và trả lời bằng chính giá trị bị can thiệp, và tỷ lệ này giảm khi mô hình lớn hơn. Các mô hình chỉ được nhắc ví dụ phần lớn không làm được tác vụ, nên so sánh giữa hai nhóm đo khả năng thực hiện chứ không phải khác biệt cơ chế.
+
 \subsection{Huấn luyện trên chuỗi và các thử nghiệm không đạt}
 
 Huấn luyện tinh chỉnh trên chuỗi dạy mô hình làm phép hợp thành. Với Qwen2.5-3B, độ đúng trên CLUTRR tăng từ 36,3\% lên 94,7\% với chuỗi ngắn, từ 26,0\% lên 59,0\% với chuỗi dài, và huấn luyện trên chuỗi hơn huấn luyện chỉ trên đáp án từ 9 đến 21 điểm ở năm mô hình. Sau huấn luyện, đáp án phụ thuộc vào chuỗi: hiệu ứng khi che bước giữa tăng từ mức nhiễu lên khoảng 40 điểm, và mô hình lan truyền can thiệp lên trạng thái suy luận đúng 91\% đến 100\% trên tác vụ tổng hợp và 67\% đến 77\% trên chuỗi GSM8K. Điều đó chứng minh chuỗi của mô hình đã tinh chỉnh là chất trung gian nhân quả theo nghĩa can thiệp, và khẳng định ý nghĩa của giao thức đo.
