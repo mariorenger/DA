@@ -9,7 +9,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
 python3 "$ROOT/tools/build_notebook.py" >/dev/null
 cp "$ROOT/notebooks/run_$NB.ipynb" "$WORK/hgcd_kaggle.ipynb"
-SLUG="hgcd-$(echo "$NB" | tr "_A-Z" "-a-z")"
+# SLOT=a|b dùng slug cố định hgcd-causal-a hoặc hgcd-causal-b (mỗi tài khoản tối đa 2 phiên); phải tải output trước khi đẩy version mới lên cùng slug
+if [ -n "${SLOT:-}" ]; then SLUG="hgcd-causal-$SLOT"; else SLUG="hgcd-$(echo "$NB" | tr "_A-Z" "-a-z")"; fi
 cat > "$WORK/kernel-metadata.json" <<JSON
 {"id": "$KAGGLE_USERNAME/$SLUG", "title": "$SLUG", "code_file": "hgcd_kaggle.ipynb",
  "language": "python", "kernel_type": "notebook", "is_private": true,
@@ -20,7 +21,8 @@ kaggle kernels push -p "$WORK"
 echo "pushed $KAGGLE_USERNAME/$SLUG; polling status"
 while true; do
   s=$(kaggle kernels status "$KAGGLE_USERNAME/$SLUG" 2>&1 | tail -1); echo "$(date +%T) $s"
-  case "$s" in *complete*|*error*|*cancel*) break;; esac
+  sl="$(echo "$s" | tr "A-Z" "a-z")"
+  case "$sl" in *complete*|*error*|*cancel*) break;; esac
   sleep 300
 done
 mkdir -p "$ROOT/results/kaggle_out_$NB"
