@@ -70,3 +70,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 12/12 | mario123475 | hgcd-causal-b (R69_s1) | 1.0 | | R69 shard 1 của 4 |
 | 12/12 | m81extend | hgcd-causal-b (R69_s2) | 1.0 | | R69 shard 2 của 4 |
 | 12/12 | nguyenpn | hgcd-causal-a (R69_s3) | 1.0 | | R69 shard 3 của 4; dùng nguyenpn vì mario123475 và m81extend kín phiên |
+| 12/12 | ngpnguyen | hgcd-causal-a (R68_report, bản sao) | 0.6 | | bản sao của R68 vì kernel trên m81extend QUEUED hơn 2 giờ; dùng bản xong trước |
+| 12/12 | ngpnguyen | hgcd-causal-b (R69_s0, bản sao) | 1.0 | | bản sao của shard 0 vì mario123475 QUEUED khoảng 1 giờ |
