@@ -1,6 +1,6 @@
 \section{Nền tảng toán học}
 
-Phần này định nghĩa các đối tượng mà engine và các thí nghiệm dùng. Mọi công thức ở đây là kết quả chuẩn của lý thuyết can thiệp, và chỉ được nhắc lại để các chương sau tham chiếu được chính xác.
+Các định nghĩa và công thức dưới đây là kết quả chuẩn của lý thuyết can thiệp. Chúng được nhắc lại để các chương sau có chỗ tham chiếu.
 
 \subsection{Mô hình nhân quả cấu trúc và toán tử can thiệp}
 
@@ -49,9 +49,7 @@ CLadder \cite{jin2023cladder} sinh câu hỏi từ một số cấu trúc đồ 
 \end{align}
 Với NDE và NIE, đồ thị trung gian $X\to M\to Y$ cùng với biến nhiễu của $M$ và $Y$ được xử lý theo công thức trung gian của Pearl \cite{pearl2001direct}. Với phản thực tất định, quy trình ba bước abduction, action, prediction được dùng: suy ra phân phối của biến ngoại sinh từ bằng chứng, thực hiện can thiệp, rồi tính kết quả.
 
-\begin{canhbao}
-Một số họ câu hỏi của CLadder, cụ thể là ETT với biến tách ra theo dạng cửa trước, ETT khi không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung, dùng các công thức mẫu riêng của bộ dữ liệu chứ không phải kết quả định danh tổng quát. Engine từ chối các câu này, và lớp ``quy ước'' ở Chương~\ref{sec:engine} xử lý chúng bằng đúng các mẫu đó, kèm cờ phân biệt với đáp án có định danh nguyên tắc.
-\end{canhbao}
+Cần lưu ý rằng một số họ câu hỏi của CLadder không theo kết quả định danh tổng quát mà theo công thức mẫu riêng của bộ dữ liệu. Đó là ETT với biến tách ra theo dạng cửa trước, ETT khi đề không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung. Engine từ chối các câu này. Lớp quy ước ở Mục~\ref{sec:conv} xử lý chúng bằng đúng các mẫu đó và gắn cờ để phân biệt với đáp án định danh có nguyên tắc.
 
 \subsection{Các bộ ước lượng trên dữ liệu bảng}
 
@@ -73,8 +71,8 @@ Trục thứ hai của giai đoạn hai là dữ liệu bảng. Với mỗi đ�
 
 \subsection{Suy diễn thống kê}
 
-Mọi so sánh giữa hai hệ trên cùng tập câu hỏi dùng bootstrap có cặp \cite{efron1979bootstrap}: lấy mẫu lại các câu hỏi có hoàn lại, tính hiệu độ đúng trên mẫu lại, và lấy phân vị 2,5\% và 97,5\% của $B$ lần lặp. Các câu của CLadder không độc lập vì chúng chia sẻ cùng một câu chuyện, nên khoảng tin cậy chính thức của báo cáo lấy mẫu lại theo cụm câu chuyện, như với sai số chuẩn theo cụm \cite{cameron2008wild}. Khoảng theo cụm rộng hơn khoảng theo từng câu, và báo cáo luôn nêu cả hai. Với dữ liệu bảng, cụm là nhóm các mục cùng biến kết quả, vì các mục này chia sẻ cùng một bộ dữ liệu.
+Khi so hai hệ trên cùng tập câu hỏi, ta dùng bootstrap có cặp \cite{efron1979bootstrap}. Mỗi lần lặp lấy mẫu lại các câu hỏi có hoàn lại, tính hiệu độ đúng trên mẫu lại, và cuối cùng lấy phân vị 2,5\% và 97,5\% của $B$ lần lặp. Các câu của CLadder không độc lập với nhau vì nhiều câu chung một câu chuyện. Vì vậy khoảng tin cậy chính của báo cáo lấy mẫu lại theo cụm câu chuyện, tương tự sai số chuẩn theo cụm \cite{cameron2008wild}. Khoảng theo cụm rộng hơn khoảng theo từng câu, nên báo cáo nêu cả hai. Với dữ liệu bảng, cụm là nhóm các mục cùng biến kết quả, vì các mục này chia sẻ cùng một bộ dữ liệu.
 
 \subsection{Sàn và trần của một chỉ số}
 
-Một độ đúng chỉ có nghĩa khi biết sàn của nó. Với CLadder nhị phân, sàn là 50\% cho hệ đoán và 52,1\% cho hệ luôn trả lời lớp đa số trên tập báo cáo, và một độ đúng chỉ đáng kể khi vượt xa các mức này. Với dữ liệu bảng, chỉ số là ``ước lượng nằm trong 5\% của hiệu ứng đúng'', nên sàn của hệ trả về 0 là 0\% và sàn của hiệu hai nhóm chưa hiệu chỉnh được đo riêng ở Chương~\ref{sec:bang}. Trần của một bộ ước lượng là tỉ lệ mục nó đạt khi nhận đặc tả đúng do người gán, và cho biết phần độ đúng nào có thể đến từ bước dịch.
+Một độ đúng chỉ có ý nghĩa khi biết sàn của nó. Với CLadder nhị phân, hệ đoán đạt 50\%, và hệ luôn trả lời lớp đa số đạt 52,1\% trên tập báo cáo, nên độ đúng chỉ đáng kể khi vượt xa các mức này. Với dữ liệu bảng, chỉ số là ``ước lượng nằm trong 5\% của hiệu ứng đúng'', nên sàn của hệ trả về 0 là 0\% và sàn của hiệu hai nhóm chưa hiệu chỉnh được đo riêng ở Chương~\ref{sec:bang}. Trần của một bộ ước lượng là tỉ lệ mục nó đạt khi nhận đặc tả đúng do người gán. Khoảng cách giữa trần và độ đúng đo được cho biết phần mất đi ở bước dịch.

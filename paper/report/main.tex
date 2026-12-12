@@ -11,10 +11,6 @@
 \usepackage{booktabs,array,tabularx,multirow}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
-\usepackage{pgfplots}\pgfplotsset{compat=1.17}
-\usepackage[most]{tcolorbox}
 \usepackage{microtype}
 \usepackage{setspace}\setstretch{1.08}
 \usepackage{caption}\captionsetup{font=small,labelfont=bf,labelsep=period}
@@ -26,17 +22,9 @@
 \definecolor{grey}{HTML}{9CA3AF}\definecolor{rust}{HTML}{9A3412}\definecolor{sand}{HTML}{FBEAD9}
 \definecolor{leaf}{HTML}{2F6B3A}\definecolor{mint}{HTML}{E2F0E4}
 
-\tikzset{
-  box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=white, font=\footnotesize},
-  nd/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\footnotesize},
-  lat/.style={circle, draw=grey, dashed, fill=soft, minimum size=7mm, inner sep=0pt, font=\footnotesize},
-  arr/.style={-{Latex[length=2mm]}, navy, thick},
-  red/.style={-{Latex[length=2mm]}, rust, thick},
-  dsh/.style={-{Latex[length=2mm]}, mid, dashed, thick},
-}
-\newtcolorbox{khung}[1][]{colback=soft,colframe=navy,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
-\newtcolorbox{ketluan}{colback=sky,colframe=navy!40,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
-\newtcolorbox{canhbao}{colback=sand,colframe=rust!60,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newenvironment{khung}[1][]{\par\medskip\noindent\rule{\linewidth}{0.5pt}\par\nopagebreak\smallskip\noindent\textbf{#1}\par\nopagebreak\smallskip\small}{\par\nopagebreak\smallskip\noindent\rule{\linewidth}{0.5pt}\par\medskip}
+\newenvironment{ketluan}{\par\smallskip}{\par\smallskip}
+\newenvironment{canhbao}{\par\smallskip}{\par\smallskip}
 \theoremstyle{definition}
 \newtheorem{dinhnghia}{Định nghĩa}[section]
 \newtheorem{menhde}{Mệnh đề}[section]
@@ -58,7 +46,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}\small
-Báo cáo trình bày toàn bộ nghiên cứu theo hai giai đoạn. Giai đoạn một đo xem chuỗi suy luận của mô hình ngôn ngữ có đóng vai chất trung gian nhân quả hay không, bằng can thiệp có đáp án biết trước trên chuỗi, và kết luận rằng mô hình nhỏ đọc chuỗi chứ không suy luận qua chuỗi. Giai đoạn hai chỉ dùng mô hình trên 7B và đặt câu hỏi ngược lại: nếu bước suy luận nhân quả được đưa ra ngoài mô hình, một engine định danh xác định có thay được vai trò của kho văn bản trong hệ hỏi đáp hay không. Mô hình dịch câu hỏi sang một đặc tả hình thức nhờ vài lời giải mẫu có chú thích, engine tính đáp án bằng thuật toán định danh, và câu trả lời bằng ngôn ngữ tự nhiên được dựng lại từ vết tính toán. Trên CLadder, với các câu chuyện chưa dùng để thiết kế, Qwen3-8B đạt 85,2\% so với 78,3\% của suy luận dài, hơn 7,0 điểm với khoảng tin cậy theo cụm câu chuyện $[+2{,}4;+12{,}1]$ ở 0,34 lần số token, và Qwen3-14B hơn baseline mạnh nhất 11,4 điểm trên một phần ba tập báo cáo. Trên dữ liệu bảng, đợt thăm dò chưa đạt ngưỡng đăng ký: nút thắt là bước chọn thiết kế phân tích chứ không phải bộ ước lượng, và báo cáo trình bày kết quả âm này cùng một bộ kiểm thiết kế dựa trên dữ liệu được đăng ký riêng.
+Báo cáo trình bày toàn bộ nghiên cứu theo hai giai đoạn. Giai đoạn một kiểm tra xem chuỗi suy luận của mô hình ngôn ngữ có thật sự quyết định đáp án hay không. Phép đo dùng can thiệp lên chuỗi với đáp án biết trước, và kết luận là mô hình nhỏ đọc chuỗi chứ chưa suy luận qua chuỗi. Giai đoạn hai chỉ dùng mô hình trên 7B và hỏi ngược lại: nếu đưa bước suy luận nhân quả ra ngoài mô hình, một engine định danh xác định có thể thay vai trò của kho văn bản trong hệ hỏi đáp hay không. Mô hình dịch câu hỏi sang một đặc tả hình thức nhờ vài lời giải mẫu có chú thích, engine tính đáp án bằng thuật toán định danh, và câu trả lời bằng ngôn ngữ tự nhiên được dựng từ vết tính toán. Trên CLadder, ở các câu chuyện chưa dùng để thiết kế, Qwen3-8B đạt 85,2\% so với 78,3\% của suy luận dài. Mức hơn là 7,0 điểm, khoảng tin cậy theo cụm câu chuyện $[+2{,}4;+12{,}1]$, với 0,34 lần số token. Qwen3-14B hơn baseline mạnh nhất 11,4 điểm trên một phần ba tập báo cáo. Trên dữ liệu bảng, đợt thăm dò chưa đạt ngưỡng đăng ký. Khâu yếu là chọn thiết kế phân tích, không phải bộ ước lượng. Báo cáo trình bày kết quả âm này cùng một bộ kiểm thiết kế dựa trên dữ liệu, được đăng ký riêng.
 \end{abstract}
 \tableofcontents
 \clearpage

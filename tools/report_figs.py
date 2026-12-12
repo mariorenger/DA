@@ -26,17 +26,19 @@ ARMS = [("plain_nothink", "CoT không thinking", GREY), ("think_cap", "Thinking 
         ("plain_think", "Thinking", MID), ("demo_text", "Lời giải mẫu văn bản", RUST), ("ret1", "Engine, một bản dịch", NAVY)]
 
 # Hình 1: độ đúng theo token, hai mô hình
-fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=True)
 for a, (path, title) in zip(ax, [("final_q3-8b", "Qwen3-8B, 1319 câu"), ("final_q3-14b", "Qwen3-14B AWQ, 440 câu")]):
     d = load(path)
     for k, lab, c in ARMS:
         if f"{k}_ok" not in d or f"tok_{k}" not in d: continue
         m, lo, hi = ci(d[f"{k}_ok"]); t = d[f"tok_{k}"].mean()
         a.errorbar(t, m, yerr=[[m - lo], [hi - m]], fmt="o", color=c, ms=6, capsize=2, lw=1.2)
-        a.annotate(lab, (t, m), xytext=((-6, 5) if k == "plain_nothink" else (5, -9 if k == "think_cap" else 4)), ha=("right" if k == "plain_nothink" else "left"), textcoords="offset points", fontsize=7, color=c)
+        a.errorbar([], [], fmt="o", color=c, label=lab, ms=6) if a is ax[0] else None
     a.set_title(title, fontsize=9, color=NAVY); a.set_xlabel("Token sinh ra mỗi câu"); a.grid(alpha=.25, lw=.5)
 ax[0].set_ylabel("Độ đúng (%)"); ax[0].set_xlim(300, 2900); ax[1].set_xlim(300, 1900)
-fig.tight_layout(); fig.savefig(f"{OUT}/acc_vs_tokens.pdf"); plt.close(fig)
+h, l = ax[0].get_legend_handles_labels(); h = [x[0] if isinstance(x, tuple) else x for x in h]
+fig.legend(h, l, ncol=5, fontsize=7, frameon=False, loc="lower center", bbox_to_anchor=(.5, -0.01), handletextpad=0.2, columnspacing=1.0)
+fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(f"{OUT}/acc_vs_tokens.pdf"); plt.close(fig)
 
 # Hình 2: theo loại truy vấn, 8B
 d = load("final_q3-8b")
@@ -68,7 +70,7 @@ ax.axvspan(lo, hi, color=SKY, alpha=.8, lw=0); ax.axvline(tot, color=NAVY, lw=1.
 ax.errorbar(g["mean"], y, xerr=1.96 * se, fmt="none", ecolor=GREY, lw=1)
 ax.scatter(g["mean"], y, s=10 + g["size"] * .5, c=[LEAF if v > 0 else RUST for v in g["mean"]], zorder=3)
 ax.set_yticks(y); ax.set_yticklabels(g.index, fontsize=7); ax.set_xlabel("Engine trừ thinking (điểm phần trăm)")
-ax.text(tot, len(g) - .2, f"  tổng {tot:+.1f}\n  [{lo:+.1f}, {hi:+.1f}] theo cụm", fontsize=7, color=NAVY, va="top")
+ax.text(0.98, 0.04, f"tổng {tot:+.1f}\nkhoảng theo cụm [{lo:+.1f}, {hi:+.1f}]", fontsize=7, color=NAVY, va="bottom", ha="right", transform=ax.transAxes)
 ax.grid(axis="x", alpha=.25, lw=.5); fig.tight_layout(); fig.savefig(f"{OUT}/story_forest.pdf"); plt.close(fig)
 
 # Hình 4: đường cong lượng lời giải mẫu
@@ -77,7 +79,7 @@ fig, ax = plt.subplots(figsize=(3.6, 2.8)); xs, ms, los, his = [], [], [], []
 for k, n in [("ret_d0", 0), ("ret_d1", 1), ("ret_d2", 2)]:
     m, lo_, hi_ = ci(dd[f"{k}_ok"]); xs.append(n); ms.append(m); los.append(m - lo_); his.append(hi_ - m)
 ax.errorbar(xs, ms, yerr=[los, his], fmt="o-", color=NAVY, capsize=3, lw=1.4)
-ax.axhline(ci(dd["plain_nothink_ok"])[0], color=GREY, ls="--", lw=1); ax.text(2.02, ci(dd["plain_nothink_ok"])[0] + .4, "CoT", fontsize=7, color=MID)
+ax.axhline(ci(dd["plain_nothink_ok"])[0], color=GREY, ls="--", lw=1); ax.text(2.3, ci(dd["plain_nothink_ok"])[0] + .5, "CoT không thinking", fontsize=7, color=MID, ha="right"); ax.set_xlim(-0.2, 2.35)
 ax.set_xticks([0, 1, 2]); ax.set_xlabel("Số lời giải mẫu có chú thích"); ax.set_ylabel("Độ đúng (%)"); ax.grid(alpha=.25, lw=.5)
 fig.tight_layout(); fig.savefig(f"{OUT}/demo_curve.pdf"); plt.close(fig)
 
@@ -94,6 +96,6 @@ fig, ax = plt.subplots(figsize=(4.6, 2.8)); x = np.arange(len(meth))
 ax.bar(x - .2, [o / m * 100 for o, m in zip(ok, n)], .4, color=NAVY, label="Trần: đặc tả đúng, engine")
 ax.bar(x + .2, fl, .4, color=SAND, edgecolor=RUST, label="Sàn: hiệu hai nhóm")
 ax.set_xticks(x); ax.set_xticklabels([f"{m}\n{o}/{k}" for m, o, k in zip(meth, ok, n)], fontsize=7)
-ax.set_ylabel("Đúng trong 5% (%)"); ax.legend(fontsize=7, frameon=False); ax.grid(axis="y", alpha=.25, lw=.5)
+ax.set_ylabel("Đúng trong 5% (%)"); ax.set_ylim(0, 118); ax.legend(fontsize=7, frameon=False, ncol=2, loc="upper center"); ax.grid(axis="y", alpha=.25, lw=.5)
 fig.tight_layout(); fig.savefig(f"{OUT}/causci_ceiling.pdf"); plt.close(fig)
 print("ok", os.listdir(OUT))

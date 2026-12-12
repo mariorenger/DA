@@ -1,36 +1,41 @@
 \section{Giới thiệu}
 
-\subsection{Bối cảnh và câu hỏi nghiên cứu}
+\subsection{Bối cảnh}
 
-Mô hình ngôn ngữ lớn trả lời tốt phần lớn câu hỏi đọc hiểu, nhưng các câu hỏi nhân quả đòi hỏi một thao tác khác về chất. Muốn biết thuốc có làm giảm tỷ lệ tử vong hay không, người trả lời phải tách ảnh hưởng của thuốc khỏi ảnh hưởng của yếu tố gây nhiễu, tức là phải chọn đúng tập biến để điều chỉnh, hoặc phải biết rằng với cấu trúc đã cho thì đại lượng cần tìm không thể ước lượng được. Các phép tính này có lời giải chính xác trong lý thuyết can thiệp của Pearl \cite{pearl2009causality}, nhưng một mô hình ngôn ngữ chỉ sinh văn bản và không bảo đảm thực hiện đúng chúng. Trên bộ CLadder \cite{jin2023cladder}, các mô hình mở cỡ 8 tỷ tham số khi suy luận dài chỉ đạt khoảng 78\% độ đúng, và ở những loại truy vấn cần chọn tập điều chỉnh hoặc tính phản thực thì chỉ ở mức 42\% đến 60\%.
+Mô hình ngôn ngữ lớn đọc hiểu khá tốt, nhưng câu hỏi nhân quả khó hơn một câu đọc hiểu thông thường. Giả sử cần biết một loại thuốc có làm giảm tử vong hay không. Người trả lời phải tách tác dụng của thuốc khỏi các yếu tố gây nhiễu. Để làm được, họ phải chọn đúng tập biến cần điều chỉnh, hoặc nhận ra rằng với cấu trúc đã cho thì đại lượng này không thể ước lượng. Lý thuyết can thiệp của Pearl \cite{pearl2009causality} cho lời giải chính xác của các phép tính ấy, còn mô hình ngôn ngữ chỉ sinh văn bản và không có gì bảo đảm nó tính đúng. Trên bộ CLadder \cite{jin2023cladder}, các mô hình mở cỡ 8 tỷ tham số khi suy luận dài đạt khoảng 78\% độ đúng, và chỉ từ 42\% đến 60\% ở các loại câu hỏi cần chọn tập điều chỉnh hoặc tính phản thực.
 
-Nghiên cứu này đi qua hai câu hỏi nối tiếp nhau. Câu hỏi thứ nhất thuộc giai đoạn một: khi mô hình viết ra một chuỗi suy luận, các bước trong chuỗi có thật sự là chất trung gian nhân quả của đáp án hay không, và nếu không thì can thiệp lên chuỗi có sửa được lỗi không. Câu hỏi thứ hai thuộc giai đoạn hai: nếu phần suy luận nhân quả được giao cho một thành phần xác định bên ngoài, thì thành phần đó có thể đóng vai trò mà kho văn bản đóng trong hệ truy hồi tăng cường sinh, và cho kết quả đo được tốt hơn ở cùng chi phí hay không.
-
-\subsection{Phạm vi và nguyên tắc đo}
-
-Giai đoạn hai tuân theo hai ràng buộc do người thực hiện đặt ra. Thứ nhất, chỉ dùng mô hình lớn hơn 7 tỷ tham số, cụ thể là Qwen3-8B và Qwen3-14B, nên mọi kết luận mới ở giai đoạn này không dựa vào mô hình nhỏ. Thứ hai, mọi giả thuyết và ngưỡng được đăng ký trong nhật ký nghiên cứu trước khi chạy trên GPU, và kết luận được ghi sau khi chạy, kể cả khi kết quả âm. Các kết quả mang tính khám phá, tức là không có đăng ký trước, được gắn nhãn riêng trong báo cáo và không được dùng để rút lại hay thay các kết luận đã đăng ký.
-
-\subsection{Đóng góp}
-
-Giai đoạn một đóng góp một quy trình đo có đáp án biết trước. Ground truth nhân quả được tạo ra bằng cách tự đặt chuỗi vào mô hình, chèn các bước đúng sự thật nhưng không liên quan, và can thiệp lên chuỗi theo kiểu có hiệu ứng thật bằng không, nhờ đó các thước đo tính trung thực của chuỗi suy luận được kiểm chứng thay vì chỉ so sánh với nhau. Kết luận chính là mô hình nhỏ đọc chuỗi chứ không suy luận qua chuỗi, nên can thiệp ở bước đọc đáp án không cứu được kết quả, còn đưa phép hợp thành ra khỏi mô hình thì tăng độ đúng từ 21 đến 37 điểm trên CLUTRR.
-
-Giai đoạn hai đóng góp một hệ thống và một bộ kiểm chứng. Hệ thống gồm bốn khối: truy hồi lời giải mẫu theo khung câu hỏi, bộ dịch sang đặc tả JSON do mô hình ngôn ngữ đảm nhiệm, engine định danh xác định, và bộ diễn đạt dựng câu trả lời văn bản từ vết tính toán. Bộ kiểm chứng gồm các phép so sánh cùng chi phí với suy luận dài và với lời giải mẫu dạng văn bản, được đo trên hai mô hình, có khoảng tin cậy tính theo cụm câu chuyện, có phép tách nguồn lỗi, và có phép đo lượng chú thích cần cho một miền mới. Phần dữ liệu bảng bổ sung một trục đánh giá thứ hai, trong đó cổng thiết kế và các phép đo trần và sàn được báo cáo kể cả khi chúng cho kết quả âm.
-
-\subsection{Phạm vi tuyên bố}
-
-Báo cáo không tuyên bố tính mới về thuật toán. Việc để mô hình ngôn ngữ dịch bài toán sang biểu diễn hình thức rồi dùng một bộ giải xác định đã có tiền lệ rõ ràng trong suy luận logic \cite{pan2023logiclm,olausson2023linc,ye2023satlm} và đã được dùng với CLadder \cite{jin2023cladder}. Phần đóng góp là thực nghiệm: một so sánh có đối chứng cùng chi phí, trên mô hình lớn hơn 7 tỷ tham số, của kiến trúc này với suy luận dài và với truy hồi văn bản, kèm các phép phân tích lỗi và công suất thống kê. CLadder là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu, nên báo cáo không tuyên bố tính tổng quát cho mọi miền dựa riêng trên bộ này. Hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới, và điều này được đo chứ không bị bỏ qua.
+Nghiên cứu đi qua hai câu hỏi nối nhau. Giai đoạn một hỏi các bước trong chuỗi suy luận có thật sự quyết định đáp án hay không, và nếu không thì can thiệp lên chuỗi có sửa được lỗi hay không. Giai đoạn hai hỏi một thành phần xác định đặt bên ngoài mô hình, nhận phần suy luận nhân quả, có thể giữ vị trí mà kho văn bản giữ trong hệ truy hồi tăng cường sinh hay không, và kết quả có tốt hơn ở cùng chi phí hay không. Hình~\ref{fig:mach} tóm tắt mạch này.
 
 \begin{figure}[t]
 \centering
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=0.45cm and 0.5cm]
-\node[box, text width=3.0cm, fill=soft] (a) {\textbf{Giai đoạn một}\\ chuỗi suy luận có phải chất trung gian nhân quả?\\ mô hình $\le$ 14B};
-\node[box, text width=3.0cm, right=of a, fill=sky] (b) {\textbf{Chẩn đoán}\\ mô hình nhỏ đọc chuỗi, không suy luận qua chuỗi};
-\node[box, text width=3.0cm, right=of b, fill=sand] (c) {\textbf{Chuyển hướng}\\ đưa suy luận nhân quả ra ngoài mô hình};
-\node[box, text width=3.0cm, right=of c, fill=mint] (d) {\textbf{Giai đoạn hai}\\ engine định danh thay vai trò kho văn bản, mô hình $>$ 7B};
-\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
-\node[font=\scriptsize, text=mid, below=0.15cm of a, text width=3cm, align=center] {đo bằng can thiệp có đáp án biết trước};
-\node[font=\scriptsize, text=mid, below=0.15cm of d, text width=3cm, align=center] {CLadder, dữ liệu bảng thật};
-\end{tikzpicture}}
-\caption{Mạch nghiên cứu. Chẩn đoán ở giai đoạn một giải thích vì sao việc cải thiện chuỗi suy luận bên trong mô hình nhỏ không đủ, và dẫn tới thiết kế ở giai đoạn hai.}
+\includegraphics[width=\linewidth]{figs/fig_mach.pdf}
+\caption{Mạch nghiên cứu. Chẩn đoán ở giai đoạn một cho thấy cải thiện chuỗi suy luận bên trong mô hình nhỏ không đủ, và dẫn tới thiết kế ở giai đoạn hai.}
 \label{fig:mach}
 \end{figure}
+
+\subsection{Tổng quan hệ thống}
+
+Hệ thống của giai đoạn hai gồm chín bước, vẽ ở Hình~\ref{fig:arch}. Đầu vào là một câu hỏi nhân quả gồm câu chuyện, các xác suất cho sẵn và một câu hỏi có đáp án yes hoặc no (bước 1). Bộ truy hồi giữ lại khung của câu hỏi, bỏ các từ nội dung, rồi lấy từ kho bốn lời giải mẫu có khung gần nhất (bước 2). Bốn lời giải mẫu, chỉ dẫn về lược đồ và chính câu hỏi được ghép thành một lời nhắc (bước 3). Mô hình Qwen3, giữ nguyên trọng số, đọc lời nhắc và viết ra một đặc tả JSON của bài toán (bước 4 và 5). Đặc tả được kiểm tra xem có đúng lược đồ không (bước 6). Engine chạy thuật toán định danh và tính đại lượng cần tìm (bước 7), một quy tắc ngưỡng đổi đại lượng ấy thành yes hoặc no (bước 8), và bộ diễn đạt dựng câu trả lời có vết tính toán (bước 9). Khi engine từ chối, hoặc khi đặc tả không hợp lệ, hệ dùng suy luận dài của chính mô hình, và số token của nhánh này được tính vào chi phí.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_arch.pdf}
+\caption{Kiến trúc tổng thể. Màu xanh dương là phần do mô hình ngôn ngữ thực hiện, màu xanh lá là các thành phần xác định, màu cam là nhánh dự phòng. Hai phần nối với nhau qua một lược đồ hình thức cố định, nên mỗi lỗi quy được về một phía và đo riêng được.}
+\label{fig:arch}
+\end{figure}
+
+Ý tưởng chính là chia việc theo thế mạnh. Mô hình ngôn ngữ đọc câu chuyện và dựng lại cấu trúc nhân quả. Engine làm phần mà mô hình hay sai, tức là quyết định xem đại lượng có định danh được không và tính nó. Truy hồi vẫn còn, nhưng chỉ để cho mô hình thấy câu hỏi dạng này thường được viết thành đặc tả ra sao.
+
+\subsection{Phạm vi và nguyên tắc đo}
+
+Giai đoạn hai chịu hai ràng buộc do người thực hiện đặt ra. Chỉ dùng mô hình lớn hơn 7 tỷ tham số, cụ thể là Qwen3-8B và Qwen3-14B, nên không kết luận mới nào ở giai đoạn này dựa trên mô hình nhỏ. Mọi giả thuyết và ngưỡng được ghi vào nhật ký nghiên cứu trước khi chạy GPU, và kết luận được ghi sau khi chạy, kể cả khi kết quả âm. Kết quả khám phá, tức là kết quả không có đăng ký trước, được gắn nhãn riêng và không được dùng để rút lại hay thay thế kết luận đã đăng ký.
+
+\subsection{Đóng góp}
+
+Giai đoạn một đóng góp một cách đo có đáp án biết trước. Ground truth nhân quả được tạo bằng cách tự viết chuỗi suy luận rồi đưa vào mô hình, chèn các bước đúng nhưng không liên quan, và can thiệp lên chuỗi sao cho hiệu ứng thật bằng không. Nhờ đó các thước đo tính trung thực của chuỗi được kiểm chứng thay vì chỉ so sánh với nhau. Kết luận chính là mô hình nhỏ đọc chuỗi chứ không suy luận qua chuỗi. Khi phép hợp thành được chuyển ra ngoài mô hình thì độ đúng trên CLUTRR tăng từ 21 đến 37 điểm.
+
+Giai đoạn hai đóng góp một hệ thống và một bộ kiểm chứng. Hệ thống gồm bốn khối là truy hồi lời giải mẫu, bộ dịch sang đặc tả JSON, engine định danh và bộ diễn đạt. Bộ kiểm chứng so hệ với suy luận dài và với lời giải mẫu dạng văn bản ở cùng chi phí, trên hai mô hình, có khoảng tin cậy theo cụm câu chuyện, có phép tách nguồn lỗi và có phép đo lượng chú thích cần cho một miền mới. Phần dữ liệu bảng thêm một trục đánh giá thứ hai, trong đó các cổng thiết kế, trần và sàn được báo cáo kể cả khi âm.
+
+\subsection{Giới hạn của các tuyên bố}
+
+Báo cáo không tuyên bố tính mới về thuật toán. Cho mô hình ngôn ngữ dịch bài toán sang biểu diễn hình thức rồi giao cho bộ giải xác định đã có tiền lệ trong suy luận logic \cite{pan2023logiclm,olausson2023linc,ye2023satlm}, và đã được dùng với CLadder \cite{jin2023cladder}. Đóng góp ở đây là thực nghiệm: một so sánh có đối chứng cùng chi phí, trên mô hình lớn hơn 7 tỷ tham số, giữa kiến trúc này với suy luận dài và với truy hồi văn bản, cùng các phân tích lỗi và công suất thống kê. CLadder là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu, nên không thể dựa riêng vào nó để nói hệ đúng cho mọi miền. Hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới, và lượng này được đo ở Chương~\ref{sec:danhgia}.

@@ -1,41 +1,44 @@
 \section{Trục thứ hai: suy luận nhân quả trên dữ liệu bảng}
 \label{sec:bang}
 
-CLadder cho phép đo sạch nhưng là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu. Một kết luận về hệ chỉ đáng tin hơn khi có một bộ thứ hai khác bản chất, nên báo cáo chuyển sang các câu hỏi nhân quả trên dữ liệu bảng, trong đó mô hình phải chọn phương pháp định danh, chọn biến, và engine ước lượng số.
+CLadder cho phép đo sạch, nhưng nó là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu. Một kết luận về hệ chỉ đáng tin hơn khi có một bộ thứ hai khác bản chất. Vì vậy báo cáo chuyển sang các câu hỏi nhân quả trên dữ liệu bảng. Ở đó mô hình phải chọn phương pháp định danh và chọn biến, còn engine ước lượng ra một con số. Hình~\ref{fig:tab} vẽ luồng của trục này.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_tab.pdf}
+\caption{Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref{sec:verifier}.}
+\label{fig:tab}
+\end{figure}
 
 \subsection{Cổng thiết kế trên dữ liệu thật: CausalReasoningBenchmark}
 
-CausalReasoningBenchmark \cite{crb2026} gồm các câu hỏi nhân quả lấy từ bài báo thực nghiệm, mỗi câu kèm bộ dữ liệu và đặc tả định danh của tác giả bài báo. Hướng đầu tiên của giai đoạn này là dùng công cụ dữ liệu để kiểm chứng đặc tả do mô hình đề xuất, cụ thể là kiểm tập biến kiểm soát. Theo nguyên tắc cổng CPU trước GPU, hai cổng đo được đăng ký trước khi dùng GPU.
+CausalReasoningBenchmark \cite{crb2026} gồm các câu hỏi nhân quả lấy từ bài báo thực nghiệm, mỗi câu kèm bộ dữ liệu và đặc tả định danh của tác giả bài báo. Hướng đầu tiên của giai đoạn này dùng công cụ dữ liệu để kiểm chứng đặc tả do mô hình đề xuất, cụ thể là kiểm tập biến kiểm soát. Theo nguyên tắc cổng CPU trước GPU, hai cổng đo được đăng ký trước khi dùng GPU.
 
-Cổng thứ nhất so quy tắc đơn giản với đặc tả của tác giả trên 126 mục chấm được của tập con gồm sai khác trong sai khác, biến công cụ và hiệu ứng điều trị có điều kiện. Quy tắc ``không biến kiểm soát'' đúng 39,7\% với khoảng $[28{,}9;50{,}0]$, và quy tắc ``mọi cột khác làm biến kiểm soát'' đúng 61,1\% với khoảng $[50{,}4;71{,}4]$. Theo chiến lược, quy tắc thứ hai đúng 92,1\% ở hiệu ứng có điều kiện nhưng chỉ 52,2\% ở sai khác trong sai khác và 33,3\% ở biến công cụ. Cổng này cho thấy một phần lớn độ đúng đến từ quy tắc phẳng, và phần còn lại, nơi cần phán đoán thật, nhỏ và dao động theo chiến lược.
+Cổng thứ nhất so các quy tắc đơn giản với đặc tả của tác giả trên 126 mục chấm được, thuộc tập con gồm sai khác trong sai khác, biến công cụ và hiệu ứng điều trị có điều kiện. Quy tắc ``không biến kiểm soát'' đúng 39,7\% với khoảng $[28{,}9;50{,}0]$. Quy tắc ``mọi cột khác làm biến kiểm soát'' đúng 61,1\% với khoảng $[50{,}4;71{,}4]$. Theo chiến lược, quy tắc thứ hai đúng 92,1\% ở hiệu ứng có điều kiện nhưng chỉ 52,2\% ở sai khác trong sai khác và 33,3\% ở biến công cụ. Như vậy một phần lớn độ đúng đến từ quy tắc phẳng. Phần còn lại, nơi cần phán đoán thật, nhỏ và dao động theo chiến lược.
 
-Cổng thứ hai hỏi liệu một tín hiệu đo được từ dữ liệu có phân biệt biến kiểm soát xấu với biến kiểm soát tối thiểu hay không. Tín hiệu được dùng là mức phụ thuộc vào biến xử lý. Diện tích dưới đường cong đạt 0,513 trong khoảng $[0{,}304;0{,}719]$ trên chỉ 17 mục có cặp so sánh được, theo chiến lược là 0,653 cho sai khác trong sai khác, 0,433 cho biến công cụ và 0,222 cho hiệu ứng có điều kiện. Ngưỡng đăng ký là 0,70, nên cổng không đạt, và không có thí nghiệm GPU nào được chạy trên hướng này. Đây là kết quả âm khám phá, và theo nguyên tắc chuyển hướng, báo cáo đóng hướng này.
+Cổng thứ hai hỏi một tín hiệu đo từ dữ liệu có phân biệt được biến kiểm soát xấu với biến kiểm soát tối thiểu hay không. Tín hiệu là mức phụ thuộc vào biến xử lý. Diện tích dưới đường cong đạt 0,513 trong khoảng $[0{,}304;0{,}719]$, trên chỉ 17 mục có cặp so sánh được. Theo chiến lược, giá trị là 0,653 cho sai khác trong sai khác, 0,433 cho biến công cụ và 0,222 cho hiệu ứng có điều kiện. Ngưỡng đăng ký là 0,70 nên cổng không đạt, và không có thí nghiệm GPU nào được chạy trên hướng này. Đây là kết quả âm khám phá, và theo nguyên tắc chuyển hướng, báo cáo đóng hướng này.
 
 \subsection{Bộ thứ hai: phần tổng hợp của CauSciBench}
 
-CauSciBench \cite{causci2026} đưa các bài toán nhân quả khoa học với dữ liệu bảng và hiệu ứng đúng, và phần tổng hợp gồm 143 mục với sáu phương pháp: biến công cụ 37 mục, sai khác trong sai khác 31, hồi quy 20, ghép cặp 20, gián đoạn hồi quy 20 và cửa trước 15. Chỉ số là ước lượng nằm trong 5\% của hiệu ứng đúng. Các mục có hiệu ứng biết trước và dữ liệu sinh từ mô hình nhân quả nên không có sai lệch do chuyển nhãn, và một đặc tả đúng cho ra con số đúng. Bộ này vì vậy kiểm đúng phần mà hệ tuyên bố: dịch đúng sang đặc tả thì engine ước lượng đúng.
+CauSciBench \cite{causci2026} đưa ra các bài toán nhân quả khoa học với dữ liệu bảng và hiệu ứng đúng. Phần tổng hợp có 143 mục thuộc sáu phương pháp: biến công cụ 37 mục, sai khác trong sai khác 31, hồi quy 20, ghép cặp 20, gián đoạn hồi quy 20 và cửa trước 15. Chỉ số là ước lượng nằm trong 5\% của hiệu ứng đúng. Hiệu ứng biết trước và dữ liệu sinh từ mô hình nhân quả, nên không có sai lệch do chuyển nhãn, và một đặc tả đúng cho ra con số đúng. Bộ này vì vậy kiểm đúng điều hệ tuyên bố: dịch đúng sang đặc tả thì engine ước lượng đúng.
 
-\paragraph{Trần của engine.} Với đặc tả đúng do người gán, bộ ước lượng của engine đạt 110 trên 143 mục, tức 76,9\%.
+\paragraph{Trần của engine.} Với đặc tả đúng do người gán, bộ ước lượng của engine đạt 110 trên 143 mục, tức 76,9\%. Hồi quy đạt 20 trên 20, gián đoạn hồi quy 19 trên 20, và ghép cặp, được ánh xạ thành hồi quy có biến kiểm soát, 19 trên 20. Sai khác trong sai khác đạt 28 trên 31 sau khi thêm ước lượng hai chiều cố định đơn vị và thời gian cho dữ liệu có biến đơn vị, thay vì 16 trên 31 của ước lượng hai nhóm hai thời kỳ. Biến công cụ đạt 23 trên 37, và cửa trước đạt 1 trên 15, nơi mọi biến thể tuyến tính tích hệ số đã thử đều không khớp.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\linewidth]{figs/causci_ceiling.pdf}
-\caption{Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng chứ không ở bước dịch.}
+\caption{Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch.}
 \label{fig:ceil}
 \end{figure}
 
-Hồi quy đạt 20 trên 20, gián đoạn hồi quy 19 trên 20 và ghép cặp, được ánh xạ thành hồi quy có biến kiểm soát, 19 trên 20. Sai khác trong sai khác đạt 28 trên 31 sau khi thêm ước lượng hai chiều cố định đơn vị và thời gian khi dữ liệu có biến đơn vị, thay vì 16 trên 31 của ước lượng hai nhóm hai thời kỳ. Biến công cụ đạt 23 trên 37 và cửa trước 1 trên 15, nơi mọi biến thể tuyến tính tích hệ số đã thử đều không khớp.
+Ba lựa chọn bộ ước lượng gồm ước lượng hai chiều cố định cho sai khác trong sai khác, hai giai đoạn có biến kiểm soát cho biến công cụ và ánh xạ ghép cặp sang hồi quy được chọn khi đã nhìn cả 143 mục, trong đó có 111 mục báo cáo. Trần 76,9\% vì vậy là lạc quan, và sự chọn lọc này chỉ có lợi cho nhánh dùng engine. Bộ ước lượng được đóng băng ở một commit cố định trước khi chạy tập báo cáo, và mọi thay đổi về sau chỉ được chọn trên 32 mục phát triển.
 
-\begin{canhbao}
-Ba lựa chọn bộ ước lượng, gồm ước lượng hai chiều cố định cho sai khác trong sai khác, hai giai đoạn có biến kiểm soát cho biến công cụ, và ánh xạ ghép cặp sang hồi quy, được chọn khi đã nhìn cả 143 mục, trong đó có 111 mục báo cáo. Vì vậy trần 76,9\% là lạc quan, và sự chọn lọc này chỉ có lợi cho nhánh dùng engine. Bộ ước lượng được đóng băng ở một commit cố định trước khi chạy tập báo cáo, và mọi thay đổi sau đó chỉ được chọn trên 32 mục phát triển.
-\end{canhbao}
-
-\paragraph{Sàn.} Trả về 0 đúng 0\%. Hiệu hai nhóm chưa hiệu chỉnh đúng 24,5\%, trong đó hồi quy 70\%, sai khác trong sai khác 25,8\%, biến công cụ 27\%, ghép cặp 15\% và gián đoạn hồi quy cùng cửa trước 0\%. Các mức này cho biết bao nhiêu độ đúng là hệ quả của việc bộ dữ liệu có hiệu ứng dễ thấy, và mọi hệ phải vượt chúng trước khi được tính là có phán đoán nhân quả. Có 102 nhóm theo biến kết quả, nhóm lớn nhất 8 mục, nên khoảng tin cậy dùng bootstrap theo nhóm.
+\paragraph{Sàn.} Trả về 0 đúng 0\%. Hiệu hai nhóm chưa hiệu chỉnh đúng 24,5\%, trong đó hồi quy 70\%, sai khác trong sai khác 25,8\%, biến công cụ 27\%, ghép cặp 15\%, gián đoạn hồi quy và cửa trước đều 0\%. Các mức này cho biết bao nhiêu độ đúng là hệ quả của việc hiệu ứng trong bộ dữ liệu dễ thấy. Một hệ phải vượt chúng trước khi được tính là có phán đoán nhân quả. Có 102 nhóm theo biến kết quả, nhóm lớn nhất 8 mục, nên khoảng tin cậy dùng bootstrap theo nhóm.
 
 \subsection{Thiết kế thí nghiệm trên phần tổng hợp}
 
-Thí nghiệm này đo hệ trên phần tổng hợp theo cùng nguyên tắc với CLadder. Dữ liệu chia theo mã băm của biến kết quả thành 32 mục phát triển và 111 mục báo cáo, nên không có nhóm nào xuất hiện ở cả hai tập. Bốn hệ được so sánh. Hệ thứ nhất là Program-of-Thought, trong đó mô hình viết mã phân tích và mã chạy trong sandbox với tối đa hai lần sửa. Hệ thứ hai là Program-of-Thought có tự nhất quán trong cùng ngân sách token. Hệ thứ ba là Program-of-Thought kèm lời giải mẫu. Hệ thứ tư, hệ đề xuất, để mô hình sinh một đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát, engine ước lượng, và khi đặc tả không hợp lệ hệ dùng giá trị của Program-of-Thought, có tính token.
+Thí nghiệm đo hệ trên phần tổng hợp theo cùng nguyên tắc với CLadder. Dữ liệu được chia theo mã băm của biến kết quả thành 32 mục phát triển và 111 mục báo cáo, nên không nhóm nào xuất hiện ở cả hai tập. Bốn hệ được so sánh. Hệ thứ nhất là Program-of-Thought, trong đó mô hình viết mã phân tích, mã chạy trong sandbox, và tối đa hai lần sửa. Hệ thứ hai là Program-of-Thought có tự nhất quán trong cùng ngân sách token. Hệ thứ ba là Program-of-Thought kèm lời giải mẫu. Hệ thứ tư là hệ đề xuất: mô hình sinh một đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát, engine ước lượng, và khi đặc tả không hợp lệ thì dùng giá trị của Program-of-Thought, có tính token.
 
-Giả thuyết đăng ký trước là hệ đề xuất vượt baseline mạnh nhất ít nhất 8 điểm với cận dưới khoảng tin cậy theo nhóm lớn hơn 0, số token không vượt baseline mạnh nhất, và chỉ chạy 14B nếu 8B đạt thêm ít nhất 5 điểm. Đợt chạy thăm dò dùng 32 mục phát triển, chỉ nhằm kiểm tra tính khả thi: với 32 mục, chênh lệch 5 điểm còn nhỏ hơn hai mục.
+Giả thuyết đăng ký trước là hệ đề xuất vượt baseline mạnh nhất ít nhất 8 điểm, cận dưới khoảng tin cậy theo nhóm lớn hơn 0, số token không vượt baseline mạnh nhất, và chỉ chạy 14B nếu 8B đạt thêm ít nhất 5 điểm. Đợt chạy thăm dò dùng 32 mục phát triển chỉ nhằm kiểm tra tính khả thi. Với 32 mục, chênh lệch 5 điểm còn nhỏ hơn hai mục.
 
 \input{ch/06b_r66}
