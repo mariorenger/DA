@@ -62,3 +62,4 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 | results/cladder4/final_q3-14b | 440 câu, Qwen3-14B AWQ | tương tự |
 | results/cladder4/dev_q3-8b_s2_demos | arm 0, 1, 2 lời giải mẫu, 540 câu | đường cong theo số chú thích |
 Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt và tên mô hình, nén `.gz`, ghi một dòng vào bảng này.
+| 13/12 | nguyenpn | hgcd-r66-pilot | 1.0 | | Round 66 pilot (Qwen3-8B, 32 dev, arms pot/pot_demo/spec); chỉ còn token nguyenpn và ngpnguyen; quota tuần mới (reset 12/12) chưa kiểm chứng |
