@@ -383,16 +383,27 @@ def fig_engine():
     w, g = 3.0, 0.35
     bx = []
     for i, (t, s) in enumerate(cols):
-        b = c.box(i * (w + g), 5.2, w, 3.4, s, BLUE_F, NAVY, title=t, fs=7.6)
+        b = c.box(i * (w + g), 5.0, w, 3.6, s, BLUE_F, NAVY, title=t, fs=7.6)
         bx.append(b)
     c.ax.plot([R["c"][0], R["c"][0]], [9.6, 9.15], color=NAVY, lw=1.0, zorder=1)
     c.ax.plot([bx[0]["c"][0], bx[4]["c"][0]], [9.15, 9.15], color=NAVY, lw=1.0, zorder=1)
     for b in bx:
         c.arrow([(b["c"][0], 9.15), (b["c"][0], 8.6)], ms=6)
+
+    def mini3(cx, cy, kind):
+        r = 0.22
+        pos = {"tri_conf": [("V", 0, 0.45), ("X", -0.5, -0.3), ("Y", 0.5, -0.3)], "tri_med": [("X", -0.5, -0.3), ("M", 0, 0.45), ("Y", 0.5, -0.3)],
+               "one": [("Y", 0, 0.0)], "col": [("X", -0.5, -0.3), ("C", 0, 0.45), ("Y", 0.5, -0.3)]}[kind]
+        N = {n: c.node(cx + dx, cy + dy, n, rad=r, fs=6) for n, dx, dy in pos}
+        E = {"tri_conf": [("V", "X"), ("V", "Y"), ("X", "Y")], "tri_med": [("X", "M"), ("M", "Y"), ("X", "Y")], "one": [], "col": [("X", "C"), ("Y", "C")]}[kind]
+        for a_, b_ in E:
+            c.edge(N[a_], N[b_], ms=4, lw=0.8, z=2.5, check=False)
+    for b, k in zip(bx, ["one", "tri_conf", "tri_med", "tri_conf", "col"]):
+        mini3(b["c"][0], 5.5, k)
     O = c.box(0.0, 2.2, 16.4, 2.0, "tra bảng xác suất cho trước · lấy phần bù · bỏ biến điều kiện độc lập theo d-phân cách\nquy tắc chuỗi · tỷ số xác suất đồng thời · lấy tổng theo các cha của biến, giới hạn độ sâu", GREEN_F, LEAF,
               title="Oracle xác suất O(A | C), tính đệ quy", fs=8)
     for b in bx:
-        c.arrow([(b["c"][0], 5.2), (b["c"][0], 4.2)], ms=6)
+        c.arrow([(b["c"][0], 5.0), (b["c"][0], 4.2)], ms=6)
     T = c.box(0.0, 0.0, 5.4, 1.4, "", GREY_F, MID, title="Giá trị τ hoặc từ chối", fs=8.5)
     Dc = c.box(6.6, 0.0, 5.0, 1.4, "yes khi (τ > θ) khớp yes_if", GREEN_F, LEAF, title="Quyết định", fs=8.5)
     Out = c.box(12.8, 0.0, 3.6, 1.4, "", GREY_F, MID, title="yes, no hoặc ⊥", fs=8.5)
@@ -416,6 +427,84 @@ def fig_tab():
     c.arrow([V["b"], (V["c"][0], 4.6), (r2["c"][0], 4.6), (r2["c"][0], 4.1)], color=RUST, ls="--", head=False); c.arrow([(V["c"][0], 4.6), (V["c"][0], 4.1)], color=RUST, ls="--", head=False)
     c.text(0.0, 1.5, "Trần của hệ: với đặc tả đúng do người gán, bộ ước lượng đạt 110 trên 143 mục (76,9%).", fs=8, ha="left")
     c.text(0.0, 0.7, "Đợt thăm dò trên tập phát triển: chọn đúng phương pháp ở 56,2% mục, trong khi biến T và Y đúng ở 96,9%.", fs=8, ha="left")
+    return c
+
+
+@fig
+def fig_example():
+    c = Canvas(16.4, 15.9, "fig_example")
+    LW, CX, CW, RX = 2.8, 3.2, 10.4, 13.9
+    rows = [
+        ("1  Câu hỏi q", "dữ liệu CLadder", GREY_F, MID, 2.3),
+        ("2  Truy hồi", "xác định", GREEN_F, LEAF, 1.4),
+        ("3  Bước dịch", "mô hình ngôn ngữ", BLUE_F, NAVY, 3.0),
+        ("4  Kiểm lược đồ", "xác định", GREEN_F, LEAF, 1.3),
+        ("5  Engine", "xác định", GREEN_F, LEAF, 3.0),
+        ("6  Quyết định", "xác định", GREEN_F, LEAF, 1.0),
+        ("7  Bộ diễn đạt", "xác định", GREEN_F, LEAF, 1.7),
+    ]
+    gap = 0.42
+    y = 15.9
+    ys = []
+    for lab, who, fc, ec, h in rows:
+        y -= h
+        ys.append((y, h))
+        c.box(0.0, y, LW, h, who, fc, ec, title=lab, fs=7.6, ha="left")
+        y -= gap
+    for (yy, h), (lab, who, fc, ec, _) in zip(ys, rows):
+        c.box(CX, yy, CW, h, "", "white", ec, lw=0.9)
+    for (y0, h0), (y1, h1) in zip(ys[:-1], ys[1:]):
+        c.arrow([(LW / 2, y0), (LW / 2, y1 + h1)], ms=6)
+    y1, h1 = ys[0]
+    lines = ["Imagine a self-contained, hypothetical world with only the following",
+             "conditions. Gender has a direct effect on treatment and recovery. Treatment",
+             "has a direct effect on recovery. For patients who are not male and not",
+             "receiving treatment, the probability of recovery is 4%. ... not male and",
+             "receiving treatment ... 25%. ... male and not receiving treatment ... 76%.",
+             "... male and receiving treatment ... 97%. The overall probability of male",
+             "gender is 43%. Will receives treatment increase the chance of recovery?"]
+    c.text(CX + 0.2, y1 + h1 - 0.2, "\n".join(lines), fs=6.2, ha="left", va="top")
+    c.text(RX, y1 + h1 / 2, "câu 3529, loại ate,\nnhãn đúng: yes", fs=6.8, color=MID, ha="left")
+    y2, h2 = ys[1]
+    c.text(CX + 0.2, y2 + h2 - 0.25, 'Khung câu hỏi: "Will V V increase the chance of V?"', fs=7, ha="left", va="top")
+    c.text(CX + 0.2, y2 + h2 - 0.8, "lấy 4 lời giải mẫu có khung gần nhất, mỗi mẫu gồm câu hỏi và đặc tả đúng", fs=6.8, ha="left", va="top")
+    c.text(RX, y2 + h2 / 2, "lời nhắc: chỉ dẫn,\n4 mẫu, câu hỏi", fs=6.8, color=MID, ha="left")
+    y3, h3 = ys[2]
+    j = ['{"variables": {"V1": "gender", "X": "treatment", "Y": "recovery"},',
+         ' "edges": [["V1","X"], ["V1","Y"], ["X","Y"]], "unobserved": [],',
+         ' "query": "ate", "treatment": "X", "outcome": "Y",',
+         ' "probabilities": [',
+         '   {"event": {"Y":1}, "given": {"V1":0,"X":0}, "p": 0.04},',
+         '   {"event": {"Y":1}, "given": {"V1":0,"X":1}, "p": 0.25}, ...,',
+         '   {"event": {"V1":1}, "given": {}, "p": 0.43}],',
+         ' "yes_if": "greater"}']
+    c.text(CX + 0.2, y3 + h3 - 0.2, "\n".join(j), fs=5.9, ha="left", va="top", family=MONO)
+
+    def mini(ox, oy, hl=False):
+        v = c.node(ox + 1.0, oy + 1.1, "V₁", rad=0.34, fs=6.8, fc=("#F1D9BE" if hl else BLUE_F), ec=(RUST if hl else NAVY))
+        x = c.node(ox + 0.3, oy + 0.1, "X", rad=0.34, fs=6.8); yv = c.node(ox + 1.7, oy + 0.1, "Y", rad=0.34, fs=6.8)
+        c.edge(v, x, ms=5); c.edge(v, yv, ms=5); c.edge(x, yv, ms=5)
+    mini(RX + 0.1, y3 + 1.25)
+    c.text(RX + 1.1, y3 + 0.55, "đồ thị trong đặc tả", fs=6.5, color=MID)
+    y4, h4 = ys[3]
+    c.text(CX + 0.2, y4 + h4 / 2, "✓ JSON phân tích được      ✓ đồ thị không có chu trình\n✓ mọi biến trong bảng xác suất đã khai báo", fs=7, ha="left", color=LEAF)
+    c.text(RX, y4 + h4 / 2, "đạt, sang engine", fs=6.8, color=MID, ha="left")
+    y5, h5 = ys[4]
+    c.text(CX + 0.2, y5 + h5 - 0.22, "Có đường có hướng X → Y. Tìm tập Z không chứa hậu duệ của X\nvà chặn đường X ← V₁ → Y. Z = {V₁} thỏa tiêu chí cửa sau.", fs=6.9, ha="left", va="top")
+    c.text(CX + 0.2, y5 + h5 - 1.15, r"$\tau=\sum_{v}P(v)\,[P(y\mid 1,v)-P(y\mid 0,v)]$", fs=8, ha="left", va="top")
+    c.text(CX + 0.2, y5 + h5 - 1.95, r"$=0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}1197+0{,}0903=0{,}210$", fs=7.6, ha="left", va="top")
+    mini(RX + 0.1, y5 + 1.2, hl=True)
+    c.text(RX + 1.1, y5 + 0.5, "tập điều chỉnh Z", fs=6.5, color=RUST)
+    y6, h6 = ys[5]
+    c.text(CX + 0.2, y6 + h6 / 2, r"$\tau=0{,}210>0$ và yes_if là greater, nên đáp án là yes", fs=7.6, ha="left")
+    c.text(RX, y6 + h6 / 2, "khớp nhãn", fs=6.8, color=LEAF, ha="left")
+    y7, h7 = ys[6]
+    t7 = ["Cấu trúc: giới tính ảnh hưởng đến điều trị và hồi phục;",
+          "điều trị ảnh hưởng đến hồi phục.",
+          "Đại lượng được hỏi: hiệu ứng nhân quả trung bình của điều trị.",
+          "Tập điều chỉnh: giới tính. Giá trị tính được: +0,210. Đáp án: yes."]
+    c.text(CX + 0.2, y7 + h7 - 0.2, "\n".join(t7), fs=6.8, ha="left", va="top")
+    c.text(RX, y7 + h7 / 2, "dựng từ vết\ncủa engine", fs=6.8, color=MID, ha="left")
     return c
 
 

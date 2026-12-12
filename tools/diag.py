@@ -84,19 +84,19 @@ class Canvas:
         u = (s - d[i]) / max(d[i + 1] - d[i], 1e-9)
         return P[i] + u * (P[i + 1] - P[i])
 
-    def edge(self, a, b, color=NAVY, lw=1.0, ls="-", curve=0.0, ms=7, head=True):
+    def edge(self, a, b, color=NAVY, lw=1.0, ls="-", curve=0.0, ms=7, head=True, z=1, check=True):
         """Cạnh giữa hai nút tròn (từ node()), rút ngắn theo bán kính. curve>0 uốn sang trái hướng đi."""
         (x0, y0), (x1, y1) = a["c"], b["c"]
         d = np.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
         sa, sb = a["rad"] * 28.35 + 1.0, b["rad"] * 28.35 + 1.5
         p = FancyArrowPatch((x0, y0), (x1, y1), arrowstyle=f"-|>,head_length={ms/10:.2f},head_width={ms/22:.2f}" if head else "-",
-                            color=color, lw=lw, ls=ls, zorder=1, shrinkA=sa, shrinkB=sb, mutation_scale=10,
+                            color=color, lw=lw, ls=ls, zorder=z, shrinkA=sa, shrinkB=sb, mutation_scale=10,
                             connectionstyle=f"arc3,rad={curve}")
         self.ax.add_patch(p)
         # xấp xỉ đường để kiểm tra va chạm
         mx, my = (x0 + x1) / 2 - uy * curve * d / 2 * -1 * 0, (y0 + y1) / 2
         px, py = (x0 + x1) / 2 + (y1 - y0) * (-curve) * 0.5 * -1, (y0 + y1) / 2 - (x1 - x0) * (-curve) * 0.5 * -1
-        self.arrows.append(np.array([(x0 + ux * a["rad"], y0 + uy * a["rad"]), (px, py), (x1 - ux * b["rad"], y1 - uy * b["rad"])]))
+        if check: self.arrows.append(np.array([(x0 + ux * a["rad"], y0 + uy * a["rad"]), (px, py), (x1 - ux * b["rad"], y1 - uy * b["rad"])]))
         return p
 
     def line(self, p0, p1, color=LIGHT, lw=0.8, ls="-"):

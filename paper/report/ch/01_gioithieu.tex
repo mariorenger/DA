@@ -24,6 +24,15 @@ Hệ thống của giai đoạn hai gồm chín bước, vẽ ở Hình~\ref{fig
 \label{fig:arch}
 \end{figure}
 
+Hình~\ref{fig:example} theo dõi một câu hỏi thật của CLadder qua bảy bước. Câu hỏi nói rằng giới tính ảnh hưởng đến cả việc điều trị lẫn hồi phục, và hỏi điều trị có làm tăng khả năng hồi phục hay không. Mô hình chỉ cần đọc câu chuyện và viết ra đồ thị cùng các xác suất. Việc tìm tập điều chỉnh $\{V_1\}$ và tính $0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}210$ do engine làm.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_example.pdf}
+\caption{Một câu hỏi chạy qua toàn bộ hệ thống. Cột trái ghi bước và bên thực hiện, khung giữa là nội dung ở bước đó, cột phải là ghi chú. Đặc tả ở bước 3 là đặc tả đúng của câu hỏi viết theo lược đồ, dùng để minh họa, không phải một đầu ra cụ thể của mô hình. Câu trả lời ở bước 7 được dịch sang tiếng Việt.}
+\label{fig:example}
+\end{figure}
+
 Ý tưởng chính là chia việc theo thế mạnh. Mô hình ngôn ngữ đọc câu chuyện và dựng lại cấu trúc nhân quả. Engine làm phần mà mô hình hay sai, tức là quyết định xem đại lượng có định danh được không và tính nó. Truy hồi vẫn còn, nhưng chỉ để cho mô hình thấy câu hỏi dạng này thường được viết thành đặc tả ra sao.
 
 \subsection{Phạm vi và nguyên tắc đo}
