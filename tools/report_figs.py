@@ -33,7 +33,7 @@ for a, (path, title) in zip(ax, [("final_q3-8b", "Qwen3-8B, 1319 câu"), ("final
         if f"{k}_ok" not in d or f"tok_{k}" not in d: continue
         m, lo, hi = ci(d[f"{k}_ok"]); t = d[f"tok_{k}"].mean()
         a.errorbar(t, m, yerr=[[m - lo], [hi - m]], fmt="o", color=c, ms=6, capsize=2, lw=1.2)
-        a.annotate(lab, (t, m), xytext=(5, -9 if k in ("think_cap",) else 4), textcoords="offset points", fontsize=7, color=c)
+        a.annotate(lab, (t, m), xytext=((-6, 5) if k == "plain_nothink" else (5, -9 if k == "think_cap" else 4)), ha=("right" if k == "plain_nothink" else "left"), textcoords="offset points", fontsize=7, color=c)
     a.set_title(title, fontsize=9, color=NAVY); a.set_xlabel("Token sinh ra mỗi câu"); a.grid(alpha=.25, lw=.5)
 ax[0].set_ylabel("Độ đúng (%)"); ax[0].set_xlim(300, 2900); ax[1].set_xlim(300, 1900)
 fig.tight_layout(); fig.savefig(f"{OUT}/acc_vs_tokens.pdf"); plt.close(fig)

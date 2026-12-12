@@ -1,2 +1,23 @@
 \subsection{Kết quả đợt chạy thăm dò}
-Kết quả đang chạy khi báo cáo được biên soạn.
+
+Đợt chạy thăm dò dùng Qwen3-8B trên 32 mục phát triển thuộc 18 nhóm, mất khoảng nửa giờ GPU. Trên chỉ số ước lượng nằm trong 5\% của hiệu ứng đúng, Program-of-Thought đạt 34,4\%, Program-of-Thought kèm lời giải mẫu đạt 15,6\%, và hệ đề xuất đạt 37,5\% với số token mỗi câu thấp hơn hẳn. Tỷ lệ đặc tả hợp lệ là 96,9\%, đạt ngưỡng 90\%. Hiệu của hệ đề xuất so với Program-of-Thought là $+3{,}1$ điểm với khoảng theo nhóm $[-19{,}2;+21{,}2]$, chưa đạt ngưỡng $+5$ điểm của đợt thăm dò, nên tập báo cáo 111 mục không được chạy và mô hình 14B không được kích hoạt. Với 32 mục, khoảng cách 5 điểm còn nhỏ hơn hai mục, nên đợt này chỉ cho thấy không có mức tăng lớn, và không phân biệt được hai hệ. Kết quả có một điểm đáng chú ý: lời giải mẫu làm hại hệ viết mã, với hiệu $-18{,}8$ trong khoảng $[-42{,}9;-3{,}4]$, và hệ đề xuất hơn hệ này $+21{,}9$ trong khoảng $[+8{,}8;+38{,}1]$.
+
+\begin{table}[t]
+\centering\small
+\caption{Đợt chạy thăm dò trên 32 mục phát triển, Qwen3-8B. Tỷ lệ mục nằm trong 5\% của hiệu ứng đúng, theo phương pháp. Số token là số token sinh ra mỗi mục.}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Hệ & Chung & ols & did & iv & rdd & ghép cặp & cửa trước & Token \\
+\midrule
+Program-of-Thought & 34,4 & 100 & 57 & 17 & 43 & 50 & 0 & 184 \\
+Kèm lời giải mẫu & 15,6 & 100 & 29 & 0 & 29 & 0 & 0 & 289 \\
+Đặc tả rồi engine & 37,5 & 100 & 43 & 25 & 57 & 50 & 0 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chẩn đoán trên chính đặc tả đã lưu chỉ ra nút thắt. Biến xử lý và biến kết quả được đọc đúng ở 96,9\% số mục, nhưng phương pháp chỉ được chọn đúng ở 56,2\%: cả ba mục cửa trước bị chuyển thành hồi quy, 5 trong 12 mục biến công cụ bị chuyển thành hồi quy, và gián đoạn hồi quy được nhận ra ở 3 trong 7 mục. Khi phương pháp đúng, ước lượng nằm trong 5\% ở 55,6\% số mục, so với 7,1\% khi phương pháp sai. Với đặc tả đúng, trần của bộ ước lượng trên cùng 32 mục là 84,4\%, nên khoảng cách 47 điểm giữa trần và kết quả đo là bước dịch thiết kế, tức chọn phương pháp và chọn biến, không phải bộ ước lượng. Đây là hình ảnh đối xứng với CLadder, nơi bước đọc cấu trúc đồ thị là nút thắt, và nó cho thấy việc chọn thiết kế nhân quả từ mô tả dữ liệu khó hơn nhiều so với đọc một đồ thị cho sẵn.
+
+\begin{ketluan}
+Trên dữ liệu bảng, hệ ở quy mô 8 tỷ tham số chưa cho mức tăng so với baseline mạnh. Phần thiếu nằm ở bước chọn thiết kế, không ở bộ ước lượng, và vì vậy hướng tiếp theo hợp lý là bộ kiểm đặc tả dựa trên dữ liệu, được chọn trên các ứng viên đã lưu, thay vì thay đổi bộ ước lượng.
+\end{ketluan}
