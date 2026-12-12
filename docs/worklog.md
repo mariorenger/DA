@@ -138,3 +138,4 @@
 | 12/12 10:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
 | 12/12 11:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
 | 12/12 12:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
+| 12/12 13:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
