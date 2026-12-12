@@ -1151,6 +1151,9 @@ NOTEBOOKS = {
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
+    "R68_14b": """{
+    "g": {"0,1": [("q3-14b_causci_report", "Qwen/Qwen3-14B-AWQ", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
+}""",
     "R66_pilot": """{
     "g": {"0,1": [("q3-8b_causci_dev", "Qwen/Qwen3-8B", "causci", ("--set", "dev", "--backend", "vllm", "--arms", "pot", "pot_demo", "spec"))]},
 }""",

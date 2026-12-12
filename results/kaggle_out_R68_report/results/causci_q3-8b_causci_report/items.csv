@@ -1,0 +1,2386 @@
+id,method,group,gold,pot,tok_pot,pot_raw,spec_json,spec_engine,spec_method_ok,spec_tvar_ok,spec,tok_spec,spec_raw,spec_v_engine,spec_v_changed,spec_v,tok_spec_v,pot_ok,spec_ok,spec_engine_ok,spec_v_ok,spec_v_engine_ok
+1,ols,housing_stability,3.96,3.929877665193362,157,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['recipient_age', 'monthly_income', 'is_homeowner', 'has_dependents', 
+        'lives_in_rural_area', 'received_subsidy']]
+y = df['housing_stability']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'received_subsidy' which represents the estimated causal effect
+estimated_effect = model.params['received_subsidy']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""received_subsidy"", ""outcome"": ""housing_stability"", ""controls"": [""recipient_age"", ""monthly_income"", ""is_homeowner"", ""has_dependents"", ""lives_in_rural_area""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.9298776651933465,True,True,3.9298776651933465,77,"{""method"": ""ols"", ""treatment"": ""received_subsidy"", ""outcome"": ""housing_stability"", ""controls"": [""recipient_age"", ""monthly_income"", ""is_homeowner"", ""has_dependents"", ""lives_in_rural_area""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.9298776651933465,False,3.9298776651933465,77,True,True,True,True,True
+2,ols,post_treatment_stress_level,6.114,6.015917185996718,174,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (post_treatment_stress_level)
+y = df['post_treatment_stress_level']
+
+# Define the independent variables including the treatment indicator
+X = df[['mindfulness_intervention', 'stress_level', 'participant_age', 'cognitive_test_score', 
+        'mental_health_history', 'psychological_treatment_history', 'medication_history']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of the mindfulness intervention
+estimated_effect = model.params['mindfulness_intervention']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""post_treatment_stress_level"", ""controls"": [""participant_age"", ""stress_level"", ""cognitive_test_score"", ""mental_health_history"", ""psychological_treatment_history"", ""medication_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.015917185996739,True,True,6.015917185996739,85,"{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""post_treatment_stress_level"", ""controls"": [""participant_age"", ""stress_level"", ""cognitive_test_score"", ""mental_health_history"", ""psychological_treatment_history"", ""medication_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.015917185996739,False,6.015917185996739,85,True,True,True,True,True
+3,ols,annual_spending,2.532,2.593983445505879,154,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['tax_credit_received', 'age', 'income_level', 'education_years', 
+        'household_size', 'is_homeowner', 'has_unemployed_member', 
+        'received_government_benefits']]
+y = df['annual_spending']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of tax_credit_received
+estimated_effect = model.params['tax_credit_received']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""tax_credit_received"", ""outcome"": ""annual_spending"", ""controls"": [""age"", ""income_level"", ""education_years"", ""household_size"", ""is_homeowner"", ""has_unemployed_member"", ""received_government_benefits""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.593983445505879,True,True,2.593983445505879,85,"{""method"": ""ols"", ""treatment"": ""tax_credit_received"", ""outcome"": ""annual_spending"", ""controls"": [""age"", ""income_level"", ""education_years"", ""household_size"", ""is_homeowner"", ""has_unemployed_member"", ""received_government_benefits""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.593983445505879,False,2.593983445505879,85,True,True,True,True,True
+4,ols,recidivism_rate,8.999,8.93794135812239,180,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['restorative_justice_program', 'defendant_age', 'prior_convictions', 
+        'severity_of_crime', 'legal_aid_received', 'lawyer_experience_years', 
+        'plea_bargain_accepted', 'community_service_completed', 
+        'victim_impact_statement_presented']]
+y = df['recidivism_rate']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for restorative_justice_program
+estimated_effect = model.params['restorative_justice_program']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""restorative_justice_program"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""prior_convictions"", ""severity_of_crime"", ""legal_aid_received"", ""lawyer_experience_years"", ""plea_bargain_accepted"", ""community_service_completed"", ""victim_impact_statement_presented""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.93794135812239,True,True,8.93794135812239,102,"{""method"": ""ols"", ""treatment"": ""restorative_justice_program"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""prior_convictions"", ""severity_of_crime"", ""legal_aid_received"", ""lawyer_experience_years"", ""plea_bargain_accepted"", ""community_service_completed"", ""victim_impact_statement_presented""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.93794135812239,False,8.93794135812239,102,True,True,True,True,True
+5,ols,final_grade,7.817,7.788643155881984,143,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of interactive_textbook_use on final_grade
+X = df[['interactive_textbook_use', 'student_age', 'parent_education_level', 'classroom_size', 
+        'school_funding_per_student', 'rural_school', 'access_to_tutoring']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['final_grade']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['interactive_textbook_use']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""interactive_textbook_use"", ""outcome"": ""final_grade"", ""controls"": [""student_age"", ""parent_education_level"", ""classroom_size"", ""school_funding_per_student"", ""rural_school"", ""access_to_tutoring""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.788643155881984,True,True,7.788643155881984,84,"{""method"": ""ols"", ""treatment"": ""interactive_textbook_use"", ""outcome"": ""final_grade"", ""controls"": [""student_age"", ""parent_education_level"", ""classroom_size"", ""school_funding_per_student"", ""rural_school"", ""access_to_tutoring""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.788643155881984,False,7.788643155881984,84,True,True,True,True,True
+7,ols,voting_turnout,4.462,,492,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (voting turnout)
+y = df['voting_turnout']
+
+# Define the independent variables (covariates) and the treatment
+X = df[['age', 'education_years', 'income', 'political_activity', 
+        'news_exposure', 'rural_residence', 'previous_voting_history', 'campaign_exposure']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit a logistic regression model
+model = sm.Logit(y, X)
+result = model.fit()
+
+# Extract the coefficient for the treatment variable (campaign_exposure)
+estimated_effect = result.params['campaign_exposure']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_turnout"", ""controls"": [""age"", ""education_years"", ""income"", ""political_activity"", ""news_exposure"", ""rural_residence"", ""previous_voting_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.592604821590189,True,True,4.592604821590189,82,"{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_turnout"", ""controls"": [""age"", ""education_years"", ""income"", ""political_activity"", ""news_exposure"", ""rural_residence"", ""previous_voting_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.592604821590189,False,4.592604821590189,82,False,True,True,True,True
+8,ols,job_satisfaction_level,7.266,7.24074184411417,154,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['individual_age', 'education_years', 'income', 'weekly_working_hours', 
+        'job_experience_years', 'union_membership', 'job_training_program', 'job_security_policy']]
+y = df['job_satisfaction_level']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for the job_security_policy variable
+estimated_effect = model.params['job_security_policy']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""job_security_policy"", ""outcome"": ""job_satisfaction_level"", ""controls"": [""individual_age"", ""education_years"", ""income"", ""weekly_working_hours"", ""job_experience_years"", ""union_membership"", ""job_training_program""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.2407418441141695,True,True,7.2407418441141695,81,"{""method"": ""ols"", ""treatment"": ""job_security_policy"", ""outcome"": ""job_satisfaction_level"", ""controls"": [""individual_age"", ""education_years"", ""income"", ""weekly_working_hours"", ""job_experience_years"", ""union_membership"", ""job_training_program""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.2407418441141695,False,7.2407418441141695,81,True,True,True,True,True
+9,ols,internet_usage,1.597,1.6599286597873495,148,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Estimate the causal effect using a linear regression model
+# The treatment is 'digital_literacy_program', outcome is 'internet_usage'
+
+# Define the variables
+X = df[['digital_literacy_program', 'individual_age', 'years_of_education', 'employed', 'internet_access', 'rural_residence']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['internet_usage']
+
+# Fit the model
+model = sm.OLS(y, X).fit()
+
+# Print the estimated effect of the digital literacy program
+print(model.params['digital_literacy_program'])
+```","{""method"": ""ols"", ""treatment"": ""digital_literacy_program"", ""outcome"": ""internet_usage"", ""controls"": [""individual_age"", ""years_of_education"", ""employed"", ""internet_access"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.6599286597873495,True,True,1.6599286597873495,74,"{""method"": ""ols"", ""treatment"": ""digital_literacy_program"", ""outcome"": ""internet_usage"", ""controls"": [""individual_age"", ""years_of_education"", ""employed"", ""internet_access"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.6599286597873495,False,1.6599286597873495,74,True,True,True,True,True
+10,ols,public_transport_usage,6.072,6.11093965092093,120,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of public_transport_subsidy on public_transport_usage
+X = df[['public_transport_subsidy', 'resident_age', 'income_level', 'urban_residence', 'employment_status']]
+X = sm.add_constant(X)
+y = df['public_transport_usage']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['public_transport_subsidy']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""public_transport_subsidy"", ""outcome"": ""public_transport_usage"", ""controls"": [""resident_age"", ""income_level"", ""urban_residence"", ""employment_status""], ""instrument"": ""public_transport_subsidy"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.110939650920888,False,True,6.110939650920888,74,"{""method"": ""iv"", ""treatment"": ""public_transport_subsidy"", ""outcome"": ""public_transport_usage"", ""controls"": [""resident_age"", ""income_level"", ""urban_residence"", ""employment_status""], ""instrument"": ""public_transport_subsidy"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.110939650920888,False,6.110939650920888,74,True,True,True,True,True
+11,ols,loan_repayment,3.49,3.482428874234053,242,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of loan_grant on loan_repayment
+X = df[['loan_grant', 'age', 'income', 'home_owner_status', 'previous_loan_history', 'job_stability']]
+X = sm.add_constant(X)
+y = df['loan_repayment']
+
+model = sm.OLS(y, X)
+result = model.fit()
+estimated_effect = result.params['loan_grant']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""loan_grant"", ""outcome"": ""loan_repayment"", ""controls"": [""age"", ""income"", ""home_owner_status"", ""previous_loan_history"", ""job_stability""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,True,3.482428874234053,313,"{""method"": ""did"", ""treatment"": ""loan_grant"", ""outcome"": ""loan_repayment"", ""controls"": [""age"", ""income"", ""home_owner_status"", ""previous_loan_history"", ""job_stability""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,3.482428874234053,313,True,True,False,True,False
+12,ols,safety_satisfaction,8.147,8.063419730527793,151,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['public_safety_fund', 'participant_age', 'annual_income', 'crime_rate', 
+        'home_ownership', 'education_level', 'employment_status']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['safety_satisfaction']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of public_safety_fund
+estimated_effect = model.params['public_safety_fund']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""public_safety_fund"", ""outcome"": ""safety_satisfaction"", ""controls"": [""participant_age"", ""annual_income"", ""crime_rate"", ""home_ownership"", ""education_level"", ""employment_status""], ""instrument"": ""public_safety_fund"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.063419730527805,False,True,8.063419730527805,83,"{""method"": ""iv"", ""treatment"": ""public_safety_fund"", ""outcome"": ""safety_satisfaction"", ""controls"": [""participant_age"", ""annual_income"", ""crime_rate"", ""home_ownership"", ""education_level"", ""employment_status""], ""instrument"": ""public_safety_fund"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.063419730527805,False,8.063419730527805,83,True,True,True,True,True
+13,ols,political_participation,8.109,8.498138843693834,114,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['social_media_usage']
+outcome = df['political_participation']
+
+# Create a model matrix with treatment and control variables
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""social_media_usage"", ""outcome"": ""political_participation"", ""controls"": [""individual_age"", ""education_level"", ""household_income"", ""employment_status"", ""community_involvement"", ""internet_access"", ""public_transport_access""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.14336669131782,True,True,8.14336669131782,82,"{""method"": ""ols"", ""treatment"": ""social_media_usage"", ""outcome"": ""political_participation"", ""controls"": [""individual_age"", ""education_level"", ""household_income"", ""employment_status"", ""community_involvement"", ""internet_access"", ""public_transport_access""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.14336669131782,False,8.14336669131782,82,True,True,True,True,True
+14,ols,post_treatment_anxiety_score,8.906,9.037608884477901,168,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (post_treatment_anxiety_score)
+y = df['post_treatment_anxiety_score']
+
+# Define the independent variables (medication_intervention, diagnosed_anxiety, psychotherapy_treatment)
+X = df[['medication_intervention', 'diagnosed_anxiety', 'psychotherapy_treatment']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for medication_intervention (causal effect estimate)
+estimated_effect = model.params['medication_intervention']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""medication_intervention"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""cognitive_test_score"", ""diagnosed_anxiety"", ""psychotherapy_treatment""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.830044167904164,True,True,8.830044167904164,78,"{""method"": ""ols"", ""treatment"": ""medication_intervention"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""cognitive_test_score"", ""diagnosed_anxiety"", ""psychotherapy_treatment""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.830044167904164,False,8.830044167904164,78,True,True,True,True,True
+15,ols,voting_rate,6.732,6.686186792290437,149,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['voter_education_program', 'age', 'education_years', 'income_level', 'registered_voter', 'political_affiliation', 'urban_resident']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['voting_rate']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of the voter education program
+estimated_effect = model.params['voter_education_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""voter_education_program"", ""outcome"": ""voting_rate"", ""controls"": [""age"", ""education_years"", ""income_level"", ""registered_voter"", ""political_affiliation"", ""urban_resident""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.686186792290437,True,True,6.686186792290437,78,"{""method"": ""ols"", ""treatment"": ""voter_education_program"", ""outcome"": ""voting_rate"", ""controls"": [""age"", ""education_years"", ""income_level"", ""registered_voter"", ""political_affiliation"", ""urban_resident""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.686186792290437,False,6.686186792290437,78,True,True,True,True,True
+16,ols,job_satisfaction,4.987,,537,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['minimum_wage_increase']
+outcome = df['job_satisfaction']
+
+# Define the covariates
+covariates = df[['worker_age', 'education_years', 'previous_income', 'working_hours', 
+                 'union_membership', 'job_security', 'job_training']]
+
+# Add a constant for the intercept
+covariates = sm.add_constant(covariates)
+
+# Fit a linear regression model to estimate the causal effect
+model = sm.OLS(outcome, covariates).fit()
+
+# Extract the coefficient for the treatment variable
+estimated_effect = model.params['minimum_wage_increase']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""minimum_wage_increase"", ""outcome"": ""job_satisfaction"", ""controls"": [""worker_age"", ""education_years"", ""previous_income"", ""working_hours"", ""union_membership"", ""job_security"", ""job_training""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.911896656826734,True,True,4.911896656826734,79,"{""method"": ""ols"", ""treatment"": ""minimum_wage_increase"", ""outcome"": ""job_satisfaction"", ""controls"": [""worker_age"", ""education_years"", ""previous_income"", ""working_hours"", ""union_membership"", ""job_security"", ""job_training""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.911896656826734,False,4.911896656826734,79,False,True,True,True,True
+17,ols,political_participation,8.345,8.489919571418035,144,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['access_to_broadband', 'participant_age', 'education_years', 'annual_income', 'gender', 'rural_residence', 'social_network_size']]
+y = df['political_participation']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for access_to_broadband
+estimated_effect = model.params['access_to_broadband']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""access_to_broadband"", ""outcome"": ""political_participation"", ""controls"": [""participant_age"", ""education_years"", ""annual_income"", ""gender"", ""rural_residence"", ""social_network_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.489919571418035,True,True,8.489919571418035,78,"{""method"": ""ols"", ""treatment"": ""access_to_broadband"", ""outcome"": ""political_participation"", ""controls"": [""participant_age"", ""education_years"", ""annual_income"", ""gender"", ""rural_residence"", ""social_network_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.489919571418035,False,8.489919571418035,78,True,True,True,True,True
+18,ols,anxiety_levels,9.124,9.132712123714905,130,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Fit a linear regression model to estimate the causal effect of the mindfulness intervention on anxiety levels
+X = df[['mindfulness_intervention', 'participant_age', 'cognitive_test_score', 'mood_disorder_history', 
+        'family_history_of_mental_illness', 'stress_levels', 'psychologist_visit', 'medication_usage']]
+X = sm.add_constant(X)
+y = df['anxiety_levels']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['mindfulness_intervention']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""anxiety_levels"", ""controls"": [""participant_age"", ""cognitive_test_score"", ""mood_disorder_history"", ""family_history_of_mental_illness"", ""stress_levels"", ""psychologist_visit"", ""medication_usage""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.132712123714905,True,True,9.132712123714905,92,"{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""anxiety_levels"", ""controls"": [""participant_age"", ""cognitive_test_score"", ""mood_disorder_history"", ""family_history_of_mental_illness"", ""stress_levels"", ""psychologist_visit"", ""medication_usage""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.132712123714905,False,9.132712123714905,92,True,True,True,True,True
+19,ols,final_grade,7.621,7.532335122774812,162,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the independent variables (features) and the dependent variable (outcome)
+X = df[['student_age', 'parents_education_years', 'classroom_size', 
+        'school_funding_status', 'tutoring_access', 'online_program_participation']]
+y = df['final_grade']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'online_program_participation'
+estimated_effect = model.params['online_program_participation']
+
+# Print only the estimated effect as a single number
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""online_program_participation"", ""outcome"": ""final_grade"", ""controls"": [""student_age"", ""parents_education_years"", ""classroom_size"", ""school_funding_status"", ""tutoring_access""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.532335122774802,True,True,7.532335122774802,77,"{""method"": ""ols"", ""treatment"": ""online_program_participation"", ""outcome"": ""final_grade"", ""controls"": [""student_age"", ""parents_education_years"", ""classroom_size"", ""school_funding_status"", ""tutoring_access""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.532335122774802,False,7.532335122774802,77,True,True,True,True,True
+20,ols,cholesterol_level,4.139,4.103131526375847,124,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of new_diet_plan on cholesterol_level
+X = df[['new_diet_plan', 'patient_age', 'bmi_score', 'smoking_status', 'alcohol_consumption', 'physical_activity']]
+X = sm.add_constant(X)
+y = df['cholesterol_level']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['new_diet_plan']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""new_diet_plan"", ""outcome"": ""cholesterol_level"", ""controls"": [""patient_age"", ""bmi_score"", ""smoking_status"", ""alcohol_consumption"", ""physical_activity""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.103131526375847,True,True,4.103131526375847,76,"{""method"": ""ols"", ""treatment"": ""new_diet_plan"", ""outcome"": ""cholesterol_level"", ""controls"": [""patient_age"", ""bmi_score"", ""smoking_status"", ""alcohol_consumption"", ""physical_activity""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.103131526375847,False,4.103131526375847,76,True,True,True,True,True
+21,matching,election_won,1.579,,501,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the independent and dependent variables
+X = df[['social_media_campaign', 'candidate_age', 'experience_years', 'campaign_spending', 
+        'female_candidate', 'minority_candidate', 'incumbent_candidate']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['election_won']
+
+# Fit the logistic regression model
+model = sm.Logit(y, X).fit()
+
+# Extract the estimated effect of social media campaign usage
+estimated_effect = model.params['social_media_campaign']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""social_media_campaign"", ""outcome"": ""election_won"", ""controls"": [""candidate_age"", ""experience_years"", ""campaign_spending"", ""female_candidate"", ""minority_candidate"", ""incumbent_candidate""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.6833508013125227,False,True,1.6833508013125227,78,"{""method"": ""ols"", ""treatment"": ""social_media_campaign"", ""outcome"": ""election_won"", ""controls"": [""candidate_age"", ""experience_years"", ""campaign_spending"", ""female_candidate"", ""minority_candidate"", ""incumbent_candidate""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.6833508013125227,False,1.6833508013125227,78,False,False,False,False,False
+22,matching,anxiety_level,9.502,9.577375126352269,156,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (anxiety_level)
+y = df['anxiety_level']
+
+# Define the independent variables (predictors)
+X = df[['cognitive_behavioral_therapy', 'participant_age', 'stress_score', 
+        'mindfulness_training', 'physical_exercise', 'family_history']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for cognitive_behavioral_therapy
+estimated_effect = model.params['cognitive_behavioral_therapy']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cognitive_behavioral_therapy"", ""outcome"": ""anxiety_level"", ""controls"": [""participant_age"", ""stress_score"", ""mindfulness_training"", ""physical_exercise"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.577375126352269,False,True,9.577375126352269,75,"{""method"": ""ols"", ""treatment"": ""cognitive_behavioral_therapy"", ""outcome"": ""anxiety_level"", ""controls"": [""participant_age"", ""stress_score"", ""mindfulness_training"", ""physical_exercise"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.577375126352269,False,9.577375126352269,75,True,True,True,True,True
+23,matching,current_month_income,9.466,10.526173753312253,158,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+y = df['current_month_income']
+X = df[['previous_month_income', 'household_size', 'unemployment_duration', 
+        'education_years', 'rural_residence', 'previous_beneficiary_status', 'ubi_receipt']]
+
+# Add a constant for the intercept
+X = sm.add_constant(X)
+
+# Fit the regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for ubi_receipt (causal effect estimate)
+estimated_effect = model.params['ubi_receipt']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""ubi_receipt"", ""outcome"": ""current_month_income"", ""controls"": [""recipient_age"", ""previous_month_income"", ""household_size"", ""unemployment_duration"", ""education_years"", ""rural_residence"", ""previous_beneficiary_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.496804138969388,False,True,9.496804138969388,85,"{""method"": ""ols"", ""treatment"": ""ubi_receipt"", ""outcome"": ""current_month_income"", ""controls"": [""recipient_age"", ""previous_month_income"", ""household_size"", ""unemployment_duration"", ""education_years"", ""rural_residence"", ""previous_beneficiary_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.496804138969388,False,9.496804138969388,85,False,True,True,True,True
+24,matching,end_of_year_grades,4.352,4.293252311449906,126,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of online_learning on end_of_year_grades
+X = df[['online_learning', 'teacher_age', 'average_study_hours', 'low_income_status', 'rural_school']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['end_of_year_grades']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['online_learning']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""online_learning"", ""outcome"": ""end_of_year_grades"", ""controls"": [""teacher_age"", ""average_study_hours"", ""low_income_status"", ""rural_school""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.293252311449906,False,True,4.293252311449906,70,"{""method"": ""ols"", ""treatment"": ""online_learning"", ""outcome"": ""end_of_year_grades"", ""controls"": [""teacher_age"", ""average_study_hours"", ""low_income_status"", ""rural_school""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.293252311449906,False,4.293252311449906,70,True,True,True,True,True
+25,matching,recidivism_rate,8.367,8.410347921355639,145,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+y = df['recidivism_rate']
+X = df[['alternative_sentencing', 'defendant_age', 'trial_length', 'legal_representation', 'prior_convictions', 'violent_crime']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'alternative_sentencing'
+estimated_effect = model.params['alternative_sentencing']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""alternative_sentencing"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""trial_length"", ""legal_representation"", ""prior_convictions"", ""violent_crime""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.410347921355639,False,True,8.410347921355639,74,"{""method"": ""ols"", ""treatment"": ""alternative_sentencing"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""trial_length"", ""legal_representation"", ""prior_convictions"", ""violent_crime""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.410347921355639,False,8.410347921355639,74,True,True,True,True,True
+27,matching,home_ownership,9.935,9.952824847295366,135,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['financial_aid', 'age', 'education_years', 'annual_income', 'gender', 'minority_status']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['home_ownership']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for financial_aid
+estimated_effect = model.params['financial_aid']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""financial_aid"", ""outcome"": ""home_ownership"", ""controls"": [""age"", ""education_years"", ""annual_income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.952824847295366,False,True,9.952824847295366,69,"{""method"": ""ols"", ""treatment"": ""financial_aid"", ""outcome"": ""home_ownership"", ""controls"": [""age"", ""education_years"", ""annual_income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.952824847295366,False,9.952824847295366,69,True,True,True,True,True
+28,matching,post_policy_monthly_income,3.069,3.0551504964510627,292,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['previous_month_income', 'prior_experience_years', 'age_at_application', 'dependents_count', 
+        'unemployed_status', 'prior_beneficiary_status', 'policy_enrollment_status']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['post_policy_monthly_income']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of policy enrollment status
+estimated_effect = model.params['policy_enrollment_status']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""policy_enrollment_status"", ""outcome"": ""post_policy_monthly_income"", ""controls"": [""age_at_application"", ""prior_experience_years"", ""previous_month_income"", ""dependents_count"", ""unemployed_status"", ""prior_beneficiary_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.055150496451115,False,True,3.055150496451115,85,"{""method"": ""ols"", ""treatment"": ""policy_enrollment_status"", ""outcome"": ""post_policy_monthly_income"", ""controls"": [""age_at_application"", ""prior_experience_years"", ""previous_month_income"", ""dependents_count"", ""unemployed_status"", ""prior_beneficiary_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.055150496451115,False,3.055150496451115,85,True,True,True,True,True
+29,matching,monthly_income,3.387,3.433273710120555,143,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Define the dependent variable and independent variables
+X = df[['minimum_wage_increase', 'years_of_experience', 'hours_per_week', 'part_time', 'job_training']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['monthly_income']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of the minimum wage increase
+estimated_effect = model.params['minimum_wage_increase']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""minimum_wage_increase"", ""outcome"": ""monthly_income"", ""controls"": [""years_of_experience"", ""hours_per_week"", ""part_time"", ""job_training""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.433273710120555,False,True,3.433273710120555,68,"{""method"": ""ols"", ""treatment"": ""minimum_wage_increase"", ""outcome"": ""monthly_income"", ""controls"": [""years_of_experience"", ""hours_per_week"", ""part_time"", ""job_training""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.433273710120555,False,3.433273710120555,68,True,True,True,True,True
+30,matching,monthly_income,3.473,3.5731110257843026,138,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['microcredit_participation', 'age_of_participant', 'years_of_experience', 'gender', 'rural_residence', 'previous_beneficiary']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['monthly_income']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for microcredit_participation
+estimated_effect = model.params['microcredit_participation']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""microcredit_participation"", ""outcome"": ""monthly_income"", ""controls"": [""age_of_participant"", ""years_of_experience"", ""gender"", ""rural_residence"", ""previous_beneficiary""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.5731110257843026,False,True,3.5731110257843026,76,"{""method"": ""ols"", ""treatment"": ""microcredit_participation"", ""outcome"": ""monthly_income"", ""controls"": [""age_of_participant"", ""years_of_experience"", ""gender"", ""rural_residence"", ""previous_beneficiary""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.5731110257843026,False,3.5731110257843026,76,True,True,True,True,True
+31,matching,voting_behavior,7.704,7.708410030755838,132,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['campaign_exposure', 'age', 'political_engagement_score', 'income', 'gender', 'minority_status']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['voting_behavior']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of campaign_exposure
+estimated_effect = model.params['campaign_exposure']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_behavior"", ""controls"": [""age"", ""political_engagement_score"", ""income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.708410030755838,False,True,7.708410030755838,70,"{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_behavior"", ""controls"": [""age"", ""political_engagement_score"", ""income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.708410030755838,False,7.708410030755838,70,True,True,True,True,True
+32,matching,current_month_income,1.841,1.867939711013765,151,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['job_retraining_program', 'age', 'years_of_experience', 'previous_month_income', 
+        'education_years', 'gender', 'rural_residence']]
+y = df['current_month_income']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of job_retraining_program
+estimated_effect = model.params['job_retraining_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""job_retraining_program"", ""outcome"": ""current_month_income"", ""controls"": [""age"", ""years_of_experience"", ""previous_month_income"", ""education_years"", ""gender"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,True,1.867939711013765,228,"{""method"": ""did"", ""treatment"": ""job_retraining_program"", ""outcome"": ""current_month_income"", ""controls"": [""age"", ""years_of_experience"", ""previous_month_income"", ""education_years"", ""gender"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,1.867939711013765,228,True,True,False,True,False
+33,matching,anxiety_level,2.641,2.5799973842321258,148,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['cognitive_behavioral_therapy', 'age', 'self_esteem_score', 'stress_level', 'gender', 
+        'history_of_depression', 'physical_activity']]
+y = df['anxiety_level']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for cognitive_behavioral_therapy
+estimated_effect = model.params['cognitive_behavioral_therapy']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cognitive_behavioral_therapy"", ""outcome"": ""anxiety_level"", ""controls"": [""age"", ""self_esteem_score"", ""stress_level"", ""gender"", ""history_of_depression"", ""physical_activity""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.5799973842321258,False,True,2.5799973842321258,79,"{""method"": ""ols"", ""treatment"": ""cognitive_behavioral_therapy"", ""outcome"": ""anxiety_level"", ""controls"": [""age"", ""self_esteem_score"", ""stress_level"", ""gender"", ""history_of_depression"", ""physical_activity""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.5799973842321258,False,2.5799973842321258,79,True,True,True,True,True
+35,matching,recidivism_rate,4.181,4.231423729661907,147,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['alternative_sentencing', 'defendant_age', 'previous_convictions', 'case_complexity', 
+        'public_defender', 'plea_bargain', 'felony_charge']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['recidivism_rate']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'alternative_sentencing'
+estimated_effect = model.params['alternative_sentencing']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""alternative_sentencing"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""previous_convictions"", ""case_complexity"", ""public_defender"", ""plea_bargain"", ""felony_charge""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,True,4.231423729661907,230,"{""method"": ""did"", ""treatment"": ""alternative_sentencing"", ""outcome"": ""recidivism_rate"", ""controls"": [""defendant_age"", ""previous_convictions"", ""case_complexity"", ""public_defender"", ""plea_bargain"", ""felony_charge""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,4.231423729661907,230,True,True,False,True,False
+36,matching,cardiovascular_event,9.025,,477,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LogisticRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define features and target
+X = df[['patient_age', 'bmi', 'blood_pressure', 'cholesterol_level', 'smoking_status', 'alcohol_usage', 'family_history']]
+y = df['cardiovascular_event']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit a logistic regression model
+model = sm.Logit(y, X).fit()
+
+# Extract the coefficient for statin_treatment
+estimated_effect = model.params['statin_treatment']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""statin_treatment"", ""outcome"": ""cardiovascular_event"", ""controls"": [""patient_age"", ""bmi"", ""blood_pressure"", ""cholesterol_level"", ""smoking_status"", ""alcohol_usage"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.010498235520927,False,True,9.010498235520927,84,"{""method"": ""ols"", ""treatment"": ""statin_treatment"", ""outcome"": ""cardiovascular_event"", ""controls"": [""patient_age"", ""bmi"", ""blood_pressure"", ""cholesterol_level"", ""smoking_status"", ""alcohol_usage"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.010498235520927,False,9.010498235520927,84,False,True,True,True,True
+37,matching,employment_status_after_year,4.382,4.402128431556466,171,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (employment status after a year)
+y = df['employment_status_after_year']
+
+# Define the independent variables (including participation in job training)
+X = df[['participation_in_job_training', 'age', 'education_years', 'income', 
+        'socioeconomic_index', 'number_of_dependents', 'gender', 'minority_status', 'unemployed']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for participation_in_job_training
+estimated_effect = model.params['participation_in_job_training']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""participation_in_job_training"", ""outcome"": ""employment_status_after_year"", ""controls"": [""age"", ""education_years"", ""income"", ""socioeconomic_index"", ""number_of_dependents"", ""gender"", ""minority_status"", ""unemployed""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,True,4.402128431556466,258,"{""method"": ""did"", ""treatment"": ""participation_in_job_training"", ""outcome"": ""employment_status_after_year"", ""controls"": [""age"", ""education_years"", ""income"", ""socioeconomic_index"", ""number_of_dependents"", ""gender"", ""minority_status"", ""unemployed""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,4.402128431556466,258,True,True,False,True,False
+38,matching,post_treatment_anxiety_score,9.0,9.040406920797988,132,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear regression model to estimate the causal effect of mindfulness_intervention
+# on post_treatment_anxiety_score, adjusting for potential confounders
+model = ols('post_treatment_anxiety_score ~ participant_age + stress_score + psychotherapy_history + meditation_practice + mindfulness_intervention', data=df).fit()
+
+# Extract the estimated effect of the mindfulness_intervention
+estimated_effect = model.params['mindfulness_intervention']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""stress_score"", ""psychotherapy_history"", ""meditation_practice""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.040406920798016,False,True,9.040406920798016,74,"{""method"": ""ols"", ""treatment"": ""mindfulness_intervention"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""stress_score"", ""psychotherapy_history"", ""meditation_practice""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.040406920798016,False,9.040406920798016,74,True,True,True,True,True
+39,matching,anxiety_level,3.919,3.8714047312149846,141,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+y = df['anxiety_level']
+X = df[['age_years', 'stress_level', 'therapy_participation', 'family_history', 'mindfulness_treatment']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'mindfulness_treatment'
+estimated_effect = model.params['mindfulness_treatment']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""mindfulness_treatment"", ""outcome"": ""anxiety_level"", ""controls"": [""age_years"", ""stress_level"", ""therapy_participation"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.8714047312150077,False,True,3.8714047312150077,68,"{""method"": ""ols"", ""treatment"": ""mindfulness_treatment"", ""outcome"": ""anxiety_level"", ""controls"": [""age_years"", ""stress_level"", ""therapy_participation"", ""family_history""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.8714047312150077,False,3.8714047312150077,68,True,True,True,True,True
+40,matching,current_month_income,1.544,1.5789182145426284,302,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['previous_month_income', 'age', 'education_years', 'job_experience_years', 'gender', 'minority_status', 'rural_residence', 'loan_received']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['current_month_income']
+
+# Fit a linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'loan_received'
+estimated_effect = model.params['loan_received']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""loan_received"", ""outcome"": ""current_month_income"", ""controls"": [""age"", ""education_years"", ""previous_month_income"", ""job_experience_years"", ""gender"", ""minority_status"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,True,1.5789182145426284,382,"{""method"": ""did"", ""treatment"": ""loan_received"", ""outcome"": ""current_month_income"", ""controls"": [""age"", ""education_years"", ""previous_month_income"", ""job_experience_years"", ""gender"", ""minority_status"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",,False,1.5789182145426284,382,True,True,False,True,False
+41,rdd,voter_turnout,6.181,6.173780474504403,132,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['campaign_exposure', 'age', 'income', 'gender', 'minority_status', 'political_engagement_score']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['voter_turnout']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of campaign exposure
+estimated_effect = model.params['campaign_exposure']
+
+print(estimated_effect)
+```","{""method"": ""rdd"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""political_engagement_score"", ""time_var"": null, ""unit_var"": null}",6.256666041214636,True,True,6.256666041214636,70,"{""method"": ""rdd"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""political_engagement_score"", ""time_var"": null, ""unit_var"": null}",6.256666041214636,False,6.256666041214636,70,True,True,True,True,True
+42,rdd,recovery_time,9.293,,444,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['treatment_received']
+outcome = df['recovery_time']
+
+# Include relevant covariates: patient_age, health_index, smoking_status, obesity_status, income_level
+covariates = df[['patient_age', 'health_index', 'smoking_status', 'obesity_status', 'income_level']]
+
+# Add a constant for the intercept
+X = sm.add_constant(covariates)
+model = sm.OLS(outcome, X).fit()
+estimated_effect = model.params['treatment_received']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""treatment_received"", ""outcome"": ""recovery_time"", ""controls"": [""patient_age"", ""health_index"", ""smoking_status"", ""obesity_status"", ""income_level""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.267359565331287,False,True,9.267359565331287,72,"{""method"": ""ols"", ""treatment"": ""treatment_received"", ""outcome"": ""recovery_time"", ""controls"": [""patient_age"", ""health_index"", ""smoking_status"", ""obesity_status"", ""income_level""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.312411335379544,True,9.312411335379544,72,False,True,True,True,True
+45,rdd,stress_score_post,7.952,7.857904054331088,161,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (post-intervention stress score)
+y = df['stress_score_post']
+
+# Define the independent variables (predictors)
+X = df[['yoga_participation', 'stress_score_pre', 'participant_age', 'gender', 'smoking_status', 'flexibility_score']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for yoga_participation (causal effect estimate)
+estimated_effect = model.params['yoga_participation']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""yoga_participation"", ""outcome"": ""stress_score_post"", ""controls"": [""participant_age"", ""gender"", ""smoking_status"", ""flexibility_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.861706141030466,False,True,7.861706141030466,68,"{""method"": ""ols"", ""treatment"": ""yoga_participation"", ""outcome"": ""stress_score_post"", ""controls"": [""participant_age"", ""gender"", ""smoking_status"", ""flexibility_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.892891032094488,True,7.892891032094488,68,True,True,True,True,True
+46,rdd,neighborhood_satisfaction,3.709,3.743113695087853,141,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['community_program_participation', 'age', 'income_level', 'gender', 'minority_status', 'neighborhood_score']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['neighborhood_satisfaction']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of community_program_participation
+estimated_effect = model.params['community_program_participation']
+
+print(estimated_effect)
+```","{""method"": ""rdd"", ""treatment"": ""community_program_participation"", ""outcome"": ""neighborhood_satisfaction"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""neighborhood_score"", ""time_var"": null, ""unit_var"": null}",3.643650752576206,True,True,3.643650752576206,71,"{""method"": ""rdd"", ""treatment"": ""community_program_participation"", ""outcome"": ""neighborhood_satisfaction"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""neighborhood_score"", ""time_var"": null, ""unit_var"": null}",3.643650752576206,False,3.643650752576206,71,True,True,True,True,True
+47,rdd,food_expenditure,2.495,6.233217452166987,140,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['food_stamp_program_enrollment']
+outcome = df['food_expenditure']
+
+# Create a DataFrame for regression
+X = pd.DataFrame({'treatment': treatment})
+X = sm.add_constant(X)  # Add a constant for the intercept
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params['treatment']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""food_stamp_program_enrollment"", ""outcome"": ""food_expenditure"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status"", ""family_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.413184367114043,False,True,2.413184367114043,72,"{""method"": ""ols"", ""treatment"": ""food_stamp_program_enrollment"", ""outcome"": ""food_expenditure"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status"", ""family_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.3193434852225128,True,2.3193434852225128,72,False,True,True,False,False
+49,rdd,promotion_rate,6.113,6.050878299480363,142,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['worker_age', 'income_level', 'gender', 'minority_status', 'job_satisfaction_score', 'on_the_job_training']]
+y = df['promotion_rate']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for on-the-job training
+estimated_effect = model.params['on_the_job_training']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""matching"", ""treatment"": ""on_the_job_training"", ""outcome"": ""promotion_rate"", ""controls"": [""worker_age"", ""income_level"", ""gender"", ""minority_status"", ""job_satisfaction_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.05087829948036,False,True,6.05087829948036,72,"{""method"": ""matching"", ""treatment"": ""on_the_job_training"", ""outcome"": ""promotion_rate"", ""controls"": [""worker_age"", ""income_level"", ""gender"", ""minority_status"", ""job_satisfaction_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.178595605356546,True,6.178595605356546,72,True,True,True,True,True
+51,rdd,treatment_effectiveness,5.739,5.892395805566551,145,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+X = df[['received_treatment', 'age', 'cognitive_test_score', 'gender', 'income_level', 'mental_health_score']]
+y = df['treatment_effectiveness']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for the treatment variable
+estimated_effect = model.params['received_treatment']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""received_treatment"", ""outcome"": ""treatment_effectiveness"", ""controls"": [""age"", ""cognitive_test_score"", ""gender"", ""income_level"", ""mental_health_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.892395805566551,False,True,5.892395805566551,72,"{""method"": ""ols"", ""treatment"": ""received_treatment"", ""outcome"": ""treatment_effectiveness"", ""controls"": [""age"", ""cognitive_test_score"", ""gender"", ""income_level"", ""mental_health_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.902656872250725,True,5.902656872250725,72,True,True,True,True,True
+52,rdd,monthly_income,3.953,3.883417387117052,160,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['training_program_participation']
+outcome = df['monthly_income']
+
+# Include job satisfaction as a confounder
+confounder = df['job_satisfaction_score']
+
+# Create a model matrix with treatment and confounder
+X = sm.add_constant(pd.get_dummies(treatment, drop_first=True))
+X = sm.add_constant(pd.concat([X, confounder], axis=1))
+
+# Fit a linear regression model
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""training_program_participation"", ""outcome"": ""monthly_income"", ""controls"": [""employee_age"", ""weekly_work_hours"", ""gender"", ""smoking_status""], ""instrument"": ""job_satisfaction_score"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.630083029805572,False,True,9.630083029805572,71,"{""method"": ""iv"", ""treatment"": ""training_program_participation"", ""outcome"": ""monthly_income"", ""controls"": [""employee_age"", ""weekly_work_hours"", ""gender"", ""smoking_status""], ""instrument"": ""job_satisfaction_score"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.785885285946642,True,3.785885285946642,71,True,False,False,True,True
+53,rdd,crime_rate,9.215,12.783208097516985,159,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (crime_rate)
+y = df['crime_rate']
+
+# Define the independent variables (policy_enrollment, age, income_level, gender, minority_status)
+X = df[['policy_enrollment', 'age', 'income_level', 'gender', 'minority_status']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for policy_enrollment (causal effect estimate)
+estimated_effect = model.params['policy_enrollment']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""rdd"", ""treatment"": ""policy_enrollment"", ""outcome"": ""crime_rate"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""crime_severity_score"", ""time_var"": null, ""unit_var"": null}",9.200678435372907,True,True,9.200678435372907,69,"{""method"": ""rdd"", ""treatment"": ""policy_enrollment"", ""outcome"": ""crime_rate"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""crime_severity_score"", ""time_var"": null, ""unit_var"": null}",9.200678435372907,False,9.200678435372907,69,False,True,True,True,True
+54,rdd,post_treatment_anxiety_score,4.989,8.574724200728067,163,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (post_treatment_anxiety_score)
+y = df['post_treatment_anxiety_score']
+
+# Define the independent variables (predictors)
+X = df[['cognitive_behavioural_therapy', 'participant_age', 'education_years', 'gender', 'smoking_status']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for cognitive_behavioural_therapy
+estimated_effect = model.params['cognitive_behavioural_therapy']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cognitive_behavioural_therapy"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""education_years"", ""gender"", ""smoking_status"", ""pre_treatment_anxiety_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.089065504280315,False,True,5.089065504280315,81,"{""method"": ""ols"", ""treatment"": ""cognitive_behavioural_therapy"", ""outcome"": ""post_treatment_anxiety_score"", ""controls"": [""participant_age"", ""education_years"", ""gender"", ""smoking_status"", ""pre_treatment_anxiety_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.044772946634687,True,5.044772946634687,81,False,True,True,True,True
+55,rdd,recovery_time,4.852,17.56611913339641,180,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Load the data (already loaded as df)
+# Assuming df is a pandas DataFrame with the specified columns
+
+# Filter patients who were eligible for the new medication (severity_score >= 24)
+eligible_df = df[df['severity_score'] >= 24]
+
+# Define the treatment and outcome variables
+X = eligible_df[['treatment_access']]
+y = eligible_df['recovery_time']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment_access)
+estimated_effect = model.params['treatment_access']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""treatment_access"", ""outcome"": ""recovery_time"", ""controls"": [""patient_age"", ""income_level"", ""gender"", ""smoker_status"", ""severity_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.7533020769422105,False,True,4.7533020769422105,70,"{""method"": ""ols"", ""treatment"": ""treatment_access"", ""outcome"": ""recovery_time"", ""controls"": [""patient_age"", ""income_level"", ""gender"", ""smoker_status"", ""severity_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.8124029019316135,True,4.8124029019316135,70,False,True,True,True,True
+57,rdd,home_ownership_rate,6.247,9.837447162357797,105,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['housing_subsidy']
+outcome = df['home_ownership_rate']
+
+# Add a constant to the treatment variable for the regression
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""housing_subsidy"", ""outcome"": ""home_ownership_rate"", ""controls"": [""individual_age"", ""individual_income"", ""gender"", ""minority_status""], ""instrument"": ""credit_score"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",11.914010266881512,False,True,11.914010266881512,70,"{""method"": ""iv"", ""treatment"": ""housing_subsidy"", ""outcome"": ""home_ownership_rate"", ""controls"": [""individual_age"", ""individual_income"", ""gender"", ""minority_status""], ""instrument"": ""credit_score"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.151585378707657,True,6.151585378707657,70,False,False,False,True,True
+58,rdd,post_policy_satisfaction,9.912,9.818307276606598,169,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Fit a logistic regression model to estimate the causal effect of policy exposure
+# on post_policy_satisfaction, controlling for relevant covariates
+
+# Define the independent variables (features) and the dependent variable (outcome)
+X = df[['age', 'income_level', 'gender', 'minority_status', 'political_engagement_score', 'policy_exposure']]
+y = df['post_policy_satisfaction']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for policy_exposure, which estimates the causal effect
+estimated_effect = model.params['policy_exposure']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""rdd"", ""treatment"": ""policy_exposure"", ""outcome"": ""post_policy_satisfaction"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""political_engagement_score"", ""time_var"": null, ""unit_var"": null}",9.909342552677519,True,True,9.909342552677519,71,"{""method"": ""rdd"", ""treatment"": ""policy_exposure"", ""outcome"": ""post_policy_satisfaction"", ""controls"": [""age"", ""income_level"", ""gender"", ""minority_status""], ""instrument"": null, ""running_var"": ""political_engagement_score"", ""time_var"": null, ""unit_var"": null}",9.909342552677519,False,9.909342552677519,71,True,True,True,True,True
+61,frontdoor,post_treatment_stress_score,9.412,53.38905448954144,171,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (post_treatment_stress_score)
+y = df['post_treatment_stress_score']
+
+# Define the independent variables
+X = df[['cbt_intervention', 'participant_age', 'counselling_sessions', 
+        'anxiety_diagnosis', 'depression_diagnosis', 'antidepressant_use']]
+
+# Add a constant for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'cbt_intervention'
+estimated_effect = model.params['cbt_intervention']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cbt_intervention"", ""outcome"": ""post_treatment_stress_score"", ""controls"": [""participant_age"", ""counselling_sessions"", ""anxiety_diagnosis"", ""depression_diagnosis"", ""antidepressant_use""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.694527244770743,False,True,26.694527244770743,82,"{""method"": ""ols"", ""treatment"": ""cbt_intervention"", ""outcome"": ""post_treatment_stress_score"", ""controls"": [""participant_age"", ""counselling_sessions"", ""anxiety_diagnosis"", ""depression_diagnosis"", ""antidepressant_use""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.694527244770743,False,26.694527244770743,82,False,False,False,False,False
+63,frontdoor,final_exam_score,3.45,52.45726346869841,176,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (final exam score)
+y = df['final_exam_score']
+
+# Define the independent variables (including enrollment_in_elearning)
+X = df[['enrollment_in_elearning', 'student_age', 'hours_study_per_week', 
+        'low_income_status', 'private_tutoring', 'parental_education']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of enrollment_in_elearning
+estimated_effect = model.params['enrollment_in_elearning']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""enrollment_in_elearning"", ""outcome"": ""final_exam_score"", ""controls"": [""student_age"", ""hours_study_per_week"", ""low_income_status"", ""private_tutoring"", ""parental_education"", ""intermediate_test_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.885226892006408,False,True,24.885226892006408,85,"{""method"": ""ols"", ""treatment"": ""enrollment_in_elearning"", ""outcome"": ""final_exam_score"", ""controls"": [""student_age"", ""hours_study_per_week"", ""low_income_status"", ""private_tutoring"", ""parental_education"", ""intermediate_test_score""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.885226892006408,False,24.885226892006408,85,False,False,False,False,False
+64,frontdoor,recidivism,8.821,50.01747736339336,163,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['defendant_age', 'prior_convictions', 'charge_severity', 'legal_representation', 
+        'bail_status', 'diversion_program', 'sentencing_length', 'time_in_custody']]
+y = df['recidivism']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'sentencing_length'
+estimated_effect = model.params['sentencing_length']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""sentencing_length"", ""outcome"": ""recidivism"", ""controls"": [""defendant_age"", ""prior_convictions"", ""charge_severity"", ""legal_representation"", ""bail_status"", ""diversion_program"", ""time_in_custody""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.00873868169674,False,True,25.00873868169674,85,"{""method"": ""ols"", ""treatment"": ""sentencing_length"", ""outcome"": ""recidivism"", ""controls"": [""defendant_age"", ""prior_convictions"", ""charge_severity"", ""legal_representation"", ""bail_status"", ""diversion_program"", ""time_in_custody""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.00873868169674,False,25.00873868169674,85,False,False,False,False,False
+65,frontdoor,household_wellbeing,3.801,49.99469920647203,150,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['cash_transfer_enrollment', 'age_of_head', 'income', 'rural_residence', 
+        'previous_beneficiary_status', 'underemployment_status', 'consumption']]
+y = df['household_wellbeing']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for cash_transfer_enrollment
+estimated_effect = model.params['cash_transfer_enrollment']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cash_transfer_enrollment"", ""outcome"": ""household_wellbeing"", ""controls"": [""age_of_head"", ""income"", ""rural_residence"", ""previous_beneficiary_status"", ""underemployment_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.39243342390998,False,True,26.39243342390998,79,"{""method"": ""ols"", ""treatment"": ""cash_transfer_enrollment"", ""outcome"": ""household_wellbeing"", ""controls"": [""age_of_head"", ""income"", ""rural_residence"", ""previous_beneficiary_status"", ""underemployment_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.39243342390998,False,26.39243342390998,79,False,False,False,False,False
+66,frontdoor,voting_rate,2.657,49.80896657911039,172,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (voting_rate)
+y = df['voting_rate']
+
+# Define the independent variables (policy_exposure and control variables)
+X = df[['policy_exposure', 'age', 'income', 'gender', 'rural_residence', 'party_affiliation', 'political_engagement_index']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of policy_exposure
+estimated_effect = model.params['policy_exposure']
+
+# Print only the estimated effect as a single number
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""policy_exposure"", ""outcome"": ""voting_rate"", ""controls"": [""age"", ""income"", ""gender"", ""rural_residence"", ""party_affiliation""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.4272218314217,False,True,26.4272218314217,70,"{""method"": ""ols"", ""treatment"": ""policy_exposure"", ""outcome"": ""voting_rate"", ""controls"": [""age"", ""income"", ""gender"", ""rural_residence"", ""party_affiliation""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.4272218314217,False,26.4272218314217,70,False,False,False,False,False
+67,frontdoor,heart_attack_outcome,4.901,24.903891004197078,263,"```python
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Define the formula for the regression model
+formula = 'heart_attack_outcome ~ patient_age + hospital_visits_per_year + smoking_status + heart_disease_status + statin_prescription_status + blood_pressure_level + beta_blocker_treatment_status'
+
+# Fit the linear regression model
+model = ols(formula, data=df).fit()
+
+# Extract the coefficient for beta_blocker_treatment_status
+estimated_effect = model.params['beta_blocker_treatment_status']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""beta_blocker_treatment_status"", ""outcome"": ""heart_attack_outcome"", ""controls"": [""patient_age"", ""hospital_visits_per_year"", ""smoking_status"", ""heart_disease_status"", ""statin_prescription_status"", ""blood_pressure_level""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.903891004197064,False,True,24.903891004197064,88,"{""method"": ""ols"", ""treatment"": ""beta_blocker_treatment_status"", ""outcome"": ""heart_attack_outcome"", ""controls"": [""patient_age"", ""hospital_visits_per_year"", ""smoking_status"", ""heart_disease_status"", ""statin_prescription_status"", ""blood_pressure_level""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.903891004197064,False,24.903891004197064,88,False,False,False,False,False
+68,frontdoor,mental_health_score,3.156,53.740178702867475,164,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (mental health score)
+y = df['mental_health_score']
+
+# Define the independent variables (predictors)
+X = df[['social_media_usage', 'participant_age', 'hours_of_screen_time', 
+        'number_of_friends', 'smoking_status', 'physical_activity_status']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for social_media_usage
+estimated_effect = model.params['social_media_usage']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""social_media_usage"", ""outcome"": ""mental_health_score"", ""controls"": [""participant_age"", ""hours_of_screen_time"", ""number_of_friends"", ""smoking_status"", ""physical_activity_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.87008935143364,False,True,26.87008935143364,75,"{""method"": ""ols"", ""treatment"": ""social_media_usage"", ""outcome"": ""mental_health_score"", ""controls"": [""participant_age"", ""hours_of_screen_time"", ""number_of_friends"", ""smoking_status"", ""physical_activity_status""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.87008935143364,False,26.87008935143364,75,False,False,False,False,False
+70,frontdoor,life_satisfaction_score,1.862,50.09767793307953,134,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Fit a linear regression model to estimate the causal effect of participation_in_social_program
+# on life_satisfaction_score, controlling for other covariates
+
+X = df[['age', 'household_income', 'gender', 'urban_residence', 'social_network_size', 'participation_in_social_program']]
+X = sm.add_constant(X)
+y = df['life_satisfaction_score']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['participation_in_social_program']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""participation_in_social_program"", ""outcome"": ""life_satisfaction_score"", ""controls"": [""age"", ""household_income"", ""gender"", ""urban_residence"", ""social_network_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.04883896653971,False,True,25.04883896653971,74,"{""method"": ""ols"", ""treatment"": ""participation_in_social_program"", ""outcome"": ""life_satisfaction_score"", ""controls"": [""age"", ""household_income"", ""gender"", ""urban_residence"", ""social_network_size""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.04883896653971,False,25.04883896653971,74,False,False,False,False,False
+71,frontdoor,student_performance_score,3.721,52.63487818689846,141,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+# Estimate the causal effect of use_of_teaching_assistants on student_performance_score
+# Using a linear regression model, controlling for other variables
+
+X = df[['teacher_age', 'teacher_experience_years', 'average_class_size', 'teacher_gender', 'rural_location', 'use_of_teaching_assistants']]
+X = sm.add_constant(X)
+y = df['student_performance_score']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['use_of_teaching_assistants']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""use_of_teaching_assistants"", ""outcome"": ""student_performance_score"", ""controls"": [""teacher_age"", ""teacher_experience_years"", ""average_class_size"", ""teacher_gender"", ""rural_location""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.317439093448797,False,True,26.317439093448797,78,"{""method"": ""ols"", ""treatment"": ""use_of_teaching_assistants"", ""outcome"": ""student_performance_score"", ""controls"": [""teacher_age"", ""teacher_experience_years"", ""average_class_size"", ""teacher_gender"", ""rural_location""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.317439093448797,False,26.317439093448797,78,False,False,False,False,False
+72,frontdoor,voting_turnout,5.044,49.895194908483894,137,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['campaign_exposure', 'age', 'income_level', 'gender', 'rural_residence', 'political_engagement']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['voting_turnout']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for campaign_exposure
+estimated_effect = model.params['campaign_exposure']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_turnout"", ""controls"": [""age"", ""income_level"", ""gender"", ""rural_residence"", ""political_engagement""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.947597454241738,False,True,24.947597454241738,72,"{""method"": ""ols"", ""treatment"": ""campaign_exposure"", ""outcome"": ""voting_turnout"", ""controls"": [""age"", ""income_level"", ""gender"", ""rural_residence"", ""political_engagement""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",24.947597454241738,False,24.947597454241738,72,False,False,False,False,False
+73,frontdoor,post_program_income,9.238,52.76872111788578,139,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['individual_age', 'income_level', 'gender', 'rural_residence', 'job_training_program']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['post_program_income']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for job_training_program
+estimated_effect = model.params['job_training_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""job_training_program"", ""outcome"": ""post_program_income"", ""controls"": [""individual_age"", ""income_level"", ""gender"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.384360558942834,False,True,26.384360558942834,67,"{""method"": ""ols"", ""treatment"": ""job_training_program"", ""outcome"": ""post_program_income"", ""controls"": [""individual_age"", ""income_level"", ""gender"", ""rural_residence""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",26.384360558942834,False,26.384360558942834,67,False,False,False,False,False
+75,frontdoor,student_performance_index,6.367,50.25197935468486,153,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+y = df['student_performance_index']
+X = df[['student_age', 'parent_education_level', 'low_income_status', 'private_tutoring', 'study_hours_per_week', 'enrolled_in_online_program']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'enrolled_in_online_program'
+estimated_effect = model.params['enrolled_in_online_program']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""enrolled_in_online_program"", ""outcome"": ""student_performance_index"", ""controls"": [""student_age"", ""parent_education_level"", ""low_income_status"", ""private_tutoring"", ""study_hours_per_week""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.125989677342428,False,True,25.125989677342428,79,"{""method"": ""ols"", ""treatment"": ""enrolled_in_online_program"", ""outcome"": ""student_performance_index"", ""controls"": [""student_age"", ""parent_education_level"", ""low_income_status"", ""private_tutoring"", ""study_hours_per_week""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",25.125989677342428,False,25.125989677342428,79,False,False,False,False,False
+76,iv,housing_quality,9.987,10.044801559273289,132,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (housing quality)
+y = df['housing_quality']
+
+# Define the independent variable (housing voucher)
+X = df['housing_voucher']
+
+# Add a constant to the independent variable for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect (coefficient of housing_voucher)
+estimated_effect = model.params['housing_voucher']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""housing_voucher"", ""outcome"": ""housing_quality"", ""controls"": [""age"", ""education_years"", ""work_hours_week"", ""household_income"", ""female"", ""urban_residency"", ""city_housing_budget""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",10.682615195329056,False,True,10.682615195329056,80,"{""method"": ""ols"", ""treatment"": ""housing_voucher"", ""outcome"": ""housing_quality"", ""controls"": [""age"", ""education_years"", ""work_hours_week"", ""household_income"", ""female"", ""urban_residency"", ""city_housing_budget""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",10.682615195329056,False,10.682615195329056,80,True,False,False,False,False
+79,iv,academic_performance,3.303,4.005736887989177,155,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['tutoring_hours', 'student_age', 'parent_education', 'school_quality', 'gender', 'minority_status', 'low_income_status', 'tutor_availability']]
+y = df['academic_performance']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for tutoring_hours
+estimated_effect = model.params['tutoring_hours']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""tutoring_hours"", ""outcome"": ""academic_performance"", ""controls"": [""student_age"", ""parent_education"", ""school_quality"", ""gender"", ""minority_status"", ""low_income_status""], ""instrument"": ""tutor_availability"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.257314927054637,True,True,3.257314927054637,80,"{""method"": ""iv"", ""treatment"": ""tutoring_hours"", ""outcome"": ""academic_performance"", ""controls"": [""student_age"", ""parent_education"", ""school_quality"", ""gender"", ""minority_status"", ""low_income_status""], ""instrument"": ""tutor_availability"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.257314927054637,False,3.257314927054637,80,False,True,True,True,True
+81,iv,child_care_access,4.177,-0.3454167376221716,181,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['policy_rollout', 'resident_age', 'income_level', 'employment_status', 
+        'childcare_expense', 'single_parent', 'rural_residence', 
+        'educational_attainment', 'child_care_subsidy']]
+y = df['child_care_access']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'policy_rollout' which represents the estimated causal effect
+estimated_effect = model.params['policy_rollout']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""child_care_subsidy"", ""outcome"": ""child_care_access"", ""controls"": [""resident_age"", ""income_level"", ""employment_status"", ""childcare_expense"", ""single_parent"", ""rural_residence"", ""educational_attainment""], ""instrument"": ""policy_rollout"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.18120562079676,True,True,4.18120562079676,91,"{""method"": ""iv"", ""treatment"": ""child_care_subsidy"", ""outcome"": ""child_care_access"", ""controls"": [""resident_age"", ""income_level"", ""employment_status"", ""childcare_expense"", ""single_parent"", ""rural_residence"", ""educational_attainment""], ""instrument"": ""policy_rollout"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.18120562079676,False,4.18120562079676,91,False,True,True,True,True
+82,iv,social_mobility_score,5.257,5.963470230773698,154,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['community_program_participation', 'age', 'education_years', 'income_level', 
+        'social_support_score', 'gender', 'minority_status', 'community_resource_availability']]
+y = df['social_mobility_score']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for community_program_participation
+estimated_effect = model.params['community_program_participation']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""community_program_participation"", ""outcome"": ""social_mobility_score"", ""controls"": [""age"", ""education_years"", ""income_level"", ""social_support_score"", ""gender"", ""minority_status"", ""community_resource_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.963470230773698,False,True,5.963470230773698,82,"{""method"": ""ols"", ""treatment"": ""community_program_participation"", ""outcome"": ""social_mobility_score"", ""controls"": [""age"", ""education_years"", ""income_level"", ""social_support_score"", ""gender"", ""minority_status"", ""community_resource_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.963470230773698,False,5.963470230773698,82,False,False,False,False,False
+83,iv,election_result,7.857,8.550954038068877,162,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['campaign_funding', 'age_of_candidate', 'candidate_education_years', 
+        'previous_campaigns', 'political_party_affiliation', 'gender', 
+        'incumbent', 'minority_status', 'population_wealth']]
+y = df['election_result']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of campaign_funding
+estimated_effect = model.params['campaign_funding']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""campaign_funding"", ""outcome"": ""election_result"", ""controls"": [""age_of_candidate"", ""candidate_education_years"", ""previous_campaigns"", ""political_party_affiliation"", ""gender"", ""incumbent"", ""minority_status"", ""population_wealth""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.550954038068877,False,True,8.550954038068877,89,"{""method"": ""ols"", ""treatment"": ""campaign_funding"", ""outcome"": ""election_result"", ""controls"": [""age_of_candidate"", ""candidate_education_years"", ""previous_campaigns"", ""political_party_affiliation"", ""gender"", ""incumbent"", ""minority_status"", ""population_wealth""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.550954038068877,False,8.550954038068877,89,False,False,False,False,False
+84,iv,anxiety_level,2.727,3.9673260625950966,166,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (anxiety_level)
+y = df['anxiety_level']
+
+# Define the independent variables (features)
+X = df[['cbt_sessions', 'stress_score', 'support_network_size', 'prior_therapy', 'gender', 'therapist_experience']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'cbt_sessions' which represents the estimated causal effect
+estimated_effect = model.params['cbt_sessions']
+
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""cbt_sessions"", ""outcome"": ""anxiety_level"", ""controls"": [""client_age"", ""stress_score"", ""support_network_size"", ""prior_therapy"", ""gender"", ""therapist_experience""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.501107271274566,False,True,3.501107271274566,76,"{""method"": ""ols"", ""treatment"": ""cbt_sessions"", ""outcome"": ""anxiety_level"", ""controls"": [""client_age"", ""stress_score"", ""support_network_size"", ""prior_therapy"", ""gender"", ""therapist_experience""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",3.501107271274566,False,3.501107271274566,76,False,False,False,False,False
+85,iv,financial_stability_score,1.369,2.1109361275099836,519,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.preprocessing import LabelEncoder
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Convert categorical variables to dummy variables
+df = pd.get_dummies(df, drop_first=True)
+
+# Check if 'universal_basic_income' is in the DataFrame
+if 'universal_basic_income' not in df.columns:
+    print(""Column 'universal_basic_income' not found in the DataFrame."")
+else:
+    # Define the dependent variable and independent variables
+    y = df['financial_stability_score']
+    X = df.drop(['financial_stability_score'], axis=1)
+
+    # Add a constant to the model
+    X = sm.add_constant(X)
+
+    # Fit the regression model
+    model = sm.OLS(y, X).fit()
+
+    # Extract the coefficient for 'universal_basic_income'
+    estimated_effect = model.params['universal_basic_income']
+
+    print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""universal_basic_income"", ""outcome"": ""financial_stability_score"", ""controls"": [""age"", ""income"", ""education_level"", ""employment_status"", ""gender"", ""race"", ""marital_status"", ""region""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.110936127509984,False,True,2.110936127509984,79,"{""method"": ""ols"", ""treatment"": ""universal_basic_income"", ""outcome"": ""financial_stability_score"", ""controls"": [""age"", ""income"", ""education_level"", ""employment_status"", ""gender"", ""race"", ""marital_status"", ""region""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.110936127509984,False,2.110936127509984,79,False,False,False,False,False
+88,iv,import_volume,1.181,1.8306130569286434,146,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['tariff_reduction', 'age', 'education_years', 'personal_income', 'price_index', 'gender', 'rural_residence', 
+        'trade_agreement_participation', 'presence_of_trade_agreement']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['import_volume']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Print the estimated effect of tariff_reduction on import_volume
+print(model.params['tariff_reduction'])
+```","{""method"": ""iv"", ""treatment"": ""tariff_reduction"", ""outcome"": ""import_volume"", ""controls"": [""age"", ""education_years"", ""personal_income"", ""price_index"", ""gender"", ""rural_residence"", ""trade_agreement_participation""], ""instrument"": ""presence_of_trade_agreement"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.0813165270090228,True,True,1.0813165270090228,85,"{""method"": ""iv"", ""treatment"": ""tariff_reduction"", ""outcome"": ""import_volume"", ""controls"": [""age"", ""education_years"", ""personal_income"", ""price_index"", ""gender"", ""rural_residence"", ""trade_agreement_participation""], ""instrument"": ""presence_of_trade_agreement"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.0813165270090228,False,1.0813165270090228,85,False,False,False,False,False
+91,iv,annual_income_dollars,2.649,3.354754719196757,151,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent and independent variables
+X = df[['age_years', 'education_level', 'gender', 'minority_status', 'local_unemployment_rate', 'workforce_training_hours']]
+y = df['annual_income_dollars']
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for workforce_training_hours
+estimated_effect = model.params['workforce_training_hours']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""workforce_training_hours"", ""outcome"": ""annual_income_dollars"", ""controls"": [""age_years"", ""education_level"", ""gender"", ""minority_status""], ""instrument"": ""local_unemployment_rate"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.782076181249086,True,True,2.782076181249086,73,"{""method"": ""iv"", ""treatment"": ""workforce_training_hours"", ""outcome"": ""annual_income_dollars"", ""controls"": [""age_years"", ""education_level"", ""gender"", ""minority_status""], ""instrument"": ""local_unemployment_rate"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.782076181249086,False,2.782076181249086,73,False,False,False,False,False
+93,iv,end_of_term_math_score,4.752,4.422076816482777,113,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['enrolled_in_online_course']
+outcome = df['end_of_term_math_score']
+
+# Create a model matrix with treatment and control variables
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""enrolled_in_online_course"", ""outcome"": ""end_of_term_math_score"", ""controls"": [""parent_education_years"", ""household_income_bracket"", ""prior_math_score_z"", ""is_english_language_learner"", ""has_internet_access""], ""instrument"": ""received_online_course_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.670345396499037,True,True,4.670345396499037,92,"{""method"": ""iv"", ""treatment"": ""enrolled_in_online_course"", ""outcome"": ""end_of_term_math_score"", ""controls"": [""parent_education_years"", ""household_income_bracket"", ""prior_math_score_z"", ""is_english_language_learner"", ""has_internet_access""], ""instrument"": ""received_online_course_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.670345396499037,False,4.670345396499037,92,False,True,True,True,True
+94,iv,community_satisfaction_score,6.087,5.996008162985254,152,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the outcome and treatment variables
+outcome = 'community_satisfaction_score'
+treatment = 'participated_in_neighborhood_project'
+
+# Define the model formula
+formula = f'{outcome} ~ {treatment} + years_in_community + household_size + social_network_score + single_parent + unemployed + received_invitation'
+
+# Fit the linear regression model
+model = sm.OLS.from_formula(formula, data=df)
+results = model.fit()
+
+# Extract the estimated causal effect (coefficient of the treatment variable)
+estimated_effect = results.params[treatment]
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""participated_in_neighborhood_project"", ""outcome"": ""community_satisfaction_score"", ""controls"": [""years_in_community"", ""household_size"", ""social_network_score"", ""single_parent"", ""unemployed""], ""instrument"": ""received_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.867024899442196,True,True,6.867024899442196,81,"{""method"": ""iv"", ""treatment"": ""participated_in_neighborhood_project"", ""outcome"": ""community_satisfaction_score"", ""controls"": [""years_in_community"", ""household_size"", ""social_network_score"", ""single_parent"", ""unemployed""], ""instrument"": ""received_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.867024899442196,False,6.867024899442196,81,True,False,False,False,False
+95,iv,political_knowledge_score,5.514,5.616531960134668,185,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Estimate the causal effect of attending town hall meetings on political knowledge
+# Using a regression model that controls for relevant covariates
+
+# Define the dependent variable and independent variables
+y = df['political_knowledge_score']
+X = df[['voter_mobilization_mailer', 'attended_town_hall', 'education_years', 'political_interest', 
+        'civic_participation_score', 'identifies_with_major_party', 'previous_voter']]
+
+# Add a constant to the model
+X = sm.add_constant(X)
+
+# Fit the regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'attended_town_hall' which represents the estimated causal effect
+estimated_effect = model.params['attended_town_hall']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_town_hall"", ""outcome"": ""political_knowledge_score"", ""controls"": [""education_years"", ""political_interest"", ""civic_participation_score"", ""identifies_with_major_party"", ""previous_voter""], ""instrument"": ""voter_mobilization_mailer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.753692926206183,True,True,5.753692926206183,87,"{""method"": ""iv"", ""treatment"": ""attended_town_hall"", ""outcome"": ""political_knowledge_score"", ""controls"": [""education_years"", ""political_interest"", ""civic_participation_score"", ""identifies_with_major_party"", ""previous_voter""], ""instrument"": ""voter_mobilization_mailer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",5.753692926206183,False,5.753692926206183,87,True,True,True,True,True
+96,iv,housing_stability_score,5.612,5.6289951713500095,146,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the outcome and treatment variables
+outcome = 'housing_stability_score'
+treatment = 'attended_counseling'
+
+# Create a formula for the regression model
+formula = f'{outcome} ~ {treatment}'
+
+# Fit a linear regression model to estimate the causal effect
+model = sm.OLS.from_formula(formula, data=df)
+results = model.fit()
+
+# Extract the estimated effect (coefficient of the treatment variable)
+estimated_effect = results.params[treatment]
+
+# Print only the estimated effect as a single number
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_counseling"", ""outcome"": ""housing_stability_score"", ""controls"": [""years_in_public_housing"", ""household_size"", ""prior_eviction"", ""single_parent"", ""recent_job_loss""], ""instrument"": ""counseling_offer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.651847289220466,True,True,4.651847289220466,82,"{""method"": ""iv"", ""treatment"": ""attended_counseling"", ""outcome"": ""housing_stability_score"", ""controls"": [""years_in_public_housing"", ""household_size"", ""prior_eviction"", ""single_parent"", ""recent_job_loss""], ""instrument"": ""counseling_offer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.651847289220466,False,4.651847289220466,82,True,False,False,False,False
+97,iv,psychological_wellbeing_score,4.52,0.24733738501951535,178,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (psychological wellbeing score)
+y = df['psychological_wellbeing_score']
+
+# Define the independent variables (predictors)
+X = df[['invited_to_support_group', 'sessions_attended_last_year', 
+        'recent_life_event_score', 'has_history_of_anxiety', 
+        'is_employed_full_time', 'attended_support_group']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'invited_to_support_group' which represents the estimated causal effect
+estimated_effect = model.params['invited_to_support_group']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_support_group"", ""outcome"": ""psychological_wellbeing_score"", ""controls"": [""cognitive_test_score"", ""sessions_attended_last_year"", ""recent_life_event_score"", ""has_history_of_anxiety"", ""is_employed_full_time""], ""instrument"": ""invited_to_support_group"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.7505758333632055,True,True,4.7505758333632055,91,"{""method"": ""iv"", ""treatment"": ""attended_support_group"", ""outcome"": ""psychological_wellbeing_score"", ""controls"": [""cognitive_test_score"", ""sessions_attended_last_year"", ""recent_life_event_score"", ""has_history_of_anxiety"", ""is_employed_full_time""], ""instrument"": ""invited_to_support_group"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",4.7505758333632055,False,4.7505758333632055,91,False,False,False,False,False
+98,iv,post_intervention_monthly_income,7.574,7.589004831040599,408,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Define the model using a regression approach
+# We are interested in the causal effect of attending the financial literacy seminar on post-intervention income
+# We use a linear regression model with post_intervention_monthly_income as the dependent variable
+# Independent variables include attended_financial_literacy and relevant covariates
+
+# Fit the regression model
+X = df[['attended_financial_literacy', 
+        'years_of_education', 
+        'household_size', 
+        'pre_intervention_income_change', 
+        'owns_home', 
+        'has_stable_job']]
+X = sm.add_constant(X)
+y = df['post_intervention_monthly_income']
+
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of attending the seminar
+estimated_effect = model.params['attended_financial_literacy']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_financial_literacy"", ""outcome"": ""post_intervention_monthly_income"", ""controls"": [""years_of_education"", ""household_size"", ""pre_intervention_income_change"", ""owns_home"", ""has_stable_job""], ""instrument"": ""received_financial_literacy_invite"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.826593054438192,True,True,7.826593054438192,91,"{""method"": ""iv"", ""treatment"": ""attended_financial_literacy"", ""outcome"": ""post_intervention_monthly_income"", ""controls"": [""years_of_education"", ""household_size"", ""pre_intervention_income_change"", ""owns_home"", ""has_stable_job""], ""instrument"": ""received_financial_literacy_invite"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.826593054438192,False,7.826593054438192,91,True,True,True,True,True
+100,iv,followup_systolic_bp,9.98,9.94217409849518,370,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Estimate the causal effect of attending the healthy living program on follow-up systolic blood pressure
+# Using a regression model that includes the attendance variable as the treatment
+# We will use a linear regression model with interaction terms to account for potential confounding
+
+# Define the formula for the regression model
+formula = 'followup_systolic_bp ~ invited_to_health_program + attended_health_program + age_years + bmi + smoking_history + has_hypertension + has_diabetes'
+
+# Fit the model
+model = ols(formula, data=df).fit()
+
+# Extract the coefficient for attended_health_program, which represents the estimated causal effect
+estimated_effect = model.params['attended_health_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_health_program"", ""outcome"": ""followup_systolic_bp"", ""controls"": [""age_years"", ""bmi"", ""smoking_history"", ""has_hypertension"", ""has_diabetes""], ""instrument"": ""invited_to_health_program"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.486999323624946,True,True,9.486999323624946,83,"{""method"": ""iv"", ""treatment"": ""attended_health_program"", ""outcome"": ""followup_systolic_bp"", ""controls"": [""age_years"", ""bmi"", ""smoking_history"", ""has_hypertension"", ""has_diabetes""], ""instrument"": ""invited_to_health_program"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.486999323624946,False,9.486999323624946,83,True,True,True,True,True
+101,iv,life_satisfaction_score,1.948,0.24849966605569895,134,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the variables
+X = df[['invited_to_mindfulness', 'wellbeing_index', 'prior_therapy', 'full_time_employed']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['life_satisfaction_score']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'invited_to_mindfulness'
+estimated_effect = model.params['invited_to_mindfulness']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_mindfulness"", ""outcome"": ""life_satisfaction_score"", ""controls"": [""cognitive_test_score"", ""wellbeing_index"", ""prior_therapy"", ""full_time_employed""], ""instrument"": ""invited_to_mindfulness"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.67667050750148,True,True,1.67667050750148,80,"{""method"": ""iv"", ""treatment"": ""attended_mindfulness"", ""outcome"": ""life_satisfaction_score"", ""controls"": [""cognitive_test_score"", ""wellbeing_index"", ""prior_therapy"", ""full_time_employed""], ""instrument"": ""invited_to_mindfulness"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",1.67667050750148,False,1.67667050750148,80,False,False,False,False,False
+102,iv,sentence_length_months,6.961,7.065330325904066,145,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the independent and dependent variables
+X = df[['legal_aid_uptake', 'prior_offenses', 'age_at_charge', 'income_bracket', 'has_dependents', 'employed_status']]
+y = df['sentence_length_months']
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for legal_aid_uptake
+estimated_effect = model.params['legal_aid_uptake']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""legal_aid_uptake"", ""outcome"": ""sentence_length_months"", ""controls"": [""prior_offenses"", ""age_at_charge"", ""income_bracket"", ""has_dependents"", ""employed_status""], ""instrument"": ""legal_aid_offer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.819302463189075,True,True,6.819302463189075,81,"{""method"": ""iv"", ""treatment"": ""legal_aid_uptake"", ""outcome"": ""sentence_length_months"", ""controls"": [""prior_offenses"", ""age_at_charge"", ""income_bracket"", ""has_dependents"", ""employed_status""], ""instrument"": ""legal_aid_offer"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.819302463189075,False,6.819302463189075,81,True,True,True,True,True
+103,iv,political_knowledge_score,5.893,,512,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['campaign_invitation']
+outcome = df['political_knowledge_score']
+
+# Define the covariates
+covariates = df[['education_years', 'political_interest', 'civic_participation_score', 
+                 'registered_voter', 'prior_voting_history']]
+
+# Add a constant for the intercept
+covariates = sm.add_constant(covariates)
+
+# Fit a linear regression model to estimate the causal effect
+model = sm.OLS(outcome, covariates).fit()
+
+# Extract the estimated effect of the treatment (campaign_invitation)
+estimated_effect = model.params['campaign_invitation']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""campaign_participation"", ""outcome"": ""political_knowledge_score"", ""controls"": [""education_years"", ""political_interest"", ""civic_participation_score"", ""registered_voter"", ""prior_voting_history""], ""instrument"": ""campaign_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.271809928052775,True,True,6.271809928052775,80,"{""method"": ""iv"", ""treatment"": ""campaign_participation"", ""outcome"": ""political_knowledge_score"", ""controls"": [""education_years"", ""political_interest"", ""civic_participation_score"", ""registered_voter"", ""prior_voting_history""], ""instrument"": ""campaign_invitation"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",6.271809928052775,False,6.271809928052775,80,False,False,False,False,False
+105,iv,end_of_year_math_score,2.131,0.21302656992957414,103,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['summer_program_invited']
+outcome = df['end_of_year_math_score']
+
+# Fit a linear regression model to estimate the causal effect
+model = sm.OLS(outcome, sm.add_constant(treatment)).fit()
+
+# Print the estimated effect (coefficient of the treatment variable)
+print(model.params[1])
+```","{""method"": ""iv"", ""treatment"": ""summer_program_attended"", ""outcome"": ""end_of_year_math_score"", ""controls"": [""parent_education_years"", ""baseline_math_gpa"", ""absences_last_term"", ""free_lunch_eligible"", ""english_language_learner""], ""instrument"": ""summer_program_invited"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.371597760059677,True,True,2.371597760059677,89,"{""method"": ""iv"", ""treatment"": ""summer_program_attended"", ""outcome"": ""end_of_year_math_score"", ""controls"": [""parent_education_years"", ""baseline_math_gpa"", ""absences_last_term"", ""free_lunch_eligible"", ""english_language_learner""], ""instrument"": ""summer_program_invited"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",2.371597760059677,False,2.371597760059677,89,False,False,False,False,False
+106,iv,annual_household_consumption,7.912,7.916499189561904,130,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Fit a linear regression model to estimate the causal effect of using the consumption subsidy
+# on annual household consumption, controlling for relevant covariates
+
+X = df[['years_employed', 'household_size', 'log_household_income', 'owns_home', 'has_college_degree', 'used_consumption_subsidy']]
+X = sm.add_constant(X)
+y = df['annual_household_consumption']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['used_consumption_subsidy']
+
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""used_consumption_subsidy"", ""outcome"": ""annual_household_consumption"", ""controls"": [""years_employed"", ""household_size"", ""log_household_income"", ""owns_home"", ""has_college_degree""], ""instrument"": ""offered_consumption_subsidy"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.508160343382414,True,True,7.508160343382414,88,"{""method"": ""iv"", ""treatment"": ""used_consumption_subsidy"", ""outcome"": ""annual_household_consumption"", ""controls"": [""years_employed"", ""household_size"", ""log_household_income"", ""owns_home"", ""has_college_degree""], ""instrument"": ""offered_consumption_subsidy"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.508160343382414,False,7.508160343382414,88,True,False,False,False,False
+107,iv,annual_household_savings,2.031,49.66648661016674,326,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['bank_account_offer']
+outcome = df['annual_household_savings']
+
+# Include covariates to control for confounding
+covariates = df[['years_of_schooling', 'household_size', 'distance_to_bank_km', 'owns_smartphone', 'is_self_employed']]
+
+# Add a constant for the intercept
+X = sm.add_constant(covariates)
+
+# Use linear regression instead of logistic regression since the outcome is continuous
+model = sm.OLS(outcome, X)
+result = model.fit()
+effect = result.params['const']  # The estimated effect of the treatment (bank account offer)
+
+print(effect)
+```","{""method"": ""matching"", ""treatment"": ""bank_account_offer"", ""outcome"": ""annual_household_savings"", ""controls"": [""years_of_schooling"", ""household_size"", ""distance_to_bank_km"", ""owns_smartphone"", ""is_self_employed""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",0.2576565190816751,False,False,0.2576565190816751,80,"{""method"": ""matching"", ""treatment"": ""bank_account_offer"", ""outcome"": ""annual_household_savings"", ""controls"": [""years_of_schooling"", ""household_size"", ""distance_to_bank_km"", ""owns_smartphone"", ""is_self_employed""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",0.2576565190816751,False,0.2576565190816751,80,False,False,False,False,False
+108,iv,wellbeing_score,8.501,8.442424257136498,185,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the outcome and treatment variables
+outcome = 'wellbeing_score'
+treatment = 'attended_resilience_program'
+
+# Include all other variables as covariates
+covariates = ['cognitive_score', 'stress_level', 'prior_therapy', 'full_time_employed', 'encouraged_to_participate']
+
+# Create a formula for the regression model
+formula = f'{outcome} ~ {' + '.join(covariates)} + {treatment}'
+
+# Fit the linear regression model
+model = sm.OLS.from_formula(formula, data=df)
+results = model.fit()
+
+# Extract the estimated causal effect (coefficient of the treatment variable)
+estimated_effect = results.params[treatment]
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""attended_resilience_program"", ""outcome"": ""wellbeing_score"", ""controls"": [""cognitive_score"", ""stress_level"", ""prior_therapy"", ""full_time_employed""], ""instrument"": ""encouraged_to_participate"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.957699089991774,True,True,7.957699089991774,79,"{""method"": ""iv"", ""treatment"": ""attended_resilience_program"", ""outcome"": ""wellbeing_score"", ""controls"": [""cognitive_score"", ""stress_level"", ""prior_therapy"", ""full_time_employed""], ""instrument"": ""encouraged_to_participate"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",7.957699089991774,False,7.957699089991774,79,True,False,False,False,False
+110,iv,systolic_blood_pressure,9.204,9.42517709216877,106,"```python
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear regression model to estimate the causal effect of attending health coaching on systolic blood pressure
+model = ols('systolic_blood_pressure ~ attended_health_coaching', data=df).fit()
+
+# Extract the estimated effect (coefficient) of attending health coaching
+estimated_effect = model.params['attended_health_coaching']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""ols"", ""treatment"": ""attended_health_coaching"", ""outcome"": ""systolic_blood_pressure"", ""controls"": [""age_years"", ""bmi"", ""has_diabetes"", ""is_smoker"", ""received_health_coaching_invite""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.188902314257543,False,True,9.188902314257543,79,"{""method"": ""ols"", ""treatment"": ""attended_health_coaching"", ""outcome"": ""systolic_blood_pressure"", ""controls"": [""age_years"", ""bmi"", ""has_diabetes"", ""is_smoker"", ""received_health_coaching_invite""], ""instrument"": null, ""running_var"": null, ""time_var"": null, ""unit_var"": null}",9.188902314257543,False,9.188902314257543,79,True,True,True,True,True
+111,iv,final_exam_score,8.6,0.9787238044793161,170,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (final exam score)
+y = df['final_exam_score']
+
+# Define the independent variables: invitation to the program and covariates
+X = df[['invited_to_college_readiness_program', 'parent_education_years', 'baseline_gpa', 'low_income_status', 'english_language_learner']]
+
+# Add a constant to the model for the intercept
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for the invitation to the program
+estimated_effect = model.params['invited_to_college_readiness_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""iv"", ""treatment"": ""participated_in_college_readiness_program"", ""outcome"": ""final_exam_score"", ""controls"": [""parent_education_years"", ""baseline_gpa"", ""low_income_status"", ""english_language_learner""], ""instrument"": ""invited_to_college_readiness_program"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.784743570317591,True,True,8.784743570317591,86,"{""method"": ""iv"", ""treatment"": ""participated_in_college_readiness_program"", ""outcome"": ""final_exam_score"", ""controls"": [""parent_education_years"", ""baseline_gpa"", ""low_income_status"", ""english_language_learner""], ""instrument"": ""invited_to_college_readiness_program"", ""running_var"": null, ""time_var"": null, ""unit_var"": null}",8.784743570317591,False,8.784743570317591,86,False,True,True,True,True
+113,did,standardized_test_score,8.553,2.2758687287352863,112,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['treatment_status']
+outcome = df['standardized_test_score']
+
+# Create a model matrix with treatment and intercept
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment_status)
+estimated_effect = model.params['treatment_status']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""treatment_status"", ""outcome"": ""standardized_test_score"", ""controls"": [""student_age"", ""teacher_experience_years"", ""school_type"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention_status"", ""unit_var"": ""unit_id""}",5751570865094.0625,True,True,5751570865094.0625,73,"{""method"": ""did"", ""treatment"": ""treatment_status"", ""outcome"": ""standardized_test_score"", ""controls"": [""student_age"", ""teacher_experience_years"", ""school_type"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention_status"", ""unit_var"": ""unit_id""}",8.60539460623516,True,8.60539460623516,73,False,False,False,True,True
+116,did,voter_turnout,6.488,4.691314142268421,124,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['voting_campaign_participation']
+outcome = df['voter_turnout']
+
+# Add a constant to the treatment variable for the intercept
+X = sm.add_constant(treatment)
+
+# Fit a linear regression model
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params['voting_campaign_participation']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""voting_campaign_participation"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income"", ""gender"", ""previous_voter_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_campaign_period"", ""unit_var"": ""voter_id""}",-11803359758935.844,True,True,-11803359758935.844,74,"{""method"": ""did"", ""treatment"": ""voting_campaign_participation"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income"", ""gender"", ""previous_voter_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_campaign_period"", ""unit_var"": ""voter_id""}",6.5025298462319014,True,6.5025298462319014,74,False,False,False,True,True
+117,did,covid_infection,5.521,0.2959733455892693,203,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LogisticRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the outcome and treatment variables
+outcome = 'covid_infection'
+treatment = 'vaccine_received'
+
+# Create a binary outcome variable (0 = no infection, 1 = infection)
+df['covid_infection_binary'] = (df[outcome] > 0).astype(int)
+
+# Define the model matrix with treatment and covariates
+X = df[[treatment, 'age', 'prior_covid_exposure', 'pre_existing_conditions', 'healthcare_worker_status']]
+X = sm.add_constant(X)
+
+# Fit a logistic regression model
+model = sm.Logit(df['covid_infection_binary'], X)
+result = model.fit()
+
+# Extract the coefficient for the treatment variable (vaccine_received)
+estimated_effect = result.params[treatment]
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""vaccine_received"", ""outcome"": ""covid_infection"", ""controls"": [""age"", ""prior_covid_exposure"", ""pre_existing_conditions"", ""healthcare_worker_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_vaccination"", ""unit_var"": null}",5.506648465708209,True,True,5.506648465708209,76,"{""method"": ""did"", ""treatment"": ""vaccine_received"", ""outcome"": ""covid_infection"", ""controls"": [""age"", ""prior_covid_exposure"", ""pre_existing_conditions"", ""healthcare_worker_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_vaccination"", ""unit_var"": null}",5.506648465708209,False,5.506648465708209,76,False,True,True,True,True
+118,did,reoffending_rate,6.921,2.6306949162727973,110,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['rehabilitation_program']
+outcome = df['reoffending_rate']
+
+# Create a model matrix for the treatment effect
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""rehabilitation_program"", ""outcome"": ""reoffending_rate"", ""controls"": [""defendant_age"", ""previous_convictions"", ""legal_representation"", ""financial_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""defendant_id""}",11373882372543.594,True,True,11373882372543.594,76,"{""method"": ""did"", ""treatment"": ""rehabilitation_program"", ""outcome"": ""reoffending_rate"", ""controls"": [""defendant_age"", ""previous_convictions"", ""legal_representation"", ""financial_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""defendant_id""}",6.787136264970049,True,6.787136264970049,76,False,False,False,True,True
+119,did,anxiety_level,2.686,0.08071776132085573,105,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['mindfulness_program_participation']
+outcome = df['anxiety_level']
+
+# Add a constant to the treatment variable for the regression
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""mindfulness_program_participation"", ""outcome"": ""anxiety_level"", ""controls"": [""age"", ""stress_level"", ""gender"", ""previous_therapy_experience""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_treatment"", ""unit_var"": ""unit_id""}",17.231502121231948,True,True,17.231502121231948,73,"{""method"": ""did"", ""treatment"": ""mindfulness_program_participation"", ""outcome"": ""anxiety_level"", ""controls"": [""age"", ""stress_level"", ""gender"", ""previous_therapy_experience""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_treatment"", ""unit_var"": ""unit_id""}",2.5550121622082953,True,2.5550121622082953,73,False,False,False,True,True
+120,did,social_media_usage,3.889,1.9029193615855315,160,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear regression model to estimate the causal effect
+# of the internet access program on social media usage
+# Controlling for relevant covariates: individual_income, individual_education, rural_residence, previous_internet_access, and post_intervention
+
+model = ols('social_media_usage ~ internet_access_program + individual_income + individual_education + rural_residence + previous_internet_access + post_intervention', data=df).fit()
+
+# Extract the estimated effect of the internet access program
+estimated_effect = model.params['internet_access_program']
+
+# Print only the estimated effect as a single number
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""internet_access_program"", ""outcome"": ""social_media_usage"", ""controls"": [""individual_income"", ""individual_education"", ""rural_residence"", ""previous_internet_access""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""unit_id""}",25483672441081.125,True,True,25483672441081.125,76,"{""method"": ""did"", ""treatment"": ""internet_access_program"", ""outcome"": ""social_media_usage"", ""controls"": [""individual_income"", ""individual_education"", ""rural_residence"", ""previous_internet_access""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""unit_id""}",4.009259159065788,True,4.009259159065788,76,False,False,False,True,True
+121,did,voter_turnout,9.005,9.017640557465016,209,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Load the data (already loaded as df)
+# Assuming df is already defined as per the problem statement
+
+# Define the outcome variable and treatment variable
+y = df['voter_turnout']
+treatment = df['policy_implementation']
+post_policy = df['post_policy_period']
+
+# Create a DataFrame for the regression
+X = pd.DataFrame({
+    'post_policy_period': post_policy,
+    'treatment': treatment
+})
+
+# Add interaction term between treatment and post_policy_period
+X['treatment_post_policy'] = X['treatment'] * X['post_policy_period']
+
+# Add a constant for the intercept
+X = sm.add_constant(X)
+
+# Fit the regression model
+model = sm.OLS(y, X).fit()
+
+# The causal effect is the coefficient of the interaction term
+estimated_effect = model.params['treatment_post_policy']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""policy_implementation"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income_level"", ""gender"", ""education_level""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy_period"", ""unit_var"": null}",9.017640557464965,True,True,9.017640557464965,68,"{""method"": ""did"", ""treatment"": ""policy_implementation"", ""outcome"": ""voter_turnout"", ""controls"": [""age"", ""income_level"", ""gender"", ""education_level""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy_period"", ""unit_var"": null}",9.017640557464965,False,9.017640557464965,68,True,True,True,True,True
+122,did,student_performance,5.09,47.414737664525475,107,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['tutoring_program']
+outcome = df['student_performance']
+
+# Add a constant to the treatment variable for the regression
+X = sm.add_constant(treatment)
+model = sm.OLS(outcome, X).fit()
+estimated_effect = model.params['const'] - model.params['tutoring_program']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""tutoring_program"", ""outcome"": ""student_performance"", ""controls"": [""average_income"", ""school_rating"", ""private_school"", ""online_tutoring""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""student_id""}",5016657498846.75,True,True,5016657498846.75,73,"{""method"": ""did"", ""treatment"": ""tutoring_program"", ""outcome"": ""student_performance"", ""controls"": [""average_income"", ""school_rating"", ""private_school"", ""online_tutoring""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention"", ""unit_var"": ""student_id""}",5.167666335358257,True,5.167666335358257,73,False,False,False,True,True
+124,did,anxiety_score,5.206,1.6040486711498723,153,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Fit a linear regression model to estimate the causal effect of therapy_enrolled on anxiety_score
+# Adjusting for pre-therapy anxiety_score, prior_therapy_sessions, stress_level, gender, and marital_status
+model = ols('anxiety_score ~ therapy_enrolled + prior_therapy_sessions + stress_level + gender + marital_status + C(post_therapy)', data=df).fit()
+
+# Extract the estimated effect of therapy_enrolled
+estimated_effect = model.params['therapy_enrolled']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""therapy_enrolled"", ""outcome"": ""anxiety_score"", ""controls"": [""prior_therapy_sessions"", ""stress_level"", ""gender"", ""marital_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_therapy"", ""unit_var"": ""participant_id""}",-11536990257146.688,True,True,-11536990257146.688,73,"{""method"": ""did"", ""treatment"": ""therapy_enrolled"", ""outcome"": ""anxiety_score"", ""controls"": [""prior_therapy_sessions"", ""stress_level"", ""gender"", ""marital_status""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_therapy"", ""unit_var"": ""participant_id""}",5.35127060674072,True,5.35127060674072,73,False,False,False,True,True
+125,did,affordable_housing_availability,5.233,2.3933716324939818,146,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable
+y = df['affordable_housing_availability']
+
+# Define the independent variables
+X = df[['post_policy_period', 'received_subsidy', 'years_of_experience', 'income_level', 'residential_status', 'gender']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'received_subsidy'
+estimated_effect = model.params['received_subsidy']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""received_subsidy"", ""outcome"": ""affordable_housing_availability"", ""controls"": [""years_of_experience"", ""income_level"", ""residential_status"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy_period"", ""unit_var"": ""household_id""}",-14592944262944.125,True,True,-14592944262944.125,77,"{""method"": ""did"", ""treatment"": ""received_subsidy"", ""outcome"": ""affordable_housing_availability"", ""controls"": [""years_of_experience"", ""income_level"", ""residential_status"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy_period"", ""unit_var"": ""household_id""}",5.309049068804105,True,5.309049068804105,77,False,False,False,True,True
+126,did,monthly_income,8.504,5.396304031865257,140,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the model: monthly_income ~ minimum_wage_policy + post_policy + education_years + work_experience_years + urban_residence + part_time_job
+model = ols('monthly_income ~ minimum_wage_policy + post_policy + education_years + work_experience_years + urban_residence + part_time_job', data=df).fit()
+
+# Get the estimated effect of the minimum wage policy on monthly income
+estimated_effect = model.params['minimum_wage_policy']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""minimum_wage_policy"", ""outcome"": ""monthly_income"", ""controls"": [""education_years"", ""work_experience_years"", ""urban_residence"", ""part_time_job""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy"", ""unit_var"": ""individual_id""}",10433088809001.156,True,True,10433088809001.156,73,"{""method"": ""did"", ""treatment"": ""minimum_wage_policy"", ""outcome"": ""monthly_income"", ""controls"": [""education_years"", ""work_experience_years"", ""urban_residence"", ""part_time_job""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_policy"", ""unit_var"": ""individual_id""}",8.623545494975923,True,8.623545494975923,73,False,False,False,True,True
+127,did,anxiety_level_post,9.276,4.438432271907645,144,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Estimate the causal effect of receiving the MBSR training on anxiety levels
+# using a linear regression model with anxiety_level_pre as a covariate
+
+# Fit a linear model: anxiety_level_post ~ received_mindfulness_training + anxiety_level_pre
+model = ols('anxiety_level_post ~ received_mindfulness_training + anxiety_level_pre', data=df).fit()
+
+# Extract the coefficient for 'received_mindfulness_training' which represents the estimated causal effect
+estimated_effect = model.params['received_mindfulness_training']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""received_mindfulness_training"", ""outcome"": ""anxiety_level_post"", ""controls"": [""stress_level"", ""gender"", ""received_previous_therapy""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_measurement"", ""unit_var"": ""participant_id""}",-27580626338645.5,True,True,-27580626338645.5,70,"{""method"": ""did"", ""treatment"": ""received_mindfulness_training"", ""outcome"": ""anxiety_level_post"", ""controls"": [""stress_level"", ""gender"", ""received_previous_therapy""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_measurement"", ""unit_var"": ""participant_id""}",9.333289722277847,True,9.333289722277847,70,False,False,False,True,True
+129,did,student_performance,1.929,-0.41262995344889253,158,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the treatment and outcome variables
+treatment = df['online_resources_usage']
+outcome = df['student_performance']
+
+# Include post_intervention_period as a control variable
+control = df['post_intervention_period']
+
+# Create a model matrix with treatment and control variables
+X = sm.add_constant(pd.get_dummies(treatment, drop_first=True))
+X = sm.add_constant(pd.get_dummies(control, drop_first=True))
+
+# Fit a linear regression model
+model = sm.OLS(outcome, X).fit()
+
+# Extract the estimated causal effect (coefficient of treatment)
+estimated_effect = model.params[1]
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""online_resources_usage"", ""outcome"": ""student_performance"", ""controls"": [""teacher_experience"", ""student_income_quartile"", ""rural_school"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention_period"", ""unit_var"": ""student_id""}",-1120641002307.9062,True,True,-1120641002307.9062,74,"{""method"": ""did"", ""treatment"": ""online_resources_usage"", ""outcome"": ""student_performance"", ""controls"": [""teacher_experience"", ""student_income_quartile"", ""rural_school"", ""gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""post_intervention_period"", ""unit_var"": ""student_id""}",1.7887694285109075,True,1.7887694285109075,74,False,False,False,False,False
+130,did,test_scores,1.676,1.7439921356119097,151,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Estimate the causal effect of receiving a scholarship on test scores
+# Using a regression model that controls for confounding variables
+
+# Define the dependent variable and independent variables
+X = df[['scholarship_received', 'previous_test_scores', 'family_income', 'private_school', 'urban_school']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['test_scores']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for 'scholarship_received'
+estimated_effect = model.params['scholarship_received']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""scholarship_received"", ""outcome"": ""test_scores"", ""controls"": [""family_income"", ""previous_test_scores"", ""private_school"", ""urban_school""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year_of_study"", ""unit_var"": ""student_id""}",1.6946584598303154,True,True,1.6946584598303154,72,"{""method"": ""did"", ""treatment"": ""scholarship_received"", ""outcome"": ""test_scores"", ""controls"": [""family_income"", ""previous_test_scores"", ""private_school"", ""urban_school""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year_of_study"", ""unit_var"": ""student_id""}",1.6946584598303154,False,1.6946584598303154,72,True,True,True,True,True
+131,did,economic_growth_rate,5.574,4.717039474836311,118,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Fit a linear regression model to estimate the causal effect of policy_implementation
+# on economic_growth_rate, controlling for other variables
+
+X = df[['policy_implementation', 'gdp_per_capita', 'unemployment_rate', 'government_type', 'leader_gender']]
+X = sm.add_constant(X)
+y = df['economic_growth_rate']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['policy_implementation']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""policy_implementation"", ""outcome"": ""economic_growth_rate"", ""controls"": [""gdp_per_capita"", ""unemployment_rate"", ""government_type"", ""leader_gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""country_id""}",5.604155146506301,True,True,5.604155146506301,73,"{""method"": ""did"", ""treatment"": ""policy_implementation"", ""outcome"": ""economic_growth_rate"", ""controls"": [""gdp_per_capita"", ""unemployment_rate"", ""government_type"", ""leader_gender""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""country_id""}",5.604155146506301,False,5.604155146506301,73,False,True,True,True,True
+132,did,patient_recovery_rate,6.389,6.020297199593302,124,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Fit a linear regression model to estimate the causal effect of telehealth_services on patient_recovery_rate
+model = ols('patient_recovery_rate ~ telehealth_services + patient_age + hospital_capacity + rural_location + private_insurance', data=df).fit()
+
+# Extract the coefficient for telehealth_services
+estimated_effect = model.params['telehealth_services']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""telehealth_services"", ""outcome"": ""patient_recovery_rate"", ""controls"": [""patient_age"", ""hospital_capacity"", ""rural_location"", ""private_insurance""], ""instrument"": null, ""running_var"": ""measurement_year"", ""time_var"": ""measurement_year"", ""unit_var"": ""hospital_id""}",6.566474755241416,True,True,6.566474755241416,74,"{""method"": ""did"", ""treatment"": ""telehealth_services"", ""outcome"": ""patient_recovery_rate"", ""controls"": [""patient_age"", ""hospital_capacity"", ""rural_location"", ""private_insurance""], ""instrument"": null, ""running_var"": ""measurement_year"", ""time_var"": ""measurement_year"", ""unit_var"": ""hospital_id""}",6.566474755241416,False,6.566474755241416,74,False,True,True,True,True
+134,did,conviction_rate,5.449,5.842089027340377,466,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Convert 'legal_aid_program' to a binary variable (0 or 1)
+df['legal_aid_program'] = df['legal_aid_program'].astype(int)
+
+# Use a fixed effects model to estimate the causal effect of legal_aid_program on conviction_rate
+# We'll include year and court_id as fixed effects
+
+# Create dummy variables for court_id
+df = pd.get_dummies(df, columns=['court_id'], drop_first=True)
+
+# Define the dependent and independent variables
+X = df[['legal_aid_program'] + [col for col in df.columns if col.startswith('court_id_')]]
+X = sm.add_constant(X)
+y = df['conviction_rate']
+
+# Fit the model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated effect of legal_aid_program
+estimated_effect = model.params['legal_aid_program']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""legal_aid_program"", ""outcome"": ""conviction_rate"", ""controls"": [""crime_rate"", ""average_income"", ""urban_location"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""court_id""}",5.783721562127258,True,True,5.783721562127258,73,"{""method"": ""did"", ""treatment"": ""legal_aid_program"", ""outcome"": ""conviction_rate"", ""controls"": [""crime_rate"", ""average_income"", ""urban_location"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""court_id""}",5.783721562127258,False,5.783721562127258,73,False,False,False,False,False
+136,did,lung_cancer_rate,5.182,5.116827062287252,203,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear mixed-effects model to estimate the causal effect of smoking bans on lung cancer rates
+# Using the 'lung_cancer_rate' as the dependent variable and 'smoking_ban' as the main independent variable
+# Include fixed effects for year and state, and control for other covariates
+
+# Convert 'state' to a categorical variable
+df['state'] = df['state'].astype('category')
+
+# Fit the model
+model = ols('lung_cancer_rate ~ smoking_ban + year + gdp_per_capita + population_density + urban_area + healthcare_spending + C(state)', data=df).fit()
+
+# Extract the coefficient for 'smoking_ban' which represents the estimated causal effect
+estimated_effect = model.params['smoking_ban']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""smoking_ban"", ""outcome"": ""lung_cancer_rate"", ""controls"": [""gdp_per_capita"", ""population_density"", ""urban_area"", ""healthcare_spending""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""state""}",5.175358922782497,True,True,5.175358922782497,75,"{""method"": ""did"", ""treatment"": ""smoking_ban"", ""outcome"": ""lung_cancer_rate"", ""controls"": [""gdp_per_capita"", ""population_density"", ""urban_area"", ""healthcare_spending""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""state""}",5.175358922782497,False,5.175358922782497,75,True,True,True,True,True
+137,did,hourly_wage,5.815,5.245346323438985,171,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable (hourly_wage)
+y = df['hourly_wage']
+
+# Define the independent variables (job_training_program, education_years, work_experience_years, union_membership, gender)
+X = df[['job_training_program', 'education_years', 'work_experience_years', 'union_membership', 'gender']]
+
+# Add a constant to the model (intercept)
+X = sm.add_constant(X)
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the estimated causal effect of job training program on hourly wage
+estimated_effect = model.params['job_training_program']
+
+# Print the estimated effect
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""job_training_program"", ""outcome"": ""hourly_wage"", ""controls"": [""education_years"", ""work_experience_years"", ""union_membership"", ""gender""], ""instrument"": null, ""running_var"": ""survey_year"", ""time_var"": ""survey_year"", ""unit_var"": ""worker_id""}",5.7713806703028725,True,True,5.7713806703028725,73,"{""method"": ""did"", ""treatment"": ""job_training_program"", ""outcome"": ""hourly_wage"", ""controls"": [""education_years"", ""work_experience_years"", ""union_membership"", ""gender""], ""instrument"": null, ""running_var"": ""survey_year"", ""time_var"": ""survey_year"", ""unit_var"": ""worker_id""}",5.7713806703028725,False,5.7713806703028725,73,False,True,True,True,True
+138,did,conviction_rate,5.085,5.003947033634303,134,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear regression model to estimate the causal effect of legal_aid_availability on conviction_rate
+# Include relevant control variables: median_income, crime_rate, urban_location, public_defender_availability
+model = ols('conviction_rate ~ legal_aid_availability + median_income + crime_rate + urban_location + public_defender_availability', data=df).fit()
+
+# Print the estimated effect of legal_aid_availability on conviction_rate
+print(model.params['legal_aid_availability'])
+```","{""method"": ""did"", ""treatment"": ""legal_aid_availability"", ""outcome"": ""conviction_rate"", ""controls"": [""median_income"", ""crime_rate"", ""urban_location"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""county_code""}",4.753353636105876,True,True,4.753353636105876,74,"{""method"": ""did"", ""treatment"": ""legal_aid_availability"", ""outcome"": ""conviction_rate"", ""controls"": [""median_income"", ""crime_rate"", ""urban_location"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""county_code""}",4.753353636105876,False,4.753353636105876,74,True,False,False,False,False
+139,did,average_test_score,8.516,8.31934805764814,119,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+# Fit a linear regression model to estimate the causal effect of e-learning implementation
+# on average test scores, controlling for other variables
+
+X = df[['e_learning_implemented', 'average_class_size', 'school_funding', 'urban_location', 'high_school_level']]
+X = sm.add_constant(X)
+y = df['average_test_score']
+
+model = sm.OLS(y, X).fit()
+estimated_effect = model.params['e_learning_implemented']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""e_learning_implemented"", ""outcome"": ""average_test_score"", ""controls"": [""average_class_size"", ""school_funding"", ""urban_location"", ""high_school_level""], ""instrument"": null, ""running_var"": ""academic_year"", ""time_var"": ""academic_year"", ""unit_var"": ""school_id""}",8.395669482206966,True,True,8.395669482206966,76,"{""method"": ""did"", ""treatment"": ""e_learning_implemented"", ""outcome"": ""average_test_score"", ""controls"": [""average_class_size"", ""school_funding"", ""urban_location"", ""high_school_level""], ""instrument"": null, ""running_var"": ""academic_year"", ""time_var"": ""academic_year"", ""unit_var"": ""school_id""}",8.395669482206966,False,8.395669482206966,76,True,True,True,True,True
+140,did,recidivism_rate,5.92,5.269346413865526,246,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from sklearn.linear_model import LinearRegression
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Convert survey_year to a categorical variable for panel data
+df['survey_year'] = df['survey_year'].astype(str)
+
+# Create a lagged version of rehabilitation_program to capture the effect over time
+df['rehabilitation_program_lag'] = df.groupby('state')['rehabilitation_program'].shift(1)
+
+# Drop rows with missing values in the lagged variable
+df.dropna(subset=['rehabilitation_program_lag'], inplace=True)
+
+# Define the dependent variable and independent variables
+X = df[['rehabilitation_program_lag', 'unemployment_rate', 'average_income', 'urban_state', 'private_prison_presence']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['recidivism_rate']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Extract the coefficient for the lagged rehabilitation program
+estimated_effect = model.params['rehabilitation_program_lag']
+
+print(estimated_effect)
+```","{""method"": ""did"", ""treatment"": ""rehabilitation_program"", ""outcome"": ""recidivism_rate"", ""controls"": [""unemployment_rate"", ""average_income"", ""urban_state"", ""private_prison_presence""], ""instrument"": null, ""running_var"": null, ""time_var"": ""survey_year"", ""unit_var"": ""state""}",5.760621949835894,True,True,5.760621949835894,74,"{""method"": ""did"", ""treatment"": ""rehabilitation_program"", ""outcome"": ""recidivism_rate"", ""controls"": [""unemployment_rate"", ""average_income"", ""urban_state"", ""private_prison_presence""], ""instrument"": null, ""running_var"": null, ""time_var"": ""survey_year"", ""unit_var"": ""state""}",5.760621949835894,False,5.760621949835894,74,False,True,True,True,True
+142,did,conviction_rate,3.031,2.4669642762201063,135,"```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Fit a linear regression model to estimate the causal effect of legal_aid_availability on conviction_rate
+# Include control variables: average_income, crime_rate, urban_county, public_defender_availability
+model = ols('conviction_rate ~ legal_aid_availability + average_income + crime_rate + urban_county + public_defender_availability', data=df).fit()
+
+# Print the estimated effect of legal_aid_availability on conviction_rate
+print(model.params['legal_aid_availability'])
+```","{""method"": ""did"", ""treatment"": ""legal_aid_availability"", ""outcome"": ""conviction_rate"", ""controls"": [""average_income"", ""crime_rate"", ""urban_county"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""county_id""}",2.91162345268801,True,True,2.91162345268801,75,"{""method"": ""did"", ""treatment"": ""legal_aid_availability"", ""outcome"": ""conviction_rate"", ""controls"": [""average_income"", ""crime_rate"", ""urban_county"", ""public_defender_availability""], ""instrument"": null, ""running_var"": null, ""time_var"": ""year"", ""unit_var"": ""county_id""}",2.91162345268801,False,2.91162345268801,75,False,True,True,True,True
+143,did,current_income,6.332,6.423654507873778,120,"```python
+import pandas as pd
+import statsmodels.api as sm
+
+# Assuming df is already loaded as a pandas DataFrame
+
+# Define the dependent variable and independent variables
+X = df[['job_training', 'education_years', 'previous_income', 'gender', 'union_membership']]
+X = sm.add_constant(X)  # Add a constant for the intercept
+y = df['current_income']
+
+# Fit the linear regression model
+model = sm.OLS(y, X).fit()
+
+# Print the estimated causal effect of job training on current income
+print(model.params['job_training'])
+```","{""method"": ""did"", ""treatment"": ""job_training"", ""outcome"": ""current_income"", ""controls"": [""education_years"", ""previous_income"", ""gender"", ""union_membership""], ""instrument"": null, ""running_var"": null, ""time_var"": ""observation_year"", ""unit_var"": ""employee_id""}",6.325131148959685,True,True,6.325131148959685,67,"{""method"": ""did"", ""treatment"": ""job_training"", ""outcome"": ""current_income"", ""controls"": [""education_years"", ""previous_income"", ""gender"", ""union_membership""], ""instrument"": null, ""running_var"": null, ""time_var"": ""observation_year"", ""unit_var"": ""employee_id""}",6.325131148959685,False,6.325131148959685,67,True,True,True,True,True
