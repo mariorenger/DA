@@ -64,3 +64,4 @@ Hạn mức tuần (30 giờ mỗi tài khoản, ước lượng từ 05/12 00:0
 Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt và tên mô hình, nén `.gz`, ghi một dòng vào bảng này.
 | 13/12 | nguyenpn | hgcd-r66-pilot | 1.0 | 0.5 (xong 18:18 UTC) | Round 66 pilot (Qwen3-8B, 32 dev, arms pot/pot_demo/spec); chỉ còn token nguyenpn và ngpnguyen; quota tuần mới (reset 12/12) chưa kiểm chứng |
 | results/causci/dev_q3-8b | items.csv.gz (đặc tả JSON do Qwen3-8B sinh, 32 mục dev), stats.json, run.log | phân tích CPU bộ kiểm đặc tả, chọn phương pháp; chưa có mã PoT thô |
+| 13/12 | m81extend | hgcd-causal-a (R68_report) | 0.6 | | Qwen3-8B, 111 mục báo cáo CauSciBench tổng hợp, arm pot và spec, bộ kiểm thiết kế spec_v tính trên CPU; slug cố định theo SLOT=a; tải output trước khi đẩy version mới |
