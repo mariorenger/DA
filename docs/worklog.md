@@ -151,3 +151,4 @@
 | 12/12 23:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
 | 13/12 00:00 | Kiểm tra định kỳ: không có kernel chạy, chưa có token Kaggle đầy đủ trong ngữ cảnh (cần người dùng gửi lại); không có việc CPU mới. |
 | 13/12 17:48 | Nhận token nguyenpn và ngpnguyen; không kernel nào đang chạy; đã đẩy hgcd-r66-pilot (nguyenpn), RUNNING. |
+| 13/12 | Dọn Kaggle: xóa toàn bộ kernel hgcd-* cũ trên nguyenpn (còn hgcd-r66-pilot đang chạy) và ngpnguyen (còn 0); kết quả đã nằm trong results/. Nhận thêm token m81extend và mario123475 (chưa dọn, 57 và 45 kernel hgcd-*, chờ người dùng đồng ý). Dự kiến: lần đẩy sau dùng một slug cố định để chỉ có các version của một notebook. |
