@@ -173,3 +173,4 @@
 - 2026-12-12 05:30 giờ VN (22:30 UTC): R69_s3 xong và tải về. Còn s0 (bản sao ngpnguyen b RUNNING từ 20:00) và s1 (bản sao nguyenpn b RUNNING từ 21:54); bản gốc s0 và s1 trên mario123475 vẫn QUEUED hơn 2,5 giờ.
 - 2026-12-12 05:50 giờ VN (22:50 UTC): kiểm tra định kỳ. Token đủ. Các bản gốc R69_s0 và s1 trên mario123475 vừa chuyển sang RUNNING sau hơn 3 giờ xếp hàng, nên s0 và s1 đang chạy hai bản mỗi shard. Dùng bản nào xong trước, sao chép ra thư mục riêng trước khi bản kia ghi đè results/kaggle_out_R69_s0 và s1.
 - 2026-12-12 05:57 giờ VN (22:56 UTC): R69_s0 xong (bản sao ngpnguyen), đã sao items.csv của s0, s2, s3 vào results/cladder4/confirm_q3-8b/. Còn s1 (nguyenpn b RUNNING từ 21:54 và mario123475 b RUNNING từ 22:46).
+- 2026-12-13 06:50 giờ VN (23:50 UTC): kiểm tra định kỳ. Token đủ. R69_s1 vẫn RUNNING ở nguyenpn b (từ 21:54, hơn 1 giờ 55) và mario123475 b (từ 22:46); các shard 0, 2, 3 đã lưu. Không push thêm.
