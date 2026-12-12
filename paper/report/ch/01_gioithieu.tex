@@ -22,7 +22,7 @@ Báo cáo không tuyên bố tính mới về thuật toán. Việc để mô h�
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=0.45cm and 0.5cm]
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=0.45cm and 0.5cm]
 \node[box, text width=3.0cm, fill=soft] (a) {\textbf{Giai đoạn một}\\ chuỗi suy luận có phải chất trung gian nhân quả?\\ mô hình $\le$ 14B};
 \node[box, text width=3.0cm, right=of a, fill=sky] (b) {\textbf{Chẩn đoán}\\ mô hình nhỏ đọc chuỗi, không suy luận qua chuỗi};
 \node[box, text width=3.0cm, right=of b, fill=sand] (c) {\textbf{Chuyển hướng}\\ đưa suy luận nhân quả ra ngoài mô hình};
@@ -30,7 +30,7 @@ Báo cáo không tuyên bố tính mới về thuật toán. Việc để mô h�
 \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
 \node[font=\scriptsize, text=mid, below=0.15cm of a, text width=3cm, align=center] {đo bằng can thiệp có đáp án biết trước};
 \node[font=\scriptsize, text=mid, below=0.15cm of d, text width=3cm, align=center] {CLadder, dữ liệu bảng thật};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Mạch nghiên cứu. Chẩn đoán ở giai đoạn một giải thích vì sao việc cải thiện chuỗi suy luận bên trong mô hình nhỏ không đủ, và dẫn tới thiết kế ở giai đoạn hai.}
 \label{fig:mach}
 \end{figure}

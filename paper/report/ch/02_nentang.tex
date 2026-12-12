@@ -5,25 +5,25 @@ Phần này định nghĩa các đối tượng mà engine và các thí nghiệ
 \subsection{Mô hình nhân quả cấu trúc và toán tử can thiệp}
 
 \begin{dinhnghia}[Mô hình nhân quả cấu trúc]
-Một mô hình nhân quả cấu trúc là bộ $\mathcal{M}=\langle \bm U,\bm V,\bm F,\Pr(\bm U)\rangle$ trong đó $\bm U$ là tập biến ngoại sinh, $\bm V=\{V_1,\dots,V_n\}$ là tập biến nội sinh, và $\bm F=\{f_i\}$ gán cho mỗi $V_i$ một hàm $v_i=f_i(\mathrm{pa}_i,u_i)$ của các biến cha $\mathrm{pa}_i\subseteq \bm V\setminus\{V_i\}$ và biến ngoại sinh $u_i$. Đồ thị nhân quả $G$ có cạnh $V_j\to V_i$ khi $V_j\in\mathrm{pa}_i$. Khi các $U_i$ độc lập, mô hình là Markov và phân phối chung phân rã theo $G$.
+Một mô hình nhân quả cấu trúc là bộ $\mathcal{M}=\langle \bm U,\bm V,\bm F,\Prob(\bm U)\rangle$ trong đó $\bm U$ là tập biến ngoại sinh, $\bm V=\{V_1,\dots,V_n\}$ là tập biến nội sinh, và $\bm F=\{f_i\}$ gán cho mỗi $V_i$ một hàm $v_i=f_i(\mathrm{pa}_i,u_i)$ của các biến cha $\mathrm{pa}_i\subseteq \bm V\setminus\{V_i\}$ và biến ngoại sinh $u_i$. Đồ thị nhân quả $G$ có cạnh $V_j\to V_i$ khi $V_j\in\mathrm{pa}_i$. Khi các $U_i$ độc lập, mô hình là Markov và phân phối chung phân rã theo $G$.
 \end{dinhnghia}
 
 \begin{dinhnghia}[Can thiệp]
-Can thiệp $\do(X=x)$ thay hàm cấu trúc của $X$ bằng hằng số $x$ và giữ nguyên các hàm còn lại. Phân phối sau can thiệp được cho bởi công thức phân rã cắt cụt
+Can thiệp $\dop(X=x)$ thay hàm cấu trúc của $X$ bằng hằng số $x$ và giữ nguyên các hàm còn lại. Phân phối sau can thiệp được cho bởi công thức phân rã cắt cụt
 \begin{equation}
-\Pr(\bm v\mid \do(X=x))=\prod_{V_i\notin X}\Pr(v_i\mid \mathrm{pa}_i)\Big|_{X=x}.
+\Prob(\bm v\mid \dop(X=x))=\prod_{V_i\notin X}\Prob(v_i\mid \mathrm{pa}_i)\Big|_{X=x}.
 \label{eq:trunc}
 \end{equation}
 \end{dinhnghia}
 
-Ba bậc thang của Pearl phân biệt ba loại câu hỏi. Bậc một hỏi về liên kết, như $\Pr(y\mid x)$. Bậc hai hỏi về can thiệp, như $\Pr(y\mid\do(x))$. Bậc ba hỏi về phản thực, như xác suất $Y$ sẽ bằng $y$ nếu $X$ đã bằng $x$, cho một cá thể mà ta đã quan sát $X=x'$ và $Y=y'$. Một câu hỏi bậc hai hoặc ba chỉ trả lời được từ dữ liệu quan sát khi đại lượng cần tìm là định danh được, nghĩa là có biểu thức chỉ gồm các xác suất quan sát bằng với nó trong mọi mô hình tương thích với đồ thị.
+Ba bậc thang của Pearl phân biệt ba loại câu hỏi. Bậc một hỏi về liên kết, như $\Prob(y\mid x)$. Bậc hai hỏi về can thiệp, như $\Prob(y\mid\dop(x))$. Bậc ba hỏi về phản thực, như xác suất $Y$ sẽ bằng $y$ nếu $X$ đã bằng $x$, cho một cá thể mà ta đã quan sát $X=x'$ và $Y=y'$. Một câu hỏi bậc hai hoặc ba chỉ trả lời được từ dữ liệu quan sát khi đại lượng cần tìm là định danh được, nghĩa là có biểu thức chỉ gồm các xác suất quan sát bằng với nó trong mọi mô hình tương thích với đồ thị.
 
 \subsection{Điều chỉnh và định danh}
 
 \begin{dinhnghia}[Tiêu chí cửa sau]
 Tập $\bm Z$ thỏa tiêu chí cửa sau đối với cặp $(X,Y)$ trong $G$ nếu không phần tử nào của $\bm Z$ là hậu duệ của $X$, và $\bm Z$ chặn mọi đường đi giữa $X$ và $Y$ có mũi tên đi vào $X$. Khi đó
 \begin{equation}
-\Pr(y\mid\do(x))=\sum_{\bm z}\Pr(y\mid x,\bm z)\Pr(\bm z).
+\Prob(y\mid\dop(x))=\sum_{\bm z}\Prob(y\mid x,\bm z)\Prob(\bm z).
 \label{eq:backdoor}
 \end{equation}
 \end{dinhnghia}
@@ -31,12 +31,12 @@ Tập $\bm Z$ thỏa tiêu chí cửa sau đối với cặp $(X,Y)$ trong $G$ n
 \begin{dinhnghia}[Tiêu chí cửa trước]
 Tập $\bm M$ thỏa tiêu chí cửa trước đối với $(X,Y)$ nếu mọi đường có hướng từ $X$ đến $Y$ đi qua $\bm M$, không có đường cửa sau từ $X$ đến $\bm M$, và mọi đường cửa sau từ $\bm M$ đến $Y$ bị chặn bởi $X$. Khi đó
 \begin{equation}
-\Pr(y\mid\do(x))=\sum_{\bm m}\Pr(\bm m\mid x)\sum_{x'}\Pr(y\mid x',\bm m)\Pr(x').
+\Prob(y\mid\dop(x))=\sum_{\bm m}\Prob(\bm m\mid x)\sum_{x'}\Prob(y\mid x',\bm m)\Prob(x').
 \label{eq:frontdoor}
 \end{equation}
 \end{dinhnghia}
 
-Hai tiêu chí trên chỉ là trường hợp đặc biệt. Thuật toán định danh của Shpitser và Pearl \cite{shpitser2006id}, đầy đủ theo Huang và Valtorta \cite{huang2006pearl}, quyết định mọi truy vấn $\Pr(\bm y\mid\do(\bm x))$ trong đồ thị có biến ẩn: nó chia đồ thị thành các thành phần liên thông qua cạnh hai chiều, gọi là c-component, rồi áp dụng đệ quy ba quy tắc của phép tính do để đưa truy vấn về các xác suất quan sát, hoặc kết luận bằng một cấu trúc cản trở gọi là hedge rằng không định danh được. Engine trong báo cáo này dùng thuật toán đó nên không cần liệt kê tiêu chí riêng cho từng cấu trúc, và có thể từ chối trả lời khi đại lượng không định danh được.
+Hai tiêu chí trên chỉ là trường hợp đặc biệt. Thuật toán định danh của Shpitser và Pearl \cite{shpitser2006id}, đầy đủ theo Huang và Valtorta \cite{huang2006pearl}, quyết định mọi truy vấn $\Prob(\bm y\mid\dop(\bm x))$ trong đồ thị có biến ẩn: nó chia đồ thị thành các thành phần liên thông qua cạnh hai chiều, gọi là c-component, rồi áp dụng đệ quy ba quy tắc của phép tính do để đưa truy vấn về các xác suất quan sát, hoặc kết luận bằng một cấu trúc cản trở gọi là hedge rằng không định danh được. Engine trong báo cáo này dùng thuật toán đó nên không cần liệt kê tiêu chí riêng cho từng cấu trúc, và có thể từ chối trả lời khi đại lượng không định danh được.
 
 \subsection{Các đại lượng của CLadder}
 
@@ -50,7 +50,7 @@ CLadder \cite{jin2023cladder} sinh câu hỏi từ một số cấu trúc đồ 
 Với NDE và NIE, đồ thị trung gian $X\to M\to Y$ cùng với biến nhiễu của $M$ và $Y$ được xử lý theo công thức trung gian của Pearl \cite{pearl2001direct}. Với phản thực tất định, quy trình ba bước abduction, action, prediction được dùng: suy ra phân phối của biến ngoại sinh từ bằng chứng, thực hiện can thiệp, rồi tính kết quả.
 
 \begin{canhbao}
-Một số họ câu hỏi của CLadder, cụ thể là ETT với biến tách ra theo dạng cửa trước, ETT khi không cho $\Pr(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung, dùng các công thức mẫu riêng của bộ dữ liệu chứ không phải kết quả định danh tổng quát. Engine từ chối các câu này, và lớp ``quy ước'' ở Chương~\ref{sec:engine} xử lý chúng bằng đúng các mẫu đó, kèm cờ phân biệt với đáp án có định danh nguyên tắc.
+Một số họ câu hỏi của CLadder, cụ thể là ETT với biến tách ra theo dạng cửa trước, ETT khi không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung, dùng các công thức mẫu riêng của bộ dữ liệu chứ không phải kết quả định danh tổng quát. Engine từ chối các câu này, và lớp ``quy ước'' ở Chương~\ref{sec:engine} xử lý chúng bằng đúng các mẫu đó, kèm cờ phân biệt với đáp án có định danh nguyên tắc.
 \end{canhbao}
 
 \subsection{Các bộ ước lượng trên dữ liệu bảng}
@@ -69,7 +69,7 @@ Trục thứ hai của giai đoạn hai là dữ liệu bảng. Với mỗi đ�
 
 \paragraph{Gián đoạn hồi quy.} Với biến chạy $R$ và ngưỡng $c$, hiệu ứng là hiệu của hai giới hạn của hồi quy tuyến tính cục bộ tại $c$ \cite{lee2010rdd}, ước lượng bằng hai hồi quy có trọng số trong một băng thông quanh $c$.
 
-\paragraph{Ghép cặp và trọng số xu hướng.} Điểm xu hướng $e(\bm x)=\Pr(T=1\mid\bm x)$ \cite{rosenbaum1983ps} dùng cho ghép cặp theo điểm gần nhất và cho trọng số nghịch đảo $\hat\tau_{\mathrm{IPW}}=\frac1n\sum_i\bigl(\frac{T_iY_i}{e_i}-\frac{(1-T_i)Y_i}{1-e_i}\bigr)$.
+\paragraph{Ghép cặp và trọng số xu hướng.} Điểm xu hướng $e(\bm x)=\Prob(T=1\mid\bm x)$ \cite{rosenbaum1983ps} dùng cho ghép cặp theo điểm gần nhất và cho trọng số nghịch đảo $\hat\tau_{\mathrm{IPW}}=\frac1n\sum_i\bigl(\frac{T_iY_i}{e_i}-\frac{(1-T_i)Y_i}{1-e_i}\bigr)$.
 
 \subsection{Suy diễn thống kê}
 

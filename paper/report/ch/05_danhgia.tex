@@ -1,0 +1,177 @@
+\section{Đánh giá trên CLadder}
+\label{sec:danhgia}
+
+\subsection{Thiết kế đánh giá}
+
+CLadder gồm các câu hỏi sinh từ khuôn mẫu, mỗi câu thuộc một câu chuyện và một cấu trúc đồ thị. Dữ liệu được chia theo câu chuyện thành hai nửa, nên các nửa không chia sẻ câu chuyện. Tập báo cáo gồm 1319 câu của 18 câu chuyện, và tập kiểm chứng chéo gồm 1620 câu của 17 câu chuyện thuộc nửa còn lại, với kho lời giải mẫu lấy từ nửa kia. Tập kiểm chứng chéo được đo một lần, sau khi toàn bộ thiết kế và ngưỡng đã được đăng ký, và vì vậy được coi là tập quyết định. Với mô hình 14B, một phần ba tập báo cáo (440 câu) được chạy.
+
+Các hệ được so sánh gồm năm cấu hình dùng cùng mô hình. Suy luận không bật chế độ suy nghĩ đo mặt bằng của chuỗi suy luận ngắn. Suy nghĩ đầy đủ là baseline mạnh nhất về độ đúng. Suy nghĩ giới hạn ở khoảng một nghìn token là đối chứng cùng chi phí với hệ đề xuất. Lời giải mẫu dạng văn bản cho mô hình thấy bốn lời giải mẫu được truy hồi bằng cùng bộ truy hồi nhưng viết dưới dạng chuỗi suy luận bằng lời, và là đối chứng trực tiếp của ý tưởng thay truy hồi bằng engine. Hệ đề xuất dùng cùng bốn lời giải mẫu viết dưới dạng đặc tả hình thức, một bản dịch, và engine.
+
+\subsection{Kết quả chính}
+
+\begin{table}[t]
+\centering\small
+\caption{Độ đúng và số token trên tập báo cáo, Qwen3-8B, 1319 câu. Khoảng tin cậy 95\% theo bootstrap có cặp của hiệu so với suy nghĩ đầy đủ; khoảng theo cụm câu chuyện nằm ở dòng cuối.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Hệ & Độ đúng (\%) & Token mỗi câu & Hiệu so với suy nghĩ [CI] \\
+\midrule
+Không thinking & 76,6 & 663 & \\
+Suy nghĩ đầy đủ & 78,7 & 2397 & \\
+Suy nghĩ giới hạn, cùng chi phí & 71,7 & 982 & \\
+Lời giải mẫu dạng văn bản & 72,6 & 558 & \\
+\textbf{Engine, một bản dịch} & \textbf{89,8} & 851 & $+11{,}1\ [+8{,}6;+13{,}8]$ \\
+Engine, đồ thị chưa thấy & 87,6 & 854 & $+8{,}9\ [+6{,}3;+11{,}6]$ \\
+\midrule
+Trần, engine trên biểu diễn đúng & 95,8 & & \\
+\midrule
+\multicolumn{3}{@{}l}{Hiệu của engine so với suy nghĩ, theo cụm 18 câu chuyện} & $[+5{,}7;+17{,}5]$ \\
+\bottomrule
+\end{tabular}
+\label{tab:main8b}
+\end{table}
+
+Trên tập báo cáo, hệ đề xuất hơn suy nghĩ đầy đủ 11,1 điểm với 0,36 lần số token, và hơn lời giải mẫu dạng văn bản 17,2 điểm, nên mức tăng đến từ engine, không phải từ việc có thêm ví dụ trong ngữ cảnh. Trên các câu có đồ thị không xuất hiện trong lời giải mẫu, hệ vẫn hơn suy nghĩ đầy đủ 8,9 điểm. Engine trả lời 84,6\% số câu và đúng 92,9\% khi trả lời; phần còn lại dùng đáp án suy luận dự phòng, có tính token. Bỏ phiếu bốn bản dịch trên 879 câu không giúp thêm, với hiệu $-0{,}6$ trong khoảng $[-1{,}5;+0{,}3]$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/acc_vs_tokens.pdf}
+\caption{Độ đúng theo số token trung bình, với khoảng tin cậy 95\% theo bootstrap cho độ đúng. Engine nằm phía trên và bên trái của mọi baseline ở cả hai mô hình, tức là vừa đúng hơn vừa rẻ hơn.}
+\label{fig:acctok}
+\end{figure}
+
+\subsection{Kiểm chứng trên các câu chuyện chưa dùng để thiết kế}
+
+\begin{table}[t]
+\centering\small
+\caption{Hai tập đánh giá của Qwen3-8B. Cột phải là tập quyết định.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Độ đúng (\%) & Tập báo cáo, 1319 & Kiểm chứng chéo, 1620 \\
+\midrule
+Không thinking & 76,6 & 74,7 \\
+Suy nghĩ đầy đủ & 78,7 & 78,3 \\
+Suy nghĩ giới hạn & 71,7 & 70,6 \\
+Lời giải mẫu dạng văn bản & 72,6 & 75,6 \\
+Engine, một bản dịch & 89,8 & 85,2 \\
+\midrule
+Engine trừ suy nghĩ & $+11{,}1\ [+8{,}6;+13{,}8]$ & $+7{,}0\ [+4{,}8;+9{,}2]$ \\
+Theo cụm câu chuyện & $[+5{,}7;+17{,}5]$ & $[+2{,}4;+12{,}1]$ \\
+Engine trừ lời giải mẫu văn bản & $+17{,}2$ & $+9{,}6\ [+7{,}3;+11{,}9]$ \\
+\bottomrule
+\end{tabular}
+\label{tab:xfit}
+\end{table}
+
+Mức tăng giữ dấu dương ở 13 trong 17 câu chuyện kiểm chứng, với trung vị $+6{,}7$ và dải từ $-12{,}5$ đến $+29{,}8$, và nó đến từ backadj (52,7\% lên 79,7\%), ett (51,9\% lên 71,1\%) và phản thực tất định (79,1\% lên 88,5\%). Ở ate và nie, suy nghĩ đầy đủ vẫn tốt hơn engine. Mức tăng trên tập kiểm chứng chéo nhỏ hơn trên tập báo cáo, nhưng khoảng theo cụm vẫn nằm trên không và số token chỉ bằng 0,34 lần suy nghĩ đầy đủ. Vì vậy báo cáo lấy con số $+7{,}0$ làm kết quả chính, không lấy $+11{,}1$.
+
+\subsection{Theo loại truy vấn và theo bậc nhân quả}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/by_query_type.pdf}
+\caption{Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate engine kém hơn suy nghĩ đầy đủ.}
+\label{fig:type}
+\end{figure}
+
+Theo bậc, suy nghĩ đầy đủ đạt 98,9\% ở bậc liên kết, 63,9\% ở bậc can thiệp và 72,3\% ở bậc phản thực, trong khi engine đạt 96,9\%, 90,1\% và 82,1\%. Mức tăng tập trung đúng ở nơi mô hình thường sai: backadj từ 42\% lên 94\%, ett từ 61\% lên 84\%. Ở các loại chỉ đòi hỏi đọc xác suất, suy nghĩ đầy đủ đã gần trần. Loại ate là chỗ engine kém hơn (82,5\% so với 94,4\%), do lỗi dịch chứ không phải lỗi engine, vì engine đúng 98,9\% ở loại này khi nhận biểu diễn đúng.
+
+\subsection{Sự không đồng đều giữa các câu chuyện}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/story_forest.pdf}
+\caption{Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng; thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu.}
+\label{fig:forest}
+\end{figure}
+
+Hiệu của hệ so với suy nghĩ đầy đủ tính theo từng câu chuyện trải từ $-18{,}6$ đến $+41{,}8$ điểm, trung vị $+9{,}1$, và dương ở 14 trong 18 câu chuyện. Bốn câu chuyện mà engine kém hơn là price, smoke\_birthWeight, cholesterol và simpson\_drug. Con số $+11{,}1$ vì vậy là giá trị trung bình trên các câu chuyện rất khác nhau, và khoảng tin cậy theo cụm rộng gấp hơn hai lần khoảng theo từng câu. Hiệu quả của hệ không chắc chắn trên một câu chuyện cho trước, và đây là lý do chính để dùng khoảng theo cụm.
+
+\subsection{Lặp lại trên Qwen3-14B}
+
+\begin{table}[t]
+\centering\small
+\caption{Qwen3-14B lượng tử hóa AWQ 4 bit, 440 câu của 18 câu chuyện.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Hệ & Độ đúng (\%) & Token trung bình \\
+\midrule
+Không thinking & 72,3 & 562 \\
+Suy nghĩ đầy đủ & 78,0 & 1452 \\
+Suy nghĩ giới hạn & 74,3 & 868 \\
+Lời giải mẫu dạng văn bản & 78,4 & 508 \\
+\textbf{Engine, một bản dịch} & \textbf{89,8} & 750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Engine hơn baseline mạnh nhất, là lời giải mẫu dạng văn bản, $+11{,}4$ điểm với khoảng $[+6{,}8;+15{,}9]$ theo câu và $[+4{,}5;+18{,}9]$ theo cụm, trong khi dùng 0,52 lần token của suy nghĩ đầy đủ. Phần thắng đến từ backadj (55,3\% lên 93,4\%) và ett (65,2\% lên 93,5\%), và ở nde engine thấp hơn suy nghĩ đầy đủ, đúng với phần mà engine không phủ. Mức tăng so với baseline mạnh nhất cùng chi phí vì vậy xuất hiện ở cả hai mô hình trên 7 tỷ tham số.
+
+\subsection{Lượng chú thích cần cho bước dịch}
+
+Hệ chỉ chạy được khi mô hình đọc đúng loại truy vấn và cấu trúc từ các lời giải mẫu có chú thích hình thức. Để đo mức phụ thuộc đó, bước dịch được chạy với 0, 1, 2 và 4 lời giải mẫu trên 540 câu của một shard kiểm chứng chéo.
+
+\begin{table}[t]
+\centering\small
+\caption{Mức phụ thuộc vào số lời giải mẫu có chú thích, Qwen3-8B, 540 câu. Khi engine không trả lời, hệ dùng đáp án suy luận dự phòng.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Số lời giải mẫu & Độ đúng (\%) & Engine trả lời (\%) & Đúng khi trả lời (\%) & Đọc đúng loại (\%) \\
+\midrule
+0, chỉ có lược đồ & 78,3 & 26,3 & 66,2 & 44,3 \\
+1 & 80,0 & 81,5 & 83,6 & 92,0 \\
+2 & 84,3 & 80,6 & 88,5 & 96,9 \\
+4 & 85,0 & 78,7 & 90,6 & \\
+\bottomrule
+\end{tabular}
+\label{tab:demos}
+\end{table}
+
+Hai lời giải mẫu cho độ đúng kém bốn lời giải mẫu chỉ 0,7 điểm, trong khoảng $[-3{,}3;+1{,}9]$. Không có lời giải mẫu nào thì bước dịch vẫn viết JSON hợp lệ ở 98,5\% số câu nhưng đọc sai loại truy vấn ở hơn một nửa, nên hệ thấp hơn suy nghĩ đầy đủ 5,6 điểm. Chú thích cần thiết vì vậy ít nhưng không bằng không: một miền mới cần khoảng hai ví dụ gần câu hỏi cho mỗi loại truy vấn, và báo cáo không tuyên bố hệ không cần dữ liệu.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/demo_curve.pdf}
+\caption{Độ đúng theo số lời giải mẫu có chú thích.}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/error_components.pdf}
+\caption{Thành phần sai đầu tiên của bản dịch.}
+\label{fig:err}
+\end{minipage}
+\end{figure}
+
+\subsection{Phân tích lỗi của bước dịch}
+
+Mỗi bản dịch được so với biểu diễn đúng của câu qua một song ánh giữa các biến, với điều kiện biến xử lý ứng với $X$ và biến kết quả ứng với $Y$. Trên 874 câu, 79 câu (9,0\%) có đáp án cuối sai, trong đó 28 câu do engine từ chối rồi đáp án dự phòng sai và 51 câu do engine trả lời sai. Thành phần sai đầu tiên là đồ thị ở 38 câu, loại truy vấn ở 14 câu, chiều ở 5 câu và xác suất ở 5 câu, còn 17 câu không có thành phần nào sai và là khoảng trống của engine ở nde, nie và ett.
+
+Đọc cấu trúc đồ thị từ câu chuyện vì vậy là nút thắt chính. Ở các loại truy vấn cần đồ thị, chỉ 65,3\% bản dịch có đồ thị đúng hoàn toàn: đồ thị công cụ chỉ 24,7\%, đầu mũi tên 48,6\%, kim cương 55,8\% và chạc ba 90,7\%. Khi đồ thị đúng, đáp án đúng 91,9\%, và khi sai còn 80,5\%. Xác suất gần như không bao giờ là lỗi đầu tiên. Loại truy vấn do chính mô hình gán đúng 96,0\%, trong khi loại truy vấn của lời giải mẫu gần nhất đúng 100\% trên 1810 câu của nửa còn lại. Cải thiện bước đọc đồ thị là hướng tăng độ đúng còn lại.
+
+\subsection{Lớp quy ước trên bản dịch đã lưu}
+
+Chạy lại engine có lớp quy ước trên các bản dịch đã lưu, không gọi lại mô hình, cho kết quả sau. Phép tính tái hiện chính xác kết quả của engine cũ khi lớp quy ước tắt, với sai khác bằng không.
+
+\begin{table}[t]
+\centering\small
+\caption{Lớp quy ước trên bản dịch đã lưu. Kết quả khám phá, không có đăng ký trước.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tập & $n$ & Engine cũ & Có lớp quy ước & Hiệu [CI theo cụm] \\
+\midrule
+Qwen3-8B, tập báo cáo & 1319 & 89,84 & 91,36 & $+1{,}52\ [+0{,}08;+3{,}20]$ \\
+Qwen3-8B, kiểm chứng chéo & 1620 & 85,25 & 87,84 & $+2{,}59\ [+0{,}64;+4{,}77]$ \\
+Qwen3-14B, shard 0 & 440 & 89,77 & 91,82 & $+2{,}05\ [+0{,}25;+4{,}32]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các đáp án qua lớp quy ước phủ 4,2\%, 6,2\% và 6,4\% số câu và đúng 92,9\%, 97,0\% và 85,7\%, so với khoảng 55\% của đáp án dự phòng khi engine từ chối. Vì tập này đã được nhìn khi thiết kế lớp quy ước, và không còn câu nào chưa dùng, báo cáo coi đây là bằng chứng khám phá. Một thí nghiệm xác nhận trên các câu chưa dùng, gồm cả bản đổi tên biến vô nghĩa để đo mức phụ thuộc vào khuôn mẫu, là bước tiếp theo.
+
+\subsection{Một cải tiến được đăng ký và không đạt: định tuyến đáp án dự phòng}
+
+Một ý tưởng sau khảo sát là dùng cờ từ chối của engine làm tín hiệu cấp thêm tính toán: khi engine từ chối, thay đáp án suy luận ngắn bằng đáp án suy nghĩ đầy đủ đã lưu. Giả thuyết và ngưỡng được đăng ký trước khi chạy trên tập kiểm chứng chéo. Kết quả là không đạt ngưỡng: độ đúng tăng từ 85,25 lên 85,49, hiệu $+0{,}25$ trong khoảng $[-0{,}74;+1{,}23]$ theo câu và $[-1{,}71;+2{,}07]$ theo cụm, với 34 cặp lệch có lợi và 30 có hại, trong khi ngưỡng là $+1{,}0$. Cờ từ chối chọn câu tốt hơn ngẫu nhiên $+1{,}74$ điểm, nên tín hiệu có thông tin, nhưng mức tăng tuyệt đối nằm trong nhiễu. Trên tập báo cáo và với mô hình 14B, hiệu lần lượt là $+1{,}36$ và $+2{,}27$, nhưng đó là các tập đã được nhìn khi thiết kế hoặc thiếu công suất, và báo cáo chỉ coi chúng là manh mối.
+
+\subsection{Báo cáo trung thực về chỉ số}
+
+Các độ đúng quanh 55\% của đáp án dự phòng nằm gần sàn của một bài toán nhị phân, nên phần mức tăng của hệ đến từ các câu mà engine trả lời, và toàn bộ so sánh dùng chung các câu hỏi cho mọi hệ. CLadder là dữ liệu tổng hợp theo khuôn mẫu, các câu cùng câu chuyện không độc lập, và chỉ một họ mô hình được đo. Các điều này giới hạn tuyên bố ở mức: trên CLadder, với Qwen3-8B và 14B, hệ cho độ đúng cao hơn baseline mạnh nhất cùng chi phí, khoảng $+7$ đến $+11$ điểm, ở khoảng một phần ba số token của suy nghĩ đầy đủ.

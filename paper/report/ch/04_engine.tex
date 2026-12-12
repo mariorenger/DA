@@ -1,0 +1,138 @@
+\section{Giai đoạn hai: engine định danh thay vai trò của truy hồi văn bản}
+\label{sec:engine}
+
+\subsection{Vị trí của engine trong hệ hỏi đáp}
+
+Trong hệ truy hồi tăng cường sinh, một bộ truy hồi lấy các đoạn văn bản liên quan và mô hình ngôn ngữ đọc chúng để trả lời. Với câu hỏi nhân quả, đoạn văn bản chỉ cho biết điều người khác đã viết, và việc kết luận một hiệu ứng nhân quả từ các xác suất cho trước vẫn là một phép tính mà mô hình phải tự thực hiện. Hệ đề xuất thay vị trí đó bằng một engine suy luận xác định. Truy hồi vẫn tồn tại nhưng chỉ dạy định dạng đầu ra: các lời giải mẫu đã chú thích cho mô hình thấy câu hỏi dạng này được viết thành đặc tả hình thức ra sao. Mô hình dịch câu hỏi thành đặc tả, engine tính đáp án, và một bộ diễn đạt dựng câu trả lời bằng ngôn ngữ tự nhiên từ vết tính toán. Hệ vì vậy là một hệ hỏi đáp nhân quả theo nghĩa thông thường, nhưng phần suy luận có thể kiểm chứng từng bước.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=0.55cm]
+\node[box, text width=2.0cm, minimum height=1.9cm, fill=soft] (q) {Câu hỏi $q$\\ ngôn ngữ tự nhiên};
+\node[box, text width=2.3cm, minimum height=1.9cm, right=of q, fill=sky] (r) {\textbf{Truy hồi}\\ $\mathcal D(q)$: 4 lời giải mẫu theo khung câu hỏi};
+\node[box, text width=2.3cm, minimum height=1.9cm, right=of r, fill=sky] (t) {\textbf{Dịch}\\ LLM sinh đặc tả $J$ theo lược đồ JSON};
+\node[box, text width=2.4cm, minimum height=1.9cm, right=of t, fill=mint] (e) {\textbf{Engine}\\ định danh ID, tính $\tau(J)$, quyết định $\hat y$};
+\node[box, text width=2.4cm, minimum height=1.9cm, right=of e, fill=sand] (v) {\textbf{Diễn đạt}\\ câu trả lời và vết tính toán};
+\draw[arr] (q)--(r); \draw[arr] (r)--(t); \draw[arr] (t)--(e); \draw[arr] (e)--(v);
+\draw[dsh] (e.south) -- ++(0,-0.9) -| node[pos=0.25, below, font=\scriptsize, text=mid, text width=6cm, align=center]{không định danh được hoặc đặc tả sai lược đồ: dùng suy luận dài của chính mô hình, có tính token} (q.south);
+\node[font=\scriptsize, text=mid, above=0.1cm of t, text width=2.4cm, align=center] {mô hình ngôn ngữ};
+\node[font=\scriptsize, text=mid, above=0.1cm of e, text width=2.4cm, align=center] {xác định};
+\node[font=\scriptsize, text=leaf, below=0.1cm of v, text width=2.4cm, align=center] {cờ chế độ: nguyên tắc hoặc quy ước};
+\end{tikzpicture}}
+\caption{Kiến trúc hệ. Phần hiểu ngôn ngữ do mô hình đảm nhận, phần định danh và tính toán do engine đảm nhận, hai phần nối nhau qua một lược đồ hình thức cố định, nên mọi lỗi quy được về một phía và đo được riêng. Mỗi đáp án mang một cờ cho biết nó đến từ định danh nguyên tắc, từ lớp quy ước, hoặc từ đáp án dự phòng.}
+\label{fig:arch}
+\end{figure}
+
+Engine không chứa quy tắc gắn với một câu chuyện, một miền hay một đồ thị cụ thể, và mô hình ngôn ngữ không được huấn luyện thêm. Tri thức nhân quả đi vào hệ hoàn toàn qua engine và qua các lời giải mẫu.
+
+\subsection{Truy hồi lời giải mẫu}
+
+Để chọn lời giải mẫu mà không để nội dung câu chuyện chi phối, câu hỏi được biến thành một khung: lấy câu cuối của đề, rồi thay mọi từ nội dung xuất hiện trong phần câu chuyện bằng ký hiệu $V$. Câu ``Will alarm set by husband decrease the chance of ringing alarm?'' trở thành ``Will V a V decrease the chance of V?''. Mỗi lời giải mẫu $m$ trong kho $\mathcal M$ được biểu diễn bằng vector TF-IDF $\phi(m)$ trên các n-gram độ dài từ một đến ba của khung của nó, và bốn lời giải mẫu gần nhất theo độ tương đồng cosin được lấy ra:
+\begin{equation}
+\mathcal D(q)=\operatorname*{top\text{-}4}_{m\in\mathcal M}\ \frac{\phi(q)^{\top}\phi(m)}{\lVert\phi(q)\rVert\,\lVert\phi(m)\rVert}.
+\label{eq:retr}
+\end{equation}
+Kho chỉ chứa câu của các câu chuyện khác với câu chuyện của câu hỏi, nên bộ truy hồi không thể trả lại lời giải của chính câu hỏi hay của câu cùng câu chuyện. Lời giải mẫu gần nhất có cùng loại truy vấn ở 95,5\% số câu và cùng đồ thị ở khoảng 20\%. Điều này có nghĩa là truy hồi chủ yếu dạy loại phép tính, và mô hình phải tự đọc cấu trúc đồ thị từ câu chuyện.
+
+\subsection{Lược đồ biểu diễn hình thức}
+
+Đầu ra của bước dịch là một đối tượng JSON gồm các biến, các cạnh của đồ thị, danh sách biến ẩn, loại truy vấn, biến xử lý, biến kết quả, danh sách xác suất, và chiều của câu hỏi. Với câu hỏi về hiệu ứng điều trị trung bình, một biểu diễn hợp lệ là
+\begin{khung}[title={Ví dụ đặc tả $J$}]
+\ttfamily\footnotesize
+\{"variables": \{"V1":"gender","X":"brother","Y":"recovery"\},\\
+\ "edges": [["V1","X"],["V1","Y"],["X","Y"]], "unobserved": [],\\
+\ "query": "ate", "treatment": "X", "outcome": "Y",\\
+\ "probabilities": [\{"event":\{"Y":1\},"given":\{"X":0,"V1":0\},"p":0.06\}, \ldots,\\
+\ \ \{"event":\{"V1":1\},"given":\{\},"p":0.60\}],\\
+\ "yes\_if": "less"\}
+\end{khung}
+Các loại truy vấn có thêm trường riêng. Loại chọn tập điều chỉnh có hai tập biến, và loại phản thực tất định có phương trình logic, bằng chứng và giá trị can thiệp. Một lược đồ chung cho mọi loại làm cho hệ không phụ thuộc vào câu chuyện, và làm cho mọi lỗi của bước dịch có thể kiểm tra được bằng cách so với biểu diễn đúng.
+
+\subsection{Thuật toán của engine}
+
+Engine nhận $J$, dựng đồ thị có hướng không chu trình từ các cạnh, chuyển biến ẩn thành cạnh hai chiều, và dùng một oracle xác suất trên bảng xác suất đã nêu. Bảng chỉ chứa một số xác suất có điều kiện, nên oracle tính $\mathcal O(A\mid C)$ đệ quy bằng tra bảng, lấy phần bù, bỏ biến điều kiện độc lập theo d-phân cách, quy tắc chuỗi, tỷ số xác suất đồng thời và lấy tổng theo cha của $A$, với giới hạn độ sâu. Việc định danh dùng thuật toán ID của Shpitser và Pearl \cite{shpitser2006id} qua thư viện y0, trả về một biểu thức của $\Prob(y\mid\dop(x))$ trên phân phối quan sát, rồi oracle đánh giá biểu thức đó.
+
+\begin{khung}[title={Thuật toán 1. Engine$(J)$}]
+\small
+\begin{tabular}{@{}r@{\hspace{8pt}}l@{}}
+1 & dựng đồ thị $G$ từ \code{edges}, biến ẩn thành cạnh hai chiều \\
+2 & khởi tạo oracle $\mathcal O$ trên bảng xác suất của $J$ \\
+3 & \textbf{nếu} loại truy vấn là marginal hoặc correlation: trả về $\mathcal O(Y)$ hoặc $\mathcal O(Y\!\mid\!X{=}1)-\mathcal O(Y\!\mid\!X{=}0)$ \\
+4 & \textbf{nếu} loại là ate: trả về 0 khi không có đường có hướng $X\to Y$ \\
+5 & \quad với mỗi $Z\subseteq$ không-hậu-duệ$(X)$ thỏa cửa sau: trả về $\sum_z\mathcal O(z)[\mathcal O(y\!\mid\!1,z)-\mathcal O(y\!\mid\!0,z)]$ \\
+6 & \quad nếu không có $Z$: $e\leftarrow\mathrm{ID}(G,X,Y)$; nếu $e$ tồn tại trả về $\mathrm{eval}(e,\mathcal O)$; nếu có công cụ trả về Wald \\
+7 & \textbf{nếu} loại là ett, nde, nie: dùng công thức trung gian và trọng số điều kiện $\mathcal O(z\mid X{=}1)$ \\
+8 & \textbf{nếu} loại là backadj: so hai tập điều chỉnh theo tiêu chí cửa sau \\
+9 & \textbf{nếu} loại là det-counterfactual: giải hệ phương trình logic dưới $\dop$ \\
+10 & \textbf{nếu} loại là exp\_away hoặc collider\_bias: điều kiện trên hiệu ứng chung \\
+11 & \textbf{trả về} $\tau$, hoặc từ chối khi đại lượng không định danh được \\
+\end{tabular}
+\end{khung}
+
+Quyết định cuối cùng so $\tau$ với ngưỡng: $\hat y=\text{yes}$ khi và chỉ khi $(\tau>\theta)$ khớp với chiều \code{yes\_if}, trong đó $\theta=0{,}5$ cho truy vấn marginal và $\theta=0$ cho các loại còn lại.
+
+\subsection{Ví dụ tính toán đầy đủ}
+
+Xét câu hỏi mà giới tính $V_1$ là biến nhiễu của việc có anh trai $X$ và sự hồi phục $Y$. Trong đồ thị $G_{\underline X}$ đã bỏ cạnh $X\to Y$, đường duy nhất từ $X$ tới $Y$ là $X\leftarrow V_1\to Y$ và nó bị chặn khi điều kiện trên $V_1$, nên $Z=\{V_1\}$ là tập điều chỉnh hợp lệ theo tiêu chí cửa sau. Với các xác suất đặc tả ở trên,
+\begin{align}
+\mathrm{ATE}&=\sum_{v}\Prob(v)\bigl[\Prob(y\mid 1,v)-\Prob(y\mid 0,v)\bigr]\notag\\
+&=0{,}4\,(0{,}20-0{,}06)+0{,}6\,(0{,}88-0{,}71)=0{,}056+0{,}102=0{,}158.
+\end{align}
+Vì $\tau=0{,}158>0$ và câu hỏi là ``giảm'', đáp án là no. So sánh trực tiếp hai nhóm có thể cho dấu khác nếu phân bố giới tính lệch giữa hai nhóm, vì giới tính liên quan mạnh tới hồi phục. Câu hỏi trái thường thức nên mô hình không dựa vào hiểu biết rằng có anh trai không ảnh hưởng tới hồi phục, và phải chọn đúng tập điều chỉnh, nhân đúng trọng số.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+\node[nd] (v) {$V_1$}; \node[nd, below left=0.9cm and 0.9cm of v] (x) {$X$}; \node[nd, below right=0.9cm and 0.9cm of v] (y) {$Y$};
+\draw[arr] (v)--(x); \draw[arr] (v)--(y); \draw[arr] (x)--(y);
+\node[font=\scriptsize, below=0.1cm of x] {anh trai}; \node[font=\scriptsize, below=0.1cm of y] {hồi phục}; \node[font=\scriptsize, above=0.1cm of v] {giới tính};
+\begin{scope}[xshift=6.2cm]
+\node[nd] (v2) {$V_1$}; \node[nd, below left=0.9cm and 0.9cm of v2] (x2) {$X$}; \node[nd, below right=0.9cm and 0.9cm of v2] (y2) {$Y$};
+\draw[arr] (v2)--(y2); \draw[arr] (x2)--(y2); \draw[red, dashed, thick] (v2)--(x2);
+\node[font=\scriptsize, text=rust, above=0.1cm of v2] {đã bỏ cạnh vào $X$};
+\end{scope}
+\node[anchor=west, text width=5.5cm, font=\footnotesize] at (10.3,-0.6) {Điều kiện trên $V_1$ chặn đường $X\leftarrow V_1\to Y$ nên $\Prob(y\mid\dop(x))=\sum_v\Prob(y\mid x,v)\Prob(v)$.};
+\end{tikzpicture}
+\caption{Trái: đồ thị của câu hỏi. Phải: đồ thị sau can thiệp, trong đó cạnh vào $X$ bị bỏ. Khi $V_1$ được giữ cố định, mọi đường nhiễu từ $X$ tới $Y$ đều bị chặn.}
+\label{fig:backdoor}
+\end{figure}
+
+\subsection{Các họ đồ thị và độ phủ của engine}
+
+CLadder dùng một số ít cấu trúc đồ thị: cặp trực tiếp, chạc ba, kim cương, chuỗi trung gian, biến công cụ, đầu mũi tên, và cấu trúc va chạm. Trên biểu diễn đúng của từng câu, engine trả lời 93,6\% số câu và đúng 98,9\% khi trả lời, nên đạt trần 95,8\% khi phần còn lại được đoán. Phần engine không phủ nằm ở nde và nie trên đồ thị đầu mũi tên và ở ett trên đồ thị có nhiễu. Ở các câu này, lời giải gốc của bộ dữ liệu dùng xác suất không điều kiện trên biến nhiễu giữa trung gian và kết quả, không phải một phép điều chỉnh hợp lệ, nên engine từ chối định danh thay vì cho một con số không có cơ sở.
+
+\begin{table}[t]
+\centering\small
+\caption{Trần của engine trên biểu diễn đúng, theo loại truy vấn, trên 1319 câu của tập báo cáo.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Loại truy vấn & $n$ & Trả lời (\%) & Đúng (\%) \\
+\midrule
+marginal & 222 & 100 & 97,7 \\ backadj & 215 & 100 & 100 \\ correlation & 189 & 100 & 97,9 \\ ate & 177 & 100 & 98,9 \\
+det-counterfactual & 140 & 100 & 100 \\ ett & 124 & 88,7 & 87,9 \\ nie & 101 & 65,3 & 64,4 \\ nde & 65 & 46,2 & 46,2 \\
+exp\_away & 43 & 100 & 97,7 \\ collider\_bias & 43 & 100 & 100 \\
+\midrule
+Toàn bộ & 1319 & 93,6 & 92,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lớp quy ước, được gắn cờ}
+\label{sec:conv}
+
+Ba họ câu hỏi mà engine từ chối có công thức mẫu riêng của CLadder: ETT theo dạng cửa trước, ETT khi không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm một biến chung. Lớp quy ước tính các câu này bằng đúng các mẫu đó. Trên 5491 câu của kho, tỷ lệ khớp nhãn của engine tăng từ 91,8\% lên 98,5\%, và riêng lớp quy ước khớp 368 trên 373 câu. Đây không phải một kết quả định danh tổng quát mà là việc tái hiện các mẫu của một bộ dữ liệu tổng hợp, nên mọi đáp án qua lớp này mang cờ ``quy ước'' và báo cáo xếp nó là kết quả khám phá, không có đăng ký trước. Các kết luận đã đăng ký vẫn dùng engine không có lớp này.
+
+\subsection{Bộ diễn đạt và câu trả lời có vết}
+
+Bộ diễn đạt nhận đặc tả $J$ và kết quả của engine, không nhận thêm thông tin nào khác, và dựng một câu trả lời theo ba phần: cấu trúc nhân quả mà đặc tả mô tả, đại lượng được hỏi cùng giá trị tính được, và kết luận. Nó lấy phán quyết từ chính cuộc gọi engine của hệ, nên không thể mâu thuẫn với phán quyết đó. Ví dụ với câu hỏi về việc người chồng đặt báo thức có làm giảm xác suất chuông reo hay không:
+
+\begin{khung}[title={Một câu trả lời của hệ}]
+\small
+Cấu trúc nhân quả: người chồng ảnh hưởng đến người vợ; người chồng ảnh hưởng đến đồng hồ báo thức; người vợ ảnh hưởng đến đồng hồ báo thức.\\
+Đại lượng được hỏi: hiệu ứng nhân quả trung bình của người chồng lên đồng hồ báo thức, $\E[\text{chuông}\mid\dop(\text{chồng}=1)]-\E[\text{chuông}\mid\dop(\text{chồng}=0)]$.\\
+Trung gian trên đường từ người chồng đến đồng hồ báo thức: người vợ.\\
+Giá trị tính được: $+0{,}500$. Câu hỏi được trả lời yes khi đại lượng nhỏ hơn 0.\\
+\textbf{Đáp án: no.} \emph{(chế độ nguyên tắc)}
+\end{khung}
+
+Một bộ kiểm tra tự động trên 400 câu của kho xác nhận rằng đáp án trong văn bản trùng đáp án của engine và trùng chế độ, rằng dòng cuối luôn có dạng đáp án, và rằng một bản viết lại câu chỉ được chấp nhận khi đáp án cuối của nó khớp phán quyết của engine. Việc kiểm tra tính trung thực của bản viết lại do mô hình thực hiện, thay vì mẫu cố định, chưa được chạy trên GPU và được liệt kê ở mục hạn chế.

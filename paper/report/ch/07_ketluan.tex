@@ -1,0 +1,19 @@
+\section{Thảo luận, hạn chế và kết luận}
+
+\subsection{Phạm vi được phép tuyên bố}
+
+Ba tuyên bố được hỗ trợ bởi số liệu. Thứ nhất, trên CLadder và với Qwen3-8B và 14B, một hệ trong đó engine định danh thay vị trí của truy hồi văn bản cho độ đúng cao hơn baseline mạnh nhất cùng chi phí, với mức tăng kiểm chứng chéo $+7{,}0$ điểm so với suy nghĩ đầy đủ, khoảng tin cậy theo cụm $[+2{,}4;+12{,}1]$, ở 0,34 lần số token, và $+9{,}6$ điểm so với lời giải mẫu dạng văn bản. Thứ hai, nút thắt của hệ là bước dịch cấu trúc đồ thị, không phải engine, và lỗi quy được về từng thành phần. Thứ ba, hệ cần khoảng hai lời giải mẫu có chú thích cho mỗi miền, và đường cong theo lượng chú thích đã được đo.
+
+Báo cáo không tuyên bố tính mới về thuật toán, vì dịch sang biểu diễn hình thức rồi giải bằng bộ giải xác định đã có tiền lệ \cite{pan2023logiclm,olausson2023linc,ye2023satlm,jin2023cladder}. Không tuyên bố rằng hệ không cần dữ liệu, rằng nó đúng cho mọi miền, hay rằng nó hơn mọi hệ truy hồi có cấu trúc, vì đối chứng truy hồi có cấu trúc kiểu đồ thị nhân quả chưa được chạy. Số liệu của các hệ khác trên các bộ này chưa được xác minh độc lập nên báo cáo không đặt chúng cạnh số của hệ.
+
+\subsection{Hạn chế}
+
+Dữ liệu chính là CLadder, tổng hợp và theo khuôn mẫu, và nonsense hay commonsense của bộ này chưa được dùng để kiểm mức phụ thuộc vào khuôn mẫu. Chỉ một họ mô hình được đo. Ba lựa chọn bộ ước lượng trên dữ liệu bảng được chọn sau khi nhìn dữ liệu, nên trần của phần này lạc quan. Cổng trên dữ liệu thật CausalReasoningBenchmark không đạt, nên báo cáo chưa có một bộ dữ liệu thật mà hệ vượt baseline. Lớp quy ước là kết quả khám phá trên tập đã được nhìn, và định tuyến đáp án dự phòng không đạt ngưỡng đăng ký. Tính trung thực của câu trả lời văn bản do mô hình viết lại chưa được đo trên GPU. Cuối cùng, các thí nghiệm tinh chỉnh bộ dịch của giai đoạn này không hơn truy hồi lời giải mẫu, nên báo cáo không trình bày hệ như một phương pháp huấn luyện.
+
+\subsection{Việc tiếp theo}
+
+Việc có giá trị cao nhất trên chi phí là xác nhận lớp quy ước trên các câu chưa dùng của CLadder, kèm bản đổi tên biến vô nghĩa. Tiếp theo là một mô hình từ 8 tỷ tham số trở lên thuộc họ khác, đối chứng truy hồi có cấu trúc cùng số token, và phép đo tính trung thực của câu trả lời văn bản với một tập nhãn người nhỏ. Ở phần dữ liệu bảng, bộ ước lượng cửa trước cần một biến trung gian trong lược đồ đặc tả, được chọn trên dữ liệu mô phỏng có hiệu ứng biết trước thay vì trên các mục của bộ đánh giá.
+
+\subsection{Kết luận}
+
+Chẩn đoán ở giai đoạn một cho thấy mô hình nhỏ đọc chuỗi suy luận chứ không suy luận qua chuỗi, nên việc cải thiện chuỗi bên trong mô hình không đủ. Giai đoạn hai đưa phép suy luận nhân quả ra khỏi mô hình và giao cho một engine định danh xác định, để mô hình chỉ làm phần ngôn ngữ. Với mô hình lớn hơn 7 tỷ tham số, hệ đạt gần 90\% trên CLadder ở một phần ba chi phí của suy luận dài, với mọi lỗi quy được về một thành phần có thể đo. Phần còn thiếu, được nêu rõ, là một bộ dữ liệu thật mà hệ vượt baseline, và đó là hướng việc tiếp theo.

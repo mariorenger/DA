@@ -32,7 +32,7 @@
   lat/.style={circle, draw=grey, dashed, fill=soft, minimum size=7mm, inner sep=0pt, font=\footnotesize},
   arr/.style={-{Latex[length=2mm]}, navy, thick},
   red/.style={-{Latex[length=2mm]}, rust, thick},
-  dash/.style={-{Latex[length=2mm]}, mid, dashed, thick},
+  dsh/.style={-{Latex[length=2mm]}, mid, dashed, thick},
 }
 \newtcolorbox{khung}[1][]{colback=soft,colframe=navy,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,#1}
 \newtcolorbox{ketluan}{colback=sky,colframe=navy!40,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
@@ -42,8 +42,8 @@
 \newtheorem{menhde}{Mệnh đề}[section]
 \newtheorem{vidu}{Ví dụ}[section]
 \theoremstyle{remark}\newtheorem*{chuy}{Chú ý}
-\newcommand{\do}{\mathrm{do}}
-\newcommand{\Pr}{\mathbb{P}}
+\newcommand{\dop}{\mathrm{do}}
+\newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -70,5 +70,5 @@ Báo cáo trình bày toàn bộ nghiên cứu theo hai giai đoạn. Giai đo�
 \input{ch/06_bang}
 \input{ch/07_ketluan}
 \bibliographystyle{plain}
-\bibliography{../refs}
+\bibliography{../refs,refsreport}
 \end{document}

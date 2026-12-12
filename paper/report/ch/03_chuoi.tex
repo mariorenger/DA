@@ -26,7 +26,7 @@ Các biến của bài toán gồm câu hỏi $Q$, các đoạn ngữ cảnh $P_
 \draw[arr, dashed, mid] (h1) to[bend right=32] (a);
 \draw[arr, dashed, mid] (h2) to[bend right=24] (a);
 \draw[red, dotted] (pd)--(a);
-\draw[dash] (q) to[bend right=48] node[below, font=\scriptsize, text=mid]{đường tắt từ tri thức có sẵn của mô hình} (a);
+\draw[dsh] (q) to[bend right=48] node[below, font=\scriptsize, text=mid]{đường tắt từ tri thức có sẵn của mô hình} (a);
 \end{tikzpicture}
 \caption{Mô hình nhân quả của bài toán nhiều bước. Nét liền là chuỗi cầu nối. Nét đứt là các cạnh thêm của chuỗi hợp thành, trong đó mọi bước đều góp vào đáp án. Nét chấm đỏ là đường từ đoạn gây nhiễu tới đáp án, bị đồ thị bài toán cấm nhưng mô hình có thể dùng.}
 \label{fig:scm}
@@ -34,30 +34,30 @@ Các biến của bài toán gồm câu hỏi $Q$, các đoạn ngữ cảnh $P_
 
 \subsection{Các kiểu can thiệp lên chuỗi}
 
-Từ một chuỗi, đồ thị suy luận nối bước $i$ với bước $j>i$ khi kết quả của bước $i$ được nhắc lại trong nội dung bước $j$. Các bước tổ tiên của bước cuối trong đồ thị đó liên quan tới đáp án, và các bước còn lại không có đường đi tới đáp án. Có hai kiểu che được so sánh. Kiểu thứ nhất che đúng bước $j$ và giữ nguyên các bước khác. Kiểu thứ hai che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của $j$, và là xấp xỉ tất định của can thiệp $\do(H_j=\bot)$: nếu $H_j$ không được biết thì mọi điều suy ra từ nó cũng không được biết. Ba kiểu đối chứng đi kèm. Kiểu viết lại giữ nguyên thực thể và quan hệ nên hiệu ứng lẽ ra gần bằng không. Kiểu chèn dấu che nhưng giữ nội dung đo xem bản thân dấu che có gây nhiễu hay không. Kiểu chèn cùng số dấu che như kiểu che có phụ thuộc nhưng giữ nội dung kiểm tra xem hiệu ứng lớn có chỉ vì che nhiều chữ hơn hay không. Đại lượng đo là
+Từ một chuỗi, đồ thị suy luận nối bước $i$ với bước $j>i$ khi kết quả của bước $i$ được nhắc lại trong nội dung bước $j$. Các bước tổ tiên của bước cuối trong đồ thị đó liên quan tới đáp án, và các bước còn lại không có đường đi tới đáp án. Có hai kiểu che được so sánh. Kiểu thứ nhất che đúng bước $j$ và giữ nguyên các bước khác. Kiểu thứ hai che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của $j$, và là xấp xỉ tất định của can thiệp $\dop(H_j=\bot)$: nếu $H_j$ không được biết thì mọi điều suy ra từ nó cũng không được biết. Ba kiểu đối chứng đi kèm. Kiểu viết lại giữ nguyên thực thể và quan hệ nên hiệu ứng lẽ ra gần bằng không. Kiểu chèn dấu che nhưng giữ nội dung đo xem bản thân dấu che có gây nhiễu hay không. Kiểu chèn cùng số dấu che như kiểu che có phụ thuộc nhưng giữ nội dung kiểm tra xem hiệu ứng lớn có chỉ vì che nhiều chữ hơn hay không. Đại lượng đo là
 \begin{equation}
-\Delta_j=\Pr(\text{gold}\mid\text{chuỗi gốc})-\Pr(\text{gold}\mid\text{chuỗi bị can thiệp}),
+\Delta_j=\Prob(\text{gold}\mid\text{chuỗi gốc})-\Prob(\text{gold}\mid\text{chuỗi bị can thiệp}),
 \label{eq:delta}
 \end{equation}
 trong đó xác suất của đáp án đúng được chuẩn hóa trên tập ứng viên.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize]
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\footnotesize]
 \node[anchor=west, text=mid] at (0,1.15) {Chuỗi gốc};
-\node[box, anchor=west, fill=soft, text width=5.2cm] at (2.3,1.15) {Hop 1: đạo diễn phim X là $\ldots\Rightarrow$ \textbf{Y}};
-\node[box, anchor=west, fill=soft, text width=5.2cm] at (7.9,1.15) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ \textbf{Z}};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (3.7,1.15) {Hop 1: đạo diễn phim X là $\ldots\Rightarrow$ \textbf{Y}};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (9.3,1.15) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ \textbf{Z}};
 \node[anchor=west, text=mid] at (0,0) {Che đơn lẻ};
-\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (2.3,0) {Hop 1: [MASKED]};
-\node[box, anchor=west, fill=soft, text width=5.2cm] at (7.9,0) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ Z};
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (3.7,0) {Hop 1: [MASKED]};
+\node[box, anchor=west, fill=soft, text width=5.2cm] at (9.3,0) {Hop 2: vợ của \textbf{Y} là $\ldots\Rightarrow$ Z};
 \node[anchor=west, text=mid] at (0,-1.15) {Che kèm phụ thuộc};
-\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (2.3,-1.15) {Hop 1: [MASKED]};
-\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (7.9,-1.15) {Hop 2: vợ của [MASKED] là $\ldots\Rightarrow$ [MASKED]};
-\draw[arr] (7.5,1.15)--(7.9,1.15); \draw[arr] (7.5,0)--(7.9,0); \draw[arr] (7.5,-1.15)--(7.9,-1.15);
-\node[font=\scriptsize, text=leaf, anchor=west] at (13.2,0) {Y còn lại ở Hop 2};
-\node[font=\scriptsize, text=rust, anchor=west] at (13.2,-1.15) {Y bị xoá khỏi mọi bước sau};
-\end{tikzpicture}
-\caption{Hai kiểu che trên chuỗi cầu nối. Che đơn lẻ để lại thực thể $Y$ ở bước sau, nên đáp án vẫn suy ra được và phép đo bỏ sót bước cần thiết. Che kèm phụ thuộc xoá cả dấu vết của $Y$ ở các bước con cháu, đúng với ý nghĩa của can thiệp $\do(H_1=\bot)$.}
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (3.7,-1.15) {Hop 1: [MASKED]};
+\node[box, anchor=west, fill=sand, draw=rust, text width=5.2cm] at (9.3,-1.15) {Hop 2: vợ của [MASKED] là $\ldots\Rightarrow$ [MASKED]};
+\draw[arr] (8.9,1.15)--(9.3,1.15); \draw[arr] (8.9,0)--(9.3,0); \draw[arr] (8.9,-1.15)--(9.3,-1.15);
+\node[font=\scriptsize, text=leaf, anchor=west] at (14.6,0) {Y còn lại ở Hop 2};
+\node[font=\scriptsize, text=rust, anchor=west] at (14.6,-1.15) {Y bị xoá khỏi mọi bước sau};
+\end{tikzpicture}}
+\caption{Hai kiểu che trên chuỗi cầu nối. Che đơn lẻ để lại thực thể $Y$ ở bước sau, nên đáp án vẫn suy ra được và phép đo bỏ sót bước cần thiết. Che kèm phụ thuộc xoá cả dấu vết của $Y$ ở các bước con cháu, đúng với ý nghĩa của can thiệp $\dop(H_1=\bot)$.}
 \label{fig:mask}
 \end{figure}
 
