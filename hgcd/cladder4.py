@@ -73,6 +73,8 @@ def make_sets(full: pd.DataFrame, which: str, n: Optional[int], seed: int = 0):
     anti = full[full.question_property == "anticommonsense"]
     if which == "report":
         ev, pool = anti[anti.story_id.isin(A)], full[~full.story_id.isin(A)]
+    elif which == "confirm":                  # Round 69: every half-A item that is not anticommonsense (never evaluated), pool as in the report set
+        ev, pool = full[full.story_id.isin(A) & (full.question_property != "anticommonsense")], full[~full.story_id.isin(A)]
     elif which == "dev":                      # cross-fitting: the other half is the evaluation set, half A the demonstration pool
         b = anti[~anti.story_id.isin(A)]
         bst = sorted(b.story_id.unique())
@@ -449,7 +451,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--outdir", required=True)
-    ap.add_argument("--set", default="pilot", choices=["pilot", "report", "dev"])
+    ap.add_argument("--set", default="pilot", choices=["pilot", "report", "dev", "confirm"])
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n_shards", type=int, default=1)

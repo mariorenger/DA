@@ -1132,6 +1132,9 @@ NOTEBOOKS = {
     "g": {"0,1": [("q3-8b_dev_s2_demos", "Qwen/Qwen3-8B", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2",
                    "--arms", "plain_nothink", "ret_d0", "ret_d1", "ret_d2"))]},
 }""",
+    "R69_confirm": """{
+    "g": {"0,1": [("q3-8b_confirm", "Qwen/Qwen3-8B", "ccl4", ("--set", "confirm", "--backend", "vllm", "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
@@ -1144,7 +1147,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
