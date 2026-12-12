@@ -32,9 +32,9 @@ Ba lựa chọn bộ ước lượng, gồm ước lượng hai chiều cố đ�
 
 \paragraph{Sàn.} Trả về 0 đúng 0\%. Hiệu hai nhóm chưa hiệu chỉnh đúng 24,5\%, trong đó hồi quy 70\%, sai khác trong sai khác 25,8\%, biến công cụ 27\%, ghép cặp 15\% và gián đoạn hồi quy cùng cửa trước 0\%. Các mức này cho biết bao nhiêu độ đúng là hệ quả của việc bộ dữ liệu có hiệu ứng dễ thấy, và mọi hệ phải vượt chúng trước khi được tính là có phán đoán nhân quả. Có 102 nhóm theo biến kết quả, nhóm lớn nhất 8 mục, nên khoảng tin cậy dùng bootstrap theo nhóm.
 
-\subsection{Thiết kế Round 66}
+\subsection{Thiết kế thí nghiệm trên phần tổng hợp}
 
-Round 66 đo hệ trên phần tổng hợp theo cùng nguyên tắc với CLadder. Dữ liệu chia theo mã băm của biến kết quả thành 32 mục phát triển và 111 mục báo cáo, nên không có nhóm nào xuất hiện ở cả hai tập. Bốn hệ được so sánh. Hệ thứ nhất là Program-of-Thought, trong đó mô hình viết mã phân tích và mã chạy trong sandbox với tối đa hai lần sửa. Hệ thứ hai là Program-of-Thought có tự nhất quán trong cùng ngân sách token. Hệ thứ ba là Program-of-Thought kèm lời giải mẫu. Hệ thứ tư, hệ đề xuất, để mô hình sinh một đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát, engine ước lượng, và khi đặc tả không hợp lệ hệ dùng giá trị của Program-of-Thought, có tính token.
+Thí nghiệm này đo hệ trên phần tổng hợp theo cùng nguyên tắc với CLadder. Dữ liệu chia theo mã băm của biến kết quả thành 32 mục phát triển và 111 mục báo cáo, nên không có nhóm nào xuất hiện ở cả hai tập. Bốn hệ được so sánh. Hệ thứ nhất là Program-of-Thought, trong đó mô hình viết mã phân tích và mã chạy trong sandbox với tối đa hai lần sửa. Hệ thứ hai là Program-of-Thought có tự nhất quán trong cùng ngân sách token. Hệ thứ ba là Program-of-Thought kèm lời giải mẫu. Hệ thứ tư, hệ đề xuất, để mô hình sinh một đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát, engine ước lượng, và khi đặc tả không hợp lệ hệ dùng giá trị của Program-of-Thought, có tính token.
 
 Giả thuyết đăng ký trước là hệ đề xuất vượt baseline mạnh nhất ít nhất 8 điểm với cận dưới khoảng tin cậy theo nhóm lớn hơn 0, số token không vượt baseline mạnh nhất, và chỉ chạy 14B nếu 8B đạt thêm ít nhất 5 điểm. Đợt chạy thăm dò dùng 32 mục phát triển, chỉ nhằm kiểm tra tính khả thi: với 32 mục, chênh lệch 5 điểm còn nhỏ hơn hai mục.
 
