@@ -1,0 +1,101 @@
+{
+ "n": 810,
+ "stories": 17,
+ "backend": "vllm",
+ "stats": {
+  "plain_nothink_forced": 2,
+  "demo_text_forced": 0,
+  "ret1_engine_timeouts": 0,
+  "ret1_engine_max_s": 0.09,
+  "ret1_answered": 0.7716049382716049,
+  "ret1_json_ok": 0.9950617283950617,
+  "ret1_qtype_ok": 0.9925925925925926
+ },
+ "ceiling_answered": 0.9209876543209876,
+ "ceiling_acc_when_answered": 0.9906166219839142,
+ "acc_plain_nothink": 0.6382716049382716,
+ "parsed_plain_nothink": 1.0,
+ "tok_plain_nothink": 261.85925925925926,
+ "acc_demo_text": 0.6345679012345679,
+ "parsed_demo_text": 1.0,
+ "tok_demo_text": 174.17654320987654,
+ "acc_ret1": 0.7876543209876543,
+ "parsed_ret1": 1.0,
+ "tok_ret1": 455.179012345679,
+ "ret1_acc_when_answered": 0.8208,
+ "ret1-demo_text": [
+  0.15308641975308643,
+  0.1111111111111111,
+  0.1962962962962963
+ ],
+ "ret1-demo_text_story": [
+  0.15308641975308643,
+  0.06717277333886558,
+  0.24417485758244767
+ ],
+ "ret1-plain_nothink": [
+  0.14938271604938272,
+  0.11234567901234568,
+  0.18518518518518517
+ ],
+ "ret1-plain_nothink_story": [
+  0.14938271604938272,
+  0.05042918754124569,
+  0.24001659751037335
+ ],
+ "by_type": {
+  "plain_nothink_ok": {
+   "ate": 0.886,
+   "backadj": 0.488,
+   "collider_bias": 0.6,
+   "correlation": 0.617,
+   "det-counterfactual": 0.736,
+   "ett": 0.522,
+   "exp_away": 0.833,
+   "marginal": 0.617,
+   "nde": 0.6,
+   "nie": 0.616
+  },
+  "demo_text_ok": {
+   "ate": 0.846,
+   "backadj": 0.512,
+   "collider_bias": 1.0,
+   "correlation": 0.558,
+   "det-counterfactual": 0.648,
+   "ett": 0.673,
+   "exp_away": 1.0,
+   "marginal": 0.583,
+   "nde": 0.533,
+   "nie": 0.616
+  },
+  "ret1_ok": {
+   "ate": 0.87,
+   "backadj": 0.581,
+   "collider_bias": 1.0,
+   "correlation": 0.917,
+   "det-counterfactual": 0.736,
+   "ett": 0.681,
+   "exp_away": 1.0,
+   "marginal": 0.933,
+   "nde": 0.8,
+   "nie": 0.753
+  }
+ },
+ "by_rung": {
+  "plain_nothink_ok": {
+   "1": 0.622,
+   "2": 0.681,
+   "3": 0.616
+  },
+  "demo_text_ok": {
+   "1": 0.581,
+   "2": 0.681,
+   "3": 0.638
+  },
+  "ret1_ok": {
+   "1": 0.927,
+   "2": 0.728,
+   "3": 0.726
+  }
+ }
+}
