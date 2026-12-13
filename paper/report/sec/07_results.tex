@@ -88,7 +88,29 @@ Loại câu hỏi đọc đúng (\%) & \multicolumn{2}{c}{99,4} & \multicolumn{2
 \label{tab:families}
 \end{table}
 
-Giả thuyết đạt ở cả hai họ. Engine hơn baseline tốt hơn $+14{,}6$ điểm ở Llama và $+15{,}6$ điểm ở Granite, và bước dịch theo đúng lược đồ ở 99,4\% số câu ở cả hai họ mà không cần chỉnh gì. Ở Llama, mức tăng tập trung ở backadj (86,7\% so với 41,8\% của Suy luận ngắn), nie (87,8\% so với 59,7\%) và marginal (93,6\% so với 74,0\%), còn Engine thấp hơn Suy luận ngắn ở ate (74,8\% so với 87,6\%) và collider\_bias (57,1\% so với 64,3\%). Ở Granite, mức tăng tập trung ở marginal (92,0\% so với 54,4\%) và correlation (90,0\% so với 57,3\%). Engine tốn nhiều token hơn hai baseline ở các họ này, 455 đến 705 so với 175 đến 512, nhưng vẫn thấp xa 2397 token của Suy nghĩ đầy đủ ở Qwen3-8B. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo chỉ chạy trên tập kiểm chứng chéo với một hạt giống. Và chưa chạy mô hình 14B hay lớp quy ước cho hai họ này.
+Giả thuyết đạt ở cả hai họ. Engine hơn baseline tốt hơn $+14{,}6$ điểm ở Llama và $+15{,}6$ điểm ở Granite, và bước dịch theo đúng lược đồ ở 99,4\% số câu ở cả hai họ mà không cần chỉnh gì. Ở Llama, mức tăng tập trung ở backadj (86,7\% so với 41,8\% của Suy luận ngắn), nie (87,8\% so với 59,7\%) và marginal (93,6\% so với 74,0\%), còn Engine thấp hơn Suy luận ngắn ở ate (74,8\% so với 87,6\%) và collider\_bias (57,1\% so với 64,3\%). Ở Granite, mức tăng tập trung ở marginal (92,0\% so với 54,4\%) và correlation (90,0\% so với 57,3\%). Engine tốn nhiều token hơn hai baseline ở các họ này, 455 đến 705 so với 175 đến 512, nhưng vẫn thấp xa 2397 token của Suy nghĩ đầy đủ ở Qwen3-8B. Ta lặp lại phép đo trên 1100 câu ngẫu nhiên của tập 3302 câu chưa từng được đánh giá, cùng một tập cho cả hai họ.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Hai họ mô hình khác trên 1100 câu chưa từng được đánh giá của 23 câu chuyện, trong đó 625 câu nonsense. Độ đúng (\%). Khoảng tin cậy 95\% theo cụm câu chuyện.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Llama-3.1-8B & Granite-3.1-8B \\
+\midrule
+Suy luận ngắn & 64,3 & 66,1 \\
+Lời giải mẫu văn bản & 57,9 & 61,3 \\
+\textbf{Engine} & \textbf{79,2} & \textbf{80,7} \\
+Engine có lớp quy ước & 80,5 & 81,4 \\
+\midrule
+Engine trừ baseline tốt hơn & $+14{,}9\ [+10{,}1;+19{,}4]$ & $+14{,}6\ [+9{,}9;+18{,}4]$ \\
+Lớp quy ước trừ không có lớp & $+1{,}27\ [+0{,}51;+2{,}35]$ & $+0{,}64\ [+0{,}20;+1{,}12]$ \\
+Engine ở câu nonsense trừ ở câu còn lại & $-4{,}0$ & $+0{,}5$ \\
+\bottomrule
+\end{tabular}
+\label{tab:families-unseen}
+\end{table}
+
+Giả thuyết về Engine đạt ở cả hai họ trên dữ liệu mới, với mức hơn gần đúng mức ở tập kiểm chứng chéo. Lớp quy ước đạt ngưỡng $+1{,}0$ ở Llama và không đạt ở Granite, nơi nó chỉ phủ 2,5\% số câu với độ đúng 71,4\%, vì các quy tắc của nó được thiết kế trên bản dịch của Qwen3. Chênh lệch giữa câu nonsense và các câu còn lại nhỏ hơn ngưỡng 5 điểm ở cả hai họ, nên hệ không dựa vào nghĩa của tên biến, dù ở Llama chênh lệch $-4{,}0$ lớn hơn ở Qwen3. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo dùng một hạt giống trên một tập con ngẫu nhiên của các câu chưa dùng. Và chưa chạy mô hình 14B cho hai họ này.
 
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
 
