@@ -182,6 +182,21 @@ Câu hỏi đặt ra là kho lời giải mẫu ngoài có thể được thay b
 
 Vậy kiến thức về định dạng đặc tả và về loại câu hỏi mà kho ngoài cung cấp không có sẵn trong tham số của Qwen3-8B theo dạng hai hạt giống có thể mở ra. Đó là kết quả âm ở mức thăm dò, với một mô hình và 150 câu, và các giả thuyết của đợt chạy đầy đủ không được kiểm. Kết quả này không loại trừ việc đọc tri thức từ biểu diễn ẩn của mô hình, hướng đó chưa được đo.
 
+\subsection{Đọc đáp án từ biểu diễn ẩn của mô hình}
+
+Một cách hiểu khác của ý tưởng dùng chính mô hình làm nguồn tri thức là đọc thẳng biểu diễn bên trong, không qua văn bản mô hình sinh ra. Ta cho Qwen3-8B đọc từng câu với yêu cầu trả lời yes hoặc no ngay, lưu trạng thái ẩn của token cuối ở bảy lớp, và huấn luyện một probe hồi quy logistic trên 4621 câu của nửa dữ liệu đóng vai kho. Lớp và hệ số điều chuẩn được chọn bằng kiểm chứng chéo theo câu chuyện trong nửa đó, và 1620 câu kiểm chứng chéo chỉ được dùng một lần để đánh giá. Phép đo mang tính chẩn đoán và được đăng ký trước, kèm đối chứng nhãn xáo trộn trong từng câu chuyện và bộ phân loại bề mặt ở mục trước.
+
+Probe đạt 63,4\% ở lớp 32, trong khi đáp án mô hình nói ra từ logit của yes và no chỉ đạt 54,4\%. Hiệu $+9{,}0$ điểm với khoảng theo cụm $[+2{,}0;+16{,}3]$ cho thấy trạng thái ẩn chứa nhiều thông tin hơn điều mô hình nói ra khi bị ép trả lời thẳng. Probe cũng chọn lọc: nó hơn trung bình 100 probe huấn luyện trên nhãn xáo trộn $+12{,}9$ điểm, và không lần xáo trộn nào đạt bằng. Nhưng probe thấp hơn bộ phân loại bề mặt 12,0 điểm, khoảng $[-18{,}3;-6{,}4]$, thấp hơn suy nghĩ đầy đủ 14,9 điểm và thấp hơn engine 21,9 điểm. Theo loại câu hỏi, probe chỉ hơn bộ phân loại bề mặt ở backadj (68,0\% so với 50,4\%) và det-counterfactual (58,2\% so với 46,7\%). Khi dùng làm đáp án dự phòng cho 344 câu mà engine từ chối, probe cho độ đúng chung 82,3\%, thấp hơn dự phòng bằng chuỗi suy luận thông thường (85,3\%). Huấn luyện chỉ trên các câu anticommonsense của nửa dữ liệu kho, cho khớp với phân bố của tập đánh giá, không cải thiện kết quả (60,7\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figs/probe_layers.pdf}
+\caption{Độ đúng của probe theo lớp trên 1620 câu kiểm chứng chéo, so với đáp án mô hình nói ra, bộ phân loại bề mặt, suy nghĩ đầy đủ và engine. Độ đúng của probe tăng theo độ sâu của lớp và đạt cao nhất ở lớp 32.}
+\label{fig:probe}
+\end{figure}
+
+Kết luận của phép chẩn đoán như sau. Trạng thái ẩn của Qwen3-8B có thông tin về đáp án vượt mức ngẫu nhiên và vượt mức mô hình nói ra, và thông tin đó nằm ở các lớp sâu. Nó không vượt được những gì cách hỏi và các con số trong đề giải thích, nên không đủ để nói mô hình giữ tri thức nhân quả trong tham số theo nghĩa vượt khuôn mẫu. Probe cũng không cải thiện hệ. Một bộ phân loại bề mặt không dùng chú thích loại câu hỏi hay đồ thị, chỉ nhận các con số và câu chữ, đạt 75,6\% và, khi dùng làm đáp án dự phòng, đưa độ đúng của hệ từ 85,3\% lên 88,0\% với khoảng theo cụm $[-0{,}2;+6{,}1]$ cho hiệu $+2{,}7$ điểm. Phép đo này không đăng ký trước và khai thác lối tắt khuôn mẫu của CLadder bằng 4621 nhãn, nên được báo cáo như một giới hạn của bộ dữ liệu, không như một thành phần của hệ.
+
 \subsection{Về chỉ số}
 
 Trước hết cần biết một bộ phân loại không dùng mô hình ngôn ngữ đạt được bao nhiêu trên CLadder. Trên 3129 câu anticommonsense của 37 câu chuyện, ta chia năm phần theo câu chuyện. Hồi quy logistic trên TF-IDF của đề bài đạt 51,4\%, tức ngang ngẫu nhiên. Một bộ tăng cường độ dốc, không dùng mô hình ngôn ngữ nhưng dùng cả chú thích loại câu hỏi và loại đồ thị của bộ dữ liệu, nhận mười số phần trăm đầu tiên trong đề, hiệu của từng cặp trong sáu số đầu, loại câu hỏi, loại đồ thị và TF-IDF của câu hỏi cuối đạt 71,6\%, riêng ett 89,3\%, marginal 90,0\%, ate 80,3\% và collider\_bias 100\%. Bỏ TF-IDF của câu hỏi thì còn 49,4\%, nên tín hiệu đến từ việc kết hợp cách hỏi với các con số trong một khuôn cố định.

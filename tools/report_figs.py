@@ -111,3 +111,13 @@ for i, (k, lab, c) in enumerate([("pot", "Program-of-Thought", GREY), ("spec", "
 ax.set_xticks(x); ax.set_xticklabels([f"{l}\n{(dd.method == m).sum()} mục" for l, m in zip(labs, meths)], fontsize=7)
 ax.set_ylabel("Đúng trong 5% (%)"); ax.set_ylim(0, 118); ax.legend(fontsize=7, frameon=False, ncol=3, loc="upper center"); ax.grid(axis="y", alpha=.25, lw=.5)
 fig.tight_layout(); fig.savefig(f"{OUT}/causci_r68.pdf"); plt.close(fig)
+
+# Hình 8: probe theo lớp (results/probe/q3-8b/analysis.txt)
+lay = [12, 16, 20, 24, 28, 32, 36]; acc = [51.7, 52.7, 53.5, 58.5, 62.3, 63.4, 61.1]
+fig, ax = plt.subplots(figsize=(5.6, 3.0))
+ax.plot(lay, acc, "o-", color=NAVY, lw=1.6, label="Probe trên hidden state")
+for y_, lab, c_ in [(54.4, "Đáp án nói ra", GREY), (75.4, "Bộ phân loại bề mặt", "#B8860B"), (78.3, "Suy nghĩ đầy đủ", MID), (85.2, "Engine", LEAF)]:
+    ax.axhline(y_, color=c_, ls="--", lw=1); ax.text(36.4, y_, lab, fontsize=7, color=c_, va="center", ha="left")
+ax.set_xlim(11, 44); ax.set_xticks(lay); ax.set_xlabel("Lớp của Qwen3-8B"); ax.set_ylabel("Độ đúng trên dev (%)"); ax.set_ylim(48, 90)
+ax.legend(fontsize=7, frameon=False, loc="lower right", bbox_to_anchor=(0.78, 0.02)); ax.grid(alpha=.25, lw=.5)
+fig.tight_layout(); fig.savefig(f"{OUT}/probe_layers.pdf"); plt.close(fig)
