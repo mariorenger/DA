@@ -1,0 +1,20 @@
+train 4621 items (23 stories), dev 1620 (17 stories)
+spoken yes/no (logits, direct-answer prompt): train 52.8%, dev 54.4%
+PROBE dev: 63.40%
+SURFACE GBM dev: 75.37%
+stored on dev: B2 78.27, M1 85.25, B1 74.69
+H-K1 probe - GBM: -11.98 cluster [-18.29, -6.38] (needs >= +5.0, lower bound > 0)
+probe - spoken yes/no: +9.01 cluster [+1.97, +16.32]
+probe - B2 thinking: -14.88 cluster [-20.53, -8.68]
+probe - M1: -21.85 cluster [-26.44, -16.82]
+H-K3 selectivity: probe 63.40 minus mean shuffled 50.53 = +12.87 (needs >= +10); permutations reaching the probe: 0 of 100
+engine refused 344 dev items
+M1 with probe fallback 82.28, with GBM fallback 88.27, with plain CoT 85.25
+H-K2 probe fallback - GBM fallback: -5.99 cluster [-9.33, -2.76]
+  paired item interval [-7.35, -4.69] (needs >= +1.0, lower bound > 0)
+by type  probe: {'ate': 0.731, 'backadj': 0.68, 'collider_bias': 1.0, 'correlation': 0.585, 'det-counterfactual': 0.582, 'ett': 0.636, 'exp_away': 0.571, 'marginal': 0.536, 'nde': 0.721, 'nie': 0.647}
+by type  GBM:   {'ate': 0.909, 'backadj': 0.504, 'collider_bias': 1.0, 'correlation': 0.801, 'det-counterfactual': 0.467, 'ett': 0.954, 'exp_away': 0.714, 'marginal': 0.86, 'nde': 0.721, 'nie': 0.691}
+probe dev accuracy by layer (C chosen): {12: 0.517, 16: 0.527, 20: 0.535, 24: 0.585, 28: 0.623, 32: 0.634, 36: 0.611}
+GBM without gold annotations dev: 75.56%; M1 with this fallback 87.96 (plain CoT fallback 85.25, GBM with annotations 88.27)
+M1 with annotation-free GBM fallback minus M1 with plain CoT fallback: +2.72 cluster [-0.23, +6.12]
+by type, annotation-free GBM: {'ate': 0.905, 'backadj': 0.52, 'collider_bias': 1.0, 'correlation': 0.788, 'det-counterfactual': 0.473, 'ett': 0.937, 'exp_away': 0.857, 'marginal': 0.864, 'nde': 0.791, 'nie': 0.691}
