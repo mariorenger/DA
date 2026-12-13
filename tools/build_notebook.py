@@ -1155,6 +1155,14 @@ NOTEBOOKS = {
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
+    "R74_llama": """{
+    "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
+    "R74_granite": """{
+    "g": {"0,1": [("granite_confirm", "ibm-granite/granite-3.1-8b-instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
     "R73_llama0": """{
     "g": {"0,1": [("llama_dev0", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "dev", "--backend", "vllm", "--n_shards", "2", "--shard", "0",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1204,7 +1212,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
