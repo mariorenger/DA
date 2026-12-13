@@ -169,90 +169,96 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Kiểm chứng chéo trên các câu chuyện chưa dùng để thiết kế}{20}{subsection.7.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Các câu chưa từng được đánh giá}{21}{subsection.7.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Lặp lại trên Qwen3-14B}{21}{subsection.7.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Đặt cạnh lối tắt khuôn mẫu}{21}{subsection.7.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Phân tích}{21}{section.8}\protected@file@percent }
-\newlabel{sec:analysis}{{8}{21}{Phân tích}{section.8}{}}
-\newlabel{sec:analysis@cref}{{[section][8][]8}{[1][21][]21}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Theo loại truy vấn và theo bậc nhân quả}{21}{subsection.8.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate, engine kém hơn suy nghĩ đầy đủ.}}{22}{figure.caption.34}\protected@file@percent }
-\newlabel{fig:type}{{11}{22}{Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate, engine kém hơn suy nghĩ đầy đủ}{figure.caption.34}{}}
-\newlabel{fig:type@cref}{{[figure][11][]11}{[1][21][]22}}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng. Thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu.}}{22}{figure.caption.35}\protected@file@percent }
-\newlabel{fig:forest}{{12}{22}{Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng. Thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu}{figure.caption.35}{}}
-\newlabel{fig:forest@cref}{{[figure][12][]12}{[1][22][]22}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Sự không đồng đều giữa các câu chuyện}{22}{subsection.8.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Mức phụ thuộc vào số lời giải mẫu có chú thích, Qwen3-8B, 540 câu. Khi engine không trả lời, hệ dùng đáp án suy luận dự phòng.}}{23}{table.caption.36}\protected@file@percent }
-\newlabel{tab:demos}{{7}{23}{Mức phụ thuộc vào số lời giải mẫu có chú thích, Qwen3-8B, 540 câu. Khi engine không trả lời, hệ dùng đáp án suy luận dự phòng}{table.caption.36}{}}
-\newlabel{tab:demos@cref}{{[table][7][]7}{[1][23][]23}}
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Độ đúng theo số lời giải mẫu có chú thích.}}{23}{figure.caption.37}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Thành phần sai đầu tiên của bản dịch.}}{23}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:err}{{14}{23}{Thành phần sai đầu tiên của bản dịch}{figure.caption.37}{}}
-\newlabel{fig:err@cref}{{[figure][14][]14}{[1][23][]23}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Hai họ mô hình khác}{21}{subsection.7.5}\protected@file@percent }
+\newlabel{sec:families}{{7.5}{21}{Hai họ mô hình khác}{subsection.7.5}{}}
+\newlabel{sec:families@cref}{{[subsection][5][7]7.5}{[1][21][]21}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Hai họ mô hình khác trên tập kiểm chứng chéo, 1620 câu của 17 câu chuyện. Độ đúng (\%) và số token mỗi câu. Hiệu là Engine trừ baseline tốt hơn, với khoảng tin cậy 95\% theo cụm câu chuyện.}}{22}{table.caption.34}\protected@file@percent }
+\newlabel{tab:families}{{7}{22}{Hai họ mô hình khác trên tập kiểm chứng chéo, 1620 câu của 17 câu chuyện. Độ đúng (\%) và số token mỗi câu. Hiệu là Engine trừ baseline tốt hơn, với khoảng tin cậy 95\% theo cụm câu chuyện}{table.caption.34}{}}
+\newlabel{tab:families@cref}{{[table][7][]7}{[1][21][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Đặt cạnh lối tắt khuôn mẫu}{22}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Phân tích}{22}{section.8}\protected@file@percent }
+\newlabel{sec:analysis}{{8}{22}{Phân tích}{section.8}{}}
+\newlabel{sec:analysis@cref}{{[section][8][]8}{[1][22][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Theo loại truy vấn và theo bậc nhân quả}{22}{subsection.8.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate, engine kém hơn suy nghĩ đầy đủ.}}{22}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:type}{{11}{22}{Độ đúng của Qwen3-8B theo loại truy vấn trên tập báo cáo. Mức tăng tập trung ở các loại cần chọn tập điều chỉnh hoặc tính phản thực. Ở ate, engine kém hơn suy nghĩ đầy đủ}{figure.caption.35}{}}
+\newlabel{fig:type@cref}{{[figure][11][]11}{[1][22][]22}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng. Thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu.}}{23}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:forest}{{12}{23}{Hiệu của engine trừ suy nghĩ đầy đủ theo từng câu chuyện, tập báo cáo, Qwen3-8B. Vùng xanh nhạt là khoảng tin cậy bootstrap theo cụm câu chuyện của giá trị tổng, đường đậm là giá trị tổng. Thanh ngang là khoảng 95\% theo từng câu, kích thước chấm theo số câu}{figure.caption.36}{}}
+\newlabel{fig:forest@cref}{{[figure][12][]12}{[1][22][]23}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Mức phụ thuộc vào số lời giải mẫu có chú thích, Qwen3-8B, 540 câu. Khi engine không trả lời, hệ dùng đáp án suy luận dự phòng.}}{23}{table.caption.37}\protected@file@percent }
+\newlabel{tab:demos}{{8}{23}{Mức phụ thuộc vào số lời giải mẫu có chú thích, Qwen3-8B, 540 câu. Khi engine không trả lời, hệ dùng đáp án suy luận dự phòng}{table.caption.37}{}}
+\newlabel{tab:demos@cref}{{[table][8][]8}{[1][23][]23}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Sự không đồng đều giữa các câu chuyện}{23}{subsection.8.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Lượng chú thích cần cho bước dịch}{23}{subsection.8.3}\protected@file@percent }
 \newlabel{sec:demos}{{8.3}{23}{Lượng chú thích cần cho bước dịch}{subsection.8.3}{}}
-\newlabel{sec:demos@cref}{{[subsection][3][8]8.3}{[1][22][]23}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Phân tích lỗi của bước dịch}{23}{subsection.8.4}\protected@file@percent }
-\citation{causci2026}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Lớp quy ước trên bản dịch đã lưu. Kết quả khám phá, không có đăng ký trước, và được xác nhận ở Mục~\ref {sec:results} trên các câu chưa từng đánh giá.}}{24}{table.caption.38}\protected@file@percent }
+\newlabel{sec:demos@cref}{{[subsection][3][8]8.3}{[1][23][]23}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Độ đúng theo số lời giải mẫu có chú thích.}}{24}{figure.caption.38}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Thành phần sai đầu tiên của bản dịch.}}{24}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:err}{{14}{24}{Thành phần sai đầu tiên của bản dịch}{figure.caption.38}{}}
+\newlabel{fig:err@cref}{{[figure][14][]14}{[1][23][]24}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Lớp quy ước trên bản dịch đã lưu. Kết quả khám phá, không có đăng ký trước, và được xác nhận ở Mục~\ref {sec:results} trên các câu chưa từng đánh giá.}}{24}{table.caption.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Phân tích lỗi của bước dịch}{24}{subsection.8.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Lớp quy ước trên bản dịch đã lưu}{24}{subsection.8.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {9}Trục thứ hai: suy luận nhân quả trên dữ liệu bảng}{24}{section.9}\protected@file@percent }
 \newlabel{sec:tabular}{{9}{24}{Trục thứ hai: suy luận nhân quả trên dữ liệu bảng}{section.9}{}}
 \newlabel{sec:tabular@cref}{{[section][9][]9}{[1][24][]24}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Phần tổng hợp của CauSciBench}{24}{subsection.9.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref {sec:verifier}.}}{24}{figure.caption.39}\protected@file@percent }
-\newlabel{fig:tab}{{15}{24}{Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref {sec:verifier}}{figure.caption.39}{}}
-\newlabel{fig:tab@cref}{{[figure][15][]15}{[1][24][]24}}
-\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch.}}{25}{figure.caption.41}\protected@file@percent }
-\newlabel{fig:ceil}{{16}{25}{Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch}{figure.caption.41}{}}
-\newlabel{fig:ceil@cref}{{[figure][16][]16}{[1][25][]25}}
-\@writefile{toc}{\contentsline {paragraph}{Trần của engine.}{25}{section*.40}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Sàn.}{25}{section*.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Thiết kế thí nghiệm trên phần tổng hợp}{25}{subsection.9.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Đợt chạy thăm dò trên 32 mục phát triển, Qwen3-8B. Tỷ lệ mục nằm trong 5\% của hiệu ứng đúng, theo phương pháp. Token là số token sinh ra mỗi mục.}}{26}{table.caption.43}\protected@file@percent }
+\citation{causci2026}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref {sec:verifier}.}}{25}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:tab}{{15}{25}{Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref {sec:verifier}}{figure.caption.40}{}}
+\newlabel{fig:tab@cref}{{[figure][15][]15}{[1][25][]25}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Phần tổng hợp của CauSciBench}{25}{subsection.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Trần của engine.}{25}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sàn.}{25}{section*.43}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch.}}{26}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:ceil}{{16}{26}{Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch}{figure.caption.42}{}}
+\newlabel{fig:ceil@cref}{{[figure][16][]16}{[1][25][]26}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Đợt chạy thăm dò trên 32 mục phát triển, Qwen3-8B. Tỷ lệ mục nằm trong 5\% của hiệu ứng đúng, theo phương pháp. Token là số token sinh ra mỗi mục.}}{26}{table.caption.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Thiết kế thí nghiệm trên phần tổng hợp}{26}{subsection.9.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Kết quả đợt chạy thăm dò}{26}{subsection.9.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Bộ kiểm thiết kế dựa trên dữ liệu}{26}{subsection.9.4}\protected@file@percent }
-\newlabel{sec:verifier}{{9.4}{26}{Bộ kiểm thiết kế dựa trên dữ liệu}{subsection.9.4}{}}
-\newlabel{sec:verifier@cref}{{[subsection][4][9]9.4}{[1][26][]26}}
-\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi.}}{27}{figure.caption.44}\protected@file@percent }
-\newlabel{fig:r68}{{17}{27}{Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi}{figure.caption.44}{}}
-\newlabel{fig:r68@cref}{{[figure][17][]17}{[1][27][]27}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Bộ kiểm thiết kế dựa trên dữ liệu}{27}{subsection.9.4}\protected@file@percent }
+\newlabel{sec:verifier}{{9.4}{27}{Bộ kiểm thiết kế dựa trên dữ liệu}{subsection.9.4}{}}
+\newlabel{sec:verifier@cref}{{[subsection][4][9]9.4}{[1][27][]27}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Kết quả của bộ kiểm thiết kế}{27}{subsection.9.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi.}}{28}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:r68}{{17}{28}{Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi}{figure.caption.45}{}}
+\newlabel{fig:r68@cref}{{[figure][17][]17}{[1][27][]28}}
 \citation{sawarni2026crb}
-\@writefile{toc}{\contentsline {section}{\numberline {10}Những hướng không đạt}{28}{section.10}\protected@file@percent }
-\newlabel{sec:negative}{{10}{28}{Những hướng không đạt}{section.10}{}}
-\newlabel{sec:negative@cref}{{[section][10][]10}{[1][28][]28}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Cổng dữ liệu thật: CausalReasoningBenchmark}{28}{subsection.10.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Các hướng không đạt ngưỡng đăng ký. CI là khoảng tin cậy 95\%.}}{28}{table.caption.45}\protected@file@percent }
-\newlabel{tab:negative}{{10}{28}{Các hướng không đạt ngưỡng đăng ký. CI là khoảng tin cậy 95\%}{table.caption.45}{}}
-\newlabel{tab:negative@cref}{{[table][10][]10}{[1][28][]28}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Định tuyến đáp án dự phòng}{29}{subsection.10.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Chuyển tri thức từ kho văn bản vào tham số của mô hình}{29}{subsection.10.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Mô hình tự viết lời giải mẫu.}{29}{section*.46}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Độ đúng của probe theo lớp trên 1620 câu kiểm chứng chéo, so với đáp án mô hình nói ra, bộ phân loại bề mặt, suy nghĩ đầy đủ và engine. Độ đúng của probe tăng theo độ sâu của lớp và đạt cao nhất ở lớp 32.}}{30}{figure.caption.48}\protected@file@percent }
-\newlabel{fig:probe}{{18}{30}{Độ đúng của probe theo lớp trên 1620 câu kiểm chứng chéo, so với đáp án mô hình nói ra, bộ phân loại bề mặt, suy nghĩ đầy đủ và engine. Độ đúng của probe tăng theo độ sâu của lớp và đạt cao nhất ở lớp 32}{figure.caption.48}{}}
-\newlabel{fig:probe@cref}{{[figure][18][]18}{[1][30][]30}}
-\@writefile{toc}{\contentsline {paragraph}{Đọc đáp án từ trạng thái ẩn.}{30}{section*.47}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11}Hạn chế và kết luận}{30}{section.11}\protected@file@percent }
-\newlabel{sec:conclusion}{{11}{30}{Hạn chế và kết luận}{section.11}{}}
-\newlabel{sec:conclusion@cref}{{[section][11][]11}{[1][30][]30}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Phạm vi được phép tuyên bố}{30}{subsection.11.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Hạn chế}{31}{subsection.11.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Kết luận}{31}{subsection.11.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A}Thiết lập thực nghiệm}{31}{appendix.A}\protected@file@percent }
-\newlabel{app:setup}{{A}{31}{Thiết lập thực nghiệm}{appendix.A}{}}
-\newlabel{app:setup@cref}{{[appendix][1][2147483647]A}{[1][31][]31}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Mô hình, phần cứng và tham số giải mã}{31}{subsection.A.1}\protected@file@percent }
-\bibstyle{plain}
-\bibdata{../refs,refsreport}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Các hướng không đạt ngưỡng đăng ký. CI là khoảng tin cậy 95\%.}}{29}{table.caption.46}\protected@file@percent }
+\newlabel{tab:negative}{{11}{29}{Các hướng không đạt ngưỡng đăng ký. CI là khoảng tin cậy 95\%}{table.caption.46}{}}
+\newlabel{tab:negative@cref}{{[table][11][]11}{[1][29][]29}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Những hướng không đạt}{29}{section.10}\protected@file@percent }
+\newlabel{sec:negative}{{10}{29}{Những hướng không đạt}{section.10}{}}
+\newlabel{sec:negative@cref}{{[section][10][]10}{[1][28][]29}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Cổng dữ liệu thật: CausalReasoningBenchmark}{29}{subsection.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Định tuyến đáp án dự phòng}{30}{subsection.10.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Chuyển tri thức từ kho văn bản vào tham số của mô hình}{30}{subsection.10.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mô hình tự viết lời giải mẫu.}{30}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Đọc đáp án từ trạng thái ẩn.}{30}{section*.48}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Độ đúng của probe theo lớp trên 1620 câu kiểm chứng chéo, so với đáp án mô hình nói ra, bộ phân loại bề mặt, suy nghĩ đầy đủ và engine. Độ đúng của probe tăng theo độ sâu của lớp và đạt cao nhất ở lớp 32.}}{31}{figure.caption.49}\protected@file@percent }
+\newlabel{fig:probe}{{18}{31}{Độ đúng của probe theo lớp trên 1620 câu kiểm chứng chéo, so với đáp án mô hình nói ra, bộ phân loại bề mặt, suy nghĩ đầy đủ và engine. Độ đúng của probe tăng theo độ sâu của lớp và đạt cao nhất ở lớp 32}{figure.caption.49}{}}
+\newlabel{fig:probe@cref}{{[figure][18][]18}{[1][31][]31}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Hạn chế và kết luận}{31}{section.11}\protected@file@percent }
+\newlabel{sec:conclusion}{{11}{31}{Hạn chế và kết luận}{section.11}{}}
+\newlabel{sec:conclusion@cref}{{[section][11][]11}{[1][31][]31}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Phạm vi được phép tuyên bố}{31}{subsection.11.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Hạn chế}{32}{subsection.11.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Kết luận}{32}{subsection.11.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Thiết lập thực nghiệm}{32}{appendix.A}\protected@file@percent }
+\newlabel{app:setup}{{A}{32}{Thiết lập thực nghiệm}{appendix.A}{}}
+\newlabel{app:setup@cref}{{[appendix][1][2147483647]A}{[1][32][]32}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Mô hình, phần cứng và tham số giải mã}{32}{subsection.A.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Quy trình thống kê}{32}{subsection.A.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Mã và kết quả}{32}{subsection.A.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Nhật ký tính toán của các đợt chạy cuối}{32}{subsection.A.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Các đợt chạy GPU của giai đoạn cuối. Giờ GPU là thời gian một kernel hai T4 chạy, làm tròn.}}{32}{table.caption.49}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}Danh mục giả thuyết đã đăng ký và phán quyết}{32}{appendix.B}\protected@file@percent }
-\newlabel{app:hyp}{{B}{32}{Danh mục giả thuyết đã đăng ký và phán quyết}{appendix.B}{}}
-\newlabel{app:hyp@cref}{{[appendix][2][2147483647]B}{[1][32][]32}}
+\bibstyle{plain}
+\bibdata{../refs,refsreport}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Nhật ký tính toán của các đợt chạy cuối}{33}{subsection.A.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Các đợt chạy GPU của giai đoạn cuối. Giờ GPU là thời gian một kernel hai T4 chạy, làm tròn.}}{33}{table.caption.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Danh mục giả thuyết đã đăng ký và phán quyết}{33}{appendix.B}\protected@file@percent }
+\newlabel{app:hyp}{{B}{33}{Danh mục giả thuyết đã đăng ký và phán quyết}{appendix.B}{}}
+\newlabel{app:hyp@cref}{{[appendix][2][2147483647]B}{[1][33][]33}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Giả thuyết đăng ký và phán quyết. CI là khoảng tin cậy 95\%; cụm là bootstrap theo câu chuyện hoặc theo nhóm biến kết quả.}}{34}{table.caption.51}\protected@file@percent }
 \bibcite{causci2026}{1}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Giả thuyết đăng ký và phán quyết. CI là khoảng tin cậy 95\%; cụm là bootstrap theo câu chuyện hoặc theo nhóm biến kết quả.}}{33}{table.caption.50}\protected@file@percent }
 \bibcite{angrist1996iv}{2}
 \bibcite{cameron2008wild}{3}
 \bibcite{chen2022pot}{4}
@@ -274,4 +280,4 @@
 \bibcite{shpitser2006id}{20}
 \bibcite{ye2023satlm}{21}
 \bibcite{yu2023genread}{22}
-\gdef \@abspage@last{35}
+\gdef \@abspage@last{36}

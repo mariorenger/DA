@@ -61,6 +61,35 @@ Các đáp án qua lớp quy ước chiếm 4,4\% số câu và đúng 87,7\%, c
 
 Engine hơn baseline mạnh nhất, là lời giải mẫu dạng văn bản, $+11{,}4$ điểm. Khoảng tin cậy là $[+6{,}8;+15{,}9]$ theo câu và $[+4{,}5;+18{,}9]$ theo cụm, và hệ dùng 0,52 lần token của suy nghĩ đầy đủ. Phần thắng đến từ backadj, tăng từ 55,3\% lên 93,4\%, và ett, từ 65,2\% lên 93,5\%. Ở nde engine thấp hơn suy nghĩ đầy đủ, khớp với phần engine chưa phủ. Như vậy mức tăng so với baseline mạnh nhất cùng chi phí có ở cả hai mô hình trên 7 tỷ tham số.
 
+\subsection{Hai họ mô hình khác}
+\label{sec:families}
+
+Để kiểm tra kết quả có đặc thù cho Qwen3 hay không, ta chạy cùng hệ, cùng lời nhắc, cùng engine và cùng kho lời giải mẫu trên hai họ mô hình 8 tỷ tham số khác, Llama-3.1-8B-Instruct và Granite-3.1-8B-Instruct, trên tập kiểm chứng chéo. Không đổi lời nhắc hay lược đồ cho họ nào. Hai họ này không có chế độ suy nghĩ, nên baseline mạnh nhất là Suy luận ngắn hoặc Lời giải mẫu văn bản. Giả thuyết đăng ký là Engine hơn baseline tốt hơn ít nhất 5 điểm với cận dưới của khoảng theo cụm câu chuyện lớn hơn 0.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Hai họ mô hình khác trên tập kiểm chứng chéo, 1620 câu của 17 câu chuyện. Độ đúng (\%) và số token mỗi câu. Hiệu là Engine trừ baseline tốt hơn, với khoảng tin cậy 95\% theo cụm câu chuyện.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Llama-3.1-8B} & \multicolumn{2}{c}{Granite-3.1-8B} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Hệ & Độ đúng & Token & Độ đúng & Token & \\
+\midrule
+Suy luận ngắn & 66,3 & 512 & 61,9 & 264 & \\
+Lời giải mẫu văn bản & 57,1 & 253 & 62,4 & 175 & \\
+\textbf{Engine} & \textbf{80,9} & 705 & \textbf{77,9} & 455 & \\
+\midrule
+Hiệu so với baseline tốt hơn & \multicolumn{2}{c}{$+14{,}6\ [+11{,}0;+18{,}4]$} & \multicolumn{2}{c}{$+15{,}6\ [+7{,}4;+24{,}0]$} & \\
+Engine trả lời (\%) & \multicolumn{2}{c}{76,3} & \multicolumn{2}{c}{77,3} & \\
+JSON hợp lệ (\%) & \multicolumn{2}{c}{99,4} & \multicolumn{2}{c}{99,4} & \\
+Loại câu hỏi đọc đúng (\%) & \multicolumn{2}{c}{99,4} & \multicolumn{2}{c}{98,8} & \\
+\bottomrule
+\end{tabular}
+\label{tab:families}
+\end{table}
+
+Giả thuyết đạt ở cả hai họ. Engine hơn baseline tốt hơn $+14{,}6$ điểm ở Llama và $+15{,}6$ điểm ở Granite, và bước dịch theo đúng lược đồ ở 99,4\% số câu ở cả hai họ mà không cần chỉnh gì. Ở Llama, mức tăng tập trung ở backadj (86,7\% so với 41,8\% của Suy luận ngắn), nie (87,8\% so với 59,7\%) và marginal (93,6\% so với 74,0\%), còn Engine thấp hơn Suy luận ngắn ở ate (74,8\% so với 87,6\%) và collider\_bias (57,1\% so với 64,3\%). Ở Granite, mức tăng tập trung ở marginal (92,0\% so với 54,4\%) và correlation (90,0\% so với 57,3\%). Engine tốn nhiều token hơn hai baseline ở các họ này, 455 đến 705 so với 175 đến 512, nhưng vẫn thấp xa 2397 token của Suy nghĩ đầy đủ ở Qwen3-8B. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo chỉ chạy trên tập kiểm chứng chéo với một hạt giống. Và chưa chạy mô hình 14B hay lớp quy ước cho hai họ này.
+
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
 
 Bộ phân loại ở Mục~\ref{sec:floor} đạt 75,4\% trên tập kiểm chứng chéo, thấp hơn Engine 9,8 điểm và sát Suy nghĩ đầy đủ. Ở ett, bộ phân loại đạt 95,4\%, cao hơn Engine (71,1\%). Ở backadj và det-counterfactual, Engine đạt 79,7\% và 88,5\%, còn bộ phân loại chỉ 50,4\% và 46,7\%. Phần mức tăng của Engine mà khuôn mẫu không giải thích được vì vậy nằm ở những loại cần chọn tập điều chỉnh hoặc tính phản thực, không nằm ở các loại chỉ cần so hai xác suất.

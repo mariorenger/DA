@@ -12,7 +12,7 @@ Báo cáo này đề xuất đưa phần suy luận nhân quả ra khỏi mô h�
 \label{fig:overview}
 \end{figure}
 
-\paragraph{Kết quả chính.} Trên CLadder, với các câu chuyện chưa dùng để thiết kế, Qwen3-8B đạt 85,2\% khi dùng hệ này, so với 78,3\% của suy luận dài. Mức hơn là 7,0 điểm với khoảng tin cậy theo cụm câu chuyện $[+2{,}4;+12{,}1]$, ở 0,34 lần số token. Trên 3302 câu chưa từng được đánh giá, hệ hơn lời giải mẫu dạng văn bản 15,6 điểm. Qwen3-14B hơn baseline mạnh nhất 11,4 điểm. Trên dữ liệu bảng tổng hợp, một bộ kiểm thiết kế dựa trên dữ liệu đưa độ đúng của Qwen3-8B từ 60,4\% lên 70,3\%, và hơn Program-of-Thought tự nhất quán 25,2 điểm với 0,13 lần số token.
+\paragraph{Kết quả chính.} Trên CLadder, với các câu chuyện chưa dùng để thiết kế, Qwen3-8B đạt 85,2\% khi dùng hệ này, so với 78,3\% của suy luận dài. Mức hơn là 7,0 điểm với khoảng tin cậy theo cụm câu chuyện $[+2{,}4;+12{,}1]$, ở 0,34 lần số token. Trên 3302 câu chưa từng được đánh giá, hệ hơn lời giải mẫu dạng văn bản 15,6 điểm. Qwen3-14B hơn baseline mạnh nhất 11,4 điểm. Trên hai họ mô hình khác, Llama-3.1-8B và Granite-3.1-8B, hệ hơn baseline tốt hơn lần lượt 14,6 và 15,6 điểm. Trên dữ liệu bảng tổng hợp, một bộ kiểm thiết kế dựa trên dữ liệu đưa độ đúng của Qwen3-8B từ 60,4\% lên 70,3\%, và hơn Program-of-Thought tự nhất quán 25,2 điểm với 0,13 lần số token.
 
 \paragraph{Đóng góp.} Báo cáo có bốn đóng góp.
 \begin{enumerate}
@@ -22,4 +22,4 @@ Báo cáo này đề xuất đưa phần suy luận nhân quả ra khỏi mô h�
 \item Một trục dữ liệu bảng với bộ kiểm thiết kế dựa trên dữ liệu, kèm các kết quả âm có đăng ký trước về những hướng thay kho văn bản bằng tri thức trong tham số của mô hình (Chương~\ref{sec:tabular} và~\ref{sec:negative}).
 \end{enumerate}
 
-\paragraph{Giới hạn của các tuyên bố.} Báo cáo không tuyên bố tính mới về thuật toán. Cho mô hình dịch bài toán sang biểu diễn hình thức rồi giao cho bộ giải xác định đã có tiền lệ (Chương~\ref{sec:related}). CLadder là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu, nên không thể dựa riêng vào nó để nói hệ đúng cho mọi miền. Hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới. Chỉ một họ mô hình được đo. Mọi giả thuyết và ngưỡng được ghi trước khi chạy, và kết quả âm được báo cáo cùng kết quả dương.
+\paragraph{Giới hạn của các tuyên bố.} Báo cáo không tuyên bố tính mới về thuật toán. Cho mô hình dịch bài toán sang biểu diễn hình thức rồi giao cho bộ giải xác định đã có tiền lệ (Chương~\ref{sec:related}). CLadder là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu, nên không thể dựa riêng vào nó để nói hệ đúng cho mọi miền. Hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới. Ngoài Qwen3, hai họ mô hình khác chỉ được đo trên tập kiểm chứng chéo. Mọi giả thuyết và ngưỡng được ghi trước khi chạy, và kết quả âm được báo cáo cùng kết quả dương.
