@@ -1,0 +1,22 @@
+\section{Hạn chế và kết luận}
+\label{sec:conclusion}
+
+\subsection{Phạm vi được phép tuyên bố}
+
+Số liệu hỗ trợ bốn tuyên bố.
+\begin{enumerate}
+\item Trên CLadder và với Qwen3-8B và 14B, hệ trong đó engine định danh thay vị trí của truy hồi văn bản cho độ đúng cao hơn baseline mạnh nhất cùng chi phí. Ở tập kiểm chứng chéo, mức hơn Suy nghĩ đầy đủ là $+7{,}0$ điểm với khoảng theo cụm câu chuyện $[+2{,}4;+12{,}1]$ và 0,34 lần số token, và mức hơn Lời giải mẫu văn bản là $+9{,}6$ điểm.
+\item Mức tăng này lặp lại trên 3302 câu chưa từng được đánh giá, nơi hệ hơn Lời giải mẫu văn bản 15,6 điểm.
+\item Khâu yếu của hệ là bước dịch cấu trúc đồ thị, không phải engine, và hệ cần khoảng hai lời giải mẫu có chú thích cho mỗi miền.
+\item Trên phần tổng hợp của CauSciBench, bộ kiểm thiết kế dựa trên dữ liệu đưa độ đúng của Qwen3-8B từ 60,4\% lên 70,3\%, hơn Chương trình một mẫu 20,7 điểm và hơn Chương trình tự nhất quán 25,2 điểm, với 0,13 lần số token. Ở Qwen3-14B mức hơn Chương trình tự nhất quán là 9,9 điểm với cận dưới của khoảng tin cậy bằng 0, nên không đạt điều kiện đăng ký.
+\end{enumerate}
+
+Báo cáo không tuyên bố tính mới về thuật toán, không tuyên bố hệ không cần dữ liệu, không tuyên bố hệ đúng cho mọi miền, và không tuyên bố hệ hơn mọi hệ truy hồi có cấu trúc, vì đối chứng truy hồi có cấu trúc kiểu đồ thị nhân quả chưa được chạy.
+
+\subsection{Hạn chế}
+
+Dữ liệu chính là CLadder, tổng hợp và theo khuôn mẫu, và một bộ phân loại không dùng mô hình ngôn ngữ đạt 75,4\% trên tập kiểm chứng chéo, nên phần lớn lợi thế của suy luận dài so với đoán theo khuôn mẫu là khiêm tốn. Chỉ một họ mô hình được đo. Trên dữ liệu bảng, hai quy tắc của bộ kiểm dựa vào cách bộ sinh dữ liệu dựng thiết kế, các lựa chọn bộ ước lượng được cố định sau khi nhìn dữ liệu, phương pháp vẫn bị chọn sai ở khoảng một nửa số mục, và cổng trên dữ liệu thật CausalReasoningBenchmark không đạt, nên chưa có bằng chứng trên dữ liệu thật. Lớp quy ước chỉ được xác nhận cho cách diễn đạt chưa thấy của các khuôn mẫu đã biết. Tính trung thực của câu trả lời văn bản do mô hình viết lại chưa được đo. Hai cách thay kho ngoài bằng tri thức trong tham số của mô hình đều không cho cải thiện.
+
+\subsection{Kết luận}
+
+Nghiên cứu sơ bộ cho thấy mô hình nhỏ đọc chuỗi suy luận chứ không suy luận qua chuỗi, nên cải thiện chuỗi bên trong mô hình là chưa đủ. Hệ đề xuất đưa phép suy luận nhân quả ra khỏi mô hình và giao cho một engine định danh xác định, để mô hình chỉ lo phần ngôn ngữ. Với mô hình lớn hơn 7 tỷ tham số, hệ đạt khoảng 85\% đến 90\% trên CLadder ở một phần ba chi phí của suy luận dài, và mọi lỗi quy được về một thành phần đo được. Điều còn thiếu là một bộ dữ liệu thật mà hệ vượt baseline, một họ mô hình thứ hai, và một đối chứng truy hồi có cấu trúc cùng số token.

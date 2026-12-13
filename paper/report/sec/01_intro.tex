@@ -1,0 +1,25 @@
+\section{Giới thiệu}
+\label{sec:intro}
+
+Mô hình ngôn ngữ lớn đọc hiểu khá tốt, nhưng câu hỏi nhân quả khó hơn một câu đọc hiểu thông thường. Để biết một loại thuốc có làm giảm tử vong hay không, người trả lời phải tách tác dụng của thuốc khỏi các yếu tố gây nhiễu. Họ phải chọn đúng tập biến cần điều chỉnh, hoặc nhận ra rằng với cấu trúc đã cho thì đại lượng này không thể ước lượng. Lý thuyết can thiệp của Pearl \cite{pearl2009causality} cho lời giải chính xác của các phép tính ấy. Mô hình ngôn ngữ thì chỉ sinh văn bản, và không có gì bảo đảm nó tính đúng. Trên bộ CLadder \cite{jin2023cladder}, các mô hình mở cỡ 8 tỷ tham số khi suy luận dài đạt khoảng 78\% độ đúng, và chỉ từ 42\% đến 60\% ở các loại câu hỏi cần chọn tập điều chỉnh hoặc tính phản thực.
+
+Báo cáo này đề xuất đưa phần suy luận nhân quả ra khỏi mô hình. Mô hình ngôn ngữ chỉ đọc câu chuyện và viết lại cấu trúc nhân quả thành một đặc tả hình thức. Một engine xác định, dùng thuật toán định danh, quyết định đại lượng có ước lượng được không và tính ra đáp án. Hình~\ref{fig:overview} cho thấy toàn bộ hệ thống và theo dõi một câu hỏi thật của CLadder qua bảy bước. Câu hỏi nói rằng giới tính ảnh hưởng đến cả việc điều trị lẫn hồi phục, và hỏi điều trị có làm tăng khả năng hồi phục hay không. Mô hình viết ra đồ thị và các xác suất. Việc tìm tập điều chỉnh $\{V_1\}$ và tính $0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}210$ do engine làm.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_overview.pdf}
+\caption{Hệ thống và một câu hỏi thật của CLadder đi qua bảy bước. Cột trái ghi bước và bên thực hiện, khung giữa là nội dung thật ở bước đó, cột phải là ghi chú. Màu xanh dương là phần do mô hình ngôn ngữ thực hiện, màu xanh lá là các thành phần xác định, màu cam là nhánh dự phòng. Đặc tả ở bước 3 là đặc tả đúng của câu hỏi viết theo lược đồ, dùng để minh họa, không phải một đầu ra cụ thể của mô hình. Câu trả lời ở bước 7 được dịch sang tiếng Việt.}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{Kết quả chính.} Trên CLadder, với các câu chuyện chưa dùng để thiết kế, Qwen3-8B đạt 85,2\% khi dùng hệ này, so với 78,3\% của suy luận dài. Mức hơn là 7,0 điểm với khoảng tin cậy theo cụm câu chuyện $[+2{,}4;+12{,}1]$, ở 0,34 lần số token. Trên 3302 câu chưa từng được đánh giá, hệ hơn lời giải mẫu dạng văn bản 15,6 điểm. Qwen3-14B hơn baseline mạnh nhất 11,4 điểm. Trên dữ liệu bảng tổng hợp, một bộ kiểm thiết kế dựa trên dữ liệu đưa độ đúng của Qwen3-8B từ 60,4\% lên 70,3\%, và hơn Program-of-Thought tự nhất quán 25,2 điểm với 0,13 lần số token.
+
+\paragraph{Đóng góp.} Báo cáo có bốn đóng góp.
+\begin{enumerate}
+\item Một hệ thống gồm truy hồi lời giải mẫu, bộ dịch sang đặc tả JSON, engine định danh và bộ diễn đạt, cùng một mô hình hình thức phân rã sai số của hệ thành lỗi dịch và lỗi engine (Chương~\ref{sec:method}).
+\item Một so sánh có đối chứng cùng chi phí với suy luận dài và với lời giải mẫu dạng văn bản, trên hai mô hình lớn hơn 7 tỷ tham số, có khoảng tin cậy theo cụm câu chuyện, một tập kiểm chứng chéo và một tập chưa từng được đánh giá (Chương~\ref{sec:results}).
+\item Các phân tích làm rõ mức tăng đến từ đâu: theo loại câu hỏi, theo câu chuyện, theo lượng chú thích, theo thành phần lỗi, và so với một bộ phân loại khai thác khuôn mẫu của bộ dữ liệu (Chương~\ref{sec:analysis}).
+\item Một trục dữ liệu bảng với bộ kiểm thiết kế dựa trên dữ liệu, kèm các kết quả âm có đăng ký trước về những hướng thay kho văn bản bằng tri thức trong tham số của mô hình (Chương~\ref{sec:tabular} và~\ref{sec:negative}).
+\end{enumerate}
+
+\paragraph{Giới hạn của các tuyên bố.} Báo cáo không tuyên bố tính mới về thuật toán. Cho mô hình dịch bài toán sang biểu diễn hình thức rồi giao cho bộ giải xác định đã có tiền lệ (Chương~\ref{sec:related}). CLadder là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu, nên không thể dựa riêng vào nó để nói hệ đúng cho mọi miền. Hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới. Chỉ một họ mô hình được đo. Mọi giả thuyết và ngưỡng được ghi trước khi chạy, và kết quả âm được báo cáo cùng kết quả dương.

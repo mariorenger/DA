@@ -7,7 +7,6 @@ from diag import *
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "paper", "report", "figs")
 os.makedirs(OUT, exist_ok=True)
-MONO = "DejaVu Sans Mono"
 FIGS = {}
 
 
@@ -21,50 +20,7 @@ def badge(c, x, y, n):
 
 
 # ------------------------------------------------------------------ kiến trúc tổng thể
-@fig
-def fig_arch():
-    c = Canvas(16.4, 12.6, "fig_arch")
-    lx = 0.0
-    for fc, ec, lab in [(BLUE_F, NAVY, "mô hình ngôn ngữ"), (GREEN_F, LEAF, "thành phần xác định"), (SAND_F, RUST, "nhánh dự phòng"), (GREY_F, MID, "dữ liệu")]:
-        c.rect(lx, 12.1, 0.45, 0.35, fc=fc, ec=ec, ls="-", lw=0.8, r=0.05, z=2)
-        c.text(lx + 0.6, 12.28, lab, fs=7, ha="left")
-        lx += 0.6 + 0.145 * len(lab) + 0.5
-    y1, h1 = 8.3, 2.3
-    Q = c.box(0.0, y1, 3.1, h1, "câu chuyện,\nxác suất cho trước,\ncâu hỏi yes/no", GREY_F, MID, title="Câu hỏi q", fs=8.5)
-    K = c.box(4.9, 10.85, 3.0, 1.15, "mẫu có đặc tả đúng", GREY_F, MID, title="Kho lời giải mẫu", fs=8)
-    R = c.box(4.0, y1, 3.1, h1, "giữ khung câu hỏi\nTF-IDF, cosin\ntop-4 lời giải mẫu", GREEN_F, LEAF, title="Truy hồi", fs=8.5)
-    P = c.box(8.0, y1, 3.0, h1, "chỉ dẫn lược đồ\n4 lời giải mẫu\ncâu hỏi q", GREEN_F, LEAF, title="Ghép lời nhắc", fs=8.5)
-    L = c.box(11.9, y1, 4.5, h1, "Qwen3-8B hoặc 14B\ntrọng số giữ nguyên\ngiải mã tham lam", BLUE_F, NAVY, title="Bước dịch", fs=8.5)
-    for b, n in [(Q, 1), (R, 2), (P, 3), (L, 4)]:
-        badge(c, b["x"] + 0.3, b["y"] + b["h"] + 0.38, n)
-    c.arrow([Q["r"], R["l"]]); c.arrow([R["r"], P["l"]]); c.arrow([P["r"], L["l"]])
-    c.arrow([(6.4, 10.85), (6.4, y1 + h1)], color=MID)
-    c.arrow([(Q["c"][0], Q["y"]), (Q["c"][0], 7.5), (P["c"][0], 7.5), (P["c"][0], y1)], color=MID,
-            label="câu hỏi q đi thẳng vào lời nhắc", lpos=0.5, loff=(0, 0.3), lfs=7, lcolor=MID)
-    y2, h2 = 4.3, 2.4
-    J = c.box(12.2, y2, 4.2, h2, '{"edges": [...],\n "query": "ate",\n "treatment": "X",\n "probabilities": [...]}', GREY_F, MID, title="Đặc tả J", fs=7.8, family=MONO, ha="left")
-    V = c.box(8.5, y2, 3.0, h2, "JSON hợp lệ\nkhông có chu trình\nbiến khai báo đủ", GREEN_F, LEAF, title="Kiểm lược đồ", fs=8.5)
-    E = c.box(4.6, y2, 3.2, h2, "thuật toán ID (y0)\noracle xác suất\ntính đại lượng τ", GREEN_F, LEAF, title="Engine định danh", fs=8.5)
-    D = c.box(0.0, y2, 3.9, h2, "so τ với ngưỡng\ntheo chiều yes_if\nsuy ra yes hoặc no", GREEN_F, LEAF, title="Quy tắc quyết định", fs=8.5)
-    for b, n in [(J, 5), (V, 6), (E, 7), (D, 8)]:
-        badge(c, b["x"] + 0.3, b["y"] + b["h"] + 0.38, n)
-    c.arrow([(14.3, y1), (14.3, y2 + h2)])
-    c.arrow([J["l"], V["r"]]); c.arrow([V["l"], E["r"]]); c.arrow([E["l"], D["r"]])
-    y3, h3 = 0.4, 2.3
-    A = c.box(0.0, y3, 3.9, h3, "dựng văn bản từ vết\ncờ chế độ gắn kèm", GREEN_F, LEAF, title="Bộ diễn đạt", fs=8.5)
-    Ans = c.box(4.6, y3, 4.3, h3, "cấu trúc, đại lượng, giá trị τ\nkết luận yes/no, cờ chế độ", GREY_F, MID, title="Câu trả lời có vết", fs=8.5)
-    F = c.box(10.0, y3, 6.4, h3, "suy luận dài của chính mô hình\ncó tính token", SAND_F, RUST, title="Dự phòng", fs=8.5)
-    badge(c, A["x"] + 0.3, A["y"] + A["h"] + 0.38, 9)
-    c.arrow([D["b"], A["t"]]); c.arrow([A["r"], Ans["l"]])
-    yb = 3.5
-    c.arrow([(E["c"][0], y2), (E["c"][0], yb), (13.2, yb), (13.2, y3 + h3)], color=RUST, ls="--")
-    c.arrow([(V["c"][0], y2), (V["c"][0], yb)], color=RUST, ls="--", head=False)
-    c.text(6.2, yb - 0.3, "engine từ chối hoặc đặc tả không hợp lệ", fs=7, color=RUST, ha="left")
-    c.arrow([F["l"], Ans["r"]], color=RUST)
-    return c
 
-
-# ------------------------------------------------------------------ cấu trúc mô hình ngôn ngữ
 @fig
 def fig_llm():
     c = Canvas(16.4, 12.4, "fig_llm")
@@ -85,8 +41,8 @@ def fig_llm():
         c.arrow([(xm0, y0), (xm0, y1)])
     c.arrow([(xa, 10.9), (0.25, 10.9), (0.25, 0.9), (xa, 0.9)], color=RUST, ls="--", lw=0.9)
     c.text(0.0, 5.9, "nối token vừa chọn vào ngữ cảnh", fs=6.5, color=RUST, rotation=90)
-    xb0 = 6.3
-    c.text(xb0 - 0.7, 12.0, "(b) Một lớp giải mã", fs=8.5, weight="bold", ha="left")
+    xb0 = 8.6
+    c.text(xb0 - 0.9, 12.0, "(b) Một lớp giải mã", fs=8.5, weight="bold", ha="left")
     xc, wb = xb0, 4.4
     xm = xc + wb / 2
     c.text(xm, 0.22, "x, luồng phần dư d chiều", fs=7.5, color=MID)
@@ -105,22 +61,6 @@ def fig_llm():
     c.text(xm, 11.4, "x' vào lớp kế tiếp", fs=7.5, color=MID)
     c.line((xa + wa + 0.2, 7.15), (xb0 - 0.4, 11.0), color=LIGHT, ls=":")
     c.line((xa + wa + 0.2, 3.6), (xb0 - 0.4, 0.2), color=LIGHT, ls=":")
-    xt = 12.6
-    c.text(xt, 12.0, "(c) Thông số", fs=8.5, weight="bold", ha="left")
-    rows = [("", "8B", "14B"), ("số lớp N", "36", "40"), ("chiều ẩn d", "4096", "5120"), ("đầu truy vấn", "32", "40"),
-            ("đầu khoá, giá trị", "8", "8"), ("chiều mỗi đầu", "128", "128"), ("chiều d_ff", "12288", "17408"),
-            ("từ vựng", "151936", "151936"), ("ngữ cảnh", "40960", "40960"), ("RoPE θ", "10⁶", "10⁶"),
-            ("kích hoạt", "SiLU", "SiLU")]
-    y = 11.2
-    c.line((xt, y + 0.4), (16.4, y + 0.4), color=INK, lw=0.9)
-    for i, (a, b, d) in enumerate(rows):
-        w = "bold" if i == 0 else "normal"
-        c.text(xt, y, a, fs=7, ha="left", weight=w); c.text(15.0, y, b, fs=7, ha="right", weight=w); c.text(16.4, y, d, fs=7, ha="right", weight=w)
-        y -= 0.62
-        if i == 0:
-            c.line((xt, y + 0.3), (16.4, y + 0.3), color=INK, lw=0.6)
-    c.line((xt, y + 0.3), (16.4, y + 0.3), color=INK, lw=0.9)
-    c.text(xt, y - 0.2, "Theo thẻ mô hình. Bản 14B chạy ở\nlượng tử hoá AWQ 4 bit, cấu trúc\ngiữ nguyên.", fs=6.5, color=MID, ha="left", va="top")
     return c
 
 
@@ -153,7 +93,7 @@ def fig_attn():
         c.ax.plot([xg, xg], [0.8, 1.45], color=MID, lw=0.7, zorder=1)
         c.ax.plot([xg - 0.2, xg, xg + 0.2], [1.5, 1.45, 1.5], color=MID, lw=0.7, zorder=1)
     c.text(4.9, 2.85, "32 đầu truy vấn, 8 nhóm bốn đầu, mỗi nhóm một cặp khoá, giá trị", fs=7, color=NAVY)
-    c.text(4.9, -0.12, "Với 14B có 40 đầu truy vấn, mỗi nhóm năm đầu", fs=6.5, color=MID)
+    c.text(5.0, 0.0, "14B: 40 đầu truy vấn, mỗi nhóm năm đầu", fs=7, color=MID)
     xg0, yg0, cs = 11.4, 0.1, 0.36
     c.text(10.8, 3.35, "(c) Mặt nạ nhân quả", fs=8.5, weight="bold", ha="left")
     for i in range(8):
@@ -186,26 +126,6 @@ def fig_prompt():
     c.arrow([J["l"], V["r"]], color=RUST, label="không đạt", lpos=0.5, loff=(0, -0.4), lfs=6.5, lcolor=RUST)
     return c
 
-
-@fig
-def fig_mach():
-    c = Canvas(16.4, 4.4, "fig_mach")
-    w, g = 3.4, 0.933
-    spec = [("Giai đoạn một", "chuỗi suy luận\nlà chất trung gian\nnhân quả hay không", GREY_F, MID, "đo bằng can thiệp\ncó đáp án biết trước"),
-            ("Chẩn đoán", "mô hình nhỏ đọc\nchuỗi, không suy luận\nqua chuỗi", BLUE_F, NAVY, "can thiệp ở bước đọc\nkhông cứu được kết quả"),
-            ("Chuyển hướng", "đưa suy luận nhân\nquả ra khỏi mô hình", SAND_F, RUST, "phép hợp thành do\nbộ xác định thực hiện"),
-            ("Giai đoạn hai", "engine định danh\nthay vai trò của\nkho văn bản", GREEN_F, LEAF, "mô hình lớn hơn 7B\nCLadder và dữ liệu bảng")]
-    bx = []
-    for i, (t, s, fc, ec, cap) in enumerate(spec):
-        b = c.box(i * (w + g), 1.5, w, 2.3, s, fc, ec, title=t, fs=8.5)
-        c.text(b["c"][0], 0.75, cap, fs=7, color=MID)
-        bx.append(b)
-    for a, b in zip(bx[:-1], bx[1:]):
-        c.arrow([a["r"], b["l"]])
-    return c
-
-
-SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 
 @fig
@@ -254,48 +174,6 @@ def fig_mask():
     return c
 
 
-@fig
-def fig_prop():
-    c = Canvas(16.4, 5.4, "fig_prop")
-    xs = [1.0, 3.4, 5.8, 8.2, 10.6]
-    vals = [3, 8, 11, 14, 20]
-    N = [c.node(x, 1.2, f"$s_{i+1}$") for i, x in enumerate(xs)]
-    for i in range(4):
-        c.edge(N[i], N[i + 1])
-    for x, v in zip(xs, vals):
-        c.text(x, 0.4, str(v), fs=7.5, color=MID)
-    iv = [15, 18, 24]
-    M = [c.node(xs[i + 2], 3.9, f"$s_{i+3}'$", fc=SAND_F, ec=RUST) for i in range(3)]
-    for i in range(2):
-        c.edge(M[i], M[i + 1], color=RUST)
-    for m, v in zip(M, iv):
-        c.text(m["c"][0], 4.75, str(v), fs=7.5, color=RUST)
-    c.text(xs[2] - 1.8, 3.9, "$do(s_3=15)$", fs=7.5, color=RUST, ha="center")
-    c.box(12.4, 3.25, 4.0, 1.3, "đáp án = a* = 24", GREEN_F, LEAF, title="Lan truyền", fs=8)
-    c.box(12.4, 0.55, 4.0, 1.3, "đáp án = a = 20", GREY_F, MID, title="Sửa lại", fs=8)
-    c.arrow([(11.15, 3.9), (12.4, 3.9)], color=RUST)
-    c.arrow([(11.15, 1.2), (12.4, 1.2)])
-    return c
-
-
-@fig
-def fig_backdoor():
-    c = Canvas(16.4, 5.9, "fig_backdoor")
-    def tri(ox, cut):
-        v = c.node(ox + 1.7, 3.8, "V₁"); x = c.node(ox + 0.4, 1.5, "X"); y = c.node(ox + 3.0, 1.5, "Y")
-        c.edge(v, y); c.edge(x, y)
-        if cut:
-            c.edge(v, x, color=RUST, ls="--", head=False)
-        else:
-            c.edge(v, x)
-        c.text(ox + 1.7, 4.55, "giới tính", fs=7, color=MID); c.text(ox + 0.4, 0.55, "anh trai", fs=7, color=MID); c.text(ox + 3.0, 0.55, "hồi phục", fs=7, color=MID)
-    tri(0.2, False); tri(5.4, True)
-    c.text(1.9, 5.65, "đồ thị của câu hỏi", fs=8, weight="bold"); c.text(7.1, 5.65, "sau can thiệp lên X", fs=8, weight="bold")
-    c.text(1.9, -0.05, "", fs=1)
-    c.text(7.1, -0.05, "", fs=1)
-    c.text(11.3, 4.0, "Điều kiện hoá trên V₁ chặn đường\nX ← V₁ → Y, nên", fs=8, ha="left")
-    c.text(11.3, 2.55, r"$P(y\mid do(x))=\sum_v P(y\mid x,v)\,P(v)$", fs=8, ha="left")
-    return c
 
 
 def _g(c, ox, oy, nodes, edges, label, w=4.6):
@@ -326,45 +204,26 @@ def fig_graphs():
     return c
 
 
-@fig
-def fig_gate():
-    c = Canvas(16.4, 7.6, "fig_gate")
-    w, g = 3.5, 0.8
-    xs = [i * (w + g) for i in range(4)]
-    A = c.box(xs[0], 4.0, w, 1.8, "ý tưởng cần thử", GREY_F, MID, title="Hướng mới", fs=8.5)
-    B = c.box(xs[1], 4.0, w, 1.8, "đo trần hoặc đo\nphân biệt bằng CPU,\ncó ngưỡng", BLUE_F, NAVY, title="Cổng CPU", fs=8.5)
-    C = c.box(xs[2], 4.0, w, 1.8, "giả thuyết và ngưỡng\nghi trước khi chạy", BLUE_F, NAVY, title="Đăng ký", fs=8.5)
-    D = c.box(xs[3], 4.0, w, 1.8, "tối đa hai giờ GPU\ntrên tập phát triển", GREEN_F, LEAF, title="Thăm dò", fs=8.5)
-    E = c.box(xs[3], 1.0, w, 1.8, "sinh K ứng viên một lần\nlưu nguyên văn, nén", GREEN_F, LEAF, title="Sinh một lần", fs=8.5)
-    F = c.box(xs[2], 1.0, w, 1.8, "ablation, placebo,\nbộ chọn, chạy lại\ntrên ứng viên đã lưu", BLUE_F, NAVY, title="Phân tích trên CPU", fs=8.5)
-    G = c.box(xs[1], 1.0, w, 1.8, "ghi kết luận kể cả\nkhi kết quả âm", GREY_F, MID, title="Phán quyết", fs=8.5)
-    X = c.box(xs[1], 6.5, w, 1.1, "bỏ hướng, ghi lý do", SAND_F, RUST, title="Cổng hỏng", fs=8.5)
-    c.arrow([A["r"], B["l"]]); c.arrow([B["r"], C["l"]]); c.arrow([C["r"], D["l"]]); c.arrow([D["b"], E["t"]])
-    c.arrow([E["l"], F["r"]]); c.arrow([F["l"], G["r"]])
-    c.arrow([B["t"], X["b"]], color=RUST)
-    return c
-
 
 @fig
 def fig_decomp():
-    c = Canvas(16.4, 6.6, "fig_decomp")
+    c = Canvas(16.4, 4.6, "fig_decomp")
     L, Wd = 0.5, 15.4
     pa, acc_a, acc_b = 0.846, 0.929, 0.729
     x_a = L + Wd * pa
-    c.text(0.0, 6.2, "Tỷ lệ câu theo nhánh", fs=8, ha="left", weight="bold")
-    c.box(L, 4.9, Wd * pa - 0.05, 1.0, "engine trả lời: 84,6%", GREEN_F, LEAF, fs=8)
-    c.box(x_a, 4.9, Wd * (1 - pa), 1.0, "dự phòng 15,4%", SAND_F, RUST, fs=7.5)
-    c.text(0.0, 3.7, "Đúng và sai trong từng nhánh", fs=8, ha="left", weight="bold")
-    y = 2.4
+    c.text(0.0, 4.25, "Tỷ lệ câu theo nhánh", fs=8, ha="left", weight="bold")
+    c.box(L, 3.0, Wd * pa - 0.05, 1.0, "engine trả lời: 84,6%", GREEN_F, LEAF, fs=8)
+    c.box(x_a, 3.0, Wd * (1 - pa), 1.0, "dự phòng 15,4%", SAND_F, RUST, fs=7)
+    c.text(0.0, 2.45, "Đúng và sai trong từng nhánh", fs=8, ha="left", weight="bold")
+    y = 1.2
     ca = Wd * pa * acc_a
     c.box(L, y, ca - 0.05, 1.0, "đúng 78,6%", "#CFE5D3", LEAF, fs=8)
-    c.box(L + ca, y, Wd * pa - ca - 0.05, 1.0, "", "white", LEAF); c.text(L + ca + (Wd * pa - ca) / 2, 2.1, "sai 6,0%", fs=7, color=LEAF)
+    c.box(L + ca, y, Wd * pa - ca - 0.05, 1.0, "", "white", LEAF); c.text(L + ca + (Wd * pa - ca) / 2, 0.9, "sai 6,0%", fs=7, color=LEAF)
     cb = Wd * (1 - pa) * acc_b
-    c.box(x_a, y, cb - 0.05, 1.0, "đúng 11,2%", "#F1D9BE", RUST, fs=6.5)
-    c.box(x_a + cb, y, Wd * (1 - pa) - cb, 1.0, "", "white", RUST); c.text(x_a + cb + (Wd * (1 - pa) - cb) / 2 + 0.3, 2.1, "sai 4,2%", fs=7, color=RUST)
-    c.text(L, 1.4, "độ đúng khi engine trả lời 92,9%", fs=7.5, color=LEAF, ha="left")
-    c.text(L + Wd - 0.0, 1.4, "độ đúng nhánh dự phòng 72,9%", fs=7.5, color=RUST, ha="right")
-    c.text(L, 0.7, "Tổng độ đúng = 0,846 × 0,929 + 0,154 × 0,729 = 0,786 + 0,112 = 0,898", fs=8.5, ha="left", weight="bold")
+    c.box(x_a, y, cb - 0.05, 1.0, "đúng 11,2%", "#F1D9BE", RUST, fs=7)
+    c.box(x_a + cb, y, Wd * (1 - pa) - cb, 1.0, "", "white", RUST); c.text(x_a + cb + (Wd * (1 - pa) - cb) / 2 + 0.3, 0.9, "sai 4,2%", fs=7, color=RUST)
+    c.text(L, 0.2, "độ đúng khi engine trả lời 92,9%", fs=7.5, color=LEAF, ha="left")
+    c.text(L + Wd, 0.2, "độ đúng nhánh dự phòng 72,9%", fs=7.5, color=RUST, ha="right")
     return c
 
 
@@ -414,61 +273,72 @@ def fig_engine():
 
 @fig
 def fig_tab():
-    c = Canvas(16.4, 8.4, "fig_tab")
-    Dt = c.box(0.0, 5.6, 3.3, 2.0, "các cột, mô tả biến,\ncâu hỏi về hiệu ứng", GREY_F, MID, title="Bảng dữ liệu", fs=8.5)
-    L = c.box(4.2, 5.6, 4.0, 2.0, "method, T, Y, kiểm soát\ncông cụ, biến chạy,\nthời gian", BLUE_F, NAVY, title="Mô hình sinh đặc tả", fs=8.5)
-    V = c.box(9.1, 5.6, 3.2, 2.0, "rút lại đặc tả khi dữ\nliệu mâu thuẫn rõ", GREEN_F, LEAF, title="Bộ kiểm thiết kế", fs=8.5)
-    E = c.box(13.2, 5.6, 3.2, 2.0, "OLS, 2SLS, DiD, TWFE\nRDD, PSM, IPW\ncửa trước", GREEN_F, LEAF, title="Bộ ước lượng", fs=8.0)
+    c = Canvas(16.4, 5.6, "fig_tab")
+    y0 = 3.6
+    Dt = c.box(0.0, y0, 3.3, 2.0, "các cột, mô tả biến,\ncâu hỏi về hiệu ứng", GREY_F, MID, title="Bảng dữ liệu", fs=8)
+    L = c.box(4.2, y0, 4.0, 2.0, "phương pháp, $T$, $Y$, kiểm soát\ncông cụ, biến chạy, thời gian", BLUE_F, NAVY, title="Mô hình sinh đặc tả", fs=8)
+    V = c.box(9.1, y0, 3.2, 2.0, "rút lại đặc tả khi dữ\nliệu mâu thuẫn rõ", GREEN_F, LEAF, title="Bộ kiểm thiết kế", fs=8)
+    E = c.box(13.2, y0, 3.2, 2.0, "OLS, 2SLS, DiD\nTWFE, RDD, PSM\nIPW, cửa trước", GREEN_F, LEAF, title="Bộ ước lượng", fs=8)
     c.arrow([Dt["r"], L["l"]]); c.arrow([L["r"], V["l"]]); c.arrow([V["r"], E["l"]])
-    R = c.box(13.2, 2.6, 3.2, 1.5, "so với hiệu ứng đúng,\nchấp nhận sai lệch 5%", GREY_F, MID, title="Chấm điểm", fs=8.0)
+    R = c.box(13.2, 0.4, 3.2, 1.7, "so với hiệu ứng đúng,\nchấp nhận sai lệch 5%", GREY_F, MID, title="Chấm điểm", fs=8)
     c.arrow([E["b"], R["t"]])
-    r1 = c.box(9.1, 2.2, 3.2, 1.9, "nhị phân là bậc thang\ncủa một cột số,\nđủ 30 mức", SAND_F, RUST, title="Quy tắc R1", fs=7.3)
-    r2 = c.box(4.2, 2.2, 4.0, 1.9, "DiD mà thời gian chỉ có\nhai giá trị: bỏ biến đơn vị", SAND_F, RUST, title="Quy tắc R2", fs=7.3)
-    c.arrow([V["b"], (V["c"][0], 4.6), (r2["c"][0], 4.6), (r2["c"][0], 4.1)], color=RUST, ls="--", head=False); c.arrow([(V["c"][0], 4.6), (V["c"][0], 4.1)], color=RUST, ls="--", head=False)
-    c.text(0.0, 1.5, "Trần của hệ: với đặc tả đúng do người gán, bộ ước lượng đạt 110 trên 143 mục (76,9%).", fs=8, ha="left")
-    c.text(0.0, 0.7, "Đợt thăm dò trên tập phát triển: chọn đúng phương pháp ở 56,2% mục, trong khi biến T và Y đúng ở 96,9%.", fs=8, ha="left")
+    r1 = c.box(9.1, 0.2, 3.2, 1.9, "nhị phân là bậc thang\ncủa một cột số,\nđủ 30 mức", SAND_F, RUST, title="Quy tắc R1", fs=7.5)
+    r2 = c.box(4.2, 0.2, 4.0, 1.9, "DiD mà thời gian chỉ có\nhai giá trị: bỏ biến đơn vị", SAND_F, RUST, title="Quy tắc R2", fs=7.5)
+    yb = 2.85
+    c.arrow([V["b"], (V["c"][0], yb), (r2["c"][0], yb), (r2["c"][0], 2.1)], color=RUST, ls="--", head=False)
+    c.arrow([(V["c"][0], yb), (V["c"][0], 2.1)], color=RUST, ls="--", head=False)
     return c
 
 
 @fig
-def fig_example():
-    c = Canvas(16.4, 15.9, "fig_example")
-    LW, CX, CW, RX = 2.8, 3.2, 10.4, 13.9
+def fig_overview():
+    """Hình 1: hệ thống và một câu hỏi thật của CLadder đi qua bảy bước. Nội dung từng khung là nội dung thật của câu 3529."""
+    c = Canvas(16.4, 18.2, "fig_overview")
+    LW, CX, CW, RX = 2.7, 3.1, 10.4, 13.8
+    # chú giải màu
+    lx = 0.0
+    for fc, ec, lab in [(GREY_F, MID, "dữ liệu"), (BLUE_F, NAVY, "mô hình ngôn ngữ"), (GREEN_F, LEAF, "thành phần xác định"), (SAND_F, RUST, "nhánh dự phòng")]:
+        c.rect(lx, 17.75, 0.4, 0.32, fc=fc, ec=ec, ls="-", lw=0.8, r=0.05, z=2)
+        c.text(lx + 0.55, 17.91, lab, fs=7.5, ha="left")
+        lx += 0.55 + 0.17 * len(lab) + 0.45
     rows = [
-        ("1  Câu hỏi q", "dữ liệu CLadder", GREY_F, MID, 2.3),
-        ("2  Truy hồi", "xác định", GREEN_F, LEAF, 1.4),
+        ("1  Câu hỏi", "dữ liệu CLadder", GREY_F, MID, 2.2),
+        ("2  Truy hồi", "xác định", GREEN_F, LEAF, 1.3),
         ("3  Bước dịch", "mô hình ngôn ngữ", BLUE_F, NAVY, 3.0),
-        ("4  Kiểm lược đồ", "xác định", GREEN_F, LEAF, 1.3),
-        ("5  Engine", "xác định", GREEN_F, LEAF, 3.0),
-        ("6  Quyết định", "xác định", GREEN_F, LEAF, 1.0),
-        ("7  Bộ diễn đạt", "xác định", GREEN_F, LEAF, 1.7),
+        ("4  Kiểm lược đồ", "xác định", GREEN_F, LEAF, 1.2),
+        ("5  Engine", "xác định", GREEN_F, LEAF, 2.9),
+        ("6  Quyết định", "xác định", GREEN_F, LEAF, 0.95),
+        ("7  Diễn đạt", "xác định", GREEN_F, LEAF, 1.6),
     ]
-    gap = 0.42
-    y = 15.9
+    gap = 0.4
+    y = 17.4
     ys = []
     for lab, who, fc, ec, h in rows:
         y -= h
         ys.append((y, h))
-        c.box(0.0, y, LW, h, who, fc, ec, title=lab, fs=7.6, ha="left")
+        c.box(0.0, y, LW, h, who, fc, ec, title=lab, fs=7.5, ha="left")
         y -= gap
     for (yy, h), (lab, who, fc, ec, _) in zip(ys, rows):
         c.box(CX, yy, CW, h, "", "white", ec, lw=0.9)
     for (y0, h0), (y1, h1) in zip(ys[:-1], ys[1:]):
         c.arrow([(LW / 2, y0), (LW / 2, y1 + h1)], ms=6)
+    # 1 câu hỏi
     y1, h1 = ys[0]
-    lines = ["Imagine a self-contained, hypothetical world with only the following",
-             "conditions. Gender has a direct effect on treatment and recovery. Treatment",
-             "has a direct effect on recovery. For patients who are not male and not",
-             "receiving treatment, the probability of recovery is 4%. ... not male and",
-             "receiving treatment ... 25%. ... male and not receiving treatment ... 76%.",
-             "... male and receiving treatment ... 97%. The overall probability of male",
-             "gender is 43%. Will receives treatment increase the chance of recovery?"]
-    c.text(CX + 0.2, y1 + h1 - 0.2, "\n".join(lines), fs=6.2, ha="left", va="top")
-    c.text(RX, y1 + h1 / 2, "câu 3529, loại ate,\nnhãn đúng: yes", fs=6.8, color=MID, ha="left")
+    lines = ["Imagine a self-contained, hypothetical world with only the following conditions.",
+             "Gender has a direct effect on treatment and recovery. Treatment has a direct effect on",
+             "recovery. For patients who are not male and not receiving treatment, the probability of",
+             "recovery is 4%. ... not male and receiving treatment ... 25%. ... male and not receiving",
+             "treatment ... 76%. ... male and receiving treatment ... 97%. The overall probability of",
+             "male gender is 43%. Will receives treatment increase the chance of recovery?"]
+    c.text(CX + 0.2, y1 + h1 - 0.18, "\n".join(lines), fs=7, ha="left", va="top")
+    c.text(RX, y1 + h1 / 2, "câu 3529, loại ate,\nnhãn đúng: yes", fs=7, color=MID, ha="left")
+    # 2 truy hồi
     y2, h2 = ys[1]
-    c.text(CX + 0.2, y2 + h2 - 0.25, 'Khung câu hỏi: "Will V V increase the chance of V?"', fs=7, ha="left", va="top")
-    c.text(CX + 0.2, y2 + h2 - 0.8, "lấy 4 lời giải mẫu có khung gần nhất, mỗi mẫu gồm câu hỏi và đặc tả đúng", fs=6.8, ha="left", va="top")
-    c.text(RX, y2 + h2 / 2, "lời nhắc: chỉ dẫn,\n4 mẫu, câu hỏi", fs=6.8, color=MID, ha="left")
+    c.text(CX + 0.2, y2 + h2 - 0.2, 'Khung câu hỏi: "Will V V increase the chance of V?"', fs=7.5, ha="left", va="top")
+    c.text(CX + 0.2, y2 + h2 - 0.75, "lấy 4 lời giải mẫu có khung gần nhất, mỗi mẫu gồm câu hỏi và đặc tả đúng", fs=7.5, ha="left", va="top")
+    kho = c.box(RX, y2 + 0.15, 2.4, h2 - 0.3, "5491 lời giải mẫu", GREY_F, MID, fs=7, r=0.1)
+    c.arrow([(CX + CW, y2 + h2 / 2), (RX, y2 + h2 / 2)], color=MID, ms=5)
+    # 3 bước dịch
     y3, h3 = ys[2]
     j = ['{"variables": {"V1": "gender", "X": "treatment", "Y": "recovery"},',
          ' "edges": [["V1","X"], ["V1","Y"], ["X","Y"]], "unobserved": [],',
@@ -478,33 +348,41 @@ def fig_example():
          '   {"event": {"Y":1}, "given": {"V1":0,"X":1}, "p": 0.25}, ...,',
          '   {"event": {"V1":1}, "given": {}, "p": 0.43}],',
          ' "yes_if": "greater"}']
-    c.text(CX + 0.2, y3 + h3 - 0.2, "\n".join(j), fs=5.9, ha="left", va="top", family=MONO)
+    c.text(CX + 0.2, y3 + h3 - 0.18, "\n".join(j), fs=7, ha="left", va="top", family=MONO)
 
     def mini(ox, oy, hl=False):
-        v = c.node(ox + 1.0, oy + 1.1, "V₁", rad=0.34, fs=6.8, fc=("#F1D9BE" if hl else BLUE_F), ec=(RUST if hl else NAVY))
-        x = c.node(ox + 0.3, oy + 0.1, "X", rad=0.34, fs=6.8); yv = c.node(ox + 1.7, oy + 0.1, "Y", rad=0.34, fs=6.8)
+        v = c.node(ox + 1.0, oy + 1.1, "$V_1$", rad=0.34, fs=7, fc=("#F1D9BE" if hl else BLUE_F), ec=(RUST if hl else NAVY))
+        x = c.node(ox + 0.3, oy + 0.1, "$X$", rad=0.34, fs=7); yv = c.node(ox + 1.7, oy + 0.1, "$Y$", rad=0.34, fs=7)
         c.edge(v, x, ms=5); c.edge(v, yv, ms=5); c.edge(x, yv, ms=5)
-    mini(RX + 0.1, y3 + 1.25)
-    c.text(RX + 1.1, y3 + 0.55, "đồ thị trong đặc tả", fs=6.5, color=MID)
+    mini(RX + 0.1, y3 + 1.3)
+    c.text(RX + 1.1, y3 + 0.55, "đồ thị trong đặc tả", fs=7, color=MID)
+    # 4 kiểm lược đồ
     y4, h4 = ys[3]
-    c.text(CX + 0.2, y4 + h4 / 2, "✓ JSON phân tích được      ✓ đồ thị không có chu trình\n✓ mọi biến trong bảng xác suất đã khai báo", fs=7, ha="left", color=LEAF)
-    c.text(RX, y4 + h4 / 2, "đạt, sang engine", fs=6.8, color=MID, ha="left")
+    c.text(CX + 0.2, y4 + h4 / 2, "• JSON phân tích được      • đồ thị không có chu trình\n• mọi biến trong bảng xác suất đã khai báo", fs=7.5, ha="left", color=LEAF)
+    c.text(RX, y4 + h4 / 2, "đạt, sang engine", fs=7, color=MID, ha="left")
+    # 5 engine
     y5, h5 = ys[4]
-    c.text(CX + 0.2, y5 + h5 - 0.22, "Có đường có hướng X → Y. Tìm tập Z không chứa hậu duệ của X\nvà chặn đường X ← V₁ → Y. Z = {V₁} thỏa tiêu chí cửa sau.", fs=6.9, ha="left", va="top")
-    c.text(CX + 0.2, y5 + h5 - 1.15, r"$\tau=\sum_{v}P(v)\,[P(y\mid 1,v)-P(y\mid 0,v)]$", fs=8, ha="left", va="top")
-    c.text(CX + 0.2, y5 + h5 - 1.95, r"$=0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}1197+0{,}0903=0{,}210$", fs=7.6, ha="left", va="top")
+    c.text(CX + 0.2, y5 + h5 - 0.2, "Có đường có hướng $X \\rightarrow Y$. Tìm tập $Z$ không chứa hậu duệ của $X$ và chặn đường\n$X \\leftarrow V_1 \\rightarrow Y$. Tập $Z=\\{V_1\\}$ thỏa tiêu chí cửa sau.", fs=7.5, ha="left", va="top")
+    c.text(CX + 0.2, y5 + h5 - 1.1, r"$\tau=\sum_{v}P(v)\,[P(y\mid 1,v)-P(y\mid 0,v)]$", fs=8.5, ha="left", va="top")
+    c.text(CX + 0.2, y5 + h5 - 1.85, r"$=0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}1197+0{,}0903=0{,}210$", fs=8, ha="left", va="top")
     mini(RX + 0.1, y5 + 1.2, hl=True)
-    c.text(RX + 1.1, y5 + 0.5, "tập điều chỉnh Z", fs=6.5, color=RUST)
+    c.text(RX + 1.1, y5 + 0.5, "tập điều chỉnh $Z$", fs=7, color=RUST)
+    # 6 quyết định
     y6, h6 = ys[5]
-    c.text(CX + 0.2, y6 + h6 / 2, r"$\tau=0{,}210>0$ và yes_if là greater, nên đáp án là yes", fs=7.6, ha="left")
-    c.text(RX, y6 + h6 / 2, "khớp nhãn", fs=6.8, color=LEAF, ha="left")
+    c.text(CX + 0.2, y6 + h6 / 2, r"$\tau=0{,}210>0$ và yes_if là greater, nên đáp án là yes", fs=8, ha="left")
+    c.text(RX, y6 + h6 / 2, "khớp nhãn", fs=7, color=LEAF, ha="left")
+    # 7 diễn đạt
     y7, h7 = ys[6]
-    t7 = ["Cấu trúc: giới tính ảnh hưởng đến điều trị và hồi phục;",
-          "điều trị ảnh hưởng đến hồi phục.",
+    t7 = ["Cấu trúc: giới tính ảnh hưởng đến điều trị và hồi phục; điều trị ảnh hưởng hồi phục.",
           "Đại lượng được hỏi: hiệu ứng nhân quả trung bình của điều trị.",
           "Tập điều chỉnh: giới tính. Giá trị tính được: +0,210. Đáp án: yes."]
-    c.text(CX + 0.2, y7 + h7 - 0.2, "\n".join(t7), fs=6.8, ha="left", va="top")
-    c.text(RX, y7 + h7 / 2, "dựng từ vết\ncủa engine", fs=6.8, color=MID, ha="left")
+    c.text(CX + 0.2, y7 + h7 - 0.18, "\n".join(t7), fs=7.5, ha="left", va="top")
+    c.text(RX + 0.1, y7 + h7 / 2, "dựng từ vết\ncủa engine", fs=7, color=MID, ha="left")
+    # nhánh dự phòng
+    fb = c.box(CX, 0.0, CW, 0.95, "suy luận dài của chính mô hình, khi engine từ chối hoặc đặc tả không hợp lệ", SAND_F, RUST, title="Nhánh dự phòng", fs=7.5)
+    xr = 16.2
+    c.arrow([(CX + CW, y5 + 0.12), (xr, y5 + 0.12), (xr, fb["y"] + fb["h"] / 2), (CX + CW, fb["y"] + fb["h"] / 2)], color=RUST, ls="--", lw=0.9)
+    c.text(xr + 0.25, (y5 + fb["y"]) / 2, "từ chối", fs=7, color=RUST, rotation=90)
     return c
 
 

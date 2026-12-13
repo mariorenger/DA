@@ -1,0 +1,28 @@
+\section{Công trình liên quan}
+\label{sec:related}
+
+\paragraph{Mô hình ngôn ngữ cùng bộ giải xác định.} Hướng chính của báo cáo là cho mô hình ngôn ngữ dịch bài toán sang biểu diễn hình thức rồi để một bộ giải xác định tính đáp án. Logic-LM \cite{pan2023logiclm} chia bài toán thành ba bước là lập công thức, giải bằng bộ giải ký hiệu và diễn giải kết quả. LINC \cite{olausson2023linc} dùng mô hình làm bộ phân tích ngữ nghĩa sang logic bậc nhất rồi giao cho một bộ chứng minh định lý ngoài. SatLM \cite{ye2023satlm} cho mô hình sinh một đặc tả khai báo và giao cho bộ giải thỏa mãn được. Đồng thời, Program-of-Thought \cite{chen2022pot} cho mô hình viết mã để tách phép tính khỏi suy luận. Các công trình này làm trên suy luận logic hoặc toán, không dùng thuật toán định danh nhân quả. Báo cáo dùng cùng cấu trúc ba bước, thay bộ giải bằng thuật toán ID \cite{shpitser2006id,huang2006pearl}, và đo thêm sai số của từng thành phần.
+
+\paragraph{Suy luận nhân quả của mô hình ngôn ngữ.} CLadder \cite{jin2023cladder} là bộ dữ liệu chính của báo cáo. Nó gồm các câu hỏi nhân quả sinh từ khuôn mẫu theo ba bậc của Pearl, và đề xuất kèm một cách nhắc theo từng bước gọi là CausalCoT. Corr2Cause \cite{jin2024corr2cause} hỏi mô hình có suy ra được quan hệ nhân quả từ các phát biểu về tương quan hay không, và Kıcıman và cộng sự \cite{kiciman2023} khảo sát khả năng của mô hình ngôn ngữ lớn trên nhiều tác vụ nhân quả, trong đó có tìm đồ thị nhân quả từ tên biến. Các công trình này đo khả năng của mô hình. Báo cáo hỏi câu khác: nếu giao phép tính cho engine thì mức tăng đo được là bao nhiêu ở cùng chi phí, và mức tăng đó phụ thuộc vào đâu.
+
+\paragraph{Lời giải mẫu: truy hồi, sinh và vai trò.} Min và cộng sự \cite{min2022rethinking} cho thấy lời giải mẫu trong ngữ cảnh chủ yếu cho mô hình biết định dạng, không gian nhãn và phân bố của đầu vào, và nhãn đúng của các mẫu ít quan trọng hơn người ta tưởng. Long và cộng sự \cite{long2024icl} cũng đặt lại câu hỏi mô hình có học thêm gì từ lời giải mẫu hay chỉ điều chỉnh cách trả lời. Kết quả của báo cáo khớp với hướng này: lời giải mẫu truy hồi chủ yếu dạy loại phép tính và định dạng đặc tả (Mục~\ref{sec:demos}). Về nguồn của lời giải mẫu, Yu và cộng sự \cite{yu2023genread} đề xuất để mô hình tự sinh ngữ cảnh thay vì truy hồi. Báo cáo thử một biến thể của ý đó cho bước dịch sang đặc tả và ghi lại kết quả âm ở Chương~\ref{sec:negative}.
+
+\paragraph{Phân tích nhân quả trên dữ liệu bảng.} CausalReasoningBenchmark \cite{sawarni2026crb} và CauSciBench \cite{causci2026} đưa các câu hỏi nhân quả kèm dữ liệu bảng và đáp án. Hai bộ này tách việc chọn thiết kế định danh khỏi việc ước lượng số, điều mà trục dữ liệu bảng của báo cáo cũng làm. Báo cáo dùng phần tổng hợp của CauSciBench để đo hệ, và dùng CausalReasoningBenchmark làm cổng thiết kế đã dừng ở bước CPU.
+
+\paragraph{Đọc thông tin từ biểu diễn bên trong.} Bài về Causal Tongue-Tie \cite{tongue2026} báo cáo rằng một probe tuyến tính trên trạng thái ẩn nhận ra hướng nhân quả của một cạnh trực tiếp tốt hơn nhiều so với yes hoặc no mà mô hình nói ra. Báo cáo kiểm tra một câu hỏi liên quan nhưng khác, là đáp án của các câu CLadder có đọc được từ trạng thái ẩn của Qwen3-8B hay không, và có vượt được lối tắt khuôn mẫu của bộ dữ liệu hay không (Chương~\ref{sec:negative}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Định vị so với các công trình gần nhất. Cột phải nêu điều báo cáo này thêm.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Công trình & Điều đã có & Điều báo cáo thêm \\
+\midrule
+Logic-LM, LINC, SatLM & mô hình dịch sang biểu diễn hình thức, bộ giải xác định tính & thuật toán định danh nhân quả làm bộ giải; phân rã sai số dịch và engine \\
+CLadder & bộ dữ liệu, cách nhắc CausalCoT, các mô hình đo ban đầu & so sánh cùng chi phí với suy luận dài và lời giải mẫu văn bản trên mô hình lớn hơn 7B, khoảng tin cậy theo cụm câu chuyện \\
+Min và cộng sự, Long và cộng sự & lời giải mẫu chủ yếu dạy định dạng và không gian nhãn & đo lượng chú thích cần cho đặc tả nhân quả: khoảng hai lời giải mẫu \\
+CausalReasoning\-Benchmark, CauSciBench & bộ dữ liệu bảng nhân quả có đáp án & bộ kiểm thiết kế dựa trên dữ liệu và so với baseline tự nhất quán \\
+Causal Tongue-Tie & probe đọc hướng của một cạnh từ trạng thái ẩn & probe cho đáp án CLadder, có đối chứng khuôn mẫu \\
+\bottomrule
+\end{tabularx}
+\end{table}

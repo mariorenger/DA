@@ -1,0 +1,43 @@
+\section{Nghiên cứu sơ bộ: chuỗi suy luận có phải chất trung gian nhân quả}
+\label{sec:prelim}
+
+Trước khi đề xuất hệ ở Chương~\ref{sec:method}, ta kiểm tra một giả thuyết đơn giản hơn: có thể cải thiện suy luận nhân quả bằng cách cải thiện chuỗi suy luận bên trong mô hình hay không. Phần này dùng các mô hình từ 0,5 tỷ đến 14 tỷ tham số, nên được trình bày như một chẩn đoán dẫn tới thiết kế, không như nguồn của kết luận mới về hiệu quả hệ thống.
+
+\paragraph{Thiết kế phép đo.} Mô hình ngôn ngữ được xem như một người đọc tất định, nên sửa một chữ trong chuỗi rồi đưa vào mô hình là một can thiệp chính xác lên đầu vào, và thay đổi xác suất đáp án là hiệu ứng quan sát được. Bài toán có các biến câu hỏi $Q$, các đoạn ngữ cảnh $P_i$ cùng các đoạn gây nhiễu $P_d$, các bước $H_1,\dots,H_k$ và đáp án $A$ (Hình~\ref{fig:scm}). Có hai kiểu che được so sánh. Che đơn lẻ chỉ che bước $j$. Che kèm phụ thuộc che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của nó, là xấp xỉ tất định của can thiệp $\dop(H_j=\bot)$ (Hình~\ref{fig:mask}). Đại lượng đo là $\Delta_j=\Prob(\text{gold}\mid\text{chuỗi gốc})-\Prob(\text{gold}\mid\text{chuỗi bị can thiệp})$, với xác suất của đáp án đúng chuẩn hóa trên tập ứng viên. Để kiểm tra chính các thước đo, ta dùng chuỗi viết sẵn từ đường đi đúng, chèn bước đúng sự thật nhưng không liên quan, và các can thiệp có hiệu ứng thật bằng không. Hai thước đo phổ biến đều sai ở đây. Che một bước đơn lẻ bỏ sót các bước cần thiết vì bước sau đã chép lại kết quả của bước trước. Lấy mẫu lại phần còn lại với đường cơ sở cố định cho độ lệch đúng bằng $1-r$, với $r$ là tần suất mô hình tự viết ra đáp án đúng, và khi $r$ chỉ từ 22\% đến 44\% thì bước nào cũng bị coi là cần thiết.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_scm.pdf}
+\caption{Mô hình nhân quả của bài toán nhiều bước. Nét liền là chuỗi cầu nối. Hai nét đứt là các cạnh thêm của chuỗi hợp thành và đường tắt từ tri thức có sẵn của mô hình. Nét chấm đỏ là đường từ đoạn gây nhiễu tới đáp án, bị đồ thị bài toán cấm nhưng mô hình vẫn có thể dùng.}
+\label{fig:scm}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_mask.pdf}
+\caption{Hai kiểu che trên chuỗi cầu nối. Che đơn lẻ để lại thực thể $Y$ ở bước sau, nên đáp án vẫn suy ra được. Che kèm phụ thuộc xóa cả dấu vết của $Y$ ở các bước con cháu, đúng với can thiệp $\dop(H_1=\bot)$.}
+\label{fig:mask}
+\end{figure}
+
+\paragraph{Chẩn đoán.} Đáp án chỉ phụ thuộc vào chuỗi khi đáp án được viết sẵn trong chuỗi. Trên chuỗi cầu nối, mô hình đọc bước cuối. Trên chuỗi hợp thành, nơi đáp án không được viết sẵn, sự phụ thuộc biến mất, và các mô hình từ 3 tỷ tham số trở xuống chép cả đáp án sai ở bước cuối dù tự giải được từ chuỗi đúng. Tỷ lệ chép kết quả sai giảm từ 99,5\% ở mô hình 1,5B xuống 66\% ở 14B và 76,7\% ở 32B, nên thói quen đọc đáp án giảm theo quy mô nhưng không biến mất. Mô hình nhỏ vì vậy đọc chuỗi chứ không suy luận qua chuỗi. Chỉnh cách chọn token ở bước đọc đáp án không giúp được gì, vì không thể khuếch đại một sự phụ thuộc không tồn tại.
+
+\paragraph{Hai hướng can thiệp.} Hướng giải mã tìm cách làm bước đọc đáp án trung thực hơn, và không thắng self-consistency trên MuSiQue và CLUTRR. Hướng chuyển phép hợp thành ra ngoài mô hình cho kết quả ngược lại. Khi mô hình chỉ trích các sự kiện và một bảng luật xác định thực hiện phép hợp thành, độ đúng trên CLUTRR tăng từ 21 đến 37 điểm với chuỗi ngắn và 24 điểm với chuỗi dài ở mô hình 7B, so với self-consistency cùng chi phí. Phép đối chứng đổi bên thực hiện phép hợp thành, trên cùng các sự kiện, cho thấy mô hình tự hợp thành chỉ ngang suy luận dài còn bảng luật hơn từ 13 đến 35 điểm. Tinh chỉnh trên chuỗi cũng dạy được mô hình làm phép hợp thành: với Qwen2.5-3B, độ đúng trên CLUTRR tăng từ 36,3\% lên 94,7\% với chuỗi ngắn, và sau huấn luyện đáp án phụ thuộc vào chuỗi theo nghĩa can thiệp. Hướng thứ hai khớp với giả thuyết của chẩn đoán và dẫn tới thiết kế ở Chương~\ref{sec:method}: nếu phép suy luận được thực hiện ở ngoài, chất lượng của hệ phụ thuộc vào việc đọc đúng cấu trúc bài toán, không còn phụ thuộc vào việc mô hình tự suy luận đúng.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Kết quả chính của nghiên cứu sơ bộ. Các số là điểm phần trăm.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Thí nghiệm & Kết quả chính & Phán quyết \\
+\midrule
+Che đơn lẻ so với che kèm phụ thuộc & Che đơn lẻ bỏ sót bước cần thiết kiểu cầu nối & thước đo đúng \\
+Lấy mẫu lại với cơ sở cố định & Lệch đúng $1-r$, với $r$ từ 22\% đến 44\% & thước đo sai \\
+CLUTRR, mô hình chỉ trích sự kiện, bảng luật hợp thành & Hơn self-consistency cùng chi phí 21 đến 37 điểm & đạt \\
+Tinh chỉnh trên chuỗi, Qwen2.5-3B & 36,3\% lên 94,7\% trên chuỗi ngắn & đạt \\
+Cắt chuỗi theo điểm quan trọng & Mất 5 đến 46 điểm, không hơn cắt ngẫu nhiên & không đạt \\
+Trọng số hàm mất theo bước chịu tải & Không hơn hàm mất đều & không đạt \\
+Học phát hiện lỗi tự nhiên & Chỉ 2,2\% đến 3,3\% lỗi tự nhiên được nhận ra & không đạt \\
+Bảng luật ngoài kiểm tra từng bước & Hơn tự đọc tối đa 1,0 điểm & không đạt \\
+\bottomrule
+\end{tabularx}
+\end{table}

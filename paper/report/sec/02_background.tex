@@ -1,4 +1,5 @@
-\section{Nền tảng toán học}
+\section{Nền tảng}
+\label{sec:background}
 
 Các định nghĩa và công thức dưới đây là kết quả chuẩn của lý thuyết can thiệp. Chúng được nhắc lại để các chương sau có chỗ tham chiếu.
 
@@ -49,7 +50,7 @@ CLadder \cite{jin2023cladder} sinh câu hỏi từ một số cấu trúc đồ 
 \end{align}
 Với NDE và NIE, đồ thị trung gian $X\to M\to Y$ cùng với biến nhiễu của $M$ và $Y$ được xử lý theo công thức trung gian của Pearl \cite{pearl2001direct}. Với phản thực tất định, quy trình ba bước abduction, action, prediction được dùng: suy ra phân phối của biến ngoại sinh từ bằng chứng, thực hiện can thiệp, rồi tính kết quả.
 
-Cần lưu ý rằng một số họ câu hỏi của CLadder không theo kết quả định danh tổng quát mà theo công thức mẫu riêng của bộ dữ liệu. Đó là ETT với biến tách ra theo dạng cửa trước, ETT khi đề không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung. Engine từ chối các câu này. Lớp quy ước ở Mục~\ref{sec:conv} xử lý chúng bằng đúng các mẫu đó và gắn cờ để phân biệt với đáp án định danh có nguyên tắc.
+Một số họ câu hỏi của CLadder không theo kết quả định danh tổng quát mà theo công thức mẫu riêng của bộ dữ liệu. Đó là ETT với biến tách ra theo dạng cửa trước, ETT khi đề không cho $\Prob(z\mid X{=}1)$, và NDE hoặc NIE khi trung gian có thêm biến chung. Engine từ chối các câu này. Lớp quy ước ở Mục~\ref{sec:conv} xử lý chúng bằng đúng các mẫu đó và gắn cờ để phân biệt với đáp án định danh có nguyên tắc.
 
 \subsection{Các bộ ước lượng trên dữ liệu bảng}
 
@@ -63,16 +64,9 @@ Trục thứ hai của giai đoạn hai là dữ liệu bảng. Với mỗi đ�
 \label{eq:wald}
 \end{equation}
 
-\paragraph{Sai khác trong sai khác.} Với hai nhóm và hai thời kỳ, $\hat\beta_{\mathrm{DiD}}=(\bar y_{1,\mathrm{sau}}-\bar y_{1,\mathrm{trước}})-(\bar y_{0,\mathrm{sau}}-\bar y_{0,\mathrm{trước}})$. Khi dữ liệu có nhiều đơn vị và nhiều thời kỳ, hồi quy hai chiều cố định đơn vị và thời gian $Y_{it}=\alpha_i+\lambda_t+\beta D_{it}+\varepsilon_{it}$ được dùng.
+\paragraph{Sai khác trong sai khác.} Với hai nhóm và hai thời kỳ, $\hat\beta_{\mathrm{DiD}}=(\bar y_{1,\text{sau}}-\bar y_{1,\text{trước}})-(\bar y_{0,\text{sau}}-\bar y_{0,\text{trước}})$. Khi dữ liệu có nhiều đơn vị và nhiều thời kỳ, hồi quy hai chiều cố định đơn vị và thời gian $Y_{it}=\alpha_i+\lambda_t+\beta D_{it}+\varepsilon_{it}$ được dùng.
 
 \paragraph{Gián đoạn hồi quy.} Với biến chạy $R$ và ngưỡng $c$, hiệu ứng là hiệu của hai giới hạn của hồi quy tuyến tính cục bộ tại $c$ \cite{lee2010rdd}, ước lượng bằng hai hồi quy có trọng số trong một băng thông quanh $c$.
 
 \paragraph{Ghép cặp và trọng số xu hướng.} Điểm xu hướng $e(\bm x)=\Prob(T=1\mid\bm x)$ \cite{rosenbaum1983ps} dùng cho ghép cặp theo điểm gần nhất và cho trọng số nghịch đảo $\hat\tau_{\mathrm{IPW}}=\frac1n\sum_i\bigl(\frac{T_iY_i}{e_i}-\frac{(1-T_i)Y_i}{1-e_i}\bigr)$.
 
-\subsection{Suy diễn thống kê}
-
-Khi so hai hệ trên cùng tập câu hỏi, ta dùng bootstrap có cặp \cite{efron1979bootstrap}. Mỗi lần lặp lấy mẫu lại các câu hỏi có hoàn lại, tính hiệu độ đúng trên mẫu lại, và cuối cùng lấy phân vị 2,5\% và 97,5\% của $B$ lần lặp. Các câu của CLadder không độc lập với nhau vì nhiều câu chung một câu chuyện. Vì vậy khoảng tin cậy chính của báo cáo lấy mẫu lại theo cụm câu chuyện, tương tự sai số chuẩn theo cụm \cite{cameron2008wild}. Khoảng theo cụm rộng hơn khoảng theo từng câu, nên báo cáo nêu cả hai. Với dữ liệu bảng, cụm là nhóm các mục cùng biến kết quả, vì các mục này chia sẻ cùng một bộ dữ liệu.
-
-\subsection{Sàn và trần của một chỉ số}
-
-Một độ đúng chỉ có ý nghĩa khi biết sàn của nó. Với CLadder nhị phân, hệ đoán đạt 50\%, và hệ luôn trả lời lớp đa số đạt 52,1\% trên tập báo cáo, nên độ đúng chỉ đáng kể khi vượt xa các mức này. Với dữ liệu bảng, chỉ số là ``ước lượng nằm trong 5\% của hiệu ứng đúng'', nên sàn của hệ trả về 0 là 0\% và sàn của hiệu hai nhóm chưa hiệu chỉnh được đo riêng ở Chương~\ref{sec:bang}. Trần của một bộ ước lượng là tỉ lệ mục nó đạt khi nhận đặc tả đúng do người gán. Khoảng cách giữa trần và độ đúng đo được cho biết phần mất đi ở bước dịch.

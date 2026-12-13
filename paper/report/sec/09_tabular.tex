@@ -1,0 +1,95 @@
+\section{Trục thứ hai: suy luận nhân quả trên dữ liệu bảng}
+\label{sec:tabular}
+
+CLadder cho phép đo sạch, nhưng nó là dữ liệu tổng hợp, nhị phân và theo khuôn mẫu. Một kết luận về hệ chỉ đáng tin hơn khi có một bộ thứ hai khác bản chất. Vì vậy báo cáo chuyển sang các câu hỏi nhân quả trên dữ liệu bảng. Ở đó mô hình phải chọn phương pháp định danh và chọn biến, còn engine ước lượng ra một con số. Hình~\ref{fig:tab} vẽ luồng của trục này. Phần đo trên CausalReasoningBenchmark, đã dừng ở cổng CPU, nằm ở Chương~\ref{sec:negative}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_tab.pdf}
+\caption{Luồng của trục dữ liệu bảng. Mô hình sinh đặc tả, bộ kiểm thiết kế dựa trên dữ liệu có thể rút lại đặc tả theo hai quy tắc, và bộ ước lượng tính hiệu ứng. Hai quy tắc được mô tả ở Mục~\ref{sec:verifier}.}
+\label{fig:tab}
+\end{figure}
+
+\subsection{Phần tổng hợp của CauSciBench}
+
+CauSciBench \cite{causci2026} đưa ra các bài toán nhân quả khoa học với dữ liệu bảng và hiệu ứng đúng. Phần tổng hợp có 143 mục thuộc sáu phương pháp: biến công cụ 37 mục, sai khác trong sai khác 31, hồi quy 20, ghép cặp 20, gián đoạn hồi quy 20 và cửa trước 15. Chỉ số là ước lượng nằm trong 5\% của hiệu ứng đúng. Hiệu ứng biết trước và dữ liệu sinh từ mô hình nhân quả, nên không có sai lệch do chuyển nhãn, và một đặc tả đúng cho ra con số đúng. Bộ này vì vậy kiểm đúng điều hệ tuyên bố: dịch đúng sang đặc tả thì engine ước lượng đúng.
+
+\paragraph{Trần của engine.} Với đặc tả đúng do người gán, bộ ước lượng của engine đạt 110 trên 143 mục, tức 76,9\%. Hồi quy đạt 20 trên 20, gián đoạn hồi quy 19 trên 20, và ghép cặp, được ánh xạ thành hồi quy có biến kiểm soát, 19 trên 20. Sai khác trong sai khác đạt 28 trên 31 sau khi thêm ước lượng hai chiều cố định đơn vị và thời gian cho dữ liệu có biến đơn vị, thay vì 16 trên 31 của ước lượng hai nhóm hai thời kỳ. Biến công cụ đạt 23 trên 37, và cửa trước đạt 1 trên 15, nơi mọi biến thể tuyến tính tích hệ số đã thử đều không khớp.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.485\linewidth]{figs/causci_ceiling.pdf}
+\caption{Trần của bộ ước lượng khi nhận đặc tả đúng, so với sàn của hiệu hai nhóm chưa hiệu chỉnh, theo phương pháp. Số dưới tên phương pháp là số mục đúng trên số mục. Cửa trước chỉ đúng 1 trên 15 và biến công cụ 23 trên 37, nên phần mất trần nằm ở bộ ước lượng, không ở bước dịch.}
+\label{fig:ceil}
+\end{figure}
+
+Ba lựa chọn bộ ước lượng gồm ước lượng hai chiều cố định cho sai khác trong sai khác, hai giai đoạn có biến kiểm soát cho biến công cụ và ánh xạ ghép cặp sang hồi quy được chọn khi đã nhìn cả 143 mục, trong đó có 111 mục báo cáo. Trần 76,9\% vì vậy là lạc quan, và sự chọn lọc này chỉ có lợi cho nhánh dùng engine. Bộ ước lượng được đóng băng ở một commit cố định trước khi chạy tập báo cáo, và mọi thay đổi về sau chỉ được chọn trên 32 mục phát triển.
+
+\paragraph{Sàn.} Trả về 0 đúng 0\%. Hiệu hai nhóm chưa hiệu chỉnh đúng 24,5\%, trong đó hồi quy 70\%, sai khác trong sai khác 25,8\%, biến công cụ 27\%, ghép cặp 15\%, gián đoạn hồi quy và cửa trước đều 0\%. Các mức này cho biết bao nhiêu độ đúng là hệ quả của việc hiệu ứng trong bộ dữ liệu dễ thấy. Một hệ phải vượt chúng trước khi được tính là có phán đoán nhân quả. Có 102 nhóm theo biến kết quả, nhóm lớn nhất 8 mục, nên khoảng tin cậy dùng bootstrap theo nhóm.
+
+\subsection{Thiết kế thí nghiệm trên phần tổng hợp}
+
+Thí nghiệm đo hệ trên phần tổng hợp theo cùng nguyên tắc với CLadder. Dữ liệu được chia theo mã băm của biến kết quả thành 32 mục phát triển và 111 mục báo cáo, nên không nhóm nào xuất hiện ở cả hai tập. Bốn hệ được so sánh. Hệ thứ nhất là Chương trình một mẫu, trong đó mô hình viết mã phân tích, mã chạy trong sandbox, và tối đa hai lần sửa. Hệ thứ hai là Chương trình một mẫu có tự nhất quán trong cùng ngân sách token. Hệ thứ ba là Chương trình kèm lời giải mẫu. Hệ thứ tư là hệ đề xuất: mô hình sinh một đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát, engine ước lượng, và khi đặc tả không hợp lệ thì dùng giá trị của Chương trình một mẫu, có tính token.
+
+Giả thuyết đăng ký trước là hệ đề xuất vượt baseline mạnh nhất ít nhất 8 điểm, cận dưới khoảng tin cậy theo nhóm lớn hơn 0, số token không vượt baseline mạnh nhất, và chỉ chạy 14B nếu 8B đạt thêm ít nhất 5 điểm. Đợt chạy thăm dò dùng 32 mục phát triển chỉ nhằm kiểm tra tính khả thi. Với 32 mục, chênh lệch 5 điểm còn nhỏ hơn hai mục.
+
+
+
+\subsection{Kết quả đợt chạy thăm dò}
+
+Đợt chạy thăm dò dùng Qwen3-8B trên 32 mục phát triển thuộc 18 nhóm và mất khoảng nửa giờ GPU. Trên chỉ số ước lượng nằm trong 5\% của hiệu ứng đúng, Chương trình một mẫu đạt 34,4\%, Chương trình kèm lời giải mẫu đạt 15,6\%, và hệ đề xuất đạt 37,5\% với số token mỗi câu thấp hơn hẳn. Tỷ lệ đặc tả hợp lệ là 96,9\%, đạt ngưỡng 90\%. Hiệu của hệ đề xuất so với Chương trình một mẫu là $+3{,}1$ điểm, khoảng theo nhóm $[-19{,}2;+21{,}2]$. Giá trị này chưa đạt ngưỡng $+5$ điểm của đợt thăm dò, nên tập báo cáo 111 mục không được chạy và mô hình 14B không được kích hoạt. Với 32 mục, khoảng cách 5 điểm còn nhỏ hơn hai mục, nên đợt này chỉ cho biết không có mức tăng lớn và chưa phân biệt được hai hệ. Một điểm đáng chú ý là lời giải mẫu làm hại hệ viết mã, với hiệu $-18{,}8$ trong khoảng $[-42{,}9;-3{,}4]$, và hệ đề xuất hơn hệ này $+21{,}9$ trong khoảng $[+8{,}8;+38{,}1]$.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Đợt chạy thăm dò trên 32 mục phát triển, Qwen3-8B. Tỷ lệ mục nằm trong 5\% của hiệu ứng đúng, theo phương pháp. Token là số token sinh ra mỗi mục.}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Hệ & Chung & ols & did & iv & rdd & ghép cặp & cửa trước & Token \\
+\midrule
+Chương trình một mẫu & 34,4 & 100 & 57 & 17 & 43 & 50 & 0 & 184 \\
+Chương trình kèm lời giải mẫu & 15,6 & 100 & 29 & 0 & 29 & 0 & 0 & 289 \\
+Đặc tả và engine & 37,5 & 100 & 43 & 25 & 57 & 50 & 0 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chẩn đoán trên chính đặc tả đã lưu chỉ ra chỗ yếu. Biến xử lý và biến kết quả được đọc đúng ở 96,9\% số mục, nhưng phương pháp chỉ được chọn đúng ở 56,2\%. Cả ba mục cửa trước bị chuyển thành hồi quy, 5 trong 12 mục biến công cụ bị chuyển thành hồi quy, và gián đoạn hồi quy được nhận ra ở 3 trong 7 mục. Khi phương pháp đúng, ước lượng nằm trong 5\% ở 55,6\% số mục, so với 7,1\% khi phương pháp sai. Với đặc tả đúng, trần của bộ ước lượng trên cùng 32 mục là 84,4\%. Khoảng cách 47 điểm giữa trần và kết quả đo vì vậy nằm ở bước dịch thiết kế, tức là chọn phương pháp và chọn biến, không nằm ở bộ ước lượng. Hình ảnh này đối xứng với CLadder, nơi việc đọc cấu trúc đồ thị là khâu yếu, và cho thấy chọn thiết kế nhân quả từ mô tả dữ liệu khó hơn nhiều so với đọc một đồ thị cho sẵn.
+
+Ở quy mô 8 tỷ tham số, hệ trên dữ liệu bảng chưa vượt baseline mạnh trong đợt thăm dò. Phần thiếu nằm ở bước chọn thiết kế. Hướng tiếp theo hợp lý vì vậy là một bộ kiểm đặc tả dựa trên dữ liệu, chọn trên các ứng viên đã lưu, thay vì đổi bộ ước lượng.
+
+\subsection{Bộ kiểm thiết kế dựa trên dữ liệu}
+\label{sec:verifier}
+
+Chẩn đoán trên cho thấy hai thất bại có thể nhận ra từ chính cấu trúc của dữ liệu. Khi biến xử lý nhị phân là hàm bậc thang của một cột số, thiết kế là gián đoạn hồi quy, dù đặc tả ghi phương pháp khác. Đây là trường hợp của 4 trong 7 mục gián đoạn hồi quy ở tập phát triển. Khi biến thời gian chỉ có hai giá trị, thiết kế là sai khác trong sai khác hai kỳ và hiệu ứng cố định theo đơn vị không còn thích hợp. Đây là nguyên nhân của cả 4 mục sai ở nhóm này.
+
+Hai quy tắc được cố định chỉ dựa trên 32 mục phát triển. Quy tắc R1 đổi phương pháp sang gián đoạn hồi quy với biến chạy là cột số đó, khi biến xử lý nhị phân là hàm bậc thang của một cột số có ít nhất 30 mức và độ khớp ít nhất 0,97. Quy tắc R2 bỏ biến đơn vị khỏi một đặc tả sai khác trong sai khác có biến thời gian đúng hai giá trị. Khi áp vào các đặc tả đã lưu, bộ kiểm thay đổi 8 đặc tả và đưa số mục đúng từ 12 lên 19 trên 32. Đây là tập dùng để thiết kế, nên con số này lạc quan theo cấu tạo. Trên 111 mục báo cáo với đặc tả đúng do người gán, bộ kiểm không thay đổi mục nào, tức là không có dương tính giả. Cả hai quy tắc dựa vào cách bộ sinh dữ liệu dựng thiết kế, nên kết quả chỉ áp dụng cho dữ liệu tổng hợp có thiết kế sắc nét.
+
+Một vòng thí nghiệm riêng, đăng ký trước khi chạy, đo bộ kiểm trên 111 mục báo cáo với cùng mô hình. Giả thuyết thứ nhất là bộ kiểm làm tăng ít nhất 3 điểm so với đặc tả chưa kiểm, với cận dưới khoảng tin cậy theo câu lớn hơn 0. Giả thuyết thứ hai là hệ có bộ kiểm hơn Chương trình một mẫu ít nhất 8 điểm, cận dưới theo nhóm lớn hơn 0, số token không cao hơn.
+
+
+
+\subsection{Kết quả của bộ kiểm thiết kế}
+
+Vòng thí nghiệm chạy Qwen3-8B trên 111 mục báo cáo thuộc 84 nhóm, mất khoảng 15 phút GPU. Trên chỉ số ước lượng nằm trong 5\% của hiệu ứng đúng, Chương trình một mẫu đạt 49,5\% với 184 token mỗi mục. Đặc tả rồi engine, chưa qua bộ kiểm, đạt 60,4\% với 87 token. Cùng các đặc tả đó sau khi qua bộ kiểm đạt 70,3\%, vẫn với 87 token. Biến xử lý và biến kết quả được đọc đúng ở 99,1\% số mục, phương pháp chỉ đúng ở 55,9\%, giống đợt thăm dò, và engine trả lời 95,5\% số mục.
+
+Giả thuyết thứ nhất đạt. Bộ kiểm làm tăng $+9{,}9$ điểm so với đặc tả chưa kiểm, khoảng bootstrap theo mục $[+4{,}5;+16{,}2]$, trong khi ngưỡng là $+3{,}0$ với cận dưới lớn hơn không. Bộ kiểm đổi 20 đặc tả, trong đó 12 trường hợp có lợi và 1 trường hợp có hại. Giả thuyết thứ hai cũng đạt. Hệ có bộ kiểm hơn Chương trình một mẫu $+20{,}7$ điểm, khoảng theo nhóm biến kết quả $[+11{,}6;+29{,}4]$, trong khi ngưỡng là $+8{,}0$, và số token chỉ bằng 0,47 lần. Phần không phụ thuộc bộ kiểm cũng dương: đặc tả rồi engine hơn Chương trình một mẫu $+10{,}8$ điểm, khoảng theo nhóm $[+1{,}9;+19{,}6]$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/causci_r68.pdf}
+\caption{Độ đúng theo phương pháp trên 111 mục báo cáo, Qwen3-8B. Bộ kiểm chủ yếu cải thiện sai khác trong sai khác, từ 46\% lên 88\%, và gián đoạn hồi quy, từ 85\% lên 92\%. Biến công cụ và cửa trước không đổi.}
+\label{fig:r68}
+\end{figure}
+
+
+Với Qwen3-14B lượng tử hóa 4 bit trên cùng 111 mục, Chương trình một mẫu đạt 56,8\%, đặc tả rồi engine đạt 60,4\% và đặc tả qua bộ kiểm đạt 66,7\%. Giả thuyết thứ nhất vẫn đạt, với mức tăng $+6{,}3$ điểm và khoảng $[+1{,}8;+11{,}7]$. Giả thuyết thứ hai không đạt. Hiệu so với Chương trình một mẫu là $+9{,}9$ điểm, vượt ngưỡng $+8{,}0$ về ước lượng điểm, nhưng cận dưới của khoảng theo nhóm là đúng 0, trong khi điều kiện đăng ký là lớn hơn 0. Mô hình lớn hơn không chọn phương pháp tốt hơn, chỉ đúng 51,4\% so với 55,9\% của 8B, và baseline Chương trình một mẫu của nó mạnh hơn, nên mức hơn Chương trình một mẫu thu hẹp từ $+20{,}7$ xuống $+9{,}9$. Tuyên bố vì vậy chỉ gồm hai điều. Bộ kiểm cho mức tăng lặp lại được so với đặc tả chưa kiểm ở cả hai cỡ mô hình. Mức hơn Chương trình một mẫu có ý nghĩa ở 8B và ở biên của ý nghĩa ở 14B.
+
+Kết quả trên chỉ so với Chương trình một mẫu, nên ta chạy thêm baseline mạnh nhất đã đăng ký: Chương trình tự nhất quán, với ba chương trình ở nhiệt độ 0,7 và lấy trung vị các giá trị hợp lệ, tốn gấp khoảng bảy lần số token của hệ. Với Qwen3-8B, baseline này đạt 45,0\% với 659 token, thấp hơn một mẫu (49,5\%), vì trung vị của ba chương trình không sửa được lỗi chọn thiết kế và còn thêm các chương trình lỗi. Hệ có bộ kiểm hơn nó $+25{,}2$ điểm, khoảng theo nhóm $[+15{,}1;+35{,}2]$, với 87 token, nên giả thuyết đạt. Ngay cả khi bỏ bộ kiểm, đặc tả rồi engine vẫn hơn baseline này $+15{,}3$ điểm, khoảng $[+6{,}3;+25{,}2]$. Với Qwen3-14B, baseline tự nhất quán đạt 56,8\% với 533 token, bằng đúng một mẫu. Hệ có bộ kiểm hơn nó $+9{,}9$ điểm với 79 token, khoảng $[+0{,}0;+19{,}6]$ có cận dưới đúng bằng 0, nên giả thuyết không đạt theo điều kiện đăng ký. Như vậy trên phần tổng hợp của CauSciBench, hệ vượt baseline mạnh nhất có ý nghĩa ở 8B và ở biên của ý nghĩa ở 14B, và dùng chỉ một phần nhỏ số token của baseline.
+
+Bốn giới hạn cần nói cùng với các kết quả trên.
+\begin{enumerate}
+\item Baseline mạnh nhất đã đăng ký là Chương trình tự nhất quán, và nó được chạy. Chương trình kèm lời giải mẫu thấp hơn Chương trình một mẫu ở đợt thăm dò nên không chạy tiếp, và chưa có baseline sinh nhiều đặc tả rồi bỏ phiếu.
+\item Cả hai quy tắc của bộ kiểm dựa vào cách bộ sinh dữ liệu dựng thiết kế, nên kết quả áp dụng cho dữ liệu tổng hợp có thiết kế sắc nét và không áp dụng cho nghiên cứu thật.
+\item Các lựa chọn bộ ước lượng được cố định sau khi nhìn dữ liệu, nên lợi thế của đặc tả so với các chương trình có phần lạc quan.
+\item Phương pháp vẫn được chọn sai ở 44\% số mục, biến công cụ chỉ đạt 36\% và cửa trước 0\%. Trần với đặc tả đúng là 76,9\%.
+\end{enumerate}

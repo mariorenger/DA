@@ -1,0 +1,47 @@
+\section{Thiết lập thực nghiệm}
+\label{sec:setup}
+
+\subsection{Dữ liệu và chia tập}
+
+CLadder gồm các câu hỏi sinh từ khuôn mẫu, mỗi câu thuộc một câu chuyện và một cấu trúc đồ thị. Dữ liệu được chia theo câu chuyện thành hai nửa không chung câu chuyện nào, nên bộ truy hồi không thể trả lại lời giải của chính câu hỏi hay của câu cùng câu chuyện. Nửa thứ nhất cung cấp tập báo cáo và tập các câu chưa từng được đánh giá, nửa thứ hai cung cấp tập kiểm chứng chéo, và mỗi nửa đóng vai kho lời giải mẫu cho nửa kia. Tập kiểm chứng chéo được đo một lần, sau khi thiết kế và ngưỡng đã đăng ký, nên là tập quyết định. Bảng~\ref{tab:data} liệt kê các tập.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Các tập dữ liệu. Các câu anticommonsense là những câu mà tri thức thế giới chỉ sai hướng, nên không giúp trả lời.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X r r@{}}
+\toprule
+Tập & Vai trò và nội dung & $n$ & Câu chuyện \\
+\midrule
+CLadder, tập báo cáo & câu anticommonsense của nửa thứ nhất; chạy Qwen3-8B, và một phần ba chạy Qwen3-14B (440 câu) & 1319 & 18 \\
+CLadder, kiểm chứng chéo & câu anticommonsense của nửa thứ hai, kho lời giải mẫu lấy từ nửa thứ nhất; tập quyết định & 1620 & 17 \\
+CLadder, chưa từng đánh giá & mọi câu không anticommonsense của nửa thứ nhất: nonsense 1951, easy 636, hard 576, commonsense 139 & 3302 & 23 \\
+CLadder, kho lời giải mẫu & truy hồi và phân tích trần; không chứa câu của câu chuyện đang đánh giá & 5491 & \\
+CauSciBench, phần tổng hợp & dữ liệu bảng; 32 mục phát triển và 111 mục báo cáo, chia theo mã băm của biến kết quả & 143 & \\
+CausalReasoning\-Benchmark & cổng CPU, tập con chấm được bằng bộ chấm gốc & 126 & \\
+\bottomrule
+\end{tabularx}
+\label{tab:data}
+\end{table}
+
+\subsection{Các hệ thống so sánh}
+
+Mỗi hệ có một tên, dùng đúng tên đó trong bảng, hình và chú giải. Mọi hệ trên CLadder dùng chung một mô hình trong mỗi lần so sánh. \emph{Suy luận ngắn} cho mô hình trả lời bằng chuỗi suy luận ngắn khi tắt chế độ suy nghĩ, và là mặt bằng chung. \emph{Suy nghĩ đầy đủ} bật chế độ suy nghĩ của mô hình với ngân sách lớn, và là baseline mạnh nhất về độ đúng. \emph{Suy nghĩ giới hạn} cắt chế độ suy nghĩ ở khoảng một nghìn token, là đối chứng cùng chi phí với hệ đề xuất. \emph{Lời giải mẫu văn bản} cho mô hình thấy bốn lời giải mẫu do cùng bộ truy hồi lấy ra nhưng viết thành chuỗi suy luận bằng lời, và là đối chứng trực tiếp của ý tưởng thay truy hồi bằng engine. \emph{Engine} là hệ đề xuất ở Chương~\ref{sec:method}: bốn lời giải mẫu viết dưới dạng đặc tả hình thức, một bản dịch, engine định danh, và khi engine từ chối thì dùng đáp án của Suy luận ngắn, có tính token. \emph{Engine có lớp quy ước} thêm lớp quy ước gắn cờ ở Mục~\ref{sec:conv}, và được báo cáo riêng vì nó là kết quả khám phá. Trên dữ liệu bảng, \emph{Chương trình một mẫu} cho mô hình viết một chương trình phân tích và chạy trong sandbox với tối đa hai lần sửa. \emph{Chương trình tự nhất quán} lấy ba chương trình và trung vị các giá trị hợp lệ. \emph{Đặc tả và engine} cho mô hình sinh đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến công cụ và biến kiểm soát rồi để bộ ước lượng tính. \emph{Đặc tả, bộ kiểm và engine} thêm bộ kiểm thiết kế dựa trên dữ liệu ở Mục~\ref{sec:verifier}. Tham số giải mã nằm ở Phụ lục~\ref{app:setup}.
+
+\subsection{Suy diễn thống kê}
+
+Khi so hai hệ trên cùng tập câu hỏi, ta dùng bootstrap có cặp \cite{efron1979bootstrap}. Mỗi lần lặp lấy mẫu lại các câu hỏi có hoàn lại, tính hiệu độ đúng trên mẫu lại, và cuối cùng lấy phân vị 2,5\% và 97,5\% của $B$ lần lặp. Các câu của CLadder không độc lập với nhau vì nhiều câu chung một câu chuyện. Vì vậy khoảng tin cậy chính của báo cáo lấy mẫu lại theo cụm câu chuyện, tương tự sai số chuẩn theo cụm \cite{cameron2008wild}. Khoảng theo cụm rộng hơn khoảng theo từng câu, nên báo cáo nêu cả hai. Với dữ liệu bảng, cụm là nhóm các mục cùng biến kết quả, vì các mục này chia sẻ cùng một bộ dữ liệu.
+
+\subsection{Sàn và trần của một chỉ số}
+
+Một độ đúng chỉ có ý nghĩa khi biết sàn của nó. Với CLadder nhị phân, hệ đoán đạt 50\%, và hệ luôn trả lời lớp đa số đạt 52,1\% trên tập báo cáo, nên độ đúng chỉ đáng kể khi vượt xa các mức này. Với dữ liệu bảng, chỉ số là ``ước lượng nằm trong 5\% của hiệu ứng đúng'', nên sàn của hệ trả về 0 là 0\% và sàn của hiệu hai nhóm chưa hiệu chỉnh được đo riêng ở Chương~\ref{sec:tabular}. Trần của một bộ ước lượng là tỉ lệ mục nó đạt khi nhận đặc tả đúng do người gán. Khoảng cách giữa trần và độ đúng đo được cho biết phần mất đi ở bước dịch.
+
+\subsection{Sàn khuôn mẫu của CLadder}
+\label{sec:floor}
+
+Trước hết cần biết một bộ phân loại không dùng mô hình ngôn ngữ đạt được bao nhiêu trên CLadder. Trên 3129 câu anticommonsense của 37 câu chuyện, ta chia năm phần theo câu chuyện. Hồi quy logistic trên TF-IDF của đề bài đạt 51,4\%, tức ngang ngẫu nhiên. Một bộ tăng cường độ dốc, không dùng mô hình ngôn ngữ nhưng dùng cả chú thích loại câu hỏi và loại đồ thị của bộ dữ liệu, nhận mười số phần trăm đầu tiên trong đề, hiệu của từng cặp trong sáu số đầu, loại câu hỏi, loại đồ thị và TF-IDF của câu hỏi cuối đạt 71,6\%, riêng ett 89,3\%, marginal 90,0\%, ate 80,3\% và collider\_bias 100\%. Bỏ TF-IDF của câu hỏi thì còn 49,4\%, nên tín hiệu đến từ việc kết hợp cách hỏi với các con số trong một khuôn cố định.
+
+Phép đo so sánh được trực tiếp với tập kiểm chứng chéo cho kết quả tương tự. Cùng bộ phân loại, huấn luyện trên mọi câu của nửa dữ liệu đóng vai kho lời giải mẫu và đánh giá trên 1620 câu kiểm chứng chéo, đạt 75,4\%, trong đó ate 90,9\%, ett 95,4\%, collider\_bias 100\% và marginal 86,0\%, còn backadj 50,4\% và det-counterfactual 46,7\%. Con số này sát suy nghĩ đầy đủ (78,3\%) và thấp hơn engine (85,2\%) 9,8 điểm. CLadder có một lối tắt khuôn mẫu đáng kể ở các loại cần so hai xác suất, nên lợi thế của suy nghĩ đầy đủ trên bộ này khiêm tốn hơn vẻ ngoài. Ở ett, bộ phân loại (95,4\%) còn cao hơn engine trên cùng tập (71,1\%). Phần engine hơn rõ nằm ở những loại mà bộ phân loại gần như đoán mò: backadj, 79,7\% so với 50,4\%, và det-counterfactual, 88,5\% so với 46,7\%.
+
+\subsection{Đăng ký trước và tái sử dụng đầu ra}
+
+Mọi giả thuyết và ngưỡng được ghi vào nhật ký nghiên cứu trước khi chạy trên GPU, hoặc với các phép đo hoàn toàn trên CPU, trước khi xem tập quyết định. Phán quyết được ghi sau khi chạy, kể cả khi âm, và Phụ lục~\ref{app:hyp} liệt kê giả thuyết, ngưỡng và phán quyết. Kết quả không có đăng ký trước được gắn nhãn khám phá và không dùng để rút lại hay thay các kết luận đã đăng ký. Khi một thí nghiệm sinh nhiều ứng viên, như đặc tả hay bản dịch, các ứng viên được sinh một lần trên GPU và lưu nguyên văn kèm lời nhắc và tên mô hình. Sau đó mọi biến thể bộ kiểm, ablation và bộ chọn chạy lại trên CPU với ứng viên đã lưu. Mỗi hướng mới còn phải qua một cổng đo bằng CPU với ngưỡng đăng ký trước, và hướng không qua cổng thì bị dừng.

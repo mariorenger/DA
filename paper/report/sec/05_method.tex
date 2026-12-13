@@ -1,9 +1,10 @@
-\section{Giai đoạn hai: engine định danh thay vai trò của truy hồi văn bản}
-\label{sec:engine}
+\section{Phương pháp}
+\label{sec:method}
 
 \subsection{Vị trí của engine trong hệ hỏi đáp}
+\label{sec:position}
 
-Trong hệ truy hồi tăng cường sinh, bộ truy hồi lấy các đoạn văn bản liên quan và mô hình ngôn ngữ đọc chúng để trả lời. Với câu hỏi nhân quả, đoạn văn bản chỉ cho biết điều người khác đã viết. Việc kết luận một hiệu ứng nhân quả từ các xác suất cho trước vẫn là một phép tính mà mô hình phải tự làm. Hệ đề xuất thay vị trí đó bằng một engine suy luận xác định. Truy hồi vẫn còn, nhưng chỉ để dạy định dạng đầu ra: các lời giải mẫu đã chú thích cho mô hình thấy câu hỏi dạng này được viết thành đặc tả hình thức ra sao. Mô hình dịch câu hỏi thành đặc tả, engine tính đáp án, và bộ diễn đạt dựng câu trả lời bằng ngôn ngữ tự nhiên từ vết tính toán. Từ ngoài nhìn vào, đây vẫn là một hệ hỏi đáp nhân quả, nhưng phần suy luận có thể kiểm chứng từng bước. Toàn bộ luồng đã vẽ ở Hình~\ref{fig:arch}.
+Trong hệ truy hồi tăng cường sinh, bộ truy hồi lấy các đoạn văn bản liên quan và mô hình ngôn ngữ đọc chúng để trả lời. Với câu hỏi nhân quả, đoạn văn bản chỉ cho biết điều người khác đã viết. Việc kết luận một hiệu ứng nhân quả từ các xác suất cho trước vẫn là một phép tính mà mô hình phải tự làm. Hệ đề xuất thay vị trí đó bằng một engine suy luận xác định. Truy hồi vẫn còn, nhưng chỉ để dạy định dạng đầu ra: các lời giải mẫu đã chú thích cho mô hình thấy câu hỏi dạng này được viết thành đặc tả hình thức ra sao. Mô hình dịch câu hỏi thành đặc tả, engine tính đáp án, và bộ diễn đạt dựng câu trả lời bằng ngôn ngữ tự nhiên từ vết tính toán. Từ ngoài nhìn vào, đây vẫn là một hệ hỏi đáp nhân quả, nhưng phần suy luận có thể kiểm chứng từng bước. Toàn bộ luồng và một ví dụ chạy qua nó đã vẽ ở Hình~\ref{fig:overview}.
 
 Engine không chứa quy tắc gắn với một câu chuyện, một miền hay một đồ thị cụ thể, và mô hình ngôn ngữ không được huấn luyện thêm. Tri thức nhân quả đi vào hệ qua hai đường là engine và các lời giải mẫu.
 
@@ -18,14 +19,37 @@ Kho chỉ chứa câu của các câu chuyện khác với câu chuyện của c
 
 \subsection{Mô hình ngôn ngữ trong bước dịch}
 
-Bước dịch dùng mô hình ngôn ngữ chỉ giải mã của họ Qwen3, và hệ không sửa mô hình. Thông số lấy từ thẻ mô hình công bố: Qwen3-8B có 36 lớp, chiều ẩn $d=4096$, 32 đầu truy vấn và 8 đầu khóa và giá trị, còn Qwen3-14B có 40 lớp, $d=5120$, 40 đầu truy vấn và 8 đầu khóa và giá trị. Cả hai dùng chiều mỗi đầu 128 và từ vựng 151\,936 token. Hình~\ref{fig:llm} cho thấy cấu trúc đó ở ba mức: toàn mô hình, một lớp giải mã và bảng thông số.
+Bước dịch dùng mô hình ngôn ngữ chỉ giải mã của họ Qwen3, và hệ không sửa mô hình. Thông số lấy từ thẻ mô hình công bố: Qwen3-8B có 36 lớp, chiều ẩn $d=4096$, 32 đầu truy vấn và 8 đầu khóa và giá trị, còn Qwen3-14B có 40 lớp, $d=5120$, 40 đầu truy vấn và 8 đầu khóa và giá trị. Cả hai dùng chiều mỗi đầu 128 và từ vựng 151\,936 token. Hình~\ref{fig:llm} cho thấy cấu trúc đó ở hai mức, toàn mô hình và một lớp giải mã, và Bảng~\ref{tab:qwen} liệt kê thông số.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_llm.pdf}
-\caption{Cấu trúc của mô hình ngôn ngữ dùng trong bước dịch. (a) Mô hình biến chuỗi token thành phân phối của token kế tiếp, rồi nối token được chọn vào ngữ cảnh và lặp lại. (b) Mỗi lớp giải mã có hai khối con, chú ý và truyền thẳng, mỗi khối đứng sau một phép chuẩn hóa RMS và cộng vào luồng phần dư. (c) Thông số của hai mô hình.}
+\caption{Cấu trúc của mô hình ngôn ngữ dùng trong bước dịch. (a) Mô hình biến chuỗi token thành phân phối của token kế tiếp, rồi nối token được chọn vào ngữ cảnh và lặp lại. (b) Mỗi lớp giải mã có hai khối con, chú ý và truyền thẳng, mỗi khối đứng sau một phép chuẩn hóa RMS và cộng vào luồng phần dư.}
 \label{fig:llm}
 \end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Thông số của hai mô hình theo thẻ mô hình công bố. Qwen3-14B được lượng tử hóa AWQ 4 bit khi chạy, cấu trúc lớp giữ nguyên.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Thông số & Qwen3-8B & Qwen3-14B \\
+\midrule
+Số lớp $N$ & 36 & 40 \\
+Chiều ẩn $d$ & 4096 & 5120 \\
+Số đầu truy vấn & 32 & 40 \\
+Số đầu khóa và giá trị & 8 & 8 \\
+Chiều mỗi đầu & 128 & 128 \\
+Chiều $d_{\mathrm{ff}}$ & 12288 & 17408 \\
+Từ vựng & 151936 & 151936 \\
+Ngữ cảnh tối đa & 40960 & 40960 \\
+$\theta$ của RoPE & $10^{6}$ & $10^{6}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:qwen}
+\end{table}
+
+
 
 Gọi $x\in\mathbb R^{n\times d}$ là luồng phần dư của $n$ token. Một lớp giải mã biến đổi $x$ theo
 \begin{align}
@@ -34,7 +58,7 @@ x&\leftarrow x+\mathrm{FFN}\bigl(\mathrm{RMSNorm}(x)\bigr),
 \end{align}
 trong đó $\mathrm{RMSNorm}(x)=x\,\big/\sqrt{\tfrac1d\sum_i x_i^2+\varepsilon}\ \odot g$ với $g$ là vector hệ số học được, và khối truyền thẳng có cổng là
 \begin{equation}
-\mathrm{FFN}(x)=W_{\mathrm{xuống}}\bigl(\mathrm{SiLU}(W_{\mathrm{cổng}}\,x)\odot W_{\mathrm{lên}}\,x\bigr),\qquad W_{\mathrm{cổng}},W_{\mathrm{lên}}\in\mathbb R^{d_{\mathrm{ff}}\times d}.
+\mathrm{FFN}(x)=W_{\text{xuống}}\bigl(\mathrm{SiLU}(W_{\text{cổng}}\,x)\odot W_{\text{lên}}\,x\bigr),\qquad W_{\text{cổng}},W_{\text{lên}}\in\mathbb R^{d_{\mathrm{ff}}\times d}.
 \end{equation}
 Ở khối chú ý truy vấn nhóm, các đầu truy vấn được chia thành nhóm và mỗi nhóm dùng chung một cặp khóa và giá trị. Với 32 đầu truy vấn và 8 cặp khóa, giá trị, đầu truy vấn $h$ dùng cặp số $g(h)=\lfloor h/4\rfloor$:
 \begin{equation}
@@ -42,7 +66,7 @@ trong đó $\mathrm{RMSNorm}(x)=x\,\big/\sqrt{\tfrac1d\sum_i x_i^2+\varepsilon}\
 \end{equation}
 trong đó $q_h$ và $k_{g(h)}$ đã được chuẩn hóa và quay theo mã hóa vị trí RoPE. Mặt nạ $M$ làm token $i$ chỉ nhìn thấy các token đứng trước nó. Các đầu được ghép lại rồi nhân với $W_o$ (Hình~\ref{fig:attn}).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_attn.pdf}
 \caption{Khối chú ý truy vấn nhóm. (a) Luồng dữ liệu trong khối. (b) Cách chia 32 đầu truy vấn thành 8 nhóm bốn đầu. (c) Mặt nạ nhân quả $M$ của một chuỗi tám token.}
@@ -53,7 +77,7 @@ Việc ghép nhóm làm bộ nhớ đệm khóa và giá trị nhỏ đi. Với 
 
 Lời nhắc của bước dịch được ghép từ ba phần. Phần đầu là chỉ dẫn về lược đồ. Phần giữa là bốn cặp gồm câu hỏi và đặc tả đúng, truy hồi theo Công thức~\eqref{eq:retr} và xếp theo thứ tự gần dần, nên mẫu gần nhất nằm sát cuối. Phần cuối là câu hỏi cần dịch. Mô hình sinh đặc tả $J$ từng token theo cách giải mã tham lam, và đầu ra được đọc bằng bộ phân tích JSON. Đặc tả bị từ chối nếu không phân tích được, nếu đồ thị có chu trình, hoặc nếu một biến trong bảng xác suất chưa được khai báo (Hình~\ref{fig:prompt}).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_prompt.pdf}
 \caption{Cấu trúc lời nhắc và đầu ra của bước dịch. Đặc tả không đạt điều kiện chấp nhận chuyển sang nhánh dự phòng.}
@@ -78,7 +102,7 @@ Một số loại truy vấn có thêm trường riêng. Loại chọn tập đi
 
 Engine nhận $J$ và dựng đồ thị có hướng không chu trình từ các cạnh, đổi biến ẩn thành cạnh hai chiều, rồi dùng một oracle xác suất trên bảng xác suất đã nêu. Bảng chỉ chứa một số xác suất có điều kiện, nên oracle tính $\mathcal O(A\mid C)$ đệ quy. Nó tra bảng, lấy phần bù, bỏ biến điều kiện độc lập theo d-phân cách, dùng quy tắc chuỗi, tỷ số xác suất đồng thời và lấy tổng theo cha của $A$, với giới hạn độ sâu. Việc định danh dùng thuật toán ID của Shpitser và Pearl \cite{shpitser2006id} qua thư viện y0. Thuật toán trả về một biểu thức của $\Prob(y\mid\dop(x))$ trên phân phối quan sát, và oracle đánh giá biểu thức đó (Hình~\ref{fig:engine}).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_engine.pdf}
 \caption{Cấu trúc bên trong engine. Bộ định tuyến chọn nhánh theo loại truy vấn. Mọi nhánh gọi chung một oracle xác suất, rồi kết quả $\tau$ đi qua quy tắc quyết định.}
@@ -105,25 +129,19 @@ Quyết định cuối cùng so $\tau$ với ngưỡng. Đáp án là yes khi v�
 
 \subsection{Ví dụ tính toán đầy đủ}
 
-Xét câu hỏi mà giới tính $V_1$ là biến nhiễu của việc có anh trai $X$ và sự hồi phục $Y$. Trong đồ thị $G_{\underline X}$ đã bỏ cạnh $X\to Y$, đường duy nhất từ $X$ tới $Y$ là $X\leftarrow V_1\to Y$, và nó bị chặn khi điều kiện trên $V_1$. Vậy $Z=\{V_1\}$ là tập điều chỉnh hợp lệ theo tiêu chí cửa sau (Hình~\ref{fig:backdoor}). Với các xác suất trong đặc tả ở trên,
+Xét câu hỏi mà giới tính $V_1$ là biến nhiễu của việc có anh trai $X$ và sự hồi phục $Y$. Trong đồ thị $G_{\underline X}$ đã bỏ cạnh $X\to Y$, đường duy nhất từ $X$ tới $Y$ là $X\leftarrow V_1\to Y$, và nó bị chặn khi điều kiện trên $V_1$. Vậy $Z=\{V_1\}$ là tập điều chỉnh hợp lệ theo tiêu chí cửa sau (Hình~\ref{fig:overview}). Với các xác suất trong đặc tả ở trên,
 \begin{align}
 \mathrm{ATE}&=\sum_{v}\Prob(v)\bigl[\Prob(y\mid 1,v)-\Prob(y\mid 0,v)\bigr]\notag\\
 &=0{,}4\,(0{,}20-0{,}06)+0{,}6\,(0{,}88-0{,}71)=0{,}056+0{,}102=0{,}158.
 \end{align}
 Vì $\tau=0{,}158>0$ và câu hỏi là ``giảm'', đáp án là no. Nếu chỉ so trực tiếp hai nhóm, dấu có thể khác khi phân bố giới tính lệch giữa hai nhóm, vì giới tính liên quan mạnh tới hồi phục. Câu hỏi này trái thường thức, nên mô hình không dựa được vào hiểu biết rằng có anh trai không ảnh hưởng tới hồi phục. Nó phải chọn đúng tập điều chỉnh và nhân đúng trọng số.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_backdoor.pdf}
-\caption{Trái: đồ thị của câu hỏi. Giữa: đồ thị sau can thiệp lên $X$, trong đó cạnh vào $X$ bị bỏ. Khi $V_1$ được giữ cố định, mọi đường nhiễu từ $X$ tới $Y$ đều bị chặn.}
-\label{fig:backdoor}
-\end{figure}
 
 \subsection{Các họ đồ thị và độ phủ của engine}
 
 CLadder dùng một số ít cấu trúc đồ thị: chạc ba, trung gian, kim cương, biến công cụ, đầu mũi tên và va chạm (Hình~\ref{fig:graphs}). Bước dịch phải khôi phục đúng tập cạnh từ phần văn bản mô tả quan hệ nhân quả. Một cạnh sai làm đổi tập điều chỉnh hợp lệ, hoặc làm đổi tính định danh được của đại lượng. Ở các cấu trúc có biến công cụ và đầu mũi tên, tỷ lệ đồ thị được dịch đúng hoàn toàn thấp nhất, nên lỗi dịch tập trung ở đó.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_graphs.pdf}
 \caption{Các họ cấu trúc đồ thị của CLadder. Nét đứt là biến ẩn. Với chạc ba, tập điều chỉnh $\{V\}$ chặn đường nhiễu. Với cấu trúc công cụ, hiệu ứng được định danh qua $Z$ và không qua điều chỉnh. Với va chạm, điều kiện trên $C$ tạo liên kết giả giữa $X$ và $Y$.}
@@ -132,7 +150,7 @@ CLadder dùng một số ít cấu trúc đồ thị: chạc ba, trung gian, kim
 
 Trên biểu diễn đúng của từng câu, engine trả lời 93,6\% số câu và đúng 98,9\% khi trả lời, nên đạt trần 95,8\% khi phần còn lại được đoán. Phần engine chưa phủ nằm ở nde và nie trên đồ thị đầu mũi tên và ở ett trên đồ thị có nhiễu. Ở các câu này, lời giải gốc của bộ dữ liệu dùng xác suất không điều kiện trên biến nhiễu giữa trung gian và kết quả, không phải một phép điều chỉnh hợp lệ. Engine từ chối định danh thay vì đưa ra một con số không có cơ sở.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Trần của engine trên biểu diễn đúng, theo loại truy vấn, trên 1319 câu của tập báo cáo.}
 \begin{tabular}{@{}lrrr@{}}
@@ -161,9 +179,9 @@ Gọi $A=\{E(T(q))\neq\bot\}$ là biến cố engine trả lời. Theo công th�
 \mathrm{acc}=\Prob(A)\,\Prob(\hat y=y^\ast\mid A)+\bigl(1-\Prob(A)\bigr)\,\Prob(B(q)=y^\ast\mid A^{c}).
 \label{eq:decomp}
 \end{equation}
-Với Qwen3-8B trên tập báo cáo, $\Prob(A)=0{,}846$ và độ đúng khi engine trả lời là $0{,}929$, nên nhánh engine đóng góp $0{,}786$ vào độ đúng. Nhánh dự phòng có khối lượng $0{,}154$ và độ đúng $0{,}729$, đóng góp $0{,}112$. Tổng là $0{,}898$ như trong Bảng~\ref{tab:main8b} (Hình~\ref{fig:decomp}). Trên tập kiểm chứng chéo, engine trả lời $0{,}788$ số câu với độ đúng $0{,}903$ và nhánh dự phòng đạt $0{,}666$. Với Qwen3-14B các số tương ứng là $0{,}861$, $0{,}934$ và $0{,}672$. Phân rã cho thấy hai cách để tăng độ đúng: nâng tỷ lệ engine trả lời, và nâng độ đúng của nhánh dự phòng trên các câu engine từ chối.
+Với Qwen3-8B trên tập báo cáo, $\Prob(A)=0{,}846$ và độ đúng khi engine trả lời là $0{,}929$, nên nhánh engine đóng góp $0{,}786$ vào độ đúng. Nhánh dự phòng có khối lượng $0{,}154$ và độ đúng $0{,}729$, đóng góp $0{,}112$. Tổng là $0{,}898$ như trong Bảng~\ref{tab:main} (Hình~\ref{fig:decomp}). Trên tập kiểm chứng chéo, engine trả lời $0{,}788$ số câu với độ đúng $0{,}903$ và nhánh dự phòng đạt $0{,}666$. Với Qwen3-14B các số tương ứng là $0{,}861$, $0{,}934$ và $0{,}672$. Phân rã cho thấy hai cách để tăng độ đúng: nâng tỷ lệ engine trả lời, và nâng độ đúng của nhánh dự phòng trên các câu engine từ chối.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_decomp.pdf}
 \caption{Phân rã độ đúng của Qwen3-8B trên tập báo cáo theo Công thức~\eqref{eq:decomp}. Chiều rộng của mỗi khối tỷ lệ với tỷ lệ câu.}
@@ -182,7 +200,7 @@ Gọi $\epsilon_T'=\Prob\bigl(T(q)\neq J^\ast(q),\,A\bigr)$ là xác suất bả
 Một câu mà $A$ xảy ra và đáp án sai chỉ có thể rơi vào một trong hai trường hợp. Hoặc bản dịch khác biểu diễn đúng, hoặc bản dịch bằng biểu diễn đúng nhưng engine trả lời sai trên chính biểu diễn đó. Hợp của hai biến cố này chứa $\{\hat y\neq y^\ast\}\cap A$, nên $\Prob(\hat y\neq y^\ast,A)\le\epsilon_T'+\epsilon_E$. Chia hai vế cho $\Prob(A)$ ta có \eqref{eq:bound}.
 \end{proof}
 
-Khi engine chính xác trên biểu diễn đúng, tức $\epsilon_E=0$, bất đẳng thức chỉ còn phụ thuộc bước dịch. Trên tập báo cáo, engine trả lời đúng 98,9\% khi trả lời trên biểu diễn đúng, nên $\epsilon_E$ khác không nhưng nhỏ, và phần lớn sai số của hệ đến từ bước dịch. Mệnh đề cho thấy chất lượng nhánh engine bị chặn bởi bước dịch và bởi lỗi riêng của engine, và đó là cơ sở của phép phân tích lỗi theo thành phần ở Chương~\ref{sec:danhgia}. Dấu bất đẳng thức xuất hiện vì một bản dịch sai vẫn có thể cho đáp án đúng, chẳng hạn khi một cạnh sai không làm đổi tập điều chỉnh. Trên 874 câu được phân tích, khi đồ thị dịch đúng hoàn toàn, đáp án đúng 91,9\%, và khi sai vẫn đúng 80,5\%. Một phần lớn lỗi đồ thị vì thế không làm sai đáp án, đúng như bất đẳng thức cho phép.
+Khi engine chính xác trên biểu diễn đúng, tức $\epsilon_E=0$, bất đẳng thức chỉ còn phụ thuộc bước dịch. Trên tập báo cáo, engine trả lời đúng 98,9\% khi trả lời trên biểu diễn đúng, nên $\epsilon_E$ khác không nhưng nhỏ, và phần lớn sai số của hệ đến từ bước dịch. Mệnh đề cho thấy chất lượng nhánh engine bị chặn bởi bước dịch và bởi lỗi riêng của engine, và đó là cơ sở của phép phân tích lỗi theo thành phần ở Chương~\ref{sec:results}. Dấu bất đẳng thức xuất hiện vì một bản dịch sai vẫn có thể cho đáp án đúng, chẳng hạn khi một cạnh sai không làm đổi tập điều chỉnh. Trên 874 câu được phân tích, khi đồ thị dịch đúng hoàn toàn, đáp án đúng 91,9\%, và khi sai vẫn đúng 80,5\%. Một phần lớn lỗi đồ thị vì thế không làm sai đáp án, đúng như bất đẳng thức cho phép.
 
 \subsection{Lớp quy ước, được gắn cờ}
 \label{sec:conv}
@@ -203,13 +221,3 @@ Giá trị tính được: $+0{,}500$. Câu hỏi được trả lời yes khi �
 
 Một bộ kiểm tra tự động trên 400 câu của kho xác nhận ba điều. Đáp án trong văn bản trùng đáp án và chế độ của engine. Dòng cuối luôn có dạng đáp án. Một bản viết lại câu chỉ được chấp nhận khi đáp án cuối của nó khớp phán quyết của engine. Việc kiểm tra tính trung thực của bản viết lại do mô hình thực hiện, thay vì mẫu cố định, chưa được chạy trên GPU và được nêu ở mục hạn chế.
 
-\subsection{Quy trình cổng CPU trước GPU và dùng lại đầu ra}
-
-Các thí nghiệm của giai đoạn hai theo một quy trình cố định (Hình~\ref{fig:gate}). Mỗi hướng mới phải qua một cổng đo bằng CPU với ngưỡng đăng ký trước. Khi một thí nghiệm sinh nhiều ứng viên, như đặc tả hay bản dịch, các ứng viên được sinh một lần trên GPU và lưu nguyên văn kèm lời nhắc và tên mô hình. Sau đó mọi biến thể bộ kiểm, ablation và bộ chọn chạy trên CPU với ứng viên đã lưu. Quy trình này giảm số lần khởi động mô hình, cho phép kiểm nhiều giả thuyết trên cùng đầu ra, và làm các phép phân tích tái lập được mà không cần GPU.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_gate.pdf}
-\caption{Quy trình thí nghiệm. Hướng dữ liệu thật CausalReasoningBenchmark đã dừng ở cổng CPU, và phép định tuyến theo cờ từ chối được đăng ký rồi đo hoàn toàn trên CPU.}
-\label{fig:gate}
-\end{figure}

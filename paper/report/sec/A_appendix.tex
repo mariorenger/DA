@@ -1,0 +1,34 @@
+\appendix
+\section{Thiết lập thực nghiệm}
+\label{app:setup}
+
+\subsection{Mô hình, phần cứng và tham số giải mã}
+
+Hai mô hình là Qwen3-8B ở độ chính xác đầy đủ và Qwen3-14B lượng tử hóa AWQ 4 bit, chạy bằng vLLM trên máy hai GPU T4 của Kaggle với song song tensor. Giải mã tham lam được dùng cho mọi hệ một mẫu. Các hệ nhiều mẫu dùng nhiệt độ 0,7 với top-$p$ bằng 0,95. Giới hạn sinh là 1500 token cho Suy luận ngắn, 12\,288 token cho Suy nghĩ đầy đủ, 1000 token cho Suy nghĩ giới hạn và 700 token cho bước dịch. Độ dài ngữ cảnh tối đa là 14\,336 token. Đợt dữ liệu bảng dùng giới hạn 1500 token cho mã phân tích, 600 token cho đặc tả và ngữ cảnh 8192 token, với tối đa hai lần sửa mã sau lỗi chạy.
+
+\subsection{Quy trình thống kê}
+
+Mọi khoảng tin cậy dùng 95\% theo phân vị của bootstrap. Bootstrap theo câu dùng 3000 lần lặp với hạt giống cố định. Bootstrap theo cụm lấy mẫu lại câu chuyện với số cụm bằng số câu chuyện, rồi lấy toàn bộ câu của mỗi cụm được chọn. Với dữ liệu bảng, cụm là nhóm theo biến kết quả. So sánh hai hệ dùng hiệu theo từng câu trên cùng các câu, nên mọi so sánh đều có cặp.
+
+\subsection{Mã và kết quả}
+
+Mã nguồn nằm trong thư mục \code{hgcd}. Tệp \code{cladder4.py} chạy các hệ của CLadder và \code{engine5.py} là lớp quy ước, \code{estengine.py}, \code{designcheck.py} và \code{causci.py} là bộ ước lượng, bộ kiểm thiết kế và các hệ trên dữ liệu bảng, \code{selfgen.py} và \code{probe\_extract.py} là hai thí nghiệm ở Chương~\ref{sec:negative}. Các tệp kết quả nằm ở \code{results}, các phép phân tích CPU ở \code{tools}, và các hình của báo cáo được sinh bằng \code{tools/report\_figs.py} và \code{tools/report\_diagrams.py}, theo cách vẽ ghi ở \code{paper/report/FIGURES.md}. Mọi giả thuyết, ngưỡng và phán quyết được ghi theo thứ tự thời gian trong \code{REVIEW.md}, và nhật ký làm việc, gồm cả kết quả âm, nằm ở \code{docs/worklog.md}.
+
+\subsection{Nhật ký tính toán của các đợt chạy cuối}
+
+\begin{table}[h]
+\centering\small
+\caption{Các đợt chạy GPU của giai đoạn cuối. Giờ GPU là thời gian một kernel hai T4 chạy, làm tròn.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}r>{\raggedright\arraybackslash}X@{}}
+\toprule
+Đợt chạy & Giờ GPU & Ghi chú \\
+\midrule
+Số lời giải mẫu 0, 1, 2 & 0,8 & 540 câu \\
+Bộ kiểm thiết kế, 8B và 14B & 0,3 và 0,5 & 111 mục báo cáo \\
+Xác nhận trên 3302 câu & 1,1 rồi 4 lần khoảng 1,9 & lần đầu bị watchdog 3600 s cắt vì một lần sinh cho cả 3302 câu, chạy lại theo 4 phần \\
+Lời giải mẫu tự sinh, thăm dò & 1,2 & dừng ở cổng \\
+Probe trên trạng thái ẩn & 0,5 & một lượt forward, phân tích trên CPU \\
+Chương trình tự nhất quán, 8B và 14B & 0,5 và 0,7 & 111 mục báo cáo \\
+\bottomrule
+\end{tabularx}
+\end{table}

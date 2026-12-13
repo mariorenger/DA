@@ -1,0 +1,66 @@
+\section{Kết quả chính}
+\label{sec:results}
+
+Bảng~\ref{tab:main} gom độ đúng của mọi hệ trên mọi tập CLadder. Hệ đề xuất vượt mọi baseline ở cả bốn cột, và mức hơn giữ dấu dương khi chuyển từ tập báo cáo sang các tập chưa dùng để thiết kế. Ba điểm cần đọc cùng bảng. Tập kiểm chứng chéo là tập quyết định, nên con số tham chiếu là 85,2\%, không phải 89,8\% của tập báo cáo. Suy nghĩ đầy đủ không chạy ở tập chưa từng đánh giá vì chi phí, nên cột đó chỉ so được với Lời giải mẫu văn bản. Và bộ phân loại không dùng mô hình ngôn ngữ ở Mục~\ref{sec:floor} đạt 75,4\% trên tập kiểm chứng chéo, tức sát mức của suy nghĩ đầy đủ.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Độ đúng (\%) trên CLadder. Cột 14B là Qwen3-14B lượng tử hóa AWQ 4 bit trên một phần ba tập báo cáo, các cột còn lại là Qwen3-8B. Dấu gạch là hệ không được chạy ở tập đó. Token là số token sinh ra mỗi câu của Qwen3-8B trên tập báo cáo. Khoảng tin cậy 95\% của hiệu nằm ở dưới bảng.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Hệ & Tập báo cáo & Kiểm chứng chéo & Chưa từng đánh giá & 14B & Token \\
+ & $n=1319$ & $n=1620$ & $n=3302$ & $n=440$ & \\
+\midrule
+Suy luận ngắn & 76,6 & 74,7 & 73,5 & 72,3 & 663 \\
+Suy nghĩ đầy đủ & 78,7 & 78,3 & -- & 78,0 & 2397 \\
+Suy nghĩ giới hạn & 71,7 & 70,6 & -- & 74,3 & 982 \\
+Lời giải mẫu văn bản & 72,6 & 75,6 & 71,9 & 78,4 & 558 \\
+\textbf{Engine} & \textbf{89,8} & \textbf{85,2} & \textbf{87,4} & \textbf{89,8} & 851 \\
+Engine có lớp quy ước & 91,4 & 87,8 & 89,3 & 91,8 & \\
+\midrule
+Trần, engine trên biểu diễn đúng & 95,8 & & & & \\
+\bottomrule
+\end{tabular}
+\label{tab:main}
+\par\medskip
+\begin{tabular}{@{}lrrr@{}}
+Hiệu của Engine so với & Tập báo cáo & Kiểm chứng chéo & 14B \\
+\midrule
+Suy nghĩ đầy đủ, theo từng câu & $+11{,}1\ [+8{,}6;+13{,}8]$ & $+7{,}0\ [+4{,}8;+9{,}2]$ & \\
+Suy nghĩ đầy đủ, theo cụm câu chuyện & $[+5{,}7;+17{,}5]$ & $[+2{,}4;+12{,}1]$ & \\
+Lời giải mẫu văn bản, theo từng câu & $+17{,}2$ & $+9{,}6\ [+7{,}3;+11{,}9]$ & $+11{,}4\ [+6{,}8;+15{,}9]$ \\
+Lời giải mẫu văn bản, theo cụm & & & $[+4{,}5;+18{,}9]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figs/acc_vs_tokens.pdf}
+\caption{Độ đúng theo số token trung bình trên tập báo cáo, với khoảng tin cậy 95\% theo bootstrap cho độ đúng. Ở cả hai mô hình, Engine nằm phía trên và bên trái mọi baseline, tức vừa đúng hơn vừa rẻ hơn.}
+\label{fig:acctok}
+\end{figure}
+
+\subsection{Tập báo cáo}
+
+Trên tập báo cáo, Engine hơn Suy nghĩ đầy đủ 11,1 điểm với 0,36 lần số token, và hơn Lời giải mẫu văn bản 17,2 điểm. Mức tăng vì thế đến từ engine, không phải từ việc có thêm ví dụ trong ngữ cảnh. Trên các câu có đồ thị không xuất hiện trong lời giải mẫu, hệ vẫn hơn Suy nghĩ đầy đủ 8,9 điểm, với độ đúng 87,6\%. Engine trả lời 84,6\% số câu và đúng 92,9\% khi trả lời, còn phần còn lại dùng đáp án suy luận dự phòng. Bỏ phiếu bốn bản dịch trên 879 câu không giúp thêm, với hiệu $-0{,}6$ trong khoảng $[-1{,}5;+0{,}3]$.
+
+\subsection{Kiểm chứng chéo trên các câu chuyện chưa dùng để thiết kế}
+
+
+Mức tăng giữ dấu dương ở 13 trong 17 câu chuyện kiểm chứng, với trung vị $+6{,}7$ và dải từ $-12{,}5$ đến $+29{,}8$. Nó đến từ ba loại câu: backadj tăng từ 52,7\% lên 79,7\%, ett từ 51,9\% lên 71,1\% và phản thực tất định từ 79,1\% lên 88,5\%. Ở ate và nie, suy nghĩ đầy đủ vẫn tốt hơn engine. Mức tăng trên tập kiểm chứng chéo nhỏ hơn trên tập báo cáo, nhưng khoảng theo cụm vẫn nằm trên không, và số token chỉ bằng 0,34 lần của suy nghĩ đầy đủ. Vì thế báo cáo lấy $+7{,}0$ làm kết quả chính, không lấy $+11{,}1$.
+
+\subsection{Các câu chưa từng được đánh giá}
+
+Để kiểm tra lớp quy ước và so sánh với Lời giải mẫu văn bản trên dữ liệu chưa ai nhìn, ta dùng 3302 câu của nửa thứ nhất mà chưa dùng ở đâu, gồm các câu nonsense, easy, hard và commonsense của 23 câu chuyện. Không câu nào, đề bài nào hay câu chuyện nào trùng với kho lời giải mẫu, tập báo cáo hay tập kiểm chứng chéo, và điều này được kiểm bằng mã trước khi chạy. Cả ba giả thuyết đăng ký đều đạt. Engine hơn Lời giải mẫu văn bản $+15{,}6$ điểm, khoảng theo cụm $[+13{,}0;+18{,}3]$, lớn hơn mức $+9{,}6$ ở tập kiểm chứng chéo, nên lợi thế không biến mất trên dữ liệu mới. Lớp quy ước làm tăng $+1{,}85$ điểm với khoảng $[+1{,}15;+2{,}44]$, nên kết quả khám phá trước đó được xác nhận. Ở tập con không có câu nonsense mức tăng là $+1{,}26$ và cận dưới của khoảng theo cụm đúng bằng 0, nên bằng chứng dựa vào toàn bộ tập và vào các câu nonsense, nơi mức tăng là $+2{,}26$ với khoảng $[+2{,}00;+2{,}51]$ trên chỉ 5 câu chuyện. Độ đúng trên các câu nonsense, tức câu có tên biến vô nghĩa, là 87,2\%, so với 87,8\% trên các câu còn lại. Chênh lệch $+0{,}6$ điểm nhỏ hơn nhiều ngưỡng 5 điểm, nên hệ không dựa vào nghĩa của tên biến.
+
+Các đáp án qua lớp quy ước chiếm 4,4\% số câu và đúng 87,7\%, các đáp án định danh có nguyên tắc chiếm 85,3\% và phần dự phòng chiếm 10,2\%. Mức tăng tập trung ở ett, từ 74,9\% lên 84,1\%, nde từ 84,4\% lên 92,7\% và nie từ 83,2\% lên 90,3\%, đúng ở ba loại mà engine không phủ. Tập này không chứa câu anticommonsense, và các quy tắc quy ước được thiết kế trên các khuôn mẫu cùng họ, nên phát biểu được hỗ trợ là xác nhận trên cách diễn đạt chưa thấy của cùng các khuôn mẫu, không phải trên cấu trúc chưa thấy.
+
+\subsection{Lặp lại trên Qwen3-14B}
+
+
+Engine hơn baseline mạnh nhất, là lời giải mẫu dạng văn bản, $+11{,}4$ điểm. Khoảng tin cậy là $[+6{,}8;+15{,}9]$ theo câu và $[+4{,}5;+18{,}9]$ theo cụm, và hệ dùng 0,52 lần token của suy nghĩ đầy đủ. Phần thắng đến từ backadj, tăng từ 55,3\% lên 93,4\%, và ett, từ 65,2\% lên 93,5\%. Ở nde engine thấp hơn suy nghĩ đầy đủ, khớp với phần engine chưa phủ. Như vậy mức tăng so với baseline mạnh nhất cùng chi phí có ở cả hai mô hình trên 7 tỷ tham số.
+
+\subsection{Đặt cạnh lối tắt khuôn mẫu}
+
+Bộ phân loại ở Mục~\ref{sec:floor} đạt 75,4\% trên tập kiểm chứng chéo, thấp hơn Engine 9,8 điểm và sát Suy nghĩ đầy đủ. Ở ett, bộ phân loại đạt 95,4\%, cao hơn Engine (71,1\%). Ở backadj và det-counterfactual, Engine đạt 79,7\% và 88,5\%, còn bộ phân loại chỉ 50,4\% và 46,7\%. Phần mức tăng của Engine mà khuôn mẫu không giải thích được vì vậy nằm ở những loại cần chọn tập điều chỉnh hoặc tính phản thực, không nằm ở các loại chỉ cần so hai xác suất.
