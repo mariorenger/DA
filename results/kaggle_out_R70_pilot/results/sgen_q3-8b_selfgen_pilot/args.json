@@ -1,0 +1,29 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "outdir": "/kaggle/working/results/sgen_q3-8b_selfgen_pilot",
+ "set": "pilot",
+ "n": null,
+ "shard": 0,
+ "n_shards": 1,
+ "arms": [
+  "s2",
+  "sg_u",
+  "sg_f",
+  "r2",
+  "sg_x"
+ ],
+ "with_baselines": true,
+ "backend": "vllm",
+ "device_map": "auto",
+ "load_in_4bit": false,
+ "bs": 4,
+ "max_len": 14336,
+ "seed": 70,
+ "n_gen": 4,
+ "gen_temp": 0.7,
+ "gen_tokens": 1000,
+ "gen_chunk": 100,
+ "trans_tokens": 700,
+ "nothink_tokens": 1500,
+ "gen_timeout_min": 60
+}
