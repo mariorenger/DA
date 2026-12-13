@@ -1,0 +1,101 @@
+{
+ "n": 1100,
+ "stories": 23,
+ "backend": "vllm",
+ "stats": {
+  "plain_nothink_forced": 999,
+  "demo_text_forced": 17,
+  "ret1_engine_timeouts": 0,
+  "ret1_engine_max_s": 0.07,
+  "ret1_answered": 0.8209090909090909,
+  "ret1_json_ok": 0.9954545454545455,
+  "ret1_qtype_ok": 0.9945454545454545
+ },
+ "ceiling_answered": 0.9536363636363636,
+ "ceiling_acc_when_answered": 0.9857006673021925,
+ "acc_plain_nothink": 0.6427272727272727,
+ "parsed_plain_nothink": 0.9990909090909091,
+ "tok_plain_nothink": 487.70454545454544,
+ "acc_demo_text": 0.5790909090909091,
+ "parsed_demo_text": 0.9990909090909091,
+ "tok_demo_text": 220.77636363636364,
+ "acc_ret1": 0.7918181818181819,
+ "parsed_ret1": 1.0,
+ "tok_ret1": 673.77,
+ "ret1_acc_when_answered": 0.8394241417497231,
+ "ret1-demo_text": [
+  0.21272727272727274,
+  0.1781818181818182,
+  0.24727272727272728
+ ],
+ "ret1-demo_text_story": [
+  0.21272727272727274,
+  0.17125005258803236,
+  0.25820272857900994
+ ],
+ "ret1-plain_nothink": [
+  0.14909090909090908,
+  0.11818181818181818,
+  0.1809090909090909
+ ],
+ "ret1-plain_nothink_story": [
+  0.14909090909090908,
+  0.10494253228722936,
+  0.19414114500075189
+ ],
+ "by_type": {
+  "plain_nothink_ok": {
+   "ate": 0.782,
+   "backadj": 0.467,
+   "collider_bias": 0.474,
+   "correlation": 0.68,
+   "det-counterfactual": 0.608,
+   "ett": 0.514,
+   "exp_away": 0.84,
+   "marginal": 0.809,
+   "nde": 0.579,
+   "nie": 0.595
+  },
+  "demo_text_ok": {
+   "ate": 0.774,
+   "backadj": 0.406,
+   "collider_bias": 0.632,
+   "correlation": 0.553,
+   "det-counterfactual": 0.643,
+   "ett": 0.45,
+   "exp_away": 0.88,
+   "marginal": 0.639,
+   "nde": 0.5,
+   "nie": 0.468
+  },
+  "ret1_ok": {
+   "ate": 0.759,
+   "backadj": 0.764,
+   "collider_bias": 0.947,
+   "correlation": 0.907,
+   "det-counterfactual": 0.779,
+   "ett": 0.642,
+   "exp_away": 1.0,
+   "marginal": 0.863,
+   "nde": 0.711,
+   "nie": 0.696
+  }
+ },
+ "by_rung": {
+  "plain_nothink_ok": {
+   "1": 0.757,
+   "2": 0.599,
+   "3": 0.579
+  },
+  "demo_text_ok": {
+   "1": 0.62,
+   "2": 0.574,
+   "3": 0.548
+  },
+  "ret1_ok": {
+   "1": 0.891,
+   "2": 0.773,
+   "3": 0.722
+  }
+ }
+}

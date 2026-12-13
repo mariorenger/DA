@@ -90,6 +90,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 13/12 | m81extend | hgcd-causal-b (R73_granite1, granite0 bản slot b) | 2.0 mỗi kernel | 1,3 mỗi kernel | shard 1 của 2 |
 | results/cladder4/granite_dev | items_s0.csv, items_s1.csv (Granite-3.1-8B, dev 1620 mục, B1, B4, M1 và info) | phân tích CPU bất kỳ cho họ mô hình thứ hai |
 | results/cladder4/llama_dev | items_s0.csv, items_s1.csv (Llama-3.1-8B, dev 1620 mục) | phân tích CPU bất kỳ cho họ Llama |
-| 14/12 | m81extend | hgcd-causal-b (R74_llama) | 2.5 | | Round 74: Llama-3.1-8B, 1100 mục ngẫu nhiên của tập confirm, arm Suy luận ngắn, Lời giải mẫu văn bản, Engine; engine4 và engine5 trên cùng bản dịch (CPU) |
+| 14/12 | mario123475 | hgcd-causal-a (R74_llama) | 2.5 | 2,0 | Round 74: Llama-3.1-8B, 1100 mục ngẫu nhiên của tập confirm, arm Suy luận ngắn, Lời giải mẫu văn bản, Engine; engine4 và engine5 trên cùng bản dịch (CPU) |
 | 14/12 | m81extend | hgcd-causal-a (R74_granite) | 2.5 | 1,5 | Granite-3.1-8B, cùng 1100 mục |
 | results/cladder4/confirm_granite | items.csv (1100 mục confirm, Granite-3.1-8B, kèm question_property) | phân tích CPU engine4, engine5 |
+| results/cladder4/confirm_llama | items.csv (1100 mục confirm, Llama-3.1-8B, kèm question_property) | phân tích CPU engine4, engine5 |
