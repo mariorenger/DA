@@ -82,4 +82,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | results/selfgen/pilot_q3-8b | items.csv.gz, gen.jsonl.gz (600 lời giải mẫu tự sinh nguyên văn), stats.json, run.log | phân tích CPU bộ lọc khác, loại câu hỏi theo từng kiểu, không cần sinh lại |
 | 13/12 | ngpnguyen | hgcd-causal-a (R71_probe) | 1.2 | | Round 71: một lượt forward Qwen3-8B trên 4621 mục nửa A và 1620 mục dev, lấy hidden state 7 lớp và logit yes/no; probe và đối chứng chạy trên CPU; đầu ra thô khoảng 0,5 GB không commit |
 | 13/12 | ngpnguyen | hgcd-causal-a (R72_8b) | 0.4 | | Round 72: PoT tự nhất quán m=3 trên 111 mục báo cáo, Qwen3-8B |
-| 13/12 | ngpnguyen | hgcd-causal-b (R72_14b) | 0.5 | | Round 72: như trên, Qwen3-14B AWQ |
+| 13/12 | ngpnguyen | hgcd-causal-b (R72_14b) | 0.5 | 0.7 | Round 72: như trên, Qwen3-14B AWQ |
