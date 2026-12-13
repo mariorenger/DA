@@ -214,3 +214,4 @@
 - 2026-12-14 05:25 giờ VN (22:25 UTC): R74_llama ở m81extend b QUEUED hơn 30 phút dù slug mới; xóa kernel trùng cũ ở mario123475 (a, b, bản R73 QUEUED từ 12:39) và m81extend b, đẩy R74_llama vào mario123475 slot a (slug mới), RUNNING ngay từ 22:22. R74_granite vẫn RUNNING ở m81extend a. Log /tmp/r74_llama_mario.log.
 - 2026-12-14 05:50 giờ VN (22:50 UTC): kiểm tra định kỳ. Token đủ. R74_granite (m81extend a) và R74_llama (mario123475 a) đang chạy. Không push thêm.
 - 2026-12-14 06:25 giờ VN (23:25 UTC): R74 Granite xong (1,5 giờ GPU). Trên 1100 mục chưa từng đánh giá: Suy luận ngắn 66,09, Lời giải mẫu văn bản 61,27, Engine 80,73, engine5 81,36. H-N1 ĐẠT (+14,64 [+9,91; +18,44]); H-N2 KHÔNG đạt (+0,64 [+0,20; +1,12], ngưỡng +1,0); H-N3 chênh nonsense -0,54. Lớp quy ước phủ 2,5% câu với độ đúng 71,4%. Chờ Llama.
+- 2026-12-14 06:50 giờ VN (23:50 UTC): kiểm tra định kỳ. Token đủ. R74 Llama vẫn RUNNING ở mario123475 a (từ 22:22). Không push thêm.
