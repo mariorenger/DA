@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -94,6 +94,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("causci") else
                [sys.executable, "-m", "hgcd.selfgen", "--model", model, "--outdir", out, *extra]
                if preset.startswith("sgen") else
+               [sys.executable, "-m", "hgcd.probe_extract", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("probex") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cltr") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
@@ -1152,6 +1154,9 @@ NOTEBOOKS = {
 }""",
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
+}""",
+    "R71_probe": """{
+    "g": {"0,1": [("q3-8b_probe", "Qwen/Qwen3-8B", "probex", ())]},
 }""",
     "R70_pilot": """{
     "g": {"0,1": [("q3-8b_selfgen_pilot", "Qwen/Qwen3-8B", "sgen", ("--set", "pilot", "--backend", "vllm", "--with_baselines"))]},
