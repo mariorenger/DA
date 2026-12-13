@@ -149,7 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model"); ap.add_argument("--outdir", required=True)
     ap.add_argument("--set", default="dev", choices=["dev", "report"])
-    ap.add_argument("--arms", nargs="+", default=["pot", "spec"], choices=["pot", "pot_demo", "spec"])
+    ap.add_argument("--arms", nargs="+", default=["pot", "spec"], choices=["pot", "pot_demo", "pot_sc", "spec"])
     ap.add_argument("--csv_root", default=None); ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--oracle", action="store_true", help="smoke: the specification is the gold one (no model)")
     ap.add_argument("--max_len", type=int, default=8192); ap.add_argument("--code_tokens", type=int, default=1500)
@@ -186,6 +186,27 @@ def main():
                 val, err = run_code(code_of(t), x["csv"])
             rows[i][arm] = val; rows[i]["tok_" + arm] = nt; rows[i][arm + "_raw"] = t
 
+    def pot_sc(m=3, temp=0.7):
+        """Self-consistency for program-of-thought: m sampled programs, each run (with up to two repairs when it fails), median of the valid values; tokens are summed."""
+        ps = [g.prompt(pot_msgs(x, None)) for x in ev]
+        outs = g.generate(ps, a.code_tokens, n=m, temperature=temp)
+        for i, (x, o) in enumerate(zip(ev, outs)):
+            vals, nt_all = [], 0
+            for t, nt in o:
+                val, err = run_code(code_of(t), x["csv"]); nt_all += nt
+                for rep in range(2):
+                    if val is not None:
+                        break
+                    msgs = pot_msgs(x, None) + [{"role": "assistant", "content": t},
+                            {"role": "user", "content": f"The program failed: {err}\nCorrect it and output the full program again."}]
+                    t, n2 = g.generate([g.prompt(msgs)], a.code_tokens)[0][0]; nt_all += n2
+                    val, err = run_code(code_of(t), x["csv"])
+                if val is not None:
+                    vals.append(val)
+            rows[i]["pot_sc"] = float(np.median(vals)) if vals else None
+            rows[i]["tok_pot_sc"] = nt_all; rows[i]["pot_sc_n_valid"] = len(vals)
+
+    if "pot_sc" in a.arms and not a.oracle: pot_sc()
     if "pot" in a.arms and not a.oracle: pot("pot", False)
     if "pot_demo" in a.arms and not a.oracle: pot("pot_demo", True)
     if "spec" in a.arms:
@@ -212,7 +233,7 @@ def main():
             rows[i]["spec_v"] = e2 if e2 is not None else fb
             rows[i]["tok_spec_v"] = toks[i] + (rows[i].get("tok_pot", 0) if e2 is None else 0)
     d = pd.DataFrame(rows)
-    for arm in ("pot", "pot_demo", "spec", "spec_engine", "spec_v", "spec_v_engine"):
+    for arm in ("pot", "pot_demo", "pot_sc", "spec", "spec_engine", "spec_v", "spec_v_engine"):
         if arm in d: d[arm + "_ok"] = [within(e, g_) for e, g_ in zip(d[arm], d.gold)]
     d.to_csv(f"{a.outdir}/items.csv", index=False)
     summ = {c: float(d[c].mean()) for c in d.columns if c.endswith("_ok")}

@@ -1155,6 +1155,12 @@ NOTEBOOKS = {
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
+    "R72_8b": """{
+    "g": {"0,1": [("q3-8b_causci_sc", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot_sc"))]},
+}""",
+    "R72_14b": """{
+    "g": {"0,1": [("q3-14b_causci_sc", "Qwen/Qwen3-14B-AWQ", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot_sc"))]},
+}""",
     "R71_probe": """{
     "g": {"0,1": [("q3-8b_probe", "Qwen/Qwen3-8B", "probex", ())]},
 }""",
@@ -1182,7 +1188,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
@@ -1203,7 +1209,7 @@ def build_one(name, phases):
     for m in MODULES:
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
-    if name.startswith(("R66", "R68")):                      # the metadata of the tabular items (258 kB) goes along as a data file
+    if name.startswith(("R66", "R68", "R72")):                      # the metadata of the tabular items (258 kB) goes along as a data file
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
