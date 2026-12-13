@@ -110,6 +110,7 @@ def main():
     ap.add_argument("--n_gen", type=int, default=4)
     ap.add_argument("--gen_temp", type=float, default=0.7)
     ap.add_argument("--gen_tokens", type=int, default=1000)
+    ap.add_argument("--gen_chunk", type=int, default=100, help="items per generate call of the self-generation step (the watchdog limit is per call)")
     ap.add_argument("--trans_tokens", type=int, default=700)
     ap.add_argument("--nothink_tokens", type=int, default=1500)
     ap.add_argument("--gen_timeout_min", type=float, default=60)
@@ -123,7 +124,12 @@ def main():
     ev = gold[c4.EVAL_COLS].copy()
     assert list(ev.columns) == c4.EVAL_COLS
     ret = c4.Retriever(pool, full)
-    seeds, seed_ids = seed_demos(ret, a.seed)
+    st_all = sorted(full.story_id.unique())
+    np.random.default_rng(0).shuffle(st_all)
+    half_a = set(st_all[:len(st_all) // 2])             # the same half A as in make_sets: the store of the dev set, and disjoint from the pilot stories
+    ret_a = ret if a.set == "dev" else c4.Retriever(full[full.story_id.isin(half_a)].reset_index(drop=True), full)
+    assert not set(gold.story_id) & set(ret_a.pool.story_id)
+    seeds, seed_ids = seed_demos(ret_a, a.seed)
     assert not ({int(x) for x in seed_ids} & set(gold.id))
     c4._log(f"{a.set}: {len(ev)} items, {ev.story_id.nunique()} stories; pool {len(ret.pool)}; seed demonstrations {seed_ids}")
     g = c4.Gen(a.model, a.backend, a.device_map, a.load_in_4bit, a.max_len, a.bs)
@@ -152,13 +158,20 @@ def main():
     gens = None
     if need_gen:
         prompts = [gen_prompt(g, seeds, q) for q in ev.prompt]
-        outs = g.generate(prompts, a.gen_tokens, n=a.n_gen, temperature=a.gen_temp)
-        raw = [[t for t, _ in o] for o in outs]
+        raw, gens, toks = [], [], []
+        gz = f"{a.outdir}/gen.jsonl.gz"
+        if os.path.exists(gz):
+            os.remove(gz)
+        for st in range(0, len(prompts), a.gen_chunk):
+            outs = g.generate(prompts[st:st + a.gen_chunk], a.gen_tokens, n=a.n_gen, temperature=a.gen_temp)
+            with gzip.open(gz, "at") as f:
+                for i, o in zip(gold.id[st:st + a.gen_chunk], outs):
+                    f.write(json.dumps(dict(id=int(i), raw=[t for t, _ in o])) + "\n")
+            raw += [[t for t, _ in o] for o in outs]
+            toks += [sum(nt for _, nt in o) for o in outs]
+            c4._log(f"own demonstrations: {min(st + a.gen_chunk, len(prompts))} of {len(prompts)} items written")
         gens = [[parse_gen(t, q) for t in r] for r, q in zip(raw, ev.prompt)]
-        res["tok_gen"] = [sum(nt for _, nt in o) for o in outs]
-        with gzip.open(f"{a.outdir}/gen.jsonl.gz", "wt") as f:
-            for i, r in zip(gold.id, raw):
-                f.write(json.dumps(dict(id=int(i), raw=r)) + "\n")
+        res["tok_gen"] = toks
         stats["gen_parsed"] = float(np.mean([x is not None for gg in gens for x in gg]))
         stats["gen_engine_ok"] = float(np.mean([x is not None and engine_ok(x[1], x[2]) for gg in gens for x in gg]))
         stats["gen_type_match"] = float(np.mean([x is not None and x[1].get("query") == t for gg, t in zip(gens, gold.query_type) for x in gg]))
@@ -184,8 +197,8 @@ def main():
         demos["sg_x"] = other
     rand = []
     for i in range(n):
-        idx = rng.choice(len(ret.pool), 2, replace=False)
-        rand.append(list(seeds) + [(ret.pool.prompt[int(j)], ret.js[int(j)], ret.pool.reasoning[int(j)], ret.pool.label[int(j)]) for j in idx])
+        idx = rng.choice(len(ret_a.pool), 2, replace=False)
+        rand.append(list(seeds) + [(ret_a.pool.prompt[int(j)], ret_a.js[int(j)], ret_a.pool.reasoning[int(j)], ret_a.pool.label[int(j)]) for j in idx])
     demos["r2"] = rand
     fb = res.get("plain_nothink")
     for arm in a.arms:

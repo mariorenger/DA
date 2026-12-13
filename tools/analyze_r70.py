@@ -6,7 +6,9 @@ import sys, glob, gzip, json, os
 sys.path.insert(0, "/home/user/DA")
 import numpy as np, pandas as pd
 from hgcd import selfgen as sg
+import re
 rng = np.random.default_rng(0)
+PCT = lambda t: set(re.findall(r'\d+(?:\.\d+)?%', t))
 mode = sys.argv[1]
 if mode == "pilot":
     out = sys.argv[2]
@@ -19,18 +21,26 @@ if mode == "pilot":
             print(f"{a}: {ok(a).mean()*100:.1f}  engine answered {d[a + '_raw'].notna().mean()*100 if a + '_raw' in d else float('nan'):.1f}")
     # generated demonstrations that pass the engine filter and have the gold query type of the item
     n_pass = n_type = 0
+    from hgcd.cladder import load
+    fullp = dict(zip(*[load("full_v1.5_default.csv")[c] for c in ("id", "prompt")]))
     raw = [json.loads(l) for l in gzip.open(f"{out}/gen.jsonl.gz", "rt")]
+    n_overlap = 0
     for r in raw:
         for t in r["raw"]:
             x = sg.parse_gen(t, "")
             if x is not None and sg.engine_ok(x[1], x[2]):
                 n_pass += 1; n_type += (x[1].get("query") == qt[r["id"]])
+                pi, pg = PCT(fullp[r["id"]]), PCT(x[0])
+                n_overlap += (len(pi & pg) >= max(1, len(pi) // 2))
+    print(f"descriptive: kept demonstrations whose percentages overlap at least half of the item's: {n_overlap} of {n_pass}")
     p_type = n_type / max(n_pass, 1)
     d_ = ok("sg_f") - ok("s2")
     print(f"generated demonstrations passing the filter: {n_pass} of {sum(len(r['raw']) for r in raw)}; gold query type matched in {p_type*100:.1f}% (gate: at least 90%)")
     print(f"SG-F query type read: {st['sg_f_qtype_ok']*100:.1f}% (gate: at least 90%)   S2: {st['s2_qtype_ok']*100:.1f}%")
     print(f"SG-F minus S2: {d_.mean()*100:+.1f} (gate: at least +3.0 as a point estimate)")
     go = p_type >= 0.9 and st["sg_f_qtype_ok"] >= 0.9 and d_.mean() * 100 >= 3.0
+    tk_sgf = (d.tok_gen + d.tok_sg_f + d.tok_plain_nothink).mean()
+    print(f"projected SG-F tokens per item {tk_sgf:.0f} (gen {d.tok_gen.mean():.0f}, translation {d.tok_sg_f.mean():.0f}, B1 {d.tok_plain_nothink.mean():.0f}) against stored B2 2554 on dev: H-G1 token condition {'holds' if tk_sgf <= 2554 else 'FAILS by construction, amend n_gen or gen_tokens on the pilot before dev'}")
     print("G-A2:", "CONTINUE" if go else "STOP (write the reason in the worklog; (a) is then a prompt trick under CLAUDE.md section 3c)")
 else:
     shards = sorted(glob.glob(f"{sys.argv[2]}/items*.csv"))

@@ -77,3 +77,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 12/12 | ngpnguyen | hgcd-causal-b (R69_s0, bản sao) | 1.0 | 1.9 | bản sao của shard 0 vì mario123475 QUEUED khoảng 1 giờ |
 | 12/12 | ngpnguyen | hgcd-causal-a (R68_14b) | 0.7 | 0.45 | H-V3: Qwen3-14B AWQ, 111 mục báo cáo CauSciBench tổng hợp, arm pot và spec |
 | 12/12 | nguyenpn | hgcd-causal-b (R69_s1, bản sao) | 1.0 | 1.9 | bản sao của shard 1 vì mario123475 QUEUED hơn 2 giờ |
+| 13/12 | ngpnguyen | hgcd-causal-a (R70_pilot) | 0.7 | | Round 70 pilot G-A2: 150 mục pilot, Qwen3-8B, tự sinh 4 lời giải mẫu mỗi mục và 5 arm dịch, kèm B1 và M1 |
+| 13/12 | (chưa đẩy) | R70_dev0 đến dev2 | 7.0 | | dev 1620 mục chia 3 shard, mỗi shard khoảng 2 đến 2,5 giờ; chỉ đẩy nếu G-A2 đạt (cần ghi lại ước lượng này, đã nâng từ 3 giờ) |
