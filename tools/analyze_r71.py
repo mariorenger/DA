@@ -45,7 +45,7 @@ def feats(texts):
     Dd = np.stack([P[:, i] - P[:, j] for i in range(6) for j in range(i + 1, 6)], 1)
     return np.nan_to_num(np.hstack([P, Dd]), nan=-1)
 types = sorted(set(qt)); graphs = sorted(set(gr))
-cat = np.array([[t == a for a in types] + [x == a for x in graphs] for t, x in zip(qt, gr)], float)
+cat = np.array([[t == tt for tt in types] + [x == gg for gg in graphs] for t, x in zip(qt, gr)], float)
 qs = np.array([re.split(r"(?<=[.?!])\s+", t.strip())[-1] for t in pr])
 tf = TfidfVectorizer(ngram_range=(1, 2), min_df=3).fit(qs[tr])
 Xs = hstack([csr_matrix(np.hstack([feats(pr), cat])), tf.transform(qs)]).toarray()
