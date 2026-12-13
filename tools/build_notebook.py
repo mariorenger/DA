@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -92,6 +92,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("ccl4") else
                [sys.executable, "-m", "hgcd.causci", "--model", model, "--outdir", out, *extra]
                if preset.startswith("causci") else
+               [sys.executable, "-m", "hgcd.selfgen", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("sgen") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cltr") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
@@ -1151,6 +1153,18 @@ NOTEBOOKS = {
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
+    "R70_pilot": """{
+    "g": {"0,1": [("q3-8b_selfgen_pilot", "Qwen/Qwen3-8B", "sgen", ("--set", "pilot", "--backend", "vllm", "--with_baselines"))]},
+}""",
+    "R70_dev0": """{
+    "g": {"0,1": [("q3-8b_selfgen_dev0", "Qwen/Qwen3-8B", "sgen", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "0"))]},
+}""",
+    "R70_dev1": """{
+    "g": {"0,1": [("q3-8b_selfgen_dev1", "Qwen/Qwen3-8B", "sgen", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "1"))]},
+}""",
+    "R70_dev2": """{
+    "g": {"0,1": [("q3-8b_selfgen_dev2", "Qwen/Qwen3-8B", "sgen", ("--set", "dev", "--backend", "vllm", "--n_shards", "3", "--shard", "2"))]},
+}""",
     "R68_14b": """{
     "g": {"0,1": [("q3-14b_causci_report", "Qwen/Qwen3-14B-AWQ", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
@@ -1163,7 +1177,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
