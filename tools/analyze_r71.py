@@ -102,4 +102,13 @@ for k2, l in enumerate(LAYERS):
 cvv, kv, Cv = bestv
 sc2 = StandardScaler().fit(H[ac][:, kv]); pv = LogisticRegression(C=Cv, max_iter=500).fit(sc2.transform(H[ac][:, kv]), y[ac])
 okv = (pv.predict(sc2.transform(H[dv][:, kv])) == y[dv]).astype(float)
-print(f"VARIANT trained on {ac.sum()} anticommonsense half-A items: layer {LAYERS[kv]}, C={Cv}, CV {cvv*100:.1f}, dev {okv.mean()*100:.2f}%; minus GBM: %+.2f cluster [%+.2f, %+.2f]" % clboot(okv - ok_g))
+_v = clboot(okv - ok_g); print(f"VARIANT trained on {ac.sum()} anticommonsense half-A items: layer {LAYERS[kv]}, C={Cv}, CV {cvv*100:.1f}, dev {okv.mean()*100:.2f}%; minus GBM: {_v[0]:+.2f} cluster [{_v[1]:+.2f}, {_v[2]:+.2f}]")
+
+# exploratory: the same surface classifier WITHOUT the gold query-type and graph annotations (numbers and wording only), the only legitimate form of a fallback at inference
+Xs2 = hstack([csr_matrix(feats(pr)), tf.transform(qs)]).toarray()
+gbm2 = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, random_state=0).fit(Xs2[tr], y[tr])
+p2 = gbm2.predict(Xs2[dv]); ok_g2 = (p2 == y[dv]).astype(float)
+ans2 = np.where(ref, np.where(p2 == 1, "yes", "no"), m.ret1.values); m1g2 = (ans2 == meta[dv].label.values).astype(float)
+print(f"GBM without gold annotations dev: {ok_g2.mean()*100:.2f}%; M1 with this fallback {m1g2.mean()*100:.2f} (plain CoT fallback {m.ret1_ok.mean()*100:.2f}, GBM with annotations {m1g.mean()*100:.2f})")
+_v = clboot(m1g2 - m.ret1_ok.values); print(f"M1 with annotation-free GBM fallback minus M1 with plain CoT fallback: {_v[0]:+.2f} cluster [{_v[1]:+.2f}, {_v[2]:+.2f}]")
+print("by type, annotation-free GBM:", pd.Series(ok_g2).groupby(meta[dv].query_type.values).mean().round(3).to_dict())
