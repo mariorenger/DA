@@ -48,6 +48,7 @@ def main():
     H = np.zeros((len(texts), len(layers), model.config.hidden_size), np.float16)
     L = np.zeros((len(texts), 2), np.float32)
     t0 = time.time()
+    guard_yes, guard_lab = [], []
     with torch.no_grad():
         for st in range(0, len(texts), a.bs):
             idx = order[st:st + a.bs]
@@ -56,6 +57,15 @@ def main():
             for k, l in enumerate(layers):
                 H[idx, k] = out.hidden_states[l][:, -1, :].float().cpu().numpy().astype(np.float16)
             lg = out.logits[:, -1, :].float()
+            if st < 5 * a.bs:                                    # guard: fp16 overflow or a broken prompt must kill the run in minutes, not after an hour
+                hs = np.stack([out.hidden_states[l][:, -1, :].float().cpu().numpy() for l in layers], 1)
+                assert np.isfinite(hs).all() and np.isfinite(lg.cpu().numpy()).all(), "non-finite hidden state or logit (fp16 overflow)"
+                guard_yes.extend(((torch.logsumexp(lg[:, yes_ids], 1) - torch.logsumexp(lg[:, no_ids], 1)) > 0).cpu().numpy().tolist())
+                guard_lab.extend((items.label.values[idx] == "yes").tolist())
+                if st == 4 * a.bs:
+                    g_acc = float(np.mean(np.array(guard_yes) == np.array(guard_lab)))
+                    print(f"guard: finite states; spoken yes/no on the first {len(guard_yes)} items: {g_acc:.2f}", flush=True)
+                    assert len(set(guard_yes)) > 1 or g_acc > 0.3, "spoken yes/no is constant: the prompt or the dtype is broken"
             L[idx, 0] = torch.logsumexp(lg[:, yes_ids], 1).cpu().numpy()
             L[idx, 1] = torch.logsumexp(lg[:, no_ids], 1).cpu().numpy()
             if (st // a.bs) % 50 == 0:

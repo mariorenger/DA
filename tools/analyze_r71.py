@@ -86,3 +86,20 @@ print("by type  probe:", pd.Series(ok_p).groupby(meta[dv].query_type.values).mea
 print("by type  GBM:  ", pd.Series(ok_g).groupby(meta[dv].query_type.values).mean().round(3).to_dict())
 # by layer on dev (descriptive)
 print("probe dev accuracy by layer (C chosen):", {LAYERS[j]: round(float((LogisticRegression(C=C, max_iter=300).fit(StandardScaler().fit(H[tr][:, j]).transform(H[tr][:, j]), y[tr]).predict(StandardScaler().fit(H[tr][:, j]).transform(H[dv][:, j])) == y[dv]).mean()), 3) for j in range(len(LAYERS))})
+
+# descriptive variant (registered in the Round 71 amendments): trained on the half-A anticommonsense items only
+ac = tr & (meta.question_property == "anticommonsense").values
+gk = meta[ac].story_id.values; bestv = (0, None, None)
+for k2, l in enumerate(LAYERS):
+    X = H[ac][:, k2]
+    for C2 in (0.0005, 0.002, 0.01):
+        acc = []
+        for a, b in GroupKFold(5).split(X, y[ac], gk):
+            sc2 = StandardScaler().fit(X[a]); m2 = LogisticRegression(C=C2, max_iter=300).fit(sc2.transform(X[a]), y[ac][a])
+            acc.append((m2.predict(sc2.transform(X[b])) == y[ac][b]).mean())
+        if np.mean(acc) > bestv[0]:
+            bestv = (np.mean(acc), k2, C2)
+cvv, kv, Cv = bestv
+sc2 = StandardScaler().fit(H[ac][:, kv]); pv = LogisticRegression(C=Cv, max_iter=500).fit(sc2.transform(H[ac][:, kv]), y[ac])
+okv = (pv.predict(sc2.transform(H[dv][:, kv])) == y[dv]).astype(float)
+print(f"VARIANT trained on {ac.sum()} anticommonsense half-A items: layer {LAYERS[kv]}, C={Cv}, CV {cvv*100:.1f}, dev {okv.mean()*100:.2f}%; minus GBM: %+.2f cluster [%+.2f, %+.2f]" % clboot(okv - ok_g))
