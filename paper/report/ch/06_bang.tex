@@ -12,7 +12,7 @@ CLadder cho phép đo sạch, nhưng nó là dữ liệu tổng hợp, nhị ph�
 
 \subsection{Cổng thiết kế trên dữ liệu thật: CausalReasoningBenchmark}
 
-CausalReasoningBenchmark \cite{crb2026} gồm các câu hỏi nhân quả lấy từ bài báo thực nghiệm, mỗi câu kèm bộ dữ liệu và đặc tả định danh của tác giả bài báo. Hướng đầu tiên của giai đoạn này dùng công cụ dữ liệu để kiểm chứng đặc tả do mô hình đề xuất, cụ thể là kiểm tập biến kiểm soát. Theo nguyên tắc cổng CPU trước GPU, hai cổng đo được đăng ký trước khi dùng GPU.
+CausalReasoningBenchmark \cite{sawarni2026crb} gồm các câu hỏi nhân quả lấy từ bài báo thực nghiệm, mỗi câu kèm bộ dữ liệu và đặc tả định danh của tác giả bài báo. Hướng đầu tiên của giai đoạn này dùng công cụ dữ liệu để kiểm chứng đặc tả do mô hình đề xuất, cụ thể là kiểm tập biến kiểm soát. Theo nguyên tắc cổng CPU trước GPU, hai cổng đo được đăng ký trước khi dùng GPU.
 
 Cổng thứ nhất so các quy tắc đơn giản với đặc tả của tác giả trên 126 mục chấm được, thuộc tập con gồm sai khác trong sai khác, biến công cụ và hiệu ứng điều trị có điều kiện. Quy tắc ``không biến kiểm soát'' đúng 39,7\% với khoảng $[28{,}9;50{,}0]$. Quy tắc ``mọi cột khác làm biến kiểm soát'' đúng 61,1\% với khoảng $[50{,}4;71{,}4]$. Theo chiến lược, quy tắc thứ hai đúng 92,1\% ở hiệu ứng có điều kiện nhưng chỉ 52,2\% ở sai khác trong sai khác và 33,3\% ở biến công cụ. Như vậy một phần lớn độ đúng đến từ quy tắc phẳng. Phần còn lại, nơi cần phán đoán thật, nhỏ và dao động theo chiến lược.
 
