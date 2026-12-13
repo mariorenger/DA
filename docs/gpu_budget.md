@@ -86,5 +86,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | results/causci/sc_q3-8b, sc_q3-14b | items.csv.gz (3 chương trình PoT nguyên văn không lưu, chỉ giá trị trung vị và token) | so sánh baseline tự nhất quán với spec_v |
 | 13/12 | mario123475 | hgcd-causal-a (R73_llama0) | 2.0 | | Round 73: Llama-3.1-8B, dev 1620 mục, shard 0 của 2, arm Suy luận ngắn, Lời giải mẫu văn bản, Engine |
 | 13/12 | mario123475 | hgcd-causal-b (R73_llama1) | 2.0 | | shard 1 của 2 |
-| 13/12 | m81extend | hgcd-causal-a (R73_granite0) | 2.0 | | Round 73: Granite-3.1-8B, shard 0 của 2 |
-| 13/12 | m81extend | hgcd-causal-b (R73_granite1) | 2.0 | | shard 1 của 2 |
+| 13/12 | m81extend | hgcd-causal-a (R73_granite0) | 2.0 | 0 (QUEUED, bản trùng; chạy ở slot b) | Round 73: Granite-3.1-8B, shard 0 của 2 |
+| 13/12 | m81extend | hgcd-causal-b (R73_granite1, granite0 bản slot b) | 2.0 mỗi kernel | 1,3 mỗi kernel | shard 1 của 2 |
+| results/cladder4/granite_dev | items_s0.csv, items_s1.csv (Granite-3.1-8B, dev 1620 mục, B1, B4, M1 và info) | phân tích CPU bất kỳ cho họ mô hình thứ hai |
