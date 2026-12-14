@@ -101,3 +101,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 14/12 | mario123475 | hgcd-causal-d (R75_phi4s0) | 1,5 | | Phi-4 chạy lại arm plain_nothink và ret1, shard 0 của 2 |
 | 14/12 | m81extend | hgcd-causal-d (R75_phi4s1) | 1,5 | | shard 1 của 2 |
 | results/cladder4/confirm_nemo, confirm_phi4 | items.csv (1100 mục; Phi-4 chỉ có B1, B4) | phân tích CPU engine4 và engine5 của Nemo; B1 và B4 của Phi-4 |
+| 14/12 | mario123475 | hgcd-causal-f (R76_a) | 1,5 | | Round 76: LLM viết câu trả lời cuối từ báo cáo engine, Qwen3-8B và Llama-3.1-8B, 1100 mục, 3 arm đọc |
+| 14/12 | m81extend | hgcd-causal-f (R76_b) | 1,5 | | Granite-3.1-8B và Mistral-Nemo 12B AWQ, cùng 1100 mục |
