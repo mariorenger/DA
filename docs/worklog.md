@@ -238,3 +238,4 @@
 - 2026-12-15 01:55 giờ VN (18:55 UTC): R76 hgcd-causal-g QUEUED 2 giờ; đã xóa và đẩy lại slug hgcd-causal-h (QUEUED lúc đẩy). Hàng đợi Kaggle chậm theo từng đợt (c và f chạy ngay, d, e, g kẹt); nếu h cũng kẹt thì chờ, không đẩy thêm.
 - 2026-12-15 02:50 giờ VN (19:50 UTC): R76 hgcd-causal-h vẫn QUEUED (1 giờ); theo quyết định hôm trước không đẩy thêm, chờ.
 - 2026-12-15 03:50 giờ VN (20:50 UTC): R76 hgcd-causal-h vẫn QUEUED (2 giờ), không đổi.
+- 2026-12-15 04:50 giờ VN (21:50 UTC): R76 hgcd-causal-h cả hai tài khoản đã RUNNING (sau khoảng 3 giờ QUEUED). Chờ kết quả (khoảng 1,2 giờ mỗi kernel); sau đó phân tích bằng tools/analyze_r76.py.
