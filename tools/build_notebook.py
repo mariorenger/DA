@@ -1181,6 +1181,14 @@ NOTEBOOKS = {
     "g": {"0,1": [("rd_granite", "ibm-granite/granite-3.1-8b-instruct", "reader", ("--tag", "granite", "--backend", "vllm")),
                   ("rd_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "reader", ("--tag", "nemo", "--backend", "vllm"))]},
 }""",
+    "R77_a": """{
+    "g": {"0,1": [("rd2_q3-8b", "Qwen/Qwen3-8B", "reader", ("--tag", "q3-8b", "--backend", "vllm", "--arms", "read_v2")),
+                  ("rd2_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "reader", ("--tag", "llama", "--backend", "vllm", "--arms", "read_v2"))]},
+}""",
+    "R77_b": """{
+    "g": {"0,1": [("rd2_granite", "ibm-granite/granite-3.1-8b-instruct", "reader", ("--tag", "granite", "--backend", "vllm", "--arms", "read_v2")),
+                  ("rd2_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "reader", ("--tag", "nemo", "--backend", "vllm", "--arms", "read_v2"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1238,7 +1246,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():

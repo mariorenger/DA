@@ -20,6 +20,7 @@ SYS = "You are a careful assistant for causal reasoning questions."
 TAIL = {
     "read_full": "Using the report, write a short answer to the question: two or three sentences on the result, then end with Answer: yes or Answer: no.",
     "read_value": "The report gives the computed quantity and the rule for turning it into yes or no. Apply the rule yourself, explain the result in two or three sentences, then end with Answer: yes or Answer: no.",
+    "read_v2": "The report is the result of an exact computation on the structure and the numbers in the question, and its conclusion is fixed. Do not recompute it and do not doubt it. Write a short answer in two or three sentences that explains the conclusion for the user by pointing to the structure and the result in the report, then end with Answer: yes or Answer: no, the same as the report's conclusion.",
     "read_check": "The report was produced from a machine translation of the question and may contain mistakes. Check it against the question. Write a short answer in two or three sentences, then end with Answer: yes or Answer: no. If the report contradicts the question, answer from your own reasoning.",
 }
 
@@ -27,6 +28,46 @@ TAIL = {
 def inputs():
     from .r76_inputs import BLOB
     return json.loads(gzip.decompress(base64.b64decode(BLOB)))
+
+
+def explain2(j: dict):
+    """Evidence v2 (Round 77): the explain() report plus the reason of the verdict, so that the report is self-contained.
+    backadj: validity of each adjustment set against the back-door criterion and the rule that decides between them.
+    quantity types: the comparison of the computed value with the threshold, in words, with the polarity stated."""
+    from .verbalize import explain
+    from .cladder import threshold
+    from .causalengine2 import backdoor_valid
+    ev = explain(j)
+    if ev is None:
+        return None
+    lines = ev["text"].split("\n")
+    body, last = lines[:-1], lines[-1]
+    q = j.get("query")
+    nm = j.get("variables") or {}
+    N = lambda v: nm.get(v, v)
+    if q == "backadj":
+        try:
+            edges = [tuple(map(str, e)) for e in j["edges"] if len(e) == 2]
+            X, Y = str(j.get("treatment", "X")), str(j.get("outcome", "Y"))
+            s1, s2 = [str(v) for v in j.get("adjust1") or []], [str(v) for v in j.get("adjust2") or []]
+            v1, v2 = backdoor_valid(edges, X, Y, set(s1)), backdoor_valid(edges, X, Y, set(s2))
+            f = lambda S: "{" + ", ".join(map(N, S)) + "}" if S else "no variable"
+            body.append(f"Method 1 adjusts for {f(s1)}: this {'is' if v1 else 'is not'} a valid back-door set for {N(X)} and {N(Y)}.")
+            body.append(f"Method 2 adjusts for {f(s2)}: this {'is' if v2 else 'is not'} a valid back-door set for {N(X)} and {N(Y)}.")
+            body.append("Rule: a valid set is more correct than an invalid one; when both are valid the smaller set is more correct.")
+        except Exception:                                      # noqa: BLE001
+            pass
+    elif ev.get("value") is not None and q in ("ate", "ett", "nde", "nie", "correlation", "marginal", "collider_bias", "exp_away"):
+        thr = threshold(q)
+        greater = j.get("yes_if", "greater") == "greater"
+        v = ev["value"]
+        holds = (v > thr) if greater else (v < thr)
+        if holds == (ev["verdict"] == "yes"):               # only when the comparison agrees with the engine verdict (convention values may not)
+            body.append(f"Reading of the question: the answer is yes when the quantity is {'greater' if greater else 'less'} than {thr:g}. "
+                        f"The value {v:+.3f} is {'' if holds else 'not '}{'greater' if greater else 'less'} than {thr:g}, so the answer is {ev['verdict']}.")
+    ev = dict(ev)
+    ev["text"] = "\n".join(body + [last])
+    return ev
 
 
 def report_text(text: str, arm: str) -> str:
@@ -40,10 +81,10 @@ def build(question: str, text: str, arm: str) -> list:
     return [{"role": "system", "content": SYS}, {"role": "user", "content": body}]
 
 
-def evidence_for(j0):
+def evidence_for(j0, v2=False):
     try:
         j = json.loads(j0) if j0 else None
-        return explain(j) if isinstance(j, dict) else None
+        return (explain2(j) if v2 else explain(j)) if isinstance(j, dict) else None
     except Exception:                                          # noqa: BLE001
         return None
 
@@ -53,7 +94,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--tag", required=True, choices=["q3-8b", "llama", "granite", "nemo"])
     ap.add_argument("--outdir", required=True)
-    ap.add_argument("--arms", nargs="+", default=["read_full", "read_value", "read_check"], choices=list(TAIL))
+    ap.add_argument("--arms", nargs="+", default=["read_full", "read_value", "read_check"], choices=list(TAIL))   # read_v2 uses the evidence of explain2 for every arm of the run, so it is run alone
     ap.add_argument("--backend", default="auto")
     ap.add_argument("--max_new", type=int, default=260)
     ap.add_argument("--n", type=int, default=0)
@@ -68,7 +109,7 @@ def main():
     rows = []
     for i in ids:
         j0, b1, label = rec[i]
-        ev = evidence_for(j0)
+        ev = evidence_for(j0, v2=("read_v2" in a.arms))
         rows.append(dict(id=i, label=label, plain_nothink=b1, verdict=ev["verdict"] if ev else None, mode=ev["mode"] if ev else "fallback",
                          evidence=ev["text"] if ev else None))
     d = pd.DataFrame(rows)
