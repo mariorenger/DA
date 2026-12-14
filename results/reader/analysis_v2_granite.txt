@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== granite: n=1100, stories=23, engine answers 761 (69.2%)
+  system accuracy b1         : 66.09
+  system accuracy b4         : 61.27
+  system accuracy engine5    : 79.45
+  system accuracy read_v2    : 75.55
+
+-- read_v2: minus better baseline (b1) +9.45 story-cluster [+4.75, +13.42]; minus engine5 -3.91 [-5.77, -2.19]
+   keeps engine verdict 92.1% of engine items; parsed 99.9%; overrides 60 (fixed a wrong verdict 8, broke a right one 51); numbers faithful (rounded to 2 decimals, integers up to 3 ignored) 98.2%
+   tokens per item written: 121
+
+by query type (system accuracy):
+                       b1     b4  engine5  read_v2
+query_type                                        
+ate                 0.759  0.752    0.774    0.744
+backadj             0.600  0.582    0.794    0.739
+collider_bias       0.579  0.947    1.000    1.000
+correlation         0.720  0.553    0.827    0.813
+det-counterfactual  0.593  0.603    0.739    0.714
+ett                 0.578  0.651    0.771    0.734
+exp_away            0.800  0.920    1.000    1.000
+marginal            0.683  0.530    0.858    0.754
+nde                 0.737  0.579    0.737    0.737
+nie                 0.684  0.557    0.709    0.709

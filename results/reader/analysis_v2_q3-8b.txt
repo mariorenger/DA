@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== q3-8b: n=1100, stories=23, engine answers 998 (90.7%)
+  system accuracy b1         : 73.73
+  system accuracy b4         : 72.09
+  system accuracy engine5    : 90.27
+  system accuracy read_v2    : 90.64
+
+-- read_v2: minus better baseline (b1) +16.91 story-cluster [+13.73, +20.45]; minus engine5 +0.36 [-0.27, +1.28]
+   keeps engine verdict 98.4% of engine items; parsed 100.0%; overrides 16 (fixed a wrong verdict 10, broke a right one 6); numbers faithful (rounded to 2 decimals, integers up to 3 ignored) 93.0%
+   tokens per item written: 78
+
+by query type (system accuracy):
+                       b1     b4  engine5  read_v2
+query_type                                        
+ate                 0.857  0.917    0.857    0.895
+backadj             0.485  0.333    0.933    0.933
+collider_bias       0.526  0.526    1.000    1.000
+correlation         0.920  0.973    0.967    0.967
+det-counterfactual  0.704  0.698    0.824    0.814
+ett                 0.486  0.468    0.908    0.908
+exp_away            0.960  0.840    1.000    1.000
+marginal            0.913  0.967    0.929    0.929
+nde                 0.658  0.684    0.895    0.895
+nie                 0.759  0.582    0.873    0.886

@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== llama: n=1100, stories=23, engine answers 928 (84.4%)
+  system accuracy b1         : 64.27
+  system accuracy b4         : 57.91
+  system accuracy engine5    : 80.36
+  system accuracy read_v2    : 79.18
+
+-- read_v2: minus better baseline (b1) +14.91 story-cluster [+10.05, +19.52]; minus engine5 -1.18 [-2.27, -0.29]
+   keeps engine verdict 97.5% of engine items; parsed 99.6%; overrides 23 (fixed a wrong verdict 5, broke a right one 18); numbers faithful (rounded to 2 decimals, integers up to 3 ignored) 94.9%
+   tokens per item written: 85
+
+by query type (system accuracy):
+                       b1     b4  engine5  read_v2
+query_type                                        
+ate                 0.782  0.774    0.759    0.759
+backadj             0.467  0.406    0.782    0.782
+collider_bias       0.474  0.632    0.947    0.947
+correlation         0.680  0.553    0.907    0.900
+det-counterfactual  0.608  0.643    0.759    0.734
+ett                 0.514  0.450    0.679    0.670
+exp_away            0.840  0.880    1.000    1.000
+marginal            0.809  0.639    0.863    0.825
+nde                 0.579  0.500    0.868    0.868
+nie                 0.595  0.468    0.747    0.759
