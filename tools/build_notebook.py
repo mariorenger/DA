@@ -1155,6 +1155,14 @@ NOTEBOOKS = {
     "R68_report": """{
     "g": {"0,1": [("q3-8b_causci_report", "Qwen/Qwen3-8B", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec"))]},
 }""",
+    "R75_phi4": """{
+    "g": {"0,1": [("phi4_confirm", "stelterlab/phi-4-AWQ", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
+    "R75_nemo": """{
+    "g": {"0,1": [("nemo_confirm", "casperhansen/mistral-nemo-instruct-2407-awq", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
+                   "--arms", "plain_nothink", "demo_text", "ret1"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1212,7 +1220,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
