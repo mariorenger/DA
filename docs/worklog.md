@@ -225,3 +225,4 @@
 - 2026-12-14 13:50 giờ VN (06:50 UTC): R75 Phi-4 chạy lại (hgcd-causal-d, mario123475 và m81extend) vẫn QUEUED sau khoảng 1 giờ. Nếu còn QUEUED ở lượt sau (quá 2 giờ), xóa bằng kaggle kernels delete rồi đẩy slug mới theo cách đã dùng ở R73.
 - 2026-12-14 14:50 giờ VN (07:50 UTC): hgcd-causal-d của Phi-4 QUEUED hơn 2 giờ trên cả hai tài khoản; đã xóa và đẩy lại bằng slug mới hgcd-causal-e (mario123475 shard 0, m81extend shard 1), đang QUEUED.
 - 2026-12-14 15:50 giờ VN (08:50 UTC): R75 Phi-4 hgcd-causal-e vẫn QUEUED sau 1 giờ trên cả hai tài khoản; giữ nguyên, kiểm tra lại lượt sau.
+- 2026-12-14 16:50 giờ VN (09:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 2 giờ trên cả hai tài khoản (đã xóa và đẩy lại một lần, nên không xóa lần nữa: hàng đợi GPU có vẻ chung và đông). Chờ thêm; báo cáo sẽ được cập nhật cho cả Nemo và Phi-4 một lần khi Phi-4 xong.
