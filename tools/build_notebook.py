@@ -1163,6 +1163,14 @@ NOTEBOOKS = {
     "g": {"0,1": [("nemo_confirm", "casperhansen/mistral-nemo-instruct-2407-awq", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
 }""",
+    "R75_phi4s0": """{
+    "g": {"0,1": [("phi4_confirm_s0", "stelterlab/phi-4-AWQ", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm", "--n_shards", "2", "--shard", "0",
+                   "--arms", "plain_nothink", "ret1"))]},
+}""",
+    "R75_phi4s1": """{
+    "g": {"0,1": [("phi4_confirm_s1", "stelterlab/phi-4-AWQ", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm", "--n_shards", "2", "--shard", "1",
+                   "--arms", "plain_nothink", "ret1"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
