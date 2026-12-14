@@ -232,3 +232,4 @@
 - 2026-12-14 20:50 giờ VN (13:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (6 giờ); không đổi gì, chờ người dùng cho phép nguyenpn hoặc ngpnguyen.
 - 2026-12-14 21:50 giờ VN (14:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (7 giờ), không đổi.
 - 2026-12-14 22:50 giờ VN (15:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (8 giờ), không đổi.
+- 2026-12-14 (22:50 UTC): người dùng chốt hình dạng sản phẩm: đầu ra cuối phải là văn bản do LLM viết; phần tri thức phía trước có thể là engine, truy hồi kiểu RAG hoặc chính tham số của mô hình, nhưng LLM đứng cuối. Đăng ký Round 76 (REVIEW.md): LLM đọc báo cáo của engine và viết câu trả lời cuối, trên 1100 câu chưa dùng và bốn mô hình (Qwen3-8B, Llama, Granite, Nemo), dùng bản dịch đã lưu. Code: hgcd/reader.py, tools/make_r76_inputs.py (hgcd/r76_inputs.py), tools/analyze_r76.py, tools/smoke_reader.py (smoke CPU đạt). Notebook R76_a và R76_b.
