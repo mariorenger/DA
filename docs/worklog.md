@@ -229,3 +229,4 @@
 - 2026-12-14 17:55 giờ VN (10:55 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 3 giờ. Trong lúc chờ đã cập nhật báo cáo với Mistral-Nemo 12B (Bảng chưa từng đánh giá có ba cột; H-P1 thêm vào Phụ lục B), Phi-4 ghi là đang chạy lại.
 - 2026-12-14 18:50 giờ VN (11:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 4 giờ trên cả hai tài khoản. Không đổi gì; chờ quyết định về nguyenpn hoặc ngpnguyen từ người dùng.
 - 2026-12-14 19:50 giờ VN (12:50 UTC): Phi-4 hgcd-causal-e QUEUED 5 giờ. Có thể quota tuần của mario123475 và m81extend đã gần hết (R73 đến R75 dùng nhiều giờ); cần người dùng cho phép dùng nguyenpn hoặc ngpnguyen, hoặc đợi sang tuần quota mới.
+- 2026-12-14 20:50 giờ VN (13:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (6 giờ); không đổi gì, chờ người dùng cho phép nguyenpn hoặc ngpnguyen.
