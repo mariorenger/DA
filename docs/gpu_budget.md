@@ -94,3 +94,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 14/12 | m81extend | hgcd-causal-a (R74_granite) | 2.5 | 1,5 | Granite-3.1-8B, cùng 1100 mục |
 | results/cladder4/confirm_granite | items.csv (1100 mục confirm, Granite-3.1-8B, kèm question_property) | phân tích CPU engine4, engine5 |
 | results/cladder4/confirm_llama | items.csv (1100 mục confirm, Llama-3.1-8B, kèm question_property) | phân tích CPU engine4, engine5 |
+| 14/12 | mario123475 | hgcd-causal-c (R75_phi4) | 2.5 | | Round 75: Phi-4 14B AWQ, 1100 mục confirm |
+| 14/12 | m81extend | hgcd-causal-c (R75_nemo) | 2.5 | | Mistral-Nemo 12B AWQ, cùng 1100 mục |
