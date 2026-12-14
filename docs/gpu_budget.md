@@ -96,3 +96,8 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | results/cladder4/confirm_llama | items.csv (1100 mục confirm, Llama-3.1-8B, kèm question_property) | phân tích CPU engine4, engine5 |
 | 14/12 | mario123475 | hgcd-causal-c (R75_phi4) | 2.5 | | Round 75: Phi-4 14B AWQ, 1100 mục confirm |
 | 14/12 | m81extend | hgcd-causal-c (R75_nemo) | 2.5 | | Mistral-Nemo 12B AWQ, cùng 1100 mục |
+| 14/12 | mario123475 | hgcd-causal-c (R75_phi4) | 2,5 | 2,2 (chạm watchdog ở arm Engine, chỉ có B1 và B4) | Phi-4 14B AWQ, arm Engine thiếu |
+| 14/12 | m81extend | hgcd-causal-c (R75_nemo) | 2,5 | 1,5 | Mistral-Nemo 12B AWQ, xong, H-P1 đạt |
+| 14/12 | mario123475 | hgcd-causal-d (R75_phi4s0) | 1,5 | | Phi-4 chạy lại arm plain_nothink và ret1, shard 0 của 2 |
+| 14/12 | m81extend | hgcd-causal-d (R75_phi4s1) | 1,5 | | shard 1 của 2 |
+| results/cladder4/confirm_nemo, confirm_phi4 | items.csv (1100 mục; Phi-4 chỉ có B1, B4) | phân tích CPU engine4 và engine5 của Nemo; B1 và B4 của Phi-4 |
