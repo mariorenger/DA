@@ -112,6 +112,37 @@ Engine ở câu nonsense trừ ở câu còn lại & $-4{,}0$ & $+0{,}5$ & $+3{,
 
 Giả thuyết về Engine đạt ở cả ba mô hình trên dữ liệu mới, với mức hơn từ $+14{,}6$ đến $+15{,}6$ điểm. Mistral-Nemo là mô hình 12 tỷ tham số đầu tiên ngoài họ Qwen trong báo cáo. Lớp quy ước đạt ngưỡng $+1{,}0$ ở Llama và Nemo và không đạt ở Granite, nơi nó chỉ phủ 2,5\% số câu với độ đúng 71,4\%, vì các quy tắc của nó được thiết kế trên bản dịch của Qwen3. Chênh lệch giữa câu nonsense và các câu còn lại nhỏ hơn ngưỡng 5 điểm ở cả ba mô hình, nên hệ không dựa vào nghĩa của tên biến, dù ở Llama chênh lệch $-4{,}0$ lớn hơn ở Qwen3. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo dùng một hạt giống trên một tập con ngẫu nhiên của các câu chưa dùng. Phi-4 (14B) đang được chạy lại và chưa có trong bảng.
 
+\subsection{Câu trả lời cuối do mô hình viết}
+\label{sec:reader}
+
+Các độ đúng ở trên là độ đúng của phán quyết do engine tính, tức của một công cụ. Sản phẩm của đề tài là một mô hình ngôn ngữ trả lời bằng văn bản, với engine nằm ở vị trí truy hồi hoặc công cụ. Để đo hệ đó, mô hình đã dịch câu hỏi nhận lại câu hỏi và báo cáo của engine rồi tự viết câu trả lời, kết thúc bằng yes hoặc no. Câu nào engine từ chối giữ câu trả lời suy luận ngắn như trước. Phép đo dùng lại bản dịch đã lưu của 1100 câu chưa từng đánh giá, nên không sinh lại bản dịch. Bảng~\ref{tab:reader} so ba cách đưa báo cáo cho mô hình ở bốn mô hình.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Độ đúng (\%) của hệ có mô hình viết câu cuối trên 1100 câu chưa từng đánh giá. Báo cáo cơ bản gồm cấu trúc, giá trị tính được, quy tắc và phán quyết; báo cáo tự đủ ý thêm lý do của phán quyết và dặn mô hình giữ kết luận. Giữ phán quyết là tỷ lệ câu engine trả lời mà mô hình viết đúng kết luận của engine. Khoảng tin cậy 95\% theo cụm câu chuyện.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B \\
+\midrule
+Baseline tốt nhất & 73,7 & 64,3 & 66,1 & 66,3 \\
+Phán quyết engine chép nguyên & 90,3 & 80,4 & 79,5 & 82,1 \\
+Mô hình viết, báo cáo cơ bản & 85,7 & 77,6 & 76,9 & 73,4 \\
+Mô hình viết, báo cáo tự đủ ý & \textbf{90,6} & \textbf{79,2} & \textbf{75,6} & \textbf{80,9} \\
+\midrule
+Tự đủ ý trừ baseline tốt nhất & $+16{,}9$ & $+14{,}9$ & $+9{,}5$ & $+14{,}6$ \\
+ & $[+13{,}7;+20{,}5]$ & $[+10{,}1;+19{,}5]$ & $[+4{,}8;+13{,}4]$ & $[+9{,}7;+20{,}0]$ \\
+Tự đủ ý trừ phán quyết engine & $+0{,}4$ & $-1{,}2$ & $-3{,}9$ & $-1{,}2$ \\
+Giữ phán quyết, báo cáo cơ bản & 92,2 & 93,4 & 93,2 & 80,3 \\
+Giữ phán quyết, báo cáo tự đủ ý & 98,4 & 97,5 & 92,1 & 96,0 \\
+\bottomrule
+\end{tabular}
+\label{tab:reader}
+\end{table}
+
+Có ba kết quả. Thứ nhất, hệ có mô hình ở cuối vẫn hơn baseline tốt nhất từ 7,1 đến 16,9 điểm ở cả bốn mô hình, và cận dưới của mọi khoảng tin cậy dương, nên lợi ích không phụ thuộc vào việc phán quyết do công cụ chứ không do mô hình đưa ra. Thứ hai, để mô hình viết làm mất từ 2,6 đến 8,7 điểm so với chép phán quyết. Mất mát đến từ việc mô hình đổi phán quyết đúng thành sai nhiều hơn đổi sai thành đúng, chẳng hạn 64 lần so với 14 lần ở Qwen3-8B. Đọc tay các ca đổi sai cho thấy báo cáo thiếu lý do ở hai chỗ. Với câu chọn tập điều chỉnh, báo cáo chỉ nêu hai tập và kết luận, nên mô hình tự suy lại rồi bất đồng. Với câu về hiệu ứng, mô hình đọc ngược chiều của câu hỏi dù báo cáo ghi rõ quy tắc. Thứ ba, báo cáo tự đủ ý khép phần lớn khoảng mất mát: số lần đổi đúng thành sai giảm từ 64 xuống 6, từ 46 xuống 18 và từ 133 xuống 24 ở Qwen3-8B, Llama và Nemo, và hệ ngang phán quyết engine ở Qwen3-8B (giữ 98,4\%). Granite là ngoại lệ, nơi số lần đổi sai không giảm và mô hình giữ 92,1\% phán quyết.
+
+Khi mô hình không giữ phán quyết trong phạm vi 1 điểm, sản phẩm cố định phán quyết theo engine và dùng mô hình để viết lời giải thích, chấp nhận câu trả lời khi kết luận khớp phán quyết. Hai điều cần nói rõ. Một là các phép đo này dùng một hạt giống và một tập con 1100 câu. Hai là các báo cáo của engine được dựng bằng tính toán chính xác từ đặc tả đã dịch, không dùng nhãn, nên chúng không rò rỉ đáp án; nhưng nếu bản dịch sai thì báo cáo cũng sai một cách tự tin. Cách mô hình đọc cảnh báo về bản dịch không giúp ích: tăng tỷ lệ đổi phán quyết và không tăng độ đúng.
+
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
 
 Bộ phân loại ở Mục~\ref{sec:floor} đạt 75,4\% trên tập kiểm chứng chéo, thấp hơn Engine 9,8 điểm và sát Suy nghĩ đầy đủ. Ở ett, bộ phân loại đạt 95,4\%, cao hơn Engine (71,1\%). Ở backadj và det-counterfactual, Engine đạt 79,7\% và 88,5\%, còn bộ phân loại chỉ 50,4\% và 46,7\%. Phần mức tăng của Engine mà khuôn mẫu không giải thích được vì vậy nằm ở những loại cần chọn tập điều chỉnh hoặc tính phản thực, không nằm ở các loại chỉ cần so hai xác suất.
