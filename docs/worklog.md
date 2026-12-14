@@ -227,3 +227,4 @@
 - 2026-12-14 15:50 giờ VN (08:50 UTC): R75 Phi-4 hgcd-causal-e vẫn QUEUED sau 1 giờ trên cả hai tài khoản; giữ nguyên, kiểm tra lại lượt sau.
 - 2026-12-14 16:50 giờ VN (09:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 2 giờ trên cả hai tài khoản (đã xóa và đẩy lại một lần, nên không xóa lần nữa: hàng đợi GPU có vẻ chung và đông). Chờ thêm; báo cáo sẽ được cập nhật cho cả Nemo và Phi-4 một lần khi Phi-4 xong.
 - 2026-12-14 17:55 giờ VN (10:55 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 3 giờ. Trong lúc chờ đã cập nhật báo cáo với Mistral-Nemo 12B (Bảng chưa từng đánh giá có ba cột; H-P1 thêm vào Phụ lục B), Phi-4 ghi là đang chạy lại.
+- 2026-12-14 18:50 giờ VN (11:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED sau 4 giờ trên cả hai tài khoản. Không đổi gì; chờ quyết định về nguyenpn hoặc ngpnguyen từ người dùng.
