@@ -12,7 +12,7 @@ from matplotlib.patches import FancyBboxPatch, Circle, FancyArrowPatch, Rectangl
 from matplotlib.path import Path
 from matplotlib.transforms import Bbox
 
-from figstyle import NAVY, RUST, LEAF, MID, INK, LIGHT, BLUE_F, GREEN_F, SAND_F, GREY_F, SERIF, MONO
+from figstyle import serif_at, NAVY, RUST, LEAF, MID, INK, LIGHT, BLUE_F, GREEN_F, SAND_F, GREY_F, SERIF, MONO
 
 
 _MATH = {"θ": r"$\theta$", "τ": r"$\tau$", "ᵀ": r"$^{\top}$", "⁶": r"$^{6}$", "⇒": r"$\Rightarrow$", "≤": r"$\leq$", "⊙": r"$\odot$", "⊥": r"$\bot$",
@@ -40,7 +40,7 @@ class Canvas:
     def text(self, x, y, s, fs=8, color=INK, ha="center", va="center", weight="normal", style="normal", family=None, **kw):
         s = fix_text(s); fs = max(fs, figstyle.FS_MIN)
         t = self.ax.text(x, y, s, fontsize=fs, color=color, ha=ha, va=va, fontweight=weight, fontstyle=style,
-                         family=family or SERIF, linespacing=1.25, zorder=5, **kw)
+                         family=family or serif_at(fs), linespacing=1.25, zorder=5, **kw)
         self.texts.append((t, None))
         return t
 
@@ -54,23 +54,23 @@ class Canvas:
         self.boxes.append(bb)
         tx = x + w / 2 if ha == "center" else x + pad
         if title and s:
-            t1 = self.ax.text(tx, y + h - pad, title, fontsize=fs, color=color, ha=ha, va="top", fontweight="bold", zorder=5)
+            t1 = self.ax.text(tx, y + h - pad, title, fontsize=fs, color=color, ha=ha, va="top", fontweight="bold", zorder=5, family=serif_at(fs))
             t2 = self.ax.text(tx, y + h - pad - fs * 0.0353 * 1.55, s, fontsize=max(fs - 0.5, figstyle.FS_MIN), color=color, ha=ha, va="top", zorder=5,
-                              linespacing=1.3, family=family or SERIF)
+                              linespacing=1.3, family=family or serif_at(max(fs - 0.5, figstyle.FS_MIN)))
             self.texts += [(t1, bb), (t2, bb)]
         elif title:
-            t = self.ax.text(tx, y + h / 2, title, fontsize=fs, color=color, ha=ha, va="center", fontweight="bold", zorder=5)
+            t = self.ax.text(tx, y + h / 2, title, fontsize=fs, color=color, ha=ha, va="center", fontweight="bold", zorder=5, family=serif_at(fs))
             self.texts.append((t, bb))
         elif s:
             t = self.ax.text(tx, y + h / 2, s, fontsize=fs, color=color, ha=ha, va="center", fontweight=weight, zorder=5,
-                             linespacing=1.3, family=family or SERIF)
+                             linespacing=1.3, family=family or serif_at(fs))
             self.texts.append((t, bb))
         return dict(x=x, y=y, w=w, h=h, l=(x, y + h / 2), r=(x + w, y + h / 2), t=(x + w / 2, y + h), b=(x + w / 2, y),
                     c=(x + w / 2, y + h / 2), bb=bb)
 
     def node(self, x, y, s, rad=0.45, fc=BLUE_F, ec=NAVY, ls="-", fs=8.5, color=INK):
         self.ax.add_patch(Circle((x, y), rad, fc=fc, ec=ec, lw=0.9, ls=ls, zorder=3))
-        t = self.ax.text(x, y, fix_text(s), fontsize=max(fs, figstyle.FS_MIN), ha="center", va="center", color=color, zorder=5)
+        t = self.ax.text(x, y, fix_text(s), fontsize=max(fs, figstyle.FS_MIN), ha="center", va="center", color=color, zorder=5, family=serif_at(max(fs, figstyle.FS_MIN)))
         self.texts.append((t, Bbox([[x - rad, y - rad], [x + rad, y + rad]])))
         return dict(c=(x, y), rad=rad)
 
@@ -129,6 +129,7 @@ class Canvas:
                 continue
             bb = t.get_window_extent(r)
             d = Bbox(inv.transform(bb.get_points()))
+            dw = 0.03 * (d.x1 - d.x0); d = Bbox([[d.x0 - dw, d.y0], [d.x1 + dw, d.y1]])   # LaTeX sắp chữ rộng hơn số đo Agg khoảng 3%
             boxes.append((t, d, owner))
             if owner is not None:
                 if d.x0 < owner.x0 + 0.02 or d.x1 > owner.x1 - 0.02 or d.y0 < owner.y0 + 0.02 or d.y1 > owner.y1 - 0.02:
@@ -173,11 +174,11 @@ class Canvas:
         w = self.check()
         for x in w:
             print("CẢNH BÁO", x)
-        self.fig.savefig(path, format="pdf", facecolor="white")
         svgdir = os.path.join(os.path.dirname(path), "svg"); os.makedirs(svgdir, exist_ok=True)
         matplotlib.rcParams["svg.fonttype"] = "none"                      # chữ giữ dạng văn bản để sửa tay trong Inkscape hoặc draw.io
         self.fig.savefig(os.path.join(svgdir, os.path.basename(path).replace(".pdf", ".svg")), format="svg", facecolor="white")
         os.makedirs("/tmp/diagpng", exist_ok=True)
         self.fig.savefig("/tmp/diagpng/" + os.path.basename(path).replace(".pdf", ".png"), format="png", dpi=110, facecolor="white")
+        figstyle.save_pdf(self.fig, path)
         plt.close(self.fig)
         return len(w)

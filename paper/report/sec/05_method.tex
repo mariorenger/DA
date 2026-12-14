@@ -17,39 +17,34 @@ Engine không chứa quy tắc gắn với một câu chuyện, một miền hay
 \end{equation}
 Kho chỉ chứa câu của các câu chuyện khác với câu chuyện của câu hỏi, nên bộ truy hồi không thể trả lại lời giải của chính câu hỏi hay của câu cùng câu chuyện. Lời giải mẫu gần nhất có cùng loại truy vấn ở 95,5\% số câu và cùng đồ thị ở khoảng 20\%. Truy hồi vì vậy chủ yếu dạy loại phép tính, còn cấu trúc đồ thị thì mô hình phải tự đọc từ câu chuyện.
 
-\subsection{Mô hình ngôn ngữ trong bước dịch}
+\subsection{Các mô hình ngôn ngữ trong bước dịch}
 
-Bước dịch dùng mô hình ngôn ngữ chỉ giải mã của họ Qwen3, và hệ không sửa mô hình. Thông số lấy từ thẻ mô hình công bố: Qwen3-8B có 36 lớp, chiều ẩn $d=4096$, 32 đầu truy vấn và 8 đầu khóa và giá trị, còn Qwen3-14B có 40 lớp, $d=5120$, 40 đầu truy vấn và 8 đầu khóa và giá trị. Cả hai dùng chiều mỗi đầu 128 và từ vựng 151\,936 token. Hình~\ref{fig:llm} cho thấy cấu trúc đó ở hai mức, toàn mô hình và một lớp giải mã, và Bảng~\ref{tab:qwen} liệt kê thông số.
+Bước dịch dùng mô hình ngôn ngữ chỉ giải mã có sẵn, và hệ không sửa mô hình. Báo cáo dùng sáu mô hình thuộc năm họ, tất cả có từ 8 tỷ tham số trở lên: Qwen3-8B và Qwen3-14B, Llama-3.1-8B-Instruct, Granite-3.1-8B-Instruct, Phi-4 (14B) và Mistral-Nemo-Instruct-2407 (12B). Hình~\ref{fig:arch} cho thấy cấu trúc chung của chúng và chỗ khác nhau, và Bảng~\ref{tab:models} liệt kê thông số lấy từ thẻ cấu hình công bố của từng mô hình. Cả sáu mô hình đều là biến thể Transformer chỉ giải mã với chuẩn hóa RMS đặt trước mỗi khối con, chú ý truy vấn nhóm, mã hóa vị trí RoPE và khối truyền thẳng có cổng SwiGLU. Khác biệt nằm ở các chi tiết nhỏ: Qwen3 thêm một phép chuẩn hóa RMS riêng cho từng đầu của $q$ và $k$, Granite nhân các hằng số vào nhúng, phần dư và logit, Phi-4 gộp các phép chiếu vào ma trận chung, Llama-3.1 co giãn tần số RoPE, và Mistral-Nemo dùng chiều đầu 128 không bằng $d/h$.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{figs/fig_llm.pdf}
-\caption{Cấu trúc của mô hình ngôn ngữ dùng trong bước dịch. (a) Mô hình biến chuỗi token thành phân phối của token kế tiếp, rồi nối token được chọn vào ngữ cảnh và lặp lại. (b) Mỗi lớp giải mã có hai khối con, chú ý và truyền thẳng, mỗi khối đứng sau một phép chuẩn hóa RMS và cộng vào luồng phần dư.}
-\label{fig:llm}
+\includegraphics[width=\linewidth]{figs/fig_arch.pdf}
+\caption{Cấu trúc của các mô hình ngôn ngữ dùng trong bước dịch. (a) Ngăn xếp giải mã biến chuỗi token thành phân phối của token kế tiếp, rồi nối token được chọn vào ngữ cảnh và lặp lại. (b) Một khối giải mã gồm khối chú ý nhân quả nhóm và khối truyền thẳng có cổng, mỗi khối đứng sau một phép chuẩn hóa RMS và cộng vào luồng phần dư. Các thẻ đánh số chỉ chỗ mô hình này khác mô hình kia, giải thích ở chú giải bên dưới. (c) Trên hai GPU T4, mỗi ma trận trọng số được chia đôi và các nửa kết quả được cộng lại bằng một phép all-reduce sau mỗi khối con.}
+\label{fig:arch}
 \end{figure}
 
 \begin{table}[tbp]
-\centering\small
-\caption{Thông số của hai mô hình theo thẻ mô hình công bố. Qwen3-14B được lượng tử hóa AWQ 4 bit khi chạy, cấu trúc lớp giữ nguyên.}
-\begin{tabular}{@{}lrr@{}}
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Thông số của sáu mô hình theo thẻ cấu hình công bố. $h$ và $h_{kv}$ là số đầu truy vấn và số đầu khóa, giá trị; $d_h$ là chiều mỗi đầu. Cột cuối ghi cách tải khi chạy trên hai T4: fp16 là trọng số nửa chính xác, AWQ là trọng số 4 bit đã lượng tử hóa sẵn, cấu trúc lớp giữ nguyên.}
+\begin{tabular}{@{}lrrrrrrrrl@{}}
 \toprule
-Thông số & Qwen3-8B & Qwen3-14B \\
+Mô hình & $N$ & $d$ & $h$ & $h_{kv}$ & $d_h$ & $d_{\mathrm{ff}}$ & Từ vựng & $\theta_{\mathrm{RoPE}}$ & Tải \\
 \midrule
-Số lớp $N$ & 36 & 40 \\
-Chiều ẩn $d$ & 4096 & 5120 \\
-Số đầu truy vấn & 32 & 40 \\
-Số đầu khóa và giá trị & 8 & 8 \\
-Chiều mỗi đầu & 128 & 128 \\
-Chiều $d_{\mathrm{ff}}$ & 12288 & 17408 \\
-Từ vựng & 151936 & 151936 \\
-Ngữ cảnh tối đa & 40960 & 40960 \\
-$\theta$ của RoPE & $10^{6}$ & $10^{6}$ \\
+Qwen3-8B & 36 & 4096 & 32 & 8 & 128 & 12288 & 151936 & $10^{6}$ & fp16 \\
+Qwen3-14B & 40 & 5120 & 40 & 8 & 128 & 17408 & 151936 & $10^{6}$ & AWQ \\
+Llama-3.1-8B & 32 & 4096 & 32 & 8 & 128 & 14336 & 128256 & $5\cdot10^{5}$ & fp16 \\
+Granite-3.1-8B & 40 & 4096 & 32 & 8 & 128 & 12800 & 49155 & $10^{7}$ & fp16 \\
+Phi-4 & 40 & 5120 & 40 & 10 & 128 & 17920 & 100352 & $2{,}5\cdot10^{5}$ & AWQ \\
+Mistral-Nemo & 40 & 5120 & 32 & 8 & 128 & 14336 & 131072 & $10^{6}$ & AWQ \\
 \bottomrule
 \end{tabular}
-\label{tab:qwen}
+\label{tab:models}
 \end{table}
-
-
 
 Gọi $x\in\mathbb R^{n\times d}$ là luồng phần dư của $n$ token. Một lớp giải mã biến đổi $x$ theo
 \begin{align}
@@ -64,25 +59,11 @@ trong đó $\mathrm{RMSNorm}(x)=x\,\big/\sqrt{\tfrac1d\sum_i x_i^2+\varepsilon}\
 \begin{equation}
 \mathrm{head}_h=\mathrm{softmax}\!\Bigl(\frac{q_h\,k_{g(h)}^{\top}}{\sqrt{128}}+M\Bigr)v_{g(h)},\qquad M_{ij}=\begin{cases}0 & j\le i,\\ -\infty & j>i,\end{cases}
 \end{equation}
-trong đó $q_h$ và $k_{g(h)}$ đã được chuẩn hóa và quay theo mã hóa vị trí RoPE. Mặt nạ $M$ làm token $i$ chỉ nhìn thấy các token đứng trước nó. Các đầu được ghép lại rồi nhân với $W_o$ (Hình~\ref{fig:attn}).
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_attn.pdf}
-\caption{Khối chú ý truy vấn nhóm. (a) Luồng dữ liệu trong khối. (b) Cách chia 32 đầu truy vấn thành 8 nhóm bốn đầu. (c) Mặt nạ nhân quả $M$ của một chuỗi tám token.}
-\label{fig:attn}
-\end{figure}
+trong đó $q_h$ và $k_{g(h)}$ đã được chuẩn hóa và quay theo mã hóa vị trí RoPE. Mặt nạ $M$ làm token $i$ chỉ nhìn thấy các token đứng trước nó. Các đầu được ghép lại rồi nhân với $W_o$.
 
 Việc ghép nhóm làm bộ nhớ đệm khóa và giá trị nhỏ đi. Với 8 đầu khóa và chiều mỗi đầu 128, mỗi token cần $2\times36\times8\times128$ số, tức khoảng 147 nghìn byte ở độ chính xác 16 bit với 8B, và khoảng 164 nghìn byte với 14B, thay vì gấp bốn lần nếu mỗi đầu truy vấn có cặp riêng. Nhờ vậy bộ nhớ đệm cho lời nhắc dài, gồm bốn lời giải mẫu, nhỏ đi bốn lần.
 
-Lời nhắc của bước dịch được ghép từ ba phần. Phần đầu là chỉ dẫn về lược đồ. Phần giữa là bốn cặp gồm câu hỏi và đặc tả đúng, truy hồi theo Công thức~\eqref{eq:retr} và xếp theo thứ tự gần dần, nên mẫu gần nhất nằm sát cuối. Phần cuối là câu hỏi cần dịch. Mô hình sinh đặc tả $J$ từng token theo cách giải mã tham lam, và đầu ra được đọc bằng bộ phân tích JSON. Đặc tả bị từ chối nếu không phân tích được, nếu đồ thị có chu trình, hoặc nếu một biến trong bảng xác suất chưa được khai báo (Hình~\ref{fig:prompt}).
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_prompt.pdf}
-\caption{Cấu trúc lời nhắc và đầu ra của bước dịch. Đặc tả không đạt điều kiện chấp nhận chuyển sang nhánh dự phòng.}
-\label{fig:prompt}
-\end{figure}
+Lời nhắc của bước dịch được ghép từ ba phần. Phần đầu là chỉ dẫn về lược đồ. Phần giữa là bốn cặp gồm câu hỏi và đặc tả đúng, truy hồi theo Công thức~\eqref{eq:retr} và xếp theo thứ tự gần dần, nên mẫu gần nhất nằm sát cuối. Phần cuối là câu hỏi cần dịch. Mô hình sinh đặc tả $J$ từng token theo cách giải mã tham lam, và đầu ra được đọc bằng bộ phân tích JSON. Đặc tả bị từ chối nếu không phân tích được, nếu đồ thị có chu trình, hoặc nếu một biến trong bảng xác suất chưa được khai báo (bước 4 của Hình~\ref{fig:overview}).
 
 \subsection{Lược đồ biểu diễn hình thức}
 

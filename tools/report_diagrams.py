@@ -22,113 +22,6 @@ def badge(c, x, y, n):
 # ------------------------------------------------------------------ kiến trúc tổng thể
 
 @fig
-def fig_llm():
-    c = Canvas(16.4, 12.4, "fig_llm")
-    c.text(0.0, 12.0, "(a) Mô hình chỉ giải mã", fs=8.5, weight="bold", ha="left")
-    xa, wa = 0.7, 3.6
-    xm0 = xa + wa / 2
-    c.box(xa, 0.4, wa, 1.0, "mã số token, độ dài n", GREY_F, MID, title="Chuỗi đầu vào", fs=8)
-    c.box(xa, 2.0, wa, 1.1, "ma trận 151936 × d", BLUE_F, NAVY, title="Nhúng token", fs=8)
-    c.box(xa, 3.8, wa, 0.75, "", BLUE_F, NAVY, title="Lớp giải mã 1", fs=8)
-    c.text(xm0, 4.95, "⋮", fs=11, color=MID)
-    c.box(xa, 5.3, wa, 0.75, "", BLUE_F, NAVY, title="Lớp giải mã N − 1", fs=8)
-    c.box(xa, 6.2, wa, 0.75, "", BLUE_F, NAVY, title="Lớp giải mã N", fs=8)
-    c.rect(xa - 0.2, 3.6, wa + 0.4, 3.55, ec=NAVY, ls=":", lw=0.8)
-    c.box(xa, 7.7, wa, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
-    c.box(xa, 8.9, wa, 1.1, "ma trận d × 151936", BLUE_F, NAVY, title="Đầu ngôn ngữ", fs=8)
-    c.box(xa, 10.4, wa, 1.25, "softmax trên từ vựng", GREEN_F, LEAF, title="Phân phối token kế", fs=8)
-    for (y0, y1) in [(1.4, 2.0), (3.1, 3.6), (7.15, 7.7), (8.5, 8.9), (10.0, 10.4)]:
-        c.arrow([(xm0, y0), (xm0, y1)])
-    c.arrow([(xa, 10.9), (0.25, 10.9), (0.25, 0.9), (xa, 0.9)], color=RUST, ls="--", lw=0.9)
-    c.text(0.0, 5.9, "nối token vừa chọn vào ngữ cảnh", fs=6.5, color=RUST, rotation=90)
-    xb0 = 8.6
-    c.text(xb0 - 0.9, 12.0, "(b) Một lớp giải mã", fs=8.5, weight="bold", ha="left")
-    xc, wb = xb0, 4.4
-    xm = xc + wb / 2
-    c.text(xm, 0.22, "x, luồng phần dư d chiều", fs=7.5, color=MID)
-    c.box(xc, 1.1, wb, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
-    c.box(xc, 2.5, wb, 1.8, "32 đầu truy vấn, 8 đầu khoá\nvà giá trị, RoPE\nmặt nạ nhân quả", BLUE_F, NAVY, title="Chú ý truy vấn nhóm", fs=8)
-    c.node(xm, 5.0, "+", rad=0.32, fc="white", fs=11)
-    c.box(xc, 6.2, wb, 0.8, "", BLUE_F, NAVY, title="Chuẩn hoá RMS", fs=8)
-    c.box(xc, 7.6, wb, 2.0, "SiLU(W_cổng x) ⊙ (W_lên x)\nrồi W_xuống: d → d_ff → d", BLUE_F, NAVY, title="Truyền thẳng có cổng", fs=8)
-    c.node(xm, 10.0, "+", rad=0.32, fc="white", fs=11)
-    for (y0, y1) in [(0.55, 1.1), (1.9, 2.5), (4.3, 4.68), (5.32, 6.2), (7.0, 7.6), (9.6, 9.68), (10.32, 10.95)]:
-        c.arrow([(xm, y0), (xm, y1)])
-    xr1, xr2 = xc + wb + 0.45, xc + wb + 0.95
-    c.ax.plot([xm], [0.8], "o", color=MID, ms=3, zorder=4); c.ax.plot([xm], [5.76], "o", color=MID, ms=3, zorder=4)
-    c.arrow([(xm, 0.8), (xr1, 0.8), (xr1, 5.0), (xm + 0.32, 5.0)], color=MID, lw=0.9)
-    c.arrow([(xm, 5.76), (xr2, 5.76), (xr2, 10.0), (xm + 0.32, 10.0)], color=MID, lw=0.9)
-    c.text(xm, 11.4, "x' vào lớp kế tiếp", fs=7.5, color=MID)
-    c.line((xa + wa + 0.2, 7.15), (xb0 - 0.4, 11.0), color=LIGHT, ls=":")
-    c.line((xa + wa + 0.2, 3.6), (xb0 - 0.4, 0.2), color=LIGHT, ls=":")
-    return c
-
-
-@fig
-def fig_attn():
-    c = Canvas(16.4, 8.2, "fig_attn")
-    c.text(0.0, 7.9, "(a) Một khối chú ý truy vấn nhóm", fs=8.5, weight="bold", ha="left")
-    H = c.box(0.0, 4.9, 1.5, 1.6, "n × d", GREY_F, MID, title="h", fs=8)
-    Wq = c.box(2.4, 6.45, 2.2, 1.0, "d → 32 × 128", BLUE_F, NAVY, title="W_q", fs=7.5)
-    Wk = c.box(2.4, 5.3, 2.2, 1.0, "d → 8 × 128", BLUE_F, NAVY, title="W_k", fs=7.5)
-    Wv = c.box(2.4, 4.15, 2.2, 1.0, "d → 8 × 128", BLUE_F, NAVY, title="W_v", fs=7.5)
-    c.arrow([(1.5, 5.7), (1.95, 5.7), (1.95, 6.95), (2.4, 6.95)]); c.arrow([(1.95, 5.82), (2.4, 5.82)])
-    c.arrow([(1.95, 5.7), (1.95, 4.65), (2.4, 4.65)])
-    N = c.box(5.3, 5.5, 2.6, 1.85, "RoPE trên q và k", BLUE_F, NAVY, title="Chuẩn hoá q, k", fs=7.5)
-    c.arrow([Wq["r"], (5.3, 6.95)]); c.arrow([Wk["r"], (5.3, 5.8)])
-    S = c.box(8.6, 4.3, 3.0, 3.05, "QKᵀ/√128 + M\nsoftmax từng hàng\nnhân với V\ntừng đầu riêng", GREEN_F, LEAF, title="Điểm chú ý", fs=7.5)
-    c.arrow([(7.9, 6.7), (8.6, 6.7)]); c.arrow([(4.6, 4.65), (8.6, 4.65)])
-    O = c.box(12.3, 5.0, 1.7, 1.6, "d × d", BLUE_F, NAVY, title="W_o", fs=7.5)
-    c.arrow([(11.6, 5.8), (12.3, 5.8)])
-    Y = c.box(14.7, 5.0, 1.7, 1.6, "n × d", GREY_F, MID, title="đầu ra", fs=7.5)
-    c.arrow([(14.0, 5.8), (14.7, 5.8)])
-    c.text(13.15, 4.6, "ghép 32 đầu", fs=6.5, color=MID)
-    c.text(0.0, 3.35, "(b) Nhóm đầu truy vấn", fs=8.5, weight="bold", ha="left")
-    for g in range(8):
-        xg = 0.55 + g * 1.12
-        c.ax.add_patch(Rectangle((xg - 0.32, 0.3), 0.64, 0.5, fc=GREEN_F, ec=LEAF, lw=0.8, zorder=2))
-        c.text(xg, 0.55, f"KV{g+1}", fs=5.8)
-        for dx, dy in [(-0.2, 2.2), (0.2, 2.2), (-0.2, 1.65), (0.2, 1.65)]:
-            c.ax.add_patch(Circle((xg + dx, dy), 0.15, fc=BLUE_F, ec=NAVY, lw=0.7, zorder=3))
-        c.ax.plot([xg, xg], [0.8, 1.45], color=MID, lw=0.7, zorder=1)
-        c.ax.plot([xg - 0.2, xg, xg + 0.2], [1.5, 1.45, 1.5], color=MID, lw=0.7, zorder=1)
-    c.text(4.9, 2.85, "32 đầu truy vấn, 8 nhóm bốn đầu, mỗi nhóm một cặp khoá, giá trị", fs=7, color=NAVY)
-    c.text(5.0, 0.0, "14B: 40 đầu truy vấn, mỗi nhóm năm đầu", fs=7, color=MID)
-    xg0, yg0, cs = 11.4, 0.1, 0.36
-    c.text(10.8, 3.35, "(c) Mặt nạ nhân quả", fs=8.5, weight="bold", ha="left")
-    for i in range(8):
-        for j in range(8):
-            ok = j <= i
-            c.ax.add_patch(Rectangle((xg0 + j * cs, yg0 + (7 - i) * cs), cs, cs, fc=("#B9CBE0" if ok else "white"), ec=LIGHT, lw=0.5, zorder=2))
-    c.text(xg0 + 8 * cs + 0.2, yg0 + 4 * cs, "hàng i: token i\ncột j: token j\ntô màu khi j ≤ i", fs=6.5, ha="left", color=MID)
-    return c
-
-
-@fig
-def fig_prompt():
-    c = Canvas(16.4, 6.4, "fig_prompt")
-    segs = [("Chỉ dẫn lược đồ", 3.0, GREY_F, MID), ("Mẫu 4", 2.5, "#EEF3F9", NAVY), ("Mẫu 3", 2.5, "#DCE7F3", NAVY),
-            ("Mẫu 2", 2.5, "#C9DAEC", NAVY), ("Mẫu 1", 2.5, "#B5CBE3", NAVY), ("Câu hỏi q", 3.4, GREEN_F, LEAF)]
-    x = 0.0
-    c.text(0.0, 5.95, "Lời nhắc, đọc từ trái sang phải", fs=8.5, weight="bold", ha="left")
-    xs = {}
-    for lab, w, fc, ec in segs:
-        b = c.box(x, 4.2, w - 0.12, 1.25, "", fc, ec, title=lab, fs=7.8)
-        xs[lab] = b
-        x += w
-    c.text(8.05, 3.65, "mỗi mẫu gồm câu hỏi và đặc tả đúng, mẫu gần nhất với q nằm sát cuối", fs=7, color=MID)
-    c.ax.plot([3.0, 12.88], [3.95, 3.95], color=NAVY, lw=0.8)
-    q = xs["Câu hỏi q"]
-    c.arrow([(q["c"][0], 4.2), (q["c"][0], 2.55)], label="giải mã tự hồi quy", lpos=0.55, loff=(-0.1, 0.0), lha="right", lfs=7)
-    J = c.box(6.6, 0.35, 9.8, 2.2, '{"variables": {...}, "edges": [["V1","X"], ...],\n "unobserved": [], "query": "ate", "treatment": "X",\n "outcome": "Y", "probabilities": [...], "yes_if": "less"}',
-              GREEN_F, LEAF, title="Đặc tả J, sinh từng token", fs=6.8, family=MONO, ha="left")
-    V = c.box(0.0, 0.35, 5.0, 2.2, "json.loads thành công\nđồ thị không có chu trình\nbiến trong xác suất đã khai báo", SAND_F, RUST, title="Điều kiện chấp nhận", fs=7.8)
-    c.arrow([J["l"], V["r"]], color=RUST, label="không đạt", lpos=0.5, loff=(0, -0.4), lfs=6.5, lcolor=RUST)
-    return c
-
-
-
-@fig
 def fig_scm():
     c = Canvas(16.4, 6.6, "fig_scm")
     xs = [1.4, 4.6, 7.8, 11.0, 14.2]
@@ -155,25 +48,6 @@ def fig_scm():
     c.text(8.0, 1.5, "mọi bước đều góp vào đáp án", fs=7, color=MID, ha="left")
     c.text(5.2, 0.7, "đường tắt từ tri thức có sẵn của mô hình", fs=7, color=MID, ha="left")
     return c
-
-
-@fig
-def fig_mask():
-    c = Canvas(16.4, 5.6, "fig_mask")
-    rows = [("Chuỗi gốc", GREY_F, MID, "Bước 1: đạo diễn phim X là ... ⇒ Y", GREY_F, MID, "Bước 2: vợ của Y là ... ⇒ Z"),
-            ("Che đơn lẻ", SAND_F, RUST, "Bước 1: [MASKED]", GREY_F, MID, "Bước 2: vợ của Y là ... ⇒ Z"),
-            ("Che kèm phụ thuộc", SAND_F, RUST, "Bước 1: [MASKED]", SAND_F, RUST, "Bước 2: vợ của [MASKED] là ... ⇒ [MASKED]")]
-    y = 4.0
-    for lab, f1, e1, t1, f2, e2, t2 in rows:
-        c.text(0.0, y + 0.6, lab, fs=8, ha="left", weight="bold")
-        a = c.box(3.6, y, 5.0, 1.2, t1, f1, e1, fs=7.8)
-        b = c.box(9.6, y, 6.8, 1.2, t2, f2, e2, fs=7.8)
-        c.arrow([a["r"], b["l"]])
-        y -= 1.9
-    c.text(10.2, 3.55 - 1.9 + 0.0, "", fs=1)
-    return c
-
-
 
 
 def _g(c, ox, oy, nodes, edges, label, w=4.6):
@@ -235,7 +109,7 @@ def fig_engine():
     R = c.box(10.2, 9.6, 6.2, 1.4, "theo trường query của J", GREEN_F, LEAF, title="Bộ định tuyến", fs=8.5)
     c.arrow([J["r"], G["l"]]); c.arrow([G["r"], R["l"]])
     cols = [("marginal", "và correlation:\ntra oracle P(Y) hoặc\nP(Y|1) − P(Y|0)"),
-            ("ate", "nếu không có X→Y: 0\ntìm tập cửa sau Z\nnếu không có Z: ID\nhoặc Wald, có công cụ"),
+            ("ate", "không có X→Y: 0\ncửa sau Z nếu có;\nkhông thì ID hoặc\nWald (có công cụ)"),
             ("ett, nde, nie", "công thức trung gian\ntrọng số P(z | X=1)"),
             ("backadj", "so hai tập biến\ntheo tiêu chí cửa sau"),
             ("counterfactual", "tất định, exp_away,\ncollider: giải hệ\nlogic dưới do hoặc\nđiều kiện trên\nhiệu ứng chung")]
@@ -276,7 +150,7 @@ def fig_tab():
     c = Canvas(16.4, 5.6, "fig_tab")
     y0 = 3.6
     Dt = c.box(0.0, y0, 3.3, 2.0, "các cột, mô tả biến,\ncâu hỏi về hiệu ứng", GREY_F, MID, title="Bảng dữ liệu", fs=8)
-    L = c.box(4.2, y0, 4.0, 2.0, "phương pháp, $T$, $Y$, kiểm soát\ncông cụ, biến chạy, thời gian", BLUE_F, NAVY, title="Mô hình sinh đặc tả", fs=8)
+    L = c.box(4.2, y0, 4.0, 2.0, "phương pháp, $T$, $Y$,\nkiểm soát, công cụ,\nbiến chạy, thời gian", BLUE_F, NAVY, title="Mô hình sinh đặc tả", fs=8)
     V = c.box(9.1, y0, 3.2, 2.0, "rút lại đặc tả khi dữ\nliệu mâu thuẫn rõ", GREEN_F, LEAF, title="Bộ kiểm thiết kế", fs=8)
     E = c.box(13.2, y0, 3.2, 2.0, "OLS, 2SLS, DiD\nTWFE, RDD, PSM\nIPW, cửa trước", GREEN_F, LEAF, title="Bộ ước lượng", fs=8)
     c.arrow([Dt["r"], L["l"]]); c.arrow([L["r"], V["l"]]); c.arrow([V["r"], E["l"]])
@@ -293,25 +167,25 @@ def fig_tab():
 @fig
 def fig_overview():
     """Hình 1: hệ thống và một câu hỏi thật của CLadder đi qua bảy bước. Nội dung từng khung là nội dung thật của câu 3529."""
-    c = Canvas(16.4, 18.2, "fig_overview")
+    c = Canvas(16.9, 19.2, "fig_overview")
     LW, CX, CW, RX = 2.7, 3.1, 10.4, 13.8
     # chú giải màu
     lx = 0.0
     for fc, ec, lab in [(GREY_F, MID, "dữ liệu"), (BLUE_F, NAVY, "mô hình ngôn ngữ"), (GREEN_F, LEAF, "thành phần xác định"), (SAND_F, RUST, "nhánh dự phòng")]:
-        c.rect(lx, 17.75, 0.4, 0.32, fc=fc, ec=ec, ls="-", lw=0.8, r=0.05, z=2)
-        c.text(lx + 0.55, 17.91, lab, fs=7.5, ha="left")
+        c.rect(lx, 18.75, 0.4, 0.32, fc=fc, ec=ec, ls="-", lw=0.8, r=0.05, z=2)
+        c.text(lx + 0.55, 18.91, lab, fs=7.5, ha="left")
         lx += 0.55 + 0.17 * len(lab) + 0.45
     rows = [
-        ("1  Câu hỏi", "dữ liệu CLadder", GREY_F, MID, 2.2),
+        ("1  Câu hỏi", "dữ liệu CLadder", GREY_F, MID, 3.2),
         ("2  Truy hồi", "xác định", GREEN_F, LEAF, 1.3),
         ("3  Bước dịch", "mô hình ngôn ngữ", BLUE_F, NAVY, 3.0),
         ("4  Kiểm lược đồ", "xác định", GREEN_F, LEAF, 1.2),
         ("5  Engine", "xác định", GREEN_F, LEAF, 2.9),
         ("6  Quyết định", "xác định", GREEN_F, LEAF, 0.95),
-        ("7  Diễn đạt", "xác định", GREEN_F, LEAF, 1.6),
+        ("7  Diễn đạt", "xác định", GREEN_F, LEAF, 1.9),
     ]
     gap = 0.4
-    y = 17.4
+    y = 18.4
     ys = []
     for lab, who, fc, ec, h in rows:
         y -= h
@@ -324,19 +198,19 @@ def fig_overview():
         c.arrow([(LW / 2, y0), (LW / 2, y1 + h1)], ms=6)
     # 1 câu hỏi
     y1, h1 = ys[0]
-    lines = ["Imagine a self-contained, hypothetical world with only the following conditions.",
-             "Gender has a direct effect on treatment and recovery. Treatment has a direct effect on",
-             "recovery. For patients who are not male and not receiving treatment, the probability of",
-             "recovery is 4%. ... not male and receiving treatment ... 25%. ... male and not receiving",
-             "treatment ... 76%. ... male and receiving treatment ... 97%. The overall probability of",
-             "male gender is 43%. Will receives treatment increase the chance of recovery?"]
+    import textwrap
+    q = ("Imagine a self-contained, hypothetical world with only the following conditions. Gender has a direct effect on treatment and recovery. "
+         "Treatment has a direct effect on recovery. For patients who are not male and not receiving treatment, the probability of recovery is 4%. "
+         "... not male and receiving treatment ... 25%. ... male and not receiving treatment ... 76%. ... male and receiving treatment ... 97%. "
+         "The overall probability of male gender is 43%. Will receives treatment increase the chance of recovery?")
+    lines = textwrap.wrap(q, 78)
     c.text(CX + 0.2, y1 + h1 - 0.18, "\n".join(lines), fs=7, ha="left", va="top")
-    c.text(RX, y1 + h1 / 2, "câu 3529, loại ate,\nnhãn đúng: yes", fs=7, color=MID, ha="left")
+    c.text(RX + 0.1, y1 + h1 / 2, "câu 3529, loại ate,\nnhãn đúng: yes", fs=7, color=MID, ha="left")
     # 2 truy hồi
     y2, h2 = ys[1]
     c.text(CX + 0.2, y2 + h2 - 0.2, 'Khung câu hỏi: "Will V V increase the chance of V?"', fs=7.5, ha="left", va="top")
     c.text(CX + 0.2, y2 + h2 - 0.75, "lấy 4 lời giải mẫu có khung gần nhất, mỗi mẫu gồm câu hỏi và đặc tả đúng", fs=7.5, ha="left", va="top")
-    kho = c.box(RX, y2 + 0.15, 2.4, h2 - 0.3, "5491 lời giải mẫu", GREY_F, MID, fs=7, r=0.1)
+    kho = c.box(RX + 0.1, y2 + 0.15, 2.3, h2 - 0.3, "5491 lời giải mẫu", GREY_F, MID, fs=7, r=0.1)
     c.arrow([(CX + CW, y2 + h2 / 2), (RX, y2 + h2 / 2)], color=MID, ms=5)
     # 3 bước dịch
     y3, h3 = ys[2]
@@ -373,20 +247,119 @@ def fig_overview():
     c.text(RX, y6 + h6 / 2, "khớp nhãn", fs=7, color=LEAF, ha="left")
     # 7 diễn đạt
     y7, h7 = ys[6]
-    t7 = ["Cấu trúc: giới tính ảnh hưởng đến điều trị và hồi phục; điều trị ảnh hưởng hồi phục.",
-          "Đại lượng được hỏi: hiệu ứng nhân quả trung bình của điều trị.",
-          "Tập điều chỉnh: giới tính. Giá trị tính được: +0,210. Đáp án: yes."]
+    t7 = ["Cấu trúc: giới tính ảnh hưởng đến điều trị và hồi phục; điều trị",
+          "ảnh hưởng hồi phục. Đại lượng được hỏi: hiệu ứng nhân quả trung bình",
+          "của điều trị. Tập điều chỉnh: giới tính. Giá trị tính được: +0,210.",
+          "Đáp án: yes."]
     c.text(CX + 0.2, y7 + h7 - 0.18, "\n".join(t7), fs=7.5, ha="left", va="top")
     c.text(RX + 0.1, y7 + h7 / 2, "dựng từ vết\ncủa engine", fs=7, color=MID, ha="left")
     # nhánh dự phòng
     fb = c.box(CX, 0.0, CW, 0.95, "suy luận dài của chính mô hình, khi engine từ chối hoặc đặc tả không hợp lệ", SAND_F, RUST, title="Nhánh dự phòng", fs=7.5)
-    xr = 16.2
+    xr = 16.0
     c.arrow([(CX + CW, y5 + 0.12), (xr, y5 + 0.12), (xr, fb["y"] + fb["h"] / 2), (CX + CW, fb["y"] + fb["h"] / 2)], color=RUST, ls="--", lw=0.9)
     c.text(xr + 0.25, (y5 + fb["y"]) / 2, "từ chối", fs=7, color=RUST, rotation=90)
     return c
 
 
 # ------------------------------------------------------------------ main
+@fig
+def fig_arch():
+    """Kiến trúc thật của các mô hình đã dùng: ngăn xếp giải mã, một khối giải mã với chỗ khác nhau giữa các họ, chạy song song hai T4."""
+    W, H = 16.9, 18.8
+    Y0 = 4.1                                                    # dải chú giải ở dưới
+    c = Canvas(W, H, "fig_arch")
+    TAG, TAGF = "#B45309", "#FEF3C7"
+    B = lambda x, y, w, h, s="", fc=BLUE_F, ec=NAVY, **kw: c.box(x, y + Y0, w, h, s, fc, ec, **kw)
+    def tag(x, y, n):
+        c.node(x, y + Y0, str(n), rad=0.27, fc=TAGF, ec=TAG, fs=7, color=TAG)
+    def A(pts, **kw):
+        kw.setdefault("lw", 0.9); kw.setdefault("ms", 6)
+        c.arrow([(x, y + Y0) for x, y in pts], **kw)
+    top = H - 0.2
+    # ---------------- (a) ngăn xếp
+    c.text(0.0, top, "(a) Ngăn xếp giải mã", fs=8.5, weight="bold", ha="left")
+    xa, wa = 0.0, 4.0; xm = xa + wa / 2
+    for y, h, t, sub, fc, ec in [(0.6, 1.0, "Chuỗi đầu vào", "mã số token", GREY_F, MID), (2.1, 1.15, "Nhúng token", "bảng $V\\times d$", BLUE_F, NAVY),
+                                 (3.75, 1.5, "N khối giải mã", "cùng cấu trúc,\ntham số riêng", BLUE_F, NAVY), (5.75, 0.75, "Chuẩn hoá RMS", "", BLUE_F, NAVY),
+                                 (7.0, 1.15, "Đầu ngôn ngữ", "$d\\times V$", BLUE_F, NAVY), (8.65, 1.15, "Phân phối token kế", "chọn tham lam", GREEN_F, LEAF)]:
+        B(xa, y, wa, h, sub, fc, ec, title=t, fs=8)
+    for y0, y1 in [(1.6, 2.1), (3.25, 3.75), (5.25, 5.75), (6.5, 7.0), (8.15, 8.65)]:
+        A([(xm, y0), (xm, y1)])
+    A([(xa + wa, 9.2), (xa + wa + 0.5, 9.2), (xa + wa + 0.5, 1.1), (xa + wa, 1.1)], color=RUST, ls="--", lw=0.8)
+    c.text(xa + wa + 0.8, 5.2 + Y0, "nối token vừa chọn vào ngữ cảnh", fs=7, color=RUST).set_rotation(90)
+    c.text(xa, 12.4 + Y0, "Mỗi token sinh ra là một lượt chạy qua\nngăn xếp. Khoá và giá trị của các token\ncũ nằm trong bộ nhớ đệm KV.", fs=7.5, color=MID, ha="left", va="top")
+    # ---------------- (b) một khối
+    xb, wb = 5.95, 5.7
+    c.text(xb - 0.3, top, "(b) Một khối giải mã", fs=8.5, weight="bold", ha="left")
+    c.rect(xb - 0.7, 0.05 + Y0, wb + 1.95, H - Y0 - 0.75, ec=LIGHT, ls=":")
+    xcen = xb + wb / 2
+    g = 0.15; wq, wk = wb * 0.40, wb * 0.30; wv = wb - wq - wk
+    qx, kx, vx = xb + (wq - g) / 2, xb + wq + (wk - g) / 2, xb + wq + wk + wv / 2
+    B(xb + 0.6, 0.75, wb - 1.2, 0.6, "", title="Chuẩn hoá RMS", fs=8)
+    B(xb, 2.0, wq - g, 0.6, "", title="$W_Q$", fs=8)
+    B(xb + wq, 2.0, wk - g, 0.6, "", title="$W_K$", fs=8)
+    B(xb + wq + wk, 2.0, wv, 0.6, "", title="$W_V$", fs=8)
+    B(xb, 3.15, wq + wk - g, 0.55, "", SAND_F, RUST, title="RMS từng đầu q, k", fs=7.5, ls="--")
+    B(xb, 4.25, wq + wk - g, 0.55, "", title="RoPE trên q, k", fs=8)
+    B(xb, 5.35, wb, 1.5, "$\\mathrm{softmax}(qk^{\\top}/\\sqrt{d_h}+M)\\,v$\n$h/h_{kv}$ đầu q dùng chung một khoá", title="Chú ý nhân quả nhóm", fs=8)
+    B(xb + 1.2, 7.4, wb - 2.4, 0.55, "", title="$W_O$", fs=8)
+    yA1, yA2 = 8.6, 13.5
+    c.node(xcen, yA1 + Y0, "+", rad=0.3, fc="white", ec=NAVY, fs=9)
+    B(xb + 0.6, 9.25, wb - 1.2, 0.6, "", title="Chuẩn hoá RMS", fs=8)
+    B(xb, 10.35, wb, 1.5, "$\\mathrm{SiLU}(W_{\\mathrm{gate}}x)\\odot(W_{\\mathrm{up}}x)$", title="Truyền thẳng có cổng", fs=8)
+    B(xb + 1.2, 12.2, wb - 2.4, 0.6, "", title="$W_{\\mathrm{down}}$, $d_{ff}\\to d$", fs=8)
+    c.node(xcen, yA2 + Y0, "+", rad=0.3, fc="white", ec=NAVY, fs=9)
+    c.text(xcen + 0.2, yA2 + 0.55 + Y0, "$x'$ vào khối kế tiếp", fs=7.5, color=MID, ha="left")
+    c.text(xcen + 0.15, 0.3 + Y0 - 0.2, "$x$", fs=8, color=MID, ha="left")
+    xs = xb - 0.38; xs2 = xb + wb + 0.4
+    A([(xcen, 0.12), (xcen, 0.75)])
+    A([(xcen, 0.4), (xs, 0.4), (xs, yA1), (xcen - 0.3, yA1)], lw=0.8, color=MID)
+    for xx in (qx, kx, vx):
+        A([(xcen, 1.35), (xcen, 1.65), (xx, 1.65), (xx, 2.0)])
+    for xx in (qx, kx):
+        A([(xx, 2.6), (xx, 3.15)]); A([(xx, 3.7), (xx, 4.25)]); A([(xx, 4.8), (xx, 5.35)])
+    A([(vx, 2.6), (vx, 5.35)])
+    A([(xcen, 6.85), (xcen, 7.4)]); A([(xcen, 7.95), (xcen, yA1 - 0.3)]); A([(xcen, yA1 + 0.3), (xcen, 9.25)])
+    A([(xcen, 9.85), (xcen, 10.35)]); A([(xcen, 11.85), (xcen, 12.2)]); A([(xcen, 12.8), (xcen, yA2 - 0.3)])
+    A([(xcen, yA2 + 0.3), (xcen, yA2 + 0.55)])
+    A([(xcen, yA1 + 0.45), (xs2, yA1 + 0.45), (xs2, yA2), (xcen + 0.3, yA2)], lw=0.8, color=MID)
+    # thẻ khác biệt giữa các mô hình
+    tag(xb + wq + wk - g + 0.45, 3.42, 1)
+    tag(xb + wq + wk - g + 0.45, 4.52, 4)
+    tag(xb + wb + 0.38, 6.1, 5)
+    tag(xb + wb + 0.88, 11.1, 3)
+    tag(xb + wb + 0.38, 2.3, 3)
+    tag(wa - 0.4, 3.25 - 0.3, 2); tag(wa - 0.4, 8.15 - 0.3, 2)
+    # ---------------- (c) hai T4
+    xt, wt = 13.05, 3.85
+    c.text(xt - 0.3, top, "(c) Chạy trên hai T4", fs=8.5, weight="bold", ha="left")
+    c.rect(xt - 0.3, 0.05 + Y0, wt + 0.6, H - Y0 - 0.75, ec=LIGHT, ls=":")
+    gw = (wt - 0.2) / 2
+    for i, name in enumerate(["T4 số 0", "T4 số 1"]):
+        x0 = xt + i * (gw + 0.2)
+        B(x0, 1.7, gw, 10.9, "", GREEN_F, LEAF)
+        c.text(x0 + gw / 2, 12.2 + Y0, name, fs=8, weight="bold")
+        c.text(x0 + gw / 2, 4.6 + Y0, "Chú ý\n½ số đầu\nq và kv", fs=7.5)
+        c.text(x0 + gw / 2, 10.8 + Y0, "Truyền thẳng\n½ chiều $d_{ff}$", fs=7.5)
+    for yy in (yA1, yA2 - 0.1):
+        B(xt - 0.1, yy - 0.3, wt + 0.2, 0.6, "all-reduce, cộng phần dư", "white", LEAF, fs=7.5)
+    c.text(xt + wt / 2, 0.95 + Y0, "mỗi T4 giữ một nửa trọng số\n$\\mathrm{tensor\\_parallel\\_size}=2$", fs=7.5, color=MID)
+    # ---------------- chú giải
+    c.text(0.0, 3.75, "Khác biệt giữa các mô hình (thẻ ở hình a và b)", fs=8.5, weight="bold", ha="left")
+    rows = [("1", "Qwen3-8B, 14B: chuẩn hoá RMS riêng cho từng đầu của q và k, đặt trước RoPE."),
+            ("2", "Granite-3.1-8B: hằng số nhân vào nhúng (12), phần dư (0,22) và logit (chia 16); điểm chú ý chia cho $d_h=128$\nthay vì $\\sqrt{d_h}$; nhúng và đầu ngôn ngữ dùng chung trọng số."),
+            ("3", "Phi-4: phép chiếu q, k, v gộp thành một ma trận, và cổng với lên của truyền thẳng cũng gộp thành một ma trận."),
+            ("4", "Llama-3.1-8B: RoPE với $\\theta=5\\cdot10^{5}$ và co giãn tần số kiểu llama3, ngữ cảnh 131072."),
+            ("5", "Mistral-Nemo-12B: $d_h=128$ khác $d/h=160$, nên $W_Q$ ánh xạ $d=5120$ lên $32\\times128$.")]
+    yy = 3.15
+    for n, t in rows:
+        lines = t.split("\n")
+        c.node(0.3, yy - 0.2 * (len(lines) - 1), n, rad=0.27, fc=TAGF, ec=TAG, fs=7, color=TAG)
+        for j, ln in enumerate(lines):
+            c.text(0.8, yy - j * 0.5, ln, fs=7.5, ha="left")
+        yy -= 0.58 + 0.5 * (len(lines) - 1)
+    return c
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)
     bad = 0

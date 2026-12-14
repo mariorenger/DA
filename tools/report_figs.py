@@ -27,7 +27,7 @@ def load(p):
 
 
 def save(fig, name):
-    fig.savefig(f"{OUT}/{name}.pdf"); plt.close(fig)
+    import figstyle; figstyle.save_pdf(fig, f"{OUT}/{name}.pdf"); plt.close(fig)
 
 
 ARMS = [("plain_nothink", "Suy luận ngắn"), ("think_cap", "Suy nghĩ giới hạn"), ("plain_think", "Suy nghĩ đầy đủ"), ("demo_text", "Lời giải mẫu văn bản"), ("ret1", "Engine")]

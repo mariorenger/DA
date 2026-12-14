@@ -65,3 +65,12 @@ Xem một sơ đồ: ảnh PNG nằm ở `/tmp/diagpng/<tên>.png`. Để render
 1. Sơ đồ: viết hàm `@fig def fig_xxx(): c = Canvas(16.4, H, "fig_xxx"); ...; return c` trong `tools/report_diagrams.py`, dùng toạ độ cm, rồi chạy `python3 tools/report_diagrams.py fig_xxx`. Sửa cho tới khi 0 cảnh báo và xem bằng mắt.
 2. Biểu đồ dữ liệu: thêm khối vào `tools/report_figs.py`, dùng `figstyle.W_FULL` hoặc `W_HALF`, màu từ `SYSTEM_COLOR`.
 3. Chèn: `\includegraphics[width=\linewidth]{figs/<tên>.pdf}` cho hình toàn trang, `width=0.485\linewidth` cho hình nửa trang.
+
+
+## Cập nhật 14/12/2026: chữ trong hình do chính LaTeX sắp chữ
+Lý do: bản trước vẽ chữ bằng matplotlib với phông OpenType nhúng Type 3, và chữ cỡ 7 đến 8 pt dùng cỡ quang học 10 nên khác với văn bản khi đặt cạnh nhau.
+- Mọi PDF hình đều ghi bằng `figstyle.save_pdf` (backend pgf, `pdflatex`, gói `lmodern` với `T5`), nên phông là LM Roman Type 1 đúng cỡ quang học của văn bản. `pdffonts main.pdf` không còn dòng Type 3.
+- Bước kiểm bố cục (chữ tràn khung, chồng chữ, mũi tên cắt chữ) vẫn chạy bằng Agg, nhưng với họ phông `LM Roman 7/8/9/10` chọn theo cỡ chữ (`figstyle.serif_at`) và nới chiều rộng chữ 3% vì LaTeX sắp chữ rộng hơn số đo Agg. Nên kiểm lại bằng cách mở PDF sau khi dựng, không chỉ tin vào kiểm tự động.
+- Công thức trong chữ được ép về `\textstyle` (matplotlib mặc định `\displaystyle` làm dấu tổng và phân số quá lớn). Chữ đơn cách (JSON) chuyển sang `\ttfamily` và thoát ngoặc nhọn.
+- Ký tự Unicode ngoài văn bản thường (√, →, ≤, τ, ½, ...) phải có trong `PGF_PREAMBLE` của `tools/figstyle.py`; thiếu thì pdflatex báo lỗi `Unicode character ... not set up`.
+- Số hình: đã bỏ mặt nạ che, lời nhắc, khối chú ý riêng và hình LLM cũ vì nội dung nằm trong chữ hoặc trong hình kiến trúc mới. `fig_arch` thay thế chúng: ngăn xếp giải mã, một khối giải mã với thẻ khác biệt cho Qwen3, Llama, Granite, Phi-4, Mistral-Nemo (số liệu từ `config.json` công bố), và cách chia đôi trọng số trên hai T4.

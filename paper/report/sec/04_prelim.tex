@@ -3,20 +3,13 @@
 
 Trước khi đề xuất hệ ở Chương~\ref{sec:method}, ta kiểm tra một giả thuyết đơn giản hơn: có thể cải thiện suy luận nhân quả bằng cách cải thiện chuỗi suy luận bên trong mô hình hay không. Phần này dùng các mô hình từ 0,5 tỷ đến 14 tỷ tham số, nên được trình bày như một chẩn đoán dẫn tới thiết kế, không như nguồn của kết luận mới về hiệu quả hệ thống.
 
-\paragraph{Thiết kế phép đo.} Mô hình ngôn ngữ được xem như một người đọc tất định, nên sửa một chữ trong chuỗi rồi đưa vào mô hình là một can thiệp chính xác lên đầu vào, và thay đổi xác suất đáp án là hiệu ứng quan sát được. Bài toán có các biến câu hỏi $Q$, các đoạn ngữ cảnh $P_i$ cùng các đoạn gây nhiễu $P_d$, các bước $H_1,\dots,H_k$ và đáp án $A$ (Hình~\ref{fig:scm}). Có hai kiểu che được so sánh. Che đơn lẻ chỉ che bước $j$. Che kèm phụ thuộc che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của nó, là xấp xỉ tất định của can thiệp $\dop(H_j=\bot)$ (Hình~\ref{fig:mask}). Đại lượng đo là $\Delta_j=\Prob(\text{gold}\mid\text{chuỗi gốc})-\Prob(\text{gold}\mid\text{chuỗi bị can thiệp})$, với xác suất của đáp án đúng chuẩn hóa trên tập ứng viên. Để kiểm tra chính các thước đo, ta dùng chuỗi viết sẵn từ đường đi đúng, chèn bước đúng sự thật nhưng không liên quan, và các can thiệp có hiệu ứng thật bằng không. Hai thước đo phổ biến đều sai ở đây. Che một bước đơn lẻ bỏ sót các bước cần thiết vì bước sau đã chép lại kết quả của bước trước. Lấy mẫu lại phần còn lại với đường cơ sở cố định cho độ lệch đúng bằng $1-r$, với $r$ là tần suất mô hình tự viết ra đáp án đúng, và khi $r$ chỉ từ 22\% đến 44\% thì bước nào cũng bị coi là cần thiết.
+\paragraph{Thiết kế phép đo.} Mô hình ngôn ngữ được xem như một người đọc tất định, nên sửa một chữ trong chuỗi rồi đưa vào mô hình là một can thiệp chính xác lên đầu vào, và thay đổi xác suất đáp án là hiệu ứng quan sát được. Bài toán có các biến câu hỏi $Q$, các đoạn ngữ cảnh $P_i$ cùng các đoạn gây nhiễu $P_d$, các bước $H_1,\dots,H_k$ và đáp án $A$ (Hình~\ref{fig:scm}). Có hai kiểu che được so sánh. Che đơn lẻ chỉ che bước $j$. Che kèm phụ thuộc che bước $j$ cùng mọi chỗ mà các bước con cháu nhắc lại kết quả của nó, là xấp xỉ tất định của can thiệp $\dop(H_j=\bot)$. Đại lượng đo là $\Delta_j=\Prob(\text{gold}\mid\text{chuỗi gốc})-\Prob(\text{gold}\mid\text{chuỗi bị can thiệp})$, với xác suất của đáp án đúng chuẩn hóa trên tập ứng viên. Để kiểm tra chính các thước đo, ta dùng chuỗi viết sẵn từ đường đi đúng, chèn bước đúng sự thật nhưng không liên quan, và các can thiệp có hiệu ứng thật bằng không. Hai thước đo phổ biến đều sai ở đây. Che một bước đơn lẻ bỏ sót các bước cần thiết vì bước sau đã chép lại kết quả của bước trước. Lấy mẫu lại phần còn lại với đường cơ sở cố định cho độ lệch đúng bằng $1-r$, với $r$ là tần suất mô hình tự viết ra đáp án đúng, và khi $r$ chỉ từ 22\% đến 44\% thì bước nào cũng bị coi là cần thiết.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_scm.pdf}
 \caption{Mô hình nhân quả của bài toán nhiều bước. Nét liền là chuỗi cầu nối. Hai nét đứt là các cạnh thêm của chuỗi hợp thành và đường tắt từ tri thức có sẵn của mô hình. Nét chấm đỏ là đường từ đoạn gây nhiễu tới đáp án, bị đồ thị bài toán cấm nhưng mô hình vẫn có thể dùng.}
 \label{fig:scm}
-\end{figure}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_mask.pdf}
-\caption{Hai kiểu che trên chuỗi cầu nối. Che đơn lẻ để lại thực thể $Y$ ở bước sau, nên đáp án vẫn suy ra được. Che kèm phụ thuộc xóa cả dấu vết của $Y$ ở các bước con cháu, đúng với can thiệp $\dop(H_1=\bot)$.}
-\label{fig:mask}
 \end{figure}
 
 \paragraph{Chẩn đoán.} Đáp án chỉ phụ thuộc vào chuỗi khi đáp án được viết sẵn trong chuỗi. Trên chuỗi cầu nối, mô hình đọc bước cuối. Trên chuỗi hợp thành, nơi đáp án không được viết sẵn, sự phụ thuộc biến mất, và các mô hình từ 3 tỷ tham số trở xuống chép cả đáp án sai ở bước cuối dù tự giải được từ chuỗi đúng. Tỷ lệ chép kết quả sai giảm từ 99,5\% ở mô hình 1,5B xuống 66\% ở 14B và 76,7\% ở 32B, nên thói quen đọc đáp án giảm theo quy mô nhưng không biến mất. Mô hình nhỏ vì vậy đọc chuỗi chứ không suy luận qua chuỗi. Chỉnh cách chọn token ở bước đọc đáp án không giúp được gì, vì không thể khuếch đại một sự phụ thuộc không tồn tại.
