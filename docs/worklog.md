@@ -231,3 +231,4 @@
 - 2026-12-14 19:50 giờ VN (12:50 UTC): Phi-4 hgcd-causal-e QUEUED 5 giờ. Có thể quota tuần của mario123475 và m81extend đã gần hết (R73 đến R75 dùng nhiều giờ); cần người dùng cho phép dùng nguyenpn hoặc ngpnguyen, hoặc đợi sang tuần quota mới.
 - 2026-12-14 20:50 giờ VN (13:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (6 giờ); không đổi gì, chờ người dùng cho phép nguyenpn hoặc ngpnguyen.
 - 2026-12-14 21:50 giờ VN (14:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (7 giờ), không đổi.
+- 2026-12-14 22:50 giờ VN (15:50 UTC): Phi-4 hgcd-causal-e vẫn QUEUED (8 giờ), không đổi.
