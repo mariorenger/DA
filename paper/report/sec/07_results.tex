@@ -92,25 +92,25 @@ Giả thuyết đạt ở cả hai họ. Engine hơn baseline tốt hơn $+14{,}
 
 \begin{table}[tbp]
 \centering\small
-\caption{Hai họ mô hình khác trên 1100 câu chưa từng được đánh giá của 23 câu chuyện, trong đó 625 câu nonsense. Độ đúng (\%). Khoảng tin cậy 95\% theo cụm câu chuyện.}
-\begin{tabular}{@{}lrr@{}}
+\caption{Ba mô hình thuộc ba họ khác trên 1100 câu chưa từng được đánh giá của 23 câu chuyện, trong đó 625 câu nonsense. Độ đúng (\%). Khoảng tin cậy 95\% theo cụm câu chuyện. Mistral-Nemo chạy với trọng số AWQ 4 bit.}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
- & Llama-3.1-8B & Granite-3.1-8B \\
+ & Llama-3.1-8B & Granite-3.1-8B & Mistral-Nemo 12B \\
 \midrule
-Suy luận ngắn & 64,3 & 66,1 \\
-Lời giải mẫu văn bản & 57,9 & 61,3 \\
-\textbf{Engine} & \textbf{79,2} & \textbf{80,7} \\
-Engine có lớp quy ước & 80,5 & 81,4 \\
+Suy luận ngắn & 64,3 & 66,1 & 63,1 \\
+Lời giải mẫu văn bản & 57,9 & 61,3 & 66,3 \\
+\textbf{Engine} & \textbf{79,2} & \textbf{80,7} & \textbf{81,9} \\
+Engine có lớp quy ước & 80,5 & 81,4 & 83,1 \\
 \midrule
-Engine trừ baseline tốt hơn & $+14{,}9\ [+10{,}1;+19{,}4]$ & $+14{,}6\ [+9{,}9;+18{,}4]$ \\
-Lớp quy ước trừ không có lớp & $+1{,}27\ [+0{,}51;+2{,}35]$ & $+0{,}64\ [+0{,}20;+1{,}12]$ \\
-Engine ở câu nonsense trừ ở câu còn lại & $-4{,}0$ & $+0{,}5$ \\
+Engine trừ baseline tốt hơn & $+14{,}9\ [+10{,}1;+19{,}4]$ & $+14{,}6\ [+9{,}9;+18{,}4]$ & $+15{,}6\ [+10{,}6;+21{,}8]$ \\
+Lớp quy ước trừ không có lớp & $+1{,}27\ [+0{,}51;+2{,}35]$ & $+0{,}64\ [+0{,}20;+1{,}12]$ & $+1{,}18\ [+0{,}36;+2{,}18]$ \\
+Engine ở câu nonsense trừ ở câu còn lại & $-4{,}0$ & $+0{,}5$ & $+3{,}7$ \\
 \bottomrule
 \end{tabular}
 \label{tab:families-unseen}
 \end{table}
 
-Giả thuyết về Engine đạt ở cả hai họ trên dữ liệu mới, với mức hơn gần đúng mức ở tập kiểm chứng chéo. Lớp quy ước đạt ngưỡng $+1{,}0$ ở Llama và không đạt ở Granite, nơi nó chỉ phủ 2,5\% số câu với độ đúng 71,4\%, vì các quy tắc của nó được thiết kế trên bản dịch của Qwen3. Chênh lệch giữa câu nonsense và các câu còn lại nhỏ hơn ngưỡng 5 điểm ở cả hai họ, nên hệ không dựa vào nghĩa của tên biến, dù ở Llama chênh lệch $-4{,}0$ lớn hơn ở Qwen3. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo dùng một hạt giống trên một tập con ngẫu nhiên của các câu chưa dùng. Và chưa chạy mô hình 14B cho hai họ này.
+Giả thuyết về Engine đạt ở cả ba mô hình trên dữ liệu mới, với mức hơn từ $+14{,}6$ đến $+15{,}6$ điểm. Mistral-Nemo là mô hình 12 tỷ tham số đầu tiên ngoài họ Qwen trong báo cáo. Lớp quy ước đạt ngưỡng $+1{,}0$ ở Llama và Nemo và không đạt ở Granite, nơi nó chỉ phủ 2,5\% số câu với độ đúng 71,4\%, vì các quy tắc của nó được thiết kế trên bản dịch của Qwen3. Chênh lệch giữa câu nonsense và các câu còn lại nhỏ hơn ngưỡng 5 điểm ở cả ba mô hình, nên hệ không dựa vào nghĩa của tên biến, dù ở Llama chênh lệch $-4{,}0$ lớn hơn ở Qwen3. Có ba giới hạn. Chưa có baseline suy nghĩ vì hai họ này không có chế độ suy nghĩ. Phép đo dùng một hạt giống trên một tập con ngẫu nhiên của các câu chưa dùng. Phi-4 (14B) đang được chạy lại và chưa có trong bảng.
 
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
 
