@@ -103,3 +103,8 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | results/cladder4/confirm_nemo, confirm_phi4 | items.csv (1100 mục; Phi-4 chỉ có B1, B4) | phân tích CPU engine4 và engine5 của Nemo; B1 và B4 của Phi-4 |
 | 14/12 | mario123475 | hgcd-causal-f (R76_a) | 1,5 | | Round 76: LLM viết câu trả lời cuối từ báo cáo engine, Qwen3-8B và Llama-3.1-8B, 1100 mục, 3 arm đọc |
 | 14/12 | m81extend | hgcd-causal-f (R76_b) | 1,5 | | Granite-3.1-8B và Mistral-Nemo 12B AWQ, cùng 1100 mục |
+| 15/12 | mario123475 | hgcd-causal-h (R76_a) | 1,5 | 1,0 | Round 76: Qwen3-8B và Llama, 3 arm đọc, 1100 mục; xong |
+| 15/12 | m81extend | hgcd-causal-h (R76_b) | 1,5 | 1,0 | Granite và Nemo; xong |
+| 15/12 | mario123475 | hgcd-causal-i (R77_a) | 1,0 | | Round 77: báo cáo engine có lý do, arm read_v2, Qwen3-8B và Llama |
+| 15/12 | m81extend | hgcd-causal-i (R77_b) | 1,0 | | Granite và Nemo |
+| results/reader | items_{q3-8b,llama,granite,nemo}.csv.gz, analysis_*.txt | câu trả lời LLM viết (ba arm) cho phân tích CPU khác |
