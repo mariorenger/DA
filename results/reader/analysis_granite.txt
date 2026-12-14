@@ -1,0 +1,34 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== granite: n=1100, stories=23, engine answers 761 (69.2%)
+  system accuracy b1         : 66.09
+  system accuracy b4         : 61.27
+  system accuracy engine5    : 79.45
+  system accuracy read_full  : 76.91
+  system accuracy read_value : 64.91
+  system accuracy read_check : 75.91
+
+-- read_full: minus better baseline (b1) +10.82 story-cluster [+6.77, +14.34]; minus engine5 -2.55 [-4.38, -0.78]
+   keeps engine verdict 93.2% of engine items; parsed 100.0%; overrides 52 (fixed a wrong verdict 12, broke a right one 40); numbers faithful 95.4%
+   tokens per item written: 104
+
+-- read_value: minus better baseline (b1) -1.18 story-cluster [-4.88, +1.51]; minus engine5 -14.55 [-19.38, -9.73]
+   keeps engine verdict 63.7% of engine items; parsed 99.1%; overrides 276 (fixed a wrong verdict 58, broke a right one 218); numbers faithful 96.2%
+   tokens per item written: 111
+
+-- read_check: minus better baseline (b1) +9.82 story-cluster [+6.60, +12.84]; minus engine5 -3.55 [-5.12, -1.78]
+   keeps engine verdict 91.2% of engine items; parsed 100.0%; overrides 67 (fixed a wrong verdict 14, broke a right one 53); numbers faithful 94.1%
+   tokens per item written: 107
+
+by query type (system accuracy):
+                       b1     b4  engine5  read_full  read_value  read_check
+query_type                                                                  
+ate                 0.759  0.752    0.774      0.797       0.789       0.782
+backadj             0.600  0.582    0.794      0.752       0.467       0.782
+collider_bias       0.579  0.947    1.000      1.000       0.632       0.947
+correlation         0.720  0.553    0.827      0.813       0.827       0.813
+det-counterfactual  0.593  0.603    0.739      0.734       0.568       0.714
+ett                 0.578  0.651    0.771      0.734       0.670       0.679
+exp_away            0.800  0.920    1.000      0.960       0.680       0.920
+marginal            0.683  0.530    0.858      0.765       0.596       0.770
+nde                 0.737  0.579    0.737      0.737       0.711       0.737
+nie                 0.684  0.557    0.709      0.722       0.722       0.684

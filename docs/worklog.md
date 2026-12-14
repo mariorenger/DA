@@ -239,3 +239,4 @@
 - 2026-12-15 02:50 giờ VN (19:50 UTC): R76 hgcd-causal-h vẫn QUEUED (1 giờ); theo quyết định hôm trước không đẩy thêm, chờ.
 - 2026-12-15 03:50 giờ VN (20:50 UTC): R76 hgcd-causal-h vẫn QUEUED (2 giờ), không đổi.
 - 2026-12-15 04:50 giờ VN (21:50 UTC): R76 hgcd-causal-h cả hai tài khoản đã RUNNING (sau khoảng 3 giờ QUEUED). Chờ kết quả (khoảng 1,2 giờ mỗi kernel); sau đó phân tích bằng tools/analyze_r76.py.
+- 2026-12-15 06:00 giờ VN (23:00 UTC): R76 xong, verdict trong REVIEW.md. H-R1 đạt cả bốn mô hình (+12,0, +13,3, +10,8, +7,1 so baseline tốt nhất); H-R2 không đạt cả bốn (mất 2,6 đến 8,7 điểm so với chép đáp án engine, do mô hình đổi sai đáp án đúng: giữ 92%, 93%, 93%, 80%); H-R3 chỉ Granite đạt; read_value và read_check kém. Nguyên nhân: báo cáo của engine không đủ lý do (backadj chỉ có tập điều chỉnh và đáp án; ett không nói rõ chiều câu hỏi). Dữ liệu: results/reader/. Bước kế: Round 77 báo cáo giàu lý do.
