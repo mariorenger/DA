@@ -1,0 +1,12 @@
+== llama: n=1100, stories=23, best PoT arm (with plain-CoT fallback): pot_demo
+  pot_zero: executed 88.7%, accuracy of executed 63.1%, with fallback 62.09, tokens 293
+  pot_demo: executed 91.6%, accuracy of executed 65.9%, with fallback 65.73, tokens 232
+  plain CoT 64.27; product system 80.36
+  product system minus PoT: +14.64 story-cluster [+10.50, +20.14]
+  arith n=377: system 89.4, PoT 82.0, difference +7.43 [+1.31, +14.10]
+  ident n=723: system 75.7, PoT 57.3, difference +18.40 [+14.18, +24.69]
+query_type  marginal    ate   nie  det-counterfactual  correlation  exp_away  backadj    ett   nde  collider_bias
+n              183.0  133.0  79.0               199.0        150.0      25.0    165.0  109.0  38.0           19.0
+system          86.3   75.9  74.7                75.9         90.7     100.0     78.2   67.9  86.8           94.7
+pot             95.6   73.7  62.0                60.3         72.0      80.0     55.2   35.8  44.7           31.6
+diff            -9.3    2.2  12.7                15.6         18.7      20.0     23.0   32.1  42.1           63.1

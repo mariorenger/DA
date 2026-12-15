@@ -1,0 +1,54 @@
+# Kết quả tổng hợp để so sánh (cập nhật 16/12/2026)
+
+File này gom mọi số liệu chính của giai đoạn 2 ở một chỗ. Số liệu gốc, giả thuyết đăng ký và phán quyết từng vòng nằm ở `REVIEW.md`; nhật ký việc làm ở `docs/worklog.md`; bảng so sánh tự động trên 1100 câu ở `docs/results_comparison_1100.md` (sinh bởi `tools/make_comparison.py`, đọc lại từ các file kết quả đã lưu, chạy lại được).
+
+## 1. Kết luận một dòng
+Hệ "LLM dịch câu hỏi sang đặc tả, engine định danh nhân quả tính, LLM viết câu trả lời" hơn mọi baseline đã đo (suy luận ngắn, suy nghĩ đầy đủ, lời giải mẫu văn bản, tự nhất quán m=3, program-of-thought) ở bốn trên năm mô hình trên CLadder tổng hợp; phần lợi thế riêng của engine nằm ở các loại câu cần định danh (chọn tập điều chỉnh, trung gian, chọn mẫu). Không đạt ở Phi-4 vì bước dịch. Chưa có bằng chứng trên dữ liệu thật.
+
+## 2. Qwen3 trên các tập CLadder (Round 62 đến 69; token trung bình mỗi câu)
+| Hệ | Tập báo cáo n=1319 | Kiểm chứng chéo n=1620 | Chưa từng đánh giá n=3302 | 14B AWQ n=440 | Token (8B) |
+|---|---|---|---|---|---|
+| Suy luận ngắn | 76,6 | 74,7 | 73,5 | 72,3 | 663 |
+| Suy nghĩ đầy đủ | 78,7 | 78,3 | không chạy | 78,0 | 2397 |
+| Suy nghĩ giới hạn | 71,7 | 70,6 | không chạy | 74,3 | 982 |
+| Lời giải mẫu văn bản | 72,6 | 75,6 | 71,9 | 78,4 | 558 |
+| **Engine** | **89,8** | **85,2** | **87,4** | **89,8** | 851 |
+| Engine có lớp quy ước (khám phá, không đăng ký) | 91,4 | 87,8 | 89,3 | 91,8 | |
+Engine trừ suy nghĩ đầy đủ: +11,1 [+8,6; +13,8] (báo cáo), +7,0 [+4,8; +9,2] (kiểm chứng chéo, khoảng theo cụm câu chuyện [+2,4; +12,1]). Trần của engine trên biểu diễn đúng: 95,8. Bộ phân loại khuôn mẫu không dùng mô hình ngôn ngữ: 75,4 trên tập kiểm chứng chéo.
+
+## 3. Năm mô hình trên cùng 1100 câu chưa từng đánh giá (Round 69 đến 80)
+Chi tiết, kèm khoảng tin cậy và theo loại câu: `docs/results_comparison_1100.md`. Tóm tắt (độ đúng %):
+| Hệ | Qwen3-8B | Llama-3.1-8B | Granite-3.1-8B | Nemo 12B | Phi-4 14B |
+|---|---|---|---|---|---|
+| Suy luận ngắn | 73,7 | 64,3 | 66,1 | 63,1 | 73,0 |
+| Lời giải mẫu văn bản | 72,1 | 57,9 | 61,3 | 66,3 | 69,5 |
+| Tự nhất quán m=3 | 74,3 | 66,6 | 63,8 | 64,0 | 74,9 |
+| Program-of-thought tốt nhất | 77,5 | 65,7 | 68,4 | 69,5 | 72,9 |
+| **Hệ sản phẩm (engine khóa)** | **90,3** | **80,4** | **79,5** | **82,1** | 72,5 |
+| Mô hình viết câu cuối, báo cáo tự đủ ý | 90,6 | 79,2 | 75,5 | 80,9 | chưa chạy |
+Hệ sản phẩm trừ program-of-thought: +12,7; +14,6; +11,1; +12,6; −0,5. Trừ tự nhất quán: +16,0; +13,7; +15,6; +18,1; −2,5. Chỉ trên loại cần định danh, trừ program-of-thought: +19,4; +18,4; +15,9; +17,4; +2,1 (Phi-4 không đạt).
+
+## 4. Sổ giả thuyết đã đăng ký và phán quyết (Round 69 đến 80)
+| Vòng | Giả thuyết | Kết quả |
+|---|---|---|
+| 69 | H-E4 engine hơn lời giải mẫu văn bản trên 3302 câu; H-E5 lớp quy ước; H-E6 không phụ thuộc nghĩa tên biến | Đạt cả ba (+15,57; +1,85; chênh nonsense +0,60) |
+| 70 | G-A2 lời giải mẫu tự sinh | Không đạt cả ba điều kiện; dừng |
+| 71 | H-K1 probe hơn bộ phân loại khuôn mẫu; H-K2; H-K3 | Không đạt H-K1 (−11,98) và H-K2; H-K3 đạt |
+| 72 | H-B1/H-B2 hơn PoT tự nhất quán (bảng) | Đạt ở 8B (+25,2), không đạt ở 14B (+9,9, cận dưới 0,000) |
+| 73 | H-M1 họ khác trên tập kiểm chứng chéo | Đạt: Granite +15,56, Llama +14,57 |
+| 74 | H-N1/H-N2/H-N3 trên 1100 câu chưa dùng | H-N1 đạt cả hai (+14,64; +14,91); H-N2 đạt Llama (+1,27), không đạt Granite (+0,64) |
+| 75 | H-P1 Nemo 12B và Phi-4 14B | Đạt Nemo (+15,64); không đạt Phi-4 (−0,64; đặc tả hợp lệ 88%, loại truy vấn đúng 78%) |
+| 76 | H-R1 mô hình viết câu cuối; H-R2 mất ≤1 điểm; H-R3 trung thực | H-R1 đạt cả bốn (+7,1 đến +13,3); H-R2 không đạt (mất 2,6 đến 8,7); H-R3 chỉ Granite |
+| 77 | H-S1 báo cáo tự đủ ý giữ phán quyết; H-S2; H-S3 | H-S2 đạt cả bốn (+9,5 đến +16,9); H-S1 chỉ Qwen3-8B; H-S3 Granite và Nemo |
+| 78 | H-F1/H-F2 bằng chứng một phần cho câu bị từ chối | Không đạt cả bốn (−2,8 đến −7,2); đóng |
+| 79 | H-C1 hơn tự nhất quán m=3 cùng hoặc hơn chi phí | Đạt bốn mô hình (+13,7 đến +18,1) với 44 đến 63% token; Phi-4 −2,45 |
+| 80 | H-O1/H-O2 hơn program-of-thought, tổng và theo loại định danh | Đạt cả hai ở bốn mô hình (+11,1 đến +14,6; +15,9 đến +19,4) |
+
+## 5. Các hướng đã đóng (kết quả âm, ghi vào báo cáo mục 10)
+Định tuyến theo cờ từ chối (R67); bầu chọn nhiều bản dịch; cổng CausalReasoningBenchmark (AUC 0,513); pilot bảng thật CauSciBench: trần 29% với đặc tả vàng (15/12); lời giải mẫu tự sinh (R70); probe trên trạng thái ẩn (R71); verifier 14B; bằng chứng một phần cho câu bị từ chối (R78); Corr2Cause (bước dịch chỉ là biểu thức chính quy); Phi-4 không dịch đủ tốt (R75).
+
+## 6. Phạm vi được và không được tuyên bố
+Được: trên CLadder tổng hợp, ở Qwen3-8B, Llama-3.1-8B, Granite-3.1-8B và Mistral-Nemo 12B, hệ sản phẩm hơn baseline tốt nhất 13,4 đến 16,5 điểm, hơn tự nhất quán m=3 và program-of-thought cùng hoặc hơn chi phí, với lợi thế riêng ở các loại cần định danh. Không được: hiệu quả trên dữ liệu thật; độc lập họ mô hình (Phi-4 hỏng); LLM tự giữ phán quyết mà không cần khóa (chỉ Qwen3-8B); baseline suy nghĩ ngoài Qwen3; tính mới về thuật toán. Một hạt giống, giải mã tham lam.
+
+## 7. Còn chờ hoặc chưa làm
+Qwen3-14B ở dạng LLM đứng cuối (cần dịch lại 1100 câu); QRData-CI 39 câu qua cổng trần CPU; slide luận văn cuối (chờ đánh giá).

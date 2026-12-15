@@ -1,0 +1,12 @@
+== q3-8b: n=1100, stories=23, best PoT arm (with plain-CoT fallback): pot_demo
+  pot_zero: executed 89.7%, accuracy of executed 75.7%, with fallback 74.18, tokens 283
+  pot_demo: executed 95.5%, accuracy of executed 78.9%, with fallback 77.55, tokens 250
+  plain CoT 73.73; product system 90.27
+  product system minus PoT: +12.73 story-cluster [+8.27, +16.86]
+  arith n=377: system 95.2, PoT 95.2, difference +0.00 [-6.77, +5.28]
+  ident n=723: system 87.7, PoT 68.3, difference +19.36 [+15.10, +24.51]
+query_type  marginal    ate  exp_away  correlation  collider_bias   nde  det-counterfactual   nie    ett  backadj
+n              183.0  133.0      25.0        150.0           19.0  38.0               199.0  79.0  109.0    165.0
+system          92.9   85.7     100.0         96.7          100.0  89.5                82.4  87.3   90.8     93.3
+pot             96.7   88.0     100.0         93.3           89.5  78.9                68.8  73.4   64.2     49.7
+diff            -3.8   -2.3       0.0          3.4           10.5  10.6                13.6  13.9   26.6     43.6
