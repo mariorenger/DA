@@ -112,3 +112,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 15/12 | m81extend | hgcd-causal-j (R75_phi4s1) | 1,5 | 1,2 | shard 1; xong |
 | 15/12 | mario123475 | hgcd-causal-k (R78_a) | 1,0 | | Round 78: bằng chứng một phần cho câu engine từ chối, Qwen3-8B, Llama, Phi-4 |
 | 15/12 | m81extend | hgcd-causal-k (R78_b) | 0,7 | | Granite và Nemo |
+| 15/12 | mario123475 | hgcd-causal-l (R78_a rerun) | 0,5 | 0,5 | bằng chứng một phần, 1500 token; xong, H-F1 không đạt |
+| 15/12 | m81extend | hgcd-causal-l (R78_b rerun) | 0,5 | 0,4 | xong |
+| 15/12 | mario123475 | hgcd-causal-m (R79_a) | 1,0 | | Round 79: tự nhất quán m=3 cho Qwen3-8B, Llama, Phi-4, 1100 mục |
+| 15/12 | m81extend | hgcd-causal-m (R79_b) | 0,8 | | Granite và Nemo |
