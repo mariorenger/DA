@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--max_new", type=int, default=1500)
     ap.add_argument("--backend", default="auto")
     ap.add_argument("--n", type=int, default=0)
+    ap.add_argument("--chunk", type=int, default=200)
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     rec = inputs()[a.tag]
@@ -27,7 +28,11 @@ def main():
     ids = list(rec)[: a.n or None]
     g = Gen(a.model, a.backend, "auto", False, 8192, 4)
     prompts = [g.prompt([{"role": "user", "content": q[i] + ANS}]) for i in ids]
-    ans, toks, nf, _ = reasoned(g, prompts, a.max_new, thinking=False, n=a.m, temperature=a.temp)
+    ans, toks, nf = [], [], 0
+    for k in range(0, len(prompts), a.chunk):      # one generate call per chunk: a single call of 1100 prompts x m samples exceeded the 3600 s watchdog
+        a_, t_, f_, _ = reasoned(g, prompts[k:k + a.chunk], a.max_new, thinking=False, n=a.m, temperature=a.temp)
+        ans += a_; toks += t_; nf += f_
+        _log(f"chunk {k // a.chunk + 1} of {-(-len(prompts) // a.chunk)} done")
     d = pd.DataFrame(dict(id=ids, label=[rec[i][2] for i in ids], sc=[maj(x) for x in ans], tok_sc=toks,
                           samples=[";".join(str(v) for v in x) for x in ans]))
     d.to_csv(f"{a.outdir}/items.csv", index=False)

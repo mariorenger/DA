@@ -1209,6 +1209,13 @@ NOTEBOOKS = {
     "g": {"0,1": [("sc_granite", "ibm-granite/granite-3.1-8b-instruct", "scbase", ("--tag", "granite", "--backend", "vllm")),
                   ("sc_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "scbase", ("--tag", "nemo", "--backend", "vllm"))]},
 }""",
+    "R79_c": """{
+    "g": {"0,1": [("sc_q3-8b", "Qwen/Qwen3-8B", "scbase", ("--tag", "q3-8b", "--backend", "vllm")),
+                  ("sc_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "scbase", ("--tag", "llama", "--backend", "vllm"))]},
+}""",
+    "R79_d": """{
+    "g": {"0,1": [("sc_phi4", "stelterlab/phi-4-AWQ", "scbase", ("--tag", "phi4", "--backend", "vllm"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
