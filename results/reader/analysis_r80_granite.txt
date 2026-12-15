@@ -1,0 +1,12 @@
+== granite: n=1100, stories=23, best PoT arm (with plain-CoT fallback): pot_demo
+  pot_zero: executed 93.7%, accuracy of executed 62.8%, with fallback 63.45, tokens 260
+  pot_demo: executed 89.3%, accuracy of executed 69.2%, with fallback 68.36, tokens 215
+  plain CoT 66.09; product system 79.45
+  product system minus PoT: +11.09 story-cluster [+7.11, +15.58]
+  arith n=377: system 86.2, PoT 84.4, difference +1.86 [-3.24, +7.62]
+  ident n=723: system 75.9, PoT 60.0, difference +15.91 [+9.16, +22.96]
+query_type  correlation  marginal    ate    ett   nie  det-counterfactual  backadj   nde  exp_away  collider_bias
+n                 150.0     183.0  133.0  109.0  79.0               199.0    165.0  38.0      25.0           19.0
+system             82.7      85.8   77.4   77.1  70.9                73.9     79.4  73.7     100.0          100.0
+pot                84.7      86.9   69.2   64.2  55.7                55.8     58.8  52.6      76.0           68.4
+diff               -2.0      -1.1    8.2   12.9  15.2                18.1     20.6  21.1      24.0           31.6

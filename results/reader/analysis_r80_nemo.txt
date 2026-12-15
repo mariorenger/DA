@@ -1,0 +1,12 @@
+== nemo: n=1100, stories=23, best PoT arm (with plain-CoT fallback): pot_demo
+  pot_zero: executed 93.5%, accuracy of executed 69.7%, with fallback 69.27, tokens 235
+  pot_demo: executed 92.1%, accuracy of executed 71.5%, with fallback 69.45, tokens 186
+  plain CoT 63.09; product system 82.09
+  product system minus PoT: +12.64 story-cluster [+8.87, +16.63]
+  arith n=377: system 88.6, PoT 85.1, difference +3.45 [-4.09, +10.45]
+  ident n=723: system 78.7, PoT 61.3, difference +17.43 [+12.52, +23.62]
+query_type  marginal  correlation    ate   nde   nie  det-counterfactual    ett  backadj  exp_away  collider_bias
+n              183.0        150.0  133.0  38.0  79.0               199.0  109.0    165.0      25.0           19.0
+system          86.3         89.3   82.0  81.6  75.9                80.9   78.0     74.5      96.0           94.7
+pot             89.6         89.3   71.4  68.4  62.0                62.8   57.8     51.5      64.0           36.8
+diff            -3.3          0.0   10.6  13.2  13.9                18.1   20.2     23.0      32.0           57.9
