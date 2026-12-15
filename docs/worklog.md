@@ -255,3 +255,4 @@
 - 2026-12-15 17:55 giờ VN (10:55 UTC): R79 tải được sau 429. Granite và Nemo: H-C1 đạt (+15,6 [+11,6; +19,3] và +18,1 [+11,7; +23,5]) với ít token hơn tự nhất quán (522 và 569 so với 824 và 935); tự nhất quán không giúp (−2,3 và +0,9). Qwen3-8B chạm watchdog (một lệnh 1100 câu x 3 mẫu), Llama và Phi-4 vLLM không khởi tạo sau đó; đăng ký chạy lại theo khúc 200 câu, đẩy hgcd-causal-n (R79_c, R79_d, QUEUED).
 - 2026-12-15 18:50 giờ VN (11:50 UTC): R79 chạy lại hgcd-causal-n cả hai kernel RUNNING; chờ.
 - 2026-12-15 19:55 giờ VN (12:55 UTC): R79 Phi-4 xong (m81extend): tự nhất quán m=3 74,91 (1218 token) so với hệ sản phẩm 72,45 (779 token), hiệu −2,45 [−5,70; +0,19] (H-C2 mô tả); tự nhất quán hơn suy luận ngắn +1,91 [−0,16; +4,84]. Qwen3-8B và Llama (mario123475) còn RUNNING.
+- 2026-12-15 20:50 giờ VN (13:50 UTC): R79_c (Qwen3-8B và Llama, mario123475) vẫn RUNNING sau khoảng 2,9 giờ; hai mô hình tuần tự, nên còn chờ.
