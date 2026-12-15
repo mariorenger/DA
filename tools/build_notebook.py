@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -98,6 +98,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("probex") else
                [sys.executable, "-m", "hgcd.reader", "--model", model, "--outdir", out, *extra]
                if preset.startswith("reader") else
+               [sys.executable, "-m", "hgcd.scbase", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("scbase") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
                if preset.startswith("cltr") else
                [sys.executable, "-m", "hgcd.selftrain", "--model", model, "--outdir", out, *extra]
@@ -1198,6 +1200,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("rp_granite", "ibm-granite/granite-3.1-8b-instruct", "reader", ("--tag", "granite", "--backend", "vllm", "--arms", "read_partial", "--max_new", "1500")),
                   ("rp_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "reader", ("--tag", "nemo", "--backend", "vllm", "--arms", "read_partial", "--max_new", "1500"))]},
 }""",
+    "R79_a": """{
+    "g": {"0,1": [("sc_q3-8b", "Qwen/Qwen3-8B", "scbase", ("--tag", "q3-8b", "--backend", "vllm")),
+                  ("sc_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "scbase", ("--tag", "llama", "--backend", "vllm")),
+                  ("sc_phi4", "stelterlab/phi-4-AWQ", "scbase", ("--tag", "phi4", "--backend", "vllm"))]},
+}""",
+    "R79_b": """{
+    "g": {"0,1": [("sc_granite", "ibm-granite/granite-3.1-8b-instruct", "scbase", ("--tag", "granite", "--backend", "vllm")),
+                  ("sc_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "scbase", ("--tag", "nemo", "--backend", "vllm"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1255,7 +1266,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
