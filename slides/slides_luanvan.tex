@@ -1,0 +1,446 @@
+%% ============================================================================
+%% Slide luận văn: suy luận nhân quả cho mô hình ngôn ngữ lớn bằng engine định danh
+%% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
+%% Số liệu: REVIEW.md, docs/KET_QUA_TONG_HOP.md, docs/results_comparison_1100.md. Hình: ../paper/report/figs
+%% Biên dịch: pdflatex hai lần.
+%% ============================================================================
+\documentclass[aspectratio=169,t,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\graphicspath{{../paper/report/figs/}}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{sky}{HTML}{E6EEF7}
+\definecolor{rust}{HTML}{9A3412}
+\definecolor{leaf}{HTML}{2F6B3A}
+\definecolor{mint}{HTML}{E4F0E6}
+\definecolor{sand}{HTML}{F8EEE2}
+
+\usetheme{default}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}\hspace*{1mm}\usebeamerfont{frametitle}\insertframetitle\par
+  \vspace{1mm}{\color{light}\rule{\textwidth}{0.6pt}}\par\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \hspace*{4mm}{\tiny\color{mid}\insertsectionhead}\hfill{\tiny\color{mid}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2mm}}
+\setbeamertemplate{title page}{%
+  \vspace*{0.8cm}
+  {\LARGE\bfseries\color{navy}\inserttitle\par}
+  \vspace{0.35cm}
+  {\large\color{mid}\insertsubtitle\par}
+  \vspace{0.8cm}
+  {\small\insertauthor\par}
+  \vspace{0.4cm}
+  {\small\color{mid}\insertdate\par}}
+\setbeamertemplate{itemize items}[circle]
+\beamertemplatenavigationsymbolsempty
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\hl}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\chot}[1]{\par\vspace{6pt}\noindent\colorbox{sky}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}}
+\newcommand{\dop}{\operatorname{do}}
+\newcommand{\Prob}{\mathbb P}
+\tikzset{
+  box/.style={draw=navy, rounded corners=2pt, inner sep=5pt, align=center, fill=sky, font=\small, minimum height=11mm},
+  llm/.style={box, fill=sky},
+  det/.style={box, draw=leaf, fill=mint},
+  gry/.style={box, draw=mid, fill=soft},
+  fb/.style={box, draw=rust, fill=sand},
+  arr/.style={-{Latex[length=2mm]}, navy, thick},
+  node/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small},
+}
+
+\title{Suy luận nhân quả cho mô hình ngôn ngữ lớn bằng engine định danh}
+\subtitle{Mô hình dịch câu hỏi sang đặc tả hình thức, engine tính đáp án, mô hình viết câu trả lời}
+\author{\begin{tabular}{rl}
+\textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
+\textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
+\end{tabular}}
+\date{Luận văn thạc sĩ, tháng 12 năm 2026}
+
+\begin{document}
+\begin{frame}[noframenumbering]\titlepage\end{frame}
+
+%% ============================================================================
+\section{Bài toán}
+
+\begin{frame}{Mô hình ngôn ngữ trả lời sai nhiều câu hỏi nhân quả}
+Câu hỏi nhân quả cần chọn đúng tập biến điều chỉnh hoặc tính một đại lượng phản thực. Mô hình ngôn ngữ sinh văn bản theo xác suất và không bảo đảm thực hiện đúng phép tính của lý thuyết can thiệp.
+\vspace{4pt}
+\begin{block}{Một câu hỏi của CLadder}
+\small Giới tính ảnh hưởng đến việc điều trị và đến việc hồi phục, điều trị ảnh hưởng đến hồi phục. Với bệnh nhân không phải nam và không điều trị, xác suất hồi phục là 4\%. Không phải nam và có điều trị, 25\%. Nam và không điều trị, 76\%. Nam và có điều trị, 97\%. Xác suất là nam là 43\%. Điều trị có làm tăng khả năng hồi phục không?
+\end{block}
+\vspace{2pt}
+Trên tập này, suy luận ngắn của Qwen3-8B đúng 73,5\% số câu. Suy nghĩ đầy đủ đạt 78,3\% với 2397 token mỗi câu. Một bộ phân loại không dùng mô hình ngôn ngữ, chỉ nhìn các con số, loại truy vấn và khuôn mẫu câu, đạt 75,4\%. Phần lợi thế thật nằm ở các câu cần chọn tập điều chỉnh hoặc tính phản thực.
+\end{frame}
+
+\begin{frame}{Ba mức của thang nhân quả và phép can thiệp}
+Pearl phân biệt quan sát, can thiệp và phản thực. Câu hỏi ở mức can thiệp hỏi phân bố của $Y$ khi ta đặt $X=x$ từ bên ngoài, ký hiệu $\Prob(y\mid\dop(x))$, khác với $\Prob(y\mid x)$.
+\[
+\Prob(y\mid\dop(x))=\sum_{z}\Prob(y\mid x,z)\,\Prob(z)\quad\text{khi $Z$ thỏa tiêu chí cửa sau.}
+\]
+Hiệu ứng trung bình của điều trị là $\mathrm{ATE}=\mathbb E[Y\mid\dop(X{=}1)]-\mathbb E[Y\mid\dop(X{=}0)]$. Trong ví dụ trước, với $Z$ là giới tính,
+\[
+\mathrm{ATE}=0{,}57\,(0{,}25-0{,}04)+0{,}43\,(0{,}97-0{,}76)=0{,}210>0,
+\]
+nên đáp án là yes. Phép tính này xác định, kiểm chứng được và không cần mô hình ngôn ngữ, miễn là biết đồ thị và các con số.
+\chot{Ý tưởng của đề tài là để mô hình ngôn ngữ làm phần ngôn ngữ, và để một chương trình xác định làm phần nhân quả.}
+\end{frame}
+
+\begin{frame}{Câu hỏi nghiên cứu và đóng góp}
+\textbf{Câu hỏi.} Một hệ trong đó mô hình dịch câu hỏi sang đặc tả hình thức, một engine định danh tính đáp án và mô hình viết câu trả lời có hơn các baseline mạnh ở cùng hoặc ít hơn chi phí token không, và lợi thế đến từ đâu?
+\vspace{6pt}
+\begin{enumerate}
+\item Một hệ ba bước với engine định danh ở vị trí của công cụ, và mô hình ngôn ngữ đứng ở cuối để viết câu trả lời.
+\item Đo trên năm mô hình thuộc năm họ, từ 8 đến 14 tỷ tham số, với giả thuyết và ngưỡng đăng ký trước khi chạy.
+\item Một phép tách cho thấy engine hơn chương trình do mô hình tự viết và chạy ở các loại câu cần định danh, không ở phần số học.
+\item Một danh mục kết quả âm có nguyên nhân: dữ liệu bảng thật, tri thức trong tham số, bằng chứng một phần.
+\end{enumerate}
+\end{frame}
+
+%% ============================================================================
+\section{Hệ thống}
+
+\begin{frame}{Kiến trúc: mô hình dịch, engine tính, mô hình viết}
+\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[gry] (q) {Câu hỏi\\văn bản};
+\node[det, right=of q] (r) {Truy hồi\\4 lời giải mẫu\\TF-IDF};
+\node[llm, right=of r] (t) {Mô hình\\dịch sang\\đặc tả JSON};
+\node[det, right=of t] (e) {Engine\\định danh\\và tính};
+\node[llm, right=of e] (w) {Mô hình\\viết câu\\trả lời};
+\node[gry, right=of w] (a) {Câu trả lời\\yes hoặc no\\kèm giải thích};
+\draw[arr] (q)--(r); \draw[arr] (r)--(t); \draw[arr] (t)--(e); \draw[arr] (e)--(w); \draw[arr] (w)--(a);
+\node[fb, below=14mm of e, text width=3.0cm] (f) {Nhánh dự phòng: suy luận ngắn của mô hình};
+\draw[arr, rust, dashed] (e.south)--(f.north) node[midway, right, font=\scriptsize, rust]{từ chối};
+\draw[arr, rust, dashed] (f.east) -| (w.south);
+\end{tikzpicture}
+\vspace{6pt}
+\begin{flushleft}\small
+Truy hồi chỉ lấy ví dụ để dạy định dạng đầu ra, không lấy đáp án từ kho. Bước dịch là phần duy nhất tốn token nhiều, khoảng vài trăm. Engine chạy trên CPU trong vài mili giây, trả cùng một kết quả mỗi lần chạy, và từ chối khi đặc tả không hợp lệ hoặc các con số không định danh được đại lượng. Khi đó hệ dùng suy luận ngắn của chính mô hình.
+\end{flushleft}
+\end{frame}
+
+\begin{frame}{Một câu hỏi thật đi qua hệ}
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}X@{}}
+\hline
+\textbf{Dịch} & Đặc tả JSON gồm biến \texttt{V1=giới tính, X=điều trị, Y=hồi phục}, các cạnh \texttt{V1$\to$X, V1$\to$Y, X$\to$Y}, loại truy vấn \texttt{ate} và các xác suất đọc từ câu hỏi. \\
+\textbf{Kiểm lược đồ} & JSON phân tích được, đồ thị không có chu trình, mọi biến trong bảng xác suất đã khai báo. \\
+\textbf{Engine} & Có đường có hướng $X\to Y$. Tập $Z=\{V_1\}$ chặn đường $X\leftarrow V_1\to Y$ và không chứa hậu duệ của $X$. Tính $\tau=\sum_v\Prob(v)[\Prob(y\mid1,v)-\Prob(y\mid0,v)]=0{,}210$. \\
+\textbf{Quyết định} & $\tau>0$ và quy tắc là greater, nên đáp án yes, khớp nhãn. \\
+\textbf{Viết} & Mô hình nhận câu hỏi và báo cáo trên, viết hai đến ba câu giải thích, kết thúc bằng Answer: yes. \\
+\hline
+\end{tabularx}
+\chot{Mọi con số trong lời giải thích truy được về câu hỏi hoặc về vết tính của engine.}
+\end{frame}
+
+\begin{frame}{Engine: định tuyến theo loại truy vấn, một oracle xác suất chung}
+\centering
+\includegraphics[height=0.76\textheight,keepaspectratio]{fig_engine.pdf}
+\end{frame}
+
+\begin{frame}{Các mô hình ngôn ngữ đã dùng}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrrrrl@{}}
+\toprule
+Mô hình & Số lớp & $d$ & $h$ & $h_{kv}$ & $d_{\mathrm{ff}}$ & Từ vựng & $\theta_{\mathrm{RoPE}}$ & Tải \\
+\midrule
+Qwen3-8B & 36 & 4096 & 32 & 8 & 12288 & 151936 & $10^{6}$ & fp16 \\
+Qwen3-14B & 40 & 5120 & 40 & 8 & 17408 & 151936 & $10^{6}$ & AWQ \\
+Llama-3.1-8B & 32 & 4096 & 32 & 8 & 14336 & 128256 & $5\cdot10^{5}$ & fp16 \\
+Granite-3.1-8B & 40 & 4096 & 32 & 8 & 12800 & 49155 & $10^{7}$ & fp16 \\
+Mistral-Nemo 12B & 40 & 5120 & 32 & 8 & 14336 & 131072 & $10^{6}$ & AWQ \\
+Phi-4 14B & 40 & 5120 & 40 & 10 & 17920 & 100352 & $2{,}5\cdot10^{5}$ & AWQ \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+Cả sáu là Transformer chỉ giải mã với chuẩn hóa RMS trước mỗi khối con, chú ý truy vấn nhóm, RoPE và khối truyền thẳng SwiGLU. Qwen3 thêm chuẩn hóa RMS cho từng đầu của $q$ và $k$, Granite nhân các hằng số vào nhúng, phần dư và logit, Phi-4 gộp các phép chiếu vào ma trận chung, và Nemo dùng chiều đầu 128 khác $d/h$. Trên hai GPU T4, mỗi ma trận trọng số được chia đôi theo song song tensor.
+\end{frame}
+
+\begin{frame}{Mô hình viết câu cuối: báo cáo của engine phải tự đủ ý}
+Báo cáo cơ bản nêu cấu trúc, đại lượng được hỏi, giá trị tính được, quy tắc yes hoặc no và phán quyết. Khi để mô hình tự viết câu cuối từ báo cáo này, mô hình đổi phán quyết đúng thành sai nhiều hơn đổi sai thành đúng, chẳng hạn 64 lần so với 14 lần ở Qwen3-8B.
+\vspace{4pt}
+
+Nguyên nhân là báo cáo thiếu lý do. Với câu chọn tập điều chỉnh, báo cáo chỉ nêu hai tập và kết luận, nên mô hình tự suy lại rồi bất đồng. Báo cáo phiên bản hai thêm lý do: từng tập có hợp lệ theo tiêu chí cửa sau không, quy tắc chọn giữa các tập, và một câu so sánh giá trị với ngưỡng. Lời nhắc dặn rằng kết luận đã cố định.
+\vspace{4pt}
+
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrr@{}}
+\toprule
+Số lần đổi đúng thành sai & Qwen3-8B & Llama & Granite & Nemo \\
+\midrule
+Báo cáo cơ bản & 64 & 46 & 40 & 133 \\
+Báo cáo tự đủ ý & 6 & 18 & 51 & 24 \\
+\bottomrule
+\end{tabularx}
+\chot{Chỉ Qwen3-8B đạt tiêu chí tự giữ phán quyết. Ở ba mô hình còn lại, sản phẩm khóa phán quyết theo engine và để mô hình viết phần giải thích.}
+\end{frame}
+
+%% ============================================================================
+\section{Thiết kế đánh giá}
+
+\begin{frame}{Dữ liệu và các tập đánh giá}
+CLadder là bộ dữ liệu tổng hợp, nhị phân, theo khuôn mẫu, có mười đồ thị và mười loại truy vấn. Phần anticommonsense có 3129 câu thuộc 40 câu chuyện, chia theo câu chuyện thành hai nửa để kho lời giải mẫu không chứa câu của cùng một chuyện.
+\vspace{6pt}
+
+\small
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+Tập & Số câu & Câu chuyện & Vai trò \\
+\midrule
+Báo cáo & 1319 & 18 & Tập đo chính của giai đoạn đầu \\
+Kiểm chứng chéo & 1620 & 17 & Kho từ nửa A, câu hỏi từ nửa B, tập quyết định \\
+Chưa từng đánh giá & 3302 & 23 & Xác nhận trên câu chưa dùng để thiết kế, kể cả câu nonsense \\
+Một nghìn một trăm câu & 1100 & 23 & Mẫu ngẫu nhiên của tập trên, dùng chung cho cả năm mô hình \\
+\bottomrule
+\end{tabularx}
+\chot{Bên cạnh CLadder, phần dữ liệu bảng tổng hợp của CauSciBench có 143 câu. Hai cổng dữ liệu thật đã thất bại và được trình bày ở phần kết quả âm.}
+\end{frame}
+
+\begin{frame}{Baseline, thống kê và đăng ký trước}
+\small
+\begin{tabularx}{\textwidth}{@{}P{4.3cm}X@{}}
+\toprule
+Hệ & Nội dung \\
+\midrule
+Suy luận ngắn & Mô hình tự suy luận từng bước và nêu đáp án \\
+Suy nghĩ đầy đủ, giới hạn & Chế độ suy nghĩ của Qwen3, đầy đủ hoặc cắt ở 1000 token \\
+Lời giải mẫu văn bản & Truy hồi cùng bốn ví dụ, mô hình suy luận trên lời giải của chúng \\
+Tự nhất quán ba mẫu & Suy luận ngắn lấy ba mẫu, chọn theo số đông, tốn nhiều token hơn hệ \\
+Program-of-thought & Mô hình viết chương trình Python tính từ các con số, chương trình được chạy \\
+\textbf{Hệ đề xuất} & Dịch, engine, câu trả lời do mô hình viết \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+Khoảng tin cậy dùng bootstrap theo cụm câu chuyện, vì các câu cùng một chuyện không độc lập. Mỗi giả thuyết và ngưỡng được ghi vào nhật ký nghiên cứu trước khi chạy GPU, và phán quyết được ghi sau, kể cả khi không đạt.
+\end{frame}
+
+%% ============================================================================
+\section{Kết quả}
+
+\begin{frame}{Qwen3 trên các tập CLadder}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrr@{}}
+\toprule
+Hệ & Báo cáo & Kiểm chứng chéo & Chưa từng đánh giá & 14B & Token \\
+\midrule
+Suy luận ngắn & 76,6 & 74,7 & 73,5 & 72,3 & 663 \\
+Suy nghĩ đầy đủ & 78,7 & 78,3 & chưa chạy & 78,0 & 2397 \\
+Suy nghĩ giới hạn & 71,7 & 70,6 & chưa chạy & 74,3 & 982 \\
+Lời giải mẫu văn bản & 72,6 & 75,6 & 71,9 & 78,4 & 558 \\
+\textbf{Engine} & \textbf{89,8} & \textbf{85,2} & \textbf{87,4} & \textbf{89,8} & 851 \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+Ở tập kiểm chứng chéo, engine hơn suy nghĩ đầy đủ $+7{,}0$ điểm với khoảng theo cụm câu chuyện $[+2{,}4;+12{,}1]$ và dùng 0,34 lần số token. Trần của engine trên biểu diễn đúng là 95,8\%, nên khoảng cách còn lại nằm ở bước dịch.
+\end{frame}
+
+\begin{frame}{Độ đúng theo số token}
+\centering
+\includegraphics[height=0.72\textheight,keepaspectratio]{acc_vs_tokens.pdf}
+\end{frame}
+
+\begin{frame}{Năm mô hình trên cùng 1100 câu chưa từng đánh giá}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrr@{}}
+\toprule
+Độ đúng, \% & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B & Phi-4 14B \\
+\midrule
+Suy luận ngắn & 73,7 & 64,3 & 66,1 & 63,1 & 73,0 \\
+Lời giải mẫu văn bản & 72,1 & 57,9 & 61,3 & 66,3 & 69,5 \\
+Tự nhất quán ba mẫu & 74,3 & 66,6 & 63,8 & 64,0 & 74,9 \\
+Program-of-thought & 77,5 & 65,7 & 68,4 & 69,5 & 72,9 \\
+\textbf{Hệ sản phẩm} & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} & \textbf{82,1} & 72,5 \\
+\midrule
+Hiệu so với baseline tốt nhất & $+16{,}5$ & $+16{,}1$ & $+13{,}4$ & $+15{,}8$ & $-0{,}5$ \\
+Khoảng tin cậy 95\% & $[13{,}0;20{,}1]$ & $[11{,}3;21{,}2]$ & $[9{,}1;17{,}0]$ & $[10{,}6;21{,}6]$ & $[-3{,}2;1{,}7]$ \\
+\bottomrule
+\end{tabularx}
+\chot{Hệ sản phẩm hơn baseline tốt nhất từ 13,4 đến 16,5 điểm ở bốn mô hình thuộc bốn họ. Phi-4 là ngoại lệ vì bước dịch.}
+\end{frame}
+
+\begin{frame}{Hơn tự nhất quán ở chi phí token thấp hơn}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrr@{}}
+\toprule
+ & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B & Phi-4 14B \\
+\midrule
+Tự nhất quán, độ đúng & 74,3 & 66,6 & 63,8 & 64,0 & 74,9 \\
+Tự nhất quán, token & 2134 & 1499 & 824 & 935 & 1218 \\
+Hệ sản phẩm, độ đúng & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} & \textbf{82,1} & 72,5 \\
+Hệ sản phẩm, token & 967 & 745 & 522 & 569 & 779 \\
+Hiệu & $+16{,}0$ & $+13{,}7$ & $+15{,}6$ & $+18{,}1$ & $-2{,}5$ \\
+ & $[11{,}7;19{,}2]$ & $[9{,}3;17{,}2]$ & $[11{,}6;19{,}3]$ & $[11{,}7;23{,}5]$ & $[-5{,}7;0{,}2]$ \\
+\bottomrule
+\end{tabularx}
+\chot{Với các mô hình không có chế độ suy nghĩ, tự nhất quán hầu như không giúp so với suy luận ngắn đơn lẻ, từ $-2{,}3$ đến $+2{,}4$ điểm. Hệ sản phẩm dùng từ 44 đến 63\% số token của baseline này.}
+\end{frame}
+
+\begin{frame}{Lợi thế của engine nằm ở các loại câu cần định danh}
+Mô hình được cho viết chương trình Python tính đại lượng từ các con số trong câu hỏi, và chương trình được chạy thật, không có engine và không được chỉ cách chọn biến điều chỉnh.
+\vspace{4pt}
+
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrr@{}}
+\toprule
+Hệ sản phẩm trừ chương trình & Qwen3-8B & Llama & Granite & Nemo & Phi-4 \\
+\midrule
+Toàn bộ & $+12{,}7$ & $+14{,}6$ & $+11{,}1$ & $+12{,}6$ & $-0{,}5$ \\
+Loại cần định danh, 723 câu & $+19{,}4$ & $+18{,}4$ & $+15{,}9$ & $+17{,}4$ & $+2{,}1$ \\
+ & $[15{,}1;24{,}5]$ & $[14{,}2;24{,}7]$ & $[9{,}2;23{,}0]$ & $[12{,}5;23{,}6]$ & $[-2{,}2;5{,}0]$ \\
+Loại chỉ cần số học, 377 câu & $0{,}0$ & $+7{,}4$ & $+1{,}9$ & $+3{,}4$ & $-5{,}3$ \\
+ & $[-6{,}8;5{,}3]$ & $[1{,}3;14{,}1]$ & $[-3{,}2;7{,}6]$ & $[-4{,}1;10{,}5]$ & $[-11{,}6;0{,}0]$ \\
+\bottomrule
+\end{tabularx}
+\chot{Chương trình do mô hình viết đóng được phần số học, ngang hoặc nhỉnh hơn engine ở marginal và correlation. Nó thua rõ ở các loại phụ thuộc đồ thị: backadj từ 23 đến 44 điểm, ett từ 13 đến 32 điểm. Đóng góp riêng của engine là phần định danh.}
+\end{frame}
+
+\begin{frame}{Độ đúng theo loại truy vấn, Qwen3-8B}
+\centering
+\includegraphics[height=0.72\textheight,keepaspectratio]{by_query_type.pdf}
+\end{frame}
+
+\begin{frame}{Mô hình đứng cuối và viết câu trả lời}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrr@{}}
+\toprule
+Độ đúng, \% & Qwen3-8B & Llama & Granite & Nemo \\
+\midrule
+Phán quyết engine chép nguyên & 90,3 & 80,4 & 79,5 & 82,1 \\
+Mô hình viết, báo cáo cơ bản & 85,7 & 77,6 & 76,9 & 73,4 \\
+Mô hình viết, báo cáo tự đủ ý & \textbf{90,6} & \textbf{79,2} & \textbf{75,6} & \textbf{80,9} \\
+Hiệu so với baseline tốt nhất, báo cáo tự đủ ý & $+16{,}9$ & $+14{,}9$ & $+9{,}5$ & $+14{,}6$ \\
+Giữ phán quyết của engine, \% số câu & 98,4 & 97,5 & 92,1 & 96,0 \\
+\bottomrule
+\end{tabularx}
+\chot{Ở cả bốn mô hình, hệ có mô hình đứng cuối vẫn hơn baseline tốt nhất, với cận dưới khoảng tin cậy dương. Tiêu chí đăng ký cho việc tự giữ phán quyết, giữ ít nhất 98\% và kém engine không quá 1 điểm, chỉ đạt ở Qwen3-8B.}
+\end{frame}
+
+\begin{frame}{Phi-4: khi bước dịch yếu thì engine không giúp}
+\small
+\begin{tabularx}{\textwidth}{@{}lrr@{}}
+\toprule
+ & Mistral-Nemo 12B & Phi-4 14B \\
+\midrule
+Đặc tả JSON hợp lệ, \% & 99,8 & 88,0 \\
+Đọc đúng loại truy vấn, \% & 98,5 & 78,0 \\
+Engine trả lời, \% số câu & 78,6 & 42,9 \\
+Độ đúng khi engine trả lời, \% & 82,0 & 69,1 \\
+Engine trừ baseline tốt nhất & $+15{,}6\ [10{,}6;21{,}8]$ & $-0{,}6\ [-3{,}2;1{,}5]$ \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+
+Suy luận ngắn của chính Phi-4 đạt 73,0\%, mức cao nhất trong bốn mô hình ngoài họ Qwen, nên phần dư địa nhỏ và các lần dịch hỏng tốn bằng phần engine thêm vào. Em không chỉnh lời nhắc riêng cho Phi-4, vì giả thuyết đã đăng ký trước, nên chưa biết lời nhắc riêng có khôi phục được engine hay không.
+\chot{Hệ chỉ đúng khi mô hình dịch được câu hỏi sang đặc tả hợp lệ. Đó là điều kiện của phương pháp, không phải một chi tiết cài đặt.}
+\end{frame}
+
+\begin{frame}{Lớp quy ước và độc lập với nghĩa của tên biến}
+CLadder tính một số đại lượng bằng mẫu công thức riêng mà thuật toán định danh không suy ra được từ các con số. Lớp quy ước, được gắn cờ, thêm các công thức đó cho ett, nde và nie. Nó là lớp thiết kế sau khi xem kết quả, nên được trình bày như khám phá, không như kết quả đăng ký.
+\vspace{4pt}
+
+Trên 3302 câu chưa từng đánh giá, lớp quy ước tăng $+1{,}85$ điểm $[+1{,}15;+2{,}44]$ ở Qwen3-8B. Độ đúng ở các câu nonsense, nơi tên biến vô nghĩa, là 87,2\%, so với 87,8\% ở các câu còn lại, chênh $+0{,}60$ điểm, nên hệ không dựa vào nghĩa của tên biến. Ở Llama lớp này đạt ngưỡng $+1{,}0$, ở Granite không đạt.
+\end{frame}
+
+%% ============================================================================
+\section{Dữ liệu bảng}
+
+\begin{frame}{Dữ liệu bảng tổng hợp: bộ kiểm thiết kế dựa trên dữ liệu}
+Trên phần tổng hợp của CauSciBench, mô hình dịch câu hỏi và mô tả cột sang đặc tả gồm phương pháp, biến xử lý, biến kết quả, biến kiểm soát, biến công cụ và biến chạy. Một bộ kiểm thiết kế dựa trên dữ liệu rút lại đặc tả khi dữ liệu mâu thuẫn rõ, rồi bộ ước lượng cố định tính hiệu ứng, chấm đúng khi sai lệch dưới 5\%.
+\vspace{4pt}
+
+\small
+\begin{tabularx}{\textwidth}{@{}lrr@{}}
+\toprule
+Độ đúng trên 111 câu báo cáo, \% & Qwen3-8B & Qwen3-14B \\
+\midrule
+Chương trình một mẫu & 49,5 & 56,8 \\
+Chương trình tự nhất quán & 45,0 & 56,8 \\
+Đặc tả và engine & 60,4 & 60,4 \\
+Đặc tả, bộ kiểm và engine & \textbf{70,3} & 66,7 \\
+\bottomrule
+\end{tabularx}
+\chot{Ở Qwen3-8B hệ hơn chương trình một mẫu $+20{,}7$ điểm với 0,13 lần số token. Ở Qwen3-14B mức hơn tự nhất quán là $+9{,}9$ điểm với cận dưới bằng 0, không đạt điều kiện đăng ký. Hai quy tắc của bộ kiểm dựa vào cách bộ sinh dữ liệu dựng thiết kế.}
+\end{frame}
+
+%% ============================================================================
+\section{Kết quả âm}
+
+\begin{frame}{Các hướng đã thử và không đi tiếp}
+\small
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}P{2.7cm}P{2.5cm}X@{}}
+\toprule
+Hướng & Ngưỡng đăng ký & Kết quả & Nguyên nhân \\
+\midrule
+CausalReasoningBenchmark, dữ liệu thật & AUC từ 0,70 & 0,513 & Tín hiệu từ dữ liệu không tách được biến kiểm soát xấu \\
+CauSciBench thật, cổng trần & Từ 70\% trong 5\% & 29\% & Hiệu ứng vàng đến từ mã tái lập riêng của từng bài \\
+Lời giải mẫu tự sinh & Nhận ra loại truy vấn từ 90\% & 47\% & Mô hình không tự sinh được ví dụ có chú thích \\
+Probe trên trạng thái ẩn & Hơn bộ phân loại khuôn mẫu & $-12{,}0$ điểm & Probe kém đoán theo khuôn mẫu \\
+Bằng chứng một phần cho câu bị từ chối & Hơn $+5{,}0$ & Từ $-7{,}2$ đến $-2{,}8$ & Đặc tả không thêm thông tin mô hình chưa đọc \\
+Báo cáo cơ bản cho mô hình viết & Mất không quá 1 điểm & Mất 2,6 đến 8,7 & Báo cáo thiếu lý do, sửa ở phiên bản hai \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+%% ============================================================================
+\section{Kết luận}
+
+\begin{frame}{Phạm vi được tuyên bố}
+\textbf{Được tuyên bố.} Trên CLadder tổng hợp, ở Qwen3-8B, Llama-3.1-8B, Granite-3.1-8B và Mistral-Nemo 12B, hệ trong đó mô hình dịch, engine định danh tính và mô hình viết hơn baseline tốt nhất từ 13,4 đến 16,5 điểm. Nó hơn tự nhất quán ba mẫu và chương trình do mô hình tự viết ở cùng hoặc ít hơn chi phí token. Lợi thế riêng của engine nằm ở các loại câu cần định danh, nơi nó hơn chương trình từ 15,9 đến 19,4 điểm.
+\vspace{6pt}
+
+\textbf{Không được tuyên bố.} Hiệu quả trên dữ liệu thật, vì hai cổng dữ liệu thật đã thất bại. Tính độc lập với họ mô hình, vì Phi-4 không đạt. Việc mô hình tự giữ phán quyết mà không cần khóa, vì chỉ Qwen3-8B đạt. Mức hơn baseline suy nghĩ cùng chi phí ngoài họ Qwen3, vì các mô hình khác không có chế độ suy nghĩ. Tính mới về thuật toán, vì mọi thành phần đều có tiền lệ.
+\end{frame}
+
+\begin{frame}{Hạn chế và hướng phát triển}
+Dữ liệu chính là tổng hợp, theo khuôn mẫu, và câu hỏi nêu sẵn đồ thị và xác suất. Câu hỏi nhân quả ngoài đời hiếm khi có dạng đó, nên hệ chỉ thực tế ở miền có đầu vào có cấu trúc, với khoảng hai ví dụ có chú thích cho mỗi miền mới. Các phép đo dùng một hạt giống và giải mã tham lam. Lớp quy ước được thiết kế sau khi xem kết quả.
+\vspace{6pt}
+
+Hướng tiếp theo gồm ba việc. Chạy Qwen3-14B với mô hình đứng cuối. Thử QRData-CI, 39 câu, qua cổng trần trước khi dùng GPU. Và tìm một miền thật có đầu vào có cấu trúc để đo phần định danh ngoài dữ liệu tổng hợp.
+\chot{Đóng góp của luận văn là một hệ hỏi đáp nhân quả có công cụ, kèm đo lường cẩn thận và các kết quả âm có nguyên nhân, không phải khẳng định rằng mô hình ngôn ngữ tự suy luận nhân quả tốt hơn.}
+\end{frame}
+
+%% ============================================================================
+\appendix
+\section*{Phụ lục}
+\begin{frame}{Phụ lục: sổ giả thuyết đã đăng ký và phán quyết}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}rXX@{}}
+\toprule
+Vòng & Giả thuyết & Kết quả \\
+\midrule
+69 & Engine hơn lời giải mẫu văn bản trên 3302 câu; lớp quy ước; độc lập nghĩa tên biến & Đạt cả ba: $+15{,}57$; $+1{,}85$; chênh nonsense $+0{,}60$ \\
+72 & Hơn chương trình tự nhất quán ở dữ liệu bảng & Đạt ở 8B, $+25{,}2$; không đạt ở 14B, $+9{,}9$ \\
+73, 74 & Họ mô hình khác trên tập kiểm chứng chéo và 1100 câu mới & Đạt ở Llama và Granite, $+14{,}6$ đến $+15{,}6$ \\
+75 & Nemo 12B và Phi-4 14B & Đạt Nemo, $+15{,}64$; không đạt Phi-4, $-0{,}64$ \\
+76 & Mô hình viết hơn baseline; mất không quá 1 điểm; trung thực & Đạt hơn baseline; không đạt mất mát; trung thực chỉ ở Granite \\
+77 & Báo cáo tự đủ ý giữ phán quyết & Hơn baseline ở cả bốn; giữ phán quyết chỉ ở Qwen3-8B \\
+78 & Bằng chứng một phần cho câu bị từ chối & Không đạt ở cả bốn; đóng \\
+79 & Hơn tự nhất quán ba mẫu & Đạt ở bốn mô hình, $+13{,}7$ đến $+18{,}1$ \\
+80 & Hơn chương trình do mô hình viết, tổng và theo loại định danh & Đạt ở bốn mô hình, $+11{,}1$ đến $+14{,}6$ và $+15{,}9$ đến $+19{,}4$ \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+\end{document}
