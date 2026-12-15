@@ -260,3 +260,4 @@
 - 2026-12-15 21:57 giờ VN (14:57 UTC): đăng ký Round 80 (program-of-thought trên CLadder: mô hình viết mã Python, thực thi; H-O1 hệ sản phẩm hơn PoT tốt nhất +5, H-O2 +10 trên loại cần định danh) và đẩy R80_a, R80_b (hgcd-causal-o, QUEUED). Smoke CPU đạt.
 - 2026-12-15 22:50 giờ VN (15:50 UTC): R80 hgcd-causal-o cả hai kernel RUNNING; chờ (khoảng 1 giờ).
 - 2026-12-15 23:55 giờ VN (16:55 UTC): R80_b xong (Granite, Nemo). PoT thực thi mã đóng gần hết phần số học (marginal, correlation ngang engine) nhưng thua 15,9 và 17,4 điểm trên loại cần định danh: H-O1 (+11,1, +12,6) và H-O2 (+15,9, +17,4) đạt. Đóng góp của engine nằm ở phần định danh, đúng như phép tách theo loại. Chờ R80_a (Qwen3-8B, Llama, Phi-4).
+- 2026-12-16 00:50 giờ VN (17:50 UTC): R80_a (Qwen3-8B, Llama, Phi-4, mario123475) vẫn RUNNING sau khoảng 3 giờ (ba mô hình tuần tự, mỗi mô hình hai arm); chờ.
