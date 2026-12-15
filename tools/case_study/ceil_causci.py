@@ -36,4 +36,4 @@ for x in meta:
         rows.append(dict(id=x["id"], m=x["method"], variant=k, est=v, gold=g, rel=rel, ok5=rel <= .05, ok10=rel <= .10, sign=np.sign(v) == np.sign(g)))
 d = pd.DataFrame(rows)
 print(d.groupby(["m", "variant"])[["ok5", "ok10", "sign"]].agg(["mean", "count"]).round(3).to_string())
-d.to_csv("/tmp/claude-0/s/820112132341/scratchpad/ceil_causci.csv", index=False)
+d.to_csv("/tmp/claude-0/s/820112132341/scratchpad/ceil_real.csv", index=False)
