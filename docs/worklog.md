@@ -253,3 +253,4 @@
 - 2026-12-15 15:55 giờ VN (08:55 UTC): R79 cả hai kernel COMPLETE; tải output bị Kaggle giới hạn tốc độ (429), thử lại ở lượt sau rồi chạy tools/analyze_r79.py.
 - 2026-12-15 16:50 giờ VN (09:50 UTC): tải output R79 vẫn bị giới hạn tốc độ (429) sau một giờ; thử lại lượt sau. Có thể do chung giới hạn của địa chỉ mạng; nếu kéo dài quá 3 giờ sẽ ghi lại và thử bằng tài khoản khác sau khi người dùng cho phép.
 - 2026-12-15 17:55 giờ VN (10:55 UTC): R79 tải được sau 429. Granite và Nemo: H-C1 đạt (+15,6 [+11,6; +19,3] và +18,1 [+11,7; +23,5]) với ít token hơn tự nhất quán (522 và 569 so với 824 và 935); tự nhất quán không giúp (−2,3 và +0,9). Qwen3-8B chạm watchdog (một lệnh 1100 câu x 3 mẫu), Llama và Phi-4 vLLM không khởi tạo sau đó; đăng ký chạy lại theo khúc 200 câu, đẩy hgcd-causal-n (R79_c, R79_d, QUEUED).
+- 2026-12-15 18:50 giờ VN (11:50 UTC): R79 chạy lại hgcd-causal-n cả hai kernel RUNNING; chờ.
