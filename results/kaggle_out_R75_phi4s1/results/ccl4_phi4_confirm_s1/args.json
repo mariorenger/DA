@@ -1,0 +1,28 @@
+{
+ "model": "stelterlab/phi-4-AWQ",
+ "outdir": "/kaggle/working/results/ccl4_phi4_confirm_s1",
+ "set": "confirm",
+ "n": 1100,
+ "shard": 1,
+ "n_shards": 2,
+ "engine": 4,
+ "arms": [
+  "plain_nothink",
+  "ret1"
+ ],
+ "backend": "vllm",
+ "device_map": "auto",
+ "load_in_4bit": false,
+ "bs": 4,
+ "max_len": 14336,
+ "K": 4,
+ "temp": 0.7,
+ "nothink_tokens": 1500,
+ "think_tokens": 12288,
+ "cap_tokens": 1000,
+ "sc_m": 2,
+ "gen_timeout_min": 60,
+ "chunk": 60,
+ "think_hours": 9.0,
+ "trans_tokens": 700
+}
