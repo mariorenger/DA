@@ -13,3 +13,8 @@ sys.argv = ["reader", "--model", "x", "--tag", "nemo", "--outdir", "/tmp/r76smok
 R.main()
 import pandas as pd
 d = pd.read_csv("/tmp/r76smoke/items.csv"); print(d.columns.tolist()); print((d.read_full == d.verdict).mean(), d.read_value.isna().mean(), d.evidence.notna().sum())
+
+R.TAIL_CHECK = True
+sys.argv = ["reader", "--model", "x", "--tag", "phi4", "--outdir", "/tmp/r78smoke", "--n", "80", "--arms", "read_partial"]
+R.main()
+d = pd.read_csv("/tmp/r78smoke/items.csv"); print("partial items", d.evidence.notna().sum(), d.read_partial.notna().sum())

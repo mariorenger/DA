@@ -21,6 +21,7 @@ TAIL = {
     "read_full": "Using the report, write a short answer to the question: two or three sentences on the result, then end with Answer: yes or Answer: no.",
     "read_value": "The report gives the computed quantity and the rule for turning it into yes or no. Apply the rule yourself, explain the result in two or three sentences, then end with Answer: yes or Answer: no.",
     "read_v2": "The report is the result of an exact computation on the structure and the numbers in the question, and its conclusion is fixed. Do not recompute it and do not doubt it. Write a short answer in two or three sentences that explains the conclusion for the user by pointing to the structure and the result in the report, then end with Answer: yes or Answer: no, the same as the report's conclusion.",
+    "read_partial": "The engine could not compute this quantity from the specification, so there is no verdict. Use the structure and the numbers above, reason step by step to the answer, and end with Answer: yes or Answer: no.",
     "read_check": "The report was produced from a machine translation of the question and may contain mistakes. Check it against the question. Write a short answer in two or three sentences, then end with Answer: yes or Answer: no. If the report contradicts the question, answer from your own reasoning.",
 }
 
@@ -70,6 +71,37 @@ def explain2(j: dict):
     return ev
 
 
+def partial_evidence(j: dict):
+    """Round 78: the part of the specification that is available when the engine refuses (valid specification, no verdict): the
+    structure, the quantity asked and the probabilities read from the question; no verdict, no value."""
+    from .verbalize import QUANT, _graph_words
+    if not isinstance(j, dict) or not j.get("edges"):
+        return None
+    try:
+        nm = j.get("variables") or {}
+        N = lambda v: nm.get(v, v)
+        q = j.get("query")
+        X, Y, C = j.get("treatment", "X"), j.get("outcome", "Y"), j.get("condition")
+        lines = [f"Causal structure: {_graph_words(j)}."]
+        if q in QUANT:
+            lines.append("Quantity asked: " + QUANT[q].format(X=N(X), Y=N(Y), C=N(C) if C else "the selection variable") + ".")
+            lines.append(f"The question is answered yes when the quantity is {'greater' if j.get('yes_if', 'greater') == 'greater' else 'less'} than 0.")
+        elif q == "backadj":
+            lines.append(f"Adjustment sets offered: {{{', '.join(map(N, j.get('adjust1') or [])) or 'none'}}} and {{{', '.join(map(N, j.get('adjust2') or [])) or 'none'}}}.")
+        else:
+            lines.append(f"Query type: {q}.")
+        pr = j.get("probabilities") or []
+        if pr:
+            def fmt(p_):
+                ev = ", ".join(f"{N(k)}={v}" for k, v in (p_.get("event") or {}).items())
+                gv = ", ".join(f"{N(k)}={v}" for k, v in (p_.get("given") or {}).items())
+                return f"P({ev}{' | ' + gv if gv else ''}) = {p_.get('p')}"
+            lines.append("Probabilities read from the question: " + "; ".join(fmt(p_) for p_ in pr[:12]) + ".")
+        return dict(verdict=None, mode="partial", text="\n".join(lines), value=None)
+    except Exception:                                          # noqa: BLE001
+        return None
+
+
 def report_text(text: str, arm: str) -> str:
     if arm == "read_value":
         return "\n".join(ln for ln in text.split("\n") if not ln.startswith("Answer:"))
@@ -81,9 +113,11 @@ def build(question: str, text: str, arm: str) -> list:
     return [{"role": "system", "content": SYS}, {"role": "user", "content": body}]
 
 
-def evidence_for(j0, v2=False):
+def evidence_for(j0, v2=False, partial=False):
     try:
         j = json.loads(j0) if j0 else None
+        if partial:
+            return (explain(j) is None and partial_evidence(j)) or None if isinstance(j, dict) else None
         return (explain2(j) if v2 else explain(j)) if isinstance(j, dict) else None
     except Exception:                                          # noqa: BLE001
         return None
@@ -92,11 +126,11 @@ def evidence_for(j0, v2=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--tag", required=True, choices=["q3-8b", "llama", "granite", "nemo"])
+    ap.add_argument("--tag", required=True, choices=["q3-8b", "llama", "granite", "nemo", "phi4"])
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--arms", nargs="+", default=["read_full", "read_value", "read_check"], choices=list(TAIL))   # read_v2 uses the evidence of explain2 for every arm of the run, so it is run alone
     ap.add_argument("--backend", default="auto")
-    ap.add_argument("--max_new", type=int, default=260)
+    ap.add_argument("--max_new", type=int, default=260)   # read_partial needs room to reason: pass 450
     ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--max_len", type=int, default=8192)
     a = ap.parse_args()
@@ -109,7 +143,7 @@ def main():
     rows = []
     for i in ids:
         j0, b1, label = rec[i]
-        ev = evidence_for(j0, v2=("read_v2" in a.arms))
+        ev = evidence_for(j0, v2=("read_v2" in a.arms), partial=("read_partial" in a.arms))
         rows.append(dict(id=i, label=label, plain_nothink=b1, verdict=ev["verdict"] if ev else None, mode=ev["mode"] if ev else "fallback",
                          evidence=ev["text"] if ev else None))
     d = pd.DataFrame(rows)

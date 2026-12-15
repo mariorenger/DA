@@ -4,7 +4,7 @@ Chạy một lần, lưu, dùng lại (CLAUDE.md mục 3e)."""
 import base64, gzip, json, sys
 import pandas as pd
 SRC = {"q3-8b": "results/cladder4/confirm_q3-8b/items.csv", "llama": "results/cladder4/confirm_llama/items.csv",
-       "granite": "results/cladder4/confirm_granite/items.csv", "nemo": "results/cladder4/confirm_nemo/items.csv"}
+       "granite": "results/cladder4/confirm_granite/items.csv", "nemo": "results/cladder4/confirm_nemo/items.csv", "phi4": "results/cladder4/confirm_phi4/items.csv"}
 ids = set(pd.read_csv(SRC["llama"]).id.astype(str))
 out = {}
 for tag, p in SRC.items():
