@@ -108,3 +108,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 15/12 | mario123475 | hgcd-causal-i (R77_a) | 1,0 | | Round 77: báo cáo engine có lý do, arm read_v2, Qwen3-8B và Llama |
 | 15/12 | m81extend | hgcd-causal-i (R77_b) | 1,0 | | Granite và Nemo |
 | results/reader | items_{q3-8b,llama,granite,nemo}.csv.gz, analysis_*.txt | câu trả lời LLM viết (ba arm) cho phân tích CPU khác |
+| 15/12 | mario123475 | hgcd-causal-j (R75_phi4s0) | 1,5 | 1,2 | Phi-4 chạy lại arm Engine, shard 0; xong |
+| 15/12 | m81extend | hgcd-causal-j (R75_phi4s1) | 1,5 | 1,2 | shard 1; xong |
+| 15/12 | mario123475 | hgcd-causal-k (R78_a) | 1,0 | | Round 78: bằng chứng một phần cho câu engine từ chối, Qwen3-8B, Llama, Phi-4 |
+| 15/12 | m81extend | hgcd-causal-k (R78_b) | 0,7 | | Granite và Nemo |
