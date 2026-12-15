@@ -120,3 +120,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 15/12 | m81extend | hgcd-causal-m (R79_b) | 0,8 | 1,3 | Granite và Nemo xong, H-C1 đạt |
 | 15/12 | mario123475 | hgcd-causal-n (R79_c) | 1,5 | | R79 chạy lại theo khúc 200 câu: Qwen3-8B và Llama |
 | 15/12 | m81extend | hgcd-causal-n (R79_d) | 0,8 | | Phi-4 |
+| 15/12 | mario123475 | hgcd-causal-n (R79_c) | 1,5 | 3,2 | tự nhất quán Qwen3-8B và Llama theo khúc; xong |
+| 15/12 | m81extend | hgcd-causal-n (R79_d) | 0,8 | 1,3 | Phi-4; xong |
+| 15/12 | mario123475 | hgcd-causal-o (R80_a) | 1,0 | | Round 80: program-of-thought trên CLadder, Qwen3-8B, Llama, Phi-4 |
+| 15/12 | m81extend | hgcd-causal-o (R80_b) | 0,8 | | Granite và Nemo |
