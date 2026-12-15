@@ -116,3 +116,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 15/12 | m81extend | hgcd-causal-l (R78_b rerun) | 0,5 | 0,4 | xong |
 | 15/12 | mario123475 | hgcd-causal-m (R79_a) | 1,0 | | Round 79: tự nhất quán m=3 cho Qwen3-8B, Llama, Phi-4, 1100 mục |
 | 15/12 | m81extend | hgcd-causal-m (R79_b) | 0,8 | | Granite và Nemo |
+| 15/12 | mario123475 | hgcd-causal-m (R79_a) | 1,0 | 1,1 + 0,1 + 0,1 | Qwen3-8B chạm watchdog; Llama và Phi-4 vLLM không khởi tạo; không có đầu ra |
+| 15/12 | m81extend | hgcd-causal-m (R79_b) | 0,8 | 1,3 | Granite và Nemo xong, H-C1 đạt |
+| 15/12 | mario123475 | hgcd-causal-n (R79_c) | 1,5 | | R79 chạy lại theo khúc 200 câu: Qwen3-8B và Llama |
+| 15/12 | m81extend | hgcd-causal-n (R79_d) | 0,8 | | Phi-4 |
