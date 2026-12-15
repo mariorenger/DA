@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--arms", nargs="+", default=["read_full", "read_value", "read_check"], choices=list(TAIL))   # read_v2 uses the evidence of explain2 for every arm of the run, so it is run alone
     ap.add_argument("--backend", default="auto")
-    ap.add_argument("--max_new", type=int, default=260)   # read_partial needs room to reason: pass 450
+    ap.add_argument("--max_new", type=int, default=260)   # read_partial needs room to reason: pass 1500 (the plain-CoT budget)
     ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--max_len", type=int, default=8192)
     a = ap.parse_args()
@@ -157,6 +157,13 @@ def main():
         for i, o in zip(use, outs):
             t, nt = o[0]
             col[i], tok[i] = t, nt
+        if arm == "read_partial":          # as the plain-CoT arm of hgcd.cladder4.reasoned: force a final answer where none parses
+            miss = [k for k, i in enumerate(use) if not isinstance(col[i], str) or parse_yes(col[i]) is None]
+            if miss:
+                fo = g.generate([prompts[k] + (col[use[k]] or "").rstrip() + "\n\nAnswer:" for k in miss], 4)
+                for k, o in zip(miss, fo):
+                    col[use[k]] = (col[use[k]] or "") + "\n\nAnswer:" + o[0][0]
+            _log(f"{arm}: forced a final answer on {len(miss)} of {len(use)} items")
         d[arm + "_text"], d["tok_" + arm] = col, tok
         d[arm] = [parse_yes(t) if isinstance(t, str) else None for t in col]
         _log(f"{arm} done")
