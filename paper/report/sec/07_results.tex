@@ -144,6 +144,28 @@ Giữ phán quyết, báo cáo tự đủ ý & 98,4 & 97,5 & 92,1 & 96,0 \\
 
 Có ba kết quả. Thứ nhất, hệ có mô hình ở cuối vẫn hơn baseline tốt nhất từ 7,1 đến 16,9 điểm ở cả bốn mô hình, và cận dưới của mọi khoảng tin cậy dương, nên lợi ích không phụ thuộc vào việc phán quyết do công cụ chứ không do mô hình đưa ra. Thứ hai, để mô hình viết làm mất từ 2,6 đến 8,7 điểm so với chép phán quyết. Mất mát đến từ việc mô hình đổi phán quyết đúng thành sai nhiều hơn đổi sai thành đúng, chẳng hạn 64 lần so với 14 lần ở Qwen3-8B. Đọc tay các ca đổi sai cho thấy báo cáo thiếu lý do ở hai chỗ. Với câu chọn tập điều chỉnh, báo cáo chỉ nêu hai tập và kết luận, nên mô hình tự suy lại rồi bất đồng. Với câu về hiệu ứng, mô hình đọc ngược chiều của câu hỏi dù báo cáo ghi rõ quy tắc. Thứ ba, báo cáo tự đủ ý khép phần lớn khoảng mất mát: số lần đổi đúng thành sai giảm từ 64 xuống 6, từ 46 xuống 18 và từ 133 xuống 24 ở Qwen3-8B, Llama và Nemo, và hệ ngang phán quyết engine ở Qwen3-8B (giữ 98,4\%). Granite là ngoại lệ, nơi số lần đổi sai không giảm và mô hình giữ 92,1\% phán quyết.
 
+Bảng~\ref{tab:sc} so hệ sản phẩm, với phán quyết do engine khóa và câu trả lời do mô hình viết, với baseline suy luận ngắn kèm tự nhất quán ba mẫu, tốn nhiều token hơn.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Hệ sản phẩm so với suy luận ngắn kèm tự nhất quán ba mẫu (giải mã nhiệt độ 0,7, chọn theo số đông) trên 1100 câu chưa từng đánh giá. Độ đúng (\%) và số token trung bình mỗi câu. Hệ sản phẩm gồm bản dịch, engine và lời giải thích của mô hình. Khoảng tin cậy 95\% theo cụm câu chuyện.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B & Phi-4 14B \\
+\midrule
+Tự nhất quán, độ đúng & 74,3 & 66,6 & 63,8 & 64,0 & 74,9 \\
+Tự nhất quán, token & 2134 & 1499 & 824 & 935 & 1218 \\
+Hệ sản phẩm, độ đúng & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} & \textbf{82,1} & 72,5 \\
+Hệ sản phẩm, token & 967 & 745 & 522 & 569 & 779 \\
+Hiệu & $+16{,}0$ & $+13{,}7$ & $+15{,}6$ & $+18{,}1$ & $-2{,}5$ \\
+ & $[+11{,}7;+19{,}2]$ & $[+9{,}3;+17{,}2]$ & $[+11{,}6;+19{,}3]$ & $[+11{,}7;+23{,}5]$ & $[-5{,}7;+0{,}2]$ \\
+\bottomrule
+\end{tabular}
+\label{tab:sc}
+\end{table}
+
+Hệ sản phẩm hơn baseline tự nhất quán từ 13,7 đến 18,1 điểm ở bốn mô hình với 44 đến 63\% số token, và không hơn ở Phi-4, nơi bước dịch yếu. Tự nhất quán hầu như không giúp các mô hình này so với suy luận ngắn đơn lẻ, chỉ từ $-2{,}3$ đến $+2{,}4$ điểm, nên so sánh ở chi phí lớn hơn không làm yếu kết quả.
+
 Khi mô hình không giữ phán quyết trong phạm vi 1 điểm, sản phẩm cố định phán quyết theo engine và dùng mô hình để viết lời giải thích, chấp nhận câu trả lời khi kết luận khớp phán quyết. Hai điều cần nói rõ. Một là các phép đo này dùng một hạt giống và một tập con 1100 câu. Hai là các báo cáo của engine được dựng bằng tính toán chính xác từ đặc tả đã dịch, không dùng nhãn, nên chúng không rò rỉ đáp án; nhưng nếu bản dịch sai thì báo cáo cũng sai một cách tự tin. Cách mô hình đọc cảnh báo về bản dịch không giúp ích: tăng tỷ lệ đổi phán quyết và không tăng độ đúng.
 
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
