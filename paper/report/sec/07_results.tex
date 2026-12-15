@@ -166,6 +166,30 @@ Hiệu & $+16{,}0$ & $+13{,}7$ & $+15{,}6$ & $+18{,}1$ & $-2{,}5$ \\
 
 Hệ sản phẩm hơn baseline tự nhất quán từ 13,7 đến 18,1 điểm ở bốn mô hình với 44 đến 63\% số token, và không hơn ở Phi-4, nơi bước dịch yếu. Tự nhất quán hầu như không giúp các mô hình này so với suy luận ngắn đơn lẻ, chỉ từ $-2{,}3$ đến $+2{,}4$ điểm, nên so sánh ở chi phí lớn hơn không làm yếu kết quả.
 
+Câu hỏi còn lại là lợi ích đến từ định danh nhân quả hay chỉ từ việc giao phép tính cho máy. Để tách hai phần, mô hình được cho viết một chương trình Python tính đại lượng được hỏi từ các con số trong câu hỏi, và chương trình được chạy thật, không có engine định danh và không được chỉ cách chọn biến điều chỉnh. Có hai cách lập lời nhắc, chỉ dặn dò hoặc kèm bốn lời giải mẫu đã truy hồi cho hệ sản phẩm; Bảng~\ref{tab:pot} dùng cách tốt hơn của mỗi mô hình, và câu mà chương trình không cho đáp án giữ suy luận ngắn.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Hệ sản phẩm so với chương trình do mô hình viết và chạy (program-of-thought) trên 1100 câu chưa từng đánh giá, theo nhóm loại câu. Loại cần định danh gồm ate, ett, nde, nie, backadj và phản thực tất định (723 câu); loại chỉ cần số học gồm marginal, correlation, exp\_away và collider\_bias (377 câu). Hiệu tính bằng điểm phần trăm, khoảng tin cậy 95\% theo cụm câu chuyện.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B & Phi-4 14B \\
+\midrule
+Chương trình, độ đúng toàn bộ & 77,5 & 65,7 & 68,4 & 69,5 & 72,9 \\
+Hệ sản phẩm, độ đúng toàn bộ & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} & \textbf{82,1} & 72,5 \\
+Hiệu toàn bộ & $+12{,}7$ & $+14{,}6$ & $+11{,}1$ & $+12{,}6$ & $-0{,}5$ \\
+ & $[+8{,}3;+16{,}9]$ & $[+10{,}5;+20{,}1]$ & $[+7{,}1;+15{,}6]$ & $[+8{,}9;+16{,}6]$ & $[-4{,}4;+2{,}3]$ \\
+Hiệu, loại cần định danh & $+19{,}4$ & $+18{,}4$ & $+15{,}9$ & $+17{,}4$ & $+2{,}1$ \\
+ & $[+15{,}1;+24{,}5]$ & $[+14{,}2;+24{,}7]$ & $[+9{,}2;+23{,}0]$ & $[+12{,}5;+23{,}6]$ & $[-2{,}2;+5{,}0]$ \\
+Hiệu, loại chỉ cần số học & $0{,}0$ & $+7{,}4$ & $+1{,}9$ & $+3{,}4$ & $-5{,}3$ \\
+ & $[-6{,}8;+5{,}3]$ & $[+1{,}3;+14{,}1]$ & $[-3{,}2;+7{,}6]$ & $[-4{,}1;+10{,}5]$ & $[-11{,}6;0{,}0]$ \\
+\bottomrule
+\end{tabular}
+\label{tab:pot}
+\end{table}
+
+Chương trình do mô hình viết đóng được phần số học: ở marginal và correlation nó bằng hoặc nhỉnh hơn engine, và ở nhóm chỉ cần số học hai hệ không khác nhau rõ rệt ở ba trên bốn mô hình đầu. Nó thua rõ ở các loại phụ thuộc vào đồ thị. Ở backadj, hệ sản phẩm hơn từ 23 đến 44 điểm, ở ett hơn từ 13 đến 32 điểm, và ở nhóm cần định danh nói chung hơn từ 15,9 đến 19,4 điểm. Phần đóng góp riêng của engine vì vậy là phần định danh, chứ không phải phép tính. Chương trình chạy ra đáp án ở 89 đến 96\% số câu, nên khoảng cách này không do chương trình hỏng. Phi-4 là ngoại lệ, nơi bước dịch yếu khiến hệ sản phẩm chỉ ngang chương trình.
+
 Khi mô hình không giữ phán quyết trong phạm vi 1 điểm, sản phẩm cố định phán quyết theo engine và dùng mô hình để viết lời giải thích, chấp nhận câu trả lời khi kết luận khớp phán quyết. Hai điều cần nói rõ. Một là các phép đo này dùng một hạt giống và một tập con 1100 câu. Hai là các báo cáo của engine được dựng bằng tính toán chính xác từ đặc tả đã dịch, không dùng nhãn, nên chúng không rò rỉ đáp án; nhưng nếu bản dịch sai thì báo cáo cũng sai một cách tự tin. Cách mô hình đọc cảnh báo về bản dịch không giúp ích: tăng tỷ lệ đổi phán quyết và không tăng độ đúng.
 
 \subsection{Đặt cạnh lối tắt khuôn mẫu}
