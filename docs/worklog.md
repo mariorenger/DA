@@ -251,3 +251,4 @@
 - 2026-12-15 13:55 giờ VN (06:55 UTC): agent opus (docs/EVAL_3.md) đánh giá: mục tiêu đạt trên dữ liệu tổng hợp với phạm vi hẹp; khuyến nghị sửa lỗi sự kiện ở kết luận 5 và hạn chế (đã sửa trong 11_conclusion.tex), chạy đối chứng cùng chi phí (Round 79, đã đăng ký và đẩy hgcd-causal-m, cả hai RUNNING) và 14B ở dạng LLM đứng cuối (chưa), rồi viết lại slide. Bắt đầu soạn slide song song.
 - 2026-12-15 14:50 giờ VN (07:50 UTC): R79 hgcd-causal-m cả hai kernel còn RUNNING (khoảng 1 giờ), chờ.
 - 2026-12-15 15:55 giờ VN (08:55 UTC): R79 cả hai kernel COMPLETE; tải output bị Kaggle giới hạn tốc độ (429), thử lại ở lượt sau rồi chạy tools/analyze_r79.py.
+- 2026-12-15 16:50 giờ VN (09:50 UTC): tải output R79 vẫn bị giới hạn tốc độ (429) sau một giờ; thử lại lượt sau. Có thể do chung giới hạn của địa chỉ mạng; nếu kéo dài quá 3 giờ sẽ ghi lại và thử bằng tài khoản khác sau khi người dùng cho phép.
