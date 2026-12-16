@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "synth_data", "distill"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -100,6 +100,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("reader") else
                [sys.executable, "-m", "hgcd.scbase", "--model", model, "--outdir", out, *extra]
                if preset.startswith("scbase") else
+               [sys.executable, "-m", "hgcd.distill", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("distill") else
                [sys.executable, "-m", "hgcd.potcl", "--model", model, "--outdir", out, *extra]
                if preset.startswith("potcl") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
@@ -1236,6 +1238,14 @@ NOTEBOOKS = {
     "g": {"0,1": [("rs_granite", "ibm-granite/granite-3.1-8b-instruct", "scbase", ("--tag", "granite", "--backend", "vllm", "--rag", "4")),
                   ("rs_nemo", "casperhansen/mistral-nemo-instruct-2407-awq", "scbase", ("--tag", "nemo", "--backend", "vllm", "--rag", "4"))]},
 }""",
+    "R82_p1": """{
+    "g": {"0": [("d_trace", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_ans", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "ans", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
+    "R82_p2": """{
+    "g": {"0": [("d_trace_aux", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_trace_s1", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "1", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1293,7 +1303,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():
