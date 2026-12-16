@@ -126,3 +126,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 15/12 | m81extend | hgcd-causal-o (R80_b) | 0,8 | | Granite và Nemo |
 | 16/12 | mario123475 | hgcd-causal-p (R81_a) | 1,0 | | Round 81: RAG kèm tự nhất quán m=3, Qwen3-8B, Llama, Phi-4 |
 | 16/12 | m81extend | hgcd-causal-p (R81_b) | 0,8 | | Granite và Nemo |
+| 16/12 | mario123475 | hgcd-causal-q (R82_p1) | 2,5 | | Round 82 pilot: Qwen3-8B QLoRA, arm trace trên GPU0 và arm ans trên GPU1, 2000 mục tổng hợp |
+| 16/12 | m81extend | hgcd-causal-q (R82_p2) | 2,5 | | trace_aux trên GPU0 và trace hạt giống 1 trên GPU1 |
+| 16/12 | m81extend | hgcd-causal-p (R81_b) | 0,8 | 2,0 | RAG tự nhất quán Granite và Nemo; xong |

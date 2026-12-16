@@ -30,12 +30,19 @@ def _log(m):
     print(f"[{(time.time() - T0) / 60:6.1f} min] {m}", flush=True)
 
 
+_CACHE = {}
+
+
 def read_synth(name):
-    import base64, io
-    from . import synth_data
-    raw = base64.b64decode(getattr(synth_data, name.upper()))
-    with gzip.open(io.BytesIO(raw), "rt") as f:
-        return [json.loads(l) for l in f]
+    """The synthetic items are regenerated (seeded, about 10 seconds) so that the notebook carries no data file; results/synth holds the
+    copy the Round 82 numbers were produced from, and the md5 of the regenerated set is logged for comparison."""
+    if name not in _CACHE:
+        from . import synth
+        import hashlib
+        items = synth.generate(*{"train": (4000, 100), "val": (400, 200)}[name])
+        _CACHE[name] = items
+        _log(f"synthetic {name}: {len(items)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in items).encode()).hexdigest()[:12]}")
+    return _CACHE[name]
 
 
 def target_of(it, arm):
