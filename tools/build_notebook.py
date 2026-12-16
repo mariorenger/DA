@@ -1258,6 +1258,10 @@ NOTEBOOKS = {
     "g": {"0": [("d_ans_s1", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "ans", "--seed", "1", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
           "1": [("d_aux_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
 }""",
+    "R83_d": """{
+    "g": {"0": [("d_trace_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_aux_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
