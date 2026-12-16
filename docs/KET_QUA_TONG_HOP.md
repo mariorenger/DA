@@ -45,10 +45,10 @@ Hệ sản phẩm trừ program-of-thought: +12,7; +14,6; +11,1; +12,6; −0,5. 
 | 80 | H-O1/H-O2 hơn program-of-thought, tổng và theo loại định danh | Đạt cả hai ở bốn mô hình (+11,1 đến +14,6; +15,9 đến +19,4) |
 
 ## 5. Các hướng đã đóng (kết quả âm, ghi vào báo cáo mục 10)
-Định tuyến theo cờ từ chối (R67); bầu chọn nhiều bản dịch; cổng CausalReasoningBenchmark (AUC 0,513); pilot bảng thật CauSciBench: trần 29% với đặc tả vàng (15/12); lời giải mẫu tự sinh (R70); probe trên trạng thái ẩn (R71); verifier 14B; bằng chứng một phần cho câu bị từ chối (R78); Corr2Cause (bước dịch chỉ là biểu thức chính quy); Phi-4 không dịch đủ tốt (R75).
+Định tuyến theo cờ từ chối (R67); bầu chọn nhiều bản dịch; cổng CausalReasoningBenchmark (AUC 0,513); pilot bảng thật CauSciBench: trần 29% với đặc tả vàng (15/12); QRData-CI 39 câu: trần 26% (16/12); lời giải mẫu tự sinh (R70); probe trên trạng thái ẩn (R71); verifier 14B; bằng chứng một phần cho câu bị từ chối (R78); Corr2Cause (bước dịch chỉ là biểu thức chính quy); Phi-4 không dịch đủ tốt (R75).
 
 ## 6. Phạm vi được và không được tuyên bố
 Được: trên CLadder tổng hợp, ở Qwen3-8B, Llama-3.1-8B, Granite-3.1-8B và Mistral-Nemo 12B, hệ sản phẩm hơn baseline tốt nhất 13,4 đến 16,5 điểm, hơn tự nhất quán m=3 và program-of-thought cùng hoặc hơn chi phí, với lợi thế riêng ở các loại cần định danh. Không được: hiệu quả trên dữ liệu thật; độc lập họ mô hình (Phi-4 hỏng); LLM tự giữ phán quyết mà không cần khóa (chỉ Qwen3-8B); baseline suy nghĩ ngoài Qwen3; tính mới về thuật toán. Một hạt giống, giải mã tham lam.
 
 ## 7. Còn chờ hoặc chưa làm
-Qwen3-14B ở dạng LLM đứng cuối (cần dịch lại 1100 câu); QRData-CI 39 câu qua cổng trần CPU; slide luận văn cuối (chờ đánh giá).
+Qwen3-14B ở dạng LLM đứng cuối (cần dịch lại 1100 câu); Round 81 (RAG kèm tự nhất quán) đang chạy; slide luận văn cuối chờ phản hồi của người dùng.
