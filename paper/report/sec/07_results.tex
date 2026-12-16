@@ -159,12 +159,17 @@ Hệ sản phẩm, độ đúng & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} 
 Hệ sản phẩm, token & 967 & 745 & 522 & 569 & 779 \\
 Hiệu & $+16{,}0$ & $+13{,}7$ & $+15{,}6$ & $+18{,}1$ & $-2{,}5$ \\
  & $[+11{,}7;+19{,}2]$ & $[+9{,}3;+17{,}2]$ & $[+11{,}6;+19{,}3]$ & $[+11{,}7;+23{,}5]$ & $[-5{,}7;+0{,}2]$ \\
+\midrule
+RAG tự nhất quán, độ đúng & 75,1 & 59,5 & 60,3 & 66,9 & 69,5 \\
+RAG tự nhất quán, token & 1753 & 780 & 595 & 613 & 1056 \\
+Hiệu so với RAG tự nhất quán & $+15{,}2$ & $+20{,}9$ & $+19{,}2$ & $+15{,}2$ & $+3{,}0$ \\
+ & $[+11{,}2;+18{,}4]$ & $[+17{,}2;+25{,}4]$ & $[+16{,}0;+22{,}7]$ & $[+10{,}1;+21{,}1]$ & $[+0{,}3;+5{,}2]$ \\
 \bottomrule
 \end{tabular}
 \label{tab:sc}
 \end{table}
 
-Hệ sản phẩm hơn baseline tự nhất quán từ 13,7 đến 18,1 điểm ở bốn mô hình với 44 đến 63\% số token, và không hơn ở Phi-4, nơi bước dịch yếu. Tự nhất quán hầu như không giúp các mô hình này so với suy luận ngắn đơn lẻ, chỉ từ $-2{,}3$ đến $+2{,}4$ điểm, nên so sánh ở chi phí lớn hơn không làm yếu kết quả.
+Hệ sản phẩm hơn baseline tự nhất quán từ 13,7 đến 18,1 điểm ở bốn mô hình với 44 đến 63\% số token, và hơn RAG kèm tự nhất quán, tức là bốn lời giải mẫu đã truy hồi cộng ba mẫu, từ 15,2 đến 20,9 điểm ở cùng bốn mô hình, và không hơn ở Phi-4, nơi bước dịch yếu. Tự nhất quán hầu như không giúp các mô hình này so với suy luận ngắn đơn lẻ, chỉ từ $-2{,}3$ đến $+2{,}4$ điểm, nên so sánh ở chi phí lớn hơn không làm yếu kết quả.
 
 Câu hỏi còn lại là lợi ích đến từ định danh nhân quả hay chỉ từ việc giao phép tính cho máy. Để tách hai phần, mô hình được cho viết một chương trình Python tính đại lượng được hỏi từ các con số trong câu hỏi, và chương trình được chạy thật, không có engine định danh và không được chỉ cách chọn biến điều chỉnh. Có hai cách lập lời nhắc, chỉ dặn dò hoặc kèm bốn lời giải mẫu đã truy hồi cho hệ sản phẩm; Bảng~\ref{tab:pot} dùng cách tốt hơn của mỗi mô hình, và câu mà chương trình không cho đáp án giữ suy luận ngắn.
 
