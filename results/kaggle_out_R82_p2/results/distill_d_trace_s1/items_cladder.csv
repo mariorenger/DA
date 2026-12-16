@@ -1,0 +1,2844 @@
+id,label,pred,raw,graph_id,query_type,story_id,question_property,ok
+160,yes,yes,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.74
+0.74 - 0.38 = 0.36
+0.36 > 0
+Answer: yes",fork,ate,candle,easy,True
+173,no,no,"Let X = candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.56
+P(V2=1 | X=0) = 0.55
+P(V2=1 | X=1) = 0.89
+0.56*0.89 + 0.44*0.55 = 0.71
+0.71 > 0.5
+Answer: no",fork,marginal,candle,easy,True
+184,yes,yes,"Let X = man in room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so Method 1 is valid.
+Method 2 adjusts for V1: no back-door path is blocked by V1, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",fork,backadj,candle,easy,True
+194,yes,yes,"Let X = blowing out candle; V1 = man; V2 = room; Y = dark room.
+V1->V2,X->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.31
+P(Y=1, X=0) = 0.21
+P(Y=1, X=1) = 0.19
+0.19/0.31 - 0.21/0.69 = 0.16
+0.16 > 0
+Answer: yes",fork,correlation,candle,easy,True
+203,yes,yes,"Let X = blowing out candle; V1 = man; V2 = room; Y = dark room.
+V1->V2,X->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.5
+P(Y=1, X=0) = 0.24
+P(Y=1, X=1) = 0.4
+0.4/0.5 - 0.24/0.5 = 0.32
+0.32 > 0
+Answer: yes",fork,correlation,candle,easy,True
+204,yes,yes,"Let X = man in room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so Method 1 is valid.
+Method 2 adjusts for V1: no back-door path is blocked by V1, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",fork,backadj,candle,easy,True
+213,yes,yes,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.73
+0.73 - 0.38 = 0.35
+0.35 > 0
+Answer: yes",fork,ate,candle,easy,True
+230,yes,yes,"Let X = candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.53
+P(V2=1 | X=0) = 0.43
+P(V2=1 | X=1) = 0.74
+0.53*0.74 + 0.47*0.43 = 0.6
+0.6 > 0.5
+Answer: yes",fork,marginal,candle,easy,True
+232,no,no,"Let X = man in room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,candle,easy,True
+241,yes,yes,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.41
+P(Y=1 | X=1) = 0.74
+0.74 - 0.41 = 0.33
+0.33 > 0
+Answer: yes",fork,ate,candle,easy,True
+249,no,no,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.56
+P(Y=1 | X=1) = 0.9
+0.9 - 0.56 = 0.34
+0.34 > 0
+Answer: no",fork,ate,candle,easy,True
+254,no,no,"Let X = man in room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,candle,easy,True
+269,no,no,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.33
+P(Y=1 | X=1) = 0.68
+0.68 - 0.33 = 0.35
+0.35 > 0
+Answer: no",fork,ate,candle,easy,True
+396,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,easy,True
+406,no,yes,"Let X = captain executes prisoner; V1 = private; V2 = corporal; Y = prisoner dies.
+V2->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.4
+P(Y=1 | X=1) = 0.83
+0.83 - 0.4 = 0.43
+0.43 > 0
+Answer: yes",diamond,ett,firing_squad,easy,False
+407,no,yes,"Let X = captain; V1 = corporal; V2 = private; Y = prisoner.
+X->V1,V2,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.83
+P(Y=1 | X=1) = 0.4
+0.4 - 0.83 = -0.43
+-0.43 < 0
+Answer: yes",diamond,nie,firing_squad,easy,False
+408,yes,yes,"Let X = execute; V1 = captain; V2 = private; V3 = corporal; Y = death.
+V1->V2,V1->V3,V3->Y,V2->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.68
+P(Y=1, X=0) = 0.13
+P(Y=1, X=1) = 0.56
+0.56/0.68 - 0.13/0.32 = 0.46
+0.46 > 0
+Answer: yes",diamond,correlation,firing_squad,easy,True
+416,no,yes,"Let X = captain executes prisoner; V1 = private; V2 = corporal; Y = prisoner dies.
+V2->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.34
+P(Y=1 | X=1) = 0.8
+0.8 - 0.34 = 0.46
+0.46 > 0
+Answer: yes",diamond,ett,firing_squad,easy,False
+427,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.65
+P(Y=1 | X=0) = 0.21
+0.65 - 0.21 = 0.44
+0.44 > 0
+Answer: yes",diamond,marginal,firing_squad,easy,True
+441,yes,no,"Let X = captain; V1 = corporal; V2 = private; Y = prisoner.
+X->V1,V2,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+Pr(Y=1|X=1) - Pr(Y=1|X=0)
+Pr(Y=1 | X=0) = 0.74
+Pr(Y=1 | X=1) = 0.4
+0.4 - 0.74 = -0.34
+-0.34 < 0
+Answer: no",diamond,nie,firing_squad,easy,False
+451,yes,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.56
+P(Y=1 | X=0) = 0.33
+0.56 - 0.33 = 0.23
+0.23 > 0
+Answer: no",diamond,marginal,firing_squad,easy,False
+465,no,no,"Let X = execute; V1 = captain; V2 = private; V3 = corporal; Y = death.
+V1->V2,V1->V3,V3->Y,V2->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.41
+P(Y=1, X=0) = 0.17
+P(Y=1, X=1) = 0.2
+0.2/0.41 - 0.17/0.59 = 0.16
+0.16 > 0
+Answer: no",diamond,correlation,firing_squad,easy,True
+492,no,yes,"Let X = captain executes prisoner; V1 = private; V2 = corporal; Y = prisoner dies.
+V2->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.39
+P(Y=1 | X=1) = 0.47
+0.47 - 0.39 = 0.08
+0.08 > 0
+Answer: yes",diamond,ett,firing_squad,easy,False
+495,yes,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.47
+P(Y=1 | X=0) = 0.39
+0.47 - 0.39 = 0.08
+0.08 > 0
+Answer: no",diamond,marginal,firing_squad,easy,False
+498,yes,no,"Let X = captain; V1 = corporal; V2 = private; Y = prisoner.
+X->V1,X->V2,V1->Y,V2->Y
+Back-door paths from X to Y: none
+A valid adjustment set: none needed
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+Every open back-door path is blocked given nothing: all back-door paths are blocked by the absence of a back-door path.
+The probability of Y=1 given X=1 is 0.24.
+The probability of Y=1 given X=0 is 0.71.
+0.24 < 0.71
+The captain is associated with prisoner.
+The captain is not needed to adjust for, so the back-door paths are blocked without adjustment.
+Answer: no",diamond,nie,firing_squad,easy,False
+514,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+V1->Y,V2->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,easy,True
+548,no,no,"Let X = rainy season; V1 = season; V2 = weather; V3 = sprinkler; Y = wet ground.
+V1->V3,V1->V2,V2->Y,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.48
+P(Y=1, X=0) = 0.26
+P(Y=1, X=1) = 0.23
+0.23/0.48 - 0.26/0.52 = 0.13
+0.13 > 0
+Answer: no",diamond,correlation,floor_wet,easy,True
+567,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.47 - 0.42 = 0.05
+0.05 > 0
+Answer: yes",diamond,nie,floor_wet,easy,True
+577,yes,yes,"Let X = rainy season; V1 = season; V2 = weather; V3 = sprinkler; Y = wet ground.
+V1->V3,V1->V2,V2->Y,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.19
+P(Y=1, X=0) = 0.35
+P(Y=1, X=1) = 0.1
+0.1/0.19 - 0.35/0.81 = 0.16
+0.16 > 0
+Answer: yes",diamond,correlation,floor_wet,easy,True
+590,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",diamond,backadj,floor_wet,easy,True
+593,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.63 - 0.53 = 0.1
+0.1 > 0
+Answer: yes",diamond,nie,floor_wet,easy,True
+607,yes,yes,"Let X = rainy season; V1 = season; V2 = weather; V3 = sprinkler; Y = wet ground.
+V1->V3,V1->V2,V2->Y,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.19
+P(Y=1, X=0) = 0.32
+P(Y=1, X=1) = 0.08
+0.08/0.19 - 0.32/0.81 = 0.16
+0.16 > 0
+Answer: yes",diamond,correlation,floor_wet,easy,True
+618,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",diamond,backadj,floor_wet,easy,True
+620,yes,yes,"Let X = rainy season; V1 = sprinkler; V2 = weather; Y = wet ground.
+X->V1,V2->V1,V2->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.31
+P(Y=1 | X=0) = 0.48
+P(Y=1 | X=1) = 0.61
+0.31*0.61 + 0.69*0.48 = 0.52
+0.52 > 0.5
+Answer: yes",diamond,marginal,floor_wet,easy,True
+622,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V2: no back-door path is blocked by V2, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,floor_wet,easy,True
+628,yes,yes,"Let X = rainy season; V1 = sprinkler; V2 = weather; Y = wet ground.
+X->V1,V2->V1,V2->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.28
+P(Y=1 | X=0) = 0.39
+P(Y=1 | X=1) = 0.46
+0.28*0.46 + 0.72*0.39 = 0.39
+0.39 < 0.61
+Answer: yes",diamond,marginal,floor_wet,easy,True
+632,no,no,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.48 - 0.33 = 0.15
+0.15 > 0
+Answer: no",diamond,nie,floor_wet,easy,True
+650,yes,yes,"Let X = rainy season; V1 = season; V2 = weather; V3 = sprinkler; Y = wet ground.
+V1->V3,V1->V2,V2->Y,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.16
+P(Y=1, X=0) = 0.39
+P(Y=1, X=1) = 0.09
+0.09/0.16 - 0.39/0.84 = 0.26
+0.26 > 0
+Answer: yes",diamond,correlation,floor_wet,easy,True
+660,no,no,"Let X = rainy season; V1 = season; V2 = weather; V3 = sprinkler; Y = wet ground.
+V1->V3,V1->V2,V2->Y,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.43
+P(Y=1, X=0) = 0.18
+P(Y=1, X=1) = 0.16
+0.16/0.43 - 0.18/0.57 = 0.11
+0.11 > 0
+Answer: no",diamond,correlation,floor_wet,easy,True
+662,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.6 - 0.55 = 0.05
+0.05 > 0
+Answer: yes",diamond,nie,floor_wet,easy,True
+668,no,no,"Let X = rainy season; V1 = season; V2 = sprinkler; V3 = weather; Y = wet ground.
+V1->V2,V1->V3,V3->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.46 - 0.31 = 0.15
+0.15 > 0
+Answer: no",diamond,ate,floor_wet,easy,True
+791,no,no,"Let X = waking up late; V1 = traffic; V2 = Alice arrives to school on time; V3 = Alice wakes up.
+V3->V2,V1->V2
+P(V2 | X)
+P(X = 1, V2 = 1)/P(X = 1) - P(X = 0, V2 = 1)/P(X = 0)
+P(X=1) = 0.89
+P(V2=1, X=0) = 0.08
+P(V2=1, X=1) = 0.37
+0.37/0.89 - 0.08/0.11 = -0.33
+-0.33 < 0
+Answer: no",fork,correlation,getting_late,easy,True
+795,no,no,"Let X = waking up late; V1 = traffic; V2 = Alice; Y = arriving on time.
+V2->X,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.4
+P(Y=1, X=0) = 0.53
+P(Y=1, X=1) = 0.14
+0.14/0.4 - 0.53/0.6 = -0.6
+-0.6 < 0
+Answer: no",fork,correlation,getting_late,easy,True
+800,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,getting_late,easy,True
+821,yes,yes,"Let X = wake up late; V1 = traffic; V2 = arrive on time.
+X->V2,V1->V2
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.38
+0.38*0.52 + 0.62*0.81 = 0.66
+0.66 > 0.5
+Answer: yes",fork,marginal,getting_late,easy,True
+822,no,no,"Let X = waking up late; V1 = traffic; V2 = Alice; Y = arriving on time.
+V2->X,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.38
+P(Y=1, X=0) = 0.5
+P(Y=1, X=1) = 0.19
+0.19/0.38 - 0.5/0.62 = -0.36
+-0.36 < 0
+Answer: no",fork,correlation,getting_late,easy,True
+848,yes,yes,"Let X = Alice wakes up late; V1 = traffic; V2 = Alice arrives to school.
+X->V2,V1->V2
+E[V2 | do(X = 1)] - E[V2 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0)
+P(V2=1 | X=0) = 0.6
+P(V2=1 | X=1) = 0.33
+0.33 - 0.6 = -0.27
+-0.27 < 0
+Answer: yes",fork,ate,getting_late,easy,True
+887,yes,yes,"Let X = Alice wakes up on time; V1 = traffic; Y = Alice arrives to school on time.
+X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.5
+0.5 - 0.05 = 0.45
+0.45 > 0
+Answer: yes",fork,ett,getting_late,easy,True
+1013,yes,yes,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = penguin death.
+X->V1,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.45 - 0.53 = -0.08
+-0.08 < 0
+Answer: yes",mediation,marginal,penguin,easy,True
+1029,no,yes,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = decision.
+Y->V1,Y->V2,V1->V2
+E[Y = elevator]
+E[V2 | X = elevator] - E[V2 | X = stairs]
+49% - 42% = 7%
+7% > 0
+Answer: yes",mediation,ate,penguin,easy,False
+1037,no,,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2,Y->V2
+E[Y(1)] - E[Y(0)]
+Open back-door paths: none. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+\sum_V P(V | X = 1) \sum_{Y} P(Y | V, X = 1) - \sum_V P(V | X = 0) \sum_{Y} P(Y | V, X = 0)
+All variables are determined by X, so the sum over V is just the two possible values of V.
+P(V1 = 1, V2 = 1 | X = 1)*P(Y=1|V1=1,V2=1) + P(V1 = 0, V2 = 1 | X = 1)*P(Y=1|V1=0,V2=1) + P(V1 = 1, V2 = 0 | X = 1)*P(Y=1|V1=1,V2=0) + P(V1 = 0, V2 = 0 | X = 1)*P(Y=1|V1=0,V2=0)
+P(V1 = 1, V2 = 1 | X = 1) = 0.65
+P(V1 = 0, V2 = 1 | X = 1) = 0.35
+P(V1 = 1, V2 = 0 | X = 1) = 0
+P(V1 = 0, V2 = 0 | X = 1) = 0
+P(Y=1 | V1=1,V2=1) = 1
+P(Y=1 | V1=0,V2=1) = 1
+",mediation,ett,penguin,easy,False
+1051,yes,yes,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path is blocked by V1, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",mediation,backadj,penguin,easy,True
+1052,no,no,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = decision.
+Y->V1,Y->V2,V1->V2
+E[Y = elevator]
+E[V2 | X = elevator] - E[V2 | X = stairs]
+0.5 - 0.43 = 0.07
+0.07 > 0
+Answer: no",mediation,ate,penguin,easy,True
+1057,yes,no,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = penguin death.
+X->V1,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.5 - 0.43 = 0.07
+0.07 > 0
+Answer: no",mediation,marginal,penguin,easy,False
+1069,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1075,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1081,yes,no,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1 | do(X = 1)] - E[Y = 1 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0)
+P(V2=1 | X=1) = 0.2
+P(V2=1 | X=0) = 0.27
+0.2 - 0.27 = -0.07
+-0.07 < 0
+Answer: no",mediation,nde,penguin,easy,False
+1100,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1105,no,yes,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+P(V1=1|X=1)*P(V2=1|X=1,V1=1) + P(V1=0|X=1)*P(V2=1|X=1,V1=0)
+P(V1=1|X=1) = 0.54
+P(V2=1|X=1,V1=1) = 0.86
+P(V1=0|X=1) = 0.46
+P(V2=1|X=1,V1=0) = 0.14
+0.54*0.86 + 0.46*0.14 = 0.53
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+P(V1=1|Y=1)*P(V2=1|Y=1,V1=1) + P(V1=0|Y=1)*P(V2=1|Y=1,V1=0)
+P(V1=1|Y=1) = 0.9
+P(V2=1|Y=1,V1=1) = 0.82
+P(V1=0|Y=1) = 0.1
+P(V2=1|Y=1,V1=0) = 0.18
+0.9*0.82 + 0.1*0.18 = 0.76
+0.76 - 0.53 = 0.23
+0.23 > 0
+Answer: yes",mediation,nie,penguin,easy,False
+1110,yes,no,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+0.67 - 0.26 = 0.41
+0.79 - 0.35 = 0.44
+0.41 - 0.44 = -0.03
+-0.03 < 0
+Answer: no",mediation,nde,penguin,easy,False
+1128,no,no,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = decision.
+Y->V1,Y->V2,V1->V2
+E[Y = 1] - E[Y = 0]
+P(V2 = 1 | Y = 1)*1 + P(V2 = 0 | Y = 1)*0 - P(V2 = 1 | Y = 0)*1 - P(V2 = 0 | Y = 0)*0
+P(V2=1 | Y=1) = 0.45, P(V2=1 | Y=0) = 0.27
+0.45 - 0.27 = 0.18
+0.18 > 0
+Answer: no",mediation,ate,penguin,easy,True
+1147,no,yes,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+P(V1=1|X=1)*P(V2=1|X=1,V1=1) + P(V1=0|X=1)*P(V2=1|X=1,V1=0)
+P(V1=1|X=1) = 0.86
+P(V2=1|X=1,V1=1) = 0.89
+P(V1=0|X=1) = 0.14
+P(V2=1|X=1,V1=0) = 0.11
+0.86*0.89 + 0.14*0.11 = 0.77
+P(V1=1|X=0)*P(V2=1|X=0,V1=1) + P(V1=0|X=0)*P(V2=1|X=0,V1=0)
+P(V1=1|X=0) = 0.39
+P(V2=1|X=0,V1=1) = 0.34
+P(V1=0|X=0) = 0.61
+P(V2=1|X=0,V1=0) = 0.34
+0.39*0.34 + 0.61*0.34 = 0.34
+0.77 - 0.34 = 0.43
+0.43 > 0
+Answer: yes",mediation,nie,penguin,easy,False
+1170,no,yes,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+0.54 - 0.65 = -0.11
+-0.11 < 0
+Answer: yes",mediation,nde,penguin,easy,False
+1171,no,yes,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = penguin death.
+X->V1,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.36
+P(Y=1 | X=1) = 0.41
+0.41 - 0.36 = 0.05
+0.05 > 0
+Answer: yes",mediation,marginal,penguin,easy,False
+1333,yes,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.61 - 0.38 = 0.23
+0.23 > 0
+Answer: no",mediation,ett,blood_pressure,easy,False
+1338,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.49 - 0.26 = 0.23
+0.23 > 0
+Answer: yes",mediation,ate,blood_pressure,easy,True
+1340,no,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.96
+P(Y=1 | X=0) = 0.26
+P(Y=1 | X=1) = 0.49
+0.96*0.49 + 0.04*0.26 = 0.48
+0.48 > 0.5
+Answer: no",mediation,marginal,blood_pressure,easy,True
+1342,yes,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.96
+P(Y=1, X=0) = 0.01
+P(Y=1, X=1) = 0.47
+0.47/0.96 - 0.01/0.04 = -0.33
+-0.33 < 0
+Answer: no",mediation,correlation,blood_pressure,easy,False
+1345,no,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.63*0.66 + 0.37*0.36 = 0.53
+P(Y=1 | X=1) = 0.78*0.92 + 0.22*0.7 = 0.85
+0.85 - 0.53 = 0.32
+0.32 > 0
+Answer: no",mediation,nde,blood_pressure,easy,True
+1366,yes,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.48
+0.48 - 0.6 = -0.12
+-0.12 < 0
+Answer: no",mediation,nde,blood_pressure,easy,False
+1371,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.62
+P(Y=1 | X=1) = 0.92
+0.92 - 0.62 = 0.3
+0.3 > 0
+Answer: yes",mediation,nde,blood_pressure,easy,True
+1381,no,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.69 - 0.24 = 0.45
+0.45 > 0
+Answer: no",mediation,ate,blood_pressure,easy,True
+1391,yes,yes,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.63
+P(Y=1 | X=1) = 0.72
+0.72 - 0.63 = 0.09
+0.09 > 0
+Answer: yes",mediation,nie,blood_pressure,easy,True
+1404,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.47
+P(Y=1, X=0) = 0.16
+P(Y=1, X=1) = 0.3
+0.3/0.47 - 0.16/0.53 = 0.23
+0.23 > 0
+Answer: yes",mediation,correlation,blood_pressure,easy,True
+1405,yes,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.25 - 0.38 = -0.13
+-0.13 < 0
+Answer: no",mediation,ett,blood_pressure,easy,False
+1420,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.59
+P(Y=1, X=0) = 0.1
+P(Y=1, X=1) = 0.22
+0.22/0.59 - 0.1/0.41 = 0.13
+0.13 > 0
+Answer: yes",mediation,correlation,blood_pressure,easy,True
+1428,yes,no,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.83
+P(Y=1 | X=1) = 0.73
+0.73 - 0.83 = -0.1
+-0.1 < 0
+Answer: no",mediation,nie,blood_pressure,easy,False
+1430,no,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.92
+P(Y=1, X=0) = 0.04
+P(Y=1, X=1) = 0.67
+0.67/0.92 - 0.04/0.08 = -0.23
+-0.23 < 0
+Answer: yes",mediation,correlation,blood_pressure,easy,False
+1433,no,no,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.7*0.07 + 0.3*0.38 = 0.16
+P(Y=1 | X=1) = 0.23*0.5 + 0.77*0.81 = 0.69
+0.69 - 0.16 = 0.53
+0.53 > 0
+Answer: no",mediation,nie,blood_pressure,easy,True
+1455,no,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.26
+0.26 - 0.58 = -0.32
+-0.32 < 0
+Answer: yes",mediation,nde,blood_pressure,easy,False
+1471,no,yes,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.46*0.79 + 0.54*0.15 = 0.45
+P(Y=1 | X=1) = 0.11*0.62 + 0.89*0.10 = 0.17
+0.17 - 0.45 = -0.28
+-0.28 < 0
+Answer: yes",mediation,nie,blood_pressure,easy,False
+1498,yes,yes,"Let X = appearance; V1 = fame; V2 = talent.
+X->V1,V2->V1
+Back-door paths from X to V2: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",collision,backadj,celebrity,easy,True
+1504,yes,no,"Let X = attractive appearance; V1 = fame; Y = talent.
+X->V1,Y->V1
+P(Y | do(X = 1)) - P(Y | do(X = 0))
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1 | X=1) - P(Y=1 | X=0)
+P(Y=1 | X=0, V1=1) = 0.27
+P(Y=1 | X=1, V1=1) = 0.11
+P(V1=1 | X=0) = 0.57
+P(V1=1 | X=1) = 0.43
+0.11*0.43 + 0.27*0.57 - 0.04*0.57 - 0.04*0.43 = 0.13
+0.13 > 0
+Answer: no",collision,exp_away,celebrity,easy,False
+1520,yes,no,"Let X = attractive; V1 = fame; V2 = talent.
+X->V1,V2->V1
+P(talent)
+P(talent | X=1)*P(X=1) + P(talent | X=0)*P(X=0)
+P(X=1) = 0.49
+P(talent | X=0) = 0.12
+P(talent | X=1) = 0.12
+0.49*0.12 + 0.51*0.12 = 0.12
+0.12 = 0.12
+0.12 = 0.12
+Answer: no",collision,marginal,celebrity,easy,False
+1545,yes,no,"Let X = fame; V1 = appearance; V2 = talent.
+V1->X,V2->X
+X: V1,V2
+Back-door paths from V1 to V2: none
+Adjust for X: V1<-X<-V2: open given fame; V1->X,V2->X: open given fame; V1<-X<-V2: open given fame; V1->X,V2->X: open given fame
+A back-door path stays open given X, so adjusting for X is not valid.
+Answer: no",collision,collider_bias,celebrity,easy,False
+1559,no,no,"Let X = attractive; V1 = fame; V2 = talent.
+X->V1,V2->V1
+P(talent)
+P(talent | X=1)*P(X=1) + P(talent | X=0)*P(X=0)
+P(X=1) = 0.58
+P(talent | X=0) = 0.13
+P(talent | X=1) = 0.13
+0.58*0.13 + 0.42*0.13 = 0.13
+0.13 = 0.13
+Answer: no",collision,marginal,celebrity,easy,True
+1562,no,no,"Let X = attractive; V1 = fame; V2 = talent.
+X->V1,V2->V1
+P(talent)
+P(talent | X=1)*P(X=1) + P(talent | X=0)*P(X=0)
+P(X=1) = 0.56
+P(talent | X=0) = 0.09
+P(talent | X=1) = 0.09
+0.56*0.09 + 0.44*0.09 = 0.09
+0.09 > 0.5
+Answer: no",collision,marginal,celebrity,easy,True
+1571,no,,"Let X = fame; V1 = appearance; V2 = talent.
+V1->X,V2->X
+X:1
+Back-door paths from V1 to V2: V1<-V2->X<-V1
+Adjust for X: V1<-V2->X<-V1: blocked given fame; all back-door paths are blocked by X.
+Every open back-door path is blocked by X.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+There is no back-door path, so no adjustment is needed.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not needed to adjust for.
+V2 is not needed to adjust for.
+V1 is not a descendant of V2, so it is allowed.
+V1 is not nee",collision,collider_bias,celebrity,easy,False
+1576,no,no,"Let X = appearance; V1 = fame; V2 = talent.
+X->V1,V2->V1
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,celebrity,easy,True
+1586,no,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,cholesterol,easy,True
+1587,yes,yes,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = low cholesterol.
+V1->X,V1->Y,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2->V1->Y. Adjust for V2, which blocks them and is not a descendant of X. V1 is unobserved.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.69 - 0.26 = 0.43
+P(Y=1 | X=0, V2=0) = 0.59
+P(Y=1 | X=1, V2=0) = 0.67
+P(Y=1 | X=0, V2=1) = 0.26
+P(Y=1 | X=1, V2=1) = 0.69
+0.57*(0.67 - 0.59) + 0.43*(0.69 - 0.26) = 0.2
+0.2 > 0
+Answer: yes",IV,ate,cholesterol,easy,True
+1596,yes,no,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | do(Y = 1)] - E[X | do(Y = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1) = 0.34
+P(X=1 | Y=0) = 0.4
+P(X=1 | Y=1) = 0.66
+0.66 - 0.4 = 0.26
+0.26 > 0
+Answer: no",IV,marginal,cholesterol,easy,False
+1607,no,yes,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | do(Y = 1)] - E[X | do(Y = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1) = 0.62
+P(X=1 | Y=0) = 0.38
+P(X=1 | Y=1) = 0.51
+0.51 - 0.38 = 0.13
+0.13 > 0
+Answer: yes",IV,marginal,cholesterol,easy,False
+1608,no,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+P(Y = low | X = all)
+P(X = all, Y = low)/P(X = all) - P(X = none, Y = low)/P(X = none)
+P(X = all) = 0.62
+P(Y = low, X = none) = 0.15
+P(Y = low, X = all) = 0.32
+0.32/0.62 - 0.15/0.38 = 0.16
+0.16 > 0
+Answer: no",IV,correlation,cholesterol,easy,True
+1610,yes,no,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | do(Y = 1)] - E[X | do(Y = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1) = 0.55
+P(X=1 | Y=0) = 0.45
+P(X=1 | Y=1) = 0.54
+0.54 - 0.45 = 0.09
+0.09 > 0
+Answer: no",IV,marginal,cholesterol,easy,False
+1612,yes,yes,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given V1; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,cholesterol,easy,True
+1623,yes,yes,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given V1; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,cholesterol,easy,True
+1635,no,yes,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | Y=1] - E[X | Y=0]
+P(Y=1) = 0.18
+P(X=1 | Y=0) = 0.1
+P(X=1 | Y=1) = 0.9
+0.9 - 0.1 = 0.8
+0.8 > 0
+Answer: yes",IV,marginal,cholesterol,easy,False
+1638,no,no,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | do(Y = 1)] - E[X | do(Y = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1) = 0.52
+P(X=1 | Y=0) = 0.57
+P(X=1 | Y=1) = 0.67
+0.67 - 0.57 = 0.1
+0.1 > 0
+Answer: no",IV,marginal,cholesterol,easy,True
+1639,no,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+P(Y = low | X = all)
+P(X = all, Y = low)/P(X = all) - P(X = none, Y = low)/P(X = none)
+P(X = all) = 0.52
+P(Y = low, X = none) = 0.28
+P(Y = low, X = all) = 0.34
+0.34/0.52 - 0.28/0.48 = 0.16
+0.16 > 0
+Answer: no",IV,correlation,cholesterol,easy,True
+1651,no,yes,"Let X = low cholesterol; V1 = unobserved confounders; V2 = treatment assignment; Y = drug taken.
+V1->Y,V1->X,V2->Y,Y->X
+E[Y]
+E[X | do(Y = 1)] - E[X | do(Y = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1) = 0.48
+P(X=1 | Y=0) = 0.89
+P(X=1 | Y=1) = 0.64
+0.64 - 0.89 = -0.25
+-0.25 < 0
+Answer: yes",IV,marginal,cholesterol,easy,False
+1653,yes,yes,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given V1; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,cholesterol,easy,True
+1814,no,no,"Let X = college degree or higher; V1 = unobserved confounders; V2 = proximity to a college; Y = high salary.
+V1->X,V2->X,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.55
+P(Y=1, X=0) = 0.17
+P(Y=1, X=1) = 0.36
+0.36/0.55 - 0.17/0.45 = 0.26
+0.26 > 0
+Answer: no",IV,correlation,college_wage,easy,True
+1846,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1852,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved confounders; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+1855,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved confounders; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+1866,yes,yes,"Let X = college degree or higher; V1 = unobserved confounders; V2 = proximity to a college; Y = high salary.
+V1->X,V2->X,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.36
+P(Y=1, X=0) = 0.12
+P(Y=1, X=1) = 0.23
+0.23/0.36 - 0.12/0.64 = 0.35
+0.35 > 0
+Answer: yes",IV,correlation,college_wage,easy,True
+1886,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1895,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1897,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved confounders; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+2628,no,no,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+V1: X; V1: Y
+Open back-door paths: X<-Y. Adjust for V1, which blocks them.
+Every back-door path is blocked by V1.
+There is no back-door path, so no adjustment is needed.
+V1 is a descendant of X, so we cannot adjust for it.
+There is no back-door path, so the causal effect of X on Y is not confounded.
+Answer: no",collision,collider_bias,hospitalization,easy,True
+2636,no,yes,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=1)*P(V1=1 | X=0) + P(Y=1 | X=1, V1=1)*P(V1=1 | X=1)
+P(V1=1 | X=0) = 0.42
+P(V1=1 | X=1) = 0.58
+0.38*0.42 + 0.23*0.58 - 0.09*0.58 - 0.11*0.42
+0.1596 + 0.1334 - 0.0522 - 0.0462 = 0.194
+0.194 > 0
+Answer: yes",collision,exp_away,hospitalization,easy,False
+2668,yes,yes,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so Method 1 is valid.
+Method 2 adjusts for V1: no back-door path, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",collision,backadj,hospitalization,easy,True
+2690,yes,no,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=1)*P(V1=1 | X=0) + P(Y=1 | X=1, V1=1)*P(V1=1 | X=1)
+P(V1=1 | X=0) = 0.52
+P(V1=1 | X=1) = 0.52
+0.26*0.48 + 0.15*0.52 = 0.19
+0.02*0.52 + 0.01*0.48 = 0.01
+0.19 - 0.01 = 0.18
+0.18 > 0
+Answer: no",collision,exp_away,hospitalization,easy,False
+2725,yes,no,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+P(Y | do(X = 1)) - P(Y | do(X = 0))
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=1)*P(V1=1 | X=0) + P(Y=1 | X=1, V1=1)*P(V1=1 | X=1)
+P(V1=1 | X=0) = 0.4
+P(V1=1 | X=1) = 0.4
+0.24*0.6 + 0.18*0.4 - 0.08*0.4 - 0.05*0.6
+0.12 + 0.072 - 0.032 - 0.03
+0.128
+0.128 > 0
+Answer: no",collision,exp_away,hospitalization,easy,False
+2740,yes,,"Let X = kindness; V1 = personality; V2 = relationship status; Y = appearance.
+V1->V2,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V2=1)*P(V2=1 | X=0) + P(Y=1 | X=0, V2=0)*P(V2=0 | X=0)
+P(Y=1 | X=0, V2=1) = 0.03
+P(V2=1 | X=0) = 0.44
+P(Y=1 | X=0, V2=0) = 0.08
+P(V2=0 | X=0) = 0.56
+0.03*0.44 + 0.08*0.56 = 0.06
+P(Y=1 | X=1, V2=1)*P(V2=1 | X=1) + P(Y=1 | X=1, V2=0)*P(V2=0 | X=1)
+P(Y=1 | X=1, V2=1) = 0.08
+P(V2=1 | X=1) = 0.56
+P(Y=1 | X=1, V2=0) = 0.06
+P(V2=0 | X=1) = 0.44
+0.08*0.56 + 0.06*0.44 = 0.07
+0.07 - 0.06 = 0.",collision,exp_away,man_in_relationship,easy,False
+2755,no,no,"Let X = relationship status; V1 = personality; V2 = kindness; V3 = appearance.
+V1->X,V3->X
+E[V3 | do(V2 = 1, X = 1)] - E[V3 | do(V2 = 0, X = 1)]
+There is no back-door path, so no adjustment is needed. V2 is not needed for the back-door paths.
+P(V3 = 1 | X = 1, V2 = 1) - P(V3 = 1 | X = 1, V2 = 0)
+P(V3=1 | X=1, V2=0) = 0.34
+P(V3=1 | X=1, V2=1) = 0.31
+0.31 - 0.34 = -0.03
+-0.03 < 0
+Answer: no",collision,exp_away,man_in_relationship,easy,True
+2762,yes,yes,"Let X = attractive appearance; V1 = relationship status; V2 = kindness; V3 = personality.
+V3->V1,V2->V1
+E[X]
+E[X | V3 = 1]*P(V3 = 1) + E[X | V3 = 0]*P(V3 = 0)
+P(V3 = 1) = 0.44
+P(X=1 | V3=0) = 0.09
+P(X=1 | V3=1) = 0.09
+0.44*0.09 + 0.56*0.09 = 0.09
+0.09 = 0.09
+0.09 < 0.5
+Answer: yes",collision,marginal,man_in_relationship,easy,True
+2778,yes,,"Let X = relationship status; V1 = personality; V2 = appearance; Y = kindness.
+V1->X,V2->X,X:Y->V2
+Back-door paths from Y to V2: Y<-X<-V2
+Adjust for X, which blocks all back-door paths.
+Each back-door path is blocked given X.
+Y is not needed for a valid adjustment set.
+All back-door paths are blocked by X.
+Every open back-door path is blocked by X.
+There is no back-door path, so no adjustment is needed.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.
+Y is not needed.
+V2 is not needed.
+All open back-door paths are blocked by X.
+The effect of Y on V2 is not blocked.
+There is no back-door path, so no adjustment is needed.
+Y is not needed for a valid adjustment set.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.
+Y is not needed.
+V2 is not needed.
+All open back-door paths are blocked by X.
+The effect of Y on V2 is not blocked.
+There is no back-door path, so no adjustment is needed.
+Y is not needed for a valid adjustment set.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.",collision,collider_bias,man_in_relationship,easy,False
+2792,yes,,"Let X = relationship status; V1 = personality; V2 = appearance; Y = kindness.
+V1->X,V2->X,X:Y->V2
+Back-door paths from Y to V2: Y<-X<-V2
+Adjust for X, which blocks all back-door paths.
+Each back-door path is blocked given X.
+Y is not needed for a valid adjustment set.
+All back-door paths are blocked by X.
+Every open back-door path is blocked by X.
+There is no back-door path, so no adjustment is needed.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.
+Y is not needed.
+V2 is not needed.
+All open back-door paths are blocked by X.
+The effect of Y on V2 is not blocked.
+There is no back-door path, so no adjustment is needed.
+Y is not needed for a valid adjustment set.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.
+Y is not needed.
+V2 is not needed.
+All open back-door paths are blocked by X.
+The effect of Y on V2 is not blocked.
+There is no back-door path, so no adjustment is needed.
+Y is not needed for a valid adjustment set.
+V2 is a descendant of Y, so it is not adjusted for.
+X is a descendant of Y, so it is not adjusted for.
+V1 is not needed.",collision,collider_bias,man_in_relationship,easy,False
+2794,no,no,"Let X = kindness; V1 = personality; V2 = relationship status; Y = appearance.
+V1->V2,Y->V2
+E[Y]
+E[Y | X=1] - E[Y | X=0]
+P(Y=1) = 0.48
+0.48 - 0.52 = -0.04
+-0.04 < 0
+Answer: no",collision,marginal,man_in_relationship,easy,True
+2800,no,no,"Let X = relationship status; V1 = personality; V2 = appearance; Y = kindness.
+V1->X,V2->X,Y<-V2
+Back-door paths from Y to V2: Y<-V2
+Adjust for X: Y<-V2: open given relationship status; a back-door path stays open given X.
+Answer: no",collision,collider_bias,man_in_relationship,easy,True
+2815,no,no,"Let X = kindness; V1 = personality; V2 = relationship status; Y = appearance.
+V1->V2,Y->V2
+E[Y | do(X = 1), V2 = 1] - E[Y | do(X = 0), V2 = 1]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1,V2=1) - P(Y=1|X=0,V2=1)
+P(Y=1 | X=0, V2=1) = 0.45
+P(Y=1 | X=1, V2=1) = 0.56
+0.56 - 0.45 = 0.11
+0.11 > 0
+Answer: no",collision,exp_away,man_in_relationship,easy,True
+2819,yes,no,"Let X = kindness; V1 = personality; V2 = relationship status; Y = appearance.
+V1->V2,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.57
+0.57 - 0.38 = 0.19
+0.19 > 0
+Answer: no",collision,exp_away,man_in_relationship,easy,False
+2832,yes,no,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = confounder.
+X->V2,X->V1,Y->V2,Y->V1
+E[V1 | do(X = 1, V2 = 1)] - E[V1 | do(X = 0, V2 = 1)]
+Open back-door paths: X<-Y->V2->V1. Adjust for V2, which blocks them and is not a descendant of X. V2 is a descendant of X, so adjusting for it is not allowed.
+\sum_V2 P(V2) [P(V1 = 1 | X = 1, V2) - P(V1 = 1 | X = 0, V2)]
+P(V2 = 1 | X = 0) = 0.37
+P(V2 = 1 | X = 1) = 0.76
+0.62*(0.51 - 0.26) + 0.38*(0.79 - 0.54) = 0.23
+0.23 > 0
+Answer: no",arrowhead,nie,nature_vs_nurture,easy,False
+2833,no,yes,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = confounder.
+X->V2,X->V1,Y->V2,Y->V1
+E[V1 | do(X = 1)] - E[V1 | do(X = 0)]
+Open back-door paths: X<-Y->V2->V1. Adjust for V2, which blocks them and is not a descendant of X. V2 is a descendant of X, so adjusting for it is not allowed.
+\sum_V2 P(V2) [P(V1 = 1 | X = 1, V2) - P(V1 = 1 | X = 0, V2)]
+P(V2=1 | X=0) = 0.37; P(V2=1 | X=1) = 0.76
+0.62*(0.51 - 0.54) + 0.38*(0.26 - 0.79) = -0.23
+-0.23 < 0
+Answer: yes",arrowhead,nde,nature_vs_nurture,easy,False
+2841,no,no,"Let X = parents' intelligence; V1 = parents' social status; V2 = other unobserved factors; Y = child's intelligence.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,nature_vs_nurture,easy,True
+2857,no,yes,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = confounder.
+X->V2,X->V1,Y->V2,Y->V1
+E[V1 | do(X = 1), V2 = 1] - E[V1 | do(X = 0), V2 = 1]
+Open back-door paths: X<-Y->V2->V1. Adjust for V2, which blocks them and is not a descendant of X. V2 is a descendant of X, so adjusting for it is not allowed.
+\sum_V2 [P(V2 | X = 1) * (P(V1 = 1 | X = 1, V2) - P(V1 = 1 | X = 0, V2))]
+P(V2 = 1 | X = 0) = 0.55
+P(V2 = 1 | X = 1) = 0.33
+0.45*(0.25 - 0.21) + 0.55*(0.83 - 0.81) = 0.02
+0.02 > 0
+Answer: yes",arrowhead,nie,nature_vs_nurture,easy,False
+2890,yes,no,"Let X = parents' intelligence; V1 = other unobserved factors; V2 = parents' social status; Y = child's intelligence.
+X->V2,X->Y,V1->V2,V1->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V2: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,nature_vs_nurture,easy,False
+2894,yes,no,"Let X = parents' intelligence; V1 = other unobserved factors; V2 = parents' social status; Y = child's intelligence.
+X->V2,X->Y,V1->V2,V1->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V2: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,nature_vs_nurture,easy,False
+2895,yes,yes,"Let X = intelligent child; V1 = parents' intelligence; V2 = parents' social status; Y = unintelligent child.
+V1->V2,V1->X,Y<-V2,Y<-V1
+P(X)
+P(X | Y=1)*P(Y=1) + P(X | Y=0)*P(Y=0)
+P(Y=1) = 0.54
+P(X | Y=0) = 0.41
+P(X | Y=1) = 0.66
+0.54*0.66 + 0.46*0.41 = 0.55
+0.55 > 0.5
+Answer: yes",arrowhead,marginal,nature_vs_nurture,easy,True
+2906,no,no,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = confounder.
+X->V2,X->V1,Y->V2,Y->V1
+E[V1 | do(X = 1)] - E[V1 | do(X = 0)]
+Open back-door paths: X<-Y->V2->V1. Adjust for V2, which blocks them and is not a descendant of X. V2 is a descendant of X, so adjusting for it is not allowed.
+\sum_V2 P(V2) [P(V1 = 1 | X = 1, V2) - P(V1 = 1 | X = 0, V2)]
+P(V2=1 | X=0) = 0.57; P(V2=1 | X=1) = 0.35
+0.43*(0.35 - 0.35) + 0.57*(0.7 - 0.69) = 0.00
+0.00
+Answer: no",arrowhead,nde,nature_vs_nurture,easy,True
+2937,no,no,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = other unobserved factors.
+X->V2,X->V1,Y->V2,Y->V1,V2->V1
+P(V1 | X)
+P(X = 1, V1 = 1)/P(X = 1) - P(X = 0, V1 = 1)/P(X = 0)
+P(X=1) = 0.41
+P(V1=1, X=0) = 0.15
+P(V1=1, X=1) = 0.22
+0.22/0.41 - 0.15/0.59 = 0.26
+0.26 > 0
+Answer: no",arrowhead,correlation,nature_vs_nurture,easy,True
+2942,yes,no,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = unintelligent parents.
+X->V2,X->V1,Y->V2,Y->V1
+E[V1 | do(Y = 1)]
+Open back-door paths: V1<-X->V2<-Y. Adjust for Y, which blocks them. V1 is a descendant of Y, so it is not adjusted for.
+P(V1=1 | Y=1)
+P(Y=1, V1=1)/P(Y=1)
+P(Y=1, V1=1) = 0.84
+P(Y=1) = 0.5
+0.84 / 0.5 = 1.68
+1.68 > 1
+Answer: no",arrowhead,ett,nature_vs_nurture,easy,False
+2972,yes,yes,"Let X = parents' intelligence; V1 = child's intelligence; V2 = parents' social status; Y = other unobserved factors.
+X->V2,X->V1,Y->V2,Y->V1,V2->V1
+P(V1 | X)
+P(X = 1, V1 = 1)/P(X = 1) - P(X = 0, V1 = 1)/P(X = 0)
+P(X=1) = 0.51
+P(V1=1, X=0) = 0.18
+P(V1=1, X=1) = 0.34
+0.34/0.51 - 0.18/0.49 = 0.26
+0.26 > 0
+Answer: yes",arrowhead,correlation,nature_vs_nurture,easy,True
+2988,no,no,"Let X = smoking; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",mediation,backadj,neg_mediation,easy,True
+3010,no,no,"Let X = smoke; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.02
+P(Y=1, X=0) = 0.67
+P(Y=1, X=1) = 0.01
+0.01/0.02 - 0.67/0.98 = -0.67
+-0.67 < 0
+Answer: no",mediation,correlation,neg_mediation,easy,True
+3012,no,yes,"Let X = smoke; V1 = effort; V2 = hard-working; Y = college admission.
+X->V1,X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V2 is not needed for the back-door paths.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.5
+P(Y=1 | X=1) = 0.64
+0.64 - 0.5 = 0.14
+0.14 > 0
+Answer: yes",mediation,nie,neg_mediation,easy,False
+3015,yes,yes,"Let X = smoke; V1 = effort; V2 = hard-working; Y = college admission.
+X->V1,X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.75
+P(Y=1 | X=1) = 0.47
+0.47 - 0.75 = -0.28
+-0.28 < 0
+Answer: yes",mediation,nie,neg_mediation,easy,True
+3030,yes,yes,"Let X = smoke; V1 = effort; V2 = college admission.
+X->V1,X->V2,V1->V2
+E[V2 | do(X = 1)] - E[V2 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0) = 0.27 - 0.53 = -0.26
+-0.26 < 0
+Answer: yes",mediation,ate,neg_mediation,easy,True
+3045,yes,yes,"Let X = smoke; V1 = effort; V2 = college admission.
+X->V1,X->V2,V1->V2
+E[V2 | do(X = 1)] - E[V2 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0) = 0.26 - 0.86 = -0.6
+-0.6 < 0
+Answer: yes",mediation,ate,neg_mediation,easy,True
+3050,no,no,"Let X = smoke; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.11
+P(Y=1, X=0) = 0.76
+P(Y=1, X=1) = 0.03
+0.03/0.11 - 0.76/0.89 = -0.73
+-0.73 < 0
+Answer: no",mediation,correlation,neg_mediation,easy,True
+3057,no,yes,"Let X = smoke; V1 = effort; V2 = hard-working; Y = college admission.
+X->V1,X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.41
+P(Y=1 | X=1) = 0.92
+0.92 - 0.41 = 0.51
+0.51 > 0
+Answer: yes",mediation,nde,neg_mediation,easy,False
+3064,yes,no,"Let X = smoke; V1 = effort; V2 = hard-working; Y = college admission.
+X->V1,X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.44
+P(Y=1 | X=1) = 0.62
+0.62 - 0.44 = 0.18
+0.18 > 0
+Answer: no",mediation,nde,neg_mediation,easy,False
+3099,yes,yes,"Let X = smoke; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.17
+P(Y=1, X=0) = 0.5
+P(Y=1, X=1) = 0.02
+0.02/0.17 - 0.5/0.83 = -0.56
+-0.56 < 0
+Answer: yes",mediation,correlation,neg_mediation,easy,True
+3117,yes,yes,"Let X = smoke; V1 = effort; V2 = college admission.
+X->V1,X->V2,V1->V2
+E[V2 | do(X = 1)] - E[V2 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0) = 0.37 - 0.77 = -0.4
+-0.4 < 0
+Answer: yes",mediation,ate,neg_mediation,easy,True
+3123,yes,yes,"Let X = smoke; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.04
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.52
+0.04*0.52 + 0.96*0.58 = 0.57
+0.57 > 0.43
+Answer: yes",mediation,marginal,neg_mediation,easy,True
+3443,no,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2->V1->X. Adjust for V2, which blocks them and is not a descendant of X. V1 is unobserved.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.5
+P(Y=1 | X=0, V2=0) = 0.52
+P(Y=1 | X=1, V2=0) = 0.24
+P(Y=1 | X=0, V2=1) = 0.35
+P(Y=1 | X=1, V2=1) = 0.66
+0.5*(0.24 - 0.52) + 0.5*(0.66 - 0.35) = 0.15
+0.15 > 0
+Answer: yes",IV,ate,price,easy,False
+3450,no,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for X's descendants: Y. V1 is unobserved.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(X=1) = 0.54
+P(Y=1, X=0) = 0.32
+P(Y=1, X=1) = 0.18
+0.54*0.18 + 0.46*0.32 = 0.23
+0.18 - 0.32 = -0.14
+-0.14 < 0
+Answer: no",IV,correlation,price,easy,True
+3451,yes,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.54
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0) = 0.46
+P(Y=1 | X=0) = 0.32/0.46 + 0.18/0.46 = 0.5
+P(Y=1 | X=1) = 0.18/0.54 + 0.32/0.54 = 0.9259
+0.5 - 0.9259 = -0.4259
+-0.4259 < 0
+Answer: yes",IV,correlation,price,easy,True
+3461,yes,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1)*1 + P(Y=0|X=1)*-1 - P(Y=1|X=0)*1 - P(Y=0|X=0)*-1
+P(X=1) = 0.64
+P(Y=1 | X=0) = 0.76
+P(Y=1 | X=1) = 0.49
+0.64*0.49 - 0.36*0.76 = 0.13
+0.13 > 0
+Answer: yes",IV,marginal,price,easy,True
+3464,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.66
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0) = 0.34
+P(Y=1, X=0) = 0.19
+P(Y=1, X=1) = 0.2
+0.19/0.34 - 0.2/0.66 = 0.16
+0.16 > 0
+Answer: no",IV,correlation,price,easy,False
+3465,yes,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,price,easy,True
+3467,no,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1)*1 + P(Y=0|X=1)*-1 - P(Y=1|X=0)*1 - P(Y=0|X=0)*-1
+P(X=1) = 0.6
+P(Y=1 | X=0) = 0.63
+P(Y=1 | X=1) = 0.4
+0.6*0.4 - 0.4*0.63 - 0.4*0.4 + 0.6*0.63 = 0.15
+0.15 > 0
+Answer: yes",IV,marginal,price,easy,False
+3472,yes,no,"Let X = increased supply; V1 = increased demand; V2 = increased yield per acre; Y = increased price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2->V1->X. Adjust for V2, which blocks them and is not a descendant of X. V1 is unobserved.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.5
+P(Y=1 | X=0, V2=0) = 0.4
+P(Y=1 | X=1, V2=0) = 0.38
+P(Y=1 | X=0, V2=1) = 0.26
+P(Y=1 | X=1, V2=1) = 0.72
+0.5*(0.38 - 0.4) + 0.5*(0.72 - 0.26) = 0.26
+0.26 > 0
+Answer: no",IV,ate,price,easy,False
+3479,no,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1)*1 + P(Y=0|X=1)*-1 - P(Y=1|X=0)*1 - P(Y=0|X=0)*-1
+P(X=1) = 0.61
+P(Y=1 | X=0) = 0.77
+P(Y=1 | X=1) = 0.46
+0.61*0.46 - 0.39*0.54 - 0.61*0.77 + 0.39*0.23 = -0.33
+-0.33 < 0
+Answer: yes",IV,marginal,price,easy,False
+3484,no,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2->V1->X. Adjust for V2, which blocks them and is not a descendant of X. V1 is unobserved.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.5
+P(Y=1 | X=0, V2=0) = 0.59
+P(Y=1 | X=1, V2=0) = 0.48
+P(Y=1 | X=0, V2=1) = 0.92
+P(Y=1 | X=1, V2=1) = 0.48
+0.5*(0.48 - 0.59) + 0.5*(0.48 - 0.92) = -0.5
+-0.5 < 0
+Answer: no",IV,ate,price,easy,True
+3492,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.56
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0) = 0.44
+P(Y=1, X=0) = 0.32
+P(Y=1, X=1) = 0.23
+(0.32/0.44) - (0.23/0.56) = 0.16
+0.16 > 0
+Answer: no",IV,correlation,price,easy,False
+3500,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.31
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0, Y=1) = 0.32
+P(X=1, Y=1) = 0.08
+0.32/0.69 - 0.08/0.31 = 0.35
+0.35 > 0
+Answer: no",IV,correlation,price,easy,False
+3501,no,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y is blocked given demand, so it is valid.
+A valid method is not necessarily more correct than another.
+Answer: no",IV,backadj,price,easy,True
+3504,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.42
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0) = 0.58
+P(Y=1 | X=0) = 0.42/0.58 = 0.724
+P(Y=1 | X=1) = 0.22/0.42 = 0.524
+0.724 - 0.524 = 0.2
+0.2 > 0
+Answer: no",IV,correlation,price,easy,False
+3513,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.73
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0) = 0.27
+P(Y=1 | X=0) = 0.24/0.27 = 0.89
+P(Y=1 | X=1) = 0.43/0.73 = 0.59
+0.89 - 0.59 = 0.3
+0.3 > 0
+Answer: no",IV,correlation,price,easy,False
+3527,yes,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2. Adjust for X's descendants: Y. V1 is unobserved.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(X=1) = 0.5
+P(Y=1, X=0)/P(X=0) - P(Y=1, X=1)/P(X=1)
+P(X=0, Y=1) = 0.33
+P(X=1, Y=1) = 0.19
+(0.33/0.5) - (0.19/0.5) = 0.28
+0.28 > 0
+Answer: no",IV,correlation,price,easy,False
+3542,no,no,"Let X = treatment; V1 = gender; V2 = recovery; Y = treatment.
+V1->X,V1->V2,X->V2
+Back-door paths from X to V2: X<-V1->V2
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V2 is blocked given gender, so it is valid.
+Method 2 is valid and Method 1 is not.
+Answer: no",confounding,backadj,simpson_drug,easy,True
+3547,yes,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.41
+P(Y=1 | X=0) = 0.63
+P(Y=1 | X=1) = 0.3
+0.41*0.3 + 0.59*0.63 = 0.47
+0.47 > 0.5
+Answer: no",confounding,marginal,simpson_drug,easy,False
+3553,no,no,"Let X = treatment; V1 = gender; V2 = recovery; Y = treatment.
+V1->X,V1->V2,X->V2
+Back-door paths from X to V2: X<-V1->V2
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V2 is blocked given gender, so it is valid.
+Method 2 is valid and Method 1 is not.
+Answer: no",confounding,backadj,simpson_drug,easy,True
+3572,yes,yes,"Let X = treatment; V1 = gender; V2 = male; Y = recovery.
+V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V2=0) = 0.01
+P(Y=1 | X=1, V2=0) = 0.21
+P(Y=1 | X=0, V2=1) = 0.71
+P(Y=1 | X=1, V2=1) = 0.94
+P(V2=1) = 0.5
+0.5*(0.94 - 0.71) + 0.5*(0.21 - 0.01) = 0.33
+0.33 > 0
+Answer: yes",confounding,ate,simpson_drug,easy,True
+3573,no,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.45
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.26
+0.45*0.26 + 0.55*0.6 = 0.41
+0.41 > 0.58
+Answer: no",confounding,marginal,simpson_drug,easy,True
+3574,no,no,"Let X = treatment; V1 = gender; V2 = male; Y = recovery.
+V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V2=0) = 0.15
+P(Y=1 | X=1, V2=0) = 0.28
+P(Y=1 | X=0, V2=1) = 0.77
+P(Y=1 | X=1, V2=1) = 0.87
+P(V2=1) = 0.59
+0.59*(0.87 - 0.77) + 0.41*(0.28 - 0.15) = 0.13
+0.13 > 0
+Answer: no",confounding,ate,simpson_drug,easy,True
+3584,no,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,V1->Y,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.51
+P(Y=1, X=0) = 0.32
+P(Y=1, X=1) = 0.23
+0.23/0.51 - 0.32/0.49 = -0.16
+-0.16 < 0
+Answer: no",confounding,correlation,simpson_drug,easy,True
+3587,yes,yes,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given gender; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",confounding,backadj,simpson_drug,easy,True
+3589,no,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.41
+P(Y=1 | X=0) = 0.78
+P(Y=1 | X=1) = 0.33
+0.41*0.33 + 0.59*0.78 = 0.57
+0.57 > 0.5
+Answer: no",confounding,marginal,simpson_drug,easy,True
+3595,no,no,"Let X = treatment; V1 = gender; V2 = recovery; Y = treatment.
+V1->X,V1->V2,X->V2
+Back-door paths from X to V2: X<-V1->V2
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V2 is blocked given gender, so it is valid.
+Method 2 is valid and Method 1 is not.
+Answer: no",confounding,backadj,simpson_drug,easy,True
+3602,no,yes,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,V1->Y,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.52
+P(Y=1, X=0) = 0.3
+P(Y=1, X=1) = 0.15
+0.15/0.52 - 0.3/0.48 = 0.11
+0.11 > 0
+Answer: yes",confounding,correlation,simpson_drug,easy,False
+3612,no,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,V1->Y,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.59
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.15
+0.15/0.59 - 0.27/0.41 = -0.43
+-0.43 < 0
+Answer: no",confounding,correlation,simpson_drug,easy,True
+3625,yes,yes,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V1 is not needed for a back-door path.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=0) = 0.08
+P(Y=1 | X=1, V1=0) = 0.26
+P(Y=1 | X=0, V1=1) = 0.84
+P(Y=1 | X=1, V1=1) = 0.99
+P(V1=1) = 0.53
+0.53*(0.99 - 0.84) + 0.47*(0.26 - 0.08) = 0.16
+0.16 > 0
+Answer: yes",confounding,ate,simpson_drug,easy,True
+3630,no,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V1 is not needed because it is not required to block a back-door path.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.5*0.03 + 0.5*0.75 = 0.41
+P(Y=1 | X=1) = 0.5*0.24 + 0.5*0.97 = 0.61
+0.61 - 0.41 = 0.2
+0.2 > 0
+Answer: no",confounding,ett,simpson_drug,easy,True
+3638,yes,yes,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.41
+P(Y=1 | X=0) = 0.71
+P(Y=1 | X=1) = 0.24
+0.41*0.24 + 0.59*0.71 = 0.53
+0.53 > 0.5
+Answer: yes",confounding,marginal,simpson_drug,easy,True
+3640,yes,no,"Let X = treatment; V1 = gender; Y = recovery.
+V1->X,V1->Y,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.41
+P(Y=1, X=0) = 0.42
+P(Y=1, X=1) = 0.1
+0.1/0.41 - 0.42/0.59 = 0.11
+0.11 > 0
+Answer: no",confounding,correlation,simpson_drug,easy,False
+4013,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: X<-V2->V1->Y, X<-V2->Y
+Method 1 adjusts for V1: X<-V2->V1->Y: blocked given birth weight; X<-V2->Y: open given birth weight; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,True
+4015,yes,yes,"Let X = maternal smoking; V1 = birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.7 - 0.37 = 0.33
+0.33 > 0
+Answer: yes",arrowhead,ate,smoke_birthWeight,easy,True
+4032,yes,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,False
+4066,yes,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,False
+4086,yes,yes,"Let X = smoking mother; V1 = birth weight; V2 = health condition; Y = high infant mortality.
+V2->V1,V2->Y,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.19
+P(Y=1, X=0) = 0.37
+P(Y=1, X=1) = 0.16
+0.16/0.19 - 0.37/0.81 = 0.16
+0.16 > 0
+Answer: yes",arrowhead,correlation,smoke_birthWeight,easy,True
+4091,no,no,"Let X = maternal smoking; V1 = birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.5 - 0.47 = 0.03
+0.03 > 0
+Answer: no",arrowhead,ate,smoke_birthWeight,easy,True
+4092,yes,no,"Let X = maternal smoking; V1 = health condition; V2 = birth weight; Y = infant mortality.
+V1->V2,V1->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.47
+P(Y=1 | X=1) = 0.5
+0.5 - 0.47 = 0.03
+0.03 > 0
+Answer: no",arrowhead,ett,smoke_birthWeight,easy,False
+4093,no,yes,"Let X = maternal smoking; V1 = infant birth weight; V2 = health; Y = infant mortality.
+V1<-X,V1<-V2,Y<-X,Y<-V2,Y<-V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is unobserved, so it is not included.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.35
+P(Y=1 | X=1) = 0.64
+0.64 - 0.35 = 0.29
+0.29 > 0
+Answer: yes",arrowhead,nde,smoke_birthWeight,easy,False
+4095,no,yes,"Let X = maternal smoking; V1 = health condition; V2 = birth weight; Y = infant mortality.
+V1->V2,V1->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.42
+P(Y=1 | X=1) = 0.59
+0.59 - 0.42 = 0.17
+0.17 > 0
+Answer: yes",arrowhead,ett,smoke_birthWeight,easy,False
+4097,yes,yes,"Let X = maternal smoking; V1 = health condition; V2 = birth weight; Y = infant mortality.
+X->V2,X->Y,V1->V2,V1->Y,V2->Y
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.08
+E[Y | X=0] = 0.42
+E[Y | X=1] = 0.59
+0.08*0.59 + 0.92*0.42 = 0.45
+0.45 > 0.55
+Answer: yes",arrowhead,marginal,smoke_birthWeight,easy,True
+4102,yes,yes,"Let X = smoking mother; V1 = birth weight; V2 = health condition; Y = high infant mortality.
+V2->V1,V2->Y,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.18
+P(Y=1, X=0) = 0.26
+P(Y=1, X=1) = 0.1
+0.1/0.18 - 0.26/0.82 = 0.16
+0.16 > 0
+Answer: yes",arrowhead,correlation,smoke_birthWeight,easy,True
+4113,no,no,"Let X = maternal smoking; V1 = birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.61 - 0.46 = 0.15
+0.15 > 0
+Answer: no",arrowhead,ate,smoke_birthWeight,easy,True
+4114,yes,no,"Let X = maternal smoking; V1 = health condition; V2 = birth weight; Y = infant mortality.
+V1->V2,V1->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.46
+P(Y=1 | X=1) = 0.61
+0.61 - 0.46 = 0.15
+0.15 > 0
+Answer: no",arrowhead,ett,smoke_birthWeight,easy,False
+4129,yes,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,False
+4153,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: X<-V2->V1->Y, X<-V2->Y
+Method 1 adjusts for V1: X<-V2->V1->Y: blocked given birth weight; X<-V2->Y: open given birth weight; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,True
+4158,no,yes,"Let X = maternal smoking; V1 = infant birth weight; V2 = health; Y = infant mortality.
+V1<-X,V1<-V2,Y<-V1,Y<-X,V2[]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is unobserved, so it is not included.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.85
+P(Y=1 | X=1) = 0.81
+0.81 - 0.85 = -0.04
+-0.04 < 0
+Answer: yes",arrowhead,nde,smoke_birthWeight,easy,False
+4313,no,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoking_gene_cancer,easy,True
+4325,no,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is unobserved, so it is not included.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=0) = 0.35
+P(Y=1 | X=0, V1=1) = 0.8
+P(Y=1 | X=1, V1=0) = 0.35
+P(Y=1 | X=1, V1=1) = 0.7
+0.7 - 0.35 = 0.35
+0.35 > 0
+Answer: no",arrowhead,nie,smoking_gene_cancer,easy,True
+4340,yes,yes,"Let X = gene; V1 = pollution; V2 = smoking; Y = lung cancer.
+X->V2,X->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.48 - 0.39 = 0.09
+0.09 > 0
+Answer: yes",arrowhead,ate,smoking_gene_cancer,easy,True
+4380,no,no,"Let X = gene; V1 = pollution; V2 = smoking; Y = lung cancer.
+X->V2,X->Y,V1->V2,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.08
+P(Y=1 | X=0) = 0.64
+P(Y=1 | X=1) = 0.77
+0.08*0.77 + 0.92*0.64 = 0.66
+0.66 > 0.5
+Answer: no",arrowhead,marginal,smoking_gene_cancer,easy,True
+4389,no,yes,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0, V1=0) = 0.26
+P(Y=1 | X=0, V1=1) = 0.51
+P(Y=1 | X=1, V1=0) = 0.22
+P(Y=1 | X=1, V1=1) = 0.51
+0.51 - 0.26 = 0.25
+0.25 > 0
+Answer: yes",arrowhead,nde,smoking_gene_cancer,easy,False
+4417,no,no,"Let X = gene; V1 = pollution; V2 = smoking; Y = lung cancer.
+X->V2,X->Y,V1->V2,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.08
+P(Y=1 | X=0) = 0.39
+P(Y=1 | X=1) = 0.48
+0.08*0.48 + 0.92*0.39 = 0.4
+0.4 > 0.5
+Answer: no",arrowhead,marginal,smoking_gene_cancer,easy,True
+4421,no,yes,"Let X = smoking; V1 = lung cancer; V2 = gene; V3 = pollution.
+V2->X,V3->X,V3->V1,X->V1
+E[V1 | do(V2 = 1)] - E[V1 | do(V2 = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed for the back-door paths.
+P(V1=1|V2=1) - P(V1=1|V2=0)
+P(V1=1 | V2=0) = 0.35
+P(V1=1 | V2=1) = 0.39
+0.39 - 0.35 = 0.04
+0.04 > 0
+Answer: yes",arrowhead,ett,smoking_gene_cancer,easy,False
+4436,no,no,"Let X = gene; V1 = pollution; V2 = smoking; Y = lung cancer.
+X->V2,X->Y,V1->V2,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.1
+P(Y=1 | X=0) = 0.44
+P(Y=1 | X=1) = 0.55
+0.1*0.55 + 0.9*0.44 = 0.47
+0.47 > 0.53
+Answer: no",arrowhead,marginal,smoking_gene_cancer,easy,True
+4440,no,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoking_gene_cancer,easy,True
+4441,yes,yes,"Let X = gene; V1 = pollution; V2 = smoking; Y = lung cancer.
+X->V2,X->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.58 - 0.52 = 0.06
+0.06 > 0
+Answer: yes",arrowhead,ate,smoking_gene_cancer,easy,True
+4473,yes,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",arrowhead,backadj,smoking_gene_cancer,easy,False
+4641,yes,yes,"Let X = maternal smoking status; V1 = unobserved confounders; V2 = cigarette tax; Y = infant's birth weight.
+V1->X,V2->X,X->Y
+P(Y=normal | X=smoker)
+P(X=smoker, Y=normal)/P(X=smoker) - P(X=nonsmoker, Y=normal)/P(X=nonsmoker)
+P(X=smoker) = 0.29
+P(Y=normal, X=nonsmoker) = 0.53
+P(Y=normal, X=smoker) = 0.11
+0.11/0.29 - 0.53/0.71 = -0.46
+-0.46 < 0
+Answer: yes",IV,correlation,tax_smoke_birthWeight,easy,True
+4642,no,no,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V2: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,tax_smoke_birthWeight,easy,True
+4655,yes,no,"Let X = normal infant birth weight; V1 = maternal smoking status; V2 = cigarette tax; Y = unobserved confounders.
+Y->V1,Y->X,V2->V1,V1->X
+E[X]
+P(X = 1) = P(X = 1 | V1 = 1)P(V1 = 1) + P(X = 1 | V1 = 0)P(V1 = 0)
+P(V1 = 1) = 0.22
+P(X = 1 | V1 = 0) = 0.5
+P(X = 1 | V1 = 1) = 0.22
+0.22*0.22 + 0.78*0.5 = 0.43
+0.43 > 0.5
+Answer: no",IV,marginal,tax_smoke_birthWeight,easy,False
+4657,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given V2; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,easy,True
+4665,no,yes,"Let X = maternal smoking status; V1 = unobserved confounders; V2 = cigarette tax; Y = infant's birth weight.
+V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.5
+P(Y=1 | X=1) = 0.61
+0.61 - 0.5 = 0.11
+0.11 > 0
+Answer: yes",IV,ate,tax_smoke_birthWeight,easy,False
+4689,no,no,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths, so it is not valid.
+Method 2 adjusts for V2: blocks all back-door paths, so it is valid.
+A valid method is not necessarily more correct.
+Answer: no",IV,backadj,tax_smoke_birthWeight,easy,True
+4711,yes,yes,"Let X = normal infant birth weight; V1 = maternal smoking status; V2 = cigarette tax; Y = unobserved confounders.
+Y->V1,Y->X,V2->V1,V1->X
+E[X]
+P(X = 1) = P(X = 1 | V1 = 1)P(V1 = 1) + P(X = 1 | V1 = 0)P(V1 = 0)
+P(V1 = 1) = 0.17
+P(X = 1 | V1 = 0) = 0.6
+P(X = 1 | V1 = 1) = 0.3
+0.17*0.3 + 0.83*0.6 = 0.57
+0.57 > 0.5
+Answer: yes",IV,marginal,tax_smoke_birthWeight,easy,True
+4713,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given V2; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,easy,True
+4976,yes,yes,"Let X = candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.05
+P(V2=1 | X=0) = 0.84
+P(V2=1 | X=1) = 0.5
+0.05*0.5 + 0.95*0.84 = 0.85
+0.85 > 0.15
+Answer: yes",fork,marginal,candle,hard,True
+4985,no,no,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.89
+P(Y=1 | X=1) = 0.58
+0.58 - 0.89 = -0.31
+-0.31 < 0
+Answer: no",fork,ate,candle,hard,True
+4987,yes,no,"Let X = person in room; V1 = candle; V2 = dark room; Y = blow out candle.
+V1->V2,X->V2,Y->V2
+E[V2 | do(Y = 1)] - E[V2 | do(Y = 1, X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. X is a descendant of Y, so it is not adjusted for.
+P(V2=1|Y=1) - P(V2=1|Y=1, X=0)
+P(V2=1 | Y=1) = 0.58
+P(V2=1 | Y=1, X=0) = 0.89
+0.58 - 0.89 = -0.31
+-0.31 < 0
+Answer: no",fork,ett,candle,hard,False
+5005,no,yes,"Let X = blowing out candle; V1 = man; V2 = room; Y = dark room.
+V1->V2,X->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.03
+P(Y=1, X=0) = 0.83
+P(Y=1, X=1) = 0.02
+0.02/0.03 - 0.83/0.97 = 0.06
+0.06 > 0
+Answer: yes",fork,correlation,candle,hard,False
+5022,yes,yes,"Let X = blowing out candle; V1 = man; V2 = room; Y = dark room.
+V1->V2,X->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.2
+P(Y=1, X=0) = 0.79
+P(Y=1, X=1) = 0.11
+0.11/0.2 - 0.79/0.8 = -0.7
+-0.7 < 0
+Answer: yes",fork,correlation,candle,hard,True
+5024,no,no,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.86
+P(Y=1 | X=1) = 0.56
+0.56 - 0.86 = -0.3
+-0.3 < 0
+Answer: no",fork,ate,candle,hard,True
+5027,no,no,"Let X = blow out candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.84
+P(Y=1 | X=1) = 0.49
+0.49 - 0.84 = -0.35
+-0.35 < 0
+Answer: no",fork,ate,candle,hard,True
+5032,yes,yes,"Let X = man in room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so Method 1 is valid.
+Method 2 adjusts for V1: no back-door path is blocked by V1, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",fork,backadj,candle,hard,True
+5065,yes,no,"Let X = person in room; V1 = candle; V2 = dark room; Y = blow out candle.
+V1->V2,X->V2,Y->V2
+E[V2 | do(Y = 1)] - E[V2 | do(Y = 1, X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. X is a descendant of Y, so it is not adjusted for.
+P(V2=1|Y=1) - P(V2=1|Y=1, X=0)
+P(V2=1 | Y=1) = 0.58
+P(V2=1 | Y=1, X=0) = 0.92
+0.58 - 0.92 = -0.34
+-0.34 < 0
+Answer: no",fork,ett,candle,hard,False
+5074,no,yes,"Let X = person in room; V1 = candle; V2 = dark room; Y = blow out candle.
+V1->V2,X->V2,Y->V2
+E[V2 | do(Y = 1)] - E[V2 | do(Y = 1, X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. X is a descendant of Y, so it is not adjusted for.
+P(V2=1|Y=1) - P(V2=1|Y=1, X=0)
+P(V2=1 | Y=1) = 0.54
+P(V2=1 | Y=1, X=0) = 0.86
+0.54 - 0.86 = -0.32
+-0.32 < 0
+Answer: yes",fork,ett,candle,hard,False
+5078,yes,yes,"Let X = candle; V1 = man; V2 = dark room; Y = room.
+V1->Y,X->Y
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.14
+P(V2=1 | X=0) = 0.92
+P(V2=1 | X=1) = 0.59
+0.14*0.59 + 0.86*0.92 = 0.86
+0.86 > 0.14
+Answer: yes",fork,marginal,candle,hard,True
+5195,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = execute)] - E[Y | do(X = release)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+Pr(Y=death | X=execute) - Pr(Y=death | X=release)
+0.78 - 0.4 = 0.38
+0.38 > 0
+Answer: yes",diamond,ate,firing_squad,hard,True
+5197,yes,no,"Let X = captain; V1 = corporal; V2 = private; Y = prisoner.
+X->V1,V2,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+Pr(Y=1|X=1) - Pr(Y=1|X=0)
+Pr(Y=1 | X=0) = 0.78
+Pr(Y=1 | X=1) = 0.4
+0.4 - 0.78 = -0.38
+-0.38 < 0
+Answer: no",diamond,nie,firing_squad,hard,False
+5204,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = execute)] - E[Y | do(X = release)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=death|X=execute) - P(Y=death|X=release)
+0.73 - 0.34 = 0.39
+0.39 > 0
+Answer: no",diamond,ate,firing_squad,hard,True
+5209,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5212,yes,yes,"Let X = execute; V1 = captain; V2 = private; V3 = corporal; Y = death.
+V1->V2,V1->V3,V3->Y,V2->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.16
+P(Y=1, X=0) = 0.24
+P(Y=1, X=1) = 0.12
+0.12/0.16 - 0.24/0.84 = 0.21
+0.21 > 0
+Answer: yes",diamond,correlation,firing_squad,hard,True
+5213,no,no,"Let X = execute; V1 = captain; V2 = private; V3 = corporal; Y = death.
+V1->V2,V1->V3,V3->Y,V2->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.16
+P(Y=1, X=0) = 0.24
+P(Y=1, X=1) = 0.12
+0.12/0.16 - 0.24/0.84 = 0.21
+0.21 > 0
+Answer: no",diamond,correlation,firing_squad,hard,True
+5214,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = execute)] - E[Y | do(X = release)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=death|X=execute) - P(Y=death|X=release)
+0.66 - 0.21 = 0.45
+0.45 > 0
+Answer: no",diamond,ate,firing_squad,hard,True
+5222,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.74
+P(Y=1 | X=0) = 0.24
+0.74 - 0.24 = 0.5
+0.5 > 0
+Answer: no",diamond,marginal,firing_squad,hard,True
+5236,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+V1->Y,V2->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,hard,True
+5237,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5242,yes,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.55
+P(Y=1 | X=0) = 0.11
+0.55 - 0.11 = 0.44
+0.44 > 0
+Answer: no",diamond,marginal,firing_squad,hard,False
+5243,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5245,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+V1->Y,V2->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,hard,True
+5246,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = execute)] - E[Y | do(X = release)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=death|X=execute) - P(Y=death|X=release)
+0.72 - 0.36 = 0.36
+0.36 > 0
+Answer: no",diamond,ate,firing_squad,hard,True
+5259,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5283,no,yes,"Let X = captain; V1 = corporal; V2 = private; Y = prisoner.
+X->V1,V2,V2->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.2
+0.2 - 0.6 = -0.4
+-0.4 < 0
+Answer: yes",diamond,nie,firing_squad,hard,False
+5284,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5288,no,yes,"Let X = captain executes prisoner; V1 = private; V2 = corporal; Y = prisoner dies.
+V2->Y,V1->V2,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.31
+P(Y=1 | X=1) = 0.68
+0.68 - 0.31 = 0.37
+0.37 > 0
+Answer: yes",diamond,ett,firing_squad,hard,False
+5291,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5294,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.16
+E[Y | X=1] = 0.81
+E[Y | X=0] = 0.29
+0.16*0.81 + 0.84*0.29 = 0.36
+0.36 > 0.5
+Answer: no",diamond,marginal,firing_squad,hard,True
+5306,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = execute)] - E[Y | do(X = release)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=death|X=execute) - P(Y=death|X=release)
+0.63 - 0.27 = 0.36
+0.36 > 0
+Answer: no",diamond,ate,firing_squad,hard,True
+5310,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5312,yes,no,"Let X = execute; V1 = captain; V2 = private; V3 = corporal; Y = death.
+V1->V2,V1->V3,V3->Y,V2->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.08
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.06
+0.06/0.08 - 0.27/0.92 = -0.23
+-0.23 < 0
+Answer: no",diamond,correlation,firing_squad,hard,False
+5313,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5321,yes,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y]
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+P(Y=1|X=1)*1 + P(Y=0|X=1)*0 - P(Y=1|X=0)*1 - P(Y=0|X=0)*0
+P(Y=1 | X=1) = 0.47
+P(Y=1 | X=0) = 0.07
+0.47 - 0.07 = 0.4
+0.4 > 0
+Answer: no",diamond,marginal,firing_squad,hard,False
+5331,yes,yes,"Let X = rainy season; V1 = season; V2 = sprinkler; V3 = weather; Y = wet ground.
+V1->V2,V1->V3,V3->Y,V2->Y
+X = rainy season
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+In the rainy season, V1 = 1. V1->V2: V2 = 1. V1->V3: V3 = 1. V3->Y: Y = 1. V2->Y: Y = 1.
+In the dry season, V1 = 0. V1->V2: V2 = 0. V1->V3: V3 = 0. V3->Y: Y = 0. V2->Y: Y = 0.
+P(Y=1|X=1) = 0.5
+P(Y=1|X=0) = 0.4
+0.5 - 0.4 = 0.1
+0.1 > 0
+Answer: yes",diamond,ate,floor_wet,hard,True
+5333,no,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1 | X=rainy) - P(Y=1 | X=dry)
+P(Y=1 | X=rainy) = 0.5
+P(Y=1 | X=dry) = 0.4
+0.5 - 0.4 = 0.1
+0.1 > 0
+Answer: yes",diamond,ett,floor_wet,hard,False
+5338,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.69 - 0.62 = 0.07
+0.07 > 0
+Answer: yes",diamond,nie,floor_wet,hard,True
+5339,yes,yes,"Let X = rainy season; V1 = sprinkler; V2 = weather; Y = wet ground.
+X->V1,V2->V1,V2->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.93
+P(Y=1 | X=0) = 0.62
+P(Y=1 | X=1) = 0.69
+0.93*0.69 + 0.07*0.62 = 0.64
+0.64 > 0.36
+Answer: yes",diamond,marginal,floor_wet,hard,True
+5342,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",diamond,backadj,floor_wet,hard,True
+5348,no,no,"Let X = rainy season; V1 = sprinkler; V2 = weather; Y = wet ground.
+X->V1,V2->V1,V2->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.98
+P(Y=1 | X=0) = 0.41
+P(Y=1 | X=1) = 0.38
+0.98*0.38 + 0.02*0.41 = 0.38
+0.38 > 0.5
+Answer: no",diamond,marginal,floor_wet,hard,True
+5352,no,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.44 - 0.46 = -0.02
+-0.02 < 0
+Answer: yes",diamond,ett,floor_wet,hard,False
+5367,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = dry)] - E[Y | do(X = rainy)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=dry) - P(Y=1|X=rainy)
+P(Y=1 | X = dry) = 0.57
+P(Y=1 | X = rainy) = 0.58
+0.57 - 0.58 = -0.01
+-0.01 < 0
+Answer: no",diamond,ett,floor_wet,hard,True
+5386,no,no,"Let X = rainy season; V1 = sprinkler; V2 = weather; Y = wet ground.
+X->V1,V2->V1,V2->Y,V1->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.84
+P(Y=1 | X=0) = 0.54
+P(Y=1 | X=1) = 0.43
+0.84*0.43 + 0.16*0.54 = 0.46
+0.46 > 0.54
+Answer: no",diamond,marginal,floor_wet,hard,True
+5392,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V2: no back-door path is blocked by V2, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,floor_wet,hard,True
+5400,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = dry)] - E[Y | do(X = rainy)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1 | X=dry) - P(Y=1 | X=rainy)
+P(Y=1 | X=dry) = 0.43
+P(Y=1 | X=rainy) = 0.53
+0.43 - 0.53 = -0.1
+-0.1 < 0
+Answer: no",diamond,ett,floor_wet,hard,True
+5408,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V2: no back-door path is blocked by V2, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",diamond,backadj,floor_wet,hard,True
+5420,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",diamond,backadj,floor_wet,hard,True
+5423,yes,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = dry)] - E[Y | do(X = rainy)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=dry) - P(Y=1|X=rainy)
+P(Y=1 | X = dry) = 0.66
+P(Y=1 | X = rainy) = 0.62
+0.66 - 0.62 = 0.04
+0.04 > 0
+Answer: yes",diamond,ett,floor_wet,hard,True
+5435,no,no,"Let X = rainy season; V1 = season; V2 = sprinkler; V3 = weather; Y = wet ground.
+V1->V2,V1->V3,V3->Y,V2->Y
+X = rainy season
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+In the rainy season, V1 = 1. V1->V2: V2 = 1. V1->V3: V3 = 1. V3->Y: Y = 1. V2->Y: Y = 1.
+In the dry season, V1 = 0. V1->V2: V2 = 0. V1->V3: V3 = 0. V3->Y: Y = 0. V2->Y: Y = 0.
+P(Y=1 | X=1) = 0.51
+P(Y=1 | X=0) = 0.5
+0.51 - 0.5 = 0.01
+0.01 > 0
+Answer: no",diamond,ate,floor_wet,hard,True
+5446,yes,yes,"Let X = season; V1 = weather; V2 = sprinkler; Y = ground.
+X->V2,X->V1,V1->Y,V2->Y
+E[Y | do(X = rainy)] - E[Y | do(X = dry)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=rainy) - P(Y=1|X=dry) = 0.45 - 0.56 = -0.11
+-0.11 < 0
+Answer: yes",diamond,nie,floor_wet,hard,True
+5450,yes,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+E[Y | do(X = dry)] - E[Y | do(X = rainy)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=dry) - P(Y=1|X=rainy)
+P(Y=1 | X = dry) = 0.56
+P(Y=1 | X = rainy) = 0.43
+0.56 - 0.43 = 0.13
+0.13 > 0
+Answer: yes",diamond,ett,floor_wet,hard,True
+5460,no,no,"Let X = rainy season; V1 = season; V2 = sprinkler; V3 = weather; Y = wet ground.
+V1->V2,V1->V3,V3->Y,V2->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a parent of V2 and V3. V3 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.54
+P(Y=1 | X=1) = 0.54
+0.54 - 0.54 = 0
+0 = 0
+Answer: no",diamond,ate,floor_wet,hard,True
+5579,no,yes,"Let X = Alice wakes up on time; V1 = traffic; Y = Alice arrives to school on time.
+X->Y,V1->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.37
+P(Y=1 | X=1) = 0.71
+0.71 - 0.37 = 0.34
+0.34 > 0
+Answer: yes",fork,ett,getting_late,hard,False
+5606,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,getting_late,hard,True
+5607,no,no,"Let X = Alice wakes up late; V1 = traffic; V2 = Alice arrives to school.
+X->V2,V1->V2
+E[V2 | do(X = 1)] - E[V2 | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(V2=1|X=1) - P(V2=1|X=0)
+P(V2=1 | X=0) = 0.42
+P(V2=1 | X=1) = 0.76
+0.76 - 0.42 = 0.34
+0.34 > 0
+Answer: no",fork,ate,getting_late,hard,True
+5617,yes,yes,"Let X = waking up late; V1 = traffic; V2 = Alice; Y = arriving on time.
+V2->X,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.11
+P(Y=1, X=0) = 0.47
+P(Y=1, X=1) = 0.1
+0.1/0.11 - 0.47/0.89 = 0.11
+0.11 > 0
+Answer: yes",fork,correlation,getting_late,hard,True
+5624,yes,yes,"Let X = waking up late; V1 = traffic; V2 = Alice; Y = arriving on time.
+V2->X,V1->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.12
+P(Y=1, X=0) = 0.37
+P(Y=1, X=1) = 0.09
+0.09/0.12 - 0.37/0.88 = 0.26
+0.26 > 0
+Answer: yes",fork,correlation,getting_late,hard,True
+5634,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,getting_late,hard,True
+5647,no,no,"Let X = wake up late; V1 = traffic; V2 = arrive on time.
+X->V2,V1->V2
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.05
+P(V2=1 | X=0) = 0.46
+P(V2=1 | X=1) = 0.78
+0.05*0.78 + 0.95*0.46 = 0.48
+0.48 > 0.52
+Answer: no",fork,marginal,getting_late,hard,True
+5661,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",fork,backadj,getting_late,hard,True
+5669,yes,no,"Let X = wake up late; V1 = traffic; V2 = arrive on time.
+X->V2,V1->V2
+P(V2)
+P(V2 | X=1)*P(X=1) + P(V2 | X=0)*P(X=0)
+P(X=1) = 0.11
+0.11*0.78 + 0.89*0.46 = 0.53
+0.53 > 0.5
+Answer: no",fork,marginal,getting_late,hard,False
+5673,yes,yes,"Let X = Alice wakes up; V1 = traffic; Y = Alice arrives at school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is also valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",fork,backadj,getting_late,hard,True
+5892,no,no,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = penguin death.
+X->V1,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.79
+P(Y=1 | X=1) = 0
+0 - 0.79 = -0.79
+-0.79 < 0
+Answer: no",mediation,correlation,penguin,hard,True
+5906,no,no,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = decision.
+Y->V1,Y->V2,V1->V2
+E[Y = 1] - E[Y = 0]
+There is no back-door path, so no adjustment is needed. The probability of penguin death is 29% with the elevator and 70% without it.
+Answer: no",mediation,ate,penguin,hard,True
+5928,no,yes,"Let X = elevator; V1 = penguin mood; V2 = penguin survival; Y = penguin death.
+X->V1,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0) = 0.32 - 0.75 = -0.43
+-0.43 < 0
+Answer: yes",mediation,marginal,penguin,hard,False
+5938,no,yes,"Let X = decision; V1 = penguin mood; V2 = penguin survival; Y = take stairs.
+X->V1,V1->V2
+Y->V1,V1->V2
+E[Y = 1, V1 = 1]: 0.21
+E[Y = 0, V1 = 1]: 0.67
+E[Y = 1, V1 = 0]: 0.65
+E[Y = 0, V1 = 0]: 0.13
+E[Y=1, V2=1] - E[Y=0, V2=1] = 0.21*0.5 + 0.67*0.33 - 0.65*0.5 - 0.13*0.33 = 0.13
+0.13 > 0
+Answer: yes",mediation,nde,penguin,hard,False
+5953,yes,yes,"Let X = stairs; V1 = penguin mood; V2 = penguin survival; Y = elevator.
+X->V1,V1->V2
+E[Y = 1, V1 = 1] - E[Y = 0, V1 = 1]
+P(V1=1|X=1)*P(V2=1|X=1,V1=1) + P(V1=0|X=1)*P(V2=1|X=1,V1=0)
+P(V1=1|X=1) = 0.4
+P(V2=1|X=1,V1=1) = 0.41
+P(V1=0|X=1) = 0.6
+P(V2=1|X=1,V1=0) = 0.59
+0.4*0.41 + 0.6*0.59 = 0.5
+P(V1=1|X=0)*P(V2=1|X=0,V1=1) + P(V1=0|X=0)*P(V2=1|X=0,V1=0)
+P(V1=1|X=0) = 0.68
+P(V2=1|X=0,V1=1) = 0.57
+P(V1=0|X=0) = 0.32
+P(V2=1|X=0,V1=0) = 0.77
+0.68*0.57 + 0.32*0.77 = 0.66
+0.5 - 0.66 = -0.16
+-0.16 < 0
+Answer: yes",mediation,nie,penguin,hard,True
+5957,no,yes,"Let X = decision; V1 = penguin mood; V2 = stairs; Y = penguin survival.
+X->V1,V1->Y,V2->Y
+E[Y | do(X = stairs)] - E[Y | do(X = elevator)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=stairs) - P(Y=1|X=elevator)
+P(Y=1 | X=stairs) = 0.9
+P(Y=1 | X=elevator) = 0.48
+0.9 - 0.48 = 0.42
+0.42 > 0
+Answer: yes",mediation,nie,penguin,hard,False
+6106,yes,no,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.5*0.48 + 0.5*0.76 = 0.62
+P(Y=1 | X=1) = 0.08*0.19 + 0.92*0.47 = 0.45
+0.45 - 0.62 = -0.17
+-0.17 < 0
+Answer: no",mediation,nie,blood_pressure,hard,False
+6127,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.19
+E[Y | X=0] = 0.64
+E[Y | X=1] = 0.31
+0.19*0.31 + 0.81*0.64 = 0.6
+0.6 > 0.5
+Answer: yes",mediation,marginal,blood_pressure,hard,True
+6141,no,yes,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.25*0.38 + 0.75*0.69 = 0.6
+P(Y=1 | X=1) = 0.2*0.04 + 0.8*0.34 = 0.29
+0.29 - 0.6 = -0.31
+-0.31 < 0
+Answer: yes",mediation,nie,blood_pressure,hard,False
+6156,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.63
+P(Y=1 | X=1) = 0.37
+0.37 - 0.63 = -0.26
+-0.26 < 0
+Answer: yes",mediation,nde,blood_pressure,hard,True
+6158,no,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.01
+E[Y | X=0] = 0.75
+E[Y | X=1] = 0.56
+0.01*0.56 + 0.99*0.75 = 0.75
+0.75 < 0.5
+Answer: yes",mediation,marginal,blood_pressure,hard,False
+6177,yes,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.06
+E[Y | X=0] = 0.37
+E[Y | X=1] = 0.37
+0.06*0.37 + 0.94*0.37 = 0.37
+0.37 = 0.37
+0.37 - 0.37 = 0
+Answer: no",mediation,marginal,blood_pressure,hard,False
+6200,yes,yes,"Let X = medication; V1 = heart condition; V2 = blood pressure; Y = healthy heart.
+V2->V1,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.46
+P(Y=1 | X=1) = 0.07
+0.07 - 0.46 = -0.39
+-0.39 < 0
+Answer: yes",mediation,nie,blood_pressure,hard,True
+6202,no,no,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.09
+E[Y | X=0] = 0.64
+E[Y | X=1] = 0.23
+0.09*0.23 + 0.91*0.64 = 0.61
+P(Y=1) = 0.61
+0.61 > 0.39
+Answer: no",mediation,marginal,blood_pressure,hard,True
+6214,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y]
+E[Y | X=1]*P(X=1) + E[Y | X=0]*P(X=0)
+P(X=1) = 0.03
+E[Y | X=0] = 0.45
+E[Y | X=1] = 0.31
+0.03*0.31 + 0.97*0.45 = 0.45
+0.45 < 0.5
+Answer: yes",mediation,marginal,blood_pressure,hard,True
+6249,yes,yes,"Let X = medication; V1 = blood pressure; V2 = heart condition; Y = healthy heart.
+X->V1,X->V2,V1->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.54*0.4 + 0.46*0.69 = 0.57
+P(Y=1 | X=1) = 0.28*0.07 + 0.72*0.44 = 0.35
+0.35 - 0.57 = -0.22
+-0.22 < 0
+Answer: yes",mediation,nde,blood_pressure,hard,True
+6255,no,no,"Let X = medication; V1 = blood pressure; Y = heart condition.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,blood_pressure,hard,True
+6268,no,no,"Let X = appearance; V1 = fame; V2 = talent.
+X->V1,V2->V1
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,celebrity,hard,True
+6272,yes,yes,"Let X = attractive; V1 = fame; V2 = talent.
+X->V1,V2->V1
+P(talent)
+P(talent | X=1)*P(X=1) + P(talent | X=0)*P(X=0)
+P(X=1) = 0.93
+P(talent | X=0) = 0.8
+P(talent | X=1) = 0.8
+0.93*0.8 + 0.07*0.8 = 0.8
+0.8 > 0.5
+Answer: yes",collision,marginal,celebrity,hard,True
+6285,yes,yes,"Let X = appearance; V1 = fame; V2 = talent.
+X->V1,V2->V1
+Back-door paths from X to V2: none
+Method 1 adjusts for nothing: no back-door path, so it is valid.
+Method 2 adjusts for V1: no back-door path, so it is valid.
+Both are valid, the smaller set is more correct.
+Answer: yes",collision,backadj,celebrity,hard,True
+6297,yes,no,"Let X = fame; V1 = appearance; V2 = talent.
+V1->X,V2->X
+X: V1,V2
+Back-door paths from V1 to V2: none
+Adjust for X: V1<-X<-V2: open given fame; V1->X,V2->X: open given fame; V1<-X<-V2: open given fame; V1->X,V2->X: open given fame
+A back-door path stays open given X, so adjusting for X is not valid.
+Answer: no",collision,collider_bias,celebrity,hard,False
+6298,no,no,"Let X = attractive appearance; V1 = fame; Y = talent.
+X->V1,Y->V1
+P(Y | do(X = 1)) - P(Y | do(X = 0))
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y | X=1) - P(Y | X=0)
+P(Y=1 | X=0, V1=1)*P(V1=1 | X=0) + P(Y=1 | X=1, V1=1)*P(V1=1 | X=1)
+P(V1=1 | X=0) = 0.06
+P(V1=1 | X=1) = 0.94
+0.78*0.06 + 0.68*0.94 - 0.9*0.06 - 0.88*0.94
+0.0468 - 0.2568 = -0.21
+-0.21 < 0
+Answer: no",collision,exp_away,celebrity,hard,True

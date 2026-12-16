@@ -1246,6 +1246,18 @@ NOTEBOOKS = {
     "g": {"0": [("d_trace_aux", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))],
           "1": [("d_trace_s1", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "1", "--n_train", "2000", "--n_eval", "300", "--bs", "12", "--train_hours", "2.0"))]},
 }""",
+    "R83_a": """{
+    "g": {"0": [("d_trace_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_trace_s1", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "1", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
+    "R83_b": """{
+    "g": {"0": [("d_trace_s2", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "2", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_ans_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "ans", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
+    "R83_c": """{
+    "g": {"0": [("d_ans_s1", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "ans", "--seed", "1", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_aux_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
@@ -1303,7 +1315,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def build():

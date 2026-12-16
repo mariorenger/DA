@@ -1,0 +1,2707 @@
+qtype,label,pred,raw,ok
+correlation,no,no,"Let X = junemi; V1 = rido; V2 = neph; Y = wuxe.
+V2->V1,X->V1,X->V2,Y->V1,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.55
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.5
+0.5/0.55 - 0.27/0.45 = 0.11
+0.11 > 0
+Answer: no",True
+correlation,no,yes,"Let X = traffic; V1 = income; V2 = bonus; Y = price.
+V1->V2,X->V2,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.17
+P(Y=1, X=0) = 0.82
+P(Y=1, X=1) = 0.16
+0.16/0.17 - 0.82/0.83 = 0.03
+0.03 > 0
+Answer: yes",False
+ate,no,no,"Let X = qiri; V1 = voze; V2 = bufa; Y = riju.
+V1->Y,X->V1,X->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.9
+P(Y=1 | X=1) = 0.67
+0.67 - 0.9 = -0.23
+-0.23 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = juqi; V1 = hovo; V2 = kyvoka; V3 = hoze; Y = phdoze.
+V1->X,V1->Y,V2->X,V2->Y,V3->Y,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.2
+P(Y=1 | X=0) = 0.86
+P(Y=1 | X=1) = 0.7
+0.2*0.7 + 0.8*0.86 = 0.8
+0.8 > 0.5
+Answer: yes",True
+backadj,yes,yes,"Let X = vofa; V1 = juri; V2 = taze; V3 = nezu; Y = fawu.
+V1->V2,V1->X,V1->Y,V3->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given juri; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = grades; V1 = fitness; V2 = traffic; Y = yield.
+V1->V2,V1->X,V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.22
+0.22 - 0.05 = 0.17
+0.17 > 0
+Answer: yes",True
+marginal,no,no,"Let X = xexe; V1 = buxe; V2 = kyxe; Y = vomi.
+V1->X,V1->Y,V2->X,V2->Y,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.45
+P(Y=1 | X=0) = 0.49
+P(Y=1 | X=1) = 0.2
+0.45*0.2 + 0.55*0.49 = 0.35
+0.35 > 0.5
+Answer: no",True
+correlation,yes,yes,"Let X = fitness; V1 = stress; V2 = exercise; Y = demand.
+V1->V2,V1->X,V2->X,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.94
+P(Y=1, X=0) = 0.05
+P(Y=1, X=1) = 0.24
+0.24/0.94 - 0.05/0.06 = -0.13
+-0.13 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = loqibu; V1 = jujubu; V2 = doqiwu; V3 = juxeka; Y = zegiph.
+V1->V2,V1->X,V1->Y,V3->V2,X->V2,Y->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given jujubu; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = voxe; V1 = loxe; V2 = voka; Y = phzeju.
+V1->X,V2->V1,Y->V2
+Back-door paths from X to Y: X<-V1<-V2<-Y
+Method 1 adjusts for V1: X<-V1<-V2<-Y: blocked given loxe; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = price; V1 = fatigue; V2 = mood; Y = bonus.
+V1->V2,V1->X,V1->Y,X->V2,X->Y,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.54
+P(Y=1, X=0) = 0.45
+P(Y=1, X=1) = 0.15
+0.15/0.54 - 0.45/0.46 = -0.76
+-0.76 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = mimi; V1 = qiri; V2 = nedolo; Y = zefa.
+V1->V2,V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given qiri; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = exercise; V1 = yield; V2 = sleep; Y = wealth.
+V1->Y,V2->Y,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.42
+P(Y=1 | X=1) = 0.95
+0.95 - 0.42 = 0.53
+0.53 > 0
+Answer: yes",True
+backadj,no,no,"Let X = zudo; V1 = wukyne; V2 = logilo; V3 = tazune; Y = wutafa.
+V1->V2,V1->X,V3->V2,V3->X,X->V2,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V1: X<-Y: open given wukyne; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = harvest; V1 = mood; V2 = bonus; Y = price.
+V1->V2,X->V1,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,no,no,"Let X = diet; V1 = rent; V2 = income; Y = harvest.
+V2->V1,V2->X,Y->V1,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.32
+P(Y=1, X=0) = 0.06
+P(Y=1, X=1) = 0.31
+0.31/0.32 - 0.06/0.68 = 0.66
+0.66 > 0
+Answer: no",True
+ate,no,no,"Let X = salary; V1 = wealth; V2 = fitness; V3 = rent; Y = rainfall.
+V1->V2,V3->V1,V3->X,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.44
+P(Y=1 | X=1) = 0.19
+0.19 - 0.44 = -0.25
+-0.25 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = hori; V1 = wumi; V2 = rilo; V3 = mifa; Y = xeze.
+V1->V2,V3->V2,V3->X,X->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.23
+P(Y=1 | X=0) = 0.72
+P(Y=1 | X=1) = 0.35
+0.23*0.35 + 0.77*0.72 = 0.62
+0.62 > 0.5
+Answer: yes",True
+marginal,yes,yes,"Let X = farika; V1 = bubuxe; V2 = wuph; V3 = xewumi; Y = voze.
+V1->V3,V2->V1,V2->V3,V2->X,X->V3,Y->V3
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.45
+P(Y=1 | X=0) = 0.74
+P(Y=1 | X=1) = 0.7
+0.45*0.7 + 0.55*0.74 = 0.73
+0.73 > 0.5
+Answer: yes",True
+backadj,yes,yes,"Let X = yield; V1 = salary; V2 = diet; V3 = rainfall; Y = attendance.
+V1->V3,V1->X,V1->Y,V2->V3,V2->Y,X->V3
+Back-door paths from X to Y: X<-V1->Y, X<-V1->V3<-V2->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given salary; X<-V1->V3<-V2->Y: blocked given salary; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,yes,yes,"Let X = kami; V1 = logimi; V2 = mimi; Y = xefa.
+V1->X,V1->Y,X->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.62
+P(Y=1, X=0) = 0.37
+P(Y=1, X=1) = 0.12
+0.12/0.62 - 0.37/0.38 = -0.73
+-0.73 < 0
+Answer: yes",True
+correlation,no,no,"Let X = exercise; V1 = yield; V2 = health; Y = attendance.
+X->V1,X->V2,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.37
+P(Y=1, X=0) = 0.6
+P(Y=1, X=1) = 0.36
+0.36/0.37 - 0.6/0.63 = 0.03
+0.03 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = mood; V1 = price; V2 = health; V3 = demand; Y = diet.
+V1->Y,V2->V1,V2->V3,V2->X,V2->Y,X->V3
+Back-door paths from X to Y: X<-V2->V1->Y, X<-V2->Y
+Method 1 adjusts for V2: X<-V2->V1->Y: blocked given health; X<-V2->Y: blocked given health; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V1->Y, X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = hofa; V1 = vohoka; V2 = givo; Y = xeho.
+V1->X,V1->Y,V2->V1,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given vohoka; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = fazuju; V1 = phne; V2 = lodo; Y = lone.
+V1->V2,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.2
+P(Y=1 | X=1) = 0.58
+0.58 - 0.2 = 0.38
+0.38 > 0
+Answer: no",True
+backadj,no,no,"Let X = tuition; V1 = demand; V2 = health; V3 = bonus; Y = sleep.
+V1->V3,V3->V2,V3->Y,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+marginal,yes,yes,"Let X = voho; V1 = juho; V2 = zeqizu; V3 = wulo; Y = zugi.
+V2->V1,V2->X,V3->V2,V3->X,Y->V1
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.16
+P(Y=1 | X=0) = 0.78
+P(Y=1 | X=1) = 0.07
+0.16*0.07 + 0.84*0.78 = 0.66
+0.66 > 0.5
+Answer: yes",True
+ate,yes,yes,"Let X = mood; V1 = noise; V2 = diet; V3 = attendance; Y = yield.
+V1->Y,V2->V3,V2->Y,X->V1,X->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.79
+P(Y=1 | X=1) = 0.97
+0.97 - 0.79 = 0.18
+0.18 > 0
+Answer: yes",True
+ate,no,yes,"Let X = sleep; V1 = traffic; V2 = grades; Y = diet.
+V1->X,V1->Y,V2->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.13
+P(Y=1 | X=1) = 0.06
+0.06 - 0.13 = -0.07
+-0.07 < 0
+Answer: yes",False
+backadj,yes,yes,"Let X = xemi; V1 = qikata; V2 = budolo; Y = zeqi.
+V1->Y,V2->V1,V2->X
+Back-door paths from X to Y: X<-V2->V1->Y
+Method 1 adjusts for V1: X<-V2->V1->Y: blocked given qikata; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = salary; V1 = tuition; V2 = stress; Y = fatigue.
+V1->V2,V2->Y,X->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.53
+P(Y=1 | X=0) = 0.21
+P(Y=1 | X=1) = 0.41
+0.53*0.41 + 0.47*0.21 = 0.32
+0.32 > 0.5
+Answer: no",True
+ate,no,no,"Let X = mood; V1 = salary; V2 = grades; V3 = traffic; Y = price.
+V1->V2,V3->V1,V3->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.84
+P(Y=1 | X=1) = 0.25
+0.25 - 0.84 = -0.59
+-0.59 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = juxe; V1 = mita; V2 = fanevo; V3 = faju; Y = nezuph.
+V1->X,V2->Y,V3->V2,V3->X
+Back-door paths from X to Y: X<-V3->V2->Y
+Method 1 adjusts for V2: X<-V3->V2->Y: blocked given fanevo; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = wealth; V1 = exercise; V2 = weather; Y = bonus.
+X->V1,X->Y,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.39
+0.39 - 0.05 = 0.34
+0.34 > 0
+Answer: no",True
+ate,yes,yes,"Let X = kajuho; V1 = kazufa; V2 = rivo; V3 = zuzu; Y = gixe.
+V1->Y,V2->V3,X->V2,X->Y,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.91
+0.91 - 0.38 = 0.53
+0.53 > 0
+Answer: yes",True
+backadj,no,no,"Let X = harvest; V1 = price; V2 = exercise; Y = salary.
+X->V1,Y->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = zutavo; V1 = phlo; V2 = tabu; Y = nedo.
+V1->Y,V2->X,V2->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given tabu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = mimiqi; V1 = juzulo; V2 = faho; V3 = givo; Y = zenewu.
+V2->V1,V3->V1,X->V3,Y->V2,Y->V3,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.67
+P(Y=1, X=0) = 0.3
+P(Y=1, X=1) = 0.24
+0.24/0.67 - 0.3/0.33 = -0.33
+-0.33 < 0
+Answer: no",True
+ate,no,no,"Let X = income; V1 = tuition; V2 = rent; V3 = bonus; Y = price.
+V1->V3,V2->Y,V3->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.31
+P(Y=1 | X=1) = 0.61
+0.61 - 0.31 = 0.3
+0.3 > 0
+Answer: no",True
+ate,no,no,"Let X = rikyka; V1 = zelo; V2 = hori; Y = zuzeph.
+V1->V2,V1->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.13
+P(Y=1 | X=1) = 0.85
+0.85 - 0.13 = 0.72
+0.72 > 0
+Answer: no",True
+marginal,no,no,"Let X = lolo; V1 = buky; V2 = voqi; Y = logi.
+V1->V2,X->V2,X->Y,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.17
+P(Y=1 | X=0) = 0.3
+P(Y=1 | X=1) = 0.92
+0.17*0.92 + 0.83*0.3 = 0.4
+0.4 > 0.5
+Answer: no",True
+marginal,yes,yes,"Let X = grades; V1 = harvest; V2 = wealth; V3 = rent; Y = pollution.
+V1->V2,V1->X,V2->V3,V2->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.58
+P(Y=1 | X=0) = 0.43
+P(Y=1 | X=1) = 0.8
+0.58*0.8 + 0.42*0.43 = 0.65
+0.65 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = mifaka; V1 = zedo; V2 = kaho; V3 = kydomi; Y = dobuze.
+V1->Y,V2->X,V2->Y,V3->Y,Y->X
+Back-door paths from X to Y: X<-Y, X<-V2->Y, X<-V2<-V1->Y
+Method 1 adjusts for V1: X<-Y: open given zedo; X<-V2->Y: open given zedo; X<-V2<-V1->Y: blocked given zedo; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, X<-V2->Y, X<-V2<-V1->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,yes,yes,"Let X = bumifa; V1 = kane; V2 = fahomi; Y = rido.
+V2->Y,X->V1,X->V2,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.14
+P(Y=1, X=0) = 0.34
+P(Y=1, X=1) = 0.13
+0.13/0.14 - 0.34/0.86 = 0.16
+0.16 > 0
+Answer: yes",True
+marginal,yes,yes,"Let X = voju; V1 = xeka; V2 = mijuzu; Y = hofa.
+V2->Y,X->V2,X->V1,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.15
+P(Y=1 | X=0) = 0.78
+P(Y=1 | X=1) = 0.83
+0.15*0.83 + 0.85*0.78 = 0.79
+0.79 > 0.5
+Answer: yes",True
+backadj,yes,yes,"Let X = salary; V1 = price; V2 = income; Y = sleep.
+V1->V2,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V2<-V1->Y
+Method 1 adjusts for V2: X<-V2<-V1->Y: blocked given income; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = taka; V1 = neky; V2 = juqiwu; Y = gimiju.
+V1->V2,V2->X,Y->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.13
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.96
+0.13*0.96 + 0.87*0.05 = 0.15
+0.15 > 0.5
+Answer: no",True
+ate,yes,yes,"Let X = traffic; V1 = salary; V2 = pollution; Y = harvest.
+V1->V2,V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.45
+P(Y=1 | X=1) = 0.95
+0.95 - 0.45 = 0.5
+0.5 > 0
+Answer: yes",True
+backadj,yes,yes,"Let X = diet; V1 = price; V2 = harvest; Y = mood.
+V1->V2,V2->X,Y->V2
+Back-door paths from X to Y: X<-V2<-Y
+Method 1 adjusts for V2: X<-V2<-Y: blocked given harvest; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = attendance; V1 = price; V2 = income; V3 = wealth; Y = diet.
+V1->V2,V3->V1,V3->X,V2->Y
+Back-door paths from X to Y: X<-V3->V1->V2->Y
+Method 1 adjusts for V3: X<-V3->V1->V2->Y: blocked given wealth; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = noise; V1 = stress; V2 = fitness; V3 = price; Y = mood.
+V2->V1,V2->X,V3->V1,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V1<-V3->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given fitness; X<-V2->V1<-V3->Y: blocked given fitness; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = mood; V1 = fitness; V2 = stress; Y = price.
+V2->V1,V2->X,Y->V1,Y->V2,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.32
+P(Y=1, X=0) = 0.29
+P(Y=1, X=1) = 0.31
+0.31/0.32 - 0.29/0.68 = 0.16
+0.16 > 0
+Answer: no",True
+marginal,yes,yes,"Let X = kaloze; V1 = qivo; V2 = xene; Y = faholo.
+V2->V1,V2->X,V2->Y,X->Y,Y->V1
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.78
+P(Y=1 | X=0) = 0.35
+P(Y=1 | X=1) = 0.69
+0.78*0.69 + 0.22*0.35 = 0.62
+0.62 > 0.5
+Answer: yes",True
+ate,yes,yes,"Let X = qikyfa; V1 = zeho; V2 = loneta; V3 = kyvo; Y = fata.
+V2->V3,V3->Y,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.26
+P(Y=1 | X=1) = 0.89
+0.89 - 0.26 = 0.63
+0.63 > 0
+Answer: yes",True
+ate,yes,yes,"Let X = stress; V1 = price; V2 = noise; Y = wealth.
+V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.93
+P(Y=1 | X=1) = 0.18
+0.18 - 0.93 = -0.75
+-0.75 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = dobu; V1 = wuvo; V2 = xeky; Y = kymi.
+V1->Y,V2->X,V2->Y,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given xeky; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = kariwu; V1 = qixe; V2 = dorize; Y = vokyri.
+V1->Y,V2->V1,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.91
+P(Y=1 | X=1) = 0.32
+0.32 - 0.91 = -0.59
+-0.59 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = yield; V1 = harvest; V2 = rent; V3 = salary; Y = grades.
+V2->V1,V2->Y,X->V2,X->V1,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.72
+P(Y=1 | X=1) = 0.63
+0.63 - 0.72 = -0.09
+-0.09 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = zevo; V1 = lozeka; V2 = loxewu; Y = hogi.
+V1->V2,V1->X,V1->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given lozeka; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = stress; V1 = diet; V2 = wealth; Y = exercise.
+V1->V2,V1->Y,V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2<-V1->Y, X<-V2->Y. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.75
+P(Y=1 | X=0, V2=0) = 0.27
+P(Y=1 | X=1, V2=0) = 0.55
+P(Y=1 | X=0, V2=1) = 0.31
+P(Y=1 | X=1, V2=1) = 0.96
+0.25*(0.55 - 0.27) + 0.75*(0.96 - 0.31) = 0.5
+0.5 > 0
+Answer: yes",True
+backadj,yes,yes,"Let X = nedo; V1 = wutami; V2 = kyvo; Y = kyta.
+V2->V1,V2->X,V2->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given kyvo; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = kami; V1 = kamita; V2 = faze; V3 = zuze; Y = migi.
+V1->V3,V1->Y,V2->V1,V2->X,V3->Y,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.94
+P(Y=1 | X=0) = 0.54
+P(Y=1 | X=1) = 0.21
+0.94*0.21 + 0.06*0.54 = 0.24
+0.24 > 0.5
+Answer: no",True
+ate,yes,yes,"Let X = juky; V1 = lone; V2 = nezebu; V3 = tane; Y = bujugi.
+V1->V3,V2->V3,V2->V1,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.49
+P(Y=1 | X=1) = 0.36
+0.36 - 0.49 = -0.13
+-0.13 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = kavogi; V1 = zemi; V2 = ridodo; V3 = ririvo; Y = lozu.
+V1->V2,V1->V3,V2->X,Y->V1,Y->V2,Y->V3
+Back-door paths from X to Y: X<-V2<-V1<-Y, X<-V2<-V1->V3<-Y
+Method 1 adjusts for V2: X<-V2<-V1<-Y: blocked given ridodo; X<-V2<-V1->V3<-Y: blocked given ridodo; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1<-Y, X<-V2<-V1->V3<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = wulofa; V1 = newu; V2 = xevo; V3 = zeky; Y = juqi.
+V1->X,V2->V1,V2->X,V2->Y,X->V3,X->Y
+Back-door paths from X to Y: X<-V1<-V2->Y, X<-V2->Y
+Method 1 adjusts for V3: X<-V1<-V2->Y: open given zeky; X<-V2->Y: open given zeky; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = attendance; V1 = rent; V2 = bonus; Y = tuition.
+V1->X,V1->Y,V2->X
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given rent; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = stress; V1 = pollution; V2 = fitness; Y = exercise.
+V2->V1,V2->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+marginal,yes,yes,"Let X = exercise; V1 = mood; V2 = demand; V3 = sleep; Y = weather.
+V1->X,V3->V2,V3->Y,Y->V1
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.92
+P(Y=1 | X=0) = 0.9
+P(Y=1 | X=1) = 0.72
+0.92*0.72 + 0.08*0.9 = 0.76
+0.76 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = doka; V1 = wuwu; V2 = xejudo; V3 = zunexe; Y = miky.
+V1->V2,V3->V2,V3->Y,X->V2,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+backadj,no,no,"Let X = gimi; V1 = kaph; V2 = jujune; V3 = rivo; Y = rizuky.
+V1->V3,V2->V3,Y->V3,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V2: X<-Y: open given jujune; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = netami; V1 = hoxezu; V2 = qiwu; Y = gixe.
+V1->X,V2->V1,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V1<-V2->X. Adjust for V1, which blocks them and is not a descendant of X. V2 is not needed.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(V1=1) = 0.92
+P(Y=1 | X=0, V1=0) = 0.29
+P(Y=1 | X=1, V1=0) = 0.95
+P(Y=1 | X=0, V1=1) = 0.51
+P(Y=1 | X=1, V1=1) = 0.17
+0.08*(0.95 - 0.29) + 0.92*(0.17 - 0.51) = -0.33
+-0.33 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = diet; V1 = mood; V2 = yield; V3 = pollution; Y = harvest.
+V2->V1,V3->V2,V3->Y,X->V2,X->V3,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.77
+P(Y=1 | X=1) = 0.48
+0.48 - 0.77 = -0.29
+-0.29 < 0
+Answer: yes",True
+correlation,no,no,"Let X = bugiho; V1 = voju; V2 = domi; Y = wuhoph.
+V1->Y,X->V1,X->V2,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.19
+P(Y=1, X=0) = 0.8
+P(Y=1, X=1) = 0.04
+0.04/0.19 - 0.8/0.81 = -0.73
+-0.73 < 0
+Answer: no",True
+correlation,no,yes,"Let X = mine; V1 = voqiri; V2 = talo; Y = loky.
+V2->V1,V2->X,V2->Y,Y->V1,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.33
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.1
+0.1/0.33 - 0.27/0.67 = 0.13
+0.13 > 0
+Answer: yes",False
+ate,no,no,"Let X = weather; V1 = diet; V2 = fatigue; Y = bonus.
+V1->V2,X->V1,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.14
+P(Y=1 | X=1) = 0.06
+0.06 - 0.14 = -0.08
+-0.08 < 0
+Answer: no",True
+backadj,no,no,"Let X = wuvobu; V1 = qine; V2 = hofa; V3 = fabu; Y = tawu.
+V1->Y,V2->X,V3->X,X->V1,X->Y
+Back-door paths from X to Y: X<-V1->Y, X<-V3->X, X<-V2->X
+Method 1 adjusts for V1: X<-V1->Y: blocked given qine; X<-V3->X: open given qine; X<-V2->X: open given qine; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, X<-V3->X, X<-V2->X, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+marginal,yes,yes,"Let X = rainfall; V1 = fitness; V2 = health; Y = yield.
+V2->V1,V2->Y,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.97
+P(Y=1 | X=0) = 0.92
+P(Y=1 | X=1) = 0.72
+0.97*0.72 + 0.03*0.92 = 0.73
+0.73 > 0.5
+Answer: yes",True
+marginal,yes,yes,"Let X = bonus; V1 = rainfall; V2 = yield; V3 = income; Y = wealth.
+V2->V1,V2->X,Y->V3,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.09
+P(Y=1 | X=0) = 0.7
+P(Y=1 | X=1) = 0.69
+0.09*0.69 + 0.91*0.7 = 0.7
+0.7 > 0.5
+Answer: yes",True
+marginal,yes,yes,"Let X = phri; V1 = phfawu; V2 = phne; Y = zumiho.
+V1->Y,V2->V1,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.83
+P(Y=1 | X=0) = 0.67
+P(Y=1 | X=1) = 0.96
+0.83*0.96 + 0.17*0.67 = 0.91
+0.91 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = phfa; V1 = xezewu; V2 = juwu; V3 = phkata; Y = jujugi.
+V2->V1,V2->X,V2->Y,V3->Y,X->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V3: X<-V2->Y: open given phkata; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,no,no,"Let X = xexe; V1 = tado; V2 = kymi; V3 = dolo; Y = taky.
+V1->Y,V2->X,V3->Y,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.16
+P(Y=1 | X=1) = 0.09
+0.09 - 0.16 = -0.07
+-0.07 < 0
+Answer: no",True
+marginal,no,no,"Let X = fafa; V1 = bulo; V2 = judo; V3 = mitabu; Y = vowu.
+V1->V2,V1->Y,V2->X,V3->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.68
+P(Y=1 | X=0) = 0.11
+P(Y=1 | X=1) = 0.23
+0.68*0.23 + 0.32*0.11 = 0.2
+0.2 > 0.5
+Answer: no",True
+ate,no,no,"Let X = famiqi; V1 = tagi; V2 = howu; Y = faky.
+V1->V2,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.24
+P(Y=1 | X=1) = 0.07
+0.07 - 0.24 = -0.17
+-0.17 < 0
+Answer: no",True
+marginal,no,no,"Let X = diet; V1 = exercise; V2 = stress; Y = fatigue.
+V2->V1,X->V1,X->V2,Y->V1,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.63
+P(Y=1 | X=0) = 0.35
+P(Y=1 | X=1) = 0.18
+0.63*0.18 + 0.37*0.35 = 0.24
+0.24 > 0.5
+Answer: no",True
+marginal,no,no,"Let X = rent; V1 = exercise; V2 = sleep; Y = health.
+V1->X,V2->X,Y->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.31
+P(Y=1 | X=0) = 0.56
+P(Y=1 | X=1) = 0.11
+0.31*0.11 + 0.69*0.56 = 0.41
+0.41 > 0.5
+Answer: no",True
+backadj,yes,yes,"Let X = exercise; V1 = rent; V2 = wealth; V3 = noise; Y = health.
+V2->V3,V2->X,V2->Y,X->V3,Y->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given wealth; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = exercise; V1 = fatigue; V2 = income; Y = yield.
+V2->V1,V2->X,X->V1,Y->V2,Y->X
+Back-door paths from X to Y: X<-Y, X<-V2<-Y
+Method 1 adjusts for V2: X<-Y: open given income; X<-V2<-Y: blocked given income; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, X<-V2<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,no,no,"Let X = wutafa; V1 = kaph; V2 = lovo; V3 = phlomi; Y = takami.
+V1->Y,V2->V3,V2->Y,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.95
+P(Y=1 | X=1) = 0.61
+0.61 - 0.95 = -0.34
+-0.34 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = harvest; V1 = price; V2 = wealth; Y = fatigue.
+V1->X,X->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.72
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.96
+0.72*0.96 + 0.28*0.6 = 0.85
+0.85 > 0.5
+Answer: yes",True
+backadj,yes,yes,"Let X = zujubu; V1 = faze; V2 = kyfa; V3 = zurine; Y = zephne.
+V1->V2,V1->X,V1->Y,V3->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given faze; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = kyph; V1 = giho; V2 = tari; Y = wukari.
+V2->V1,V2->Y,X->V1,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.14
+P(Y=1 | X=0) = 0.51
+P(Y=1 | X=1) = 0.21
+0.14*0.21 + 0.86*0.51 = 0.47
+0.47 > 0.5
+Answer: no",True
+backadj,no,no,"Let X = taneta; V1 = lojuwu; V2 = falozu; Y = hoju.
+V2->Y,X->V1,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,no,no,"Let X = weather; V1 = fitness; V2 = health; V3 = price; Y = salary.
+V1->Y,V3->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.7
+P(Y=1 | X=1) = 0.6
+0.6 - 0.7 = -0.1
+-0.1 < 0
+Answer: no",True
+backadj,no,no,"Let X = dozu; V1 = fata; V2 = wugi; Y = zeho.
+V1->Y,V2->V1,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V1: X<-Y: open given fata; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = jumilo; V1 = lobu; V2 = voze; V3 = faqize; Y = dovo.
+V1->V3,V2->V1,V2->V3,V2->X,V2->Y,X->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given voze; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = grades; V1 = attendance; V2 = weather; V3 = fitness; Y = salary.
+V2->V1,V2->X,V2->Y,V3->V1,V3->V2
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given weather; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = givolo; V1 = wulone; V2 = zuzu; V3 = miqi; Y = lone.
+V1->Y,V3->V2,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given miqi; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = rainfall; V1 = traffic; V2 = attendance; V3 = exercise; Y = harvest.
+V1->X,V2->X,V3->V2,V3->X,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V3: X<-Y: open given exercise; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,no,no,"Let X = fazezu; V1 = kaju; V2 = zudo; Y = phwu.
+V1->V2,V1->X,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.04
+P(Y=1, X=0) = 0.79
+P(Y=1, X=1) = 0.03
+0.03/0.04 - 0.79/0.96 = -0.77
+-0.77 < 0
+Answer: no",True
+correlation,no,no,"Let X = xetavo; V1 = vophwu; V2 = tafa; Y = kaka.
+V2->X,Y->V1,Y->V2,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.65
+P(Y=1, X=0) = 0.34
+P(Y=1, X=1) = 0.2
+0.2/0.65 - 0.34/0.35 = -0.6
+-0.6 < 0
+Answer: no",True
+correlation,yes,yes,"Let X = income; V1 = health; V2 = grades; Y = tuition.
+V2->V1,V2->X,X->V1,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.68
+P(Y=1, X=0) = 0.31
+P(Y=1, X=1) = 0.11
+0.11/0.68 - 0.31/0.32 = -0.83
+-0.83 < 0
+Answer: yes",True
+ate,no,no,"Let X = bonus; V1 = price; V2 = rainfall; Y = harvest.
+V1->V2,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.3
+P(Y=1 | X=1) = 0.95
+0.95 - 0.3 = 0.65
+0.65 > 0
+Answer: no",True
+correlation,yes,yes,"Let X = juka; V1 = tane; V2 = miphph; Y = juqifa.
+V1->X,V2->V1,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.73
+P(Y=1, X=0) = 0.26
+P(Y=1, X=1) = 0.72
+0.72/0.73 - 0.26/0.27 = 0.13
+0.13 > 0
+Answer: yes",True
+correlation,yes,yes,"Let X = wuxe; V1 = wugi; V2 = hodo; V3 = phvolo; Y = giju.
+V1->Y,V2->V3,V2->Y,X->V1,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.17
+P(Y=1, X=0) = 0.67
+P(Y=1, X=1) = 0.16
+0.16/0.17 - 0.67/0.83 = 0.16
+0.16 > 0
+Answer: yes",True
+marginal,yes,yes,"Let X = sleep; V1 = attendance; V2 = fatigue; V3 = diet; Y = income.
+V2->V1,V2->X,V2->Y,V3->Y,X->V1,X->V3
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.37
+P(Y=1 | X=0) = 0.43
+P(Y=1 | X=1) = 0.82
+0.37*0.82 + 0.63*0.43 = 0.6
+0.6 > 0.5
+Answer: yes",True
+ate,no,no,"Let X = wuta; V1 = dokyxe; V2 = bukyri; Y = doqi.
+V1->V2,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.8
+0.8 - 0.58 = 0.22
+0.22 > 0
+Answer: no",True
+ate,no,no,"Let X = juta; V1 = kyfaph; V2 = miri; Y = bubu.
+V1->V2,X->Y,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.67
+P(Y=1 | X=1) = 0.95
+0.95 - 0.67 = 0.28
+0.28 > 0
+Answer: no",True
+ate,yes,yes,"Let X = yield; V1 = diet; V2 = tuition; V3 = salary; Y = harvest.
+V1->V2,V1->V3,V1->Y,V3->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V3<-V1->Y. Adjust for V1, which blocks them and is not a descendant of X. V3 is a descendant of X, so it is not adjusted for.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(V1=1) = 0.15
+P(Y=1 | X=0, V1=0) = 0.18
+P(Y=1 | X=1, V1=0) = 0.5
+P(Y=1 | X=0, V1=1) = 0.5
+P(Y=1 | X=1, V1=1) = 0.24
+0.85*(0.5 - 0.18) + 0.15*(0.24 - 0.5) = 0.29
+0.29 > 0
+Answer: yes",True
+correlation,no,no,"Let X = yield; V1 = tuition; V2 = weather; Y = rainfall.
+V1->V2,X->V2,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.23
+P(Y=1, X=0) = 0.19
+P(Y=1, X=1) = 0.22
+0.22/0.23 - 0.19/0.77 = 0.11
+0.11 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = newu; V1 = xeqi; V2 = phphju; Y = kygine.
+V1->V2,V1->X,V1->Y,Y->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given xeqi; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,no,"Let X = demand; V1 = pollution; V2 = traffic; V3 = harvest; Y = bonus.
+V1->V2,V1->X,V2->V3,V2->Y,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.22
+P(Y=1 | X=1) = 0.7
+0.7 - 0.22 = 0.48
+0.48 > 0
+Answer: no",False
+ate,no,no,"Let X = kyho; V1 = jufa; V2 = rinezu; V3 = xefa; Y = hone.
+V1->V2,V1->Y,V2->V3,V2->Y,X->V2,X->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.06
+P(Y=1 | X=1) = 0.52
+0.52 - 0.06 = 0.46
+0.46 > 0
+Answer: no",True
+marginal,no,no,"Let X = kamiri; V1 = zelo; V2 = kyzeph; Y = doho.
+V1->X,Y->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.51
+P(Y=1 | X=0) = 0.12
+P(Y=1 | X=1) = 0.46
+0.51*0.46 + 0.49*0.12 = 0.3
+0.3 > 0.5
+Answer: no",True
+correlation,yes,yes,"Let X = zeph; V1 = neky; V2 = zufawu; V3 = juju; Y = wuwuwu.
+V1->V3,V1->Y,V2->X,V2->Y,X->V3
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.21
+P(Y=1, X=0) = 0.17
+P(Y=1, X=1) = 0.2
+0.2/0.21 - 0.17/0.79 = 0.16
+0.16 > 0
+Answer: yes",True
+correlation,no,yes,"Let X = grades; V1 = weather; V2 = fitness; V3 = sleep; Y = health.
+V1->Y,V2->V3,V2->Y,X->V3
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.78
+P(Y=1, X=0) = 0.21
+P(Y=1, X=1) = 0.77
+0.77/0.78 - 0.21/0.22 = -0.01
+-0.01 < 0
+Answer: yes",False
+backadj,no,no,"Let X = faka; V1 = loph; V2 = gifane; V3 = wuqi; Y = hone.
+V1->X,V2->V1,V2->Y,V3->X,V3->Y,Y->X
+Back-door paths from X to Y: X<-V1<-V2->Y, X<-V3->Y
+Method 1 adjusts for V2: X<-V1<-V2->Y: blocked given gifane; X<-V3->Y: open given gifane; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, X<-V3->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+marginal,no,no,"Let X = kyzu; V1 = holoky; V2 = volo; V3 = lonexe; Y = dokydo.
+V1->V3,V2->V3,X->V1,X->V3,X->Y,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.91
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.25
+0.91*0.25 + 0.09*0.6 = 0.3
+0.3 > 0.5
+Answer: no",True
+marginal,no,no,"Let X = mood; V1 = health; V2 = fatigue; Y = pollution.
+V1->Y,V2->X,X->V1,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.85
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.18
+0.85*0.18 + 0.15*0.6 = 0.26
+0.26 > 0.5
+Answer: no",True
+backadj,yes,yes,"Let X = tagi; V1 = hoqi; V2 = voze; Y = voxe.
+V2->X,X->V1,Y->V2,Y->V1
+Back-door paths from X to Y: X<-V2<-Y
+Method 1 adjusts for V2: X<-V2<-Y: blocked given voze; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = lota; V1 = kyloxe; V2 = lodozu; Y = riky.
+V1->V2,X->V2,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.6
+P(Y=1, X=0) = 0.11
+P(Y=1, X=1) = 0.59
+0.59/0.6 - 0.11/0.4 = 0.76
+0.76 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = salary; V1 = tuition; V2 = noise; Y = exercise.
+V1->V2,V1->X,V1->Y,V2->X
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given tuition; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = diet; V1 = fitness; V2 = price; Y = mood.
+V1->X,V2->V1,V2->Y,X->Y
+Back-door paths from X to Y: X<-V1<-V2->Y
+Method 1 adjusts for V1: X<-V1<-V2->Y: blocked given fitness; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = noise; V1 = income; V2 = mood; V3 = traffic; Y = sleep.
+V3->V1,V2->V1,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.25
+P(Y=1 | X=1) = 0.14
+0.14 - 0.25 = -0.11
+-0.11 < 0
+Answer: yes",True
+correlation,no,no,"Let X = qiph; V1 = nexeho; V2 = bumi; Y = hoqi.
+V2->V1,V2->X,V2->Y,Y->V1,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.03
+P(Y=1, X=0) = 0.75
+P(Y=1, X=1) = 0.02
+0.02/0.03 - 0.75/0.97 = -0.76
+-0.76 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = attendance; V1 = pollution; V2 = traffic; Y = stress.
+V1->V2,V1->Y,X->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.95
+P(Y=1 | X=0) = 0.35
+P(Y=1 | X=1) = 0.63
+0.95*0.63 + 0.05*0.35 = 0.62
+0.62 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = fatigue; V1 = price; V2 = stress; Y = noise.
+V1->Y,X->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+ate,yes,yes,"Let X = salary; V1 = demand; V2 = income; V3 = harvest; Y = stress.
+V2->V1,V2->V3,V2->Y,V3->V1,X->Y,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.48
+P(Y=1 | X=1) = 0.75
+0.75 - 0.48 = 0.27
+0.27 > 0
+Answer: yes",True
+backadj,yes,yes,"Let X = attendance; V1 = fatigue; V2 = mood; V3 = tuition; Y = bonus.
+V2->V1,V2->X,V2->Y,V3->V1,V3->X
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given mood; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = dovoqi; V1 = gita; V2 = ribufa; Y = rimi.
+V2->V1,X->Y,Y->V1,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.57
+P(Y=1 | X=1) = 0.97
+0.97 - 0.57 = 0.4
+0.4 > 0
+Answer: yes",True
+backadj,no,no,"Let X = bufaka; V1 = xewuxe; V2 = xeta; V3 = rivozu; Y = taho.
+V1->X,V2->V1,V2->V3,V2->X,V2->Y,Y->X
+Back-door paths from X to Y: X<-V1<-V2->Y, X<-V2->Y
+Method 1 adjusts for V3: X<-V1<-V2->Y: open given rivozu; X<-V2->Y: open given rivozu; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = salary; V1 = stress; V2 = exercise; Y = rainfall.
+V1->Y,V2->Y,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.54
+P(Y=1 | X=1) = 0.84
+0.84 - 0.54 = 0.3
+0.3 > 0
+Answer: yes",True
+backadj,yes,yes,"Let X = juju; V1 = neri; V2 = zumi; Y = vota.
+V2->V1,V2->X,V2->Y,X->V1,X->Y,Y->V1
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V1<-Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given zumi; X<-V2->V1<-Y: blocked given zumi; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = rent; V1 = stress; V2 = exercise; V3 = demand; Y = weather.
+V2->V1,V2->X,V3->V1,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.11
+P(Y=1 | X=1) = 0.31
+0.31 - 0.11 = 0.2
+0.2 > 0
+Answer: yes",True
+backadj,yes,yes,"Let X = diet; V1 = income; V2 = noise; Y = price.
+V2->V1,V2->X,V2->Y,Y->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given noise; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kyqi; V1 = tazuxe; V2 = wuqi; Y = taka.
+V1->X,V2->V1,V2->X,V2->Y
+Back-door paths from X to Y: X<-V1<-V2->Y
+Method 1 adjusts for V2: X<-V1<-V2->Y: blocked given wuqi; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = income; V1 = health; V2 = wealth; Y = diet.
+V1->Y,V2->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.63
+P(Y=1 | X=1) = 0.49
+0.49 - 0.63 = -0.14
+-0.14 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = loph; V1 = lone; V2 = doph; V3 = hokane; Y = kaka.
+V1->X,V3->V2,V3->X,V3->Y,V2->V1,V2->X
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given hokane; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = mood; V1 = bonus; V2 = demand; Y = diet.
+V1->Y,V2->V1,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+ate,yes,yes,"Let X = wealth; V1 = tuition; V2 = fatigue; V3 = mood; Y = traffic.
+V1->V2,V1->Y,V3->V2,X->V1,X->V3,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.35
+P(Y=1 | X=1) = 0.06
+0.06 - 0.35 = -0.29
+-0.29 < 0
+Answer: yes",True
+correlation,no,no,"Let X = vokyzu; V1 = doho; V2 = rimi; V3 = zezu; Y = kagi.
+V1->X,V3->V1,V3->X,Y->V2,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.73
+P(Y=1, X=0) = 0.03
+P(Y=1, X=1) = 0.4
+0.4/0.73 - 0.03/0.27 = 0.36
+0.36 > 0
+Answer: no",True
+ate,no,no,"Let X = miwugi; V1 = buvo; V2 = doxeph; V3 = phwuta; Y = kyky.
+V1->V2,V1->Y,V3->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.08
+P(Y=1 | X=1) = 0.61
+0.61 - 0.08 = 0.53
+0.53 > 0
+Answer: no",True
+ate,yes,yes,"Let X = lozu; V1 = phwumi; V2 = kalo; Y = zugibu.
+V1->V2,V1->Y,V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V2<-V1->Y. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.97
+P(Y=1 | X=0, V2=0) = 0.94
+P(Y=1 | X=1, V2=0) = 0.07
+P(Y=1 | X=0, V2=1) = 0.34
+P(Y=1 | X=1, V2=1) = 0.88
+0.03*(0.07 - 0.94) + 0.97*(0.88 - 0.34) = 0.55
+0.55 > 0
+Answer: yes",True
+marginal,no,no,"Let X = demand; V1 = health; V2 = bonus; V3 = attendance; Y = weather.
+V2->V1,V2->V3,V2->X,V3->V1,Y->V1,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.8
+P(Y=1 | X=0) = 0.32
+P(Y=1 | X=1) = 0.23
+0.8*0.23 + 0.2*0.32 = 0.26
+0.26 > 0.5
+Answer: no",True
+ate,yes,yes,"Let X = ribu; V1 = juvo; V2 = gidozu; V3 = wuph; Y = miju.
+V1->V2,V1->V3,V1->X,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.11
+P(Y=1 | X=1) = 0.13
+0.13 - 0.11 = 0.02
+0.02 > 0
+Answer: yes",True
+ate,yes,yes,"Let X = kyvo; V1 = qiqiqi; V2 = juka; Y = xeju.
+V1->X,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.39
+P(Y=1 | X=1) = 0.25
+0.25 - 0.39 = -0.14
+-0.14 < 0
+Answer: yes",True
+ate,no,no,"Let X = health; V1 = traffic; V2 = harvest; V3 = pollution; Y = sleep.
+V1->X,V2->V3,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.08
+P(Y=1 | X=1) = 0.75
+0.75 - 0.08 = 0.67
+0.67 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = mood; V1 = demand; V2 = pollution; V3 = sleep; Y = stress.
+V1->V2,V1->X,V1->Y,V3->V2,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = salary; V1 = rent; V2 = exercise; Y = noise.
+V1->X,V1->Y,V2->X
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given rent; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = riho; V1 = hoho; V2 = tavo; Y = zebuwu.
+V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.85
+P(Y=1 | X=1) = 0.62
+0.62 - 0.85 = -0.23
+-0.23 < 0
+Answer: no",True
+backadj,no,no,"Let X = income; V1 = yield; V2 = sleep; Y = exercise.
+V1->Y,X->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = qiqi; V1 = kaka; V2 = doxeky; V3 = negi; Y = phxeri.
+V1->V2,V1->V3,V3->V2,V3->X,Y->V2,Y->V3
+Back-door paths from X to Y: X<-V3<-V1->V2<-Y, X<-V3<-Y
+Method 1 adjusts for V3: X<-V3<-V1->V2<-Y: blocked given negi; X<-V3<-Y: blocked given negi; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V1->V2<-Y, X<-V3<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = grades; V1 = salary; V2 = income; V3 = exercise; Y = rent.
+V1->V2,V1->V3,V1->Y,V3->X
+Back-door paths from X to Y: X<-V3<-V1->Y
+Method 1 adjusts for V1: X<-V3<-V1->Y: blocked given salary; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = wumine; V1 = doxe; V2 = mimi; V3 = favoka; Y = faxe.
+V1->V3,V1->Y,X->V3,X->V1,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.59
+P(Y=1 | X=1) = 0.1
+0.1 - 0.59 = -0.49
+-0.49 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = buta; V1 = zuphdo; V2 = gidone; V3 = xeqi; Y = xemi.
+V1->Y,V2->Y,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given xeqi; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = xeta; V1 = mixe; V2 = wuka; V3 = juvo; Y = phtaxe.
+V1->V2,V1->V3,V1->X,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.2
+P(Y=1, X=0) = 0.19
+P(Y=1, X=1) = 0.19
+0.19/0.2 - 0.19/0.8 = 0.2
+0.2 > 0
+Answer: no",True
+backadj,no,no,"Let X = mizuqi; V1 = kaze; V2 = xefa; V3 = doqi; Y = wuwu.
+V1->V2,V3->X,Y->V1,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V1: X<-Y: open given kaze; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,yes,yes,"Let X = faho; V1 = xegi; V2 = tarine; V3 = kata; Y = tazuqi.
+V1->X,V2->V3,X->V3,Y->V3,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.72
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.11
+0.11/0.72 - 0.27/0.28 = -0.73
+-0.73 < 0
+Answer: yes",True
+backadj,no,no,"Let X = traffic; V1 = health; V2 = mood; Y = yield.
+V1->V2,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = mood; V1 = salary; V2 = tuition; V3 = income; Y = noise.
+V1->V2,V1->V3,V1->X,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.72
+P(Y=1 | X=1) = 0.8
+0.8 - 0.72 = 0.08
+0.08 > 0
+Answer: yes",True
+backadj,no,no,"Let X = loxe; V1 = zebu; V2 = mimi; V3 = rifa; Y = phju.
+V2->V1,V3->X,Y->V1,Y->V2,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V3: X<-Y: open given rifa; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,no,no,"Let X = loqi; V1 = voloka; V2 = wunemi; Y = zeju.
+V1->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.48
+P(Y=1 | X=1) = 0.04
+0.04 - 0.48 = -0.44
+-0.44 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = phjuqi; V1 = nejudo; V2 = mifa; Y = vophph.
+V1->X,V1->Y,V2->V1,V2->X
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given nejudo; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = fitness; V1 = weather; V2 = demand; V3 = diet; Y = attendance.
+V2->V1,V2->V3,V2->Y,X->V1,X->Y,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.13
+P(Y=1 | X=1) = 0.4
+0.4 - 0.13 = 0.27
+0.27 > 0
+Answer: no",True
+backadj,no,no,"Let X = salary; V1 = mood; V2 = demand; Y = bonus.
+V1->X,V1->Y,V2->X,Y->V2,Y->X
+Back-door paths from X to Y: X<-Y, X<-V1->Y, X<-V2<-Y
+Method 1 adjusts for V2: X<-Y: open given demand; X<-V1->Y: open given demand; X<-V2<-Y: blocked given demand; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, X<-V1->Y, X<-V2<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,yes,yes,"Let X = salary; V1 = harvest; V2 = bonus; Y = noise.
+X->V2,Y->V1,Y->V2,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.08
+P(Y=1, X=0) = 0.91
+P(Y=1, X=1) = 0.07
+0.07/0.08 - 0.91/0.92 = -0.16
+-0.16 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = phze; V1 = taka; V2 = mimi; Y = hoju.
+V1->V2,V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.32
+P(Y=1 | X=1) = 0.07
+0.07 - 0.32 = -0.25
+-0.25 < 0
+Answer: yes",True
+ate,no,no,"Let X = rent; V1 = mood; V2 = stress; Y = fitness.
+V1->Y,V2->V1,V2->X,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.25
+0.25 - 0.38 = -0.13
+-0.13 < 0
+Answer: no",True
+correlation,yes,yes,"Let X = rizuwu; V1 = giph; V2 = voky; V3 = hobu; Y = zemi.
+V1->V2,V3->V2,V3->Y,X->V1,X->V3,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.72
+P(Y=1, X=0) = 0.27
+P(Y=1, X=1) = 0.25
+0.25/0.72 - 0.27/0.28 = -0.63
+-0.63 < 0
+Answer: yes",True
+backadj,no,no,"Let X = nerigi; V1 = bukyze; V2 = zugiph; V3 = rizu; Y = zeta.
+V2->V1,V2->Y,V3->Y,X->V1,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+backadj,no,no,"Let X = rainfall; V1 = grades; V2 = pollution; Y = noise.
+V1->V2,X->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+ate,no,yes,"Let X = wealth; V1 = mood; V2 = rent; V3 = diet; Y = stress.
+V2->V1,V2->X,V2->Y,V3->Y,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.43
+P(Y=1 | X=1) = 0.46
+0.46 - 0.43 = 0.03
+0.03 > 0
+Answer: yes",False
+ate,no,no,"Let X = sleep; V1 = diet; V2 = exercise; Y = health.
+X->V1,X->V2,X->Y,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.17
+P(Y=1 | X=1) = 0.75
+0.75 - 0.17 = 0.58
+0.58 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = givoky; V1 = zexe; V2 = gizu; V3 = wuqixe; Y = qibuph.
+V2->X,V2->Y,V3->V2,X->Y,Y->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given gizu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = grades; V1 = rent; V2 = demand; Y = diet.
+V2->V1,V2->X,Y->V2,Y->V1,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.16
+P(Y=1 | X=0) = 0.38
+P(Y=1 | X=1) = 0.81
+0.16*0.81 + 0.84*0.38 = 0.46
+0.46 > 0.5
+Answer: no",True
+marginal,no,no,"Let X = rixe; V1 = mixe; V2 = negizu; V3 = julo; Y = zukyne.
+V1->V3,V2->V1,V2->V3,V2->X,V2->Y,X->V3
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.91
+P(Y=1 | X=0) = 0.64
+P(Y=1 | X=1) = 0.32
+0.91*0.32 + 0.09*0.64 = 0.36
+0.36 > 0.5
+Answer: no",True
+marginal,yes,yes,"Let X = yield; V1 = attendance; V2 = harvest; Y = sleep.
+V1->V2,X->V2,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.21
+P(Y=1 | X=0) = 0.57
+P(Y=1 | X=1) = 0.47
+0.21*0.47 + 0.79*0.57 = 0.55
+0.55 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = lowu; V1 = voky; V2 = hololo; Y = kabu.
+V1->V2,V1->X,V1->Y,X->V2,X->Y
+Back-door paths from X to Y: X<-V1->Y, X<-V1->V2<-X
+Method 1 adjusts for V2: X<-V1->Y: open given hololo; X<-V1->V2<-X: open given hololo; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = demand; V1 = income; V2 = traffic; Y = sleep.
+V2->V1,V2->X,V2->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given traffic; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,yes,yes,"Let X = diet; V1 = pollution; V2 = traffic; V3 = rainfall; Y = exercise.
+V2->V1,V3->V2,V3->V1,X->V2,X->Y,Y->V1
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.33
+P(Y=1 | X=0) = 0.76
+P(Y=1 | X=1) = 0.74
+0.33*0.74 + 0.67*0.76 = 0.75
+0.75 > 0.5
+Answer: yes",True
+correlation,yes,yes,"Let X = buju; V1 = kyta; V2 = dob; Y = giky.
+V2->X,V2->Y,X->V1
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.13
+P(Y=1, X=0) = 0.26
+P(Y=1, X=1) = 0.12
+0.12/0.13 - 0.26/0.87 = 0.16
+0.16 > 0
+Answer: yes",True
+backadj,no,no,"Let X = salary; V1 = harvest; V2 = yield; V3 = traffic; Y = pollution.
+V2->X,V3->V1,V3->Y,Y->X
+Back-door paths from X to Y: X<-Y, X<-V2->V1<-V3->Y
+Method 1 adjusts for V3: X<-Y: open given traffic; X<-V2->V1<-V3->Y: blocked given traffic; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, X<-V2->V1<-V3->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = fitness; V1 = salary; V2 = price; V3 = rent; Y = mood.
+V1->Y,V2->V3,V2->X,V3->V1,X->V1,X->Y
+Back-door paths from X to Y: X<-V2->V3->V1->Y, X<-V2->V3->V1<-X
+Method 1 adjusts for V3: X<-V2->V3->V1->Y: blocked given rent; X<-V2->V3->V1<-X: blocked given rent; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3->V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,no,"Let X = wealth; V1 = income; V2 = bonus; V3 = yield; Y = fitness.
+V1->Y,V2->Y,V3->V2,V3->X,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.86
+P(Y=1 | X=1) = 0.26
+0.26 - 0.86 = -0.6
+-0.6 < 0
+Answer: no",False
+ate,yes,yes,"Let X = lomi; V1 = tajuxe; V2 = zerine; Y = neky.
+V1->V2,V1->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.69
+P(Y=1 | X=1) = 0.17
+0.17 - 0.69 = -0.52
+-0.52 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = qibu; V1 = voze; V2 = milo; Y = loho.
+V2->V1,V2->X,V1->Y
+Back-door paths from X to Y: X<-V2->V1->Y
+Method 1 adjusts for V1: X<-V2->V1->Y: blocked given voze; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = salary; V1 = wealth; V2 = income; V3 = rainfall; Y = weather.
+V1->V2,V1->Y,V3->V2,V3->Y,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.61
+P(Y=1 | X=1) = 0.35
+0.35 - 0.61 = -0.26
+-0.26 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = tarifa; V1 = zefa; V2 = tabuzu; V3 = vovo; Y = zuxe.
+V1->V2,V3->V2,V3->Y,X->V3,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.75
+P(Y=1 | X=1) = 0.48
+0.48 - 0.75 = -0.27
+-0.27 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = wealth; V1 = attendance; V2 = rainfall; Y = stress.
+V1->Y,V2->V1,V2->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.66
+P(Y=1 | X=1) = 0.1
+0.1 - 0.66 = -0.56
+-0.56 < 0
+Answer: yes",True
+backadj,no,yes,"Let X = kyta; V1 = miwu; V2 = hozu; V3 = giqi; Y = loloze.
+V1->V2,V1->V3,V1->X,V3->V2,X->V3,X->Y
+Back-door paths from X to Y: X<-V1->V3->V2<-V1->X, X<-V1->V3->V2<-V1->V2->V3->X
+Method 1 adjusts for V1: X<-V1->V3->V2<-V1->X: blocked given miwu; X<-V1->V3->V2<-V1->V2->V3->X: blocked given miwu; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3->V2<-V1->X, X<-V1->V3->V2<-V1->V2->V3->X, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+ate,yes,yes,"Let X = kariho; V1 = zuze; V2 = tagi; Y = fajuho.
+V2->V1,V2->X,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.7
+P(Y=1 | X=1) = 0.84
+0.84 - 0.7 = 0.14
+0.14 > 0
+Answer: yes",True
+ate,no,no,"Let X = rainfall; V1 = price; V2 = stress; V3 = weather; Y = exercise.
+V2->V1,V3->V1,X->V1,X->V2,X->V3,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.78
+0.78 - 0.05 = 0.73
+0.73 > 0
+Answer: no",True
+ate,yes,no,"Let X = sleep; V1 = noise; V2 = exercise; Y = fatigue.
+V1->X,V1->Y,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.86
+P(Y=1 | X=1) = 0.96
+0.96 - 0.86 = 0.1
+0.1 > 0
+Answer: no",False
+backadj,yes,yes,"Let X = fitness; V1 = traffic; V2 = diet; Y = price.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given traffic; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = weather; V1 = stress; V2 = price; V3 = wealth; Y = rent.
+V1->Y,X->V1,X->V2,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.2
+0.2 - 0.58 = -0.38
+-0.38 < 0
+Answer: no",True
+ate,yes,no,"Let X = grades; V1 = traffic; V2 = harvest; Y = rainfall.
+V1->V2,V1->X,V1->Y,V2->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.26
+P(Y=1 | X=1) = 0.35
+0.35 - 0.26 = 0.09
+0.09 > 0
+Answer: no",False
+backadj,no,no,"Let X = attendance; V1 = income; V2 = traffic; Y = yield.
+V1->V2,V1->Y,X->V1,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = xeho; V1 = hozeph; V2 = ridoju; Y = faka.
+V2->V1,V2->Y,X->V1,X->loze,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.19
+P(Y=1 | X=1) = 0.92
+0.92 - 0.19 = 0.73
+0.73 > 0
+Answer: yes",True
+ate,yes,no,"Let X = sleep; V1 = wealth; V2 = fitness; V3 = exercise; Y = traffic.
+V2->V3,V2->Y,V3->V1,V3->X,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.17
+P(Y=1 | X=1) = 0.85
+0.85 - 0.17 = 0.68
+0.68 > 0
+Answer: no",False
+ate,no,no,"Let X = juxe; V1 = vovo; V2 = ribuxe; Y = gizelo.
+X->V1,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.76
+P(Y=1 | X=1) = 0.31
+0.31 - 0.76 = -0.45
+-0.45 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = nefa; V1 = mikyzu; V2 = vofane; V3 = mimi; Y = phkari.
+V2->V1,V2->X,V3->X,Y->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.11
+P(Y=1 | X=0) = 0.66
+P(Y=1 | X=1) = 0.39
+0.11*0.39 + 0.89*0.66 = 0.63
+0.63 > 0.5
+Answer: yes",True
+ate,no,no,"Let X = phlolo; V1 = fafa; V2 = zeri; V3 = kata; Y = fabu.
+V1->V3,V1->Y,V2->Y,X->V1,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.56
+P(Y=1 | X=1) = 0.8
+0.8 - 0.56 = 0.24
+0.24 > 0
+Answer: no",True
+backadj,no,no,"Let X = weather; V1 = mood; V2 = stress; Y = wealth.
+V1->X,V2->V1,V2->Y,Y->V1,Y->X
+Back-door paths from X to Y: X<-V1<-V2->Y, X<-V1<-Y
+Method 1 adjusts for V2: X<-V1<-V2->Y: blocked given stress; X<-V1<-Y: open given stress; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, X<-V1<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = nerilo; V1 = tatabu; V2 = wutaqi; V3 = miwu; Y = favo.
+V1->V2,V1->X,Y->V1,Y->V3
+Back-door paths from X to Y: X<-V1<-Y
+Method 1 adjusts for V3: X<-V1<-Y: open given miwu; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = wukawu; V1 = zuxeky; V2 = hoju; V3 = kyqi; Y = nebubu.
+V1->Y,V2->V1,V2->V3,V2->Y,X->V1,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+backadj,no,no,"Let X = xelo; V1 = hoze; V2 = kygizu; V3 = giwu; Y = qixe.
+V1->V2,V1->X,V3->V2,V3->X,Y->V2
+Back-door paths from X to Y: X<-V1->V2<-Y, X<-V3->V2<-Y
+Method 1 adjusts for V2: X<-V1->V2<-Y: open given kygizu; X<-V3->V2<-Y: open given kygizu; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2<-Y, X<-V3->V2<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,yes,yes,"Let X = zuriju; V1 = vobuzu; V2 = kyhori; Y = nefa.
+V1->Y,V2->V1,V2->X,V2->Y,X->V1,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.03
+P(Y=1, X=0) = 0.92
+P(Y=1, X=1) = 0.02
+0.02/0.03 - 0.92/0.97 = -0.9
+-0.9 < 0
+Answer: yes",True
+backadj,yes,yes,"Let X = fabu; V1 = kagigi; V2 = bugi; V3 = zexeqi; Y = fane.
+V1->V2,V1->X,V3->Y,V2->V3,V2->Y
+Back-door paths from X to Y: X<-V1->V2->V3->Y, X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->V3->Y: blocked given bugi; X<-V1->V2->Y: blocked given bugi; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->V3->Y, X<-V1->V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,yes,yes,"Let X = tuition; V1 = yield; V2 = wealth; V3 = grades; Y = health.
+V1->X,V2->V1,V2->V3,V2->X,V2->Y,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.62
+P(Y=1, X=0) = 0.06
+P(Y=1, X=1) = 0.05
+0.05/0.62 - 0.06/0.38 = -0.13
+-0.13 < 0
+Answer: yes",True
+ate,no,yes,"Let X = price; V1 = tuition; V2 = harvest; Y = wealth.
+V1->V2,V1->X,V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.37
+P(Y=1 | X=1) = 0.07
+0.07 - 0.37 = -0.3
+-0.3 < 0
+Answer: yes",False
+correlation,no,no,"Let X = sleep; V1 = price; V2 = noise; V3 = attendance; Y = income.
+V2->Y,V3->V1,V3->V2,X->V1,X->Y,Y->V1
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.97
+P(Y=1, X=0) = 0.02
+P(Y=1, X=1) = 0.6
+0.6/0.97 - 0.02/0.03 = -0.3
+-0.3 < 0
+Answer: no",True
+ate,yes,yes,"Let X = taph; V1 = phqi; V2 = kyriju; Y = zefa.
+V1->V2,V1->X,X->Y,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.43
+P(Y=1 | X=1) = 0.55
+0.55 - 0.43 = 0.12
+0.12 > 0
+Answer: yes",True
+correlation,yes,yes,"Let X = buzu; V1 = mikaho; V2 = kyzuky; Y = lota.
+V2->X,V2->Y,Y->V1,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.9
+P(Y=1, X=0) = 0.09
+P(Y=1, X=1) = 0.68
+0.68/0.9 - 0.09/0.1 = -0.3
+-0.3 < 0
+Answer: yes",True
+ate,yes,yes,"Let X = riqi; V1 = juxexe; V2 = tafavo; V3 = buzu; Y = mivo.
+V2->V1,V2->V3,V2->Y,X->V1,X->V3,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.23
+P(Y=1 | X=1) = 0.8
+0.8 - 0.23 = 0.57
+0.57 > 0
+Answer: yes",True
+marginal,yes,yes,"Let X = lokaky; V1 = faqiky; V2 = ririne; V3 = xejudo; Y = wuqi.
+V3->V1,V3->V2,X->V3,Y->V1,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.26
+P(Y=1 | X=0) = 0.65
+P(Y=1 | X=1) = 0.95
+0.26*0.95 + 0.74*0.65 = 0.75
+0.75 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = fitness; V1 = wealth; V2 = diet; Y = exercise.
+V2->V1,X->V1,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V2: X<-Y: open given diet; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,yes,no,"Let X = judo; V1 = loqi; V2 = xeho; V3 = qifane; Y = lobu.
+V2->V1,V2->X,V3->V1,V3->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.77
+P(Y=1, X=0) = 0.22
+P(Y=1, X=1) = 0.71
+0.71/0.77 - 0.22/0.23 = 0.13
+0.13 > 0
+Answer: no",False
+ate,yes,yes,"Let X = kylo; V1 = rifa; V2 = tafa; Y = vofa.
+V1->Y,V2->V1,V2->Y,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.19
+P(Y=1 | X=1) = 0.91
+0.91 - 0.19 = 0.72
+0.72 > 0
+Answer: yes",True
+backadj,no,no,"Let X = phneky; V1 = nebuzu; V2 = taqixe; V3 = voky; Y = qika.
+V1->V2,V1->V3,V1->X,V1->Y,V3->V2,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V2: X<-V1->Y: open given taqixe; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,no,yes,"Let X = harvest; V1 = yield; V2 = sleep; Y = demand.
+V2->Y,X->Y,Y->V1
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.96
+P(Y=1, X=0) = 0.03
+P(Y=1, X=1) = 0.89
+0.89/0.96 - 0.03/0.04 = -0.16
+-0.16 < 0
+Answer: yes",False
+backadj,yes,yes,"Let X = health; V1 = exercise; V2 = mood; Y = harvest.
+V2->X,V2->Y,X->V1,Y->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given mood; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = midobu; V1 = jufa; V2 = nenefa; Y = domiqi.
+V1->Y,V2->V1,V2->Y,X->V1,X->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.21
+P(Y=1 | X=1) = 0.89
+0.89 - 0.21 = 0.68
+0.68 > 0
+Answer: no",True
+backadj,no,no,"Let X = sleep; V1 = traffic; V2 = fatigue; V3 = rent; Y = fitness.
+V1->X,V1->Y,V3->V2,V3->Y,Y->X
+Back-door paths from X to Y: X<-Y, X<-V1->Y, X<-V1<-V3->Y, X<-Y<-V3->Y
+Method 1 adjusts for V2: X<-Y: open given fatigue; X<-V1->Y: open given fatigue; X<-V1<-V3->Y: open given fatigue; X<-Y<-V3->Y: open given fatigue; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, X<-V1->Y, X<-V1<-V3->Y, X<-Y<-V3->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = stress; V1 = traffic; V2 = pollution; V3 = income; Y = rainfall.
+V1->V2,V3->V1,X->V2,Y->V2,Y->V3,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V2: X<-Y: open given pollution; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = mixezu; V1 = nevo; V2 = wudo; V3 = faxe; Y = rine.
+V3->V2,V3->V1,V3->Y,V2->Y,X->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.18
+P(Y=1 | X=1) = 0.78
+0.78 - 0.18 = 0.6
+0.6 > 0
+Answer: yes",True
+ate,no,yes,"Let X = bugi; V1 = taka; V2 = jukyzu; V3 = xeju; Y = qilo.
+V1->V2,V1->X,V2->Y,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.09
+P(Y=1 | X=1) = 0.28
+0.28 - 0.09 = 0.19
+0.19 > 0
+Answer: yes",False
+ate,no,yes,"Let X = bufagi; V1 = juky; V2 = rikyri; Y = mizu.
+V1->X,V1->Y,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.49
+P(Y=1 | X=1) = 0.18
+0.18 - 0.49 = -0.31
+-0.31 < 0
+Answer: yes",False
+marginal,yes,yes,"Let X = demand; V1 = traffic; V2 = diet; Y = exercise.
+V1->Y,V2->X,V2->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.77
+P(Y=1 | X=0) = 0.91
+P(Y=1 | X=1) = 0.59
+0.77*0.59 + 0.23*0.91 = 0.73
+0.73 > 0.5
+Answer: yes",True
+ate,yes,yes,"Let X = buph; V1 = kyph; V2 = wuta; V3 = rifa; Y = dofa.
+V2->V1,V2->Y,V3->V1,X->V3,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.89
+P(Y=1 | X=1) = 0.64
+0.64 - 0.89 = -0.25
+-0.25 < 0
+Answer: yes",True
+backadj,no,yes,"Let X = qiju; V1 = wune; V2 = zuzu; Y = gidobu.
+V1->Y,V2->X,X->V1
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given wune; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+ate,yes,no,"Let X = phta; V1 = phhoze; V2 = xevo; V3 = vohomi; Y = zumi.
+V1->V3,V3->V2,V3->X,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.65
+P(Y=1 | X=1) = 0.53
+0.53 - 0.65 = -0.12
+-0.12 < 0
+Answer: no",False
+ate,no,no,"Let X = nemi; V1 = lowulo; V2 = juzu; V3 = rifa; Y = falo.
+V1->X,V1->Y,V3->V2,V3->X,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V1->Y. Adjust for V1, which blocks them and is not a descendant of X. V3 is not needed.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(V1=1) = 0.43
+P(Y=1 | X=0, V1=0) = 0.93
+P(Y=1 | X=1, V1=0) = 0.73
+P(Y=1 | X=0, V1=1) = 0.73
+P(Y=1 | X=1, V1=1) = 0.4
+0.57*(0.73 - 0.93) + 0.43*(0.4 - 0.73) = -0.23
+-0.23 < 0
+Answer: no",True
+backadj,no,no,"Let X = pollution; V1 = grades; V2 = sleep; Y = yield.
+V2->Y,X->V1,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = neho; V1 = wujulo; V2 = mifa; Y = phlo.
+V1->V2,V1->X,V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V1->V2->Y, X<-V2->Y. Adjust for V2, which blocks them and is not a descendant of X. V1 is not needed.
+\sum_V2 P(V2) [P(Y=1|X=1,V2) - P(Y=1|X=0,V2)]
+P(V2=1) = 0.67
+P(Y=1 | X=0, V2=0) = 0.25
+P(Y=1 | X=1, V2=0) = 0.5
+P(Y=1 | X=0, V2=1) = 0.15
+P(Y=1 | X=1, V2=1) = 0.89
+0.33*(0.5 - 0.25) + 0.67*(0.89 - 0.15) = 0.56
+0.56 > 0
+Answer: yes",True
+backadj,no,no,"Let X = bonus; V1 = traffic; V2 = fatigue; Y = health.
+V1->V2,Y->V1,Y->V2,Y->X
+Back-door paths from X to Y: X<-Y
+Method 1 adjusts for V1: X<-Y: open given traffic; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,no,no,"Let X = vobuze; V1 = phky; V2 = mitalo; Y = miju.
+V2->Y,X->V1,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.1
+P(Y=1, X=0) = 0.89
+P(Y=1, X=1) = 0.09
+0.09/0.1 - 0.89/0.9 = -0.83
+-0.83 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = hoze; V1 = logi; V2 = kyrido; V3 = qikyju; Y = miwuho.
+V1->V3,V1->X,V2->V3,X->V3,Y->V1,Y->V3
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.37
+P(Y=1 | X=0) = 0.73
+P(Y=1 | X=1) = 0.15
+0.37*0.15 + 0.63*0.73 = 0.53
+0.53 > 0.5
+Answer: yes",True
+ate,yes,yes,"Let X = xetawu; V1 = hoho; V2 = nemi; V3 = zeho; Y = gizuzu.
+V1->V2,V2->Y,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.33
+P(Y=1 | X=1) = 0.79
+0.79 - 0.33 = 0.46
+0.46 > 0
+Answer: yes",True
+ate,no,no,"Let X = noise; V1 = attendance; V2 = demand; V3 = wealth; Y = yield.
+V2->V1,V2->Y,X->V2,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.68
+P(Y=1 | X=1) = 0.85
+0.85 - 0.68 = 0.17
+0.17 > 0
+Answer: no",True
+ate,no,yes,"Let X = kyta; V1 = tari; V2 = phkyky; Y = fabuka.
+V1->X,V2->X,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V1->V2->Y, X<-V2->Y. Adjust for V1, which blocks them and is not a descendant of X. V2 is a descendant of X, so it is not adjusted for.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(V1=1) = 0.48
+P(Y=1 | X=0, V1=0) = 0.54
+P(Y=1 | X=1, V1=0) = 0.85
+P(Y=1 | X=0, V1=1) = 0.9
+P(Y=1 | X=1, V1=1) = 0.91
+0.52*(0.85 - 0.54) + 0.48*(0.91 - 0.9) = 0.15
+0.15 > 0
+Answer: yes",False
+ate,no,no,"Let X = phwu; V1 = fagixe; V2 = phbu; Y = rijubu.
+V1->V2,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.93
+P(Y=1 | X=1) = 0.61
+0.61 - 0.93 = -0.32
+-0.32 < 0
+Answer: no",True
+marginal,yes,yes,"Let X = exercise; V1 = weather; V2 = health; Y = harvest.
+V1->X,V2->X,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.94
+P(Y=1 | X=0) = 0.27
+P(Y=1 | X=1) = 0.89
+0.94*0.89 + 0.06*0.27 = 0.84
+0.84 > 0.5
+Answer: yes",True
+ate,no,no,"Let X = juqi; V1 = xehoju; V2 = neta; Y = kaju.
+V1->V2,V2->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.45
+P(Y=1 | X=1) = 0.22
+0.22 - 0.45 = -0.23
+-0.23 < 0
+Answer: no",True
+backadj,no,no,"Let X = zedo; V1 = voky; V2 = kado; V3 = fabu; Y = doloze.
+V1->X,V1->Y,V2->V3,V2->Y,X->V3,Y->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V2: X<-V1->Y: open given kado; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+marginal,no,no,"Let X = pollution; V1 = fitness; V2 = income; V3 = rainfall; Y = stress.
+V1->V2,V1->X,X->V3,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.09
+P(Y=1 | X=0) = 0.05
+P(Y=1 | X=1) = 0.57
+0.09*0.57 + 0.91*0.05 = 0.07
+0.07 > 0.5
+Answer: no",True
+backadj,yes,yes,"Let X = xevo; V1 = loju; V2 = juxe; V3 = fakydo; Y = taka.
+V1->V3,V1->X,V3->V2,V3->Y,X->V2,Y->V2
+Back-door paths from X to Y: X<-V1->V3->Y
+Method 1 adjusts for V1: X<-V1->V3->Y: blocked given loju; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = mood; V1 = salary; V2 = grades; Y = income.
+V1->V2,V1->X,V1->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given salary; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = bonus; V1 = income; V2 = pollution; V3 = mood; Y = sleep.
+V1->V2,V1->Y,V2->V3,X->V3,X->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.61
+P(Y=1 | X=0) = 0.07
+P(Y=1 | X=1) = 0.57
+0.61*0.57 + 0.39*0.07 = 0.39
+0.39 > 0.5
+Answer: no",True
+ate,no,no,"Let X = salary; V1 = rainfall; V2 = stress; Y = bonus.
+V1->V2,V1->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.77
+P(Y=1 | X=1) = 0.6
+0.6 - 0.77 = -0.17
+-0.17 < 0
+Answer: no",True
+marginal,no,no,"Let X = juky; V1 = wuky; V2 = qifa; Y = nedo.
+V1->X,V2->X,V2->Y,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.18
+P(Y=1 | X=0) = 0.08
+P(Y=1 | X=1) = 0.97
+0.18*0.97 + 0.82*0.08 = 0.17
+0.17 > 0.5
+Answer: no",True
+backadj,no,yes,"Let X = done; V1 = juvo; V2 = xewu; V3 = hojufa; Y = dozu.
+V1->V2,V1->Y,V2->X,V3->V2,V3->X,X->Y
+Back-door paths from X to Y: X<-V2<-V1->Y, X<-V3->V2<-V1->Y
+Method 1 adjusts for V2: X<-V2<-V1->Y: blocked given xewu; X<-V3->V2<-V1->Y: blocked given xewu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->Y, X<-V3->V2<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+ate,yes,yes,"Let X = fitness; V1 = rent; V2 = price; V3 = fatigue; Y = salary.
+V3->Y,X->V3,X->V2,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.75
+0.75 - 0.58 = 0.17
+0.17 > 0
+Answer: yes",True
+backadj,no,no,"Let X = noise; V1 = demand; V2 = diet; V3 = grades; Y = attendance.
+V1->V2,V1->X,V1->Y,V3->Y,X->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V3: X<-V1->Y: open given grades; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+correlation,no,no,"Let X = tazu; V1 = zelo; V2 = vozuta; Y = vozuxe.
+V1->V2,V1->Y,V2<-Y,X->V2,X->V1
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.64
+P(Y=1, X=0) = 0.35
+P(Y=1, X=1) = 0.3
+0.3/0.64 - 0.35/0.36 = -0.23
+-0.23 < 0
+Answer: no",True
+ate,yes,yes,"Let X = pollution; V1 = health; V2 = demand; Y = income.
+X->V1,X->V2,X->Y,Y->V1,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.44
+P(Y=1 | X=1) = 0.25
+0.25 - 0.44 = -0.19
+-0.19 < 0
+Answer: yes",True
+correlation,yes,yes,"Let X = price; V1 = rent; V2 = health; Y = rainfall.
+V1->V2,V1->X,V2->Y,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.08
+P(Y=1, X=0) = 0.59
+P(Y=1, X=1) = 0.07
+0.07/0.08 - 0.59/0.92 = 0.16
+0.16 > 0
+Answer: yes",True
+ate,no,no,"Let X = mood; V1 = noise; V2 = sleep; V3 = income; Y = stress.
+V1->Y,X->V3,X->V2,X->Y,Y->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.94
+P(Y=1 | X=1) = 0.6
+0.6 - 0.94 = -0.34
+-0.34 < 0
+Answer: no",True
+backadj,no,no,"Let X = buka; V1 = zeka; V2 = hone; Y = rika.
+V1->V2,X->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = nelo; V1 = qikaju; V2 = qize; Y = qifado.
+V2->Y,X->V1,X->V2,Y->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.07
+P(Y=1 | X=1) = 0.31
+0.31 - 0.07 = 0.24
+0.24 > 0
+Answer: yes",True
+ate,yes,yes,"Let X = zewu; V1 = budo; V2 = qifa; V3 = dowuwu; Y = kygi.
+V2->V3,V2->Y,V3->V1,V3->Y,X->V1,X->V3
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V3 is a descendant of X, so it is not adjusted for. V1 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.4
+P(Y=1 | X=1) = 0.81
+0.81 - 0.4 = 0.41
+0.41 > 0
+Answer: yes",True
+marginal,no,no,"Let X = rainfall; V1 = bonus; V2 = yield; Y = traffic.
+V1->Y,X->V2,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.94
+P(Y=1 | X=0) = 0.62
+P(Y=1 | X=1) = 0.28
+0.94*0.28 + 0.06*0.62 = 0.3
+0.3 > 0.5
+Answer: no",True
+marginal,yes,yes,"Let X = zudo; V1 = kaze; V2 = kagixe; V3 = kyfari; Y = qika.
+V1->V2,V2->X,V3->X,V3->Y,Y->V2,Y->X
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.37
+P(Y=1 | X=0) = 0.5
+P(Y=1 | X=1) = 0.93
+0.37*0.93 + 0.63*0.5 = 0.73
+0.73 > 0.5
+Answer: yes",True
+ate,no,no,"Let X = giqi; V1 = doxe; V2 = dotaqi; Y = kane.
+V1->Y,V2->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.21
+P(Y=1 | X=1) = 0.8
+0.8 - 0.21 = 0.59
+0.59 > 0
+Answer: no",True
+marginal,yes,yes,"Let X = wealth; V1 = stress; V2 = mood; Y = sleep.
+V2->V1,V2->Y,X->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.1
+P(Y=1 | X=0) = 0.7
+P(Y=1 | X=1) = 0.54
+0.1*0.54 + 0.9*0.7 = 0.67
+0.67 > 0.5
+Answer: yes",True
+backadj,yes,yes,"Let X = wealth; V1 = health; V2 = salary; V3 = noise; Y = yield.
+V1->X,V1->Y,X->V2,Y->V2,Y->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given health; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,no,no,"Let X = rent; V1 = noise; V2 = exercise; V3 = tuition; Y = yield.
+V1->V2,V1->Y,V2->V3,X->V2,X->Y,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.66
+P(Y=1 | X=0) = 0.64
+P(Y=1 | X=1) = 0.24
+0.66*0.24 + 0.34*0.64 = 0.43
+0.43 > 0.5
+Answer: no",True
+correlation,no,no,"Let X = weather; V1 = health; V2 = fitness; Y = price.
+X->V1,Y->V1,Y->V2
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.05
+P(Y=1, X=0) = 0.45
+P(Y=1, X=1) = 0.04
+0.04/0.05 - 0.45/0.95 = 0.06
+0.06 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = doka; V1 = qiph; V2 = kyrixe; V3 = xefa; Y = xebu.
+V1->X,V2->V1,V2->V3,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V1<-V2->V3->Y, X<-V3->Y
+Method 1 adjusts for V3: X<-V1<-V2->V3->Y: blocked given xefa; X<-V3->Y: blocked given xefa; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->V3->Y, X<-V3->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,no,no,"Let X = rika; V1 = gika; V2 = zeta; V3 = phtaka; Y = hoph.
+V1->V3,V1->X,V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.32
+P(Y=1 | X=1) = 0.1
+0.1 - 0.32 = -0.22
+-0.22 < 0
+Answer: no",True
+backadj,no,no,"Let X = rainfall; V1 = health; V2 = rent; Y = exercise.
+V2->V1,X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Both are valid, the smaller set is more correct.
+Answer: no",True
+marginal,no,no,"Let X = ribu; V1 = wuqiri; V2 = hoph; Y = jugi.
+X->V1,X->V2,Y->V1,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.4
+P(Y=1 | X=0) = 0.12
+P(Y=1 | X=1) = 0.86
+0.4*0.86 + 0.6*0.12 = 0.41
+0.41 > 0.5
+Answer: no",True
+backadj,no,yes,"Let X = xeqi; V1 = lomi; V2 = giph; V3 = tane; Y = vozu.
+V1->X,V3->V1,V3->X,X->V2,Y->V1
+Back-door paths from X to Y: X<-V1<-Y
+Method 1 adjusts for V1: X<-V1<-Y: blocked given lomi; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+ate,no,no,"Let X = income; V1 = mood; V2 = sleep; Y = diet.
+V2->Y,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.73
+P(Y=1 | X=1) = 0.88
+0.88 - 0.73 = 0.15
+0.15 > 0
+Answer: no",True
+ate,no,no,"Let X = price; V1 = mood; V2 = stress; V3 = yield; Y = weather.
+V3->V1,V2->V3,X->V3,X->Y,Y->V3,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.07
+P(Y=1 | X=1) = 0.4
+0.4 - 0.07 = 0.33
+0.33 > 0
+Answer: no",True
+marginal,yes,yes,"Let X = wuxe; V1 = neneri; V2 = bulo; Y = neju.
+V2->V1,V2->X,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.72
+P(Y=1 | X=0) = 0.6
+P(Y=1 | X=1) = 0.82
+0.72*0.82 + 0.28*0.6 = 0.76
+0.76 > 0.5
+Answer: yes",True
+correlation,yes,yes,"Let X = zumi; V1 = miqifa; V2 = giwu; Y = lozuho.
+V1->V2,X->V2,X->V1,X->Y,Y->V1
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.26
+P(Y=1, X=0) = 0.28
+P(Y=1, X=1) = 0.25
+0.25/0.26 - 0.28/0.74 = 0.16
+0.16 > 0
+Answer: yes",True
+ate,no,no,"Let X = hobu; V1 = juze; V2 = kywu; Y = tawu.
+V1->V2,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.06
+P(Y=1 | X=1) = 0.35
+0.35 - 0.06 = 0.29
+0.29 > 0
+Answer: no",True
+backadj,no,no,"Let X = rijuta; V1 = xebu; V2 = xedoho; V3 = nelota; Y = lozeze.
+V2->V1,V2->V3,X->V1,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,yes,yes,"Let X = noise; V1 = exercise; V2 = traffic; V3 = price; Y = diet.
+V1->Y,V2->Y,V3->V1,V3->Y,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.64
+P(Y=1 | X=1) = 0.59
+0.59 - 0.64 = -0.05
+-0.05 < 0
+Answer: yes",True
+ate,no,no,"Let X = wuho; V1 = phne; V2 = qirizu; Y = kykari.
+V1->V2,X->Y,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.42
+P(Y=1 | X=1) = 0.24
+0.24 - 0.42 = -0.18
+-0.18 < 0
+Answer: no",True
+ate,no,yes,"Let X = harvest; V1 = yield; V2 = rent; Y = mood.
+V1->V2,V1->X,V2->X,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+Open back-door paths: X<-V1->V2->X. Adjust for V1, which blocks them and is not a descendant of X. V2 is a descendant of X, so it is not adjusted for.
+\sum_V1 P(V1) [P(Y=1|X=1,V1) - P(Y=1|X=0,V1)]
+P(V1=1) = 0.44
+P(Y=1 | X=0, V1=0) = 0.95
+P(Y=1 | X=1, V1=0) = 0.68
+P(Y=1 | X=0, V1=1) = 0.44
+P(Y=1 | X=1, V1=1) = 0.55
+0.56*(0.68 - 0.95) + 0.44*(0.55 - 0.44) = -0.16
+-0.16 < 0
+Answer: yes",False
+backadj,no,no,"Let X = yield; V1 = fatigue; V2 = demand; V3 = bonus; Y = exercise.
+V2->V1,V2->V3,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so Method 2 is valid.
+Method 1 is not more correct.
+Answer: no",True
+ate,no,no,"Let X = attendance; V1 = stress; V2 = rent; Y = bonus.
+V1->X,V2->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.47
+P(Y=1 | X=1) = 0.5
+0.5 - 0.47 = 0.03
+0.03 > 0
+Answer: no",True
+marginal,no,no,"Let X = bukaju; V1 = gilo; V2 = gidoho; V3 = qixe; Y = qita.
+V1->V2,V1->V3,V3->X,V3->Y
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.54
+P(Y=1 | X=0) = 0.53
+P(Y=1 | X=1) = 0.09
+0.54*0.09 + 0.46*0.53 = 0.3
+0.3 > 0.5
+Answer: no",True
+ate,yes,no,"Let X = hogibu; V1 = xeqi; V2 = fawulo; V3 = zephfa; Y = gizu.
+V1->Y,V3->Y,V2->X,V2->Y,X->V1
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.31
+P(Y=1 | X=1) = 0.32
+0.32 - 0.31 = 0.01
+0.01 > 0
+Answer: no",False
+ate,no,no,"Let X = hoju; V1 = zuzelo; V2 = qiphxe; V3 = nedo; Y = xezu.
+V2->V1,V3->Y,X->V2,X->V3,Y->V2
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is a descendant of X, so it is not adjusted for. V3 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.58
+P(Y=1 | X=1) = 0.08
+0.08 - 0.58 = -0.5
+-0.5 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = faneqi; V1 = kaqido; V2 = qigi; Y = qiky.
+V1->V2,V1->X,V1->Y,Y->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given kaqido; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+marginal,yes,yes,"Let X = voneju; V1 = zuvo; V2 = taph; Y = zeju.
+V1->V2,X->Y,Y->V2
+P(Y)
+P(Y | X=1)*P(X=1) + P(Y | X=0)*P(X=0)
+P(X=1) = 0.32
+P(Y=1 | X=0) = 0.57
+P(Y=1 | X=1) = 0.42
+0.32*0.42 + 0.68*0.57 = 0.53
+0.53 > 0.5
+Answer: yes",True
+backadj,no,no,"Let X = phfa; V1 = kane; V2 = fabuqi; V3 = nezu; Y = tazumi.
+V1->X,V3->V2,X->V2,Y->V1,Y->V3
+Back-door paths from X to Y: X<-V1<-Y, X<-V2<-V3<-Y
+Method 1 adjusts for V3: X<-V1<-Y: open given nezu; X<-V2<-V3<-Y: blocked given nezu; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1<-Y, X<-V2<-V3<-Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = traffic; V1 = price; V2 = rent; Y = rainfall.
+V2->V1,V2->X,V2->Y,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V1: X<-V2->Y: open given price; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so Method 2 is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = kazu; V1 = fagi; V2 = faxeze; Y = xeph.
+V2->V1,V2->X,X->V1,Y->V1,Y->V2
+Back-door paths from X to Y: X<-V2<-Y
+Method 1 adjusts for V2: X<-V2<-Y: blocked given faxeze; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = zephgi; V1 = kygivo; V2 = qivo; V3 = nezuph; Y = zuze.
+V1->Y,V2->Y,V3->Y,X->V1,X->V3
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.49
+P(Y=1, X=0) = 0.49
+P(Y=1, X=1) = 0.33
+0.33/0.49 - 0.49/0.51 = -0.23
+-0.23 < 0
+Answer: no",True
+correlation,no,no,"Let X = loph; V1 = giqi; V2 = nedoxe; V3 = buqi; Y = fabuta.
+V2->V1,V2->V3,V2->X,X->V1,Y->V3,Y->X
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.92
+P(Y=1, X=0) = 0.07
+P(Y=1, X=1) = 0.78
+0.78/0.92 - 0.07/0.08 = -0.13
+-0.13 < 0
+Answer: no",True
+backadj,yes,yes,"Let X = noise; V1 = bonus; V2 = attendance; V3 = exercise; Y = health.
+V1->X,V3->V2,V3->X,Y->V3
+Back-door paths from X to Y: X<-V3<-Y
+Method 1 adjusts for V3: X<-V3<-Y: blocked given exercise; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = zebu; V1 = voxexe; V2 = loxe; Y = taky.
+V1->V2,V1->X,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given loxe; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+ate,yes,yes,"Let X = kaka; V1 = lodo; V2 = hologi; Y = xejuvo.
+V2->Y,V1->Y,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.66
+P(Y=1 | X=1) = 0.97
+0.97 - 0.66 = 0.31
+0.31 > 0
+Answer: yes",True
+ate,yes,yes,"Let X = fitness; V1 = tuition; V2 = attendance; Y = wealth.
+X->V1,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is a descendant of X, so it is not adjusted for. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.22
+P(Y=1 | X=1) = 0.19
+0.19 - 0.22 = -0.03
+-0.03 < 0
+Answer: yes",True
+ate,no,no,"Let X = rizeze; V1 = favo; V2 = faqigi; V3 = xeze; Y = juzu.
+V1->Y,V2->V3,V2->V1,X->V1,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V2 is not needed. V3 is not needed.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.49
+P(Y=1 | X=1) = 0.63
+0.63 - 0.49 = 0.14
+0.14 > 0
+Answer: no",True
+backadj,yes,yes,"Let X = income; V1 = stress; V2 = bonus; V3 = fitness; Y = tuition.
+V1->V2,V3->V1,V3->X,Y->V3
+Back-door paths from X to Y: X<-V3<-Y
+Method 1 adjusts for V3: X<-V3<-Y: blocked given fitness; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-Y, so Method 2 is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+correlation,no,no,"Let X = xekari; V1 = qiqi; V2 = givori; V3 = lozewu; Y = gixeze.
+V1->V2,V2->V3,V2->X,X->V3,X->Y
+P(Y | X)
+P(X = 1, Y = 1)/P(X = 1) - P(X = 0, Y = 1)/P(X = 0)
+P(X=1) = 0.31
+P(Y=1, X=0) = 0.3
+P(Y=1, X=1) = 0.3
+0.3/0.31 - 0.3/0.69 = 0.1
+0.1 > 0
+Answer: no",True
+ate,yes,no,"Let X = grades; V1 = health; V2 = rent; Y = income.
+V1->V2,V1->X,V1->Y,X->V2,X->Y
+E[Y | do(X = 1)] - E[Y | do(X = 0)]
+There is no back-door path, so no adjustment is needed. V1 is not needed. V2 is a descendant of X, so it is not adjusted for.
+P(Y=1|X=1) - P(Y=1|X=0)
+P(Y=1 | X=0) = 0.75
+P(Y=1 | X=1) = 0.48
+0.48 - 0.75 = -0.27
+-0.27 < 0
+Answer: no",False

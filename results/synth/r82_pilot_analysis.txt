@@ -1,0 +1,40 @@
+items 300; trained types ['ate', 'backadj']: n = 112; backadj n = 71, ate n = 41
+
+Accuracy on the CLADDER items (all graphs unseen in training)
+      arm  all  trained_types  ate  backadj  other_types  base_trained  answered
+    trace 63.0           64.3 92.7     47.9         62.2          65.2      97.7
+      ans 57.7           64.3 90.2     49.3         53.7          65.2     100.0
+ trace_s1 67.3           91.1 90.2     91.5         53.2          65.2      98.3
+trace_aux 63.0           68.8 87.8     57.7         59.6          65.2      98.3
+
+H-D1/H-D2/H-D3 on the trained types (ate + backadj), story-cluster bootstrap, points
+  trace minus untrained plain CoT: -0.9 [-14.9, +17.5]
+  ans minus untrained plain CoT: -0.9 [-10.6, +8.8]
+  trace_s1 minus untrained plain CoT: +25.9 [+15.3, +37.5]
+  trace_aux minus untrained plain CoT: +3.6 [-12.8, +23.5]
+  trace minus ans: +0.0 [-13.5, +14.7] (n=112)
+  trace seed 0 minus trace seed 1 (noise): -26.8 [-41.4, -11.2] (n=112)
+  trace_aux minus trace seed 0: +4.5 [-5.4, +16.7] (n=112)
+  trace_aux minus trace seed 1: -22.3 [-34.6, -7.9] (n=112)
+
+By CLADDER graph (accuracy on trained types, n per graph in last row)
+             trace   ans  trace_s1  trace_aux   n
+graph_id                                         
+IV            38.1  57.1      85.7       76.2  21
+arrowhead     56.2  31.2      62.5       62.5  16
+collision     60.0  40.0     100.0       40.0   5
+confounding   85.7  85.7     100.0       85.7   7
+diamond       57.1  85.7     100.0       57.1  28
+fork          80.0  65.0     100.0       65.0  20
+mediation     93.3  66.7      93.3       93.3  15
+
+Backadj by graph
+             trace   ans  trace_s1  trace_aux   n
+graph_id                                         
+IV            25.0  43.8     100.0       81.2  16
+arrowhead     45.5   0.0      45.5       45.5  11
+collision     60.0  40.0     100.0       40.0   5
+confounding   75.0  75.0     100.0       75.0   4
+diamond       36.8  84.2     100.0       36.8  19
+fork          70.0  60.0     100.0       60.0  10
+mediation     83.3  16.7     100.0       83.3   6

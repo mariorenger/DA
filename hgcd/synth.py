@@ -87,7 +87,7 @@ def random_graph(rng: random.Random, n: int) -> Optional[nx.DiGraph]:
         for b in order[i + 1:]:
             if rng.random() < 0.5:
                 g.add_edge(a, b)
-    if not nx.is_weakly_connected(g) or g.number_of_edges() > 6:
+    if not nx.is_weakly_connected(g) or g.number_of_edges() > 6 or nx.has_path(g, "Y", "X"):   # Y never causes X, as in CLADDER
         return None
     return g
 
@@ -177,30 +177,42 @@ def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional
         cand = [v for v in others]
         if not cand:
             return None
-        s1 = rng.choice(cand)
-        S1 = {s1}
-        v1 = backdoor_valid(edges, "X", "Y", S1)
+        sv = rng.choice(cand)
+        S = {sv}
+        v1 = backdoor_valid(edges, "X", "Y", S)             # validity of the single-variable set (name kept for the aux features)
         v2 = backdoor_valid(edges, "X", "Y", set())
-        ans = "yes" if (v1 and not v2) else "no"
-        paths = backdoor_paths(g, S1)
-        # narrative consistency with the engine's criterion
-        desc_ok = not (S1 & nx.descendants(g, "X"))
+        set_first = rng.random() < 0.5                       # CLADDER states the adjusted method first or second
+        m_set, m_gen = (1, 2) if set_first else (2, 1)
+        ans = "yes" if (set_first and v1 and not v2) or ((not set_first) and v2 and not v1) or ((not set_first) and v1 and v2) else "no"
+        if v1 and v2:
+            ans = "yes" if not set_first else "no"           # both valid: the smaller set (the empty one) is more correct
+        paths = backdoor_paths(g, S)
+        desc_ok = not (S & nx.descendants(g, "X"))
         if (desc_ok and all(b for _, b in paths)) != v1:
             return None
-        lines = []
-        for p, bl in paths:
-            lines.append(f"{fmt_path(g, p)}: {'blocked' if bl else 'open'} given {nm[s1]}")
+        lines = [f"{fmt_path(g, p)}: {'blocked' if bl else 'open'} given {nm[sv]}" for p, bl in paths]
         paths0 = backdoor_paths(g, set())
         open0 = [fmt_path(g, p) for p, bl in paths0 if not bl]
-        text = (f"{story} Method 1: We look at how {X} correlates with {Y} case by case according to {nm[s1]}. Method 2: We look directly at how {X} "
-                f"correlates with {Y} in general. To understand how {X} affects {Y}, is it more correct to use the Method 1 than Method 2?")
-        vs = (f"{s1} is a descendant of X, so adjusting for it is not allowed." if not desc_ok else
-              ("all back-door paths are blocked by " + s1 + "." if v1 else "a back-door path stays open given " + s1 + "."))
-        v2s = ("no back-door path exists, so Method 2 is valid." if not paths0 else
-               ("all back-door paths are blocked without adjustment, so Method 2 is valid." if v2 else f"open back-door paths without adjustment: {', '.join(open0)}, so Method 2 is not valid."))
+        wording = rng.random() < 0.5
+        case_by_case = (f"We look at how {X} correlates with {Y} case by case according to {nm[sv]}." if wording else
+                        f"We look at this correlation case by case according to {nm[sv]}.")
+        direct = f"We look directly at how {X} correlates with {Y} in general."
+        mtxt = {m_set: case_by_case, m_gen: direct}
+        text = (f"{story} Method 1: {mtxt[1]} Method 2: {mtxt[2]} To understand how {X} affects {Y}, is it more correct to use the Method 1 than Method 2?")
+        vs = (f"{sv} is a descendant of X, so adjusting for it is not allowed." if not desc_ok else
+              ("all back-door paths are blocked by " + sv + "." if v1 else "a back-door path stays open given " + sv + "."))
+        v2s = ("no back-door path exists, so it is valid." if not paths0 else
+               ("all back-door paths are blocked without adjustment, so it is valid." if v2 else f"open back-door paths without adjustment: {', '.join(open0)}, so it is not valid."))
+        set_line = f"Method {m_set} adjusts for {sv}: " + ("; ".join(lines) if lines else "no back-door path") + f"; {vs}"
+        gen_line = f"Method {m_gen} adjusts for nothing: {v2s}"
+        first_line, second_line = (set_line, gen_line) if set_first else (gen_line, set_line)
+        verdict = ("Method 1 is valid and Method 2 is not." if (ans == "yes" and not (v1 and v2) and set_first) else
+                   "Method 1 is valid and Method 2 is not." if (ans == "yes" and not (v1 and v2) and not set_first) else
+                   "Both are valid, the smaller set is more correct." if (v1 and v2) else "Method 1 is not more correct.")
+        if v1 and v2:
+            verdict += f" Method {m_gen} adjusts for nothing."
         trace = (f"{head}\n{edge_line}\nBack-door paths from X to Y: {', '.join(fmt_path(g, p) for p, _ in paths0) if paths0 else 'none'}\n"
-                 f"Method 1 adjusts for {s1}: " + ("; ".join(lines) if lines else "no back-door path") + f"; {vs}\nMethod 2 adjusts for nothing: {v2s}\n"
-                 + ("Method 1 is valid and Method 2 is not." if (v1 and not v2) else ("Both are valid, the smaller set is more correct." if (v1 and v2) else "Method 1 is not more correct.")))
+                 f"{first_line}\n{second_line}\n{verdict}")
         label = ans
     else:   # ate
         if not nx.has_path(g, "X", "Y") or len(others) < 2:
@@ -278,10 +290,11 @@ def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional
     # stable edge key for splitting by structure
     key = ",".join(f"{a}>{b}" for a, b in edges)
     L = locals()
+    first = L.get("set_first")
     aux = [int(nx.has_path(g, "X", "Y")), int(any(not b for _, b in backdoor_paths(g, set()))),
            (int(not L["desc_ok"]) if qtype == "backadj" else -1), (int(L["v1"]) if qtype == "backadj" else -1),
            (int(L["Z"] is not None) if qtype == "ate" else -1)]
-    return dict(prompt=text, trace=trace, label=label, qtype=qtype, graph=key, n_nodes=len(g.nodes), spec=L.get("spec"), aux=aux)
+    return dict(prompt=text, trace=trace, label=label, qtype=qtype, graph=key, n_nodes=len(g.nodes), spec=L.get("spec"), aux=aux, order=first)
 
 
 QUOTA = {"ate": 0.35, "backadj": 0.35, "marginal": 0.15, "correlation": 0.15}
@@ -294,17 +307,21 @@ def generate(n: int, seed: int = 0, types: Optional[List[str]] = None) -> List[d
     w = [QUOTA[t] for t in types]
     tot = sum(w)
     cap = {t: int(round(n * QUOTA[t] / tot)) for t in types}
-    cnt = {(t, l): 0 for t in types for l in ("yes", "no")}
+    cnt = {}
     out, tries = [], 0
-    while len(out) < n and tries < n * 400:
+    while len(out) < n and tries < n * 600:
         tries += 1
         t = rng.choices(types, weights=w)[0]
-        if cnt[(t, "yes")] + cnt[(t, "no")] >= cap[t]:
+        if sum(v for (tt, _, _), v in cnt.items() if tt == t) >= cap[t]:
             continue
         it = make_item(rng, t)
-        if not it or cnt[(t, it["label"])] >= (cap[t] + 1) // 2:
+        if not it:
             continue
-        cnt[(t, it["label"])] += 1
+        cell = (t, it["label"], it["order"])                 # backadj is balanced within each order of the two methods, so that the order alone says nothing
+        ncell = 4 if t == "backadj" else 2
+        if cnt.get(cell, 0) >= (cap[t] + ncell - 1) // ncell:
+            continue
+        cnt[cell] = cnt.get(cell, 0) + 1
         out.append(it)
     rng.shuffle(out)
     return out
