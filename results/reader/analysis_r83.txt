@@ -1,0 +1,40 @@
+items 1100; trained types ['ate', 'backadj']: n = 298; backadj n = 165, ate n = 133
+
+Accuracy on the CLADDER items (all graphs unseen in training)
+     arm  all  trained_types  ate  backadj  other_types  base_trained  answered
+trace_s1 65.4           82.9 86.5     80.0         58.9          65.1      97.2
+  ans_s0 62.8           67.4 80.5     57.0         61.1          65.1     100.0
+trace_s2 64.3           87.6 91.0     84.8         55.6          65.1      94.1
+
+H-D1/H-D2/H-D3 on the trained types (ate + backadj), story-cluster bootstrap, points
+  trace_s1 minus untrained plain CoT: +17.8 [+5.7, +28.5]
+  ans_s0 minus untrained plain CoT: +2.3 [-6.8, +13.7]
+  trace_s2 minus untrained plain CoT: +22.5 [+10.7, +33.2]
+
+By CLADDER graph (accuracy on trained types, n per graph in last row)
+             trace_s1  ans_s0  trace_s2   n
+graph_id                                   
+IV               41.7    33.3      58.3  48
+arrowhead       100.0    71.1     100.0  38
+chain           100.0    57.1     100.0  14
+collision        94.4    88.9     100.0  18
+confounding      55.0    85.0      55.0  20
+diamond         100.0    93.3     100.0  45
+diamondcut       74.1    59.3      81.5  27
+fork             93.9    90.9     100.0  33
+frontdoor        83.3    29.2      87.5  24
+mediation       100.0    71.0     100.0  31
+
+Backadj by graph
+             trace_s1  ans_s0  trace_s2   n
+graph_id                                   
+IV               34.5    27.6      51.7  29
+arrowhead       100.0    55.6     100.0  18
+chain           100.0     0.0     100.0   6
+collision        94.4    88.9     100.0  18
+confounding      27.3    81.8      27.3  11
+diamond         100.0    92.6     100.0  27
+diamondcut       54.5     9.1      72.7  11
+fork            100.0   100.0     100.0  16
+frontdoor       100.0    15.4     100.0  13
+mediation       100.0    43.8     100.0  16
