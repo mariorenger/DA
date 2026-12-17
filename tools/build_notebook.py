@@ -1284,6 +1284,12 @@ NOTEBOOKS = {
                 ("sr_prompted", "Qwen/Qwen3-8B", "specread", ("--load_in_4bit", "--arm", "prompted", "--n_eval", "500", "--e4a_n", "300"))],
           "1": [("d_trace_v3", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--v3", "--backadj_train", "--only_backadj", "--e4a_n", "300", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
 }""",
+    "R86_a": """{
+    "g": {"0": [("it_pairs_s0", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_train", "2000", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--seed", "0")),
+                ("it_pairs_s1", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_train", "2000", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--seed", "1"))],
+          "1": [("it_warm_s0", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_train", "2000", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "iit", "--seed", "0", "--warm_steps", "60", "--lam", "0.5", "--save_adapter")),
+                ("it_sft_s1", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_train", "2000", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft", "--dup", "2", "--seed", "1"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},

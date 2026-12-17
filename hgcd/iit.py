@@ -76,6 +76,15 @@ def run(a):
     rng = random.Random(a.seed); torch.manual_seed(a.seed)
     items = build_items(a.n_train * (a.dup if a.arm == "sft" else 1) + 400, 300 + a.data_seed)
     val = items[-400:]; items = items[:-400]
+    if a.arm == "sft_pairs":      # every question followed by its edge-swap partner (same compute as 2 * n_train independent questions)
+        from .pairs import partner_of
+        prng = random.Random(1000 + a.seed); mixed = []
+        for it in items:
+            mixed.append(it); q = partner_of(it["prompt"], prng)
+            if q is not None:
+                mixed.append(dict(it, prompt=q[0], label=q[1], vset=None, vgen=None))
+        _log(f"sft_pairs: {len(items)} questions and {len(mixed) - len(items)} partners")
+        items = mixed
     _log(f"{a.arm}: {len(items)} training items, {len(val)} validation items")
 
     def enc_item(it, label):
@@ -142,7 +151,7 @@ def run(a):
         it = items[i]; yes, no = E[i]; ids, lab_, npr = yes if it["label"] == "yes" else no
         loss = lm_loss(ids, lab_)
         log.append(float(loss.item())); scaler.scale(loss / a.accum).backward()
-        if a.arm.startswith("iit"):
+        if a.arm.startswith("iit") and step >= a.warm_steps:
             j = pair_src[k]; var, cfl = cf_for[k]
             sids, _, snp = (E[j][0] if items[j]["label"] == "yes" else E[j][1])
             Us, Ug = basis(); S.U = Us if var == "set" else Ug
@@ -190,6 +199,7 @@ def run(a):
     else:
         pairs = [dict(prompt_a=it["prompt"], prompt_b=it["prompt"], label_a=it["label"], label_b="no" if it["label"] == "yes" else "yes", id=str(q), graph_id="x", story_id=0, kind="tiny") for q, it in enumerate(val[:a.n_pairs])]
         ids1100 = set()
+    pairs = pairs[a.pair_offset:]
     pairs = pairs[:a.n_pairs] if a.n_pairs else pairs
     rows = []
     for pr in pairs:
@@ -224,7 +234,7 @@ def run(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3-8B"); ap.add_argument("--outdir", required=True)
-    ap.add_argument("--arm", choices=["iit", "sft", "iit_fake", "base"], required=True)
+    ap.add_argument("--arm", choices=["iit", "sft", "sft_pairs", "iit_fake", "base"], required=True)
     ap.add_argument("--n_train", type=int, default=2000); ap.add_argument("--dup", type=int, default=2)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--rot_lr", type=float, default=1e-3)
     ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16)
@@ -234,6 +244,7 @@ def main():
     ap.add_argument("--e4a", default="results/synth/e4a_pairs.jsonl.gz")
     ap.add_argument("--device_map", default="auto"); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--data_seed", type=int, default=0)
+    ap.add_argument("--warm_steps", type=int, default=0); ap.add_argument("--pair_offset", type=int, default=0)
     ap.add_argument("--save_adapter", action="store_true"); ap.add_argument("--tiny", action="store_true")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     run(a)

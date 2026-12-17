@@ -141,3 +141,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 17/12 | ngpnguyen | hgcd-causal-v (R84_b) | 2,4 | 2,2 | Llama trace hạt giống 1 và 2 |
 | 17/12 | nguyenpn | hgcd-causal-w (R85_a) | 3,0 | | Round 85 pilot B: IIT và SFT cùng dữ liệu trên Qwen3-8B, cộng mốc base |
 | 17/12 | ngpnguyen | hgcd-causal-x (R85_b) | 3,0 | | Round 85 pilot A và C: trace-v3, bộ đọc cấu trúc ft và prompted |
+| 18/12 | nguyenpn | hgcd-causal-y (R86_a) | 3,0 | | Round 86: sft_pairs (2 hạt giống), sft đối chứng, iit khởi động ấm |

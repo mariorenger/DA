@@ -120,3 +120,16 @@ def get_e4a(path: str = "results/synth/e4a_pairs.jsonl.gz", seed: int = 0) -> Li
     from .reader import inputs
     full = load("full_v1.5_default.csv"); full["id"] = full["id"].astype(str)
     return build_e4a(full, list(inputs()["llama"]), seed=seed)
+
+
+def partner_of(prompt: str, rng: random.Random) -> Optional[Tuple[str, str, str]]:
+    """Edge-swap partner of a backadj question (any text that parse_backadj reads): (partner prompt, partner label, original label) or None."""
+    d = parse_backadj(prompt)
+    if d is None:
+        return None
+    gold = label_of(d["edges"], d["x"], d["y"], d["z1"], d["z2"])
+    cands = [(k, es) for k, es in perturbations(d) if label_of(es, d["x"], d["y"], d["z1"], d["z2"]) != gold]
+    if not cands:
+        return None
+    _, es = rng.choice(cands)
+    return render(d, es), ("no" if gold == "yes" else "yes"), gold
