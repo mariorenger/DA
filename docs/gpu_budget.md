@@ -145,3 +145,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 18/12 | ngpnguyen | hgcd-causal-z (R87_a) | 2,6 | | Round 87: Llama sft_pairs và sft đối chứng, Qwen sft_pairs K=3 |
 | 18/12 | ngpnguyen | hgcd-causal-z (R87_a) | 2,6 | 3,2 | Round 87 xong |
 | 18/12 | nguyenpn | hgcd-causal-a2 (R88_a) | 2,3 | | Round 88: CoT thường trên cặp E4a (Qwen, Llama), bộ đọc prompted, K=3 hạt giống 1 |
+| 18/12 | nguyenpn | hgcd-causal-a2 (R88_a) | 2,3 | 2,3 | Round 88 xong |
+| 18/12 | ngpnguyen | hgcd-causal-b2 (R89_a) | 1,4 | | Round 89: CoT Qwen và Llama trên 200 cặp với ngân sách token dài |

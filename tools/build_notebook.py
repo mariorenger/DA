@@ -1303,6 +1303,10 @@ NOTEBOOKS = {
                 ("sr_prompted", "Qwen/Qwen3-8B", "specread", ("--load_in_4bit", "--arm", "prompted", "--n_eval", "100", "--e4a_n", "500", "--pair_offset", "500"))],
           "1": [("q_pairs3_s1", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--partners", "3", "--n_train", "1000", "--seed", "1"))]},
 }""",
+    "R89_a": """{
+    "g": {"0": [("pc_q3_long", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "200", "--max_new", "1500"))],
+          "1": [("pc_llama_long", "NousResearch/Meta-Llama-3.1-8B-Instruct", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "200", "--max_new", "1000"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
