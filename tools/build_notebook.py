@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -102,6 +102,10 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("scbase") else
                [sys.executable, "-m", "hgcd.distill", "--model", model, "--outdir", out, *extra]
                if preset.startswith("distill") else
+               [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("iit") else
+               [sys.executable, "-m", "hgcd.specread", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("specread") else
                [sys.executable, "-m", "hgcd.potcl", "--model", model, "--outdir", out, *extra]
                if preset.startswith("potcl") else
                [sys.executable, "-m", "hgcd.cltrain", "--model", model, "--outdir", out, *extra]
@@ -1269,6 +1273,16 @@ NOTEBOOKS = {
     "R84_b": """{
     "g": {"0": [("d_llama_trace_s1", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "1", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
           "1": [("d_llama_trace_s2", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "2", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
+    "R85_a": """{
+    "g": {"0": [("iit_iit", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--arm", "iit", "--n_train", "2000", "--n_pairs", "500", "--train_hours", "2.0", "--save_adapter"))],
+          "1": [("iit_sft", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--arm", "sft", "--dup", "2", "--n_train", "2000", "--n_pairs", "500", "--train_hours", "2.0")),
+                ("iit_base", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--arm", "base", "--n_train", "100", "--n_pairs", "500"))]},
+}""",
+    "R85_b": """{
+    "g": {"0": [("sr_ft", "Qwen/Qwen3-8B", "specread", ("--load_in_4bit", "--arm", "ft", "--n_train", "2000", "--n_eval", "500", "--e4a_n", "300", "--train_hours", "2.0")),
+                ("sr_prompted", "Qwen/Qwen3-8B", "specread", ("--load_in_4bit", "--arm", "prompted", "--n_eval", "500", "--e4a_n", "300"))],
+          "1": [("d_trace_v3", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--v3", "--backadj_train", "--only_backadj", "--e4a_n", "300", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
 }""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",

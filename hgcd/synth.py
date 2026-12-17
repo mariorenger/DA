@@ -132,7 +132,7 @@ def _lab(x: float) -> str:
 
 def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional[int] = None) -> Optional[dict]:
     qtype = qtype or rng.choice(["ate", "ate", "backadj", "backadj", "marginal", "correlation"])
-    n = n_nodes or rng.choice([4, 5])
+    n = n_nodes or rng.choice([4, 5, 6] if COMPOUND else [4, 5])
     g = random_graph(rng, n)
     if g is None or is_cladder_like(g):
         return None
@@ -150,7 +150,8 @@ def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional
         sents = []
         for a in by:
             t = by[a]
-            sents.append(f"{nm[a].capitalize()} has a direct effect on " + (t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]) + ".")
+            lst = t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]
+            sents.append((f"{nm[a].capitalize()} directly affects {lst}." if rng.random() < 0.25 else f"{nm[a].capitalize()} has a direct effect on {lst}."))
         story = ("Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal "
                  "relationships: " + " ".join(sents))
     else:
@@ -308,7 +309,8 @@ def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional
     aux = [int(nx.has_path(g, "X", "Y")), int(any(not b for _, b in backdoor_paths(g, set()))),
            (int(not L["desc_ok"]) if qtype == "backadj" else -1), (int(L["v1"]) if qtype == "backadj" else -1),
            (int(L["Z"] is not None) if qtype == "ate" else -1)]
-    return dict(prompt=text, trace=trace, label=label, qtype=qtype, graph=key, n_nodes=len(g.nodes), spec=L.get("spec"), aux=aux, order=first)
+    return dict(prompt=text, trace=trace, label=label, qtype=qtype, graph=key, n_nodes=len(g.nodes), spec=L.get("spec"), aux=aux, order=first,
+                vset=(int(L['v1']) if qtype == 'backadj' else None), vgen=(int(L['v2']) if qtype == 'backadj' else None))
 
 
 QUOTA = {"ate": 0.35, "backadj": 0.35, "marginal": 0.15, "correlation": 0.15}

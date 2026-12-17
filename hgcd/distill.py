@@ -31,6 +31,8 @@ def _log(m):
 
 
 _CACHE = {}
+TYPES = None   # restrict the training types (e.g. ['backadj']); set by --backadj_train
+V3 = False     # generator v3 wording (compound edge sentences, 4 to 6 nodes); set by --v3
 
 
 def read_synth(name):
@@ -39,7 +41,8 @@ def read_synth(name):
     if name not in _CACHE:
         from . import synth
         import hashlib
-        items = synth.generate(*{"train": (4000, 100), "val": (400, 200)}[name])
+        synth.COMPOUND = V3
+        items = synth.generate(*{"train": (4000, 100), "val": (400, 200)}[name], types=TYPES)
         _CACHE[name] = items
         _log(f"synthetic {name}: {len(items)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in items).encode()).hexdigest()[:12]}")
     return _CACHE[name]
@@ -167,7 +170,12 @@ def main():
     ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--v3", action="store_true"); ap.add_argument("--backadj_train", action="store_true"); ap.add_argument("--only_backadj", action="store_true"); ap.add_argument("--e4a_n", type=int, default=0)
+    ap.add_argument("--e4a", default="results/synth/e4a_pairs.jsonl.gz")
     a = ap.parse_args()
+    global V3, TYPES
+    V3 = a.v3
+    TYPES = ["backadj"] if a.backadj_train else None
     os.makedirs(a.outdir, exist_ok=True)
     json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit)
@@ -189,11 +197,23 @@ def main():
     full["id"] = full["id"].astype(str)
     q = full.set_index("id").prompt.to_dict()
     meta = full.set_index("id")[["graph_id", "query_type", "story_id", "question_property"]]
-    ids = list(rec)[: a.n_eval or None]
+    ids = list(rec)
+    if a.only_backadj:
+        ids = [i for i in ids if meta.loc[i, "query_type"] == "backadj"]
+    ids = ids[: a.n_eval or None]
     outs = generate_eval(lm, [lm.prompt([{"role": "user", "content": q[i] + ANS}]) for i in ids], argparse.Namespace(bs=a.bs, max_new=max_new))
     d = pd.DataFrame(dict(id=ids, label=[rec[i][2] for i in ids], pred=[parse_yes(o) for o in outs], raw=[o[:1200] for o in outs])).join(meta, on="id")
     d["ok"] = d.pred == d.label
     d.to_csv(f"{a.outdir}/items_cladder.csv", index=False)
+    if a.e4a_n:       # evaluation 1b: edge-swap pairs (E4a), generation with the arm's own format
+        from .pairs import get_e4a; pairs = get_e4a(a.e4a)[: a.e4a_n]
+        pp = [x["prompt_a"] for x in pairs] + [x["prompt_b"] for x in pairs]
+        po = generate_eval(lm, [lm.prompt([{"role": "user", "content": q + ANS}]) for q in pp], argparse.Namespace(bs=a.bs, max_new=max_new))
+        pr = [parse_yes(o) for o in po]; n = len(pairs)
+        oka = [pr[i] == pairs[i]["label_a"] for i in range(n)]; okb = [pr[n + i] == pairs[i]["label_b"] for i in range(n)]
+        pd.DataFrame(dict(id=[x["id"] for x in pairs], graph_id=[x["graph_id"] for x in pairs], story_id=[x["story_id"] for x in pairs], ok_a=oka, ok_b=okb,
+                          pair_ok=[x and y for x, y in zip(oka, okb)])).to_csv(f"{a.outdir}/items_e4a.csv", index=False)
+        info["e4a"] = dict(n=n, pair_acc=float(np.mean([x and y for x, y in zip(oka, okb)])), orig_acc=float(np.mean(oka)), pert_acc=float(np.mean(okb)))
     # evaluation 2: held-out synthetic items (graphs absent from training)
     val = read_synth("val")
     seen = {i["graph"] for i in read_synth("train")[:a.n_train]}
@@ -202,7 +222,7 @@ def main():
     dv = pd.DataFrame(dict(qtype=[v["qtype"] for v in val], label=[v["label"] for v in val], pred=[parse_yes(o) for o in vo], raw=[o[:800] for o in vo]))
     dv["ok"] = dv.pred == dv.label
     dv.to_csv(f"{a.outdir}/items_synth_val.csv", index=False)
-    summ = dict(arm=a.arm, train=info, n_cladder=len(d), cladder_acc=float(d.ok.mean()), cladder_answered=float(d.pred.notna().mean()),
+    summ = dict(arm=a.arm, train=info, e4a=info.get("e4a"), n_cladder=len(d), cladder_acc=float(d.ok.mean()), cladder_answered=float(d.pred.notna().mean()),
                 cladder_by_type=d.groupby("query_type").ok.mean().round(3).to_dict(), cladder_by_graph=d.groupby("graph_id").ok.mean().round(3).to_dict(),
                 n_synth_val=len(dv), synth_val_acc=float(dv.ok.mean()), synth_val_by_type=dv.groupby("qtype").ok.mean().round(3).to_dict())
     json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str)
