@@ -4,7 +4,7 @@ File này là chỗ duy nhất ghi các hướng đột phá đang theo, trạng
 
 ## 1. Trả lời ngắn
 
-Chưa có đột phá và chưa đủ A*. Có một kết quả vững cho luận văn thạc sĩ và một luận điểm nghiên cứu đã chọn nhưng chưa chạy.
+Chưa đủ A*, nhưng đã có một phát hiện đáng làm trục chính (Round 85, 17/12): độ đúng trên CLadder của mô hình đầu cuối đã tinh chỉnh (92 đến 94% backadj) đánh giá quá cao năng lực. Trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, 1415 cặp niêm phong dựng từ chính văn bản CLadder) chúng chỉ đạt 59 đến 64%, trong khi bộ đọc cấu trúc cộng back-door rule đạt 98 đến 100%, kể cả khi bộ đọc chỉ là mô hình gốc có bốn ví dụ mẫu và không huấn luyện. Phép đo cặp tách được hai loại mô hình mà độ đúng CLadder không tách được. Hai nhánh đã thử và thất bại: IIT chế độ chỉ đáp án sụp về mức ngẫu nhiên (Round 85), và tinh chỉnh bộ đọc không hơn prompting (hướng 1b đóng). Round 86 đang chạy: SFT trên cặp đổi cạnh (đối chứng dữ liệu) và IIT khởi động ấm (lần thử lại cuối của luật dừng).
 
 ## 2. Đã có (vững, dùng cho luận văn)
 
@@ -16,8 +16,8 @@ Chưa có đột phá và chưa đủ A*. Có một kết quả vững cho luậ
 | Thứ tự | Hướng | Luận điểm | Trạng thái | Đóng nếu |
 |---|---|---|---|---|
 | 1 | Bộ sinh v3 và bộ cặp đổi cạnh E4a | Sửa độ phủ câu ghép, thước đo chính là cặp đổi một cạnh cùng văn bản | Công tắc `synth.COMPOUND` đã có, nhãn khớp CLadder 1580/1580; chưa dựng E4a | SFT v3 đưa độ đọc cạnh từ 95% và độ đúng cặp từ 90%: sửa độ phủ đã đủ, dừng, báo kết quả âm hợp lệ |
-| 1b | Bộ đọc cấu trúc chuyên biệt (người dùng đề xuất 17/12): một LoRA chỉ làm việc đọc văn bản sang đặc tả (đồ thị, truy vấn, bảng xác suất), engine tính, LLM viết lời; thay bước dịch bằng ví dụ truy hồi | Hệ A với bộ dịch được tinh chỉnh; nhãn đọc cạnh chính xác nên huấn luyện được bằng dữ liệu sinh v3; đo bằng khớp đặc tả trên 1580 câu CLadder (cạnh, truy vấn, số) | Chưa đăng ký. Thí nghiệm rẻ và nên chạy trước IIT: nếu khớp đặc tả từ 95% thì hệ A không cần ví dụ truy hồi và lỗi đọc cạnh của hướng B cũng được giải thích | Khớp đặc tả không hơn dịch bằng ví dụ truy hồi (Qwen3-8B: JSON hợp lệ, loại đúng, engine trả lời) |
-| 2 | Interchange Intervention Training ở chế độ chỉ đáp án (hướng chính) | Mô hình trả lời trực tiếp mà biến "có đường back-door mở" và "tập hiệu chỉnh hợp lệ" là biến can thiệp được, chung cho đồ thị chưa thấy | Đã thiết kế, chưa đăng ký, chưa chạy | H1 hỏng và H2 hỏng: IIT chỉ là tăng cường dữ liệu |
+| 1b | Bộ đọc cấu trúc chuyên biệt (người dùng đề xuất 17/12): một LoRA chỉ làm việc đọc văn bản sang đặc tả (đồ thị, truy vấn, bảng xác suất), engine tính, LLM viết lời; thay bước dịch bằng ví dụ truy hồi | Hệ A với bộ dịch được tinh chỉnh; nhãn đọc cạnh chính xác nên huấn luyện được bằng dữ liệu sinh v3; đo bằng khớp đặc tả trên 1580 câu CLadder (cạnh, truy vấn, số) | ĐÓNG ở Round 85: ft 100,0% đáp án và 99,7% cặp, prompted 99,6% và 98,3%; ft không hơn prompted. Ban đầu: nếu khớp đặc tả từ 95% thì hệ A không cần ví dụ truy hồi và lỗi đọc cạnh của hướng B cũng được giải thích | Khớp đặc tả không hơn dịch bằng ví dụ truy hồi (Qwen3-8B: JSON hợp lệ, loại đúng, engine trả lời) |
+| 2 | Interchange Intervention Training ở chế độ chỉ đáp án (hướng chính) | Mô hình trả lời trực tiếp mà biến "có đường back-door mở" và "tập hiệu chỉnh hợp lệ" là biến can thiệp được, chung cho đồ thị chưa thấy | Round 85 thất bại (loss sụp về mức ngẫu nhiên 0,17; cặp 26,6 so với SFT 64,2). Round 86: khởi động ấm, lần thử lại cuối | Loss về mức ngẫu nhiên lần nữa: đóng |
 | 3 | Bằng chứng cơ chế (IIA, đối chứng xoay và nhãn xáo, ablate không gian con) | Chứng minh mô hình tính định danh, không học khuôn mẫu | Thiết kế trong I3 | Probe không hơn bộ phân loại khuôn mẫu 75,4% |
 | 4 | Step-DPO bằng bộ kiểm engine | Cặp ưu tiên theo bước sai có hậu quả đầu tiên | Dự phòng (phần dư sau SFT v3 dưới mức đo được) | Chỉ mở nếu SFT v3 không sửa được lỗi đọc cạnh |
 | 5 | aLoRA tự gọi chuyên gia, định tuyến | Dùng như LLM thường, không quên theo cấu tạo | Hướng mở, không vào bài chính | Độ mới thấp (tiền lệ aLoRA, LoRAMoE) |
@@ -30,7 +30,7 @@ Chưa có đột phá và chưa đủ A*. Có một kết quả vững cho luậ
 |---|---|
 | Một luận điểm duy nhất có thể sai | Có, nhưng chưa đăng ký (mục 3 thứ tự 2) |
 | Hơn đối chứng mạnh cùng chi phí | Có cho hệ engine (RAG tự nhất quán); chưa có cho hướng chưng cất (đối chứng SFT cùng thời gian GPU) |
-| Thước đo không bị sàn bề mặt | Chưa: sàn CLadder là ate 90,9, backadj 50,4; cần cặp đổi cạnh |
+| Thước đo không bị sàn bề mặt | Có: E4a (cặp đổi một cạnh); độ đúng CLadder không tách mô hình đầu cuối khỏi engine, cặp thì tách (59 đến 64 so với 98 đến 100) |
 | Bộ dữ liệu thứ hai khớp loại, mẫu câu khác | Chưa: ứng viên CaLM Lite BAS và ATE (số câu chưa đếm) |
 | Hai họ mô hình trở lên | Có cho chưng cất mức SFT (Qwen3-8B, Llama); chưa có cho IIT |
 | Bằng chứng cơ chế | Chưa |
