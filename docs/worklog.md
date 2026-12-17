@@ -294,3 +294,4 @@
 - 2026-12-17 16:50 giờ VN (09:50 UTC): kiểm tra định kỳ. Token đủ. Không có kernel chạy. Chờ người dùng chọn: đăng ký hướng 1b (bộ đọc cấu trúc chuyên biệt) ngay hay giữ thứ tự cổng CPU rồi IIT.
 - 2026-12-17 23:30 giờ VN: lập kế hoạch và đăng ký Round 85 (pilot B: IIT chế độ chỉ đáp án; pilot A: trace-v3; pilot C: bộ đọc cấu trúc chuyên biệt). Viết hgcd/pairs.py (E4a 1415 cặp, dựng lại văn bản CLadder 1580/1580), hgcd/iit.py, hgcd/specread.py, mở rộng distill (--v3, --backadj_train, --only_backadj, --e4a_n); smoke test trên mô hình khởi tạo ngẫu nhiên; cổng C1: cặp ngẫu nhiên chỉ 12,2% có đích khác cả hai nhãn, lấy mẫu từ chối đưa lên 100%.
 - 2026-12-17 17:50 giờ VN (10:50 UTC): kiểm tra định kỳ. Token đủ. R85_a (nguyenpn hgcd-causal-w) và R85_b (ngpnguyen hgcd-causal-x) đều RUNNING. Không push thêm.
+- 2026-12-17 18:50 giờ VN (11:50 UTC): kiểm tra định kỳ. Token đủ. R85_a và R85_b vẫn RUNNING (khoảng 1,5 giờ từ lúc đẩy). Không push thêm.
