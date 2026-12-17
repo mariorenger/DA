@@ -1262,6 +1262,14 @@ NOTEBOOKS = {
     "g": {"0": [("d_trace_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
           "1": [("d_aux_s0", "Qwen/Qwen3-8B", "distill", ("--load_in_4bit", "--arm", "trace_aux", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
 }""",
+    "R84_a": """{
+    "g": {"0": [("d_llama_trace_s0", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_llama_ans_s0", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "ans", "--seed", "0", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
+    "R84_b": """{
+    "g": {"0": [("d_llama_trace_s1", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "1", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))],
+          "1": [("d_llama_trace_s2", "NousResearch/Meta-Llama-3.1-8B-Instruct", "distill", ("--load_in_4bit", "--arm", "trace", "--seed", "2", "--n_train", "2000", "--bs", "12", "--train_hours", "2.0"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},

@@ -8,7 +8,7 @@ runs = {}
 for root in sys.argv[1:]:
     for f in glob.glob(os.path.join(root, "results", "distill_d_*", "items_cladder.csv")):
         runs[os.path.basename(os.path.dirname(f)).replace("distill_d_", "")] = pd.read_csv(f)
-base = pd.read_csv("results/cladder4/confirm_q3-8b/items.csv").drop_duplicates("id"); base["id"] = base["id"].astype(str)
+base = pd.read_csv(f"results/cladder4/confirm_{os.environ.get('BASE','q3-8b')}/items.csv").drop_duplicates("id"); base["id"] = base["id"].astype(str)
 TR = {"ate", "backadj"}
 def boot(x, y, cl, B=3000):
     u = np.unique(cl); idx = {k: np.where(cl == k)[0] for k in u}; df = (x - y)

@@ -139,7 +139,7 @@ def train(lm: LM, items, a):
 def generate_eval(lm, prompts, a):
     outs = []
     for s in range(0, len(prompts), a.bs):
-        outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=a.max_new, batch_size=a.bs, stop="<|im_end|>")
+        outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=a.max_new, batch_size=a.bs, stop=lm.tok.eos_token)
         if s == 0:
             _log("first eval batch done")
     return outs
