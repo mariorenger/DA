@@ -119,6 +119,9 @@ def fmt_path(g: nx.DiGraph, p: List[str]) -> str:
     return s
 
 
+COMPOUND = False   # generator v3 wording switch; the Round 82 to 84 data were generated with False
+
+
 def _pct(rng: random.Random) -> float:
     return rng.randint(3, 97) / 100
 
@@ -140,8 +143,19 @@ def make_item(rng: random.Random, qtype: Optional[str] = None, n_nodes: Optional
     head = "Let " + "; ".join(f"{v} = {nm[v]}" for v in ["X"] + others + ["Y"]) + "."
     edges = sorted(g.edges)
     edge_line = ",".join(f"{a}->{b}" for a, b in edges)
-    story = ("Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal "
-             "relationships: " + " ".join(f"{nm[a].capitalize()} has a direct effect on {nm[b]}." for a, b in edges))
+    if COMPOUND:        # v3 wording: edges of one cause in one sentence ("A has a direct effect on B and C."), as CLADDER states them
+        by = {}
+        for a, b in edges:
+            by.setdefault(a, []).append(nm[b])
+        sents = []
+        for a in by:
+            t = by[a]
+            sents.append(f"{nm[a].capitalize()} has a direct effect on " + (t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]) + ".")
+        story = ("Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal "
+                 "relationships: " + " ".join(sents))
+    else:
+        story = ("Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal "
+                 "relationships: " + " ".join(f"{nm[a].capitalize()} has a direct effect on {nm[b]}." for a, b in edges))
     cap = lambda s: s[0].upper() + s[1:]
     X, Y = nm["X"], nm["Y"]
     cond = lambda assign: " and ".join((f"{nm[v]}" if val else f"not {nm[v]}") if True else "" for v, val in assign)
