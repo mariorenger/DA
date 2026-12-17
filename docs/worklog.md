@@ -278,3 +278,4 @@
 - 2026-12-17 08:50 giờ VN (01:50 UTC): kiểm tra định kỳ. Token đủ. R83_d (m81extend hgcd-causal-t) vẫn RUNNING (khoảng 1 giờ từ lúc đẩy). Không push thêm.
 - 2026-12-17 09:55 giờ VN: R83_d xong. trace hạt giống 0 backadj 77,0 (+13,8 [+1,6; +25,0]); trace_aux 81,8 (+17,8 [+7,3; +28,1]). H-F1 đạt 3/3 hạt giống trace (77,0; 80,0; 84,8), H-F4: thêm đầu phụ không tạo khác biệt đo được so với ba hạt giống trace; yếu ở IV và confounding, quên các loại khác.
 - 2026-12-17 10:50 giờ VN (03:50 UTC): kiểm tra định kỳ. Token đủ. Không còn kernel chạy; không push mới (Round 84 cần quyết định thiết kế mở rộng loại truy vấn và kiểm soát đồ thị gần CLadder, chưa đăng ký).
+- 2026-12-17 11:50 giờ VN (04:50 UTC): kiểm tra định kỳ. Không có kernel chạy, không đổi gì; chờ quyết định thiết kế Round 84.
