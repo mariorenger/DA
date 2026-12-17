@@ -136,4 +136,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 16/12 | mario123475 | hgcd-causal-r (R83_c) | 2,2 | | ans hạt giống 1 và trace_aux |
 | 16/12 | m81extend | hgcd-causal-r (R83_a) | 2,2 | 2,4 | Round 83: trace hạt giống 1 xong, hạt giống 0 lỗi TUF |
 | 16/12 | m81extend | hgcd-causal-s (R83_b) | 2,2 | 2,0 | trace hạt giống 2 và ans hạt giống 0 xong |
-| 16/12 | m81extend | hgcd-causal-t (R83_d) | 2,4 | | trace hạt giống 0 và trace_aux (thêm tham số), bù hạt giống lỗi TUF |
+| 16/12 | m81extend | hgcd-causal-t (R83_d) | 2,4 | 2,4 | trace hạt giống 0 và trace_aux (thêm tham số), bù hạt giống lỗi TUF |
