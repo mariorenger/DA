@@ -1,0 +1,1157 @@
+id,label,pred,raw,graph_id,query_type,story_id,question_property,ok
+184,yes,yes,"Let X = man in the room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,candle,easy,True
+204,yes,yes,"Let X = man in the room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,candle,easy,True
+232,no,no,"Let X = man in the room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,candle,easy,True
+254,no,no,"Let X = man in the room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,candle,easy,True
+396,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,easy,True
+514,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,easy,True
+590,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,floor_wet,easy,True
+618,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,floor_wet,easy,True
+622,yes,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamond,backadj,floor_wet,easy,True
+800,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,getting_late,easy,True
+1051,yes,yes,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,penguin,easy,True
+1069,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1075,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1100,no,no,"Let X = my decision; V1 = penguin mood; Y = penguin survival.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,penguin,easy,True
+1498,yes,yes,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,celebrity,easy,True
+1576,no,no,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,celebrity,easy,True
+1586,no,yes,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",IV,backadj,cholesterol,easy,False
+1612,yes,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",IV,backadj,cholesterol,easy,False
+1623,yes,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",IV,backadj,cholesterol,easy,False
+1653,yes,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",IV,backadj,cholesterol,easy,False
+1846,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1852,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+1855,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+1886,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1895,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,college_wage,easy,True
+1897,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,easy,True
+2668,yes,yes,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,hospitalization,easy,True
+2841,no,no,"Let X = parents' intelligence; V1 = parents' social status; V2 = other unobserved factors; Y = child's intelligence.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,nature_vs_nurture,easy,True
+2890,yes,yes,"Let X = parents' intelligence; V1 = parents' social status; V2 = other unobserved factors; Y = child's intelligence.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,nature_vs_nurture,easy,True
+2894,yes,yes,"Let X = parents' intelligence; V1 = parents' social status; V2 = other unobserved factors; Y = child's intelligence.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,nature_vs_nurture,easy,True
+2988,no,no,"Let X = smoking; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,neg_mediation,easy,True
+3465,yes,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,price,easy,True
+3501,no,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,price,easy,True
+3542,no,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",confounding,backadj,simpson_drug,easy,False
+3553,no,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",confounding,backadj,simpson_drug,easy,False
+3587,yes,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given gender; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",confounding,backadj,simpson_drug,easy,True
+3595,no,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",confounding,backadj,simpson_drug,easy,False
+4013,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,True
+4032,yes,yes,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,smoke_birthWeight,easy,True
+4066,yes,yes,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,smoke_birthWeight,easy,True
+4129,yes,yes,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,smoke_birthWeight,easy,True
+4153,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,easy,True
+4313,no,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoking_gene_cancer,easy,True
+4440,no,no,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoking_gene_cancer,easy,True
+4473,yes,yes,"Let X = gene; V1 = smoking; V2 = pollution; Y = lung cancer.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,smoking_gene_cancer,easy,True
+4642,no,no,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->Y: blocked given V2; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",IV,backadj,tax_smoke_birthWeight,easy,True
+4657,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given unobserved confounder; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,easy,True
+4689,no,no,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->Y: blocked given V2; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",IV,backadj,tax_smoke_birthWeight,easy,True
+4713,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given unobserved confounder; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,easy,True
+5032,yes,yes,"Let X = man in the room; V1 = candle; Y = room.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,candle,hard,True
+5209,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5236,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,hard,True
+5237,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5243,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5245,no,no,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,firing_squad,hard,True
+5259,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5284,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5291,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5310,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5313,yes,yes,"Let X = captain; V1 = private; V2 = corporal; Y = prisoner.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",diamond,backadj,firing_squad,hard,True
+5342,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,floor_wet,hard,True
+5392,yes,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamond,backadj,floor_wet,hard,True
+5408,yes,yes,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamond,backadj,floor_wet,hard,True
+5420,no,no,"Let X = season; V1 = sprinkler; V2 = weather; Y = ground.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,floor_wet,hard,True
+5606,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,getting_late,hard,True
+5634,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,getting_late,hard,True
+5661,no,no,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,getting_late,hard,True
+5673,yes,yes,"Let X = Alice waking up; V1 = traffic; Y = Alice arriving to school.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,getting_late,hard,True
+6255,no,no,"Let X = medication; V1 = blood pressure; Y = heart condition.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,blood_pressure,hard,True
+6268,no,no,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,celebrity,hard,True
+6285,yes,yes,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,celebrity,hard,True
+6300,yes,yes,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,celebrity,hard,True
+6315,no,no,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,celebrity,hard,True
+6320,yes,yes,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,celebrity,hard,True
+6344,yes,yes,"Let X = appearance; V1 = fame; V2 = talent; Y = talent.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,celebrity,hard,True
+6367,yes,no,"Let X = drug taken; V1 = unobserved confounders; V2 = treatment assignment; Y = cholesterol level.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",IV,backadj,cholesterol,hard,False
+6671,yes,yes,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,college_wage,hard,True
+6674,no,no,"Let X = education level; V1 = unobserved confounders; V2 = proximity to a college; Y = salary.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given unobserved; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,college_wage,hard,True
+7438,yes,yes,"Let X = respiratory issues; V1 = hospitalization status; Y = broken bones.
+X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,hospitalization,hard,True
+7531,no,no,"Let X = personality; V1 = relationship status; V2 = appearance; Y = appearance.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,man_in_relationship,hard,True
+7721,no,no,"Let X = parents' intelligence; V1 = parents' social status; V2 = other unobserved factors; Y = child's intelligence.
+X->V1,X->Y,V2->V1,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,nature_vs_nurture,hard,True
+7846,yes,yes,"Let X = smoking; V1 = effort; Y = college admission.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,neg_mediation,hard,True
+8264,no,no,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,price,hard,True
+8293,yes,yes,"Let X = supply; V1 = demand; V2 = yield per acre; Y = price.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given demand; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,price,hard,True
+8322,yes,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given gender; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",confounding,backadj,simpson_drug,hard,True
+8342,no,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",confounding,backadj,simpson_drug,hard,False
+8360,no,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",confounding,backadj,simpson_drug,hard,False
+8399,yes,yes,"Let X = treatment; V1 = gender; V2 = none; Y = recovery.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given gender; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",confounding,backadj,simpson_drug,hard,True
+8783,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,hard,True
+8788,no,no,"Let X = maternal smoking status; V1 = infant's birth weight; V2 = health condition; Y = infant mortality.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,smoke_birthWeight,hard,True
+9345,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given unobserved confounder; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,hard,True
+9382,yes,yes,"Let X = maternal smoking status; V1 = cigarette tax; V2 = unobserved confounders; Y = infant's birth weight.
+V2->X,V2->Y,V1->X,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given unobserved confounder; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,tax_smoke_birthWeight,hard,True
+20806,no,no,"Let X = rixq; V1 = zuph; Y = xevu.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",chain,backadj,nonsense0,nonsense,True
+20831,yes,yes,"Let X = rixq; V1 = zuph; Y = xevu.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",chain,backadj,nonsense0,nonsense,True
+20859,no,no,"Let X = rixq; V1 = zuph; V2 = xevu; Y = xevu.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,nonsense0,nonsense,True
+20861,yes,yes,"Let X = rixq; V1 = zuph; V2 = xevu; Y = xevu.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,nonsense0,nonsense,True
+20908,yes,yes,"Let X = rixq; V1 = zuph; V2 = xevu; Y = xevu.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,nonsense0,nonsense,True
+20963,yes,yes,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",frontdoor,backadj,nonsense0,nonsense,True
+20967,no,no,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense0,nonsense,True
+21004,no,no,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense0,nonsense,True
+21013,yes,yes,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,nonsense0,nonsense,True
+21034,no,no,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,nonsense0,nonsense,True
+21159,yes,no,"Let X = rixq; V1 = zuph; V2 = swoy; Y = xevu.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense0,nonsense,False
+21186,no,yes,"Let X = rixq; V1 = zuph; V2 = swoy; Y = xevu.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamondcut,backadj,nonsense0,nonsense,False
+21191,yes,no,"Let X = rixq; V1 = zuph; V2 = swoy; Y = xevu.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense0,nonsense,False
+21338,no,no,"Let X = kwox; V1 = swoq; Y = kwoz.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given swoq; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",confounding,backadj,nonsense1,nonsense,True
+21477,no,no,"Let X = kwox; V1 = muvy; V2 = swoq; Y = kwoz.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given muvy; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",IV,backadj,nonsense1,nonsense,True
+21652,yes,yes,"Let X = kwox; V1 = swoq; Y = kwoz.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,nonsense1,nonsense,True
+21675,no,no,"Let X = kwox; V1 = swoq; Y = kwoz.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,nonsense1,nonsense,True
+23059,yes,yes,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",chain,backadj,nonsense5,nonsense,True
+23077,yes,yes,"Let X = jyka; V1 = yupt; V2 = kwox; Y = kwox.
+V2->V1,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,nonsense5,nonsense,True
+23083,no,no,"Let X = jyka; V1 = yupt; V2 = kwox; Y = kwox.
+X->V1,V2->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,nonsense5,nonsense,True
+23166,yes,yes,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,nonsense5,nonsense,True
+23199,no,no,"Let X = jyka; V1 = yupt; V2 = qwiu; Y = kwox.
+V2->X,V2->Y,X->V1,V1->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->Y: blocked given qwiu; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense5,nonsense,True
+23241,yes,yes,"Let X = jyka; V1 = qwiu; V2 = yupt; Y = kwox.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given qwiu; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,nonsense5,nonsense,True
+23627,no,no,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given xyfo; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense6,nonsense,True
+23761,yes,yes,"Let X = yupt; V1 = zupj; V2 = xyfo; Y = muvq.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,nonsense6,nonsense,True
+23774,no,no,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,nonsense6,nonsense,True
+23791,yes,yes,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamond,backadj,nonsense6,nonsense,True
+23799,yes,yes,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamond,backadj,nonsense6,nonsense,True
+23812,no,no,"Let X = yupt; V1 = zupj; V2 = xyfo; Y = muvq.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V2->Y: blocked given xyfo; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense6,nonsense,True
+24476,no,no,"Let X = pexu; V1 = hwax; Y = rukz.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,nonsense8,nonsense,True
+24497,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense8,nonsense,True
+24517,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense8,nonsense,True
+24531,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense8,nonsense,True
+24532,yes,yes,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",frontdoor,backadj,nonsense8,nonsense,True
+24547,yes,yes,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,nonsense8,nonsense,True
+24606,no,no,"Let X = pexu; V1 = hwax; V2 = kraz; Y = rukz.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,nonsense8,nonsense,True
+25247,yes,yes,"Let X = rixq; V1 = zuph; V2 = xevu; Y = xevu.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,nonsense0,nonsense,True
+25376,yes,yes,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given swoy; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",frontdoor,backadj,nonsense0,nonsense,True
+25489,no,no,"Let X = rixq; V1 = swoy; V2 = zuph; Y = xevu.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,nonsense0,nonsense,True
+25588,yes,yes,"Let X = rixq; V1 = zuph; Y = xevu.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",fork,backadj,nonsense0,nonsense,True
+25614,yes,yes,"Let X = kwox; V1 = swoq; Y = kwoz.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",chain,backadj,nonsense1,nonsense,True
+25773,yes,yes,"Let X = kwox; V1 = swoq; V2 = muvy; Y = kwoz.
+V2->X,V2->Y,X->V1,V1->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given muvy; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",frontdoor,backadj,nonsense1,nonsense,True
+25964,yes,yes,"Let X = kwox; V1 = swoq; V2 = muvy; Y = kwoz.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given muvy; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamondcut,backadj,nonsense1,nonsense,True
+25969,no,no,"Let X = kwox; V1 = swoq; V2 = muvy; Y = kwoz.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V2->Y: blocked given muvy; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense1,nonsense,True
+26000,no,no,"Let X = kwox; V1 = swoq; Y = kwoz.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,nonsense1,nonsense,True
+27354,no,no,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",chain,backadj,nonsense5,nonsense,True
+27369,no,no,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",chain,backadj,nonsense5,nonsense,True
+27460,no,no,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,nonsense5,nonsense,True
+27490,no,no,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,nonsense5,nonsense,True
+27499,yes,yes,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,nonsense5,nonsense,True
+27503,no,no,"Let X = jyka; V1 = yupt; Y = kwox.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",mediation,backadj,nonsense5,nonsense,True
+27636,no,no,"Let X = jyka; V1 = yupt; V2 = qwiu; Y = kwox.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",arrowhead,backadj,nonsense5,nonsense,True
+27661,no,no,"Let X = jyka; V1 = qwiu; V2 = yupt; Y = kwox.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,nonsense5,nonsense,True
+27707,no,no,"Let X = jyka; V1 = yupt; V2 = qwiu; Y = kwox.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V2->Y: blocked given qwiu; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense5,nonsense,True
+27708,yes,yes,"Let X = jyka; V1 = yupt; V2 = qwiu; Y = kwox.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given qwiu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamondcut,backadj,nonsense5,nonsense,True
+27724,no,no,"Let X = jyka; V1 = yupt; V2 = qwiu; Y = kwox.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V2->Y: blocked given qwiu; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",diamondcut,backadj,nonsense5,nonsense,True
+27823,no,no,"Let X = yupt; V1 = zupj; V2 = muvq; Y = muvq.
+V1<-X,V1<-V2
+Back-door paths from X to V2: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",collision,backadj,nonsense6,nonsense,True
+27841,yes,yes,"Let X = yupt; V1 = zupj; V2 = muvq; Y = muvq.
+V2->V1
+X->V1
+Back-door paths from X to V2: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",collision,backadj,nonsense6,nonsense,True
+27875,no,no,"Let X = yupt; V1 = zupj; V2 = yupt; Y = muvq.
+V1->V2,V1->Y,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given zupj; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",confounding,backadj,nonsense6,nonsense,True
+27952,yes,yes,"Let X = yupt; V1 = zupj; V2 = zupj; Y = muvq.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,nonsense6,nonsense,True
+27972,no,no,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given xyfo; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense6,nonsense,True
+28137,no,no,"Let X = yupt; V1 = xyfo; V2 = zupj; Y = muvq.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",diamond,backadj,nonsense6,nonsense,True
+28156,yes,yes,"Let X = yupt; V1 = zupj; V2 = xyfo; Y = muvq.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given xyfo; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamondcut,backadj,nonsense6,nonsense,True
+28171,yes,yes,"Let X = yupt; V1 = zupj; V2 = xyfo; Y = muvq.
+V1->V2,V1->X,X->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given xyfo; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",diamondcut,backadj,nonsense6,nonsense,True
+28794,no,no,"Let X = pexu; V1 = hwax; Y = rukz.
+V1->X,V1->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given hwax; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",confounding,backadj,nonsense8,nonsense,True
+28837,yes,yes,"Let X = pexu; V1 = hwax; Y = rukz.
+X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",mediation,backadj,nonsense8,nonsense,True
+28876,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,X->V2,V2->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",frontdoor,backadj,nonsense8,nonsense,True
+28920,yes,yes,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+V1->X,V1->Y,V2->X,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given kraz; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",IV,backadj,nonsense8,nonsense,True
+28974,yes,yes,"Let X = pexu; V1 = hwax; V2 = kraz; Y = rukz.
+V2->V1,V2->Y,X->V1,X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",arrowhead,backadj,nonsense8,nonsense,True
+29003,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",diamond,backadj,nonsense8,nonsense,True
+29011,no,no,"Let X = pexu; V1 = kraz; V2 = hwax; Y = rukz.
+X->V1,X->V2,V2->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",diamond,backadj,nonsense8,nonsense,True
+29099,no,no,"Let X = pexu; V1 = hwax; Y = rukz.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,nonsense8,nonsense,True
+29110,no,no,"Let X = pexu; V1 = hwax; Y = rukz.
+X->Y,V1->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",fork,backadj,nonsense8,nonsense,True

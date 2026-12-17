@@ -1,0 +1,1394 @@
+qtype,label,pred,raw,ok
+backadj,no,no,"Let X = nexe; V1 = riri; V2 = tado; V3 = kyxe; Y = hogi.
+V1->X,V1->Y,V3->X,V3->Y,X->V2
+Back-door paths from X to Y: X<-V1->Y, X<-V3->Y
+Method 1 adjusts for V3: X<-V1->Y: open given kyxe; X<-V3->Y: blocked given kyxe; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,no,"Let X = yield; V1 = rainfall; V2 = traffic; V3 = bonus; Y = exercise.
+V1->Y,V2->Y,V3->V1,V3->X,X->Y
+Back-door paths from X to Y: X<-V3->V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3->V1->Y: blocked given rainfall; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",False
+backadj,no,no,"Let X = xeph; V1 = vodo; V2 = phwu; V3 = kygiri; Y = riwuze.
+V2->V1,V2->V3,V2->X,V2->Y,X->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->Y: blocked given phwu; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = hofa; V1 = vori; V2 = qiwuwu; V3 = hoky; Y = kabu.
+V1->V3,V2->V1,V2->V3,X->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = qixe; V1 = zuvo; V2 = hogi; V3 = rijumi; V4 = hoho; Y = jufaju.
+V1->V4,V1->Y,V3->Y,X->V1,X->V2,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,no,"Let X = kygi; V1 = zekari; V2 = giqimi; V3 = xefa; V4 = juky; Y = riwu.
+V1->V2,V1->V3,V1->X,V4->Y,X->Y
+Back-door paths from X to Y: X<-V1->V3,V1->V2,V1->X->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V3: blocked given zekari; V1->V2,V1->X->Y: blocked given zekari; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",False
+backadj,yes,yes,"Let X = tarika; V1 = xeph; V2 = kyvo; V3 = kyzuvo; Y = rido.
+V1->V3,V1->X,V1->Y,V3->V2,V3->Y,X->V2
+Back-door paths from X to Y: X<-V1->V3->Y, X<-V1->Y
+Method 1 adjusts for V1: X<-V1->V3->Y: blocked given xeph; X<-V1->Y: blocked given xeph; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3->Y, X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = qibu; V1 = zemi; V2 = nebu; V3 = hophvo; Y = neky.
+V2->V1,V3->V1,V3->Y,X->V1,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = bonus; V1 = attendance; V2 = tuition; V3 = stress; Y = rainfall.
+V1->Y,V2->X,V2->Y,V3->Y,X->V3,X->Y
+Back-door paths from X to Y: X<-V2->Y, X<-V2->Y<-V3<-X
+Method 1 adjusts for V2: X<-V2->Y: blocked given tuition; X<-V2->Y<-V3<-X: blocked given tuition; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = mood; V1 = rent; V2 = attendance; V3 = fitness; V4 = weather; Y = bonus.
+V1->Y,V2->V3,V4->V1,X->V3,X->V4,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = gimiwu; V1 = dowu; V2 = talone; V3 = kymiri; V4 = homi; Y = zeta.
+V1->Y,V2->V4,V3->Y,V4->X,V4->Y
+Back-door paths from X to Y: X<-V4<-V1,X<-V4<-V3,X<-V4<-V2->V4
+Method 1 adjusts for V4: X<-V4<-V1: blocked given homi; X<-V4<-V3: blocked given homi; X<-V4<-V2->V4: blocked given homi; all back-door paths are blocked by V4.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V4<-V1, X<-V4<-V3, X<-V4<-V2->V4, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = buwu; V1 = dota; V2 = juwu; V3 = phlo; V4 = qinexe; Y = vori.
+V1->V2,V1->X,V3->V4,X->V3,X->V4,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = zuta; V1 = dodo; V2 = neho; V3 = fari; Y = faju.
+V1->X,V3->X,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->Y: blocked given fari; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = taqi; V1 = zuhone; V2 = qixevo; V3 = xejuta; Y = rimi.
+V1->V2,V1->X,V1->Y,V3->X,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V1->Y, X<-V3->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given zuhone; X<-V3->Y: open given zuhone; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = rent; V1 = noise; V2 = fatigue; V3 = sleep; Y = pollution.
+V2->V3,X->V1,X->Y,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = stress; V1 = sleep; V2 = salary; V3 = rainfall; Y = health.
+V1->X,V1->Y,V2->V3,X->V2,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given sleep; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = health; V1 = weather; V2 = harvest; V3 = income; V4 = stress; Y = traffic.
+V1->V2,V1->V3,V3->X,V3->Y,V4->X,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->Y: blocked given income; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = yield; V1 = tuition; V2 = grades; V3 = exercise; V4 = salary; Y = traffic.
+V1->V2,V1->V4,V3->V2,V3->Y,V4->V2,V4->X
+Back-door paths from X to Y: X<-V4<-V1->V2<-V3->Y, X<-V4<-V1->V2<-V3->Y
+Method 1 adjusts for nothing: all back-door paths are blocked without adjustment, so it is valid.
+Method 2 adjusts for V4: X<-V4<-V1->V2<-V3->Y: blocked given salary; X<-V4<-V1->V2<-V3->Y: blocked given salary; all back-door paths are blocked by V4.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = weather; V1 = income; V2 = rent; V3 = yield; V4 = attendance; Y = rainfall.
+V1->V2,V1->V3,V3->V4,V4->V2,X->V2,Y->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = phdo; V1 = qimine; V2 = wuju; V3 = fajuri; V4 = bufa; Y = kyri.
+V1->V2,V1->X,V1->Y,V4->V2,V4->V3,V4->Y
+Back-door paths from X to Y: X<-V1->Y, X<-V1<-V4->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, X<-V1<-V4->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->Y: open given wuju; X<-V1<-V4->Y: open given wuju; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = zuri; V1 = kari; V2 = zenezu; Y = neka.
+V1->V2,V2->V1,V2->X,V2->Y
+Back-door paths from X to Y: X<-V2->V1<-V2->Y, X<-V2->Y
+Method 1 adjusts for V2: X<-V2->V1<-V2->Y: blocked given zenezu; X<-V2->Y: blocked given zenezu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = weather; V1 = exercise; V2 = grades; V3 = rent; Y = attendance.
+V1->X,V2->V1,V2->V3,V2->X,V3->Y
+Back-door paths from X to Y: X<-V1<-V2->V3->Y, X<-V2->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->V3->Y, X<-V2->V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1<-V2->V3->Y: blocked given exercise; X<-V2->V3->Y: open given exercise; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = loriri; V1 = riky; V2 = gimi; V3 = phdo; Y = loka.
+V1->X,V1->Y,V2->V3,Y->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->Y: open given phdo; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = qigi; V1 = hovogi; V2 = hoky; V3 = riloph; V4 = faju; Y = kyvo.
+V1->V3,V2->V3,V2->V4,V2->Y,X->V3,X->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = phrivo; V1 = dokyri; V2 = zemi; Y = juqibu.
+V2->V1,X->V1,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = taxedo; V1 = voqibu; V2 = wumifa; V3 = phky; Y = miri.
+V1->Y,V2->V3,V2->X,V3->V1,V3->X,V3->Y
+Back-door paths from X to Y: X<-V2->V3->V1->Y, X<-V3->V1->Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3->V1->Y, X<-V3->V1->Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->V3->V1->Y: blocked given wumifa; X<-V3->V1->Y: blocked given wumifa; X<-V3->Y: blocked given wumifa; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = miky; V1 = kaze; V2 = wuwu; V3 = xefa; Y = mizuqi.
+V1->V2,V3->V2,V3->Y,X->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = givo; V1 = giqi; V2 = kaze; V3 = nebu; Y = wuxedo.
+V2->V1,V2->V3,V3->V1,X->V2,X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = phph; V1 = juqi; V2 = zukyne; V3 = wuka; Y = kydowu.
+V1->Y,V2->X,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->Y: blocked given wuka; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = gimi; V1 = juta; V2 = rigigi; V3 = dowu; Y = fazu.
+V1->Y,V3->V2,V3->X,V3->Y,X->V1,X->V2
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given dowu; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = rigiri; V1 = zetane; V2 = faho; V3 = kyphph; Y = mijuwu.
+V1->V3,V2->V1,V2->V3,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = grades; V1 = weather; V2 = tuition; V3 = diet; Y = noise.
+V1->V2,V1->X,V2->Y,Y->V3
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given tuition; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = riqi; V1 = qimi; V2 = taju; V3 = phvo; Y = dofa.
+V1->V3,X->V2,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = grades; V1 = stress; V2 = fatigue; V3 = rent; Y = mood.
+V1->Y,V3->V2,X->V2,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = rainfall; V1 = health; V2 = salary; V3 = price; Y = mood.
+V2->V1,V2->V3,V2->X,V2->Y,X->V1,Y->V1
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V1<-Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2->Y: open given price; X<-V2->V1<-Y: open given price; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = taloqi; V1 = judoze; V2 = tado; V3 = dovoho; Y = buta.
+V2->V1,V2->V3,V2->Y,V3->V1,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3->Y, X<-V3<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->Y: blocked given dovoho; X<-V3<-V2->Y: blocked given dovoho; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = juho; V1 = dota; V2 = giju; V3 = kydomi; Y = xewu.
+V2->V1,V2->X,V2->Y,V3->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given giju; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = loze; V1 = hozu; V2 = zeqi; V3 = giqi; Y = miwu.
+V1->V2,V3->V2,V3->X,V3->Y,V2->X
+Back-door paths from X to Y: X<-V3->Y, X<-V2<-V3->Y
+Method 1 adjusts for V2: X<-V3->Y: open given zeqi; X<-V2<-V3->Y: open given zeqi; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, X<-V2<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,no,"Let X = loka; V1 = juju; V2 = loho; V3 = zeqi; Y = buze.
+V2->V1,V2->Y,V3->X,X->V1,X->V2,X->Y
+Back-door paths from X to Y: X<-V2->Y, X<-V2->Y<-V1<-X
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2->Y: open given zeqi; X<-V2->Y<-V1<-X: open given zeqi; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",False
+backadj,yes,yes,"Let X = fatigue; V1 = attendance; V2 = demand; V3 = sleep; Y = diet.
+V1->V2,V1->V3,V1->X,X->V2,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = salary; V1 = wealth; V2 = exercise; Y = fitness.
+V2->V1,X->V2,X->Y,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = yield; V1 = mood; V2 = price; V3 = diet; Y = stress.
+V1->X,V2->X,V2->Y,V3->V1,V3->V2
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given price; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = juph; V1 = hota; V2 = vovodo; V3 = kavo; Y = dokaqi.
+V1->V2,V1->X,V2->V3,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = phdori; V1 = kaxe; V2 = tari; V3 = wuwuho; Y = giju.
+V1->V2,V1->Y,V3->V1,V3->Y,X->V1,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = gidozu; V1 = phzu; V2 = juze; V3 = kytami; Y = phne.
+V1->V2,V1->V3,V1->Y,V3->V2,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3->Y, X<-V3<-V1->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given kytami; X<-V3<-V1->Y: blocked given kytami; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = harvest; V1 = tuition; V2 = pollution; V3 = weather; Y = mood.
+V2->V1,V2->Y,V3->X,V3->Y,X->V2,Y->V1
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V2: X<-V3->Y: open given pollution; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = pollution; V1 = yield; V2 = demand; V3 = diet; Y = grades.
+V1->Y,V2->X,V2->Y,V3->Y,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V1: X<-V2->Y: open given yield; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = neph; V1 = bulo; V2 = zexezu; V3 = loqi; Y = zubu.
+V1->X,X->V2,X->Y,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = attendance; V1 = traffic; V2 = pollution; V3 = weather; Y = sleep.
+V1->V2,V1->X,V1->Y,X->Y,Y->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V2: X<-V1->Y: open given pollution; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = tuition; V1 = harvest; V2 = demand; V3 = price; Y = noise.
+V1->V2,V1->V3,V1->X,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = rivo; V1 = kane; V2 = phka; Y = kakaze.
+V1->Y,V2->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = vomi; V1 = kafa; V2 = tahori; V3 = wumi; V4 = xeze; Y = zugiri.
+V1->V2,V1->V4,V2->Y,V3->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V4: no back-door path; V4 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = tuition; V1 = mood; V2 = sleep; V3 = rent; Y = diet.
+V1->V3,V1->X,V2->Y,V3->V2,X->Y
+Back-door paths from X to Y: X<-V1->V3->V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3->V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V3->V2->Y: blocked given sleep; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = sleep; V1 = wealth; V2 = diet; V3 = rainfall; Y = harvest.
+V1->V3,V3->V2,X->Y,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kavota; V1 = fafa; V2 = zefa; V3 = ritaju; Y = tawu.
+V3->V1,V3->V2,V3->Y,V2->V1,V2->X,X->Y
+Back-door paths from X to Y: X<-V2<-V3->Y
+Method 1 adjusts for V2: X<-V2<-V3->Y: blocked given zefa; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = fatigue; V1 = grades; V2 = income; V3 = rent; Y = price.
+V2->V1,V2->X,V2->Y,Y->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2->Y: blocked given income; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = kybu; V1 = givo; V2 = kari; V3 = qizuqi; Y = qiloka.
+V2->V1,V2->V3,V2->X,V2->Y,X->V1,X->Y
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given kari; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = kybuka; V1 = rika; V2 = buka; V3 = fazu; Y = xemiwu.
+V3->X,V3->Y,V2->V1,X->V1,Y->V2
+Back-door paths from X to Y: X<-V3->Y, X<-V3->Y<-V2<-V1<-X
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3->Y: open given rika; X<-V3->Y<-V2<-V1<-X: open given rika; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = pollution; V1 = fitness; V2 = income; V3 = rainfall; Y = stress.
+V1->V2,V1->X,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = phtado; V1 = hone; V2 = tari; V3 = kyzu; Y = taxe.
+V2->V3,V2->X,V2->Y,X->V1,X->V3,Y->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V1: X<-V2->Y: open given hone; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = price; V1 = fitness; V2 = stress; V3 = rent; V4 = income; Y = sleep.
+V1->V2,V1->V4,V3->Y,X->V2,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = dofaze; V1 = tajuju; V2 = tabu; V3 = riwuxe; V4 = nejuzu; Y = wufado.
+V1->V3,V4->V2,V2->V1,X->V1,X->V4,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = diet; V1 = pollution; V2 = income; V3 = tuition; V4 = wealth; Y = weather.
+V1->V2,V1->V4,V3->V2,V3->X,X->V4,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; all back-door paths are blocked by V3.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = loph; V1 = zelo; V2 = neta; V3 = hohozu; Y = wufa.
+V2->V3,V3->V1,V3->V1,V3->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3->Y: open given zelo; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = qizuph; V1 = doxene; V2 = taxe; V3 = xekyfa; Y = logi.
+V1->X,V1->Y,V2->X,V2->Y,V3->V2,V3->Y
+Back-door paths from X to Y: X<-V1->Y, X<-V2->Y, X<-V2<-V3->Y
+Method 1 adjusts for V2: X<-V1->Y: open given taxe; X<-V2->Y: blocked given taxe; X<-V2<-V3->Y: blocked given taxe; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, X<-V2->Y, X<-V2<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = bonus; V1 = salary; V2 = weather; V3 = pollution; Y = rent.
+V1->V2,V1->V3,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,yes,"Let X = xevo; V1 = homi; V2 = zuta; V3 = kakydo; Y = hodoze.
+V1->V2,V1->V3,V1->X,V2->V3,V2->X,Y->V3
+Back-door paths from X to Y: X<-V1->V2->V3<-Y, X<-V1->V3<-Y
+Method 1 adjusts for V1: X<-V1->V2->V3<-Y: blocked given homi; X<-V1->V3<-Y: blocked given homi; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->V3<-Y, X<-V1->V3<-Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+backadj,no,no,"Let X = kygi; V1 = voju; V2 = hoka; V3 = wuka; Y = buriju.
+V1->V2,V1->V3,V2->Y,V3->X,V3->Y,X->V2
+Back-door paths from X to Y: X<-V3->Y, X<-V3<-V1->V2->Y
+Method 1 adjusts for V2: X<-V3->Y: open given hoka; X<-V3<-V1->V2->Y: open given hoka; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, X<-V3<-V1->V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = butata; V1 = nexene; V2 = vodo; V3 = faju; Y = fafa.
+V1->V3,V2->V1,V2->V3,V2->X,V2->Y,X->V3
+Back-door paths from X to Y: X<-V2->V1->V3<-X, X<-V2->V3
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3, so it is not valid.
+Method 2 adjusts for V1: X<-V2->V1->V3<-X: blocked given nexene; X<-V2->V3: open given nexene; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = bonus; V1 = rainfall; V2 = weather; V3 = exercise; Y = salary.
+V1->X,V2->V3,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = wujudo; V1 = kywufa; V2 = kyri; V3 = dovo; Y = phfaph.
+V1->V2,V1->X,V2->Y,V3->V1,V3->V2,V3->X
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V3->V2->Y
+Method 1 adjusts for V2: X<-V1->V2->Y: blocked given kyri; X<-V3->V2->Y: blocked given kyri; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, X<-V3->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = zexeka; V1 = buvo; V2 = dovo; V3 = zeqi; Y = jutaph.
+V2->X,X->V1,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = price; V1 = exercise; V2 = yield; V3 = fatigue; V4 = income; Y = stress.
+V4->V1,V4->V2,V4->Y,X->V1,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V4: no back-door path; all back-door paths are blocked by V4.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = tuition; V1 = health; V2 = sleep; V3 = attendance; Y = noise.
+V1->X,V2->Y,V3->V2,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3->V2->Y, X<-V3->Y
+Method 1 adjusts for V2: X<-V3->V2->Y: blocked given sleep; X<-V3->Y: open given sleep; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V2->Y, X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = zezuzu; V1 = jubu; V2 = tagi; Y = loxe.
+V1->X,V2->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = lota; V1 = zuwu; V2 = kaqiri; V3 = lodo; V4 = zuwudo; Y = hogi.
+V2->V3,V4->V1,V4->V2,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3<-V2<-V4->V1
+Method 1 adjusts for V3: X<-V3<-V2<-V4->V1: blocked given lodo; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V2<-V4->V1, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kane; V1 = phgi; V2 = faze; V3 = voph; V4 = zuta; Y = qido.
+V1->V4,V2->V1,V3->V1,X->V4,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = health; V1 = harvest; V2 = weather; V3 = exercise; Y = attendance.
+V1->V2,V1->V3,V1->X,V1->Y,V2->Y,V3->Y
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V1->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, X<-V1->V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->V2->Y: open given exercise; X<-V1->V3->Y: blocked given exercise; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = zuwubu; V1 = june; V2 = miph; V3 = kami; V4 = xexemi; Y = fadori.
+V1->V3,V1->V4,V1->X,V1->Y,V4->V2,X->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->Y: blocked given june; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = pollution; V1 = exercise; V2 = fitness; V3 = wealth; Y = tuition.
+V1->V2,V1->X,V3->V2,V3->Y,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V1->V2<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->V2->Y: open given wealth; X<-V1->V2<-V3->Y: blocked given wealth; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,no,"Let X = health; V1 = income; V2 = fitness; V3 = exercise; Y = diet.
+V1->V2,V3->V1,V3->X,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V3->V1->V2<-Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->V2<-Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3->V1->V2<-Y: blocked given income; X<-V3->Y: open given income; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",False
+backadj,no,no,"Let X = zelo; V1 = zubu; V2 = vone; V3 = midodo; Y = kyzeph.
+V1->V2,V1->Y,V2->Y,X->V1,X->V3,X->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = nelo; V1 = nevo; V2 = tami; V3 = voph; V4 = dofa; Y = tari.
+V1->V4,X->V2,X->V4,Y->V3,Y->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = miju; V1 = gitabu; V2 = phvo; V3 = zeri; Y = zekyky.
+V1->V2,V1->V3,V2->V3,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = wuzu; V1 = juzedo; V2 = voju; V3 = qimi; Y = holo.
+V1->V2,V1->X,V2->X,V2->Y,V3->V2
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, X<-V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->V2->Y: open given qimi; X<-V2->Y: open given qimi; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = taqi; V1 = zuky; V2 = wudo; V3 = vobu; Y = vodo.
+V1->V3,V1->Y,V2->V3,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = buky; V1 = phmize; V2 = gita; V3 = riuw; V4 = loky; Y = rikyze.
+V1->X,V2->X,V2->Y,V3->V4,X->V4,Y->V4
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given gita; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = price; V1 = grades; V2 = health; V3 = exercise; V4 = harvest; Y = wealth.
+V1->Y,V3->V2,V4->V1,X->V1,X->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = hohowu; V1 = lota; V2 = gilomi; V3 = zumi; Y = rimi.
+V1->V2,V1->X,V2->X,V2->Y,V3->X,V3->Y
+Back-door paths from X to Y: X<-V2<-V1->X, X<-V2<-V1->X<-V3->Y, X<-V2<-V1->X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->X, X<-V2<-V1->X<-V3->Y, X<-V2<-V1->X<-V3->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2<-V1->X: blocked given gilomi; X<-V2<-V1->X<-V3->Y: blocked given gilomi; X<-V2<-V1->X<-V3->Y: blocked given gilomi; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = yield; V1 = sleep; V2 = demand; V3 = exercise; Y = price.
+V1->Y,V2->V1,V3->Y,X->V1,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = bonus; V1 = fitness; V2 = yield; V3 = exercise; Y = weather.
+V2->V1,V2->V3,V2->X,V2->Y,Y->V3
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V3<-Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given yield; X<-V2->V3<-Y: blocked given yield; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = phvoph; V1 = gimi; V2 = tado; V3 = xezuqi; Y = zuta.
+V1->Y,V3->V1,V3->X,Y->V2
+Back-door paths from X to Y: X<-V3->V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->V1->Y: blocked given xezuqi; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,yes,"Let X = wumi; V1 = hoxe; V2 = loju; V3 = rivo; V4 = tafa; Y = voqi.
+V1->V4,V1->V2,V1->X,V3->V1,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V1->V2<-Y, X<-V1->V2<-Y<-V3->V1->X
+Method 1 adjusts for V2: X<-V1->V2<-Y: blocked given loju; X<-V1->V2<-Y<-V3->V1->X: blocked given loju; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2<-Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+backadj,yes,yes,"Let X = neka; V1 = gijuxe; V2 = kavoze; V3 = vofa; Y = buxe.
+V2->V1,V2->X,V3->V1,V3->Y,X->V1,Y->V1
+Back-door paths from X to Y: X<-V2->V1<-Y, X<-V2->V1<-V3->Y, X<-V2->V1<-Y<-V3->Y
+Method 1 adjusts for nothing: all back-door paths are blocked without adjustment, so it is valid.
+Method 2 adjusts for V1: X<-V2->V1<-Y: blocked given gijuxe; X<-V2->V1<-V3->Y: blocked given gijuxe; X<-V2->V1<-Y<-V3->Y: blocked given gijuxe; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = faph; V1 = wuqi; V2 = hogi; V3 = zegi; V4 = lofa; Y = nerika.
+V1->V3,V4->Y,X->V3,X->V4,X->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V4: no back-door path; all back-door paths are blocked by V4.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = wuvo; V1 = miqi; V2 = phne; V3 = kafa; Y = wuky.
+X->V2,Y->V1,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = buqi; V1 = zefa; V2 = qika; V3 = tane; Y = miju.
+V1->Y,V2->X,V3->V1,V3->X
+Back-door paths from X to Y: X<-V2->V3->V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3->V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2->V3->V1->Y: blocked given tane; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = rigiph; V1 = mimi; V2 = giriky; V3 = qizu; Y = vogi.
+V1->V2,V1->Y,V3->V1,V3->V2,X->V1,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = nexe; V1 = kataxe; V2 = wubu; Y = kaka.
+V2->Y,X->V1,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = nelo; V1 = phbuzu; V2 = mizu; V3 = newuky; V4 = rine; Y = buvoka.
+V1->Y,V3->V2,V3->Y,V2->V1,X->V3,Y->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = qizulo; V1 = katado; V2 = riho; V3 = judo; V4 = tavowu; Y = jumi.
+V1->Y,V4->V1,V4->X,V3->V2,V3->X,X->Y
+Back-door paths from X to Y: X<-V4->V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V4->V1->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V4->V1->Y: open given riho; a back-door path stays open given V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = fabune; V1 = gita; V2 = dovo; V3 = bumi; V4 = giphph; Y = rixezu.
+V1->X,V2->V3,V2->X,V2->Y,V3->Y,Y->V4
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 2 adjusts for V4: X<-V2->Y: open given giphph; X<-V2->V3->Y: open given giphph; a back-door path stays open given V4.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = weather; V1 = demand; V2 = price; V3 = income; V4 = attendance; Y = rainfall.
+V1->Y,V2->X,V3->V2,V3->Y,V4->V2,V4->Y
+Back-door paths from X to Y: X<-V2<-V3->Y, X<-V2<-V4->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V3->Y, X<-V2<-V4->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V2<-V3->Y: blocked given price; X<-V2<-V4->Y: blocked given price; all back-door paths are blocked by V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = miph; V1 = kyvo; V2 = voky; V3 = kywuwu; Y = kyxe.
+V1->V2,V1->Y,V2->X,V3->X,V3->Y
+Back-door paths from X to Y: X<-V2<-V1->Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2<-V1->Y: open given kywuwu; X<-V3->Y: blocked given kywuwu; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,yes,"Let X = zeneze; V1 = hoqi; V2 = zulogi; V3 = loju; Y = lonevo.
+V1->Y,V2->V1,V2->Y,V3->V1,V3->X
+Back-door paths from X to Y: X<-V3->V1->Y
+Method 1 adjusts for V1: X<-V3->V1->Y: blocked given hoqi; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",False
+backadj,no,no,"Let X = jumimi; V1 = kaka; V2 = vovo; Y = xexe.
+V1->V2,X->V1,X->V2,Y->V1,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = kata; V1 = wuqi; V2 = ririne; V3 = faqiky; Y = lokaky.
+V1->V2,V3->Y,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = salary; V1 = exercise; V2 = sleep; V3 = rent; Y = wealth.
+V1->V2,V1->V3,V2->V3,V2->Y,V3->X
+Back-door paths from X to Y: X<-V3<-V1->V2->Y, X<-V3<-V2->Y
+Method 1 adjusts for V3: X<-V3<-V1->V2->Y: blocked given rent; X<-V3<-V2->Y: blocked given rent; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = migi; V1 = dojumi; V2 = vone; V3 = lobu; Y = qize.
+V2->V1,V2->V3,V2->X,V2->Y,X->V1,X->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given vone; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = bonus; V1 = grades; V2 = price; V3 = pollution; Y = exercise.
+V1->V2,V1->Y,V2->X,X->V3,Y->V3
+Back-door paths from X to Y: X<-V2<-V1->Y, X<-V2<-V1->Y
+Method 1 adjusts for V2: X<-V2<-V1->Y: blocked given price; X<-V2<-V1->Y: blocked given price; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->Y, X<-V2<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = traffic; V1 = fatigue; V2 = rainfall; V3 = tuition; Y = grades.
+V1->V2,V1->Y,V2->V3,X->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = price; V1 = demand; V2 = pollution; V3 = bonus; Y = rent.
+V1->X,V3->V2,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V1: X<-V3->Y: open given demand; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = juze; V1 = phvo; V2 = vozuxe; V3 = gine; V4 = vori; Y = nedo.
+V1->V2,V1->V4,X->V4,Y->V1,Y->V3,Y->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for V4: no back-door path; V4 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = wuxegi; V1 = zuta; V2 = zeri; V3 = wuvo; Y = bugi.
+V1->V2,V1->X,V1->Y,V3->V2,X->V2,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given zuta; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = kyne; V1 = dota; V2 = buri; V3 = buzeju; Y = kalo.
+V2->V1,V2->X,V2->Y,V3->V1,X->V1,Y->V3
+Back-door paths from X to Y: X<-V2->Y, X<-V2->V1<-V3<-Y
+Method 1 adjusts for V1: X<-V2->Y: open given dota; X<-V2->V1<-V3<-Y: open given dota; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = hone; V1 = midoxe; V2 = qiriho; V3 = doph; V4 = xeze; Y = wuvolo.
+V2->V1,V3->V1,V4->V1,V4->X,V4->Y,X->V1
+Back-door paths from X to Y: X<-V4->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V4->Y, so it is not valid.
+Method 2 adjusts for V4: X<-V4->Y: blocked given xeze; all back-door paths are blocked by V4.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = jumiky; V1 = neky; V2 = hoph; V3 = giriky; Y = buxe.
+V1->Y,V2->V1,V2->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = wuqi; V1 = kafa; V2 = hoph; V3 = nezuky; Y = tavo.
+V1->Y,V2->V1,V2->V3,V3->X
+Back-door paths from X to Y: X<-V3<-V2->V1->Y
+Method 1 adjusts for V3: X<-V3<-V2->V1->Y: blocked given nezuky; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V2->V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = riph; V1 = phta; V2 = mibu; V3 = zelogi; Y = kymigi.
+V1->V3,V2->V1,V2->Y,V3->Y,X->V1,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = stress; V1 = demand; V2 = salary; V3 = wealth; Y = yield.
+V2->V1,V2->V3,V2->X,V2->Y,X->V1,X->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given salary; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = done; V1 = qigika; V2 = kalo; Y = loky.
+V1->Y,X->V1,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = gixevo; V1 = nephmi; V2 = vowu; V3 = qineky; Y = phne.
+V1->Y,V3->V2,V3->X,Y->V2
+Back-door paths from X to Y: X<-V3->V2<-Y
+Method 1 adjusts for V1: X<-V3->V2<-Y: open given nephmi; a back-door path stays open given V1.
+Method 2 adjusts for nothing: all back-door paths are blocked without adjustment, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = fitness; V1 = demand; V2 = rent; Y = wealth.
+V1->V2,V1->Y,V2->Y,X->V1,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = salary; V1 = tuition; V2 = yield; V3 = attendance; V4 = pollution; Y = weather.
+V1->V2,V2->V3,V4->V1,X->V1,X->V4,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = voqi; V1 = julo; V2 = homize; V3 = phwu; Y = wuxe.
+V1->V3,V1->Y,V2->X,V3->V2
+Back-door paths from X to Y: X<-V2<-V3<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V3<-V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2<-V3<-V1->Y: blocked given phwu; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = traffic; V1 = fatigue; V2 = mood; V3 = weather; Y = yield.
+V1->V3,V2->V3,V2->Y,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = loky; V1 = loxe; V2 = wuky; V3 = xeloxe; V4 = loky; Y = mifa.
+V1->V2,V1->Y,V3->V1,V3->V4,V2->Y,V4->Y
+Back-door paths from X to Y: X<-V3->V1->Y, X<-V3->V1->V2->Y
+Method 1 adjusts for V2: X<-V3->V1->Y: open given wuky; X<-V3->V1->V2->Y: blocked given wuky; a back-door path stays open given V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1->Y, X<-V3->V1->V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = yield; V1 = stress; V2 = health; V3 = weather; Y = salary.
+V1->V3,V3->Y,V2->V3,V2->X,X->Y
+Back-door paths from X to Y: X<-V2->V3->Y
+Method 1 adjusts for V2: X<-V2->V3->Y: blocked given health; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = bujuwu; V1 = qivo; V2 = zeqi; V3 = juri; Y = kami.
+V1->X,V1->Y,V3->V2,V3->Y,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given qivo; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kaneph; V1 = ribu; V2 = gika; V3 = xezuze; Y = rido.
+V2->Y,V3->V1,V3->V2,V3->X,X->V2,Y->V1
+Back-door paths from X to Y: X<-V3->V2->Y, X<-V3->V1<-Y
+Method 1 adjusts for V3: X<-V3->V2->Y: blocked given xezuze; X<-V3->V1<-Y: blocked given xezuze; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = rent; V1 = salary; V2 = wealth; V3 = exercise; Y = grades.
+V1->V2,V1->V3,V1->Y,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V3->Y: open given wealth; a back-door path stays open given V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = taju; V1 = wuzeze; V2 = kaju; V3 = faph; Y = voze.
+V1->V2,V1->V3,V3->X,V3->Y,X->V2,Y->V2
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V1: X<-V3->Y: open given wuzeze; a back-door path stays open given V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = lovo; V1 = faka; V2 = neri; V3 = dokawu; Y = lone.
+V1->V2,V3->V2,X->V3,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = loky; V1 = faka; V2 = gigi; V3 = miqi; Y = mido.
+V1->V2,V1->X,V1->Y,V3->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->Y: open given miqi; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = hojuta; V1 = xeju; V2 = domimi; V3 = kane; V4 = qiri; Y = fafa.
+V1->V2,V1->V3,V2->V3,X->V1,Y->V2,Y->V4
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V4: no back-door path; V4 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = bonus; V1 = salary; V2 = fatigue; V3 = stress; Y = exercise.
+V1->V2,V1->V3,V1->Y,V2->Y,V3->Y,X->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,no,no,"Let X = fazezu; V1 = zudo; V2 = kydo; V3 = kaju; Y = phwu.
+V1->V2,V1->X,V3->X,V3->Y,Y->V2
+Back-door paths from X to Y: X<-V1->V2<-Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2<-Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V2<-Y: blocked given zudo; X<-V3->Y: open given zudo; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = vovo; V1 = juph; V2 = miwu; V3 = hovo; V4 = tado; Y = vobu.
+V2->V1,V2->Y,V3->V2,V4->V2,V4->X,V4->Y
+Back-door paths from X to Y: X<-V4->V2->Y, X<-V4->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V4->V2->Y, X<-V4->Y, so it is not valid.
+Method 2 adjusts for V4: X<-V4->V2->Y: blocked given tado; X<-V4->Y: blocked given tado; all back-door paths are blocked by V4.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = stress; V1 = weather; V2 = exercise; V3 = grades; Y = income.
+V2->Y,V3->V1,V3->V2,X->V1,X->Y,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = miri; V1 = zeho; V2 = rizuri; V3 = kywu; Y = favo.
+V1->V2,X->V1,X->V3,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = qika; V1 = bubu; V2 = kymi; V3 = givo; Y = jumi.
+V1->X,V2->V1,V2->V3,V2->Y,V3->X,V3->Y
+Back-door paths from X to Y: X<-V1<-V2->Y, X<-V3<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V2->Y, X<-V3<-V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1<-V2->Y: open given givo; X<-V3<-V2->Y: blocked given givo; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = zuze; V1 = hota; V2 = judovo; V3 = zehoka; Y = xemi.
+V2->V3,V3->V1,V3->Y,X->V2,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = phne; V1 = zugi; V2 = neqifa; V3 = doho; Y = honeka.
+V1->X,V2->V1,V2->V3,V2->X,X->Y,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = kydo; V1 = kyzu; V2 = xedo; V3 = phze; Y = vowu.
+V1->V3,V1->Y,V3->V2,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3<-V1->Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V1->Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3<-V1->Y: blocked given kyzu; X<-V3->Y: open given kyzu; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = salary; V1 = stress; V2 = demand; V3 = fitness; Y = pollution.
+V1->Y,V2->V1,V2->Y,V3->V1,V3->Y,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = grades; V1 = rainfall; V2 = harvest; V3 = diet; Y = pollution.
+V1->V2,V1->V3,V1->Y,V2->V3,V2->X,X->V3
+Back-door paths from X to Y: X<-V2<-V1->Y, X<-V2<-V1->V3<-V2->X
+Method 1 adjusts for V1: X<-V2<-V1->Y: blocked given rainfall; X<-V2<-V1->V3<-V2->X: blocked given rainfall; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = doze; V1 = hogi; V2 = rikygi; V3 = nemi; Y = qigi.
+V2->V1,V2->V3,X->V3,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = nerigi; V1 = kari; V2 = loxe; V3 = hovo; V4 = bubuka; Y = nebuze.
+V1->V2,V1->V3,V1->V4,V1->Y,V3->Y,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,no,no,"Let X = fawu; V1 = lobu; V2 = mixe; V3 = zuph; V4 = jugi; Y = qiphbu.
+V1->V2,V1->V3,V1->X,V2->Y,V4->X,Y->V3
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V1->V3<-Y
+Method 1 adjusts for V3: X<-V1->V2->Y: open given zuph; X<-V1->V3<-Y: open given zuph; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = weather; V1 = stress; V2 = price; V3 = exercise; Y = health.
+V1->Y,V3->Y,X->V2,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = phgi; V1 = loxe; V2 = zuqifa; V3 = voka; Y = kaqixe.
+V1->V2,V3->V2,X->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = tuition; V1 = diet; V2 = salary; V3 = stress; Y = pollution.
+V1->X,V2->V1,V2->V3,V2->X,X->Y,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = domi; V1 = buze; V2 = phtagi; V3 = kamiqi; Y = kyri.
+V2->V1,X->V3,X->V2,Y->V1,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = howugi; V1 = wuphfa; V2 = lozu; V3 = mivota; Y = holo.
+V1->Y,V2->X,V2->Y,V3->V1,X->V1
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given lozu; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = hovo; V1 = phmizu; V2 = loneze; Y = domiju.
+V2->Y,X->V2,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = phky; V1 = zuri; V2 = kyzu; V3 = howuju; Y = zewuqi.
+V1->V2,V1->V3,V1->X,V3->V2,X->V3,Y->V3
+Back-door paths from X to Y: X<-V1->V3<-Y
+Method 1 adjusts for V2: X<-V1->V3<-Y: open given kyzu; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: all back-door paths are blocked without adjustment, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = giri; V1 = tami; V2 = phka; V3 = hoze; V4 = xegita; Y = lowu.
+V1->V4,V1->Y,V2->Y,V3->X,V3->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V3->Y: open given phka; a back-door path stays open given V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = xejudo; V1 = doqiwu; V2 = milo; V3 = kybu; V4 = riju; Y = zeka.
+V1->X,V1->Y,V2->V1,V3->V1,V4->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V3: X<-V1->Y: open given kybu; a back-door path stays open given V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = phriwu; V1 = zumixe; V2 = kyph; V3 = voxe; Y = zumi.
+V1->Y,V2->Y,V3->V1,X->V1,X->V2,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kyqi; V1 = taky; V2 = gihori; V3 = qizeky; V4 = xedo; Y = mirita.
+V1->V3,V1->V4,V3->V2,X->Y,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = mood; V1 = sleep; V2 = rent; V3 = fatigue; Y = fitness.
+V1->Y,V2->V1,V2->X,V2->V3,V3->Y
+Back-door paths from X to Y: X<-V2->V1->Y, X<-V2->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->V1->Y, X<-V2->V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V2->V1->Y: blocked given sleep; X<-V2->V3->Y: open given sleep; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = neri; V1 = qigi; V2 = phdo; V3 = phlo; Y = gita.
+V1->V2,V3->V2,V3->X,V3->Y,X->V2
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V3->Y: blocked given phlo; all back-door paths are blocked by V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = zeju; V1 = giph; V2 = wuze; V3 = tafa; Y = hota.
+V1->V2,V3->V2,V3->X,V3->Y,X->Y
+Back-door paths from X to Y: X<-V3->Y
+Method 1 adjusts for V3: X<-V3->Y: blocked given tafa; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = zene; V1 = hoqibu; V2 = zuzune; V3 = xehobu; V4 = neta; Y = qitata.
+V1->V2,V1->X,V3->V1,V3->X,V3->Y,V4->V2
+Back-door paths from X to Y: X<-V1<-V3->Y, X<-V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1<-V3->Y, X<-V3->Y, so it is not valid.
+Method 2 adjusts for V4: X<-V1<-V3->Y: open given neta; X<-V3->Y: open given neta; a back-door path stays open given V4.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = ririka; V1 = dobu; V2 = phfa; V3 = xeky; Y = fanezu.
+V3->V1,X->V2,X->Y,Y->V1,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = yield; V1 = bonus; V2 = mood; V3 = demand; Y = stress.
+V2->V1,X->V2,X->V3,X->Y,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = phne; V1 = xegivo; V2 = nelo; V3 = hogi; Y = howu.
+V1->V3,V1->Y,V2->Y,X->V3,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = income; V1 = rent; V2 = price; V3 = attendance; Y = sleep.
+V2->V1,V2->X,V3->V2,V3->Y
+Back-door paths from X to Y: X<-V2<-V3->Y
+Method 1 adjusts for V3: X<-V2<-V3->Y: blocked given attendance; all back-door paths are blocked by V3.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2<-V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = judo; V1 = xekydo; V2 = juze; V3 = buze; Y = kyky.
+V1->Y,V2->V1,V2->V3,V2->Y,V3->Y,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = harvest; V1 = mood; V2 = exercise; V3 = weather; Y = traffic.
+V1->V2,V1->V3,X->V2,X->Y,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Both are valid, the smaller set is more correct. Method 1 adjusts for nothing.
+Answer: yes",True
+backadj,yes,yes,"Let X = phgize; V1 = riwu; V2 = vophgi; V3 = gihofa; Y = zuri.
+V1->V3,V2->V1,V2->X,V2->Y,X->Y,Y->V3
+Back-door paths from X to Y: X<-V2->Y
+Method 1 adjusts for V2: X<-V2->Y: blocked given vophgi; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = sleep; V1 = stress; V2 = grades; V3 = demand; Y = pollution.
+V2->V3,V3->V1,X->V1,Y->V1,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = qilo; V1 = dogi; V2 = zezexe; V3 = zubuze; Y = kyjuze.
+V2->V1,V3->V1,X->V2,X->Y,Y->V1,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = fitness; V1 = tuition; V2 = pollution; V3 = stress; V4 = diet; Y = health.
+V1->X,V1->Y,V2->V3,V3->V4,X->V4,Y->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given tuition; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = bonus; V1 = noise; V2 = salary; Y = stress.
+V1->V2,X->V1,X->V2,Y->V1,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = jujuho; V1 = lovo; V2 = gixeri; V3 = rita; Y = kyph.
+V1->V3,V1->Y,V2->V3,X->V1,X->V2,X->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = xevo; V1 = zuky; V2 = juka; V3 = wukyne; V4 = qika; Y = taxeta.
+V1->V2,V3->V2,V3->X,V4->V2,V4->X,V4->Y
+Back-door paths from X to Y: X<-V3->V2<-V4->Y, X<-V4->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->V2<-V4->Y, X<-V4->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V3->V2<-V4->Y: open given zuky; X<-V4->Y: open given zuky; a back-door path stays open given V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = salary; V1 = bonus; V2 = health; V3 = mood; V4 = traffic; Y = pollution.
+V1->V2,V1->X,V1->Y,V3->V2,V4->V1,X->V2
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V2: X<-V1->Y: open given health; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = attendance; V1 = mood; V2 = tuition; V3 = bonus; Y = rainfall.
+V1->V2,V1->X,V1->Y,V2->V3,Y->V3
+Back-door paths from X to Y: X<-V1->Y, X<-V1->V2->V3<-Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V1->Y: open given bonus; X<-V1->V2->V3<-Y: open given bonus; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = tuition; V1 = rainfall; V2 = noise; V3 = exercise; Y = fatigue.
+V2->V1,V3->V2,V3->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = kyri; V1 = fawuqi; V2 = loxe; V3 = migi; Y = wuzu.
+V1->V2,X->V1,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = salary; V1 = health; V2 = demand; V3 = harvest; Y = fatigue.
+V1->V2,V1->V3,V1->X,V1->Y,V2->Y,V3->Y
+Back-door paths from X to Y: X<-V1->V2->Y, X<-V1->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, X<-V1->V3->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->V2->Y: blocked given demand; X<-V1->V3->Y: open given demand; a back-door path stays open given V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = vozu; V1 = lofa; V2 = buta; V3 = buqi; Y = doxe.
+V1->X,V1->Y,V2->Y,X->V3
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for V1: X<-V1->Y: blocked given lofa; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = budo; V1 = homi; V2 = jugi; V3 = neju; Y = gilo.
+V1->V2,V3->V1,V3->Y,X->V1,Y->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = salary; V1 = yield; V2 = harvest; V3 = grades; Y = sleep.
+V1->Y,V2->Y,V3->V2,V3->X,X->Y
+Back-door paths from X to Y: X<-V3->V2->Y
+Method 1 adjusts for V2: X<-V3->V2->Y: blocked given harvest; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = kygi; V1 = miju; V2 = buzu; V3 = vowu; Y = fataqi.
+V1->V3,V3->V2,X->V3,Y->V1,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = lokaqi; V1 = kyta; V2 = rizulo; V3 = wurimi; Y = lobu.
+V3->V1,V3->X,V2->V1,V2->X,V2->Y,Y->V1
+Back-door paths from X to Y: X<-V3->V1<-Y, X<-V2->V1<-Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V3->V1<-Y, X<-V2->V1<-Y, so it is not valid.
+Method 2 adjusts for V2: X<-V3->V1<-Y: open given rizulo; X<-V2->V1<-Y: blocked given rizulo; a back-door path stays open given V2.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = milo; V1 = zeri; V2 = qimize; V3 = neka; Y = xebu.
+V1->V3,V1->Y,V2->V1,V2->X,V2->Y,V3->Y
+Back-door paths from X to Y: X<-V2->V1->V3->Y, X<-V2->V1->Y, X<-V2->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V2->V1->V3->Y, X<-V2->V1->Y, X<-V2->Y, so it is not valid.
+Method 2 adjusts for V3: X<-V2->V1->V3->Y: blocked given neka; X<-V2->V1->Y: open given neka; X<-V2->Y: open given neka; a back-door path stays open given V3.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = mine; V1 = hoky; V2 = tabu; V3 = vogiho; Y = zebuph.
+V1->V2,V1->Y,X->V2,X->Y,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V3: no back-door path; V3 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = domi; V1 = wuvo; V2 = fata; V3 = miph; Y = hogi.
+V1->V3,V1->Y,V3->V2,X->Y
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = demand; V1 = sleep; V2 = rent; V3 = noise; V4 = exercise; Y = income.
+V1->Y,V2->V3,V2->Y,V3->V4,V3->X,X->Y
+Back-door paths from X to Y: X<-V3<-V2->Y
+Method 1 adjusts for V2: X<-V3<-V2->Y: blocked given rent; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V3<-V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = kyvoky; V1 = gine; V2 = lozeph; V3 = xewu; Y = tawu.
+V1->V3,V1->X,V2->V1,V3->Y
+Back-door paths from X to Y: X<-V1->V3->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->V3->Y, so it is not valid.
+Method 2 adjusts for V1: X<-V1->V3->Y: blocked given gine; all back-door paths are blocked by V1.
+Method 1 is not more correct.
+Answer: no",True
+backadj,no,no,"Let X = zevo; V1 = wuka; V2 = dotami; V3 = xevo; Y = juph.
+V1->V3,V1->X,V1->Y,X->V2,X->V3,X->Y
+Back-door paths from X to Y: X<-V1->Y
+Method 1 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 2 adjusts for V2: X<-V1->Y: open given dotami; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is not more correct.
+Answer: no",True
+backadj,yes,yes,"Let X = noise; V1 = rainfall; V2 = fitness; V3 = exercise; Y = yield.
+V1->X,V3->Y,V2->V3,V2->X
+Back-door paths from X to Y: X<-V2->V3->Y
+Method 1 adjusts for V2: X<-V2->V3->Y: blocked given fitness; all back-door paths are blocked by V2.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V2->V3->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = wuky; V1 = hoho; V2 = giwu; Y = phnemi.
+V1->V2,X->V1,X->V2,Y->V1,Y->V2
+Back-door paths from X to Y: none
+Method 1 adjusts for nothing: no back-door path exists, so it is valid.
+Method 2 adjusts for V1: no back-door path; V1 is a descendant of X, so adjusting for it is not allowed.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,yes,yes,"Let X = zeph; V1 = jukywu; V2 = tami; V3 = lota; Y = nedori.
+V1->V2,V1->V3,V1->X,V2->V3,V2->Y
+Back-door paths from X to Y: X<-V1->V2->Y
+Method 1 adjusts for V1: X<-V1->V2->Y: blocked given jukywu; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->V2->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = tuition; V1 = health; V2 = yield; V3 = grades; Y = demand.
+V1->V2,V3->V2,X->V2,Y->V2,Y->V3
+Back-door paths from X to Y: none
+Method 1 adjusts for V1: no back-door path; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Both are valid, the smaller set is more correct. Method 2 adjusts for nothing.
+Answer: no",True
+backadj,yes,yes,"Let X = salary; V1 = diet; V2 = bonus; V3 = fitness; V4 = fatigue; Y = pollution.
+V1->V3,V1->X,V1->Y,V2->X,V4->Y,X->V3
+Back-door paths from X to Y: X<-V1->Y, X<-V1->Y<-V4
+Method 1 adjusts for V1: X<-V1->Y: blocked given diet; X<-V1->Y<-V4: blocked given diet; all back-door paths are blocked by V1.
+Method 2 adjusts for nothing: open back-door paths without adjustment: X<-V1->Y, so it is not valid.
+Method 1 is valid and Method 2 is not.
+Answer: yes",True
+backadj,no,no,"Let X = faka; V1 = qiqi; V2 = gikawu; V3 = wulo; Y = qimi.
+V1->V2,V1->Y,V3->Y,X->V1
+Back-door paths from X to Y: none
+Method 1 adjusts for V2: no back-door path; V2 is a descendant of X, so adjusting for it is not allowed.
+Method 2 adjusts for nothing: no back-door path exists, so it is valid.
+Method 1 is not more correct.
+Answer: no",True
