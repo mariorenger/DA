@@ -136,7 +136,7 @@ def run(a):
     res = dict(arm=a.arm, train=info, n=len(d), parsed=float(d.parsed.mean()), spec_exact=float(d.spec_ok.mean()), edges_exact=float(d.edges_ok.mean()), engine_answer_acc=float(d.ok.mean()),
                by_graph_edges=d.groupby("graph_id").edges_ok.mean().round(3).to_dict(), by_graph_acc=d.groupby("graph_id").ok.mean().round(3).to_dict())
     if not a.tiny and a.e4a_n:
-        from .pairs import get_e4a; pairs = get_e4a(a.e4a)[:a.e4a_n]
+        from .pairs import get_e4a; pairs = get_e4a(a.e4a)[a.pair_offset:a.pair_offset + a.e4a_n]
         pr = [p["prompt_a"] for p in pairs] + [p["prompt_b"] for p in pairs]
         po = []
         for s in range(0, len(pr), a.bs):
@@ -156,7 +156,7 @@ def main():
     ap.add_argument("--train_hours", type=float, default=2.0); ap.add_argument("--n_eval", type=int, default=600); ap.add_argument("--e4a_n", type=int, default=300)
     ap.add_argument("--e4a", default="results/synth/e4a_pairs.jsonl.gz"); ap.add_argument("--max_new", type=int, default=140); ap.add_argument("--bs", type=int, default=12)
     ap.add_argument("--device_map", default="auto"); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--data_seed", type=int, default=0); ap.add_argument("--tiny", action="store_true")
+    ap.add_argument("--pair_offset", type=int, default=0); ap.add_argument("--data_seed", type=int, default=0); ap.add_argument("--tiny", action="store_true")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1); run(a)
 
 

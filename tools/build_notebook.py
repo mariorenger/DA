@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -102,6 +102,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("scbase") else
                [sys.executable, "-m", "hgcd.distill", "--model", model, "--outdir", out, *extra]
                if preset.startswith("distill") else
+               [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
                if preset.startswith("iit") else
                [sys.executable, "-m", "hgcd.specread", "--model", model, "--outdir", out, *extra]
@@ -1294,6 +1296,12 @@ NOTEBOOKS = {
     "g": {"0": [("l_pairs", "NousResearch/Meta-Llama-3.1-8B-Instruct", "iit", ("--load_in_4bit", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--n_train", "2000", "--seed", "0")),
                 ("l_sft", "NousResearch/Meta-Llama-3.1-8B-Instruct", "iit", ("--load_in_4bit", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft", "--dup", "2", "--n_train", "2000", "--seed", "0"))],
           "1": [("q_pairs3", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--partners", "3", "--n_train", "1000", "--seed", "0"))]},
+}""",
+    "R88_a": """{
+    "g": {"0": [("pc_q3", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "300")),
+                ("pc_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "300")),
+                ("sr_prompted", "Qwen/Qwen3-8B", "specread", ("--load_in_4bit", "--arm", "prompted", "--n_eval", "100", "--e4a_n", "500", "--pair_offset", "500"))],
+          "1": [("q_pairs3_s1", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_pairs", "500", "--pair_offset", "500", "--train_hours", "2.0", "--arm", "sft_pairs", "--partners", "3", "--n_train", "1000", "--seed", "1"))]},
 }""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
