@@ -291,3 +291,4 @@
 - 2026-12-17 20:30 giờ VN: viết docs/HUONG_DOT_PHA.md (một chỗ ghi các hướng đột phá, danh sách kiểm A*, điều kiện loại, việc kế tiếp) và trỏ tới trong CLAUDE.md.
 - 2026-12-17 21:05 giờ VN: vẽ docs/figures/arch_review.png (tools/make_arch_review.py): hệ engine (logic tính toán tất định) và hướng chưng cất IIT (logic trong trọng số).
 - 2026-12-17 21:30 giờ VN: người dùng hỏi sao không tách hai lần suy luận (một mô hình chuyên đọc cấu trúc đồ thị, một lần RAG/trả lời). Ghi hướng 1b vào docs/HUONG_DOT_PHA.md: bộ đọc cấu trúc chuyên biệt (LoRA text sang đặc tả) cộng engine cộng LLM viết lời; thí nghiệm rẻ, nên chạy trước IIT.
+- 2026-12-17 16:50 giờ VN (09:50 UTC): kiểm tra định kỳ. Token đủ. Không có kernel chạy. Chờ người dùng chọn: đăng ký hướng 1b (bộ đọc cấu trúc chuyên biệt) ngay hay giữ thứ tự cổng CPU rồi IIT.
