@@ -80,9 +80,13 @@ def run(a):
         from .pairs import partner_of
         prng = random.Random(1000 + a.seed); mixed = []
         for it in items:
-            mixed.append(it); q = partner_of(it["prompt"], prng)
-            if q is not None:
-                mixed.append(dict(it, prompt=q[0], label=q[1], vset=None, vgen=None))
+            mixed.append(it); seen_p = {it["prompt"]}
+            for _ in range(3 * a.partners):
+                if len(seen_p) > a.partners:
+                    break
+                q = partner_of(it["prompt"], prng)
+                if q is not None and q[0] not in seen_p:
+                    seen_p.add(q[0]); mixed.append(dict(it, prompt=q[0], label=q[1], vset=None, vgen=None))
         _log(f"sft_pairs: {len(items)} questions and {len(mixed) - len(items)} partners")
         items = mixed
     _log(f"{a.arm}: {len(items)} training items, {len(val)} validation items")
@@ -244,7 +248,7 @@ def main():
     ap.add_argument("--e4a", default="results/synth/e4a_pairs.jsonl.gz")
     ap.add_argument("--device_map", default="auto"); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--data_seed", type=int, default=0)
-    ap.add_argument("--warm_steps", type=int, default=0); ap.add_argument("--pair_offset", type=int, default=0)
+    ap.add_argument("--partners", type=int, default=1); ap.add_argument("--warm_steps", type=int, default=0); ap.add_argument("--pair_offset", type=int, default=0)
     ap.add_argument("--save_adapter", action="store_true"); ap.add_argument("--tiny", action="store_true")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     run(a)
