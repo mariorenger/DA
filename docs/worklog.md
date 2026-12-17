@@ -299,3 +299,4 @@
 - 2026-12-18 02:40 giờ VN: đăng ký Round 86 (SFT trên cặp đổi cạnh hai hạt giống, SFT đối chứng hạt giống 1, IIT khởi động ấm), E4a cặp 500 đến 999. Thêm arm sft_pairs, --warm_steps, --pair_offset vào hgcd/iit.py, pairs.partner_of.
 - 2026-12-18 02:50 giờ VN: cập nhật docs/HUONG_DOT_PHA.md với kết quả Round 85. Đẩy R86_a lên nguyenpn hgcd-causal-y.
 - 2026-12-18 20:50 giờ VN (13:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a (nguyenpn hgcd-causal-y) RUNNING. Không push thêm.
+- 2026-12-18 21:50 giờ VN (14:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a (nguyenpn hgcd-causal-y) vẫn RUNNING (khoảng 1,7 giờ từ lúc đẩy; ước lượng 3 giờ). Không push thêm.
