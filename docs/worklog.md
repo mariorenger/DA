@@ -303,3 +303,4 @@
 - 2026-12-18 22:50 giờ VN (15:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a vẫn RUNNING (khoảng 2,7 giờ từ lúc đẩy). Không push thêm.
 - 2026-12-18 00:10 giờ VN (17:10 UTC 17/12): R86 xong. sft_pairs 82,0 và 79,6 trên cặp E4a 500-999 so với đối chứng 64,0 (hiệu +18,0 [+10,7; +25,7], +15,6 [+8,0; +23,4]); H-P1 đạt, H-P2 (từ 85) không đạt. IIT khởi động ấm: 57,8, IIA 0,14 và 0,15, loss 0,24: H-W1 đến H-W3 hỏng; IIT đóng (hai lần thử đã dùng hết). Khoảng cách còn lại tới bộ đọc cộng engine (98 đến 100): chủ yếu IV, collision, diamondcut.
 - 2026-12-18 00:30 giờ VN: đăng ký Round 87 (nhân bản hiệu ứng cặp trên Llama-3.1-8B và mật độ đối lập K=3). Thêm --partners vào hgcd/iit.py; kernel R87_a lên ngpnguyen hgcd-causal-z.
+- 2026-12-18 00:50 giờ VN (17:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a (ngpnguyen hgcd-causal-z) RUNNING. Không push thêm.
