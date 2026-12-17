@@ -307,3 +307,4 @@
 - 2026-12-18 01:50 giờ VN (18:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a vẫn RUNNING (khoảng 1,9 giờ từ lúc đẩy; ước lượng 2,6 giờ). Không push thêm.
 - 2026-12-18 02:50 giờ VN (19:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a vẫn RUNNING (khoảng 2,9 giờ; Llama chạy hai arm nối tiếp trên GPU 0). Không push thêm.
 - 2026-12-18 03:45 giờ VN: R87 xong: Llama sft_pairs 63,6 so với đối chứng 58,8 (+4,8 [-3,1; +13,2]): H-L1 và H-L2 không đạt, hiệu ứng cặp không nhân bản trên Llama; Qwen K=3 sụp về mức ngẫu nhiên (loss 0,162): H-K1 không đánh giá được. Đăng ký Round 88: baseline CoT thường trên cặp E4a cho Qwen3-8B và Llama, bộ đọc prompted trên cặp 500-999, chạy lại K=3 hạt giống 1. Thêm hgcd/pairs_cot.py.
+- 2026-12-18 04:50 giờ VN (21:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R88_a (nguyenpn hgcd-causal-a2) RUNNING. Không push thêm.
