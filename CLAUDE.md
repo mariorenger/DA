@@ -1,6 +1,6 @@
 # Chỉ dẫn cho mọi phiên làm việc trên repo này
 
-Đọc file này trước tiên, sau đó đọc `docs/goals_phase2.md`, `docs/research_constraints.md` và phần cuối của `REVIEW.md` (round mới nhất và mục "Phase 2").
+Đọc file này trước tiên, sau đó đọc `docs/goals_phase2.md`, `docs/research_constraints.md` và phần cuối của `REVIEW.md` (round mới nhất và mục "Phase 2"). Hướng đột phá đang theo, mức sẵn sàng A* và điều kiện đóng nằm ở `docs/HUONG_DOT_PHA.md`; cập nhật file đó sau mỗi round.
 
 ## 1. Người dùng và ngôn ngữ
 Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim Anh. Trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Làm việc trên nhánh `claude/funny-cori-rt5wrv`; không tạo PR nếu không được yêu cầu.

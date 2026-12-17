@@ -1,0 +1,50 @@
+# Hướng đột phá và mức sẵn sàng A* (cập nhật 17/12/2026)
+
+File này là chỗ duy nhất ghi các hướng đột phá đang theo, trạng thái và điều kiện đóng. Cập nhật sau mỗi round. Nguồn chi tiết: `docs/proposal_synthesis.md`, `docs/EVAL_4_proposal.md`, `docs/survey/phase2/I1` đến `I3`, `REVIEW.md` (Rounds 82 đến 84).
+
+## 1. Trả lời ngắn
+
+Chưa có đột phá và chưa đủ A*. Có một kết quả vững cho luận văn thạc sĩ và một luận điểm nghiên cứu đã chọn nhưng chưa chạy.
+
+## 2. Đã có (vững, dùng cho luận văn)
+
+1. Hệ LLM dịch sang biểu diễn hình thức, engine định danh tính đáp án, LLM viết lời: trên 1100 câu CLadder chưa thấy đạt 90,3 (Qwen3-8B), 80,4, 79,5, 82,1 (ba họ khác), hơn RAG kèm tự nhất quán +15,2 đến +20,9 điểm ở token thấp hơn. Giới hạn: dữ liệu tổng hợp, ba cổng dữ liệu thật đã thất bại.
+2. Chưng cất engine vào trọng số (Rounds 83, 84): backadj tăng từ 50 lên 77 đến 85 (Qwen3-8B) và từ 47 lên 87 đến 90 (Llama). Giới hạn: đối chứng chỉ-đáp-án cũng chuyển giao ở Llama; đầu phụ rỗng; Qwen3-8B quên các loại khác; độ đọc cạnh chỉ 32 đến 61%.
+
+## 3. Các hướng đột phá, theo thứ tự đi
+
+| Thứ tự | Hướng | Luận điểm | Trạng thái | Đóng nếu |
+|---|---|---|---|---|
+| 1 | Bộ sinh v3 và bộ cặp đổi cạnh E4a | Sửa độ phủ câu ghép, thước đo chính là cặp đổi một cạnh cùng văn bản | Công tắc `synth.COMPOUND` đã có, nhãn khớp CLadder 1580/1580; chưa dựng E4a | SFT v3 đưa độ đọc cạnh từ 95% và độ đúng cặp từ 90%: sửa độ phủ đã đủ, dừng, báo kết quả âm hợp lệ |
+| 2 | Interchange Intervention Training ở chế độ chỉ đáp án (hướng chính) | Mô hình trả lời trực tiếp mà biến "có đường back-door mở" và "tập hiệu chỉnh hợp lệ" là biến can thiệp được, chung cho đồ thị chưa thấy | Đã thiết kế, chưa đăng ký, chưa chạy | H1 hỏng và H2 hỏng: IIT chỉ là tăng cường dữ liệu |
+| 3 | Bằng chứng cơ chế (IIA, đối chứng xoay và nhãn xáo, ablate không gian con) | Chứng minh mô hình tính định danh, không học khuôn mẫu | Thiết kế trong I3 | Probe không hơn bộ phân loại khuôn mẫu 75,4% |
+| 4 | Step-DPO bằng bộ kiểm engine | Cặp ưu tiên theo bước sai có hậu quả đầu tiên | Dự phòng (phần dư sau SFT v3 dưới mức đo được) | Chỉ mở nếu SFT v3 không sửa được lỗi đọc cạnh |
+| 5 | aLoRA tự gọi chuyên gia, định tuyến | Dùng như LLM thường, không quên theo cấu tạo | Hướng mở, không vào bài chính | Độ mới thấp (tiền lệ aLoRA, LoRAMoE) |
+
+Đã loại: graph encoder và hypernetwork (cần đồ thị lúc suy luận), Huginn, memory layers, Titans (cần tiền huấn luyện), Coconut (8B gần như không đổi: 43,6 so với 42,2), GRPO trực tuyến (chỉ pilot một giờ có luật dừng), đầu phụ trace_aux (rỗng ở R83).
+
+## 4. Danh sách kiểm A*
+
+| Điều kiện | Trạng thái |
+|---|---|
+| Một luận điểm duy nhất có thể sai | Có, nhưng chưa đăng ký (mục 3 thứ tự 2) |
+| Hơn đối chứng mạnh cùng chi phí | Có cho hệ engine (RAG tự nhất quán); chưa có cho hướng chưng cất (đối chứng SFT cùng thời gian GPU) |
+| Thước đo không bị sàn bề mặt | Chưa: sàn CLadder là ate 90,9, backadj 50,4; cần cặp đổi cạnh |
+| Bộ dữ liệu thứ hai khớp loại, mẫu câu khác | Chưa: ứng viên CaLM Lite BAS và ATE (số câu chưa đếm) |
+| Hai họ mô hình trở lên | Có cho chưng cất mức SFT (Qwen3-8B, Llama); chưa có cho IIT |
+| Bằng chứng cơ chế | Chưa |
+| Đối chứng với đối thủ trực tiếp (CauGym, CauSim) | Chưa |
+| Khẳng định độ mới thận trọng | Chỉ được nói: đồ thị chưa thấy, đối chứng ans, đo quên theo loại, bằng chứng cơ chế; không nói mới về thuật toán |
+
+## 5. Điều kiện loại khỏi A* (đặt trước)
+
+Bài không đi A* nếu xảy ra một trong các điều sau: gain trên bộ khớp loại dưới khoảng +5 điểm hoặc khoảng tin cậy theo cụm chứa 0; độ đúng cặp đổi cạnh của mô hình không hơn cả mô hình gốc lẫn ans; probe hoặc patching không hơn đối chứng khuôn mẫu; kết quả chỉ ở một họ mô hình; gain mất khi đổi mẫu câu hoặc tên biến. Khi đó đổi sang bài phân tích hoặc workshop, và luận văn vẫn đứng vững nhờ mục 2.
+
+## 6. Việc kế tiếp (theo thứ tự)
+
+1. Cổng C1: IIT không suy biến (ít nhất 30% cặp backadj có đích khác cả nhãn nguồn lẫn nhãn nền); bảng phần dư theo hạt giống và đồ thị; xác minh ngày đặt lại quota Kaggle.
+2. Cổng C2: dựng bộ sinh v3 đầy đủ và bộ cặp E4a niêm phong (khoảng 1415 câu backadj ngoài tập 1100), kiểm nhãn vàng và bộ phân loại bề mặt trên cặp; smoke test mã IIT trên mô hình khởi tạo ngẫu nhiên.
+3. Đăng ký Round 85 trong `REVIEW.md` (H1 đến H6 và quy tắc đọc ở `docs/EVAL_4_proposal.md` mục 4.5), rồi pilot A (ans-v3 và trace-v3) và pilot B (IIT và SFT trên cặp), mỗi pilot tối đa 2 giờ.
+4. Sau pilot: nhân bản Llama, bộ thứ hai CaLM Lite, phân tích cơ chế.
+
+Quota: mario123475 và m81extend hết tuần này; nguyenpn và ngpnguyen còn khoảng 27 giờ mỗi tài khoản. Tên "Verified Interchange Distillation" trùng DIITO (2112.02505, chưa mở nguồn kiểm), cần đổi tên khi viết bài.
