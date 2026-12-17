@@ -281,3 +281,4 @@
 - 2026-12-17 11:50 giờ VN (04:50 UTC): kiểm tra định kỳ. Không có kernel chạy, không đổi gì; chờ quyết định thiết kế Round 84.
 - 2026-12-17 12:55 giờ VN: đăng ký Round 84 (chưng cất sang Llama-3.1-8B, trace hạt giống 0,1,2 và ans 0). Sửa distill dùng eos_token của tokenizer thay chuỗi Qwen; analyze_r82 nhận biến BASE.
 - 2026-12-17 13:05 giờ VN: m81extend hết quota tuần (push R84 bị từ chối). Theo CLAUDE.md mục 5 (hai tài khoản đầu hết quota), đẩy R84_a lên nguyenpn hgcd-causal-u và R84_b lên ngpnguyen hgcd-causal-v.
+- 2026-12-17 13:50 giờ VN (06:50 UTC): kiểm tra định kỳ. Token đủ. R84_a (nguyenpn hgcd-causal-u) và R84_b (ngpnguyen hgcd-causal-v) đều RUNNING. Không push thêm.
