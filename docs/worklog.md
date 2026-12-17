@@ -301,3 +301,4 @@
 - 2026-12-18 20:50 giờ VN (13:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a (nguyenpn hgcd-causal-y) RUNNING. Không push thêm.
 - 2026-12-18 21:50 giờ VN (14:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a (nguyenpn hgcd-causal-y) vẫn RUNNING (khoảng 1,7 giờ từ lúc đẩy; ước lượng 3 giờ). Không push thêm.
 - 2026-12-18 22:50 giờ VN (15:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R86_a vẫn RUNNING (khoảng 2,7 giờ từ lúc đẩy). Không push thêm.
+- 2026-12-18 00:10 giờ VN (17:10 UTC 17/12): R86 xong. sft_pairs 82,0 và 79,6 trên cặp E4a 500-999 so với đối chứng 64,0 (hiệu +18,0 [+10,7; +25,7], +15,6 [+8,0; +23,4]); H-P1 đạt, H-P2 (từ 85) không đạt. IIT khởi động ấm: 57,8, IIA 0,14 và 0,15, loss 0,24: H-W1 đến H-W3 hỏng; IIT đóng (hai lần thử đã dùng hết). Khoảng cách còn lại tới bộ đọc cộng engine (98 đến 100): chủ yếu IV, collision, diamondcut.
