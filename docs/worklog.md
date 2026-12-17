@@ -305,3 +305,4 @@
 - 2026-12-18 00:30 giờ VN: đăng ký Round 87 (nhân bản hiệu ứng cặp trên Llama-3.1-8B và mật độ đối lập K=3). Thêm --partners vào hgcd/iit.py; kernel R87_a lên ngpnguyen hgcd-causal-z.
 - 2026-12-18 00:50 giờ VN (17:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a (ngpnguyen hgcd-causal-z) RUNNING. Không push thêm.
 - 2026-12-18 01:50 giờ VN (18:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a vẫn RUNNING (khoảng 1,9 giờ từ lúc đẩy; ước lượng 2,6 giờ). Không push thêm.
+- 2026-12-18 02:50 giờ VN (19:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R87_a vẫn RUNNING (khoảng 2,9 giờ; Llama chạy hai arm nối tiếp trên GPU 0). Không push thêm.
