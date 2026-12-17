@@ -1,0 +1,42 @@
+items 1100; trained types ['ate', 'backadj']: n = 298; backadj n = 165, ate n = 133
+
+Accuracy on the CLADDER items (all graphs unseen in training)
+           arm  all  trained_types  ate  backadj  other_types  base_trained  answered
+llama_trace_s0 67.1           87.6 85.0     89.7         59.5          60.7      98.4
+  llama_ans_s0 68.7           81.5 85.7     78.2         64.0          60.7     100.0
+llama_trace_s1 67.5           84.6 82.0     86.7         61.1          60.7      98.5
+llama_trace_s2 68.1           87.6 88.0     87.3         60.8          60.7      97.5
+
+H-D1/H-D2/H-D3 on the trained types (ate + backadj), story-cluster bootstrap, points
+  llama_trace_s0 minus untrained plain CoT: +26.8 [+19.0, +34.7]
+  llama_ans_s0 minus untrained plain CoT: +20.8 [+15.6, +26.5]
+  llama_trace_s1 minus untrained plain CoT: +23.8 [+15.6, +33.0]
+  llama_trace_s2 minus untrained plain CoT: +26.8 [+19.2, +35.0]
+
+By CLADDER graph (accuracy on trained types, n per graph in last row)
+             llama_trace_s0  llama_ans_s0  llama_trace_s1  llama_trace_s2   n
+graph_id                                                                     
+IV                     70.8          70.8            77.1            79.2  48
+arrowhead             100.0          84.2            94.7           100.0  38
+chain                  92.9         100.0            92.9           100.0  14
+collision             100.0         100.0            94.4           100.0  18
+confounding            60.0          65.0            50.0            60.0  20
+diamond               100.0         100.0           100.0           100.0  45
+diamondcut             63.0          63.0            55.6            51.9  27
+fork                  100.0          57.6           100.0           100.0  33
+frontdoor              83.3          83.3            75.0            75.0  24
+mediation             100.0         100.0            90.3           100.0  31
+
+Backadj by graph
+             llama_trace_s0  llama_ans_s0  llama_trace_s1  llama_trace_s2   n
+graph_id                                                                     
+IV                     96.6          93.1           100.0           100.0  29
+arrowhead             100.0          66.7           100.0           100.0  18
+chain                 100.0         100.0           100.0           100.0   6
+collision             100.0         100.0            94.4           100.0  18
+confounding            27.3          36.4             9.1            27.3  11
+diamond               100.0         100.0           100.0           100.0  27
+diamondcut             27.3          27.3             0.0             0.0  11
+fork                  100.0          18.8           100.0           100.0  16
+frontdoor             100.0         100.0           100.0            84.6  13
+mediation             100.0         100.0           100.0           100.0  16

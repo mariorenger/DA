@@ -283,3 +283,4 @@
 - 2026-12-17 13:05 giờ VN: m81extend hết quota tuần (push R84 bị từ chối). Theo CLAUDE.md mục 5 (hai tài khoản đầu hết quota), đẩy R84_a lên nguyenpn hgcd-causal-u và R84_b lên ngpnguyen hgcd-causal-v.
 - 2026-12-17 13:50 giờ VN (06:50 UTC): kiểm tra định kỳ. Token đủ. R84_a (nguyenpn hgcd-causal-u) và R84_b (ngpnguyen hgcd-causal-v) đều RUNNING. Không push thêm.
 - 2026-12-17 14:50 giờ VN (07:50 UTC): kiểm tra định kỳ. Token đủ. R84_a (nguyenpn hgcd-causal-u) và R84_b (ngpnguyen hgcd-causal-v) vẫn RUNNING (khoảng 2 giờ từ lúc đẩy). Không push thêm.
+- 2026-12-17 16:00 giờ VN: R84 xong. Llama-3.1-8B: backadj trace 89,7; 86,7; 87,3 (chưa huấn luyện 46,7), ans 78,2. H-X1 đạt, H-X2 không đạt: chuyển giao đến phần lớn từ dữ liệu, suy diễn thêm 3 đến 11 điểm trên backadj (không có ý nghĩa ở mọi hạt giống). Độ đúng tổng Llama tăng +2,8 đến +3,8 (không quên như Qwen3-8B). Cách đọc Round 83 yếu đi: phụ thuộc mô hình.

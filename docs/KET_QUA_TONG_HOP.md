@@ -45,6 +45,8 @@ Hệ sản phẩm trừ program-of-thought: +12,7; +14,6; +11,1; +12,6; −0,5. 
 | 80 | H-O1/H-O2 hơn program-of-thought, tổng và theo loại định danh | Đạt cả hai ở bốn mô hình (+11,1 đến +14,6; +15,9 đến +19,4) |
 | 81 | H-G1 hơn RAG kèm tự nhất quán m=3 cùng hoặc hơn chi phí | Đạt ở bốn mô hình (+15,2; +20,9; +19,2; +15,2), Phi-4 +3,0 |
 | 82 | Chưng cất engine vào LoRA (pilot) | Nhánh đăng ký không đạt (−0,9); hạt giống 1 đạt +25,9; chênh hạt giống +26,8; đăng ký Round 83 nhân bản |
+| 83 | Chưng cất engine vào LoRA, ba hạt giống trace, Qwen3-8B | H-F1, H-F2 đạt (backadj 77,0; 80,0; 84,8 so với 49,9); ans 57,0; ate không tăng; độ đúng tổng giảm do quên |
+| 84 | Cùng công thức trên Llama-3.1-8B | H-X1 đạt (backadj 87 đến 90 so với 46,7), H-X2 không đạt (ans 78,2): chuyển giao chủ yếu từ dữ liệu; độ đúng tổng không giảm (+2,8 đến +3,8) |
 
 ## 5. Các hướng đã đóng (kết quả âm, ghi vào báo cáo mục 10)
 Định tuyến theo cờ từ chối (R67); bầu chọn nhiều bản dịch; cổng CausalReasoningBenchmark (AUC 0,513); pilot bảng thật CauSciBench: trần 29% với đặc tả vàng (15/12); QRData-CI 39 câu: trần 26% (16/12); lời giải mẫu tự sinh (R70); probe trên trạng thái ẩn (R71); verifier 14B; bằng chứng một phần cho câu bị từ chối (R78); Corr2Cause (bước dịch chỉ là biểu thức chính quy); Phi-4 không dịch đủ tốt (R75).
