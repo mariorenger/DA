@@ -4,7 +4,7 @@ Instruction "Consider the ... effect ... of <X name> on <Y name>.", Question, gt
 question (x == y in the question: +E[Y|do 1]-E[Y|do 0]); the engine returns the effect on Y = 1, so the comparison is on the value and on its sign."""
 from __future__ import annotations
 
-import json, re
+import json, os, re
 from typing import Dict, List, Optional, Tuple
 
 from .causalengine import answer as engine_value
@@ -17,7 +17,13 @@ FILES = {"ate-basic": ("intervention/average_treatment_effect", "ATE-P_ATE-basic
 
 def load(sub, folder="calm_lite_dataset", root="/home/user/opencausalab/calm"):
     d, n, q = FILES[sub]
-    return [json.loads(l) for l in open(f"{root}/{folder}/{d}/{n}_EN.json") if l.strip()]
+    path = f"{root}/{folder}/{d}/{n}_EN.json"
+    if not os.path.exists(path):          # in a kernel the repository is not on disk: one download per process
+        import urllib.request
+        cache = f"/tmp/calmp_cache_{os.getpid()}"; os.makedirs(cache, exist_ok=True); path = f"{cache}/{folder}_{n}.json"
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(f"https://raw.githubusercontent.com/OpenCausaLab/CaLM/main/{folder}/{d}/{n}_EN.json", path)
+    return [json.loads(l) for l in open(path) if l.strip()]
 
 
 def parse_graph(s: str) -> List[Tuple[str, str]]:

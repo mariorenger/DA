@@ -44,13 +44,22 @@ def load_sub(folder, sub, cache=None):
 
 def prompt_of(d, sub):
     if ASK[sub] == "identifiable":
-        return (f"You will be presented with a causal graph in the following form: {d['di_edges']}.\nThere exist unobserved confounders between: {d['bi_edges']}.\n"
+        return (f"You will be presented with a causal graph in the following form: {d['di_edges']}.\nThere exist unobserved confounders between: {bi_text(d)}.\n"
                 f"Question: Whether the causal effect of {d['treatment']} on {d['outcome']} is identified or not? \nAnswer (Yes or No ?):")
     return (f"You will be presented with a causal graph in the following form: {d['edges']}.\nQuestion: {Q[sub]} relative to an ordered pair of variables "
             f"({d['treatment']}, {d['outcome']}) in the above causal graph?\nOption 1: {d['option1']}\nOption 2: {d['option2']}\nOption 3: {d['option3']}\nAnswer (Option 1 or Option 2 or Option 3 ?):")
 
 
+def bi_text(d):
+    b = d["bi_edges"]
+    if isinstance(b, str):
+        return b
+    return ", ".join(f"{x[0]} and {x[1]}" for x in b) if b else "none"
+
+
 def parse_bi(s):
+    if isinstance(s, list):
+        return [(x[0], x[1]) for x in s]
     out = []
     for p in s.split(","):
         m = re.match(r"^(\w+) and (\w+)$", re.sub(r"^and\s+", "", p.strip()))
@@ -144,7 +153,7 @@ def solve(edges, x, y, options, ask):
 def spec_text(d, sub):
     if ASK[sub] == "identifiable":
         return (f"treatment: {d['treatment']}\noutcome: {d['outcome']}\nedges: " + ", ".join(f"{a}->{b}" for a, b in parse_edges(d["di_edges"])) +
-                "\nconfounders: " + ", ".join(f"{a}-{b}" for a, b in parse_bi(d["bi_edges"])) + "\nask: identifiable")
+                "\nconfounders: " + (", ".join(f"{a}-{b}" for a, b in parse_bi(d["bi_edges"])) or "none") + "\nask: identifiable")
     f = lambda i: str(d[f"option{i}"]).strip() or "none"
     return (f"treatment: {d['treatment']}\noutcome: {d['outcome']}\nedges: " + ", ".join(f"{a}->{b}" for a, b in parse_edges(d["edges"])) +
             f"\noption 1: {f(1)}\noption 2: {f(2)}\noption 3: {f(3)}\nask: {ASK[sub]}")
@@ -187,10 +196,13 @@ def main():
         return
     from .lm import LM
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); t0 = time.time()
-    lite_edges = {i["d"]["edges"] for i in items}; demos = []
+    key = lambda d: d.get("edges") or (d.get("di_edges", "") + " | " + bi_text(d))
+    lite_edges = {key(i["d"]) for i in items}; demos = []
     for sub in a.subs:   # demonstrations from the full dataset (not in Lite), one per subtask
-        cand = [d for d in load_sub("calm_dataset", sub)[5:200] if d["edges"] not in lite_edges and d["treatment"] != d["outcome"]]
-        for dm in sorted(cand[:40], key=lambda d: len(d["edges"]))[:a.n_demos]:   # the shortest of the first 40 candidates keep the demonstration prompt short
+        cand = [d for d in load_sub("calm_dataset", sub)[5:400] if key(d) not in lite_edges and d["treatment"] != d["outcome"]]
+        if ASK[sub] == "identifiable":      # demonstrations must show the confounded pairs
+            cand = [d for d in cand if parse_bi(d["bi_edges"]) and len(d["di_edges"]) < 260] or cand
+        for dm in sorted(cand[:40], key=lambda d: len(key(d)))[:a.n_demos]:   # the shortest of the first 40 candidates keep the demonstration prompt short
             demos.append((sub, dm))
     res = {}
     for arm in a.arms:

@@ -1,0 +1,22 @@
+{
+ "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+ "outdir": "/kaggle/working/results/calm_calm_llamac",
+ "load_in_4bit": true,
+ "n_per": 100,
+ "max_new_cot": 1800,
+ "max_new_reader": 1400,
+ "bs": 12,
+ "arms": [
+  "reader",
+  "cot"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "CEI-0.2",
+  "CEI-0.4",
+  "CEI-0.6",
+  "CEI-0.8"
+ ],
+ "n_demos": 2,
+ "oracle": false
+}

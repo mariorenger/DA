@@ -1,0 +1,24 @@
+{
+ "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+ "outdir": "/kaggle/working/results/calmp_calmp_llama",
+ "load_in_4bit": true,
+ "subs": [
+  "ate-basic",
+  "ate-hard",
+  "nde-basic",
+  "nde-hard"
+ ],
+ "n_per": 100,
+ "arms": [
+  "reader",
+  "cot",
+  "pot"
+ ],
+ "n_demos": 2,
+ "max_new_reader": 700,
+ "max_new_cot": 1800,
+ "max_new_pot": 800,
+ "bs": 12,
+ "device_map": "auto",
+ "oracle": false
+}

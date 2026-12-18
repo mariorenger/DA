@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/hgcd/calmp.py", line 212, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/hgcd/calmp.py", line 155, in main
+    items = [dict(sub=s, d=d, gold=abs(float(d["gt_answer"]))) for s in a.subs for d in load(s)[:a.n_per]]
+                                                                                        ~~~~^^^
+  File "/kaggle/working/hgcd/calmp.py", line 20, in load
+    return [json.loads(l) for l in open(f"{root}/{folder}/{d}/{n}_EN.json") if l.strip()]
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/opencausalab/calm/calm_lite_dataset/intervention/average_treatment_effect/ATE-P_ATE-basic_EN.json'
