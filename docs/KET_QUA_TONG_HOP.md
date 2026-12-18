@@ -56,3 +56,20 @@ Hệ sản phẩm trừ program-of-thought: +12,7; +14,6; +11,1; +12,6; −0,5. 
 
 ## 7. Còn chờ hoặc chưa làm
 Qwen3-14B ở dạng LLM đứng cuối (cần dịch lại 1100 câu); Round 81 (RAG kèm tự nhất quán) đang chạy; slide luận văn cuối chờ phản hồi của người dùng.
+
+## Cập nhật 18/12/2026: thước đo cặp đổi một cạnh (Rounds 85 đến 90)
+
+Thước đo: E4a, 1415 cặp niêm phong dựng từ các câu backadj của CLadder ngoài bộ 1100 (đổi, bỏ hoặc thêm đúng một cạnh, câu chữ giữ nguyên, nhãn đổi). Độ đúng cặp là cả hai câu đúng; mô hình trả cùng đáp án cho cả cặp được 0, ngẫu nhiên được 25. Mỗi dòng là một hạt giống, 200 đến 500 cặp, cặp 0 đến 999 đã dùng, 1000 đến 1414 còn niêm phong.
+
+| Hệ | Độ đúng cặp | Round |
+|---|---|---|
+| Bộ đọc cấu trúc prompted (4 ví dụ mẫu) cộng back-door rule | 98,4 đến 99,7 (CLadder), 94,4 và 96,8 (câu chữ viết lại) | 85, 88, 90 |
+| Bộ đọc tinh chỉnh cộng rule | 99,7 (không hơn prompted) | 85 |
+| SFT đầu cuối chỉ đáp án, Qwen3-8B | 64,0 đến 64,2 | 85, 86 |
+| SFT đầu cuối kèm cặp đổi cạnh, Qwen3-8B | 82,0 và 79,6 (+16,8 [+10,0; +23,9] so với đối chứng) | 86 |
+| SFT đầu cuối chỉ đáp án và kèm cặp, Llama | 58,8 và 63,6 (+4,8 [-3,1; +13,2]) | 87 |
+| trace-v3 (suy diễn), Qwen3-8B | 59,0 | 85 |
+| IIT (can thiệp hidden state), Qwen3-8B | 26,6; khởi động ấm 57,8 | 85, 86 |
+| CoT thường, Qwen3-8B và Llama | 10,0 và 9,0 | 89 |
+
+Kết luận ngắn: độ đúng CLadder của mô hình đầu cuối đã tinh chỉnh (86 đến 96% backadj) không phản ánh việc đọc cạnh; engine cộng bộ đọc giải được cặp mà không cần huấn luyện; CoT không phản ứng với cạnh; dữ liệu đối lập giúp ở Qwen3-8B nhưng chưa nhân bản ở Llama; IIT thất bại. Giới hạn: một loại truy vấn, một bộ dữ liệu, các lần viết lại là của mình. Chi tiết và ngưỡng đăng ký ở `REVIEW.md` (Rounds 85 đến 90) và `docs/HUONG_DOT_PHA.md`.
