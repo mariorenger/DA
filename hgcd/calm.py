@@ -25,7 +25,8 @@ Q = {k: v[2] for k, v in TASKS.items()}
 ASK = {k: v[3] for k, v in TASKS.items()}
 
 
-def load_sub(folder, sub, cache="/tmp/calm_cache"):
+def load_sub(folder, sub, cache=None):
+    cache = cache or f"/tmp/calm_cache_{os.getpid()}"       # one cache per process: two kernels' GPU workers shared one file and a reader met a half-written copy (Round 93)
     os.makedirs(cache, exist_ok=True); p = f"{cache}/{folder}_{sub}.json"
     if not os.path.exists(p):
         td, fn = TASKS[sub][0], TASKS[sub][1]
