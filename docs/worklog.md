@@ -313,3 +313,4 @@
 - 2026-12-18 07:50 giờ VN (00:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R89_a (ngpnguyen hgcd-causal-b2) RUNNING. Không push thêm.
 - 2026-12-18 08:55 giờ VN: R89 xong. CoT thường trên 200 cặp: Qwen3-8B 10,0% (đáp án 100%), Llama 9,0% (đáp án 83%); bộ đọc 99,0%; hiệu +89,0 [+83,1; +94,4] và +90,0 [+85,4; +94,1]; H-M1 đạt cho cả hai. Lưu ý: mô hình trả cùng đáp án cho cả hai câu của cặp được 0, ngẫu nhiên được 25, nên CoT 9 đến 10% nghĩa là không phản ứng với cạnh.
 - 2026-12-18 09:40 giờ VN: thêm paraphrase và get_e4p vào hgcd/pairs.py (ba cách diễn đạt ngoài CLadder và bộ sinh v3), cờ --e4p cho specread, đăng ký Round 90 (bộ đọc prompted trên cặp diễn đạt lại, Qwen3-8B và Llama). Đẩy R90_a lên nguyenpn hgcd-causal-c2.
+- 2026-12-18 10:00 giờ VN: R90 xong. Bộ đọc prompted trên cặp diễn đạt lại: Qwen3-8B 94,4%, Llama 96,8% (theo biến thể 92,2 đến 98,8); H-P90 đạt. Yếu nhất collision và IV. Giới hạn: ba cách viết lại bằng luật của chính mình.

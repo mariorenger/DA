@@ -6,7 +6,7 @@ File này là chỗ duy nhất ghi các hướng đột phá đang theo, trạng
 
 Chưa đủ A*. Có một luận điểm đã được số liệu ủng hộ và một luận điểm bị bác.
 
-Được ủng hộ: trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, dựng từ chính văn bản CLadder, loại backadj), bộ đọc cấu trúc cộng back-door rule đạt 98,4 đến 99,7% mà không cần huấn luyện (mô hình gốc prompted với bốn ví dụ). CoT thường chỉ đạt 9 đến 10% (Qwen3-8B và Llama, hiệu +89 đến +90 điểm, khoảng tin cậy hẹp), mô hình đầu cuối đã tinh chỉnh đạt 59 đến 64%, và độ đúng CLadder của chúng (86 đến 96%) che mất khác biệt này. Nói theo hệ sản phẩm: engine cộng bộ đọc là hệ giải được định danh trên cặp, CoT thì không phản ứng với cạnh.
+Được ủng hộ: trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, dựng từ chính văn bản CLadder, loại backadj), bộ đọc cấu trúc cộng back-door rule đạt 98,4 đến 99,7% mà không cần huấn luyện (mô hình gốc prompted với bốn ví dụ). CoT thường chỉ đạt 9 đến 10% (Qwen3-8B và Llama, hiệu +89 đến +90 điểm, khoảng tin cậy hẹp), mô hình đầu cuối đã tinh chỉnh đạt 59 đến 64%, và độ đúng CLadder của chúng (86 đến 96%) che mất khác biệt này. Nói theo hệ sản phẩm: engine cộng bộ đọc là hệ giải được định danh trên cặp, CoT thì không phản ứng với cạnh. Round 90: bộ đọc vẫn đạt 94,4% (Qwen3-8B) và 96,8% (Llama) khi câu chữ đổi sang ba cách diễn đạt ngoài CLadder (do mình viết bằng luật, chưa phải văn bản độc lập).
 
 Bị bác hoặc đóng: IIT chế độ chỉ đáp án (hai lần thử, loss sụp hoặc không học, IIA 0,14 đến 0,15); tinh chỉnh bộ đọc không hơn prompting; ba câu đối ứng mỗi câu gốc không hơn một câu và hay sụp; hiệu ứng dữ liệu cặp (64 lên 81) có ở Qwen3-8B nhưng không nhân bản ở Llama (+4,8 [-3,1; +13,2]).
 
