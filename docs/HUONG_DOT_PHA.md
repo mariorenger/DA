@@ -60,3 +60,8 @@ Bài không đi A* nếu xảy ra một trong các điều sau: gain trên bộ 
 4. Sau pilot: nhân bản Llama, bộ thứ hai CaLM Lite, phân tích cơ chế.
 
 Quota: mario123475 và m81extend hết tuần này; nguyenpn và ngpnguyen còn khoảng 27 giờ mỗi tài khoản. Tên "Verified Interchange Distillation" trùng DIITO (2112.02505, chưa mở nguồn kiểm), cần đổi tên khi viết bài.
+
+
+## 7. Vòng khảo sát J (19/12/2026): hướng mới sau khi các hướng huấn luyện thất bại
+
+Ba agent sonnet đề xuất sáu phương pháp (`docs/proposal_synthesis_J.md`); agent opus đánh giá (`docs/EVAL_5_proposal_J.md`): chọn **J1-A ID-Query ghép posterior chính xác của J2-B**, đánh giá trên các mạng chuyên gia bnrep (216 mạng, 159 họ) thay vì Sachs đã bị nhớ. Cơ chế: engine định danh chọn các câu hỏi hướng cạnh quyết định tập điều chỉnh của truy vấn, chỉ hỏi LLM những câu đó, dữ liệu có quyền phủ quyết, chân lý là ATE tính chính xác từ CPD. Bỏ: J3-A, J3-B, J1-B, phần LoRA của J2-A. Số đo CPU của agent: 5853 trên 14065 truy vấn (41,6%) chưa định danh được từ CPDAG, trung vị 2 câu hỏi mỗi truy vấn; sau lọc tên biến viết tắt còn 4214 truy vấn ở 84 họ. Cổng dừng: C0 (sàn quá cao: dưới 15% truy vấn hoặc dưới 50 họ thì dừng), C1 (oracle hơn data-only dưới +10 điểm thì dừng). Độ mới chấp nhận được: chọn câu hỏi cho mô hình mở 8B theo truy vấn định danh, kèm chứng chỉ và kiểm soát ghi nhớ, không mới về thuật toán; mức A* trung bình nếu đạt hết vì bnrep là bán tổng hợp. Chưa đăng ký, chưa chạy.
