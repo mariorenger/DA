@@ -1317,6 +1317,10 @@ NOTEBOOKS = {
     "g": {"0": [("calm_q3", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit",))],
           "1": [("calm_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit",))]},
 }""",
+    "R92_a": """{
+    "g": {"0": [("calm_q3r", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--arms", "reader", "--max_new_reader", "1000"))],
+          "1": [("calm_llama2", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--arms", "reader", "cot", "--max_new_reader", "1000"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},

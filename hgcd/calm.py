@@ -48,7 +48,10 @@ def solve(edges, x, y, options, ask):
     if x == y:
         return None
     ren = {x: "X", y: "Y"}; E = [(ren.get(a, a), ren.get(b, b)) for a, b in edges]; O = [{ren.get(v, v) for v in s} for s in options]
-    cand = [i for i, s in enumerate(O) if not (s & {"X", "Y"}) and backdoor_valid(E, "X", "Y", s)]
+    try:
+        cand = [i for i, s in enumerate(O) if not (s & {"X", "Y"}) and backdoor_valid(E, "X", "Y", s)]
+    except Exception:       # a cyclic or malformed graph written by the reader: no answer
+        return None
     if not cand:
         return None
     size = [len(s) for s in O]
@@ -111,6 +114,7 @@ def main():
             outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=mx, batch_size=a.bs, stop=lm.tok.eos_token)
             if s % (a.bs * 5) == 0:
                 print(f"[{(time.time() - t0) / 60:.1f} min] {arm} {s}/{len(prompts)}", flush=True)
+        json.dump(outs, open(f"{a.outdir}/raw_{arm}.json", "w"))
         pred = []
         for i, o in zip(items, outs):
             if arm == "reader":
