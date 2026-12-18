@@ -148,3 +148,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 18/12 | nguyenpn | hgcd-causal-a2 (R88_a) | 2,3 | 2,3 | Round 88 xong |
 | 18/12 | ngpnguyen | hgcd-causal-b2 (R89_a) | 1,4 | 1,1 | Round 89: CoT Qwen và Llama trên 200 cặp với ngân sách token dài |
 | 18/12 | nguyenpn | hgcd-causal-c2 (R90_a) | 1,0 | 0,6 | Round 90: bộ đọc prompted trên cặp diễn đạt lại, Qwen và Llama |
+| 18/12 | ngpnguyen | hgcd-causal-d2 (R91_a) | 2,0 | | Round 91: CaLM BAS-C, reader và CoT, Qwen3-8B và Llama |
