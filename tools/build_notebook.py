@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -102,6 +102,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("scbase") else
                [sys.executable, "-m", "hgcd.distill", "--model", model, "--outdir", out, *extra]
                if preset.startswith("distill") else
+               [sys.executable, "-m", "hgcd.calmp", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("calmp") else
                [sys.executable, "-m", "hgcd.calm", "--model", model, "--outdir", out, *extra]
                if preset.startswith("calm") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
@@ -1335,6 +1337,10 @@ NOTEBOOKS = {
     "R96_a": """{
     "g": {"0": [("calm_q3c", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_demos", "2", "--max_new_reader", "1400"))],
           "1": [("calm_llamac", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_demos", "2", "--max_new_reader", "1400"))]},
+}""",
+    "R97_a": """{
+    "g": {"0": [("calmp_q3", "Qwen/Qwen3-8B", "calmp", ("--load_in_4bit",))],
+          "1": [("calmp_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calmp", ("--load_in_4bit",))]},
 }""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
