@@ -326,3 +326,4 @@
 - 2026-12-18 19:20 giờ VN: R93 xong một nửa. Qwen3-8B sập do hai tiến trình dùng chung một file cache; Llama FAS 74,0% và IV 73,0% (H-93a không đạt), CoT 46,0 và 45,0 (hiệu +28 [+14; +41] và +28 [+15; +40]). Lỗi bộ đọc: viết sai các lựa chọn (dịch chỗ), 36 và 25 trên 100 câu, rule thì khớp 99 và 94. Sửa cache theo tiến trình, đăng ký Round 94 chạy lại Qwen3-8B.
 - 2026-12-18 19:50 giờ VN (12:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R94_a (ngpnguyen hgcd-causal-g2) RUNNING. Không push thêm.
 - 2026-12-18 21:00 giờ VN: R94 xong. Qwen3-8B FAS bộ đọc 98,0% [95,0; 100,0] so với CoT 60,0% (+38,0 [+28,0; +48,0]); IV bộ đọc 94,0% [89,0; 98,0] so với CoT 78,0% (+16,0 [+7,0; +26,0], H-93b không đạt ở IV). Tổng hợp ba họ và hai mô hình trong REVIEW và KET_QUA_TONG_HOP.
+- 2026-12-18 22:05 giờ VN (15:00 UTC 18/12): thêm --n_demos vào hgcd/calm.py; đăng ký Round 95 (Llama reader với ba ví dụ mẫu mỗi họ trên FAS, IV và back-door). Đẩy R95_a lên nguyenpn hgcd-causal-h2.

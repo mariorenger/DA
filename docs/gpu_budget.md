@@ -154,3 +154,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 18/12 | nguyenpn | hgcd-causal-f2 (R93_a) | 2,0 | | Round 93: CaLM FAS và IV, reader và CoT, Qwen và Llama |
 | 18/12 | nguyenpn | hgcd-causal-f2 (R93_a) | 2,0 | 1,3 | Round 93; Qwen sập do cache dùng chung |
 | 18/12 | ngpnguyen | hgcd-causal-g2 (R94_a) | 1,5 | 1,3 | Round 94: Qwen3-8B FAS và IV chạy lại |
+| 18/12 | nguyenpn | hgcd-causal-h2 (R95_a) | 1,4 | | Round 95: Llama reader ba ví dụ mẫu, FAS, IV và back-door |

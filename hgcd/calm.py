@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--model", default=""); ap.add_argument("--outdir", required=True); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--n_per", type=int, default=100); ap.add_argument("--max_new_cot", type=int, default=1800); ap.add_argument("--max_new_reader", type=int, default=260)
     ap.add_argument("--bs", type=int, default=12); ap.add_argument("--arms", nargs="+", default=["reader", "cot"]); ap.add_argument("--device_map", default="auto")
-    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--n_demos", type=int, default=1); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     items = []
     for sub in a.subs:
         for d in load_sub("calm_lite_dataset", sub)[:a.n_per]:
@@ -133,7 +133,8 @@ def main():
     lite_edges = {i["d"]["edges"] for i in items}; demos = []
     for sub in a.subs:   # demonstrations from the full dataset (not in Lite), one per subtask
         cand = [d for d in load_sub("calm_dataset", sub)[5:200] if d["edges"] not in lite_edges and d["treatment"] != d["outcome"]]
-        demos.append((sub, min(cand[:40], key=lambda d: len(d["edges"]))))   # the shortest of the first 40 candidates keeps the demonstration prompt short
+        for dm in sorted(cand[:40], key=lambda d: len(d["edges"]))[:a.n_demos]:   # the shortest of the first 40 candidates keep the demonstration prompt short
+            demos.append((sub, dm))
     res = {}
     for arm in a.arms:
         if arm == "reader":
