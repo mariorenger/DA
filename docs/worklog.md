@@ -318,3 +318,4 @@
 - 2026-12-18 11:50 giờ VN (04:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R91_a (ngpnguyen hgcd-causal-d2) RUNNING. Không push thêm.
 - 2026-12-18 12:50 giờ VN (05:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R91_a vẫn RUNNING (khoảng 1,2 giờ). Không push thêm.
 - 2026-12-18 14:00 giờ VN: R91 xong một phần. Qwen3-8B CaLM BAS-C: reader+rule 75,7% (97,4% trên 233 đầu ra đủ; 67 bị cắt cụt do ngân sách 260 token, hầu hết đồ thị từ 15 đỉnh), CoT 50,3%, hiệu +25,3 [+18,0; +32,3]; H-91a chưa đạt như đã chạy. Llama lỗi mã: đồ thị có chu trình làm networkx ném ngoại lệ. Sửa (bắt ngoại lệ, lưu đầu ra thô, ngân sách 1000 token), đăng ký Round 92 chạy lại reader Qwen, reader và CoT Llama.
+- 2026-12-18 13:50 giờ VN (06:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R92_a (ngpnguyen hgcd-causal-e2) RUNNING. Không push thêm.
