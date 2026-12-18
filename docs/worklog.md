@@ -321,3 +321,4 @@
 - 2026-12-18 13:50 giờ VN (06:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R92_a (ngpnguyen hgcd-causal-e2) RUNNING. Không push thêm.
 - 2026-12-18 14:50 giờ VN (07:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R92_a vẫn RUNNING (khoảng 1,5 giờ; Llama CoT 1800 token chạy lâu). Không push thêm.
 - 2026-12-18 15:55 giờ VN: R92 xong. CaLM Lite BAS-C 300 câu: reader+rule Qwen3-8B 97,7% [96,0; 99,0], Llama 95,3% [93,0; 97,7]; CoT 50,3% và 35,7%; hiệu +47,3 và +59,7; H-91a, H-91b đạt. Từ 15 đỉnh reader 99,1% ở cả hai (lỗi trước đó là cắt cụt). Cập nhật KET_QUA_TONG_HOP và HUONG_DOT_PHA.
+- 2026-12-18 17:15 giờ VN: mở rộng hgcd/calm.py sang FAS (tiêu chuẩn cửa trước) và IV (biến công cụ); cổng CPU: rule khớp vàng Lite 99/100 (FAS) và 94/100 (IV, thêm điều kiện không là hậu duệ của X nâng từ 88 lên 94; 4 câu có X trùng Y). Đăng ký Round 93 (reader và CoT, Qwen3-8B và Llama). Đẩy R93_a lên nguyenpn hgcd-causal-f2.

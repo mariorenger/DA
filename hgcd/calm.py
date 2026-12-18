@@ -14,25 +14,31 @@ import pandas as pd
 
 from .synth import backdoor_valid
 
-RAW = "https://raw.githubusercontent.com/OpenCausaLab/CaLM/main/%s/intervention/backdoor_adjustment_set/BAS-C_%s_EN.json"
+RAW = "https://raw.githubusercontent.com/OpenCausaLab/CaLM/main/%s/intervention/%s/%s_EN.json"
+TASKS = {"max-BAS": ("backdoor_adjustment_set", "BAS-C_max-BAS", "Which is the maximal set of variables that satisfies the back-door criterion", "maximal"),
+         "min-BAS": ("backdoor_adjustment_set", "BAS-C_min-BAS", "Which is the minimal set of variables that satisfies the back-door criterion", "minimal"),
+         "mix-BAS": ("backdoor_adjustment_set", "BAS-C_mix-BAS", "Which set of variables that satisfies the back-door criterion", "any"),
+         "FAS": ("frontdoor_adjustment_set", "FAS-C_FAS", "Which set of variables that satisfies the front-door criterion", "frontdoor"),
+         "IV": ("instrumental_variable", "IV-C_CaLM-IV", "Which set of variables is the instrumental variables", "instrument")}
 SUB = ["max-BAS", "min-BAS", "mix-BAS"]
-Q = {"max-BAS": "maximal set of variables that satisfies", "min-BAS": "minimal set of variables that satisfies", "mix-BAS": "set of variables that satisfies"}
-ASK = {"max-BAS": "maximal", "min-BAS": "minimal", "mix-BAS": "any"}
+Q = {k: v[2] for k, v in TASKS.items()}
+ASK = {k: v[3] for k, v in TASKS.items()}
 
 
 def load_sub(folder, sub, cache="/tmp/calm_cache"):
     os.makedirs(cache, exist_ok=True); p = f"{cache}/{folder}_{sub}.json"
     if not os.path.exists(p):
-        local = f"/home/user/opencausalab/calm/{folder}/intervention/backdoor_adjustment_set/BAS-C_{sub}_EN.json"
+        td, fn = TASKS[sub][0], TASKS[sub][1]
+        local = f"/home/user/opencausalab/calm/{folder}/intervention/{td}/{fn}_EN.json"
         if os.path.exists(local):
             open(p, "w").write(open(local).read())
         else:
-            urllib.request.urlretrieve(RAW % (folder, sub), p)
+            urllib.request.urlretrieve(RAW % (folder, td, fn), p)
     return [json.loads(l) for l in open(p) if l.strip()]
 
 
 def prompt_of(d, sub):
-    return (f"You will be presented with a causal graph in the following form: {d['edges']}.\nQuestion: Which is the {Q[sub]} the back-door criterion relative to an ordered pair of variables "
+    return (f"You will be presented with a causal graph in the following form: {d['edges']}.\nQuestion: {Q[sub]} relative to an ordered pair of variables "
             f"({d['treatment']}, {d['outcome']}) in the above causal graph?\nOption 1: {d['option1']}\nOption 2: {d['option2']}\nOption 3: {d['option3']}\nAnswer (Option 1 or Option 2 or Option 3 ?):")
 
 
@@ -44,11 +50,39 @@ def sets_of(d):
     return [set(x.strip() for x in str(d[f"option{i}"]).split(",") if x.strip() and x.strip().lower() != "none") for i in (1, 2, 3)]
 
 
+def _dsep(G, a, b, z):
+    import networkx as nx
+    f = getattr(nx, "is_d_separator", None) or nx.d_separated
+    return f(G, set(a), set(b), set(z))
+
+
 def solve(edges, x, y, options, ask):
     if x == y:
         return None
+    import networkx as nx
     ren = {x: "X", y: "Y"}; E = [(ren.get(a, a), ren.get(b, b)) for a, b in edges]; O = [{ren.get(v, v) for v in s} for s in options]
     try:
+        if ask in ("frontdoor", "instrument"):
+            G = nx.DiGraph(E); G.add_nodes_from(["X", "Y"])
+            if not nx.is_directed_acyclic_graph(G):
+                return None
+            ok = []
+            for i, Z in enumerate(O):
+                if not Z or Z & {"X", "Y"} or not Z <= set(G.nodes):
+                    ok.append(False); continue
+                if ask == "instrument":
+                    Gx = G.copy(); Gx.remove_edges_from([(u, v) for u, v in G.edges if u == "X"])
+                    ok.append(not (Z & nx.descendants(G, "X")) and (not _dsep(G, Z, {"X"}, set())) and _dsep(Gx, Z, {"Y"}, set()))
+                else:
+                    paths = list(nx.all_simple_paths(G, "X", "Y"))
+                    inter = bool(paths) and all(any(z in p[1:-1] for z in Z) for p in paths)
+                    Gx = G.copy(); Gx.remove_edges_from([(u, v) for u, v in G.edges if u == "X"])
+                    c2 = _dsep(Gx, {"X"}, Z, set())
+                    Gz = G.copy(); Gz.remove_edges_from([(u, v) for u, v in G.edges if u in Z])
+                    c3 = _dsep(Gz, Z, {"Y"}, {"X"})
+                    ok.append(inter and c2 and c3)
+            cand = [i for i, v in enumerate(ok) if v]
+            return cand[0] + 1 if cand else None
         cand = [i for i, s in enumerate(O) if not (s & {"X", "Y"}) and backdoor_valid(E, "X", "Y", s)]
     except Exception:       # a cyclic or malformed graph written by the reader: no answer
         return None
@@ -83,23 +117,22 @@ def main():
     ap.add_argument("--model", default=""); ap.add_argument("--outdir", required=True); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--n_per", type=int, default=100); ap.add_argument("--max_new_cot", type=int, default=1800); ap.add_argument("--max_new_reader", type=int, default=260)
     ap.add_argument("--bs", type=int, default=12); ap.add_argument("--arms", nargs="+", default=["reader", "cot"]); ap.add_argument("--device_map", default="auto")
-    ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     items = []
-    for sub in SUB:
+    for sub in a.subs:
         for d in load_sub("calm_lite_dataset", sub)[:a.n_per]:
             items.append(dict(sub=sub, d=d, nv=len(d["vertices"]), gold=d["gt_answer"]))
     if a.oracle:
-        for sub in SUB:
+        for sub in a.subs:
             r = [solve(parse_edges(i["d"]["edges"]), i["d"]["treatment"], i["d"]["outcome"], sets_of(i["d"]), ASK[sub]) == i["gold"] for i in items if i["sub"] == sub]
             print(sub, sum(r), "/", len(r))
         return
     from .lm import LM
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); t0 = time.time()
     lite_edges = {i["d"]["edges"] for i in items}; demos = []
-    for sub in SUB:   # three demonstrations from the full dataset (not in Lite), one per subtask
-        for d in load_sub("calm_dataset", sub)[5:60]:
-            if d["edges"] not in lite_edges and len(d["edges"]) < 160 and d["treatment"] != d["outcome"]:
-                demos.append((sub, d)); break
+    for sub in a.subs:   # demonstrations from the full dataset (not in Lite), one per subtask
+        cand = [d for d in load_sub("calm_dataset", sub)[5:200] if d["edges"] not in lite_edges and d["treatment"] != d["outcome"]]
+        demos.append((sub, min(cand[:40], key=lambda d: len(d["edges"]))))   # the shortest of the first 40 candidates keeps the demonstration prompt short
     res = {}
     for arm in a.arms:
         if arm == "reader":
