@@ -2,9 +2,17 @@
 
 File này là chỗ duy nhất ghi các hướng đột phá đang theo, trạng thái và điều kiện đóng. Cập nhật sau mỗi round. Nguồn chi tiết: `docs/proposal_synthesis.md`, `docs/EVAL_4_proposal.md`, `docs/survey/phase2/I1` đến `I3`, `REVIEW.md` (Rounds 82 đến 84).
 
-## 1. Trả lời ngắn
+## 1. Trả lời ngắn (cập nhật 18/12/2026, sau Round 89)
 
-Chưa đủ A*, nhưng đã có một phát hiện đáng làm trục chính (Round 85, 17/12): độ đúng trên CLadder của mô hình đầu cuối đã tinh chỉnh (92 đến 94% backadj) đánh giá quá cao năng lực. Trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, 1415 cặp niêm phong dựng từ chính văn bản CLadder) chúng chỉ đạt 59 đến 64%, trong khi bộ đọc cấu trúc cộng back-door rule đạt 98 đến 100%, kể cả khi bộ đọc chỉ là mô hình gốc có bốn ví dụ mẫu và không huấn luyện. Phép đo cặp tách được hai loại mô hình mà độ đúng CLadder không tách được. Hai nhánh đã thử và thất bại: IIT chế độ chỉ đáp án sụp về mức ngẫu nhiên (Round 85), và tinh chỉnh bộ đọc không hơn prompting (hướng 1b đóng). Round 86 (18/12): dữ liệu cặp đổi cạnh (mỗi câu huấn luyện kèm câu đối ứng đổi một cạnh) nâng độ đúng cặp từ 64 lên 81 (hai hạt giống, +16,8 [+10,0; +23,9]) ở cùng chi phí tính toán, toàn bộ mức tăng nằm ở câu đã đổi; IIT khởi động ấm vẫn không học được (IIA 0,14 và 0,15) và bị đóng sau hai lần thử. Khoảng cách còn lại tới bộ đọc cộng engine (98 đến 100) tập trung ở IV, collision, diamondcut. Round 87 đang chạy: nhân bản trên Llama và thử ba câu đối ứng cho mỗi câu gốc.
+Chưa đủ A*. Có một luận điểm đã được số liệu ủng hộ và một luận điểm bị bác.
+
+Được ủng hộ: trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, dựng từ chính văn bản CLadder, loại backadj), bộ đọc cấu trúc cộng back-door rule đạt 98,4 đến 99,7% mà không cần huấn luyện (mô hình gốc prompted với bốn ví dụ). CoT thường chỉ đạt 9 đến 10% (Qwen3-8B và Llama, hiệu +89 đến +90 điểm, khoảng tin cậy hẹp), mô hình đầu cuối đã tinh chỉnh đạt 59 đến 64%, và độ đúng CLadder của chúng (86 đến 96%) che mất khác biệt này. Nói theo hệ sản phẩm: engine cộng bộ đọc là hệ giải được định danh trên cặp, CoT thì không phản ứng với cạnh.
+
+Bị bác hoặc đóng: IIT chế độ chỉ đáp án (hai lần thử, loss sụp hoặc không học, IIA 0,14 đến 0,15); tinh chỉnh bộ đọc không hơn prompting; ba câu đối ứng mỗi câu gốc không hơn một câu và hay sụp; hiệu ứng dữ liệu cặp (64 lên 81) có ở Qwen3-8B nhưng không nhân bản ở Llama (+4,8 [-3,1; +13,2]).
+
+Còn thiếu cho A*: bộ dữ liệu thứ hai khớp loại và mẫu câu khác (ứng viên CaLM Lite BAS và ATE, số câu chưa đếm); mở rộng cặp sang loại truy vấn khác ngoài backadj (ví dụ ate); đo quên; hạt giống thứ hai và cặp niêm phong 1000 đến 1414 cho kết luận cuối; đối chứng với dữ liệu của đối thủ trực tiếp (CauGym, CauSim).
+
+Đề cương bài khả dĩ: (1) độ đúng CLadder thổi phồng năng lực, thước đo cặp đổi một cạnh tách được CoT, mô hình đầu cuối và hệ engine; (2) hệ engine cộng bộ đọc đạt gần tuyệt đối với bốn ví dụ mẫu; (3) phân tích âm: dữ liệu đối lập giúp một họ mô hình, can thiệp hidden state (IIT) không học được; (4) giới hạn: một loại truy vấn, một bộ dữ liệu.
 
 ## 2. Đã có (vững, dùng cho luận văn)
 
