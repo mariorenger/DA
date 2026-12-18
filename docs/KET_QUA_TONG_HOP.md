@@ -94,3 +94,5 @@ Mở rộng sang hai họ khác của CaLM Lite (Rounds 93 và 94, 100 câu mỗ
 | Biến công cụ (100 câu) | 94,0 [89,0; 98,0] | 78,0 [70,0; 86,0] | 73,0 [64,0; 81,0] | 45,0 [36,0; 55,0] |
 
 Bộ đọc hơn CoT ở cả sáu ô, từ 16 đến 60 điểm. Ở biến công cụ, CoT của Qwen3-8B mạnh hơn (78%, hoàn hảo trên đồ thị đến 8 đỉnh) nên lợi thế chỉ +16 [+7; +26], dưới ngưỡng +20 đã đăng ký. Llama mất 20 điểm ở hai họ mới vì đọc sai các lựa chọn (36 và 25 trên 100 câu), không phải vì rule; chưa sửa.
+
+Round 95 (Llama, ba ví dụ mẫu mỗi họ): front-door 68,0% [59,0; 77,0], biến công cụ 84,0% [76,0; 91,0], lựa chọn viết sai 47 và 23 trên 100 câu; back-door 95,0 đến 98,0. Số ví dụ mẫu không giải thích lỗi của Llama ở hai họ mới; tuyên bố cho front-door và biến công cụ giới hạn ở Qwen3-8B. Hướng này đóng.

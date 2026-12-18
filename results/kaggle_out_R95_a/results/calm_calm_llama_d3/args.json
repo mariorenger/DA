@@ -1,0 +1,19 @@
+{
+ "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+ "outdir": "/kaggle/working/results/calm_calm_llama_d3",
+ "load_in_4bit": true,
+ "n_per": 100,
+ "max_new_cot": 1800,
+ "max_new_reader": 1000,
+ "bs": 12,
+ "arms": [
+  "reader"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "FAS",
+  "IV"
+ ],
+ "n_demos": 3,
+ "oracle": false
+}

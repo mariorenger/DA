@@ -327,3 +327,4 @@
 - 2026-12-18 19:50 giờ VN (12:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R94_a (ngpnguyen hgcd-causal-g2) RUNNING. Không push thêm.
 - 2026-12-18 21:00 giờ VN: R94 xong. Qwen3-8B FAS bộ đọc 98,0% [95,0; 100,0] so với CoT 60,0% (+38,0 [+28,0; +48,0]); IV bộ đọc 94,0% [89,0; 98,0] so với CoT 78,0% (+16,0 [+7,0; +26,0], H-93b không đạt ở IV). Tổng hợp ba họ và hai mô hình trong REVIEW và KET_QUA_TONG_HOP.
 - 2026-12-18 22:05 giờ VN (15:00 UTC 18/12): thêm --n_demos vào hgcd/calm.py; đăng ký Round 95 (Llama reader với ba ví dụ mẫu mỗi họ trên FAS, IV và back-door). Đẩy R95_a lên nguyenpn hgcd-causal-h2.
+- 2026-12-18 23:00 giờ VN: R95 xong. Llama ba ví dụ mẫu: FAS 68,0% (một ví dụ: 74,0), IV 84,0% (73,0), lựa chọn viết sai 47 và 23/100; back-door 95,0 đến 98,0. H-95a không đạt (IV thiếu 1 điểm), H-95b đạt. Số ví dụ không giải thích; tuyên bố FAS và IV giới hạn ở Qwen3-8B; đóng hướng sửa bộ đọc Llama.
