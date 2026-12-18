@@ -133,3 +133,48 @@ def partner_of(prompt: str, rng: random.Random) -> Optional[Tuple[str, str, str]
         return None
     _, es = rng.choice(cands)
     return render(d, es), ("no" if gold == "yes" else "yes"), gold
+
+
+def _cap(t):
+    return t[0].upper() + t[0:0] + t[1:]
+
+
+def paraphrase(prompt: str, variant: int, rng: random.Random) -> Optional[str]:
+    """Rewrite a CLADDER-style backadj question in a wording absent from CLADDER and from generator v3 (the same structure, the same two methods, the same
+    names, the same question). Variants: 0 'causes' with shuffled sentences, 1 a bulleted causal list with a differently worded method pair,
+    2 a narrative opening with 'influences' and the question turned into 'is Method 1 the better choice'."""
+    d = parse_backadj(prompt)
+    if d is None:
+        return None
+    name = lambda k: d["phrase_t"].get(k) or (d["phrase_s"][k][0].lower() + d["phrase_s"][k][1:])
+    subj = lambda k: d["phrase_s"].get(k) or (d["phrase_t"][k][0].upper() + d["phrase_t"][k][1:])
+    edges = list(dict.fromkeys(d["edges"]))
+    x, y, z1, z2 = name(d["x"]), name(d["y"]), (name(d["z1"]) if d["z1"] else None), (name(d["z2"]) if d["z2"] else None)
+    extra = d["extra"]
+    m = lambda z, k: (f"Method {k}: We look at how {x} correlates with {y} case by case according to {z}." if z else f"Method {k}: We look directly at how {x} correlates with {y} in general.")
+    if variant == 0:
+        es = edges[:]; rng.shuffle(es)
+        body = " ".join(f"{subj(a)} causes {name(b)}." for a, b in es) + " " + " ".join(extra)
+        tail = f" {m(z1, 1)} {m(z2, 2)} To understand how {x} affects {y}, is it more correct to use the Method 1 than Method 2?"
+        return d["head"] + body.strip() + tail
+    if variant == 1:
+        lst = "\n".join(f"- {name(a)} -> {name(b)}" for a, b in edges)
+        w = lambda z, k: (f"Method {k}: stratify the data by {z} and examine the {x}-{y} relationship within each stratum." if z else f"Method {k}: examine the overall {x}-{y} relationship in the pooled data.")
+        return (d["head"].replace("conditions, and without any unmentioned factors or causal relationships: ", "conditions, and without any unmentioned factors or causal relationships, the direct causal links are:\n") + lst + "\n" + " ".join(extra) +
+                f"\n{w(z1, 1)}\n{w(z2, 2)}\nTo understand how {x} affects {y}, is it more correct to use the Method 1 than Method 2?")
+    es = edges[:]
+    body = " ".join(f"{subj(a)} influences {name(b)}." for a, b in es) + " " + " ".join(extra)
+    tail = f" {m(z1, 1)} {m(z2, 2)} Is Method 1 the better choice than Method 2 for estimating how {x} affects {y}?"
+    return d["head"] + body.strip() + tail
+
+
+def get_e4p(seed: int = 0):
+    """E4a pairs rewritten with the paraphrase variants (variant = index mod 3), same labels."""
+    rng = random.Random(seed); out = []
+    for i, p in enumerate(get_e4a()):
+        v = i % 3
+        a, b = paraphrase(p["prompt_a"], v, random.Random(seed * 100003 + i)), paraphrase(p["prompt_b"], v, random.Random(seed * 100003 + i))
+        if a is None or b is None:
+            continue
+        out.append(dict(p, prompt_a=a, prompt_b=b, kind=p["kind"], variant=v))
+    return out

@@ -136,7 +136,7 @@ def run(a):
     res = dict(arm=a.arm, train=info, n=len(d), parsed=float(d.parsed.mean()), spec_exact=float(d.spec_ok.mean()), edges_exact=float(d.edges_ok.mean()), engine_answer_acc=float(d.ok.mean()),
                by_graph_edges=d.groupby("graph_id").edges_ok.mean().round(3).to_dict(), by_graph_acc=d.groupby("graph_id").ok.mean().round(3).to_dict())
     if not a.tiny and a.e4a_n:
-        from .pairs import get_e4a; pairs = get_e4a(a.e4a)[a.pair_offset:a.pair_offset + a.e4a_n]
+        from .pairs import get_e4a, get_e4p; pairs = (get_e4p() if a.e4p else get_e4a(a.e4a))[a.pair_offset:a.pair_offset + a.e4a_n]
         pr = [p["prompt_a"] for p in pairs] + [p["prompt_b"] for p in pairs]
         po = []
         for s in range(0, len(pr), a.bs):
@@ -144,7 +144,7 @@ def run(a):
         pa = [answer_of(parse_spec(o)) for o in po]; n = len(pairs)
         okp = [(pa[i] == pairs[i]["label_a"]) and (pa[n + i] == pairs[i]["label_b"]) for i in range(n)]
         res.update(e4a_n=n, e4a_pair_acc=float(np.mean(okp)), e4a_orig_acc=float(np.mean([pa[i] == pairs[i]["label_a"] for i in range(n)])), e4a_pert_acc=float(np.mean([pa[n + i] == pairs[i]["label_b"] for i in range(n)])))
-        pd.DataFrame(dict(id=[p["id"] for p in pairs], graph_id=[p["graph_id"] for p in pairs], story_id=[p["story_id"] for p in pairs], pair_ok=okp)).to_csv(f"{a.outdir}/items_e4a.csv", index=False)
+        pd.DataFrame(dict(id=[p["id"] for p in pairs], graph_id=[p["graph_id"] for p in pairs], story_id=[p["story_id"] for p in pairs], variant=[p.get("variant", -1) for p in pairs], pair_ok=okp)).to_csv(f"{a.outdir}/items_e4a.csv", index=False)
     json.dump(res, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); _log(json.dumps(res, default=str)[:2500])
 
 
@@ -156,7 +156,7 @@ def main():
     ap.add_argument("--train_hours", type=float, default=2.0); ap.add_argument("--n_eval", type=int, default=600); ap.add_argument("--e4a_n", type=int, default=300)
     ap.add_argument("--e4a", default="results/synth/e4a_pairs.jsonl.gz"); ap.add_argument("--max_new", type=int, default=140); ap.add_argument("--bs", type=int, default=12)
     ap.add_argument("--device_map", default="auto"); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--pair_offset", type=int, default=0); ap.add_argument("--data_seed", type=int, default=0); ap.add_argument("--tiny", action="store_true")
+    ap.add_argument("--pair_offset", type=int, default=0); ap.add_argument("--e4p", action="store_true"); ap.add_argument("--data_seed", type=int, default=0); ap.add_argument("--tiny", action="store_true")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1); run(a)
 
 
