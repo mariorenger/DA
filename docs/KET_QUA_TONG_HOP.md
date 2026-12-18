@@ -73,3 +73,14 @@ Thước đo: E4a, 1415 cặp niêm phong dựng từ các câu backadj của CL
 | CoT thường, Qwen3-8B và Llama | 10,0 và 9,0 | 89 |
 
 Kết luận ngắn: độ đúng CLadder của mô hình đầu cuối đã tinh chỉnh (86 đến 96% backadj) không phản ánh việc đọc cạnh; engine cộng bộ đọc giải được cặp mà không cần huấn luyện; CoT không phản ứng với cạnh; dữ liệu đối lập giúp ở Qwen3-8B nhưng chưa nhân bản ở Llama; IIT thất bại. Giới hạn: một loại truy vấn, một bộ dữ liệu, các lần viết lại là của mình. Chi tiết và ngưỡng đăng ký ở `REVIEW.md` (Rounds 85 đến 90) và `docs/HUONG_DOT_PHA.md`.
+
+## Bộ thứ hai: CaLM BAS-C (Rounds 91 và 92, 18/12/2026)
+
+CaLM Lite, nhiệm vụ chọn tập điều chỉnh back-door tối đa, tối thiểu hoặc bất kỳ trong ba lựa chọn, đồ thị 5 đến 20 đỉnh, 300 câu (100 mỗi nhánh), không huấn luyện gì, bộ đọc có ba ví dụ mẫu. Trần của rule so với đáp án vàng là 97,7%.
+
+| Mô hình | Bộ đọc + rule | CoT thường | Hiệu |
+|---|---|---|---|
+| Qwen3-8B | 97,7% [96,0; 99,0] | 50,3% [44,7; 56,0] | +47,3 [+41,7; +53,0] |
+| Llama-3.1-8B | 95,3% [93,0; 97,7] | 35,7% [30,3; 41,0] | +59,7 [+53,7; +65,3] |
+
+CoT giảm theo cỡ đồ thị (Qwen3-8B 73 xuống 36, Llama 46 xuống 27), bộ đọc thì không (từ 15 đỉnh: 99,1% ở cả hai). Lần chạy đầu của Round 91 cho bộ đọc Qwen3-8B 75,7% vì ngân sách 260 token cắt cụt đầu ra ở đồ thị lớn; Round 92 sửa ngân sách và bắt ngoại lệ chu trình. Giới hạn: bộ tổng hợp, một họ câu hỏi, hai mô hình, 300 câu.

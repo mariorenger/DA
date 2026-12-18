@@ -8,9 +8,11 @@ Chưa đủ A*. Có một luận điểm đã được số liệu ủng hộ v�
 
 Được ủng hộ: trên cặp đổi đúng một cạnh với câu chữ giữ nguyên (E4a, dựng từ chính văn bản CLadder, loại backadj), bộ đọc cấu trúc cộng back-door rule đạt 98,4 đến 99,7% mà không cần huấn luyện (mô hình gốc prompted với bốn ví dụ). CoT thường chỉ đạt 9 đến 10% (Qwen3-8B và Llama, hiệu +89 đến +90 điểm, khoảng tin cậy hẹp), mô hình đầu cuối đã tinh chỉnh đạt 59 đến 64%, và độ đúng CLadder của chúng (86 đến 96%) che mất khác biệt này. Nói theo hệ sản phẩm: engine cộng bộ đọc là hệ giải được định danh trên cặp, CoT thì không phản ứng với cạnh. Round 90: bộ đọc vẫn đạt 94,4% (Qwen3-8B) và 96,8% (Llama) khi câu chữ đổi sang ba cách diễn đạt ngoài CLadder (do mình viết bằng luật, chưa phải văn bản độc lập).
 
+Bộ thứ hai (Rounds 91 và 92, CaLM Lite BAS-C: chọn tập điều chỉnh tối đa, tối thiểu hoặc bất kỳ, đồ thị 5 đến 20 đỉnh, định dạng và câu chữ khác CLadder): bộ đọc cộng rule đạt 97,7% (Qwen3-8B) và 95,3% (Llama), CoT 50,3% và 35,7%, hiệu +47,3 và +59,7, không huấn luyện, ba ví dụ mẫu; CoT giảm theo cỡ đồ thị, bộ đọc không. Giới hạn: vẫn là dữ liệu tổng hợp, một họ câu hỏi.
+
 Bị bác hoặc đóng: IIT chế độ chỉ đáp án (hai lần thử, loss sụp hoặc không học, IIA 0,14 đến 0,15); tinh chỉnh bộ đọc không hơn prompting; ba câu đối ứng mỗi câu gốc không hơn một câu và hay sụp; hiệu ứng dữ liệu cặp (64 lên 81) có ở Qwen3-8B nhưng không nhân bản ở Llama (+4,8 [-3,1; +13,2]).
 
-Còn thiếu cho A*: bộ dữ liệu thứ hai khớp loại và mẫu câu khác (ứng viên CaLM Lite BAS và ATE, số câu chưa đếm); mở rộng cặp sang loại truy vấn khác ngoài backadj (ví dụ ate); đo quên; hạt giống thứ hai và cặp niêm phong 1000 đến 1414 cho kết luận cuối; đối chứng với dữ liệu của đối thủ trực tiếp (CauGym, CauSim).
+Còn thiếu cho A*: bộ thứ hai là dữ liệu thật hoặc có câu hỏi khác họ back-door (CaLM BAS-C đã xong ở dạng tổng hợp); mở rộng cặp sang loại truy vấn khác ngoài backadj (ví dụ ate); đo quên; hạt giống thứ hai và cặp niêm phong 1000 đến 1414 cho kết luận cuối; đối chứng với dữ liệu của đối thủ trực tiếp (CauGym, CauSim).
 
 Đề cương bài khả dĩ: (1) độ đúng CLadder thổi phồng năng lực, thước đo cặp đổi một cạnh tách được CoT, mô hình đầu cuối và hệ engine; (2) hệ engine cộng bộ đọc đạt gần tuyệt đối với bốn ví dụ mẫu; (3) phân tích âm: dữ liệu đối lập giúp một họ mô hình, can thiệp hidden state (IIT) không học được; (4) giới hạn: một loại truy vấn, một bộ dữ liệu.
 
