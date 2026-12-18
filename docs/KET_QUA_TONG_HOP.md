@@ -84,3 +84,13 @@ CaLM Lite, nhiệm vụ chọn tập điều chỉnh back-door tối đa, tối 
 | Llama-3.1-8B | 95,3% [93,0; 97,7] | 35,7% [30,3; 41,0] | +59,7 [+53,7; +65,3] |
 
 CoT giảm theo cỡ đồ thị (Qwen3-8B 73 xuống 36, Llama 46 xuống 27), bộ đọc thì không (từ 15 đỉnh: 99,1% ở cả hai). Lần chạy đầu của Round 91 cho bộ đọc Qwen3-8B 75,7% vì ngân sách 260 token cắt cụt đầu ra ở đồ thị lớn; Round 92 sửa ngân sách và bắt ngoại lệ chu trình. Giới hạn: bộ tổng hợp, một họ câu hỏi, hai mô hình, 300 câu.
+
+Mở rộng sang hai họ khác của CaLM Lite (Rounds 93 và 94, 100 câu mỗi họ, một ví dụ mẫu mỗi họ, không huấn luyện). Trần của rule so với đáp án vàng: front-door 99%, biến công cụ 94%.
+
+| Họ câu hỏi | Qwen3-8B bộ đọc + rule | Qwen3-8B CoT | Llama bộ đọc + rule | Llama CoT |
+|---|---|---|---|---|
+| Back-door (300 câu) | 97,7 | 50,3 | 95,3 | 35,7 |
+| Front-door (100 câu) | 98,0 [95,0; 100,0] | 60,0 [50,0; 69,0] | 74,0 [65,0; 82,0] | 46,0 [36,0; 55,0] |
+| Biến công cụ (100 câu) | 94,0 [89,0; 98,0] | 78,0 [70,0; 86,0] | 73,0 [64,0; 81,0] | 45,0 [36,0; 55,0] |
+
+Bộ đọc hơn CoT ở cả sáu ô, từ 16 đến 60 điểm. Ở biến công cụ, CoT của Qwen3-8B mạnh hơn (78%, hoàn hảo trên đồ thị đến 8 đỉnh) nên lợi thế chỉ +16 [+7; +26], dưới ngưỡng +20 đã đăng ký. Llama mất 20 điểm ở hai họ mới vì đọc sai các lựa chọn (36 và 25 trên 100 câu), không phải vì rule; chưa sửa.
