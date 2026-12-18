@@ -310,3 +310,4 @@
 - 2026-12-18 04:50 giờ VN (21:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R88_a (nguyenpn hgcd-causal-a2) RUNNING. Không push thêm.
 - 2026-12-18 05:50 giờ VN (22:50 UTC 17/12): kiểm tra định kỳ. Token đủ. R88_a vẫn RUNNING (khoảng 1,6 giờ; ước lượng 2,3 giờ). Không push thêm.
 - 2026-12-18 07:00 giờ VN: R88 xong: bộ đọc prompted 98,4% cặp 500-999; CoT Llama 7,0% (answered 81,8%), reader hơn +92,3 [+89,2; +95,0]; CoT Qwen không đo được (14,7% có đáp án trong 520 token, cắt cụt); K=3 hạt giống 1 66,2% (-14,6 [-21,9; -7,9] so với K=1): H-K1 không đạt. Đăng ký Round 89 (CoT Qwen 1500 token và Llama 1000 token trên 200 cặp).
+- 2026-12-18 07:50 giờ VN (00:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R89_a (ngpnguyen hgcd-causal-b2) RUNNING. Không push thêm.
