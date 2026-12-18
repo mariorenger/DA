@@ -96,3 +96,7 @@ Mở rộng sang hai họ khác của CaLM Lite (Rounds 93 và 94, 100 câu mỗ
 Bộ đọc hơn CoT ở cả sáu ô, từ 16 đến 60 điểm. Ở biến công cụ, CoT của Qwen3-8B mạnh hơn (78%, hoàn hảo trên đồ thị đến 8 đỉnh) nên lợi thế chỉ +16 [+7; +26], dưới ngưỡng +20 đã đăng ký. Llama mất 20 điểm ở hai họ mới vì đọc sai các lựa chọn (36 và 25 trên 100 câu), không phải vì rule; chưa sửa.
 
 Round 95 (Llama, ba ví dụ mẫu mỗi họ): front-door 68,0% [59,0; 77,0], biến công cụ 84,0% [76,0; 91,0], lựa chọn viết sai 47 và 23 trên 100 câu; back-door 95,0 đến 98,0. Số ví dụ mẫu không giải thích lỗi của Llama ở hai họ mới; tuyên bố cho front-door và biến công cụ giới hạn ở Qwen3-8B. Hướng này đóng.
+
+## Xác nhận trên cặp niêm phong (Round 98, 19/12/2026)
+
+Cặp E4a 1000 đến 1414 (415 cặp), chấm một lần, ngưỡng đăng ký trước: bộ đọc prompted + rule Qwen3-8B 98,1% và Llama 98,8% (đạt, ngưỡng 95); SFT chỉ đáp án Qwen3-8B hạt giống 2 67,5% (đạt, ngưỡng tối đa 75); SFT kèm cặp đổi cạnh 87,7%, hơn đối chứng +20,2 [+12,3; +28,6] (đạt, ngưỡng +10). Kết quả lát phát triển (98,4 đến 99,7; 64,0 đến 64,2; +16,8) được xác nhận. Giới hạn không đổi: hiệu ứng dữ liệu cặp mới ở Qwen3-8B, một loại câu hỏi, một họ benchmark.

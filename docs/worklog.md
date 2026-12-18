@@ -343,3 +343,4 @@
 - 2026-12-19 12:45 giờ VN: đẩy lại R96 (nguyenpn hgcd-causal-k2) và R97 (ngpnguyen hgcd-causal-l2). Bài học ghi sổ: cổng CPU phải chạy qua đường dữ liệu của notebook (không đọc từ clone cục bộ) trước khi đẩy kernel.
 - 2026-12-19 13:10 giờ VN: đăng ký Round 98 (mở niêm phong cặp E4a 1000 đến 1414 một lần: bộ đọc Qwen và Llama, SFT đối chứng và SFT cặp hạt giống 2). Đẩy R98_a lên nguyenpn (phiên thứ hai).
 - 2026-12-19 05:50 UTC (12:50 giờ VN... theo đồng hồ máy 22:50 UTC 18/12): kiểm tra định kỳ. Token đủ. R96 (k2), R97 (l2), R98 (m2) đều RUNNING. Không push thêm.
+- 2026-12-19 07:00 giờ VN (23:50 UTC 18/12): R98 xong. Cặp niêm phong 1000-1414 (n=415, chấm một lần): reader Qwen 98,1% và Llama 98,8% (H-S1 đạt); SFT đối chứng 67,5% (H-S2 đạt); SFT kèm cặp 87,7%, +20,2 [+12,3; +28,6] (H-S3 đạt). Kết quả thước đo cặp được xác nhận. R96 và R97 vẫn chạy.
