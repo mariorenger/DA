@@ -19,7 +19,11 @@ TASKS = {"max-BAS": ("backdoor_adjustment_set", "BAS-C_max-BAS", "Which is the m
          "min-BAS": ("backdoor_adjustment_set", "BAS-C_min-BAS", "Which is the minimal set of variables that satisfies the back-door criterion", "minimal"),
          "mix-BAS": ("backdoor_adjustment_set", "BAS-C_mix-BAS", "Which set of variables that satisfies the back-door criterion", "any"),
          "FAS": ("frontdoor_adjustment_set", "FAS-C_FAS", "Which set of variables that satisfies the front-door criterion", "frontdoor"),
-         "IV": ("instrumental_variable", "IV-C_CaLM-IV", "Which set of variables is the instrumental variables", "instrument")}
+         "IV": ("instrumental_variable", "IV-C_CaLM-IV", "Which set of variables is the instrumental variables", "instrument"),
+         "CEI-0.2": ("causal_effect_identification", "CEI-B_0.2-UC", "", "identifiable"),
+         "CEI-0.4": ("causal_effect_identification", "CEI-B_0.4-UC", "", "identifiable"),
+         "CEI-0.6": ("causal_effect_identification", "CEI-B_0.6-UC", "", "identifiable"),
+         "CEI-0.8": ("causal_effect_identification", "CEI-B_0.8-UC", "", "identifiable")}
 SUB = ["max-BAS", "min-BAS", "mix-BAS"]
 Q = {k: v[2] for k, v in TASKS.items()}
 ASK = {k: v[3] for k, v in TASKS.items()}
@@ -39,8 +43,52 @@ def load_sub(folder, sub, cache=None):
 
 
 def prompt_of(d, sub):
+    if ASK[sub] == "identifiable":
+        return (f"You will be presented with a causal graph in the following form: {d['di_edges']}.\nThere exist unobserved confounders between: {d['bi_edges']}.\n"
+                f"Question: Whether the causal effect of {d['treatment']} on {d['outcome']} is identified or not? \nAnswer (Yes or No ?):")
     return (f"You will be presented with a causal graph in the following form: {d['edges']}.\nQuestion: {Q[sub]} relative to an ordered pair of variables "
             f"({d['treatment']}, {d['outcome']}) in the above causal graph?\nOption 1: {d['option1']}\nOption 2: {d['option2']}\nOption 3: {d['option3']}\nAnswer (Option 1 or Option 2 or Option 3 ?):")
+
+
+def parse_bi(s):
+    out = []
+    for p in s.split(","):
+        m = re.match(r"^(\w+) and (\w+)$", re.sub(r"^and\s+", "", p.strip()))
+        if m:
+            out.append((m.group(1), m.group(2)))
+    return out
+
+
+def solve_cei(vertices, edges, bi, x, y):
+    """Identifiability of P(y | do(x)) in the acyclic directed mixed graph, by the full ID algorithm (y0); x == y is identifiable in the CaLM gold. 1 = yes, 0 = no."""
+    if x == y:
+        return 1
+    import signal
+    from y0.algorithm.identify import Identification, identify
+    from y0.dsl import P, Variable
+    from y0.graph import NxMixedGraph
+
+    class _TO(Exception):
+        pass
+
+    def _h(a, b):
+        raise _TO()
+    N = {v: "V" + str(i) for i, v in enumerate(vertices)}
+    if x not in N or y not in N or any(a not in N or b not in N for a, b in list(edges) + list(bi)):
+        return None
+    old = signal.signal(signal.SIGALRM, _h)
+    signal.alarm(20)
+    try:
+        g = NxMixedGraph.from_edges(nodes=[Variable(N[v]) for v in vertices], directed=[(Variable(N[a]), Variable(N[b])) for a, b in edges],
+                                    undirected=[(Variable(N[a]), Variable(N[b])) for a, b in bi])
+        identify(Identification.from_expression(graph=g, query=P(Variable(N[y]) @ (-Variable(N[x])))))
+        return 1
+    except _TO:
+        return None
+    except Exception:
+        return 0          # y0 raises when a hedge exists: not identifiable
+    finally:
+        signal.alarm(0); signal.signal(signal.SIGALRM, old)
 
 
 def parse_edges(s):
@@ -94,19 +142,27 @@ def solve(edges, x, y, options, ask):
 
 
 def spec_text(d, sub):
+    if ASK[sub] == "identifiable":
+        return (f"treatment: {d['treatment']}\noutcome: {d['outcome']}\nedges: " + ", ".join(f"{a}->{b}" for a, b in parse_edges(d["di_edges"])) +
+                "\nconfounders: " + ", ".join(f"{a}-{b}" for a, b in parse_bi(d["bi_edges"])) + "\nask: identifiable")
     f = lambda i: str(d[f"option{i}"]).strip() or "none"
     return (f"treatment: {d['treatment']}\noutcome: {d['outcome']}\nedges: " + ", ".join(f"{a}->{b}" for a, b in parse_edges(d["edges"])) +
             f"\noption 1: {f(1)}\noption 2: {f(2)}\noption 3: {f(3)}\nask: {ASK[sub]}")
 
 
 FMT = ("Read the question and write only its structure, in this format:\ntreatment: <variable>\noutcome: <variable>\nedges: <cause>-><effect>, ...\n"
-       "option 1: <variables separated by commas, or none>\noption 2: ...\noption 3: ...\nask: <maximal | minimal | any>")
+       "option 1: <variables separated by commas, or none>\noption 2: ...\noption 3: ...\nask: <maximal | minimal | any | frontdoor | instrument>")
+FMT_CEI = ("Read the question and write only its structure, in this format:\ntreatment: <variable>\noutcome: <variable>\nedges: <cause>-><effect>, ...\n"
+           "confounders: <variable>-<variable>, ... (the pairs with unobserved confounders)\nask: identifiable")
 
 
 def parse_spec(t):
     try:
         g = lambda k: re.search(rf"^{k}: (.*)$", t, re.M).group(1).strip()
         edges = [tuple(x.strip() for x in p.split("->")) for p in g("edges").split(",") if "->" in p]
+        if re.search(r"^ask: identifiable", t, re.M):
+            bi = [tuple(x.strip() for x in p.split("-")) for p in g("confounders").split(",") if "-" in p]
+            return dict(x=g("treatment"), y=g("outcome"), edges=edges, bi=bi, ask="identifiable")
         opts = [set(x.strip() for x in g(f"option {i}").split(",") if x.strip() and x.strip().lower() != "none") for i in (1, 2, 3)]
         return dict(x=g("treatment"), y=g("outcome"), edges=edges, opts=opts, ask=g("ask").lower())
     except Exception:
@@ -125,7 +181,8 @@ def main():
             items.append(dict(sub=sub, d=d, nv=len(d["vertices"]), gold=d["gt_answer"]))
     if a.oracle:
         for sub in a.subs:
-            r = [solve(parse_edges(i["d"]["edges"]), i["d"]["treatment"], i["d"]["outcome"], sets_of(i["d"]), ASK[sub]) == i["gold"] for i in items if i["sub"] == sub]
+            r = [(solve_cei(i["d"]["vertices"], parse_edges(i["d"]["di_edges"]), parse_bi(i["d"]["bi_edges"]), i["d"]["treatment"], i["d"]["outcome"]) if ASK[sub] == "identifiable" else
+                  solve(parse_edges(i["d"]["edges"]), i["d"]["treatment"], i["d"]["outcome"], sets_of(i["d"]), ASK[sub])) == i["gold"] for i in items if i["sub"] == sub]
             print(sub, sum(r), "/", len(r))
         return
     from .lm import LM
@@ -140,10 +197,10 @@ def main():
         if arm == "reader":
             turns = []
             for sub, d in demos:
-                turns += [{"role": "user", "content": f"{FMT}\n\nQuestion: {prompt_of(d, sub)}"}, {"role": "assistant", "content": spec_text(d, sub)}]
-            prompts = [lm.prompt(turns + [{"role": "user", "content": f"{FMT}\n\nQuestion: {prompt_of(i['d'], i['sub'])}"}]) for i in items]; mx = a.max_new_reader
+                turns += [{"role": "user", "content": f"{FMT_CEI if ASK[sub] == 'identifiable' else FMT}\n\nQuestion: {prompt_of(d, sub)}"}, {"role": "assistant", "content": spec_text(d, sub)}]
+            prompts = [lm.prompt(turns + [{"role": "user", "content": f"{FMT_CEI if ASK[i['sub']] == 'identifiable' else FMT}\n\nQuestion: {prompt_of(i['d'], i['sub'])}"}]) for i in items]; mx = a.max_new_reader
         else:
-            prompts = [lm.prompt([{"role": "user", "content": prompt_of(i["d"], i["sub"]) + "\nThink step by step, then end with 'Answer: Option N'."}]) for i in items]; mx = a.max_new_cot
+            prompts = [lm.prompt([{"role": "user", "content": prompt_of(i["d"], i["sub"]) + ("\nThink step by step, then end with 'Answer: Yes' or 'Answer: No'." if ASK[i["sub"]] == "identifiable" else "\nThink step by step, then end with 'Answer: Option N'.")}]) for i in items]; mx = a.max_new_cot
         outs = []
         for s in range(0, len(prompts), a.bs):
             outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=mx, batch_size=a.bs, stop=lm.tok.eos_token)
@@ -153,7 +210,16 @@ def main():
         pred = []
         for i, o in zip(items, outs):
             if arm == "reader":
-                sp = parse_spec(o); pred.append(solve(sp["edges"], sp["x"], sp["y"], sp["opts"], sp["ask"]) if sp else None)
+                sp = parse_spec(o)
+                if sp is None:
+                    pred.append(None)
+                elif sp["ask"] == "identifiable":
+                    verts = sorted({v for e in sp["edges"] + sp["bi"] for v in e} | {sp["x"], sp["y"]})
+                    pred.append(solve_cei(verts, sp["edges"], sp["bi"], sp["x"], sp["y"]))
+                else:
+                    pred.append(solve(sp["edges"], sp["x"], sp["y"], sp["opts"], sp["ask"]))
+            elif ASK[i["sub"]] == "identifiable":
+                m = re.findall(r"Answer:\s*\**\s*(Yes|No)", o, re.I); pred.append((1 if m[-1].lower() == "yes" else 0) if m else None)
             else:
                 m = re.findall(r"Option\s*([123])", o); pred.append(int(m[-1]) if m else None)
         d = pd.DataFrame(dict(sub=[i["sub"] for i in items], nv=[i["nv"] for i in items], gold=[i["gold"] for i in items], pred=pred, raw=[o[-400:] for o in outs]))

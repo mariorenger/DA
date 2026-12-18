@@ -1332,6 +1332,10 @@ NOTEBOOKS = {
     "g": {"0": [("calm_llama_d3", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "FAS", "IV", "--arms", "reader", "--n_demos", "3", "--max_new_reader", "1000"))],
           "1": [("calm_llama_b3", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--arms", "reader", "--n_demos", "3", "--max_new_reader", "1000"))]},
 }""",
+    "R96_a": """{
+    "g": {"0": [("calm_q3c", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_demos", "2", "--max_new_reader", "1400"))],
+          "1": [("calm_llamac", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_demos", "2", "--max_new_reader", "1400"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
