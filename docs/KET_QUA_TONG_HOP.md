@@ -109,3 +109,15 @@ Cặp E4a 1000 đến 1414 (415 cặp), chấm một lần, ngưỡng đăng ký
 | ATE-P và NDE-P, basic và hard, 400 câu (độ lớn hiệu ứng) | 91,5 (PoT 59,0) | 58,5 | 66,8 (PoT 27,8) | 43,3 |
 
 CEI-B: CoT ở mức ngẫu nhiên (50%) ở cả hai mô hình; hiệu +52,0 và +49,5. ATE-P và NDE-P: trên hai tập hard gộp, bộ đọc hơn CoT +29,0 (Qwen3-8B) và +16,5 (Llama), hơn PoT +29,0 và +32,0. Ngưỡng "từ 85% mỗi tập" không đạt (Qwen3-8B 80% ở NDE hard; Llama dưới 85 ở cả bốn tập); tổn thất chính là đầu ra không có đáp án vì bộ đọc để trống các xác suất (28 và 118 trên 400). Đính chính (19/12, sau EVAL_6): một phần ba câu có đáp án vàng bằng 0 (đồ thị không có đường có hướng từ biến điều trị đến biến kết quả); ở nhóm hiệu ứng khác 0 của ATE, PoT ngang bộ đọc (99 và 96 so với 99 và 99), lợi thế của engine nằm ở NDE (Qwen3-8B bộ đọc 88 và 76, PoT 57 và 67) và ở việc nhận ra hiệu ứng bằng 0 (PoT 17,4% và 6,1% ở nhóm đó). Các số post hoc 92,0 và 79,5 đã rút, không được trích dẫn. H-97b chỉ đạt một phần: CoT Qwen3-8B ở ATE-P hard là 72%, trên ngưỡng 70.
+
+## Ví dụ mẫu chéo họ (Round 100, 19/12/2026)
+
+Hai ví dụ mẫu mỗi họ lấy từ họ khác (back-door chấm với ví dụ của front-door và biến công cụ, và ngược lại), chỉ bộ đọc, 100 câu mỗi nhiệm vụ.
+
+| Nhiệm vụ | Qwen3-8B chéo họ | Qwen3-8B cùng họ | Llama chéo họ | Llama cùng họ |
+|---|---|---|---|---|
+| back-door max, min, mix | 98, 98, 97 | 98, 98, 97 | 98, 68, 67 | 95,3 trung bình |
+| front-door | 99 | 98,0 | 99 | 74,0 và 68,0 |
+| biến công cụ | 94 | 94,0 | 89 | 73,0 và 84,0 |
+
+Qwen3-8B không mất điểm nào khi ví dụ mẫu đến từ họ khác. Llama mất 27 đến 29 điểm ở min và mix (không viết được giá trị ask chưa từng thấy) nhưng tăng 25 điểm ở front-door và 5 đến 16 điểm ở biến công cụ nhờ ví dụ có dòng lựa chọn nhiều biến; kết quả này đảo lại cách đọc ở Round 95 và là phát hiện post hoc.
