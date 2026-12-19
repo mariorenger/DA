@@ -17,11 +17,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True); ap.add_argument("--outdir", required=True); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--pair_offset", type=int, default=500); ap.add_argument("--n_pairs", type=int, default=300)
-    ap.add_argument("--max_new", type=int, default=520); ap.add_argument("--bs", type=int, default=12); ap.add_argument("--device_map", default="auto")
+    ap.add_argument("--thinking", action="store_true"); ap.add_argument("--max_new", type=int, default=520); ap.add_argument("--bs", type=int, default=12); ap.add_argument("--device_map", default="auto")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     t0 = time.time(); lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit)
     pairs = get_e4a()[a.pair_offset:a.pair_offset + a.n_pairs]; n = len(pairs)
-    prompts = [lm.prompt([{"role": "user", "content": q + ANS}]) for q in [p["prompt_a"] for p in pairs] + [p["prompt_b"] for p in pairs]]
+    prompts = [lm.prompt([{"role": "user", "content": q + ANS}], thinking=a.thinking) for q in [p["prompt_a"] for p in pairs] + [p["prompt_b"] for p in pairs]]
     outs = []
     for s in range(0, len(prompts), a.bs):
         outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=a.max_new, batch_size=a.bs, stop=lm.tok.eos_token)
@@ -32,7 +32,7 @@ def main():
     d = pd.DataFrame(dict(id=[p["id"] for p in pairs], graph_id=[p["graph_id"] for p in pairs], story_id=[p["story_id"] for p in pairs], kind=[p["kind"] for p in pairs],
                           ok_a=oka, ok_b=okb, pair_ok=[x and y for x, y in zip(oka, okb)], raw_a=[o[:600] for o in outs[:n]]))
     d.to_csv(f"{a.outdir}/items_e4a.csv", index=False)
-    res = dict(model=a.model, n=n, pair_acc=float(d.pair_ok.mean()), orig_acc=float(np.mean(oka)), pert_acc=float(np.mean(okb)), answered=float(np.mean([x is not None for x in pr])),
+    res = dict(mean_gen_tokens=float(np.mean([len(lm.tok(o, add_special_tokens=False).input_ids) for o in outs])), model=a.model, n=n, pair_acc=float(d.pair_ok.mean()), orig_acc=float(np.mean(oka)), pert_acc=float(np.mean(okb)), answered=float(np.mean([x is not None for x in pr])),
                by_graph=d.groupby("graph_id").pair_ok.mean().round(3).to_dict(), by_kind=d.groupby("kind").pair_ok.mean().round(3).to_dict(), minutes=(time.time() - t0) / 60)
     json.dump(res, open(f"{a.outdir}/summary.json", "w"), indent=1); print(json.dumps(res)[:1500])
 

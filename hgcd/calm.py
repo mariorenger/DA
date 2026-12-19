@@ -183,7 +183,7 @@ def main():
     ap.add_argument("--model", default=""); ap.add_argument("--outdir", required=True); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--n_per", type=int, default=100); ap.add_argument("--max_new_cot", type=int, default=1800); ap.add_argument("--max_new_reader", type=int, default=260)
     ap.add_argument("--bs", type=int, default=12); ap.add_argument("--arms", nargs="+", default=["reader", "cot"]); ap.add_argument("--device_map", default="auto")
-    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--n_demos", type=int, default=1); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--n_demos", type=int, default=1); ap.add_argument("--thinking", action="store_true"); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     items = []
     for sub in a.subs:
         for d in load_sub("calm_lite_dataset", sub)[:a.n_per]:
@@ -212,7 +212,7 @@ def main():
                 turns += [{"role": "user", "content": f"{FMT_CEI if ASK[sub] == 'identifiable' else FMT}\n\nQuestion: {prompt_of(d, sub)}"}, {"role": "assistant", "content": spec_text(d, sub)}]
             prompts = [lm.prompt(turns + [{"role": "user", "content": f"{FMT_CEI if ASK[i['sub']] == 'identifiable' else FMT}\n\nQuestion: {prompt_of(i['d'], i['sub'])}"}]) for i in items]; mx = a.max_new_reader
         else:
-            prompts = [lm.prompt([{"role": "user", "content": prompt_of(i["d"], i["sub"]) + ("\nThink step by step, then end with 'Answer: Yes' or 'Answer: No'." if ASK[i["sub"]] == "identifiable" else "\nThink step by step, then end with 'Answer: Option N'.")}]) for i in items]; mx = a.max_new_cot
+            prompts = [lm.prompt([{"role": "user", "content": prompt_of(i["d"], i["sub"]) + ("\nThink step by step, then end with 'Answer: Yes' or 'Answer: No'." if ASK[i["sub"]] == "identifiable" else "\nThink step by step, then end with 'Answer: Option N'.")}], thinking=a.thinking) for i in items]; mx = a.max_new_cot
         outs = []
         for s in range(0, len(prompts), a.bs):
             outs += lm.generate(prompts[s:s + a.bs], max_new_tokens=mx, batch_size=a.bs, stop=lm.tok.eos_token)
@@ -237,7 +237,8 @@ def main():
         d = pd.DataFrame(dict(sub=[i["sub"] for i in items], nv=[i["nv"] for i in items], gold=[i["gold"] for i in items], pred=pred, raw=[o[-400:] for o in outs]))
         d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{arm}.csv", index=False)
         d["nvb"] = pd.cut(d.nv, [0, 8, 14, 99], labels=["<=8", "9-14", ">=15"])
-        res[arm] = dict(acc=float(d.ok.mean()), answered=float(d.pred.notna().mean()), by_sub=d.groupby("sub").ok.mean().round(3).to_dict(), by_size=d.groupby("nvb", observed=True).ok.mean().round(3).to_dict())
+        d["gen_tokens"] = [len(lm.tok(o, add_special_tokens=False).input_ids) for o in outs]; d.to_csv(f"{a.outdir}/items_{arm}.csv", index=False)
+        res[arm] = dict(mean_gen_tokens=float(d.gen_tokens.mean()), acc=float(d.ok.mean()), answered=float(d.pred.notna().mean()), by_sub=d.groupby("sub").ok.mean().round(3).to_dict(), by_size=d.groupby("nvb", observed=True).ok.mean().round(3).to_dict())
         print(arm, json.dumps(res[arm]), flush=True)
     json.dump(res, open(f"{a.outdir}/summary.json", "w"), indent=1)
 

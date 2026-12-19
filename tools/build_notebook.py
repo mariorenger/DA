@@ -1348,6 +1348,11 @@ NOTEBOOKS = {
           "1": [("cf_pairs_s2", "Qwen/Qwen3-8B", "iit", ("--load_in_4bit", "--n_train", "2000", "--n_pairs", "415", "--pair_offset", "1000", "--train_hours", "2.0", "--arm", "sft_pairs", "--seed", "2")),
                 ("cf_reader_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "specread", ("--load_in_4bit", "--arm", "prompted", "--n_eval", "50", "--e4a_n", "415", "--pair_offset", "1000"))]},
 }""",
+    "R99_a": """{
+    "g": {"0": [("th_cei", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--arms", "cot", "--thinking", "--max_new_cot", "4000")),
+                ("th_bas", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--n_per", "50", "--arms", "cot", "--thinking", "--max_new_cot", "4000"))],
+          "1": [("th_e4a", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "100", "--thinking", "--max_new", "4000"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},
