@@ -1,0 +1,20 @@
+% Hình: phép can thiệp do(X=x) như phẫu thuật đồ thị. Không có dữ liệu.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\node[node] (z) at (1,1.5) {$Z$};
+\node[node] (x) at (0,0) {$X$};
+\node[node] (y) at (2,0) {$Y$};
+\draw[arr] (z)--(x); \draw[arr] (z)--(y); \draw[arr] (x)--(y);
+\node[font=\small, below=3mm of x, xshift=1cm] {Mô hình $M$};
+\end{scope}
+\draw[-{Latex[length=2.5mm]}, mid, very thick] (2.7,0.75)--(3.9,0.75) node[midway,above,font=\scriptsize,mid]{$\dop(X{=}x)$};
+\begin{scope}[xshift=4.6cm]
+\node[node] (z2) at (1,1.5) {$Z$};
+\node[node, rectangle, draw=rust, fill=sand, minimum size=7mm] (x2) at (0,0) {$x$};
+\node[node] (y2) at (2,0) {$Y$};
+\draw[light, very thick, dashed] (z2)--(x2);
+\node[rust, font=\large] at (0.5,0.75) {$\times$};
+\draw[arr] (z2)--(y2); \draw[arr] (x2)--(y2);
+\node[font=\small, below=3mm of x2, xshift=1cm] {Mô hình $M_x$};
+\end{scope}
+\end{tikzpicture}

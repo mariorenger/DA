@@ -1,0 +1,16 @@
+% Hình: kiến trúc hệ đọc, engine, viết. Không có dữ liệu.
+\begin{tikzpicture}[node distance=5.5mm]
+\node[gry, text width=1.5cm] (q) {Câu hỏi\\văn bản};
+\node[det, right=of q, text width=1.75cm] (r) {Truy hồi\\2 đến 4 lời\\giải mẫu};
+\node[llm, right=of r, text width=1.9cm] (t) {\textbf{LLM đọc}\\viết đặc tả\\JSON};
+\node[det, right=of t, text width=1.55cm] (k) {Kiểm\\lược đồ};
+\node[det, right=of k, text width=2.0cm] (e) {\textbf{Engine}\\định danh\\và ước lượng};
+\node[llm, right=of e, text width=1.9cm] (w) {\textbf{LLM viết}\\lời giải thích,\\phán quyết khóa};
+\draw[arr] (q)--(r); \draw[arr] (r)--(t); \draw[arr] (t)--(k); \draw[arr] (k)--(e); \draw[arr] (e)--(w);
+\node[fb, below=11mm of k, text width=3.2cm] (f) {Dự phòng: suy luận ngắn của chính mô hình};
+\draw[arr, rust, dashed] (e.south) |- ([yshift=2mm]f.east) node[pos=0.25, right, font=\scriptsize, rust]{từ chối};
+\draw[arr, rust, dashed] (f.east) -| (w.south);
+\node[font=\scriptsize, mid, above=1.5mm of t] {ngẫu nhiên, tốn token};
+\node[font=\scriptsize, leaf, above=1.5mm of e] {tất định, vài mili giây};
+\node[font=\scriptsize, mid, above=1.5mm of w] {ngẫu nhiên, ngắn};
+\end{tikzpicture}

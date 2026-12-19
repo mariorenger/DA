@@ -1,0 +1,25 @@
+% Hình: một cặp đổi một cạnh của E4a, cặp số 3751 trong results/synth/e4a_pairs.jsonl.gz
+% (graph confounding, câu chuyện simpson_hospital, kiểu remove, nhãn yes thành no).
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{vn/.style={circle, draw=navy, fill=sky, minimum size=9mm, inner sep=0pt, font=\scriptsize, align=center}}
+\begin{scope}
+\node[font=\small\bfseries, navy] at (1.6,2.55) {Câu gốc $q$, đồ thị $G$};
+\node[vn] (a) at (1.6,1.7) {Age};
+\node[vn] (c) at (0.2,0) {Costs};
+\node[vn] (r) at (3.0,0) {Recov.};
+\draw[arr] (a)--(c); \draw[arr] (a)--(r); \draw[arr] (c)--(r);
+\node[font=\scriptsize, align=center, text width=4.2cm] at (1.6,-1.05) {đường cửa sau $X\leftarrow \text{Age}\to Y$ mở,\\chỉ $Z=\{\text{Age}\}$ hợp lệ};
+\node[draw=leaf, fill=mint, rounded corners=2pt, font=\small] at (1.6,-1.95) {nhãn: \textbf{yes}};
+\end{scope}
+\draw[-{Latex[length=2.5mm]}, rust, very thick] (3.9,0.85)--(5.0,0.85) node[midway, above, font=\scriptsize, rust, align=center]{bỏ cạnh\\Age$\to$Recov.};
+\begin{scope}[xshift=5.6cm]
+\node[font=\small\bfseries, navy] at (1.6,2.55) {Câu đổi $q'$, đồ thị $G'$};
+\node[vn] (a2) at (1.6,1.7) {Age};
+\node[vn] (c2) at (0.2,0) {Costs};
+\node[vn] (r2) at (3.0,0) {Recov.};
+\draw[arr] (a2)--(c2); \draw[arr] (c2)--(r2);
+\draw[light, very thick, dashed] (a2)--(r2); \node[rust, font=\large] at (2.3,0.85) {$\times$};
+\node[font=\scriptsize, align=center, text width=4.2cm] at (1.6,-1.05) {không còn đường cửa sau,\\không cần điều chỉnh};
+\node[draw=rust, fill=sand, rounded corners=2pt, font=\small] at (1.6,-1.95) {nhãn: \textbf{no}};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Hình: độ đúng CLadder backadj che độ đúng cặp. Số từ REVIEW.md:
+% CoT Qwen3-8B: backadj 49,9 trên 1100 câu (Round 83), cặp 10,0 trên cặp 500 đến 699 (Round 89).
+% SFT chỉ đáp án, SFT kèm cặp, bộ đọc: Round 98, cặp niêm phong 1000 đến 1414 (backadj 93,9; 89,1; câu CLadder engine đúng 100).
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=13pt, width=0.92\linewidth, height=4.8cm,
+  ymin=0, ymax=112, ytick={0,25,50,75,100}, ylabel={Độ đúng, \%}, ylabel style={font=\small},
+  symbolic x coords={CoT,SFTa,SFTp,Reader},
+  xticklabels={{CoT, không thinking},{SFT chỉ đáp án},{SFT kèm cặp},{Bộ đọc cộng rule}},
+  xtick=data, x tick label style={font=\small, align=center, text width=3cm},
+  tick label style={font=\small}, enlarge x limits=0.16,
+  legend style={font=\small, at={(0.5,1.04)}, anchor=south, draw=none, fill=none, legend columns=3},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  /pgf/number format/use comma, /pgf/number format/precision=1, /pgf/number format/fixed,
+  axis lines*=left, ymajorgrids, grid style={light},
+]
+\addplot[fill=light, draw=mid] coordinates {(CoT,49.9) (SFTa,93.9) (SFTp,89.1) (Reader,100)};
+\addplot[fill=navy, draw=navy] coordinates {(CoT,10.0) (SFTa,67.5) (SFTp,87.7) (Reader,98.1)};
+\addlegendimage{line legend, rust, dashed, thick}
+\legend{CLadder backadj, cặp đổi một cạnh, mức ngẫu nhiên trên cặp}
+\draw[rust, dashed, thick] (rel axis cs:0,0.2232) -- (rel axis cs:1,0.2232);
+\end{axis}
+\end{tikzpicture}
