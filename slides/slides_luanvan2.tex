@@ -1,7 +1,7 @@
 %% ============================================================================
-%% Slide luận văn, bản 2: toàn bộ nghiên cứu giai đoạn 2 đến Round 98.
+%% Slide luận văn, bản 2: toàn bộ nghiên cứu giai đoạn 2 đến Round 101.
 %% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
-%% Số liệu: REVIEW.md Rounds 61 đến 98 và đính chính Round 97; docs/EVAL_6.md cho các kiểm CPU sau đánh giá.
+%% Số liệu: REVIEW.md Rounds 61 đến 101 và đính chính Round 97; docs/EVAL_6.md cho các kiểm CPU sau đánh giá.
 %% Hình: figs/*.tex (TikZ, pgfplots) và ../paper/report/figs. Biên dịch: pdflatex hai lần.
 %% ============================================================================
 \documentclass[aspectratio=169,t,9pt]{beamer}
@@ -117,7 +117,7 @@ Trong một kiểm tra khám phá, không đăng ký trước, probe tuyến tí
 \midrule
 Hệ đọc, engine, viết trên CLadder & Hơn tự nhất quán, program-of-thought và RAG kèm tự nhất quán 11 đến 21 điểm ở bốn họ mô hình, hơn thinking của Qwen3-8B 7 đến 11 điểm với khoảng một phần ba số token \\
 Thước đo cặp đổi một cạnh E4a & 1415 cặp dựng từ văn bản CLadder, xác nhận một lần trên 415 cặp niêm phong; tách CoT, mô hình tinh chỉnh đầu cuối và hệ bộ đọc \\
-Bộ thứ hai CaLM & Engine với đầu vào do mô hình chuyển định dạng hơn CoT không thinking ở sáu nhiệm vụ, gồm thuật toán ID đầy đủ \\
+Bộ thứ hai CaLM & Engine với đầu vào do mô hình chuyển định dạng hơn CoT ở sáu nhiệm vụ, gồm thuật toán ID đầy đủ; khoảng cách giữ với thinking của Qwen3-8B đến 8000 token và ở Qwen3-14B \\
 Kết quả âm có công suất & IIT không học được, tinh chỉnh bộ đọc không hơn prompting, dữ liệu cặp không nhân bản ở Llama, ba cổng dữ liệu thật đóng \\
 \bottomrule
 \end{tabularx}
@@ -279,7 +279,7 @@ CaLM Lite & 1300 & & Sáu nhiệm vụ, đồ thị 3 đến 20 đỉnh \\
 CLadder là bộ tổng hợp, nhị phân, theo khuôn mẫu, mười đồ thị và mười loại truy vấn; câu của cùng một câu chuyện không độc lập, nên khoảng tin cậy 95\% trên CLadder và E4a dùng \textbf{bootstrap theo cụm câu chuyện}: lấy lại câu chuyện có hoàn lại, tính hiệu độ đúng trên các mục ghép cặp. Trên CaLM, nơi không có câu chuyện, dùng bootstrap theo mục ghép cặp. Kho lời giải mẫu và tập đánh giá chia theo câu chuyện để không có rò rỉ.
 \vspace{4pt}
 
-Sáu mô hình thuộc năm họ, từ 8 đến 14 tỷ tham số: Qwen3-8B, Qwen3-14B, Llama-3.1-8B, Granite-3.1-8B, Mistral-Nemo 12B và Phi-4 14B, đều là Transformer chỉ giải mã với chú ý truy vấn nhóm và RoPE. Mô hình chạy trên hai GPU T4 của Kaggle, phần lớn bằng vLLM; mọi nhánh dùng giải mã tham lam trừ các baseline tự nhất quán, lấy mẫu ở nhiệt độ 0,7. Mô hình 12B và 14B nạp ở dạng AWQ 4 bit. Không có kết luận nào dựa trên mô hình dưới 8B.
+Sáu mô hình thuộc năm họ, từ 8 đến 14 tỷ tham số: Qwen3-8B, Qwen3-14B, Llama-3.1-8B, Granite-3.1-8B, Mistral-Nemo 12B và Phi-4 14B, đều là Transformer chỉ giải mã với chú ý truy vấn nhóm và RoPE. Mô hình chạy trên hai GPU T4 của Kaggle, phần lớn bằng vLLM; mọi nhánh dùng giải mã tham lam trừ các baseline tự nhất quán, lấy mẫu ở nhiệt độ 0,7. Mô hình 12B và 14B nạp ở dạng lượng tử hóa 4 bit, AWQ trên CLadder và NF4 trên CaLM. Không có kết luận nào dựa trên mô hình dưới 8B.
 \end{frame}
 
 \begin{frame}{Mọi baseline được so ở cùng hoặc nhiều chi phí token hơn hệ đề xuất}
@@ -289,7 +289,7 @@ Sáu mô hình thuộc năm họ, từ 8 đến 14 tỷ tham số: Qwen3-8B, Qwe
 Hệ & Nội dung \\
 \midrule
 Suy luận ngắn, CoT & Mô hình tự suy luận từng bước rồi nêu đáp án, không bật thinking \\
-Thinking đầy đủ, giới hạn & Chế độ suy nghĩ của Qwen3, đầy đủ hoặc cắt ở 1000 token \\
+Thinking đầy đủ, giới hạn & Chế độ suy nghĩ của Qwen3, đầy đủ hoặc cắt ở 1000 token trên CLadder; 4000 và 8000 token trên CaLM và E4a \\
 Lời giải mẫu văn bản & Cùng bốn ví dụ truy hồi, mô hình suy luận trên lời giải văn bản của chúng \\
 Tự nhất quán $m=3$ & Ba mẫu CoT ở nhiệt độ 0,7, chọn đáp án theo số đông \\
 RAG kèm tự nhất quán & Bốn lời giải mẫu truy hồi làm lượt hội thoại, ba mẫu, số đông \\
@@ -603,7 +603,7 @@ Biến công cụ, 100 mục & \textbf{94,0} & 78,0 & $+16{,}0$ & 73,0 & 45,0 & 
 \vspace{6pt}
 
 \normalsize
-CoT giảm theo cỡ đồ thị, ở cửa sau từ 73 xuống 36 với Qwen3-8B và từ 46 xuống 27 với Llama; bộ đọc thì không, đạt 99,1\% ở đồ thị từ 15 đỉnh. Ở biến công cụ, CoT của Qwen3-8B đạt 78\%, đúng hết trên đồ thị đến 8 đỉnh, nên hiệu chỉ $+16$, dưới ngưỡng $+20$ đã đăng ký. Llama đọc sai các lựa chọn ở 36 và 25 trên 100 mục của hai họ mới; với ba lời giải mẫu vẫn sai 47 và 23 mục. Tuyên bố cho cửa trước và biến công cụ giới hạn ở Qwen3-8B.
+CoT giảm theo cỡ đồ thị, ở cửa sau từ 73 xuống 36 với Qwen3-8B và từ 46 xuống 27 với Llama; bộ đọc thì không, đạt 99,1\% ở đồ thị từ 15 đỉnh. Ở biến công cụ, CoT của Qwen3-8B đạt 78\%, đúng hết trên đồ thị đến 8 đỉnh, nên hiệu chỉ $+16$, dưới ngưỡng $+20$ đã đăng ký. Llama đọc sai các lựa chọn ở 36 và 25 trên 100 mục của hai họ mới; với ba lời giải mẫu cùng họ vẫn sai 47 và 23 mục. Lỗi này nằm ở lời giải mẫu được chọn chứ không ở năng lực đọc: với lời giải mẫu lấy từ họ cửa sau, Llama đạt 99 và 89, như trình bày ở phần ví dụ mẫu chéo họ.
 \end{frame}
 
 \begin{frame}{CEI-B: thuật toán ID đầy đủ, CoT không ra khỏi mức đoán}
@@ -622,7 +622,7 @@ Bỏ 27 mục có $X=Y$, 373 mục & 99,2; 98,7 & 50,4; 48,3 & sàn hằng số 
 
 \normalsize
 Đây là nhiệm vụ đầu tiên mà luật không còn ngắn: trả lời cần tiêu chí hedge của thuật toán ID. Trần của engine so với nhãn vàng là 400 trên 400. Bộ đọc của cả hai họ đạt từ 98\% ở mọi mức nhiễu ẩn 0,2; 0,4; 0,6; 0,8; với Qwen3-8B, độ đúng theo cỡ đồ thị là 100, 98 và 100\%. CoT của Qwen3-8B giảm theo cỡ đồ thị, 56, 50 rồi 40\%, và không vượt sàn hằng số ở cả hai cách tính. Dòng 373 mục là kiểm CPU sau đánh giá độc lập: nó loại khả năng nhóm câu có điều trị trùng kết quả chi phối kết luận.
-\chot{Khi phép suy luận là thuật toán ID đầy đủ, CoT không thinking của mô hình 8B ở mức đoán, còn cùng mô hình đó chuyển đồ thị sang định dạng cho engine thì đạt gần trần.}
+\chot{Khi phép suy luận là thuật toán ID đầy đủ, CoT không thinking của mô hình 8B ở mức đoán, còn cùng mô hình đó chuyển đồ thị sang định dạng cho engine thì đạt gần trần. Baseline thinking và cỡ 14B được đo ở phần tiếp theo.}
 \end{frame}
 
 \begin{frame}{Ở cả tám ô chọn tập và định danh, khoảng tin cậy của bộ đọc và CoT tách rời}
@@ -632,6 +632,51 @@ Bỏ 27 mục có $X=Y$, 373 mục & 99,2; 98,7 & 50,4; 48,3 & sàn hằng số 
 \begin{flushleft}\small
 Khoảng 95\% bootstrap theo mục. Đường chấm là mức đoán: 33,3\% cho ba họ chọn tập, 50\% cho CEI-B. Hai ô Llama ở cửa trước và biến công cụ là lần chạy một lời giải mẫu. Mọi CoT ở đây tắt chế độ thinking.
 \end{flushleft}
+\end{frame}
+
+\begin{frame}{Khoảng cách không đóng lại trước thinking đến 8000 token và ở cỡ 14B}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Baseline & CEI-B & Cửa sau BAS-C & Cặp E4a & Token mỗi mục \\
+\midrule
+Qwen3-8B thinking 4000 token, 100; 150 mục; 100 cặp & 40,0 \ci{30{,}0}{49{,}0} & 24,0 \ci{17{,}3}{30{,}7} & 20,0 & 2769; 3955; 1962 \\
+\quad tỉ lệ dùng hết ngân sách & 29\% & 95\% & & \\
+Qwen3-8B thinking 8000 token, 24 mục mỗi họ & 50,0 & 66,7 & & 2925; 7610 \\
+\quad tỉ lệ dùng hết ngân sách & 4\% & 67\% & & \\
+Bộ đọc Qwen3-8B, tập đầy đủ & 99,2 & 97,7 & 98,4 & khoảng 176 \\
+\midrule
+Qwen3-14B bộ đọc, 100; 150 mục & \textbf{100,0} & \textbf{96,7} \ci{94{,}0}{99{,}3} & & 214; 176 \\
+Qwen3-14B CoT không thinking & 51,0 & 60,0 \ci{52{,}0}{68{,}0} & & 624; 1230 \\
+Hiệu ở 14B & $+49{,}0$ & $+36{,}7$ \ci{+29{,}3}{+44{,}7} & & \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+
+\footnotesize
+Thinking chạy trên tập con cố định trước, còn bộ đọc 8B là số trên đủ 400 và 300 mục và trên 500 cặp phát triển; số token của bộ đọc đo ở lần chạy 14B. Ở ngân sách 4000 token, phần lớn sai số ở BAS-C và CEI-B là do cắt cụt: thế hệ bị cắt tính là sai, nhưng ngay trên các câu đã trả lời độ đúng chỉ là 55,6\% ở CEI-B, nơi mức đoán là 50, và 48,6\% ở BAS-C, nơi mức đoán là 33. Ở E4a thì không phải cắt cụt: 94\% cặp có trả lời, câu gốc đúng 37\% và câu đổi 81\%, tức mô hình không phản ứng với cạnh, dưới sàn 25 như CoT. Gấp đôi ngân sách nâng BAS-C lên 66,7 chủ yếu nhờ ít bị cắt hơn, còn CEI-B vẫn ở mức đoán; tập 24 mục có khoảng tin cậy cỡ $\pm15$ điểm.
+\chot{Tuyên bố hơn thinking ở CaLM và E4a chỉ áp dụng cho Qwen3-8B với ngân sách đến 8000 token, khoảng 40 lần số token của bộ đọc. Ở Qwen3-14B, CoT vẫn cách bộ đọc 37 đến 49 điểm.}
+\end{frame}
+
+\begin{frame}{Lời giải mẫu của họ khác đủ cho Qwen3-8B, chưa đủ cho Llama}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Bộ đọc cộng luật, 100 mục mỗi nhiệm vụ & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Chéo họ & Cùng họ & Chéo họ & Cùng họ \\
+\midrule
+Cửa sau tối đa; tối thiểu; bất kỳ & 98; 98; 97 & 98; 98; 97 & 98; \textbf{68}; \textbf{67} & trung bình 95,3 \\
+Cửa trước & 99 & 98,0 & \textbf{99} & 74,0; 68,0 \\
+Biến công cụ & 94 & 94,0 & \textbf{89} & 73,0; 84,0 \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+\normalsize
+Mỗi họ nhận hai lời giải mẫu lấy từ nhóm họ còn lại: ba nhiệm vụ cửa sau chấm với lời giải mẫu cửa trước và biến công cụ, và ngược lại. Bộ đọc phải viết giá trị của trường ``ask'' mà nó chưa từng thấy trong ví dụ. Ngưỡng đăng ký là giảm không quá 5 điểm so với lời giải mẫu cùng họ. Qwen3-8B đạt ở mọi nhiệm vụ, giảm từ 0 đến 0,7 điểm, nên với mô hình này chi phí chú thích trong chính họ câu hỏi bằng 0. Llama mất 27 và 29 điểm ở tối thiểu và bất kỳ, với 16 và 10 đầu ra không có đáp án vì không viết được giá trị ``ask'' chưa thấy, nên tuyên bố cần hai đến ba lời giải mẫu mỗi miền được giữ cho Llama.
+
+Ngược lại, ở cửa trước và biến công cụ Llama tăng lên 99 và 89: lời giải mẫu cửa sau có dòng lựa chọn gồm một đến hai biến đã sửa lỗi chép lựa chọn trước đó. Đây là phát hiện post hoc, không phải giả thuyết đăng ký, nhưng nó cho thấy lỗi cũ của Llama nằm ở lời giải mẫu được chọn.
 \end{frame}
 
 \begin{frame}{ATE-P và NDE-P: lợi thế so với PoT nằm ở NDE và ở hiệu ứng bằng 0}
@@ -660,8 +705,8 @@ Khác 0 theo tập: NDE cơ bản, NDE khó & 88; 76 & & 57; 67 & & & \\
 Ở CaLM, đồ thị được cho sẵn dạng ``A causes D, \dots'' và các lựa chọn nằm trong trường riêng. Trần của mọi cổng CPU, 97,7; 99; 94 và 100, chính là một parser tất định chạy trên các trường đó. Bước đọc vì vậy gần như là chuyển định dạng, và đóng góp đo được ở CaLM là \textbf{engine quyết định}, không phải khả năng hiểu của mô hình. Luận điểm ``engine hơn CoT trên bài ký hiệu'' đã có tiền lệ trong PAL, Logic-LM và CausalCoT; phần mới ở đây là phạm vi đo: thuật toán ID đầy đủ, đồ thị đến 20 đỉnh, hai họ mô hình, ngưỡng đăng ký trước.
 \vspace{6pt}
 
-Mọi CoT ở CaLM và E4a tắt chế độ thinking, nên với Qwen3-8B đó chưa phải baseline mạnh nhất. Vòng kiểm thinking đang chạy, đã đăng ký trước: Qwen3-8B thinking với ngân sách 4000 token trên 100 mục CEI-B, 150 mục BAS-C và 100 cặp E4a. Quy tắc đọc đặt sẵn: ở nhiệm vụ nào thinking cách bộ đọc không quá 10 điểm, tuyên bố ``hơn CoT'' được thay bằng ``ngang thinking với ít token hơn''; ở nhiệm vụ nào thinking thấp hơn hơn 10 điểm, tuyên bố được giữ và ghi rõ baseline thinking.
-\chot{Cho tới khi vòng thinking có kết quả, ưu thế ở CaLM chỉ được tuyên bố so với CoT không thinking. So với thinking, ưu thế chỉ được tuyên bố trên CLadder.}
+Đối chứng mạnh hơn đã được đo: thinking của Qwen3-8B với ngân sách 4000 và 8000 token, và Qwen3-14B. Ở cả hai, khoảng cách với bộ đọc vẫn trên 30 điểm, và bộ đọc dùng ít hơn một phần mười số token của thinking. Phần còn mở là bước đọc trên văn bản tự do: câu viết lại bởi một mô hình khác họ, nơi một parser cỡ tương đương không còn đủ, chưa được chạy.
+\chot{Ở CaLM, tuyên bố là engine quyết định cộng một bước chuyển định dạng hơn CoT và thinking đến 8000 token ở Qwen3-8B, và hơn CoT ở Qwen3-14B; không tuyên bố mô hình hiểu cấu trúc tốt hơn.}
 \end{frame}
 
 %% ============================================================================
@@ -767,30 +812,30 @@ Ba cổng dữ liệu thật đóng vì cùng một lý do có số liệu: hi�
 \textbf{Được tuyên bố.} Trên CLadder tổng hợp, hệ trong đó mô hình đọc, engine định danh tính và mô hình viết hơn baseline tốt nhất đã đo, gồm tự nhất quán, program-of-thought, RAG kèm tự nhất quán và thinking ở Qwen3-8B, từ 7 điểm so với thinking trên tập kiểm chứng chéo đến 21 điểm so với RAG kèm tự nhất quán, ở Qwen3-8B, Llama-3.1-8B, Granite-3.1-8B và Mistral-Nemo 12B, với chi phí token bằng hoặc thấp hơn. Lợi thế riêng của engine nằm ở loại câu cần định danh.
 \vspace{3pt}
 
-Thước đo cặp đổi một cạnh, xác nhận trên 415 cặp niêm phong: độ đúng CLadder backadj 93 đến 96\% của mô hình tinh chỉnh đầu cuối che việc không đọc cạnh, 64 đến 67,5\% trên cặp; CoT không thinking không phản ứng với cạnh, 9 đến 10\%; bộ đọc cộng luật đạt 98 đến 99\% ở hai họ. Dữ liệu đối lập tối thiểu nâng độ đúng cặp ở Qwen3-8B, $+16{,}8$ và $+20{,}2$.
+Thước đo cặp đổi một cạnh, xác nhận trên 415 cặp niêm phong: độ đúng CLadder backadj 93 đến 96\% của mô hình tinh chỉnh đầu cuối che việc không đọc cạnh, 64 đến 67,5\% trên cặp; CoT không thinking không phản ứng với cạnh, 9 đến 10\%, và thinking 4000 token của Qwen3-8B cũng vậy, 20\%; bộ đọc cộng luật đạt 98 đến 99\% ở hai họ. Dữ liệu đối lập tối thiểu nâng độ đúng cặp ở Qwen3-8B, $+16{,}8$ và $+20{,}2$.
 \vspace{3pt}
 
-Trên CaLM, engine định danh với đầu vào do mô hình chuyển định dạng hơn CoT không thinking ở hai họ cho cửa sau và CEI-B; cửa trước, biến công cụ và P-task chỉ ở Qwen3-8B, P-task kèm bảng tách hiệu ứng bằng 0.
+Trên CaLM, engine định danh với đầu vào do mô hình chuyển định dạng hơn CoT không thinking ở hai họ cho cửa sau và CEI-B, hơn thinking của Qwen3-8B với ngân sách đến 8000 token, và hơn CoT ở Qwen3-14B. Cửa trước và biến công cụ đạt ở Llama chỉ với lời giải mẫu chéo họ, là phát hiện post hoc; P-task chỉ ở Qwen3-8B và kèm bảng tách hiệu ứng bằng 0. Với Qwen3-8B, lời giải mẫu của họ khác đủ cho các họ chọn tập.
 \vspace{5pt}
 
-\textbf{Không được tuyên bố.} Hiệu quả trên dữ liệu thật hoặc tổng quát cho mọi miền; tính mới về thuật toán, vì mọi thành phần đều có tiền lệ; rằng mô hình hiểu hay suy luận nhân quả nhờ bộ đọc; ưu thế so với thinking ngoài Qwen3-8B và ngoài CLadder; hiệu ứng dữ liệu cặp độc lập họ mô hình; bộ đọc bền với văn bản tự nhiên; kết quả ở mô hình dưới 8B.
+\textbf{Không được tuyên bố.} Hiệu quả trên dữ liệu thật hoặc tổng quát cho mọi miền; tính mới về thuật toán, vì mọi thành phần đều có tiền lệ; rằng mô hình hiểu hay suy luận nhân quả nhờ bộ đọc; ưu thế so với thinking ngoài Qwen3-8B hoặc với ngân sách thinking trên 8000 token; khoảng cách ở 14B trên các nhiệm vụ khác CEI-B và cửa sau; hiệu ứng dữ liệu cặp độc lập họ mô hình; bộ đọc bền với văn bản tự nhiên; kết quả ở mô hình dưới 8B.
 \end{frame}
 
-\begin{frame}{Giới hạn chính là dữ liệu tổng hợp và baseline không thinking ngoài CLadder}
-\textbf{Giới hạn.} Mọi bộ dữ liệu dùng để tuyên bố đều tổng hợp và khuôn mẫu; câu hỏi nêu sẵn đồ thị và xác suất. Ba cổng dữ liệu thật đã đóng. Phần lớn các ô là một lần chạy với giải mã tham lam, nên phương sai hạt giống chỉ đáng kể ở các nhánh tinh chỉnh, nơi Qwen3-8B có ba hạt giống. Baseline CoT ở CaLM và E4a tắt thinking. Ở P-task, 33\% đáp án vàng bằng 0 và PoT ngang bộ đọc ở ATE có hiệu ứng khác 0. Trên E4a và CaLM, một parser tất định đạt trần, nên vai trò của mô hình ở bước đọc chưa được chứng minh ngoài CLadder. Ví dụ mẫu CaLM lấy từ tệp đầy đủ của cùng bộ. Lớp quy ước của engine trên CLadder thiết kế sau khi xem kết quả và chỉ được trình bày như khám phá.
+\begin{frame}{Giới hạn chính là dữ liệu tổng hợp và một họ benchmark cho mỗi trục}
+\textbf{Giới hạn.} Mọi bộ dữ liệu dùng để tuyên bố đều tổng hợp và khuôn mẫu; câu hỏi nêu sẵn đồ thị và xác suất. Ba cổng dữ liệu thật đã đóng, nên chưa có kết quả nào trên dữ liệu thật. Mỗi trục chỉ có một họ benchmark tổng hợp: CLadder và E4a dựng từ nó cho hỏi đáp, CaLM cho đồ thị lớn. Phần lớn các ô là một lần chạy với giải mã tham lam, nên phương sai hạt giống chỉ đáng kể ở các nhánh tinh chỉnh, nơi Qwen3-8B có ba hạt giống. Baseline thinking chỉ đo ở Qwen3-8B, trên tập con 100 đến 150 mục ở 4000 token và 24 mục ở 8000 token, nơi hai phần ba thế hệ BAS-C vẫn bị cắt; Qwen3-14B chỉ đo ở CEI-B và cửa sau, CoT không thinking. Ở P-task, 33\% đáp án vàng bằng 0 và PoT ngang bộ đọc ở ATE có hiệu ứng khác 0. Trên E4a và CaLM, một parser tất định đạt trần, nên vai trò của mô hình ở bước đọc chưa được chứng minh ngoài CLadder. Lời giải mẫu chéo họ đủ cho Qwen3-8B nhưng không đủ cho Llama ở hai nhiệm vụ cửa sau. Lớp quy ước của engine trên CLadder thiết kế sau khi xem kết quả và chỉ được trình bày như khám phá.
 \vspace{6pt}
 
-\textbf{Công việc sau.} Kết quả vòng thinking đang chạy sẽ quyết định câu chữ của tuyên bố trên CaLM và E4a. Tiếp theo là câu viết lại tự do do một mô hình khác họ sinh cho E4a và CEI-B, để kiểm bước đọc trên văn bản mà parser không giải được; lời giải mẫu chéo bộ để đo chi phí chú thích theo miền; Qwen3-14B trên CEI-B, BAS-C và E4a; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
+\textbf{Công việc sau.} Câu viết lại tự do do một mô hình khác họ sinh cho E4a và CEI-B, để kiểm bước đọc trên văn bản mà parser không giải được; thinking với ngân sách lớn hơn trên tập đủ cỡ; một bộ benchmark thứ hai độc lập với CaLM; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
 \end{frame}
 
-\begin{frame}{Giao phép suy luận định danh cho engine là cách đáng tin ở cỡ 8B}
+\begin{frame}{Giao phép suy luận định danh cho engine là cách đáng tin ở cỡ 8B và 14B}
 Luận văn xây dựng và đo một hệ hỏi đáp nhân quả trong đó mô hình ngôn ngữ lớn làm phần ngôn ngữ và một engine tất định làm phần nhân quả. Trên CLadder, hệ hơn mọi baseline mạnh đã đo ở bốn họ mô hình với ít token hơn, và phần lợi thế được định vị ở các loại câu cần định danh bằng phép so với program-of-thought.
 \vspace{6pt}
 
-Thước đo cặp đổi một cạnh cho thấy độ đúng trên một bộ câu hỏi khuôn mẫu không đủ để kết luận mô hình đọc cấu trúc: mô hình tinh chỉnh đầu cuối đạt 94\% backadj nhưng 67,5\% trên cặp niêm phong, CoT không phản ứng với cạnh, còn bộ đọc cộng luật đạt 98 đến 99\%. Trên bộ thứ hai CaLM, đến cả thuật toán ID đầy đủ, engine giữ được mức gần trần trong khi CoT không thinking ở mức đoán.
+Thước đo cặp đổi một cạnh cho thấy độ đúng trên một bộ câu hỏi khuôn mẫu không đủ để kết luận mô hình đọc cấu trúc: mô hình tinh chỉnh đầu cuối đạt 94\% backadj nhưng 67,5\% trên cặp niêm phong, CoT không phản ứng với cạnh, còn bộ đọc cộng luật đạt 98 đến 99\%. Trên bộ thứ hai CaLM, đến cả thuật toán ID đầy đủ, engine giữ được mức gần trần trong khi CoT ở mức đoán; thinking của Qwen3-8B đến 8000 token và CoT của Qwen3-14B vẫn cách bộ đọc trên 30 điểm.
 \vspace{6pt}
 
-Các kết quả âm có công suất, gồm IIT và tinh chỉnh bộ đọc, cùng với việc chưng cất engine chỉ chuyển giao một phần và gây quên, chỉ về một hướng: ở cỡ 8B, cách đáng tin để mô hình trả lời đúng câu hỏi định danh là giao phép suy luận cho một engine và để mô hình làm phần đọc và viết.
+Các kết quả âm có công suất, gồm IIT và tinh chỉnh bộ đọc, cùng với việc chưng cất engine chỉ chuyển giao một phần và gây quên, chỉ về một hướng: ở cỡ 8B và 14B, cách đáng tin để mô hình trả lời đúng câu hỏi định danh là giao phép suy luận cho một engine và để mô hình làm phần đọc và viết.
 \chot{Đóng góp là một hệ có công cụ, một thước đo chẩn đoán và một quy trình đo có đăng ký trước, không phải khẳng định rằng mô hình ngôn ngữ tự suy luận nhân quả tốt hơn.}
 \end{frame}
 
@@ -816,7 +861,9 @@ Vòng & Giả thuyết & Kết quả \\
 96 & CEI-B: bộ đọc từ 90, hơn CoT từ $+20$ & Đạt: 99,2 và 98,8; hơn $+52{,}0$ và $+49{,}5$ \\
 97 & P-task: bộ đọc từ 85 mỗi tập; hơn CoT và PoT & Không đạt vế đầu; vế sau đạt một phần \\
 98 & Cặp niêm phong: bộ đọc từ 95, SFT tối đa 75, dữ liệu cặp từ $+10$ & Đạt cả ba: 98,1 và 98,8; 67,5; $+20{,}2$ \\
-99 & Thinking cách bộ đọc trên 10 điểm & Đang chạy \\
+99 & Thinking 4000 token cách bộ đọc trên 10 điểm & Đạt: 40,0; 24,0; cặp 20,0, chủ yếu do cắt cụt ở BAS-C \\
+100 & Lời giải mẫu chéo họ giảm không quá 5 điểm & Đạt ở Qwen3-8B; Llama giảm 27 và 29 ở hai nhiệm vụ cửa sau \\
+101 & Qwen3-14B: bộ đọc từ 90, hơn CoT từ $+20$; thinking 8000 token & Đạt: 100,0 và 96,7; $+49{,}0$ và $+36{,}7$; thinking 50,0 và 66,7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
