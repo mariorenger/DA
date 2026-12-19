@@ -125,3 +125,5 @@ Qwen3-8B không mất điểm nào khi ví dụ mẫu đến từ họ khác. Ll
 ## Baseline thinking và cỡ 14B (Rounds 99 và 101, 19/12/2026)
 
 Qwen3-8B chế độ thinking, ngân sách 4000 token: CEI-B 40,0% [30,0; 49,0] (trả lời 72%, 29% dùng hết ngân sách), back-door 24,0% [17,3; 30,7] (trả lời 49%, 95% dùng hết ngân sách), cặp E4a 20,0% (câu gốc 37,0, câu đã đổi 81,0). Bộ đọc dùng trung bình 176 token mỗi câu back-door. Kết luận: tuyên bố "hơn CoT" đứng vững với baseline thinking ở ngân sách 4000 token; không tuyên bố cho ngân sách lớn hơn (Round 101 phần hai thử 8000 token trên 48 câu). Qwen3-14B trên back-door 150 câu: bộ đọc 96,7% [94,0; 99,3], CoT 60,0% [52,0; 68,0], hiệu +36,7 [+29,3; +44,7]; nửa CEI-B của kernel bị hết bộ nhớ GPU và chạy lại.
+
+Thinking 8000 token (24 câu mỗi họ, Round 101): CEI-B 50,0% (ở mức ngẫu nhiên), back-door 66,7% (tăng từ 24,0 chủ yếu vì ít bị cắt cụt hơn, 67% vẫn dùng hết ngân sách); bộ đọc 99,2% và 97,7% với khoảng 176 token mỗi câu. Khoảng cách 49 và 31 điểm, tuyên bố baseline thinking được củng cố cho ngân sách đến 8000 token, khoảng tin cậy khoảng ±15.

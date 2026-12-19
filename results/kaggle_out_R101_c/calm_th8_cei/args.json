@@ -1,0 +1,23 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "outdir": "/kaggle/working/results/calm_th8_cei",
+ "load_in_4bit": true,
+ "n_per": 6,
+ "max_new_cot": 8000,
+ "max_new_reader": 260,
+ "bs": 6,
+ "arms": [
+  "cot"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "CEI-0.2",
+  "CEI-0.4",
+  "CEI-0.6",
+  "CEI-0.8"
+ ],
+ "n_demos": 1,
+ "thinking": true,
+ "demo_subs": null,
+ "oracle": false
+}
