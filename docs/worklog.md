@@ -360,3 +360,4 @@
 - 2026-12-19 14:55 giờ VN: R101_c xong: thinking 8000 token CEI-B 50,0% và back-door 66,7% (24 câu mỗi họ); cách xa bộ đọc 49 và 31 điểm; tuyên bố baseline thinking được củng cố cho ngân sách đến 8000. R101_b (14B CEI-B) vẫn chạy.
 - 2026-12-19 15:55 giờ VN: R101_b xong: Qwen3-14B CEI-B bộ đọc 100,0% và CoT 51,0% (+49,0); cả hai họ khoảng cách không đóng ở 14B. Mọi kernel đã xong. Việc tiếp: cập nhật slide với Round 99, 100, 101 (agent opus), gói kết quả.
 - 2026-12-19 16:20 giờ VN: slide cập nhật (42 trang) với thinking, 14B, ví dụ mẫu chéo họ; sửa số +17,6 gộp ba hạt giống (không có phép tính) thành +17,8 gộp theo số cặp (18,0, 15,6, 20,2), ghi là ước lượng điểm. Mọi kernel đã xong.
+- 2026-12-19 16:50 giờ VN: trạng thái cuối. Không có kernel chạy; mục tiêu đã được EVAL_6 kết luận đạt ở phạm vi hẹp; slide 42 trang. Ghi mục 9 trong docs/HUONG_DOT_PHA.md.
