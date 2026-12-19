@@ -356,3 +356,4 @@
 - 2026-12-19 11:50 giờ VN (04:50 UTC): kiểm tra định kỳ. Token đủ. R99 (n2, khoảng 4 giờ) và R101 (s2) đang RUNNING. Không push thêm.
 - 2026-12-19 12:50 giờ VN: R99 xong: thinking Qwen3-8B (4000 token) CEI-B 40,0%, back-door 24,0%, cặp 20,0%; chủ yếu bị cắt cụt (95% ở back-door), H-99a đến c đạt, tuyên bố giới hạn ở ngân sách 4000. R101 phần back-door: Qwen3-14B bộ đọc 96,7%, CoT 60,0%, +36,7; phần CEI-B hết bộ nhớ GPU. Đăng ký và đẩy R101_b (14B CEI-B batch 4 cộng thinking 8000 token trên 48 câu).
 - 2026-12-19 13:10 giờ VN: R101_b (t2, ngpnguyen) chỉ có phần 14B CEI-B vì sửa nhầm build (phần thinking không vào); chuyển phần thinking 8000 token sang R101_c (nguyenpn u2). Ghi chú trong REVIEW.
+- 2026-12-19 13:50 giờ VN (06:50 UTC): kiểm tra định kỳ. Token đủ. R101_b (t2) và R101_c (u2) đang RUNNING. Không push thêm.
