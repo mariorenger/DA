@@ -353,3 +353,4 @@
 - 2026-12-19 09:50 giờ VN (02:50 UTC): kiểm tra định kỳ. Token đủ. R99 (nguyenpn n2) và R100 (ngpnguyen r2) đang RUNNING. Không push thêm.
 - 2026-12-19 10:40 giờ VN: R100 xong. Ví dụ mẫu chéo họ: Qwen3-8B không mất điểm (98, 98, 97; FAS 99; IV 94); Llama min 68 và mix 67 (mất 27 đến 29) nhưng FAS 99 và IV 89 (tăng mạnh so với Round 93 và 95). Đảo lại cách đọc Round 95: lỗi đọc lựa chọn của Llama là do ví dụ mẫu chọn, không phải năng lực. R99 vẫn chạy.
 - 2026-12-19 11:00 giờ VN (03:50 UTC): R99 vẫn chạy (thinking sinh dài). Đăng ký Round 101 (Qwen3-14B reader và CoT trên CEI-B 100 câu và BAS-C 150 câu; notebook gọn) và đẩy lên ngpnguyen.
+- 2026-12-19 11:50 giờ VN (04:50 UTC): kiểm tra định kỳ. Token đủ. R99 (n2, khoảng 4 giờ) và R101 (s2) đang RUNNING. Không push thêm.
