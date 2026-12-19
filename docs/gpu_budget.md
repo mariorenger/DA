@@ -163,3 +163,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 19/12 | nguyenpn | hgcd-causal-n2 (R99_a) | 2,5 | | Round 99: baseline thinking Qwen3-8B trên CEI-B, BAS-C, E4a |
 | 19/12 | ngpnguyen | hgcd-causal-r2 (R100_a) | 1,0 | 1,2 | Round 100: ví dụ mẫu chéo họ, bộ đọc, Qwen và Llama |
 | 19/12 | ngpnguyen | hgcd-causal-s2 (R101_a) | 2,0 | | Round 101: Qwen3-14B reader và CoT trên CEI-B và BAS-C |
+| 19/12 | nguyenpn | hgcd-causal-n2 (R99_a) | 2,5 | 5,0 | Round 99 xong |
+| 19/12 | ngpnguyen | hgcd-causal-s2 (R101_a) | 2,0 | 2,0 | Round 101 phần back-door xong, phần CEI-B hết bộ nhớ |
+| 19/12 | ngpnguyen | hgcd-causal-t2 (R101_b) | 2,5 | | Qwen3-14B CEI-B và thinking 8000 token trên tập con nhỏ |

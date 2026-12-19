@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "outdir": "/kaggle/working/results/calm_th_bas",
+ "load_in_4bit": true,
+ "n_per": 50,
+ "max_new_cot": 4000,
+ "max_new_reader": 260,
+ "bs": 12,
+ "arms": [
+  "cot"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "max-BAS",
+  "min-BAS",
+  "mix-BAS"
+ ],
+ "n_demos": 1,
+ "thinking": true,
+ "oracle": false
+}

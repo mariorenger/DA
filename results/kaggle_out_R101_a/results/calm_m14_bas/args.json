@@ -1,0 +1,23 @@
+{
+ "model": "Qwen/Qwen3-14B",
+ "outdir": "/kaggle/working/results/calm_m14_bas",
+ "load_in_4bit": true,
+ "n_per": 50,
+ "max_new_cot": 1800,
+ "max_new_reader": 1000,
+ "bs": 12,
+ "arms": [
+  "reader",
+  "cot"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "max-BAS",
+  "min-BAS",
+  "mix-BAS"
+ ],
+ "n_demos": 1,
+ "thinking": false,
+ "demo_subs": null,
+ "oracle": false
+}

@@ -1363,6 +1363,9 @@ NOTEBOOKS = {
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400"))],
           "1": [("m14_bas", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--n_per", "50", "--n_demos", "1", "--max_new_reader", "1000"))]},
 }""",
+    "R101_b": """{
+    "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},

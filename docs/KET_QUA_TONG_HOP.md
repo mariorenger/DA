@@ -121,3 +121,7 @@ Hai ví dụ mẫu mỗi họ lấy từ họ khác (back-door chấm với ví 
 | biến công cụ | 94 | 94,0 | 89 | 73,0 và 84,0 |
 
 Qwen3-8B không mất điểm nào khi ví dụ mẫu đến từ họ khác. Llama mất 27 đến 29 điểm ở min và mix (không viết được giá trị ask chưa từng thấy) nhưng tăng 25 điểm ở front-door và 5 đến 16 điểm ở biến công cụ nhờ ví dụ có dòng lựa chọn nhiều biến; kết quả này đảo lại cách đọc ở Round 95 và là phát hiện post hoc.
+
+## Baseline thinking và cỡ 14B (Rounds 99 và 101, 19/12/2026)
+
+Qwen3-8B chế độ thinking, ngân sách 4000 token: CEI-B 40,0% [30,0; 49,0] (trả lời 72%, 29% dùng hết ngân sách), back-door 24,0% [17,3; 30,7] (trả lời 49%, 95% dùng hết ngân sách), cặp E4a 20,0% (câu gốc 37,0, câu đã đổi 81,0). Bộ đọc dùng trung bình 176 token mỗi câu back-door. Kết luận: tuyên bố "hơn CoT" đứng vững với baseline thinking ở ngân sách 4000 token; không tuyên bố cho ngân sách lớn hơn (Round 101 phần hai thử 8000 token trên 48 câu). Qwen3-14B trên back-door 150 câu: bộ đọc 96,7% [94,0; 99,3], CoT 60,0% [52,0; 68,0], hiệu +36,7 [+29,3; +44,7]; nửa CEI-B của kernel bị hết bộ nhớ GPU và chạy lại.
