@@ -1434,7 +1434,7 @@ def build_one(name, phases):
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]
-    for m in MODULES:
+    for m in ([x for x in MODULES if x != "r55_translations"] if os.environ.get("HGCD_SLIM") else MODULES):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
     if name.startswith(("R66", "R68", "R72")):                      # the metadata of the tabular items (258 kB) goes along as a data file

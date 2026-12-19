@@ -161,4 +161,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 19/12 | ngpnguyen | hgcd-causal-l2 (R97_a rerun) | 2,5 | 3,0 | R97 chạy lại sau khi sửa lỗi khởi động (kernel j2 sập) |
 | 19/12 | nguyenpn | hgcd-causal-m2 (R98_a) | 2,0 | 2,0 | Round 98: mở niêm phong cặp 1000 đến 1414; reader và SFT hạt giống 2 |
 | 19/12 | nguyenpn | hgcd-causal-n2 (R99_a) | 2,5 | | Round 99: baseline thinking Qwen3-8B trên CEI-B, BAS-C, E4a |
-| 19/12 | ngpnguyen | hgcd-causal-o2 (R100_a) | 1,0 | | Round 100: ví dụ mẫu chéo họ, bộ đọc, Qwen và Llama |
+| 19/12 | ngpnguyen | hgcd-causal-r2 (R100_a) | 1,0 | | Round 100: ví dụ mẫu chéo họ, bộ đọc, Qwen và Llama |
