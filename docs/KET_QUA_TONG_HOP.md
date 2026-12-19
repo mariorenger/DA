@@ -101,7 +101,7 @@ Round 95 (Llama, ba ví dụ mẫu mỗi họ): front-door 68,0% [59,0; 77,0], b
 
 Cặp E4a 1000 đến 1414 (415 cặp), chấm một lần, ngưỡng đăng ký trước: bộ đọc prompted + rule Qwen3-8B 98,1% và Llama 98,8% (đạt, ngưỡng 95); SFT chỉ đáp án Qwen3-8B hạt giống 2 67,5% (đạt, ngưỡng tối đa 75); SFT kèm cặp đổi cạnh 87,7%, hơn đối chứng +20,2 [+12,3; +28,6] (đạt, ngưỡng +10). Kết quả lát phát triển (98,4 đến 99,7; 64,0 đến 64,2; +16,8) được xác nhận. Giới hạn không đổi: hiệu ứng dữ liệu cặp mới ở Qwen3-8B, một loại câu hỏi, một họ benchmark.
 
-## Rounds 96 e 97 (19/12/2026): CaLM CEI-B (thuật toán ID đầy đủ) và ATE-P, NDE-P (engine CLadder)
+## Rounds 96 và 97 (19/12/2026): CaLM CEI-B (thuật toán ID đầy đủ) và ATE-P, NDE-P (engine CLadder)
 
 | Nhiệm vụ (100 câu mỗi tập) | Qwen3-8B bộ đọc + engine | Qwen3-8B CoT | Llama bộ đọc + engine | Llama CoT |
 |---|---|---|---|---|
