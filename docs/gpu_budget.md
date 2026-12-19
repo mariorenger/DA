@@ -166,3 +166,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 19/12 | nguyenpn | hgcd-causal-n2 (R99_a) | 2,5 | 5,0 | Round 99 xong |
 | 19/12 | ngpnguyen | hgcd-causal-s2 (R101_a) | 2,0 | 2,0 | Round 101 phần back-door xong, phần CEI-B hết bộ nhớ |
 | 19/12 | ngpnguyen | hgcd-causal-t2 (R101_b) | 2,5 | | Qwen3-14B CEI-B và thinking 8000 token trên tập con nhỏ |
+| 19/12 | nguyenpn | hgcd-causal-u2 (R101_c) | 2,0 | | Qwen3-8B thinking 8000 token trên 48 câu |
