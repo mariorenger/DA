@@ -1353,6 +1353,12 @@ NOTEBOOKS = {
                 ("th_bas", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--n_per", "50", "--arms", "cot", "--thinking", "--max_new_cot", "4000"))],
           "1": [("th_e4a", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--pair_offset", "500", "--n_pairs", "100", "--thinking", "--max_new", "4000"))]},
 }""",
+    "R100_a": """{
+    "g": {"0": [("cx_q3_bas", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--demo_subs", "FAS", "IV", "--n_demos", "2", "--arms", "reader", "--max_new_reader", "1000")),
+                ("cx_q3_fi", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "FAS", "IV", "--demo_subs", "max-BAS", "min-BAS", "mix-BAS", "--n_demos", "2", "--arms", "reader", "--max_new_reader", "1000"))],
+          "1": [("cx_ll_bas", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--demo_subs", "FAS", "IV", "--n_demos", "2", "--arms", "reader", "--max_new_reader", "1000")),
+                ("cx_ll_fi", "NousResearch/Meta-Llama-3.1-8B-Instruct", "calm", ("--load_in_4bit", "--subs", "FAS", "IV", "--demo_subs", "max-BAS", "min-BAS", "mix-BAS", "--n_demos", "2", "--arms", "reader", "--max_new_reader", "1000"))]},
+}""",
     "R74_llama": """{
     "g": {"0,1": [("llama_confirm", "NousResearch/Meta-Llama-3.1-8B-Instruct", "ccl4", ("--set", "confirm", "--n", "1100", "--backend", "vllm",
                    "--arms", "plain_nothink", "demo_text", "ret1"))]},

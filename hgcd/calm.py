@@ -183,7 +183,7 @@ def main():
     ap.add_argument("--model", default=""); ap.add_argument("--outdir", required=True); ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--n_per", type=int, default=100); ap.add_argument("--max_new_cot", type=int, default=1800); ap.add_argument("--max_new_reader", type=int, default=260)
     ap.add_argument("--bs", type=int, default=12); ap.add_argument("--arms", nargs="+", default=["reader", "cot"]); ap.add_argument("--device_map", default="auto")
-    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--n_demos", type=int, default=1); ap.add_argument("--thinking", action="store_true"); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--subs", nargs="+", default=SUB); ap.add_argument("--n_demos", type=int, default=1); ap.add_argument("--thinking", action="store_true"); ap.add_argument("--demo_subs", nargs="+", default=None); ap.add_argument("--oracle", action="store_true"); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     items = []
     for sub in a.subs:
         for d in load_sub("calm_lite_dataset", sub)[:a.n_per]:
@@ -198,7 +198,7 @@ def main():
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); t0 = time.time()
     key = lambda d: d.get("edges") or (d.get("di_edges", "") + " | " + bi_text(d))
     lite_edges = {key(i["d"]) for i in items}; demos = []
-    for sub in a.subs:   # demonstrations from the full dataset (not in Lite), one per subtask
+    for sub in (a.demo_subs or a.subs):   # demonstrations from the full dataset (not in Lite); --demo_subs takes them from other families (Round 100)
         cand = [d for d in load_sub("calm_dataset", sub)[5:400] if key(d) not in lite_edges and d["treatment"] != d["outcome"]]
         if ASK[sub] == "identifiable":      # demonstrations must show the confounded pairs
             cand = [d for d in cand if parse_bi(d["bi_edges"]) and len(d["di_edges"]) < 260] or cand
