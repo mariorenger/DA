@@ -1,0 +1,2364 @@
+sub,gold,pred,raw,ok,ok4,ok_tol
+ate-basic,0.0842999999999999,0.0842999999999999,"nodes: A=smku; B=eons; C=pgqh; D=arbu
+edges: A->B, A->C, D->B, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.8445; P(B=0|A=1)=0.9288",True,True,True
+ate-basic,0.0065999999999999,0.0065999999999999,"nodes: A=ahpi; B=lsrx; C=imah; D=ojko
+edges: A->B, A->C, B->D, C->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.4495; P(B=0|A=0)=0.4561",True,True,True
+ate-basic,0.0,,"nodes: A=physical health; B=temperature; C=amount of exercise; D=education level; E=employee performance
+edges: A->B, A->C, D->B, D->C, B->E, B->C, E->C
+treatment: E
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.0,,"nodes: A=level of education; B=employment status; C=income; D=happiness level
+edges: A->B, A->C, A->D
+treatment: C
+outcome: A
+query: ate
+probs:",False,False,True
+ate-basic,0.07286967,0.07286967,"ant; B=production output; C=efficiency of the plant's machinery; D=overall profitability of the plant
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=0,A=0)=0.2734; P(C=1|B=1,A=0)=0.3321; P(A=0)=0.5097; P(C=1|B=0,A=1)=0.3388; P(C=1|B=1,A=1)=0.4264; P(A=1)=0.4903",True,True,True
+ate-basic,0.0235098,0.0235098,"come level; B=job satisfaction; C=life satisfaction; D=education level; E=happiness level
+edges: A->B, A->C, D->B, D->E, B->E, B->C, E->C
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0,D=0)=0.5945; P(E=0|B=1,D=0)=0.5518; P(D=0)=0.1620; P(E=0|B=0,D=1)=0.2180; P(E=0|B=1,D=1)=0.1982; P(D=1)=0.8380",True,True,True
+ate-basic,0.35094958,0.35094958,"nodes: A=income; B=education level; C=job status; D=financial stability
+edges: A->B, A->C, A->D, B->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=0,A=0)=0.4204; P(C=1|B=1,A=0)=0.8009; P(A=0)=0.3562; P(C=1|B=0,A=1)=0.5220; P(C=1|B=1,A=1)=0.8566; P(A=1)=0.6438",True,True,True
+ate-basic,0.0671999999999999,0.0671999999999999,"nodes: A=etsq; B=ahcp; C=pcit; D=fqyq
+edges: A->B, A->C, B->C, D->C
+treatment: A
+outcome: B
+query: ate
+probs: P(B=1|A=1)=0.5094; P(B=1|A=0)=0.4422",True,True,True
+ate-basic,0.0,0.0,"nodes: A=sales performance; B=humidity level; C=amount of exercise; D=market demand; E=education level
+edges: A->B, A->D, A->E, C->B, C->D, E->D, E->E
+treatment: C
+outcome: A
+query: nde
+probs: P(A=1|C=1)=P(A=1|C=0)=P(B=1|C=1)=P(B=1|C=0)=P(D=1|C=1)=P(D=1|C=0)=P(E=1|C=1)=P(E=1|C=0)=",True,True,True
+ate-basic,0.0,0.0,"nodes: A=healthy diet; B=exercise regularly; C=cardiovascular health; D=healthy weight
+edges: A->B, A->C, B->D, D->C
+treatment: B
+outcome: A
+query: nde
+probs: P(A=1|B=1)=0.5; P(A=0|B=1)=0.5; P(A=1|B=0)=0.2; P(A=0|B=0)=0.8",True,True,True
+ate-basic,0.2421071999999999,,"ascular health; C=respiratory health; D=immune system; E=overall health
+edges: A->B, A->D, B->E, C->D, C->E, D->E
+treatment: C
+outcome: D
+query: ate
+probs: P(D=1|C=0,A=small)=0.3704; P(D=1|C=1,A=small)=0.7208; P(A=small)=0.3847; P(D=1|C=0,A=large)=0.7555; P(D=1|C=1,A=large)=0.9299; P(A=large)=0.6153",False,False,False
+ate-basic,0.1679999999999999,,"nodes: A=qyhw; B=zthn; C=mrwi
+edges: A->B, A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.6325; P(C=1|A=1)=0.4645",False,False,False
+ate-basic,0.0104294800000001,0.01042948,"nodes: A=healthy diet; B=exercise regularly; C=good cardiovascular health; D=healthy weight
+edges: A->C, A->B, B->D, D->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.4441; P(C=1|B=0,A=0)=0.4244; P(A=0)=0.1796; P(C=1|B=1,A=1)=0.8848; P(C=1|B=0,A=1)=0.8764; P(A=1)=0.8204",True,True,True
+ate-basic,0.0,,"nodes: A=gdan; B=vbdd; C=mwnd
+edges: A->B, A->C, B->C
+treatment: C
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.07121106,0.07121106,"nodes: A=zwyp; B=uniw; C=gqkb; D=rrej; E=vxat
+edges: A->C, A->D, A->E, B->C, B->D, B->E, C->D, D->E
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1, A=0)=0.2881; P(C=0|B=0, A=0)=0.4294; P(A=0)=0.1666; P(C=0|B=1, A=1)=0.8549; P(C=0|B=0, A=1)=0.9121; P(A=1)=0.8334",True,True,True
+ate-basic,0.0130774899999999,0.01307749,"nodes: A=traffic congestion; B=air pressure; C=income level; D=blood pressure; E=apearance
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: B
+outcome: E
+query: ate
+probs: P(E=1|B=1,A=0)=0.4531; P(E=1|B=0,A=0)=0.4467; P(A=0)=0.3517; P(E=1|B=1,A=1)=0.4562; P(E=1|B=0,A=1)=0.4395; P(A=1)=0.6483",True,True,True
+ate-basic,0.1074830999999999,0.1074830999999999,"nodes: A=work-life balance; B=stress level; C=appearance; D=employee performance
+edges: A->C, A->D, B->D, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0, A=0)=0.5299; P(C=0|B=1, A=0)=0.6382; P(A=0)=0.7277; P(C=0|B=0, A=1)=0.5397; P(C=0|B=1, A=1)=0.6450; P(A=1)=0.2723",True,True,True
+ate-basic,0.019892,0.0198919999999999,"nodes: A=number of hours spent studying; B=test score; C=grade in the class
+edges: A->B, B->C, A->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.3424; P(C=0|B=0,A=0)=0.3619; P(A=0)=0.44; P(C=0|B=1,A=1)=0.3026; P(C=0|B=0,A=1)=0.3228; P(A=1)=0.56",True,True,True
+ate-basic,0.0,,"nodes: A=htwb; B=jcwu; C=qguu; D=resg
+edges: B->C, C->D, D->C
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.1307,0.1307,"nodes: A=job satisfaction; B=air pressure; C=income level
+edges: A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.3497; P(C=0|A=1)=0.2190",True,True,True
+ate-basic,0.31917584,0.31917584,"nodes: A=government policies; B=physical health; C=amount of exercise; D=employee performance
+edges: A->B, A->C, B->D, C->D
+treatment: B
+outcome: D
+query: ate
+probs: P(D=1|B=0,A=0)=0.7279; P(D=1|B=1,A=0)=0.3998; P(A=0)=0.5352; P(D=1|B=0,A=1)=0.7435; P(D=1|B=1,A=1)=0.4346; P(A=1)=0.4648",True,True,True
+ate-basic,0.2344,,"nodes: A=nlta; B=vhuj; C=huit; D=xyrs; E=nxur
+edges: A->B, A->C, B->D, B->E, C->E, D->E, D->C, E->C
+treatment: B
+outcome: D
+query: ate
+probs: P(D=1|B=0)=0.3740; P(D=1|B=1)=0.1396",False,False,False
+ate-basic,0.0412584,0.0412583999999999,"government policies; B=education level; C=sales performance; D=blood pressure; E=rainfall
+edges: A->B, A->E, C->B, C->D, B->D, B->E, D->E
+treatment: B
+outcome: D
+query: ate
+probs: P(D=0|B=0,C=0)=0.9212; P(D=0|B=1,C=0)=0.9926; P(C=0)=0.3390; P(D=0|B=0,C=1)=0.9726; P(D=0|B=1,C=1)=0.9984; P(C=1)=0.6610",True,True,True
+ate-basic,0.2719,0.2719,"nodes: A=level of education; B=job performance rating; C=salary; D=years of work experience
+edges: A->B, A->C, D->B, D->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.4446; P(B=0|A=1)=0.1727",True,True,True
+ate-basic,0.0,,"nodes: A=wheather condition; B=temperature; C=government policies
+edges: A->C, B->C
+treatment: C
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.0,,"nodes: A=waking up in the morning; B=drinking a cup of coffee; C=feeling more alert and energized; D=being more productive throughout the day
+edges: A->B, B->C, C->D
+treatment: D
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.0,,"nodes: A=nbzs; B=bqct; C=adyg; D=kvwx
+edges: B->A, D->B, B->C
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,False
+ate-basic,0.2052085899999999,0.20520859,"nodes: A=rewt; B=mtwz; C=mrdz
+edges: A->C, A->B, B->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.7720; P(C=1|B=0,A=0)=0.5623; P(A=0)=0.6623; P(C=1|B=1,A=1)=0.7863; P(C=1|B=0,A=1)=0.5899; P(A=1)=0.3377",True,True,True
+ate-basic,0.0,0.0,"nodes: A=exercise; B=cardiovascular health; C=respiratory health; D=immune system; E=overall health
+edges: A->B, A->D, B->C, B->E, C->D, C->E, D->E
+treatment: C
+outcome: A
+query: nde
+probs: P(A=0|C=1)=0.1234",True,True,True
+ate-basic,0.2800192,0.2800192,"nodes: A=zgcj; B=lscu; C=azgg; D=zens
+edges: A->D, A->C, B->D, C->D
+treatment: B
+outcome: D
+query: ate
+probs: P(D=1|B=0,A=0)=0.3544; P(D=1|B=1,A=0)=0.6461; P(A=0)=0.3720; P(D=1|B=0,A=1)=0.1446; P(D=1|B=1,A=1)=0.4177; P(A=1)=0.6280",True,True,True
+ate-basic,0.11704748,,"nodes: A=gdan; B=vbdd; C=mwnd
+edges: A->C, B->C, A->B
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.4394; P(C=1|B=1,A=0)=0.3066; P(A=0)=0.6428; P(A=1)=0.3572",False,False,False
+ate-basic,0.0,,"nodes: A=stress level; B=rainfull; C=severity of respiratory illnesses; D=air pressure
+edges: A->C, B->C, C->D
+treatment: D
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.4289,0.4289,"nodes: A=weather conditions; B=crop yield; C=harvest quality; D=temperature
+edges: A->B, A->C, D->B, D->C, B->C
+treatment: D
+outcome: B
+query: ate
+probs: P(B=1|D=0)=0.4827; P(B=1|D=1)=0.0538",True,True,True
+ate-basic,0.0292,0.0292,"nodes: A=lnco; B=pugj; C=gunr
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1)=0.4295; P(C=1|B=0)=0.4003",True,True,True
+ate-basic,0.0,,"nodes: A=htwb; B=jcwu; C=resg; D=qguu
+edges: A->D, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs:",False,False,True
+ate-basic,0.0705999999999999,0.0706,"nodes: A=air pressure; B=physical health; C=traffic congestion; D=sales performance
+edges: A->D, A->B, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0)=0.1803; P(D=0|C=1)=0.1097",True,True,True
+ate-basic,0.0,,"nodes: A=temperature; B=stress level; C=blood pressure; D=work-life balance
+edges: A->B, A->C, B->C, C->D, B->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1)=0.5; P(C=1|B=0)=0.6",False,False,False
+ate-basic,0.0062999999999999,0.0062999999999999,"nodes: A=mental health; B=temperature; C=government policies
+edges: A->B, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.6527; P(B=0|A=1)=0.6464",True,True,True
+ate-basic,0.1049,0.1049,"nodes: A=hjzh; B=enkc; C=alzb; D=dtfn
+edges: A->B, A->C, D->B, D->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.7070; P(B=0|A=1)=0.6021",True,True,True
+ate-basic,0.2462999999999999,0.2462999999999999,"nodes: A=amount of rainfall; B=crop yield; C=groundwater level
+edges: A->B, A->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.7420; P(C=1|A=1)=0.9883",True,True,True
+ate-basic,0.0,0.0,"nodes: A=education level; B=job performance; C=income level; D=happiness level
+edges: A->B, A->C, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0)=0.1234",True,True,True
+ate-basic,0.1659,0.1659,"nodes: A=tavp; B=wkhi; C=u; D=sund
+edges: A->B, A->C, A->D, B->D, C->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.8035; P(B=0|A=1)=0.6376",True,True,True
+ate-basic,0.1101,0.1101,"nodes: A=sleep; B=productivity level; C=overall health; D=exercise
+edges: A->B, A->C, B->C, D->C
+treatment: A
+outcome: B
+query: ate
+probs: P(B=0|A=0)=0.3669; P(B=0|A=1)=0.2568",True,True,True
+ate-basic,0.17124238,0.17124238,"nodes: A=jzav; B=ahlq; C=fekt; D=zpil
+edges: A->B, A->C, A->D, B->C, B->D, C->D
+treatment: B
+outcome: D
+query: ate
+probs: P(D=0|B=0,A=0)=0.6444; P(D=0|B=1,A=0)=0.8140; P(A=0)=0.4702; P(D=0|B=0,A=1)=0.2628; P(D=0|B=1,A=1)=0.4355; P(A=1)=0.5298",True,True,True
+ate-basic,0.2524,0.2524,"nodes: A=income level; B=employee performance; C=market demand
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0)=0.3762; P(C=1|B=1)=0.6286",True,True,True
+ate-basic,0.0,,"nodes: A=yens; B=mnjp; C=kttf
+edges: A->C, B->C
+treatment: C
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.2897999999999999,0.2897999999999999,"nodes: A=apearance; B=education level; C=traffic congestion; D=wheather condition; E=government policies
+edges: A->D, B->D, C->D, D->E
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=0)=0.4243; P(D=1|A=1)=0.7141",True,True,True
+ate-basic,0.3326,0.3326,"nodes: A=hours studied; B=grade on test; C=academic performance; D=sleep
+edges: A->B, A->C, B->C, D->C
+treatment: A
+outcome: B
+query: ate
+probs: P(B=0|A=0)=0.5016; P(B=0|A=1)=0.1690",True,True,True
+ate-basic,0.19094324,0.19094324,"nodes: A=ahpi; B=lsrx; C=imah; D=ojko
+edges: A->B, A->C, B->D, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0, B=0)=0.4669; P(D=0|C=1, B=0)=0.6585; P(B=0)=0.4527; P(D=0|C=0, B=1)=0.4710; P(D=0|C=1, B=1)=0.6614; P(B=1)=0.5473",True,True,True
+ate-basic,0.1057921599999999,0.1057921599999999,"A=level of education; B=job experience; C=job performance; D=salary; E=skills proficiency
+edges: A->B, A->C, A->D, B->E, B->C, E->C, E->D
+treatment: B
+outcome: D
+query: ate
+probs: P(D=0|B=1,A=0)=0.4249; P(D=0|B=0,A=0)=0.5347; P(A=0)=0.4584; P(D=0|B=1,A=1)=0.2992; P(D=0|B=0,A=1)=0.4016; P(A=1)=0.5416",True,True,True
+ate-basic,0.0173,0.0173,"nodes: A=ouqo; B=vepk; C=dyam; D=diih
+edges: A->D, A->C, C->D, B->C
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=0)=0.2402; P(D=1|A=1)=0.2229",True,True,True
+ate-basic,0.2561,0.2561,"nodes: A=income level; B=savings amount; C=credit score; D=loan approval status
+edges: A->B, A->C, A->D, B->D, C->D
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=0)=0.6007; P(D=1|A=1)=0.8568",True,True,True
+ate-basic,0.2127756899999999,0.2127756899999999,"nodes: A=mental health; B=traffic congestion; C=sales performance; D=employee performance
+edges: A->C, A->D, B->C, B->D, C->D
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=0,A=0)=0.4511; P(C=1|B=1,A=0)=0.7538; P(A=0)=0.3203; P(C=1|B=0,A=1)=0.1005; P(C=1|B=1,A=1)=0.2709; P(A=1)=0.6797",True,True,True
+ate-basic,0.2761,0.2761,"nodes: A=mental health; B=traffic congestion; C=sales performance; D=employee performance
+edges: A->B, A->C, C->D, B->D
+treatment: A
+outcome: B
+query: ate
+probs: P(B=0|A=0)=0.5633; P(B=0|A=1)=0.2872",True,True,True
+ate-basic,0.0,,"nodes: A=employee performance; B=blood pressure; C=job satisfaction; D=apearance
+edges: A->B, A->C, A->D, B->C, B->D, C->D
+treatment: B
+outcome: A
+query: ate
+probs:",False,False,True
+ate-basic,0.0,0.0,"nodes: A=education level; B=job performance; C=salary level; D=years of work experience
+edges: A->B, A->C, D->B, B->C
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=1)=0.5; P(D=1|C=0)=0.6",True,True,True
+ate-basic,0.0,,"nodes: A=rainfull; B=government policies; C=severity of respiratory illnesses; D=physical health
+edges: A->C, A->D, B->C, B->D
+treatment: A
+outcome: B
+query: ate
+probs:",False,False,True
+ate-basic,0.006,0.0,"nodes: A=patient's exercise habits; B=patient's diet; C=patient's stress levels; D=patient's overall health; E=patient's life expectancy
+edges: A->D, B->D, C->D, D->E
+treatment: C
+outcome: E
+query: nde
+probs: P(E=0|C=1)=0.0795; P(E=0|C=0)=0.0735",False,False,False
+ate-basic,0.0,,"nodes: A=government policies; B=mental health; C=temperature; D=apearance
+edges: B->A, C->B, D->C
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,False
+ate-basic,0.11680662,0.11680662,"nodes: A=work-life balance; B=stress level; C=employee performance; D=apearance
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: ate
+probs: P(C=0|B=1, A=0)=0.9802; P(C=0|B=0, A=0)=0.8360; P(A=0)=0.7277; P(C=0|B=1, A=1)=0.9937; P(C=0|B=0, A=1)=0.9501; P(A=1)=0.2723",True,True,True
+ate-basic,0.0102999999999999,0.0,"nodes: A=lnco; B=pugj; C=gunr
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.59; P(C=0|A=1)=0.6003",False,False,False
+ate-basic,0.00431295,0.00431295,"nodes: A=work-life balance; B=amount of exercise; C=apearance
+edges: A->C, A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.2566; P(C=0|B=0,A=0)=0.2287; P(A=0)=0.1633; P(C=0|B=1,A=1)=0.1181; P(C=0|B=0,A=1)=0.1287; P(A=1)=0.8367",True,True,True
+ate-basic,0.0,,"nodes: A=talent; B=job satisfaction; C=traffic congestion; D=sales performance
+edges: A->B, B->C, B->D
+treatment: C
+outcome: D
+query: nde
+probs:",False,False,True
+ate-basic,0.297,0.297,"nodes: A=talent; B=sales performance; C=education level; D=mental health
+edges: A->B, A->D, B->C, C->D
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=0)=0.6848; P(D=1|A=1)=0.9818",True,True,True
+ate-basic,0.190589,0.190589,"nodes: A=level of education; B=job experience; C=salary; D=job performance
+edges: A->B, A->D, B->C, B->D, C->D
+treatment: B
+outcome: D
+query: ate
+probs: P(D=1|B=0,A=0)=0.7267; P(D=1|B=1,A=0)=0.9333; P(A=0)=0.2884; P(D=1|B=0,A=1)=0.7610; P(D=1|B=1,A=1)=0.9451; P(A=1)=0.7116",True,True,True
+ate-basic,0.2,0.2,"nodes: A=weather forecast; B=decision to bring an umbrella; C=whether the person stays dry; D=whether the person gets wet
+edges: A->B, B->C, B->D
+treatment: A
+outcome: B
+query: ate
+probs: P(B=1|A=1)=0.6013; P(B=1|A=0)=0.8013",True,True,True
+ate-basic,0.0,,"nodes: A=sales performance; B=income level; C=employee performance
+edges: A->B, C->B
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.1234",False,False,False
+ate-basic,0.31482896,0.31482896,"nodes: A=severity of respiratory illnesses; B=job satisfaction; C=temperature
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.5331; P(C=1|B=0,A=0)=0.9395; P(A=0)=0.6146; P(C=1|B=1,A=1)=0.8146; P(C=1|B=0,A=1)=0.9834; P(A=1)=0.3854",True,True,True
+ate-basic,0.0,,"nodes: A=temperature; B=crop growth; C=harvest yield
+edges: A->B, B->C
+treatment: C
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.1791329799999999,0.17913298,"nodes: A=education level; B=job performance; C=happiness level; D=income level
+edges: A->B, A->D, B->C, D->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1,A=0)=0.1076; P(C=1|B=0,A=0)=0.3016; P(A=0)=0.2783; P(C=1|B=1,A=1)=0.0913; P(C=1|B=0,A=1)=0.2647; P(A=1)=0.7217",True,True,True
+ate-basic,0.0,,"nodes: A=pmfi; B=gstf; C=cldj; D=kcou
+edges: A->B, A->C, A->D
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.4467,,"nodes: A=healthy diet; B=exercise regularly; C=cardiovascular health; D=healthy weight
+edges: A->B, A->C, B->D, D->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=1)=0.1180; P(C=0|A=0)=0.5647",False,False,False
+ate-basic,0.0,,"nodes: A=apearance; B=stress level; C=blood pressure; D=respiratory illnesses; E=job satisfaction
+edges: A->B, A->C, A->D, B->C, B->D, B->E, C->D, D->E
+treatment: E
+outcome: B
+query: ate
+probs:",False,False,True
+ate-basic,0.00407606,0.00407606,"nodes: A=physical health; B=air pressure; C=quality of teaching
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.2502; P(C=1|B=1,A=0)=0.2609; P(A=0)=0.5834; P(C=1|B=0,A=1)=0.0418; P(C=1|B=1,A=1)=0.0366; P(A=1)=0.4166",True,True,True
+ate-basic,0.0206,0.0,"nodes: A=nlta; B=vhuj; C=xyrs; D=huit; E=nxur
+edges: A->B, A->D, B->C, B->E, C->D, C->E, D->E, E->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.8199; P(C=0|A=1)=0.8405",False,False,False
+ate-basic,0.25072448,0.25072448,"nodes: A=level of education; B=income level; C=job satisfaction; D=overall happiness
+edges: A->B, A->C, B->C, C->D
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.8285; P(C=1|B=0,A=0)=0.5588; P(A=0)=0.6272; P(C=1|B=1,A=1)=0.8772; P(C=1|B=0,A=1)=0.6584; P(A=1)=0.3728",True,True,True
+ate-basic,0.01042948,0.01042948,"nodes: A=healthy diet; B=exercise regularly; C=cardiovascular health; D=healthy weight
+edges: A->C, A->B, B->D, D->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=0|B=1,A=0)=0.5559; P(C=0|B=0,A=0)=0.5756; P(A=0)=0.1796; P(C=0|B=1,A=1)=0.1152; P(C=0|B=0,A=1)=0.1236; P(A=1)=0.8204",True,True,True
+ate-basic,0.2036945400000001,0.20369454,"nodes: A=education level; B=physical health; C=wheather condition; D=mental health
+edges: A->B, A->D, B->D, B->C, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0,B=0)=0.2624; P(D=0|C=1,B=0)=0.7248; P(B=0)=0.2694; P(D=0|C=0,B=1)=0.8802; P(D=0|C=1,B=1)=0.9885; P(B=1)=0.7306",True,True,True
+ate-basic,0.0,,"nodes: A=education level; B=salary; C=job title; D=income
+edges: A->B, A->C, D->C
+treatment: C
+outcome: A
+query: nde
+probs:",False,False,True
+ate-basic,0.0,0.0,"nodes: A=education level; B=job performance; C=happiness level; D=income level
+edges: A->B, A->D, B->C, D->C
+treatment: D
+outcome: A
+query: nde
+probs: P(A=0|D=0)=0.5; P(A=0|D=1)=0.3",True,True,True
+ate-basic,0.35642084,0.35642084,"nodes: A=temperature; B=humidity; C=rainfall; D=crop yield
+edges: A->B, A->C, B->C, C->D
+treatment: C
+outcome: D
+query: ate
+probs: P(D=1|C=0,A=0)=0.6877; P(D=1|C=1,A=0)=0.9437; P(A=0)=0.4124; P(D=1|C=0,A=1)=0.4295; P(D=1|C=1,A=1)=0.8564; P(A=1)=0.5876",True,True,True
+ate-basic,0.0233999999999999,,"nodes: A=weather conditions; B=number of people going to the beach; C=amount of trash left on the beach
+edges: A->B, A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.4166; P(C=0|A=1)=0.44",False,False,False
+ate-basic,0.0,,"nodes: A=environmental pollution; B=respiratory diseases; C=exposure to toxic chemicals
+edges: B->A, C->B
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,False
+ate-basic,0.0,,"nodes: A=vfvq; B=dupa; C=xizv; D=fbzr
+edges: A->B, A->D, C->B
+treatment: B
+outcome: C
+query: nde
+probs:",False,False,True
+ate-basic,0.1536,0.1536,"nodes: A=severity of respiratory illnesses; B=blood pressure; C=air pressure; D=education level
+edges: A->B, A->C, D->B, D->C, B->C
+treatment: A
+outcome: C
+query: ate
+probs: P(C=1|A=1)=0.9745; P(C=1|A=0)=0.8209",True,True,True
+ate-basic,0.0,,"nodes: A=studies for exam; B=understands material; C=well-prepared; D=performs well on exam; E=final grade
+edges: A->B, A->C, A->D, B->C, B->D, C->D, D->E
+treatment: E
+outcome: D
+query: nde
+probs:",False,False,True
+ate-basic,0.20520859,0.20520859,"nodes: A=rewt; B=mtwz; C=mrdz
+edges: A->C, A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.2280; P(C=0|B=0,A=0)=0.4377; P(A=0)=0.6623; P(C=0|B=1,A=1)=0.2137; P(C=0|B=0,A=1)=0.4101; P(A=1)=0.3377",True,True,True
+ate-basic,0.0,,"nodes: A=musg; B=xrdt; C=bcij; D=qbfp; E=qmsx
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: E
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.04247927,0.0424792699999999,"nodes: A=traffic congestion; B=air pressure; C=income level; D=blood pressure; E=apearance
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: C
+outcome: E
+query: ate
+probs: P(E=1|C=0,B=0)=0.4740; P(E=1|C=1,B=0)=0.4336; P(B=0)=0.9547; P(E=1|C=0,B=1)=0.5322; P(E=1|C=1,B=1)=0.4459; P(B=1)=0.0453",True,True,True
+ate-basic,0.0,,"nodes: A=talent; B=sales performance; C=mental health; D=education level
+edges: A->B, A->C, D->C, B->D
+treatment: C
+outcome: B
+query: nde
+probs: P(B=1|C=1)=...; P(B=1|C=0)=...",False,False,False
+ate-basic,0.0226,,"nodes: A=waking up; B=drinking a cup of coffee; C=feeling more alert and energized; D=being more productive
+edges: A->B, B->C, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=tired|B=decaffeinated)=0.8707; P(C=tired|B=caffeinated)=0.8481",False,False,False
+ate-basic,0.0,,"nodes: A=wvif; B=amdi; C=qlhq
+edges: A->B, A->C
+treatment: C
+outcome: B
+query: nde
+probs:",False,False,True
+ate-basic,0.24175907,,"nodes: A=respiratory health; B=cardiovascular health; C=immune system; D=overall health
+edges: A->C, A->D, B->C, B->D, C->D
+treatment: A
+outcome: C
+query: ate
+probs: P(C=1|D=0, B=0)=0.8417; P(C=1|D=0, B=1)=0.5967; P(B=0)=0.5791; P(C=1|D=1, B=0)=0.8594; P(C=1|D=1, B=1)=0.6221; P(B=1)=0.4209",False,False,False
+ate-basic,0.1551,0.1551,"nodes: A=rewt; B=mtwz; C=mrdz
+edges: A->B, A->C, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.6696; P(B=0|A=0)=0.8247",True,True,True
+ate-basic,0.0391722499999999,0.0391722499999999,"nodes: A=government policies; B=traffic congestion; C=work-life balance; D=appearence
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.9282; P(C=0|B=1,A=0)=0.9008; P(A=0)=0.4575; P(C=0|B=0,A=1)=0.2686; P(C=0|B=1,A=1)=0.2195; P(A=1)=0.5425",True,True,True
+ate-basic,0.0,0.0,"nodes: A=manufacturing plant; B=production output; C=efficiency of machinery; D=overall profitability
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: A
+query: nde
+probs: P(A=1|B=1)=0.5; P(A=1|B=0)=0.3",True,True,True
+ate-basic,0.2377659999999999,0.2377659999999999,"nodes: A=vate; B=gewg; C=gavm; D=rrch
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0,A=0)=0.5461; P(D=0|B=1,A=0)=0.7741; P(A=0)=0.7430; P(D=0|B=0,A=1)=0.4313; P(D=0|B=1,A=1)=0.6973; P(A=1)=0.2570",True,True,True
+ate-basic,0.1405,0.1405,"nodes: A=pasq; B=bvzl; C=novl
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0)=0.2533; P(C=1|B=1)=0.1128",True,True,True
+ate-basic,0.14574965,0.14574965,"nodes: A=work-life balance; B=mental health; C=government policies
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.4135; P(C=1|B=0,A=0)=0.5728; P(A=0)=0.6183; P(C=1|B=1,A=1)=0.184; P(C=1|B=0,A=1)=0.3078; P(A=1)=0.3817",True,True,True
+ate-basic,0.3679,0.3679,"nodes: A=kdns; B=jazt; C=ftog
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0)=0.5562; P(C=1|B=1)=0.9241",True,True,True
+ate-hard,0.3625,0.3625,"nodes: A=talent; B=market demand; C=education level; D=rainfull; E=quality of teaching; F=work-life balance; G=wheather condition
+edges: A->E, A->D, A->F, E->D, E->F, D->F, C->D, C->F, E->G
+treatment: A
+outcome: E
+query: ate
+probs: P(E=1|A=1)=0.0673; P(E=1|A=0)=0.4298",True,True,True
+ate-hard,0.0423999999999999,0.0423999999999999,"nodes: A=company performance; B=financial success; C=employee satisfaction; D=employee productivity; E=marketing strategy; F=customer satisfaction
+edges: A->B, A->C, A->E, E->B, E->F, C->D, C->B
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=1)=0.3545; P(D=1|A=0)=0.3121",True,True,True
+ate-hard,0.0221,,"g; C=eats a balanced diet; D=requires medical treatment; E=has high blood pressure; F=has diabetes; G=has lung cancer; H=has respiratory issues
+edges: A->B, C->D, D->E, D->F, D->G, E->G, E->H, F->G, F->H, G->H, G->B, H->D
+treatment: A
+outcome: B
+query: ate
+probs: P(B=1|A=1)=0.7178; P(B=1|A=0)=0.6957",False,False,False
+ate-hard,0.0,0.0,"nodes: A=thpp; B=mhgf; C=ixkj; D=ingp; E=cqgw; F=jsjo
+edges: A->C, A->D, A->E, B->C, B->E, F->C, F->D, C->D, E->C
+treatment: B
+outcome: A
+query: nde
+probs: P(A=0|B=0)=0.5; P(A=0|B=1)=0.5",True,True,True
+ate-hard,0.0047999999999999,0.0047999999999999,"=weather forecast; B=body weight; C=amount of exercise; D=blood pressure; E=medication taken; F=type of diet; G=stress level; H=cholesterol level; I=heart disease risk
+edges: A->B, C->B, C->D, C->E, F->D, B->H, G->E, H->I
+treatment: A
+outcome: I
+query: ate
+probs: P(I=0|A=0)=0.4308; P(I=0|A=1)=0.4356",True,True,True
+ate-hard,0.10062942,,"stress level; C=apearance; D=blood pressure; E=talent; F=employee performance
+edges: A->B, A->C, A->D, C->D, C->F, B->F, B->E, D->E, F->E
+treatment: B
+outcome: E
+query: ate
+probs: P(E=1|B=0,D=0)=0.5623; P(E=1|B=1,D=0)=0.6681; P(D=0)=0.8034; P(E=1|B=0,D=1)=0.7483; P(E=1|B=1,D=1)=0.8278; P(D=1)=0.1966",False,False,False
+ate-hard,0.0,0.0,"nodes: A=weather conditions; B=temperature; C=crop yield; D=humidity; E=plant growth; F=harvest quality; G=air quality; H=pollution level
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, H->C, H->F
+treatment: C
+outcome: B
+query: nde
+probs: P(B=0|C=1)=0.1234; P(B=0|C=0)=0.5678",True,True,True
+ate-hard,0.0,,"nodes: A=qkya; B=vjym; C=lzwc; D=wkbo; E=xkui; F=nlwd
+edges: A->B, A->D, C->D, C->E, E->D, F->D, D->E
+treatment: E
+outcome: C
+query: nde
+probs:",False,False,True
+ate-hard,0.0412999999999999,0.0412999999999998,"er forecast; B=body weight; C=amount of exercise; D=blood pressure; E=medication taken; F=type of diet; G=stress level; H=cholesterol level; I=heart disease risk
+edges: A->B, C->B, C->D, C->E, F->D, B->H, G->E, H->E, H->I
+treatment: C
+outcome: H
+query: ate
+probs: P(H=0|C=1)=0.2729; P(H=0|C=0)=0.2316",True,True,True
+ate-hard,0.155,0.155,"nodes: A=talent; B=market demand; C=education level; D=rainfull; E=quality of teaching; F=work-life balance; G=wheather condition
+edges: A->D, A->E, A->F, B->C, C->D, C->F, E->D, E->G
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=1)=0.1475; P(D=1|A=0)=0.3025",True,True,True
+ate-hard,0.0026989999999999,,"ood pressure; E=mental health; F=humidity level; G=job satisfaction
+edges: A->B, A->C, A->D, A->E, F->G, F->B, E->C, E->B, G->C, G->B
+treatment: F
+outcome: B
+query: ate
+probs: P(B=1|F=1, G=0)=0.1572; P(B=1|F=0, G=0)=0.1616; P(G=0)=0.3700; P(B=1|F=1, G=1)=0.0912; P(B=1|F=0, G=1)=0.0929; P(G=1)=0.6300",False,False,False
+ate-hard,0.0431683599999999,0.0431683599999999,"D=sales department; E=product development department; F=customer satisfaction
+edges: A->B, A->C, A->D, A->E, C->E, C->B, D->B, D->F, E->F
+treatment: E
+outcome: F
+query: ate
+probs: P(F=1|E=1,D=0)=0.8269; P(F=1|E=0,D=0)=0.7104; P(D=0)=0.1393; P(F=1|E=1,D=1)=0.9562; P(F=1|E=0,D=1)=0.9249; P(D=1)=0.8607",True,True,True
+ate-hard,0.0509194,0.0509194,"xtracurricular activities; F=sleep duration; G=academic performance; H=grades
+edges: A->B, A->C, D->G, E->G, F->G, C->G, D->H, B->H, G->H
+treatment: C
+outcome: H
+query: ate
+probs: P(H=1|C=1,B=0)=0.4578; P(H=1|C=0,B=0)=0.5261; P(B=0)=0.1916; P(H=1|C=1,B=1)=0.3581; P(H=1|C=0,B=1)=0.4049; P(B=1)=0.8084",True,True,True
+ate-hard,0.0,0.0,"=humidity level; E=rainfall; F=traffic congestion; G=income level
+edges: A->B, A->C, D->C, D->B, D->E, B->E, B->C, F->C, F->G, C->E
+treatment: F
+outcome: A
+query: nde
+probs: P(C=1|F=0)=0.5; P(C=0|F=0)=0.5; P(C=1|F=1)=0.6; P(C=0|F=1)=0.4; P(A=1|C=1)=0.7; P(A=0|C=1)=0.3; P(A=1|C=0)=0.2; P(A=0|C=0)=0.8",True,True,True
+ate-hard,0.17127975,0.1712797499999999,"engagement; F=customer satisfaction; G=customer loyalty; H=customer retention
+edges: A->B, A->C, A->D, A->E, C->F, C->B, F->G, E->H, G->H
+treatment: G
+outcome: H
+query: ate
+probs: P(H=1|G=1,A=0)=0.9020, P(H=1|G=0,A=0)=0.6985, P(A=0)=0.1025, P(H=1|G=1,A=1)=0.9363, P(H=1|G=0,A=1)=0.7687, P(A=1)=0.8975",True,True,True
+ate-hard,0.12026839,0.12026839,"vel; E=mental health; F=blood pressure; G=work-life balance; H=employee performance
+edges: A->B, C->B, D->G, E->F, E->G, E->H, F->B, G->B
+treatment: F
+outcome: B
+query: ate
+probs: P(B=1|F=1,E=0)=0.5453; P(B=1|F=0,E=0)=0.6669; P(E=0)=0.2167; P(B=1|F=1,E=1)=0.5811; P(B=1|F=0,E=1)=0.7010; P(E=1)=0.7833",True,True,True
+ate-hard,0.0373363,0.0373363,"es performance; C=blood pressure; D=temperature; E=education level; F=quality of teaching
+edges: A->C, B->C, B->D, C->D, C->E, E->F, F->D
+treatment: C
+outcome: D
+query: ate
+probs: P(D=1|C=0,B=0)=0.4910; P(D=1|C=1,B=0)=0.4523; P(B=0)=0.4755; P(D=1|C=0,B=1)=0.3517; P(D=1|C=1,B=1)=0.3156; P(B=1)=0.5245",True,True,True
+ate-hard,0.11083596,0.1108359599999999,"n; E=extracurricular activities; F=sleep duration; G=academic performance; H=grades
+edges: A->B, A->C, D->G, E->G, F->G, C->G, B->G, G->H
+treatment: B
+outcome: H
+query: ate
+probs: P(H=0|B=1,A=0)=0.3848; P(H=0|B=0,A=0)=0.5101; P(A=0)=0.5708; P(H=0|B=1,A=1)=0.3847; P(H=0|B=0,A=1)=0.4763; P(A=1)=0.4292",True,True,True
+ate-hard,0.0,,"nodes: A=lsbp; B=hpwi; C=xtcc; D=gtru; E=anfo; F=yxlp; G=fobe
+edges: A->B, A->C, A->D, B->C, B->E, Y->E, Y->G, Z->G
+treatment: B
+outcome: F
+query: nde
+probs:",False,False,True
+ate-hard,0.003032,0.0,"nodes: A=znht; B=rpgn; C=criy; D=lluj; E=dpyz; F=hvpw; G=qtoi
+edges: A->C, A->D, D->C, D->F, F->C, C->G, E->G, L->G
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0, A=0)=0.3763; P(C=1|B=1, A=0)=0.3665; P(A=0)=0.3232; P(C=1|B=0, A=1)=0.1983; P(C=1|B=1, A=1)=0.1985; P(A=1)=0.6768",False,False,False
+ate-hard,0.0923,0.0923,"nodes: A=mxyu; B=qoyt; C=maiv; D=drfx; E=khio; F=rumi; G=wjdh
+edges: A->C, A->D, A->E, D->E, B->G, F->B
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.5924; P(C=0|A=1)=0.5001",True,True,True
+ate-hard,0.0,0.0,"nodes: A=weather conditions; B=road conditions; C=traffic congestion; D=arrival time; E=availability of public transportation; F=travel time; G=productivity at work
+edges: A->B, C->D, C->E, C->F, C->G, F->D, B->D, D->G
+treatment: E
+outcome: F
+query: nde
+probs: P(F=1|E=0)=0.5; P(F=1|E=1)=0.4",True,True,True
+ate-hard,0.0095469999999999,0.009547,"loyee satisfaction; F=marketing strategy; G=business growth
+edges: A->B, A->C, A->D, A->E, A->G, B->C, B->G, F->B, F->G, D->C, D->E, D->G
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=0,A=0)=0.8743; P(C=1|B=1,A=0)=0.8910; P(A=0)=0.3780; P(C=1|B=0,A=1)=0.9536; P(C=1|B=1,A=1)=0.9588; P(A=1)=0.6220",True,True,True
+ate-hard,0.2426,0.2426,"des: A=temperature; B=market demand; C=education level; D=sales performance; E=stress level; F=job satisfaction; G=government policies; H=blood pressure; I=weather condition
+edges: A->B, C->D, C->E, F->I, G->D, H->I, H->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0)=0.6537; P(D=0|C=1)=0.8963",True,True,True
+ate-hard,0.14401308,0.1440130799999999,"nodes: A=mqke; B=wloc; C=oays; D=snoh; E=zqul; F=qogg; G=mczg; H=ffnt
+edges: A->B, A->C, A->D, B->G, B->F, D->F, D->E, F->G, H->G
+treatment: B
+outcome: G
+query: ate
+probs: P(G=0|B=1,D=0)=0.0837; P(G=0|B=0,D=0)=0.1946; P(D=0)=0.0903; P(G=0|B=1,D=1)=0.0949; P(G=0|B=0,D=1)=0.2422; P(D=1)=0.9097",True,True,True
+ate-hard,0.0397,,"nodes: A=company; B=employee satisfaction; C=employee engagement; D=employee productivity; E=employee performance; F=work-life balance
+edges: A->B, A->C, A->D, A->E, A->F, B->C, B->D, B->E, F->E, F->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0)=0.0453; P(C=0|B=1)=0.0056",False,False,False
+ate-hard,0.0,,"nodes: A=ceo; B=reputation; C=marketing strategy; D=financial performance; E=sales revenue; F=profitability; G=customer satisfaction; H=market share
+edges: A->B, A->C, A->D, A->E, C->E, C->F, D->G, D->B, E->F, G->H
+treatment: G
+outcome: B
+query: nde
+probs:",False,False,True
+ate-hard,0.1779066,0.1779066,"ment; D=sales department; E=product development department; F=customer satisfaction
+edges: A->B, A->C, A->D, A->E, C->E, C->B, D->F, E->F
+treatment: D
+outcome: F
+query: ate
+probs: P(F=1|D=0,E=0)=0.7104; P(F=1|D=1,E=0)=0.9249; P(E=0)=0.5705; P(F=1|D=0,E=1)=0.8269; P(F=1|D=1,E=1)=0.9562; P(E=1)=0.4295",True,True,True
+ate-hard,0.0,,"nodes: A=weather conditions; B=temperature; C=crop yield; D=air pollution; E=humidity; F=ocean currents; G=rainfall; H=soil fertility
+edges: A->B, A->C, D->C, B->C, B->E, F->G, E->H, H->H, H->C, H->G
+treatment: G
+outcome: H
+query: nde
+probs:",False,False,True
+ate-hard,0.0,,"nodes: A=viku; B=fajy; C=tvse; D=imyc; E=swur; F=bofs; G=kidt
+edges: A->G, A->C, A->D, B->C, B->F, C->G, D->F, F->G
+treatment: E
+outcome: G
+query: nde
+probs:",False,False,True
+ate-hard,0.0,,"nodes: A=severity of respiratory illnesses; B=sales performance; C=quality of teaching; D=blood pressure; E=temperature; F=education level
+edges: A->D, B->D, B->E, D->F, F->E, E->F
+treatment: C
+outcome: B
+query: nde
+probs:",False,False,True
+ate-hard,0.2421,0.2420999999999999,"nodes: A=twpn; B=qfrl; C=qsxf; D=ugzn; E=zmph; F=vevv; G=aqph; H=rkzv
+edges: A->B, A->C, A->D, E->D, E->F, E->G, E->H, F->B, F->C, G->H, H->C
+treatment: E
+outcome: F
+query: nde
+probs: P(F=0|E=1)=0.3304; P(F=0|E=0)=0.0883",True,True,True
+ate-hard,0.0,,"nodes: A=weather conditions; B=temperature; C=crop yield; D=humidity; E=plant growth; F=harvest quality; G=air quality; H=pollution level
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: E
+outcome: D
+query: nde
+probs:",False,False,True
+ate-hard,0.0604,0.0604,"nodes: A=glxo; B=tsyz; C=zumf; D=isza; E=wsjp; F=adux; G=qroj
+edges: A->C, A->F, B->C, B->F, C->G, G->D, G->E, G->F
+treatment: A
+outcome: F
+query: ate
+probs: P(F=1|A=0)=0.9066; P(F=1|A=1)=0.9670",True,True,True
+ate-hard,0.0011,0.0,"nodes: A=education level; B=skill level; C=work experience; D=job satisfaction; E=job performance; F=salary; G=employee retention
+edges: A->B, C->D, C->E, C->G, B->D, B->G, E->D, E->F, D->G
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=0)=0.0741; P(D=0|A=1)=0.073",False,False,False
+ate-hard,0.0676999999999999,0.0676999999999999,"nodes: A=air pressure; B=income level; C=talent; D=stress level; E=education level; F=respiratory illnesses; G=mental health; H=exercise; I=market demand
+edges: A->B, C->D, C->E, C->F, G->F, G->E, G->H, H->I
+treatment: H
+outcome: I
+query: ate
+probs: P(I=1|H=0)=0.5068; P(I=1|H=1)=0.5745",True,True,True
+ate-hard,0.4167284799999998,0.4167284799999999,"C=talent; D=job satisfaction; E=sales performance; F=air pressure; G=blood pressure
+edges: A->B, A->C, A->D, D->B, D->E, E->B, F->E, F->G
+treatment: D
+outcome: B
+query: ate
+probs: P(B=1|D=0,A=0)=0.7857; P(B=1|D=1,A=0)=0.3034; P(A=0)=0.7956; P(B=1|D=0,A=1)=0.9705; P(B=1|D=1,A=1)=0.8090; P(A=1)=0.2044",True,True,True
+ate-hard,0.2819614699999999,0.28196147,"es; D=income level; E=severity of respiratory illnesses; F=traffic congestion
+edges: A->C, A->D, A->E, B->E, B->C, F->C, F->D, E->C, C->D
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=0,A=0)=0.6080; P(C=1|B=1,A=0)=0.8842; P(A=0)=0.5971; P(C=1|B=0,A=1)=0.5949; P(C=1|B=1,A=1)=0.8854; P(A=1)=0.4029",True,True,True
+ate-hard,0.3588389999999999,0.3588389999999999,"lnesses; E=income level; F=employee performance; G=talent; H=job satisfaction
+edges: A->B, A->C, A->D, B->E, B->C, D->C, C->E, C->H, E->F
+treatment: B
+outcome: E
+query: ate
+probs: P(E=0|B=1,A=0)=0.3982; P(E=0|B=0,A=0)=0.7498; P(A=0)=0.4300; P(E=0|B=1,A=1)=0.3789; P(E=0|B=0,A=1)=0.7432; P(A=1)=0.5700",True,True,True
+ate-hard,0.1878299999999999,0.0,"=imyc; E=viku; F=kidt; G=swur; H=tvse; I=imyc; J=bofs
+edges: A->J, B->H, C->I, D->G, E->F, E->H, E->I, F->H, G->I, H->F, H->J, I->G, J->F
+treatment: A
+outcome: F
+query: nde
+probs: P(F=0|A=1,B=0)=0.0662; P(F=0|A=0,B=0)=0.2377; P(B=0)=0.2900; P(F=0|A=1,B=1)=0.0688; P(F=0|A=0,B=1)=0.2633; P(B=1)=0.7100",False,False,False
+ate-hard,0.0,,"nodes: A=exercise; B=difficulty breathing; C=diet; D=medical treatment; E=highbloodpressure; F=diabetes; G=smoke; H=lung cancer; I=respiratory issues
+edges: A->B, C->D, E->D, F->D, G->H, G->I, H->I, H->B, I->D
+treatment: B
+outcome: C
+query: nde
+probs:",False,False,True
+ate-hard,0.0,0.0,"igh blood pressure; F=has diabetes; G=smokes; H=has lung cancer; I=has respiratory issues
+edges: G->H, G->I, H->I, H->B, I->D, B->D
+treatment: H
+outcome: A
+query: nde
+probs: P(D=1|H=0)=0.5; P(D=1|H=1)=0.8; P(B=1|H=1)=0.7; P(B=1|H=0)=0.4; P(I=1|H=1)=0.6; P(I=1|H=0)=0.3; P(D=1|I=1)=0.9; P(D=1|I=0)=0.2",True,True,True
+ate-hard,0.0,,"nodes: A=fzxs; B=wakx; C=pxot; D=whqn; E=uepe; F=xbek; G=pfka; H=pvhk; I=wjtv
+edges: B->A, C->A, G->C, G->D, H->C, I->E, I->F, I->D, C->E
+treatment: B
+outcome: A
+query: nde
+probs:",False,False,False
+ate-hard,0.0,,"nodes: A=blde; B=exmq; C=pnij; D=rgdi; E=smkg; F=owcy; G=haax; H=uujg; I=yple
+edges: A->C, D->E, E->G, E->H, E->I, G->H, G->I, H->I, H->C, I->E, C->E
+treatment: A
+outcome: B
+query: nde
+probs:",False,False,True
+ate-hard,0.0018999999999999,0.0018999999999999,"nodes: A=ceo; B=reputation; C=marketing strategy; D=financial performance; E=sales revenue; F=profitability; G=customer satisfaction; H=market share
+edges: A->B, A->C, A->D, A->E, C->E, C->F, D->G, D->B, E->F, G->H
+treatment: D
+outcome: H
+query: ate
+probs: P(H=1|D=0)=0.2895; P(H=1|D=1)=0.2876",True,True,True
+ate-hard,0.04388766,,"nodes: A=mhgf; B=thpp; C=ixkj; D=ingp; E=cqgw; F=jsjo; G=cqgw
+edges: A->D, A->E, A->F, E->F, E->D, F->D, G->D, G->F
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=1, B=0)=0.7338; P(D=1|A=0, B=0)=0.7689; P(B=0)=0.7942; P(D=1|A=1, B=1)=0.6874; P(D=1|A=0, B=1)=0.7652; P(B=1)=0.2058",False,False,False
+ate-hard,0.0,,"nodes: A=eefl; B=soem; C=mjch; D=xrjz; E=qasu; F=gcow; G=nxsv; H=ifoi; I=catl
+edges: A->B, A->C, D->F, E->F, E->G, C->H, H->I, I->G, C->G, G->B, B->I, M->B
+treatment: H
+outcome: F
+query: nde
+probs:",False,False,True
+ate-hard,0.0,,"nodes: A=qgqs; B=wjcg; C=dkfj; D=qbjd; E=pmyy; F=vzql; G=dayw; H=qevm
+edges: A->C, B->C, D->C, D->F, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: H
+outcome: B
+query: nde
+probs:",False,False,True
+ate-hard,0.1177246599999999,0.1177246599999999," B=zlar; C=vpia; D=nlza; E=ofua; F=pmqz; G=nlza; H=ukmj; I=opns; J=alor
+edges: A->B, A->D, A->E, A->F, B->C, B->F, I->F, F->C, F->H, C->E
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.2277; P(C=1|B=0,A=0)=0.3473; P(A=0)=0.5426; P(C=1|B=1,A=1)=0.2274; P(C=1|B=0,A=1)=0.3429; P(A=1)=0.4574",True,True,True
+ate-hard,0.0,,"nodes: A=giov; B=tgpv; C=ozow; D=vzon; E=nivz; F=nowk; G=shju; H=zflq; I=xmsf
+edges: A->B, A->C, D->H, D->I, C->I, G->I, E->F, E->I, F->H
+treatment: E
+outcome: B
+query: nde
+probs:",False,False,True
+ate-hard,0.0426264,,"mber of people participating in outdoor activities; F=number of accidents
+edges: A->B, A->C, B->D, B->E, E->D, E->F, F->C
+treatment: F
+outcome: C
+query: ate
+probs: P(C=1|F=0,D=0,B=0)=0.3889; P(C=1|F=1,D=0,B=0)=0.3406; P(B=0)=0.2908; P(C=1|F=0,D=1,B=0)=0.5147; P(C=1|F=1,D=1,B=0)=0.4744; P(B=1)=0.7092",False,False,False
+ate-hard,0.0,,"nodes: A=hawy; B=fuhc; C=iban; D=dswk; E=kprg; F=enpc; G=xbrb; H=qmrl
+edges: A->D, A->C, A->F, C->D, C->F, D->F, E->G, E->B, G->H
+treatment: D
+outcome: E
+query: nde
+probs:",False,False,True
+ate-hard,0.0,,"nodes: A=ceo; B=marketing department; C=sales department; D=product development department; E=customer satisfaction; F=customer feedback; G=company's reputation; H=product quality
+edges: A->B, A->D, A->F, A->G, B->E, B->D, C->D, D->E, D->H, E->G
+treatment: F
+outcome: H
+query: nde
+probs:",False,False,True
+ate-hard,0.0,0.0,"ager; B=company growth; C=company profitability; D=employee productivity; E=customer satisfaction; F=sales team; G=marketing team
+edges: A->B, A->C, A->D, A->E, F->G, G->B, F->D, F->E, E->C, E->B
+treatment: F
+outcome: A
+query: nde
+probs: P(D=1|F=1)=0.5; P(D=0|F=1)=0.5; P(D=1|F=0)=0.8; P(D=0|F=0)=0.2",True,True,True
+ate-hard,0.1211,0.1211,"nodes: A=company; B=profit; C=marketing department; D=sales department; E=product development department; F=customer satisfaction
+edges: A->B, A->C, A->D, A->E, C->E, C->B, D->B, D->F, E->F
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=1)=0.3976; P(C=1|A=0)=0.5187",True,True,True
+ate-hard,0.28963,,"nodes: A=dkod; B=rbdm; C=nrad; D=oodo; E=pdzv; F=sfyt
+edges: A->D, A->E, A->F, C->E, C->F, D->F, E->F, E->E
+treatment: D
+outcome: F
+query: nde
+probs: P(F=0|D=0,N=0)=0.5889; P(F=0|D=1,N=0)=0.2855; P(N=0)=0.9320; P(F=0|D=0,N=1)=0.1661; P(F=0|D=1,N=1)=0.0652; P(N=1)=0.0680",False,False,False
+ate-hard,0.2188000000000001,0.2188000000000001,"her condition; C=mental health; D=stress level; E=income level; F=employee performance; G=talent; H=amount of exercise; I=severity of respiratory illnesses
+edges: A->B, A->C, D->E, F->G, F->H, C->I, B->I, I->H, E->B, B->G
+treatment: B
+outcome: G
+query: ate
+probs: P(G=1|B=1)=0.8614; P(G=1|B=0)=0.6426",True,True,True
+ate-hard,0.0322999999999999,0.0,"nodes: A=rainfull; B=quality of teaching; C=humidity level; D=wheather condition; E=government policies; F=amount of exercise; G=education level
+edges: A->E, A->C, A->D, B->F, B->C, B->G, C->E, D->F, G->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=1)=0.7132; P(E=0|B=0)=0.6809",False,False,False
+ate-hard,0.50875112,0.5087511200000001,"nodes: A=qehz; B=mfoc; C=deag; D=hqef; E=pyqs; F=dcib; G=rvnc; H=jhvo; I=flng
+edges: A->C, A->B, B->C, E->F, E->G, E->H, C->I, D->I, F->I
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.737; P(C=0|B=1,A=0)=0.2181; P(A=0)=0.6548; P(C=0|B=0,A=1)=0.6622; P(C=0|B=1,A=1)=0.1727; P(A=1)=0.3452",True,True,True
+ate-hard,0.2713,0.2713,"nodes: A=amount of exercise; B=physical health; C=education level; D=traffic congestion; E=mental health; F=talent; G=blood pressure; H=government policies
+edges: A->B, A->C, A->D, A->E, A->F, B->C, B->D, D->G, E->H, G->H
+treatment: A
+outcome: B
+query: ate
+probs: P(B=1|A=1)=0.9493; P(B=1|A=0)=0.6780",True,True,True
+ate-hard,0.0252,0.0252,"nodes: A=giov; B=tgpv; C=ozow; D=vzon; E=zflq; F=xmsf; G=nowk; H=shju; I=nivz
+edges: A->B, A->C, D->E, D->F, C->G, C->F, H->F, I->G, I->F, G->E
+treatment: D
+outcome: F
+query: ate
+probs: P(F=1|D=1)=0.9650; P(F=1|D=0)=0.9398",True,True,True
+ate-hard,0.0,,"nodes: A=afwv; B=jlqf; C=hznl; D=b Integration; E=b Integration; F=hbjn; G=zhvx; H=xalz; I=b Integration; J=b Integration
+edges: A->C, A->D, A->E, A->F, G->H, G->I, H->I, H->J, F->J, F->I, J->C, J->E
+treatment: C
+outcome: D
+query: ate
+probs:",False,False,True
+ate-hard,0.3626999999999999,,"nodes: A=temperature; B=humidity level; C=physical health; D=income level; E=mental health; F=blood pressure; G=work-life balance; H=employee performance
+edges: A->B, C->B, C->D, E->F, E->G, E->H, F->B, D->G, G->B
+treatment: C
+outcome: B
+query: nde
+probs: P(B=0|C=1)=0.2272; P(B=0|C=0)=0.5899",False,False,False
+ate-hard,0.0993,0.0993,"nodes: A=sytr; B=uyac; C=zaqr; D=jhtx; E=mfcx; F=tqxt; G=tjcp; H=ktwk
+edges: A->B, A->D, A->E, A->F, B->C, C->H, E->H, H->G, D->G
+treatment: A
+outcome: G
+query: ate
+probs: P(G=1|A=1)=0.5748; P(G=1|A=0)=0.6741",True,True,True
+ate-hard,0.10954449,0.10954449," E=stress levels; F=immune system strength; G=overall well-being; H=quality of sleep
+edges: A->C, B->C, D->G, E->F, E->G, E->H, F->C, G->C
+treatment: F
+outcome: C
+query: ate
+probs: P(C=1|F=0,E=1)=0.745; P(C=1|F=1,E=1)=0.8733; P(E=1)=0.5103; P(C=1|F=0,E=0)=0.8431; P(C=1|F=1,E=0)=0.9331; P(E=0)=0.4897",True,True,True
+ate-hard,0.0,,"nodes: A=weather forecast; B=body weight; C=amount of exercise; D=blood pressure; E=medication taken; F=type of diet; G=cholesterol level; H=stress level; I=heart disease risk
+edges: B->A, C->B, C->D, C->E, F->D, G->I, H->E, G->E, G->I
+treatment: I
+outcome: A
+query: nde
+probs:",False,False,True
+ate-hard,0.15939208,0.15939208,"C=financial performance; D=product quality; E=company reputation; F=employee productivity
+edges: A->B, A->C, A->D, A->E, C->F, B->F, B->D
+treatment: C
+outcome: F
+query: ate
+probs: P(F=1|C=0,B=0)=0.5972; P(F=1|C=1,B=0)=0.8317; P(B=0)=0.3699; P(F=1|C=0,B=1)=0.8324; P(F=1|C=1,B=1)=0.9477; P(B=1)=0.6301",True,True,True
+ate-hard,0.1716896999999999,0.0,"qke; C=wloc; D=oays; E=snoh; F=qogg; G=zqul; H=mczg; I=mczg; J=qogg
+edges: B->C, B->E, B->I, C->H, C->J, E->I, E->J, F->J, G->J, H->J
+treatment: E
+outcome: F
+query: ate
+probs: P(F=1|E=0, C=0)=0.7256; P(F=1|E=1, C=0)=0.5128; P(C=0)=0.6909; P(F=1|E=0, C=1)=0.9293; P(F=1|E=1, C=1)=0.8495; P(C=1)=0.3091",False,False,False
+ate-hard,0.0,,"nodes: A=apearance; B=talent; C=weather condition; D=market demand; E=education level; F=income level; G=amount of exercise
+edges: A->C, A->D, A->E, B->C, E->E, F->E, F->G
+treatment: B
+outcome: D
+query: ate
+probs:",False,False,True
+ate-hard,0.1856737599999999,0.1856737599999999,"ty of public transportation; C=traffic congestion; D=travel time; E=arrival time; F=punctuality
+edges: A->C, B->C, B->D, C->D, D->E, E->F
+treatment: D
+outcome: F
+query: ate
+probs: P(F=1|D=1,C=0)=0.4514; P(F=1|D=0,C=0)=0.6507; P(C=0)=0.5488; P(F=1|D=1,C=1)=0.4510; P(F=1|D=0,C=1)=0.6201; P(C=1)=0.4512",True,True,True
+ate-hard,0.0,0.0,"=weather forecast; B=amount of exercise; C=body weight; D=blood pressure; E=type of diet; F=medication taken; G=stress level; H=cholesterol level; I=heart disease risk
+edges: A->C, B->C, B->D, B->F, E->D, C->H, G->F, H->F, H->I
+treatment: D
+outcome: F
+query: nde
+probs: P(F=1|D=1)=0.5; P(F=1|D=0)=0.6",True,True,True
+ate-hard,0.0211,0.0,"nodes: A=severity of respiratory illnesses; B=sales performance; C=quality of teaching; D=blood pressure; E=temperature; F=education level
+edges: A->D, B->C, B->D, B->E, D->F, F->C, C->E
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.8490; P(C=0|A=1)=0.8701",False,False,False
+ate-hard,0.0623967999999999,0.0623968,"performance; E=rainfall; F=stress level; G=physical health; H=education level
+edges: A->B, B->C, D->C, D->E, D->H, F->C, F->H, G->C, G->H
+treatment: G
+outcome: H
+query: nde
+probs: P(H=0|G=1,F=0)=0.7969; P(H=0|G=0,F=0)=0.6874; P(F=0)=0.3930; P(H=0|G=1,F=1)=0.9525; P(H=0|G=0,F=1)=0.9206; P(F=1)=0.6070",True,True,True
+ate-hard,0.0,,"nodes: A=weather forecast; B=body weight; C=amount of exercise; D=blood pressure; E=medication taken; F=type of diet; G=stress level; H=cholesterol level; I=heart disease risk
+edges: B->A, C->B, C->D, C->E, F->D, B->H, G->E, H->E, H->I
+treatment: H
+outcome: A
+query: nde
+probs:",False,False,True
+ate-hard,0.0,,"nodes: A=exercise; B=difficulty breathing; C=diet; D=medical treatment; E=high blood pressure; F=diabetes; G=smoke; H=lung cancer; I=respiratory issues
+edges: A->B, C->D, E->D, F->D, G->H, G->I, H->I, H->B, I->D
+treatment: G
+outcome: C
+query: nde
+probs:",False,False,True
+ate-hard,0.0,0.0,"nodes: A=income level; B=market demand; C=temperature; D=amount of exercise; E=physical health; F=mental health
+edges: A->B, A->F, B->C, B->D, D->C, D->E, E->F
+treatment: C
+outcome: A
+query: nde
+probs: P(A=0|C=1)=0.1234",True,True,True
+ate-hard,0.0487999999999999,0.0487999999999999,"nodes: A=intelligence; B=problem-solving ability; C=social skills; D=motivation; E=extracurricular activities; F=sleep duration; G=academic performance; H=grades
+edges: A->B, A->C, D->G, E->G, F->G, C->G, H->G, B->G
+treatment: A
+outcome: G
+query: ate
+probs: P(G=0|A=0)=0.2971; P(G=0|A=1)=0.2483",True,True,True
+ate-hard,0.0,,"nodes: A=genetic mutation; B=disease; C=treatment; D=toxin; E=prognosis; F=health; G=overall health; H=patient's health
+edges: A->B, A->C, A->F, D->F, D->B, D->E, B->E, B->C, C->E, C->G
+treatment: C
+outcome: E
+query: nde
+probs: P(E=1|C=1)=0.5; P(E=1|C=0)=0.6",False,False,False
+ate-hard,0.00847592,0.00847592,"; C=humidity level; D=income level; E=market demand; F=traffic congestion
+edges: A->C, A->D, A->E, B->C, B->D, B->E, F->C, F->D, F->E
+treatment: B
+outcome: E
+query: ate
+probs: P(E=0|B=1, A=0)=0.3507; P(E=0|B=0, A=0)=0.3424; P(A=0)=0.4136; P(E=0|B=1, A=1)=0.2435; P(E=0|B=0, A=1)=0.2349; P(A=1)=0.5864",True,True,True
+ate-hard,0.4599999999999999,,"nodes: A=hawy; B=iban; C=kprg; D=dswk; E=enpc; F=xbrb; G=fuhc; H=qmrl
+edges: A->C, A->D, A->F, A->G, B->D, B->E, C->F, C->H, D->E, E->H, G->F, H->F
+treatment: C
+outcome: F
+query: ate
+probs: P(F=1|C=0)=0.6179; P(F=1|C=1)=0.1579",False,False,False
+ate-hard,0.0696999999999999,0.0696999999999999,"evenue; C=product quality; D=marketing efforts; E=customer satisfaction; F=market competition; G=brand reputation; H=customer loyalty; I=advertising budget
+edges: A->B, A->C, D->I, E->F, E->G, C->H, C->B, H->G, I->B, B->F
+treatment: E
+outcome: G
+query: ate
+probs: P(G=1|E=1)=0.9705; P(G=1|E=0)=0.9008",True,True,True
+ate-hard,0.0152531999999999,0.0152531999999999,"E=mental health; F=traffic congestion; G=blood pressure; H=government policies
+edges: A->B, A->C, A->D, A->E, C->F, C->B, F->G, E->H, G->H
+treatment: C
+outcome: H
+query: ate
+probs: P(H=0|C=1,E=0)=0.7052; P(H=0|C=0,E=0)=0.719; P(E=0)=0.5156; P(H=0|C=1,E=1)=0.8778; P(H=0|C=0,E=1)=0.8946; P(E=1)=0.4844",True,True,True
+ate-hard,0.3682385999999999,0.3682385999999999,"nodes: A=njju; B=qlvs; C=uzvz; D=mukc; E=kiod; F=nwyw
+edges: A->C, B->C, C->D, E->F, F->D, G->C, H->E, I->F, J->E, K->F, L->E
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0, B=0)=0.5546; P(C=0|A=1, B=0)=0.1885; P(B=0)=0.6855; P(C=0|A=0, B=1)=0.5564; P(C=0|A=1, B=1)=0.1835; P(B=1)=0.3145",True,True,True
+ate-hard,0.0,,"nodes: A=qehz; B=hqef; C=mfoc; D=pyqs; E=dcib; F=rvnc; G=jhvo; H=deag; I=flng
+edges: A->B, A->C, D->E, D->F, D->G, C->H, E->I, H->I
+treatment: I
+outcome: F
+query: nde
+probs:",False,False,True
+ate-hard,0.0095228,0.0095228,"ce; D=job satisfaction; E=job performance; F=salary; G=employee retention
+edges: A->B, C->D, C->E, C->F, E->D, E->F, B->D, B->G, D->G
+treatment: E
+outcome: G
+query: ate
+probs: P(G=0|E=1, C=0)=0.0312; P(G=0|E=0, C=0)=0.0572; P(C=0)=0.2836; P(G=0|E=1, C=1)=0.0087; P(G=0|E=0, C=1)=0.0117; P(C=1)=0.7164",True,True,True
+ate-hard,0.0,0.0,"nodes: A=air pressure; B=sales performance; C=quality of teaching; D=blood pressure; E=humidity level; F=mental health; G=job satisfaction
+edges: A->B, A->C, A->D, A->F, G->E, G->B, E->D, E->F, F->C, F->B
+treatment: D
+outcome: C
+query: nde
+probs: P(C=1|D=1)=0.5; P(C=1|D=0)=0.6",True,True,True
+ate-hard,0.0043468,0.0043468,"nodes: A=mywz; B=ygup; C=rggu; D=gljt; E=fqwv; F=ueia
+edges: A->D, B->D, B->C, D->E, E->C, E->F, B->F
+treatment: A
+outcome: C
+query: ate
+probs: P(C=1|A=0, B=0)=0.7127; P(C=1|A=1, B=0)=0.7051; P(B=0)=0.4578; P(C=1|A=0, B=1)=0.1628; P(C=1|A=1, B=1)=0.1612; P(B=1)=0.5422",True,True,True
+ate-hard,0.12856711,0.12856711,"l; I=sales performance; J=blood pressure; K=severity of respiratory illnesses
+edges: A->B, A->C, D->E, D->F, D->G, C->H, I->J, B->H, H->J
+treatment: C
+outcome: H
+query: ate
+probs: P(H=1|C=1,B=0)=0.7195; P(H=1|C=0,B=0)=0.5805; P(B=0)=0.6867; P(H=1|C=1,B=1)=0.8444; P(H=1|C=0,B=1)=0.7387; P(B=1)=0.3133",True,True,True
+ate-hard,0.0378,0.0378,"s: A=apearance; B=traffic congestion; C=market demand; D=income level; E=physical health; F=mental health; G=talent; H=sales performance; I=education level
+edges: A->B, A->C, A->D, E->C, F->G, D->H, D->G, H->B, G->I, B->C
+treatment: F
+outcome: G
+query: ate
+probs: P(G=1|F=1)=0.0294; P(G=1|F=0)=0.0672",True,True,True
+ate-hard,0.1885,,"nodes: A=znht; B=criy; C=rpgn; D=lluj; E=dpyz; F=hvpw; G=qtoi; H=lxwf
+edges: A->C, A->B, C->D, C->E, D->F, D->B, B->C, E->G, H->E, H->G
+treatment: C
+outcome: E
+query: nde
+probs: P(E=0|C=1)=0.0356; P(E=0|C=0)=0.2241",False,False,False
+ate-hard,0.0026,0.0026,"d; B=humidity level; C=air pressure; D=income level; E=rainfall; F=stress level; G=weather condition; H=severity of respiratory illnesses; I=blood pressure
+edges: A->B, A->C, D->E, D->C, F->G, H->I, H->B, I->G, B->C, C->G
+treatment: H
+outcome: I
+query: ate
+probs: P(I=0|H=0)=0.8477; P(I=0|H=1)=0.8451",True,True,True
+ate-hard,0.0269999999999999,0.0269999999999999,"nodes: A=qryh; B=hxjp; C=vluy; D=xvnf; E=grar; F=rnfm; G=wdju; H=kare
+edges: B->C, B->D, B->E, C->E, F->E, G->E, G->H
+treatment: F
+outcome: E
+query: ate
+probs: P(E=1|F=1)=0.9672; P(E=1|F=0)=0.9402",True,True,True
+ate-hard,0.0051,,"nodes: A=air pressure; B=appearance; C=stress level; D=blood pressure; E=talent; F=employee performance
+edges: A->B, A->C, A->D, A->E, B->D, B->F, C->F, C->E, D->E, E->F
+treatment: A
+outcome: E
+query: nde
+probs: P(E=0|A=1)=0.3274; P(E=0|A=0)=0.3223",False,False,False
+ate-hard,0.1729324,,"tal health; F=traffic congestion; G=blood pressure; H=government policies
+edges: A->B, A->C, A->D, A->E, C->F, C->B, F->G, E->H, G->H
+treatment: E
+outcome: H
+query: ate
+probs: P(H=1|M=1, P=0)=0.1054; P(H=1|M=0, P=0)=0.2810; P(P=0)=0.1108; P(H=1|M=1, P=1)=0.1222; P(H=1|M=0, P=1)=0.2948; P(P=1)=0.8892",False,False,False
+ate-hard,0.10584078,0.10584078,"s: A=hawy; B=iban; C=dswk; D=xbrb; E=fuhc; F=kprg; G=enpc; H=qmrl
+edges: A->C, A->D, A->E, A->F, B->C, B->G, C->G, D->H, F->D, F->E, G->H
+treatment: B
+outcome: C
+query: ate
+probs: P(C=1|B=1,A=0)=0.7170; P(C=1|B=0,A=0)=0.8145; P(A=0)=0.4326; P(C=1|B=1,A=1)=0.6987; P(C=1|B=0,A=1)=0.8109; P(A=1)=0.5674",True,True,True
+ate-hard,0.0353,0.0,"nodes: A=intelligence; B=problem-solving ability; C=social skills; D=motivation; E=extracurricular activities; F=sleep duration; G=academic performance; H=grades
+edges: A->B, A->C, D->H, E->H, F->H, C->G, D->G, B->G, G->H
+treatment: D
+outcome: D
+query: nde
+probs: P(D=0|E=0)=0.3895; P(D=0|E=1)=0.3542",False,False,False
+ate-hard,0.0632,0.0632,"on level; B=job performance; C=career success; D=work-life balance; E=income; F=job satisfaction; G=stress level; H=productivity; I=promotion opportunities
+edges: A->B, A->C, A->D, E->C, F->G, D->H, D->G, H->B, G->I, B->C
+treatment: A
+outcome: D
+query: ate
+probs: P(D=1|A=1)=0.8275; P(D=1|A=0)=0.7643",True,True,True
+ate-hard,0.0,,"nodes: A=eefl; B=soem; C=mjch; D=xrjz; E=gcow; F=qasu; G=nxsv; H=ifoi; I=catl
+edges: A->B, A->C, D->E, E->B, C->G, C->B, H->G, B->I
+treatment: D
+outcome: F
+query: nde
+probs:",False,False,True
+ate-hard,0.0376999999999999,0.0376999999999999,"nodes: A=physical health; B=income level; C=education level; D=severity of respiratory illnesses; E=government policies; F=traffic congestion
+edges: A->E, A->B, A->C, C->D, C->E, F->E, F->B, D->E, E->B
+treatment: F
+outcome: E
+query: ate
+probs: P(E=1|F=1)=0.8367; P(E=1|F=0)=0.799",True,True,True
+ate-hard,0.0,,"nodes: A=mwnc; B=uzvz; C=mukc; D=qlvs; E=gdny; F=bjgc; G=kiod; H=njju; I=nwyw
+edges: A->B, A->C, A->D, E->C, F->G, D->G, D->H, H->B, G->I, B->C
+treatment: I
+outcome: E
+query: ate
+probs:",False,False,True
+nde-basic,0.0344999999999999,0.0344999999999999,"nodes: A=availability of public transportation; B=cost of fuel; C=number of cars on the road
+edges: A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=1)=0.8486; P(C=1|A=0)=0.8141",True,True,True
+nde-basic,0.2661,0.2661,"nodes: A=ahpi; B=lsrx; C=imah; D=ojko
+edges: A->B, A->C, B->D, C->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.1826; P(C=1|A=1)=0.4487",True,True,True
+nde-basic,0.0,0.0,"nodes: A=talent; B=employee performance; C=job satisfaction; D=wheather condition; E=rainfull
+edges: A->B, A->D, B->C, B->E, C->E, C->D, E->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0)=0.5; P(D=0|B=1)=0.5",True,True,True
+nde-basic,0.3897,0.3897,"nodes: A=level of education; B=job experience; C=salary; D=job performance
+edges: A->B, A->D, B->C, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1)=0.7012; P(C=1|B=0)=0.3115",True,True,True
+nde-basic,0.15771384,0.15771384,"nodes: A=investment in advertising; B=number of website visits; C=sales revenue
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.3115; P(C=0|B=1,A=0)=0.0949; P(A=0)=0.3247; P(C=0|B=0,A=1)=0.1766; P(C=0|B=1,A=1)=0.0472",True,True,True
+nde-basic,0.369,0.369,"nodes: A=appearance; B=education level; C=traffic congestion; D=wheather condition; E=government policies
+edges: A->D, B->D, C->D, D->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0)=0.6665; P(D=0|C=1)=0.2975",True,True,True
+nde-basic,0.0,0.0,"nodes: A=weather forecast; B=decision to bring an umbrella; C=whether the person stays dry; D=whether the person gets wet
+edges: A->B, B->C, B->D
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=0)=0.5; P(D=1|A=0)=0.5; P(D=0|A=1)=0.5; P(D=1|A=1)=0.5",True,True,True
+nde-basic,0.11816263,0.0,"nodes: A=gikh; B=iju; C=iqkm; D=tixo; E=tfoh
+edges: A->B, A->D, B->C, B->D, C->D, C->E, D->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=1,C=0)=0.5515; P(E=0|B=0,C=0)=0.6713; P(C=0)=0.8983; P(E=0|B=1,C=1)=0.2178; P(E=0|B=0,C=1)=0.3215",False,False,False
+nde-basic,0.1454999999999999,0.1454999999999999,"nodes: A=ydlu; B=izlq; C=jvyl; D=agh; E=xewl
+edges: A->B, A->D, A->E, B->C, B->D, C->D, C->E
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=1)=0.9245; P(B=1|A=0)=0.7790",True,True,True
+nde-basic,0.0,0.0,"nodes: A=government policies; B=education level; C=sales performance; D=blood pressure; E=rainfull
+edges: A->B, A->E, B->D, C->D, B->E, D->E
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=0)=0.5; P(D=0|A=1)=0.6",True,True,True
+nde-basic,0.1074830999999999,0.1074830999999999,"nodes: A=work-life balance; B=stress level; C=employee performance; D=appearance
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=1,A=0)=0.6382; P(D=0|B=0,A=0)=0.5299; P(A=0)=0.7277; P(D=0|B=1,A=1)=0.6450; P(D=0|B=0,A=1)=0.5397",True,True,True
+nde-basic,0.4590787105560001,,"ome: D
+query: nde
+probs: P(D=0|C=0,B=0,A=0)=0.3726; P(D=0|C=0,B=1,A=0)=0.9060; P(C=0|B=1,A=0)=0.8115; P(D=0|C=1,B=0,A=0)=0.8708; P(D=0|C=1,B=1,A=0)=0.9920; P(D=0|C=0,B=0,A=1)=0.0597; P(D=0|C=0,B=1,A=1)=0.5339; P(C=0|B=1,A=1)=0.7917; P(D=0|C=1,B=0,A=1)=0.4499; P(D=0|C=1,B=1,A=1)=0.9463; P(A=0)=0.8539",False,False,False
+nde-basic,0.07180984,0.07180984,"nodes: A=jiur; B=vxmf; C=vplt
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.5286; P(C=1|B=1,A=0)=0.6046; P(A=0)=0.8973; P(C=1|B=0,A=1)=0.8911; P(C=1|B=1,A=1)=0.9263",True,True,True
+nde-basic,0.0,0.0,"nodes: A=ejwt; B=gecc; C=fywx; D=fguc; E=radw
+edges: A->B, A->E, C->B, C->E, B->D, B->E, D->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=0)= ??",True,True,True
+nde-basic,0.0,,"nodes: A=zild; B=vean; C=dhib; D=maiw
+edges: A->B, A->C, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs:",False,False,True
+nde-basic,0.0,0.0,"nodes: A=talent; B=job satisfaction; C=traffic congestion; D=sales performance
+edges: A->B, B->C, B->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=1)=0.5; P(C=0|B=0,A=1)=0.5",True,True,True
+nde-basic,0.0829875299999999,0.0829875299999999,"nodes: A=traffic congestion; B=air pressure; C=income level; D=blood pressure; E=appearance
+edges: A->B, A->C, B->C, B->D, C->D, C->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=0,B=0)=0.1047; P(D=1|C=1,B=0)=0.0267; P(B=0)=0.9547; P(D=1|C=0,B=1)=0.2575; P(D=1|C=1,B=1)=0.0694",True,True,True
+nde-basic,0.2126664799999999,0.2126664799999999," of time spent studying; B=level of understanding of the subject; C=test score obtained; D=final grade in the course
+edges: A->B, A->C, B->C, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.5099; P(C=1|B=1,A=0)=0.7555; P(A=0)=0.4789; P(C=1|B=0,A=1)=0.6723; P(C=1|B=1,A=1)=0.8547",True,True,True
+nde-basic,0.0,0.0,"nodes: A=whether a person eats a healthy diet; B=whether a person exercises regularly; C=whether a person has good cardiovascular health; D=whether a person maintains a healthy weight
+edges: A->B, A->C, B->D, D->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1)=0; P(C=0|B=0)=1;",True,True,True
+nde-basic,0.0,0.0,"nodes: A=Fsar; B=ysko; C=aplp; D=jmxb
+edges: A->B, A->C, A->D, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0)=0.2759; P(D=0|B=1)=0.3249",True,True,True
+nde-basic,0.0,,"nodes: A=education level; B=humidity level; C=temperature; D=appearance
+edges: A->B, B->C, C->D
+treatment: A
+outcome: C
+query: nde
+probs:",False,False,True
+nde-basic,0.0925370499999999,0.0925370499999999,"nodes: A=ydlu; B=izlq; C=jvyl; D=agh; E=xewl
+edges: A->B, A->D, A->E, B->C, B->D, C->D, C->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=0,B=0)=0.5340; P(D=1|C=1,B=0)=0.6703; P(B=0)=0.1159; P(D=1|C=0,B=1)=0.1282; P(D=1|C=1,B=1)=0.2150",True,True,True
+nde-basic,0.0,,"nodes: A=bhrz; B=ypil; C=tltd
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs:",False,False,True
+nde-basic,0.0,0.0,"nodes: A=ahpi; B=lsrx; C=imah; D=ojko
+edges: A->B, A->C, B->D, C->D
+treatment: A
+outcome: D
+query: nde
+probs: P(D=1|A=1)=0; P(D=1|A=0)=0",True,True,True
+nde-basic,0.0938,0.0938,"nodes: A=htwb; B=jcwu; C=resg; D=qguu
+edges: A->D, B->D, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=1)=0.3516; P(D=0|B=0)=0.4454",True,True,True
+nde-basic,0.0,0.0,"nodes: A=musg; B=xrdt; C=bcij; D=qbfp; E=qmsx
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: A
+outcome: D
+query: nde
+probs: P(D=1|A=1)=0; P(D=1|A=0)=0;",True,True,True
+nde-basic,0.1079,0.1079,"nodes: A=student's attendance in class; B=student's performance on exams; C=student's final grade in the course
+edges: A->B, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0)=0.5718; P(C=0|B=1)=0.4639",True,True,True
+nde-basic,0.16119222,0.16119222,"nodes: A=fhbj; B=vsqg; C=jlwb; D=ppvf
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.7882; P(C=0|B=0,A=0)=0.5153; P(A=0)=0.4077; P(C=0|B=1,A=1)=0.1181; P(C=0|B=0,A=1)=0.0338",True,True,True
+nde-basic,0.0675121499999999,0.0675121499999999,"nodes: A=watl; B=mwdq; C=eqln; D=jlbp
+edges: A->B, A->C, A->D, B->C, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1,A=0)=0.2279; P(C=1|B=0,A=0)=0.1313; P(A=0)=0.6889; P(C=1|B=1,A=1)=0.0066; P(C=1|B=0,A=1)=0.0035",True,True,True
+nde-basic,0.0,,"nodes: A=income level; B=job satisfaction; C=education level; D=happiness level; E=life satisfaction
+edges: A->B, A->D, C->B, C->D, B->D, B->E, D->E
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=1)=0.5 (assuming no other probabilities are given)",False,False,False
+nde-basic,0.2814,0.2814,"nodes: A=amount of rainfall; B=soil moisture level; C=crop yield
+edges: A->B, A->C, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=0)=0.1494; P(B=1|A=1)=0.4308",True,True,True
+nde-basic,0.301297,0.301297,"nodes: A=sales performance; B=air pressure; C=work-life balance; D=quality of teaching
+edges: A->B, A->C, B->D, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1,A=0)=0.6858; P(D=1|B=0,A=0)=0.3821; P(A=0)=0.1990; P(D=1|B=1,A=1)=0.6663; P(D=1|B=0,A=1)=0.3656",True,True,True
+nde-basic,0.01164712,0.01164712,"nodes: A=sales performance; B=humidity level; C=amount of exercise; D=market demand; E=education level
+edges: A->B, A->D, A->E, B->C, B->D, C->D, C->E
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=0,B=0)=0.5283; P(D=1|C=1,B=0)=0.5144; P(B=0)=0.7914; P(D=1|C=0,B=1)=0.1785; P(D=1|C=1,B=1)=0.1754",True,True,True
+nde-basic,0.105,0.105,"nodes: A=tvkj; B=clwv; C=bjtk; D=dmfl
+edges: A->B, B->C, C->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=1)=0.2380; P(B=1|A=0)=0.3430",True,True,True
+nde-basic,0.1514280315999999,,"ome: D
+query: nde
+probs: P(A=0)=0.2185; P(D=0|C=0,B=0,A=0)=0.7496; P(D=0|C=0,B=1,A=0)=0.2851; P(C=0|B=1,A=0)=0.1783; P(D=0|C=1,B=0,A=0)=0.5457; P(D=0|C=1,B=1,A=0)=0.1370; P(D=0|C=0,B=0,A=1)=0.2491; P(D=0|C=0,B=1,A=1)=0.0434; P(C=0|B=1,A=1)=0.0331; P(D=0|C=1,B=0,A=1)=0.0854; P(D=0|C=1,B=1,A=1)=0.0131",False,False,False
+nde-basic,0.18689416,0.18689416,"nodes: A=tavp; B=wkhi; C=uJTL; D=sund
+edges: A->B, A->C, A->D, B->D, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=1,A=0)=0.4339; P(D=0|C=0,A=0)=0.6269; P(A=0)=0.6086; P(D=0|C=1,A=1)=0.4828; P(D=0|C=0,A=1)=0.6602",True,True,True
+nde-basic,0.0,0.0,"nodes: A=weather conditions; B=humidity level; C=crop yield; D=profit of farmers; E=economic growth
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0)=0.5; P(E=1|B=1)=0.5",True,True,True
+nde-basic,0.0686,0.0686,"nodes: A=time spent exercising; B=physical fitness level; C=overall health condition
+edges: A->B, A->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.1321; P(C=0|A=1)=0.0635",True,True,True
+nde-basic,0.07286967,0.07286967,"plant; B=production output of the plant; C=efficiency of the plant's machinery; D=overall profitability of the plant
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.3321; P(C=0|B=0,A=0)=0.2734; P(A=0)=0.5097; P(C=0|B=1,A=1)=0.4264; P(C=0|B=0,A=1)=0.3388",True,True,True
+nde-basic,0.3469,0.3469,"nodes: A=amount of rainfall; B=crop yield; C=temperature; D=humidity
+edges: A->B, C->B, D->B
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.5827; P(B=0|A=1)=0.2358",True,True,True
+nde-basic,0.0198919999999999,0.0198919999999999,"nodes: A=number of hours spent studying; B=test score; C=grade in the class
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.6381; P(C=1|B=1,A=0)=0.6576; P(A=0)=0.4400; P(C=1|B=0,A=1)=0.6772; P(C=1|B=1,A=1)=0.6974",True,True,True
+nde-basic,0.0,,"nodes: A=Fsar; B=ysko; C=aplp; D=jmxb
+edges: A->B, A->C, A->D, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=1)=...; P(D=0|B=0)=...; P(B=1)=...; P(D=0|B=1,C=0)=...; P(D=0|B=0,C=0)=...",False,False,False
+nde-basic,0.60769625,,"nodes: A=jzav; B=ahlq; C=fekt; D=zpil
+edges: A->B, A->C, A->D, B->C, B->D, C->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.7209; P(C=0|B=0,A=1)=0.1274; P(B=0|A=1)=0.3075; P(C=0|B=1,A=0)=0.8636; P(C=0|B=1,A=1)=0.2496",False,False,False
+nde-basic,0.18417512,0.18417512,"nodes: A=weather conditions; B=humidity; C=temperature; D=amount of rainfall
+edges: A->B, A->C, A->D, C->B, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=1,A=0)=0.9797; P(D=0|B=0,A=0)=0.7380; P(A=0)=0.5764; P(D=0|B=1,A=1)=0.9913; P(D=0|B=0,A=1)=0.8854",True,True,True
+nde-basic,0.0,0.0,"nodes: A=weather conditions; B=humidity level; C=probability of rain; D=probability of flooding
+edges: A->B, A->C, B->C, B->D
+treatment: A
+outcome: D
+query: nde
+probs: P(D=1|A=0)=0.5; P(D=1|A=1)=0.7",True,True,True
+nde-basic,0.0900999999999999,0.0900999999999999,"nodes: A=rztp; B=qeld; C=icux; D=mqrw
+edges: A->B, A->D, C->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.3711; P(B=0|A=0)=0.2810",True,True,True
+nde-basic,0.2761,0.2761,"nodes: A=mental health; B=traffic congestion; C=sales performance; D=employee performance
+edges: A->B, A->C, B->C, B->D, C->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=0)=0.4367; P(B=1|A=1)=0.7128",True,True,True
+nde-basic,0.14574965,0.14574965,"nodes: A=work-life balance; B=mental health; C=government policies
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1,A=0)=0.4135; P(C=1|B=0,A=0)=0.5728; P(A=0)=0.6183; P(C=1|B=1,A=1)=0.1840; P(C=1|B=0,A=1)=0.3078",True,True,True
+nde-basic,0.40603902,0.40603902,"t; B=production output of the plant; C=efficiency of the plant's machinery; D=overall profitability of the plant
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|B=0,A=1)=0.5736; P(D=0|B=0,A=0)=0.9144; P(B=0|A=0)=0.2678; P(D=0|B=1,A=1)=0.4256; P(D=0|B=1,A=0)=0.8555",True,True,True
+nde-basic,0.1155,0.1154999999999999,"nodes: A=work-life balance; B=education level; C=traffic congestion; D=income level
+edges: A->D, B->D, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0)=0.2048; P(D=0|C=1)=0.0893",True,True,True
+nde-basic,0.2274,0.2274,"nodes: A=weather conditions; B=humidity level; C=probability of rain; D=probability of flooding
+edges: A->B, A->C, B->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0)=0.3159; P(D=0|B=1)=0.0885",True,True,True
+nde-basic,0.1078,0.1078,"nodes: A=appearance; B=mental health; C=employee performance
+edges: A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.1575; P(C=1|A=1)=0.0497",True,True,True
+nde-basic,0.1140112,0.1140112,"nodes: A=education level; B=employee performance; C=severity of respiratory illnesses
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.3650; P(C=0|B=1,A=0)=0.2435; P(A=0)=0.5930; P(C=0|B=0,A=1)=0.2654; P(C=0|B=1,A=1)=0.1623",True,True,True
+nde-basic,0.21277569,0.21277569,"nodes: A=mental health; B=traffic congestion; C=sales performance; D=employee performance
+edges: A->B, A->C, B->C, B->D, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.5489; P(C=0|B=1,A=0)=0.2462; P(A=0)=0.3203; P(C=0|B=0,A=1)=0.8995; P(C=0|B=1,A=1)=0.7291",True,True,True
+nde-basic,0.01000928,0.01000928,"-prepared; D=whether the student performs well on the exam; E=the final grade of the student
+edges: A->C, A->D, A->E, B->C, B->D, B->E, C->D, C->E, D->E
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0,B=0)=0.8250; P(C=0|A=1,B=0)=0.8129; P(B=0)=0.8568; P(C=0|A=0,B=1)=0.9734; P(C=0|A=1,B=1)=0.9759",True,True,True
+nde-basic,0.09942704,,"nodes: A=education level; B=employee performance; C=severity of respiratory illnesses
+edges: A->B, A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.6350; P(C=1|B=0,A=1)=0.7346; P(B=0|A=1)=0.9906; P(C=1|B=1,A=0)=0.7565; P(C=1|B=1,A=1)=0.8377",False,False,False
+nde-basic,0.0,,"nodes: A=Czvl; B=bsaz; C=Vimz; D=tava
+edges: A->B, C->B, B->D
+treatment: C
+outcome: D
+query: nde
+probs:",False,False,True
+nde-basic,0.1074831,0.1074831,"nodes: A=work-life balance; B=stress level; C=employee performance; D=appearance
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1,A=0)=0.3618; P(D=1|B=0,A=0)=0.4701; P(A=0)=0.7277; P(D=1|B=1,A=1)=0.3550; P(D=1|B=0,A=1)=0.4603",True,True,True
+nde-basic,0.0,,"nodes: A=rainfull; B=mental health; C=education level
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=...; P(C=1|A=1)=...",False,False,False
+nde-basic,0.0691,0.0691,"nodes: A=fbge; B=twac; C=vijq; D=vdla
+edges: A->B, A->C, A->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.1873; P(B=0|A=0)=0.1182",True,True,True
+nde-basic,0.0,0.0,"nodes: A=level of education; B=job experience; C=salary; D=job performance
+edges: A->B, A->D, B->C, B->D, C->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.5; P(C=1|A=1)=0.7",True,True,True
+nde-basic,0.0,,"nodes: A=sywk; B=bgty; C=qgbu
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs:",False,False,True
+nde-basic,0.0,0.0,"nodes: A=weather conditions; B=temperature; C=humidity; D=amount of rainfall
+edges: A->B, A->C, A->D, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1)=0.5; P(D=1|B=0)=0.3",True,True,True
+nde-basic,0.1165999999999999,0.1165999999999999,"nodes: A=environmental pollution; B=exposure to toxic chemicals; C=respiratory diseases
+edges: A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1)=0.6102; P(C=0|B=0)=0.4936",True,True,True
+nde-basic,0.06318757,0.06318757,"nodes: A=amount of money saved; B=investment in stocks; C=financial return on investment
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.5228; P(C=0|B=0,A=0)=0.4227; P(A=0)=0.3177; P(C=0|B=1,A=1)=0.1552; P(C=0|B=0,A=1)=0.1092",True,True,True
+nde-basic,0.2911074600000001,0.2911074600000001,"nodes: A=talent; B=employee performance; C=job satisfaction; D=wheather condition; E=rainfull
+edges: A->B, A->D, B->C, B->E, C->E, C->D, E->D
+treatment: C
+outcome: E
+query: nde
+probs: P(E=1|C=0,B=0)=0.4052; P(E=1|C=1,B=0)=0.6916; P(B=0)=0.1118; P(E=1|C=0,B=1)=0.2382; P(E=1|C=1,B=1)=0.5299",True,True,True
+nde-basic,0.244,0.244,"nodes: A=lqdm; B=bmbl; C=hwich; D=hjix; E=hwx
+edges: A->B, A->C, B->D, C->D, B->E
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.9121; P(B=0|A=1)=0.6681",True,True,True
+nde-basic,0.3888,0.3887999999999999,"nodes: A=lkll; B=wmll; C=dtdq; D=owxw
+edges: A->B, A->D, B->C, C->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1)=0.8804; P(C=0|B=0)=0.4916",True,True,True
+nde-basic,0.1166889,0.1166889000000001,"nodes: A=Zwyp; B=uniw; C=gqkb; D=rrej; E=vxat
+edges: A->B, A->C, A->D, B->C, B->D, B->E, C->D, D->E
+treatment: D
+outcome: E
+query: nde
+probs: P(E=0|D=0,B=0)=0.3704; P(E=0|D=1,B=0)=0.2729; P(B=0)=0.5365; P(E=0|D=0,B=1)=0.3224; P(E=0|D=1,B=1)=0.1835",True,True,True
+nde-basic,0.2896,0.2895999999999999,"nodes: A=Czvl; B=bsaz; C=Vimz; D=tava
+edges: A->B, C->B, B->D
+treatment: C
+outcome: B
+query: nde
+probs: P(B=0|C=0)=0.4591; P(B=0|C=1)=0.7487",True,True,True
+nde-basic,0.0,0.0,"nodes: A=weather conditions; B=humidity level; C=crop yield; D=profit of farmers; E=economic growth
+edges: A->B, A->C, B->C, B->D, C->D, D->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=1)=0.5; P(E=0|B=0)=0.6",True,True,True
+nde-basic,0.2302,0.2302,"nodes: A=eosj; B=taaz; C=sozj; D=mffx
+edges: A->B, B->C, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=1|C=1)=0.1907; P(D=1|C=0)=0.4209",True,True,True
+nde-basic,0.3445934,0.3445934,"nodes: A=temperature; B=quality of teaching; C=amount of exercise; D=humidity level
+edges: A->B, A->C, B->C, B->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=1)=0.2754; P(C=0|B=0,A=0)=0.6331; P(B=0|A=0)=0.6308; P(C=0|B=1,A=1)=0.4628; P(C=0|B=1,A=0)=0.7850",True,True,True
+nde-basic,0.0,0.0,"nodes: A=lkll; B=wmll; C=dtdq; D=owxw
+edges: A->B, A->D, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=0)=0; P(D=1|B=1)=0;",True,True,True
+nde-basic,0.0,,"nodes: A=kdns; B=jazt; C=ftog
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs:",False,False,True
+nde-basic,0.0,0.0,"nodes: A=income level; B=blood pressure; C=amount of exercise; D=quality of teaching
+edges: A->B, B->C, B->D, C->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|A=0)=0.5; P(C=0|A=1)=0.3",True,True,True
+nde-basic,0.3600093399999999,0.36000934,"nodes: A=weather conditions; B=number of people going to the beach; C=amount of sunscreen sold
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.7635; P(C=0|B=1,A=0)=0.4052; P(A=0)=0.4486; P(C=0|B=0,A=1)=0.7432; P(C=0|B=1,A=1)=0.3818",True,True,True
+nde-basic,0.0,,"nodes: A=Czvl; B=bsaz; C=Vimz; D=tava
+edges: A->B, C->B, B->D
+treatment: C
+outcome: D
+query: nde
+probs:",False,False,True
+nde-basic,0.0,0.0,"nodes: A=amount of exercise; B=market demand; C=appearance; D=employee performance
+edges: A->B, A->D, B->C, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=0)=0; P(D=1|B=1)=0;",True,True,True
+nde-basic,0.0051999999999999,0.0051999999999999,"nodes: A=level of education; B=employment status; C=income; D=happiness level
+edges: A->B, A->C, A->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0.8143; P(C=1|A=1)=0.8195",True,True,True
+nde-basic,0.1348,0.1347999999999999,"nodes: A=job satisfaction; B=talent; C=wheather condition; D=work-life balance; E=sales performance
+edges: A->B, B->D, E->B, C->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=1)=0.0640; P(D=0|C=0)=0.1988",True,True,True
+nde-basic,0.2826,0.2826,"nodes: A=ybho; B=bdnv; C=ohtx; D=llwq
+edges: A->B, A->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=0)=0.4040; P(D=1|B=1)=0.1214",True,True,True
+nde-basic,0.2377659999999999,0.2377659999999999,"nodes: A=vate; B=gewg; C=gavm; D=rrch
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=1,A=0)=0.7741; P(D=0|B=0,A=0)=0.5461; P(A=0)=0.7430; P(D=0|B=1,A=1)=0.6973; P(D=0|B=0,A=1)=0.4313",True,True,True
+nde-basic,0.0,0.0,"nodes: A=tqrr; B=axag; C=hsvu; D=vgnx; E=eyse
+edges: A->D, B->D, C->D, D->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=1|B=1,D=1)=0.5; P(E=1|B=0,D=1)=0.3; P(D=1)=0.7",True,True,True
+nde-basic,0.0,0.0,"nodes: A=job satisfaction; B=wheather condition; C=quality of teaching; D=stress level; E=amount of exercise
+edges: A->B, A->D, B->C, B->E, C->D, C->E, D->E
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0)=0.5 (assuming no given probability for this scenario)",True,True,True
+nde-basic,0.197369073942,,"C, B->D, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0,A=0)=0.6368; P(D=0|B=0,A=1)=0.3492; P(B=0|A=0,C=0)=0.6696; P(D=0|B=1,A=0)=0.0553; P(D=0|B=1,A=1)=0.0198; P(D=0|B=0,A=1,C=0)=0.7971; P(D=0|B=0,A=1,C=1)=0.5466; P(B=0|A=1,C=0)=0.6707; P(D=0|B=1,A=1,C=0)=0.1175; P(D=0|B=1,A=1,C=1)=0.0395",False,False,False
+nde-basic,0.1298096,0.1298096,"earance; B=stress level; C=blood pressure; D=severity of respiratory illnesses; E=job satisfaction
+edges: A->B, A->C, A->D, B->C, B->D, B->E, C->D, D->E
+treatment: D
+outcome: E
+query: nde
+probs: P(E=0|D=1,B=0)=0.0448; P(E=0|D=0,B=0)=0.2178; P(B=0)=0.5910; P(E=0|D=1,B=1)=0.0150; P(E=0|D=0,B=1)=0.0824",True,True,True
+nde-basic,0.20557828,0.20557828,"nodes: A=tavp; B=wkhi; C=u; D=sund
+edges: A->B, A->C, A->D, B->D, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=0,A=0)=0.4645; P(D=1|B=1,A=0)=0.6700; P(A=0)=0.6086; P(D=1|B=0,A=1)=0.4371; P(D=1|B=1,A=1)=0.6428",True,True,True
+nde-basic,0.0,0.0,"nodes: A=Iipq; B=dliz; C=Kyfi; D=uoni
+edges: A->B, C->D, D->B
+treatment: C
+outcome: B
+query: nde
+probs: P(B=0|C=0)=0.5; P(B=0|C=1)=0.7",True,True,True
+nde-basic,0.05156296,,"nodes: A=investment in advertising; B=number of website visits; C=sales revenue
+edges: A->B, A->C, B->C
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.3115; P(C=0|B=0,A=1)=0.1766; P(B=0|A=1)=0.0443; P(C=0|B=1,A=0)=0.0949; P(C=0|B=1,A=1)=0.0472",False,False,False
+nde-basic,0.17090436,0.17090436,"nodes: A=tcfq; B=frgy; C=qwss
+edges: A->B, A->C, B->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.2852; P(C=1|B=1,A=0)=0.0608; P(A=0)=0.3844; P(C=1|B=0,A=1)=0.1693; P(C=1|B=1,A=1)=0.0318",True,True,True
+nde-basic,0.0,0.0,"nodes: A=lkll; B=wmll; C=dtdq; D=owxw
+edges: A->B, A->D, B->C, C->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0)=0; P(C=1|A=1)=0;",True,True,True
+nde-basic,0.0,,"nodes: A=amount of rainfall; B=water level in a river; C=likelihood of flooding
+edges: A->B, B->C
+treatment: A
+outcome: C
+query: nde
+probs:",False,False,True
+nde-basic,0.16091549184,,"eatment: A
+outcome: D
+query: nde
+probs: P(D=0|C=0,A=1,B=0)=0.0579; P(D=0|C=0,A=0,B=0)=0.4372; P(C=0|A=1,B=0)=0.2115; P(D=0|C=1,A=1,B=0)=0.0117; P(D=0|C=1,A=0,B=0)=0.1531; P(D=0|C=0,A=1,B=1)=0.0151; P(D=0|C=0,A=0,B=1)=0.1646; P(C=0|A=0,B=1)=0.6899; P(D=0|C=1,A=1,B=1)=0.0085; P(D=0|C=1,A=0,B=1)=0.0405",False,False,False
+nde-basic,0.11680662,0.11680662,"nodes: A=work-life balance; B=stress level; C=employee performance; D=appearance
+edges: A->B, A->C, A->D, B->C, B->D
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=0)=0.8360; P(C=0|B=1,A=0)=0.9802; P(A=0)=0.7277; P(C=0|B=0,A=1)=0.9501; P(C=0|B=1,A=1)=0.9937",True,True,True
+nde-basic,0.0,0.0,": A=education level; B=income level; C=healthcare coverage; D=access to medical facilities; E=overall health status
+edges: A->C, A->E, B->C, B->E, C->D, C->E, D->E
+treatment: A
+outcome: D
+query: nde
+probs: P(D=1|A=1)=0.5; P(D=1|A=0)=0.3; P(C=1|A=1)=0.8; P(C=1|A=0)=0.4; P(E=1|C=1)=0.9; P(E=1|C=0)=0.6",True,True,True
+nde-basic,0.010123,0.010123,"nodes: A=ejwt; B=gecc; C=fywx; D=fguc; E=radw
+edges: A->B, A->E, C->B, C->E, B->D, B->E, D->E
+treatment: D
+outcome: E
+query: nde
+probs: P(E=0|D=0,B=0)=0.3023; P(E=0|D=1,B=0)=0.2929; P(B=0)=0.8554; P(E=0|D=0,B=1)=0.6250; P(E=0|D=1,B=1)=0.6106",True,True,True
+nde-basic,0.1568,0.1568,"nodes: A=wheather condition; B=stress level; C=traffic congestion; D=appearance
+edges: A->B, A->C, A->D, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=1)=0.3480; P(B=1|A=0)=0.5048",True,True,True
+nde-basic,0.1742,0.1742,"nodes: A=blood pressure; B=humidity level; C=weather condition; D=severity of respiratory illnesses
+edges: A->B, A->C, D->B
+treatment: D
+outcome: B
+query: nde
+probs: P(B=0|D=0)=0.7633; P(B=0|D=1)=0.5891",True,True,True
+nde-basic,0.0843999999999999,0.0844,"nodes: A=income level; B=employee performance; C=market demand
+edges: A->B, B->C
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.3991; P(B=0|A=1)=0.4835",True,True,True
+nde-hard,0.3330314609799999,,"ome: G
+query: nde
+probs: P(C=0)=0.1083; P(G=1|B=0,F=1,C=0)=0.7086; P(G=1|B=0,F=0,C=0)=0.3144; P(B=0|F=0,C=0)=0.4143; P(G=1|B=1,F=1,C=0)=0.3888; P(G=1|B=1,F=0,C=0)=0.1156; P(G=1|B=0,F=1,C=1)=0.8843; P(G=1|B=0,F=0,C=1)=0.5743; P(B=0|F=1,C=1)=0.6970; P(G=1|B=1,F=1,C=1)=0.6696; P(G=1|B=1,F=0,C=1)=0.2797",False,False,False
+nde-hard,0.0821718727119999,,"ome: E
+query: nde
+probs: P(D=0)=0.0903; P(F=0,B=1,D=0)=0.2744; P(E=1,F=0,B=1,D=0)=0.6404; P(E=1,F=0,B=0,D=0)=0.6048; P(F=1,B=1,D=0)=0.4872; P(E=1,F=1,B=1,D=0)=0.9327; P(E=1,F=1,B=0,D=0)=0.8813; P(E=1,F=0,B=1,D=1)=0.7490; P(E=1,F=0,B=0,D=1)=0.6169; P(E=1,F=1,B=1,D=1)=0.8918; P(E=1,F=1,B=0,D=1)=0.8918",False,False,False
+nde-hard,0.0267366,,"nodes: A=sales performance; B=amount of exercise; C=job satisfaction; D=stress level; E=appearance
+edges: A->C, B->C, B->D, C->D, E->C, A->B, B->E
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=0,B=0)=0.9007; P(C=1|A=1,B=0)=0.9359; P(B=0)=0.2306; P(C=1|A=0,B=1)=0.9282; P(C=1|A=1,B=1)=0.9524",False,False,False
+nde-hard,0.1712797499999999,0.0,"etention; E=marketing strategy; F=employee engagement; G=revenue; H=customer retention
+edges: A->B, A->C, A->D, A->E, C->D, C->G, E->G, E->H, F->H, G->H
+treatment: B
+outcome: H
+query: nde
+probs: P(H=1|B=1,A=0)=0.9020; P(H=1|B=0,A=0)=0.6985; P(A=0)=0.1025; P(H=1|B=1,A=1)=0.9363; P(H=1|B=0,A=1)=0.7687",False,False,False
+nde-hard,0.1671,0.1670999999999999,"nodes: A=weather condition; B=market demand; C=appearance; D=sales performance; E=rainfull; F=education level; G=stress level; H=physical health
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: D
+outcome: C
+query: nde
+probs: P(C=0|D=1)=0.0248; P(C=0|D=0)=0.1919",True,True,True
+nde-hard,0.10833317,0.10833317,"quality of teaching; D=humidity level; E=sales performance; F=blood pressure
+edges: A->B, A->C, A->D, A->E, A->F, B->C, B->D, B->E, D->F, D->E, C->E
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=1)=0.5304; P(C=0|B=0,A=0)=0.6575; P(B=0|A=0)=0.6313; P(C=0|B=1,A=1)=0.7590; P(C=0|B=1,A=0)=0.8352",True,True,True
+nde-hard,0.11535218,,"; C=rainfull; D=severity of respiratory illnesses; E=blood pressure; F=work-life balance; G=income level
+edges: A->E, B->E, C->E, D->E, E->F, F->G, G->E
+treatment: A
+outcome: E
+query: nde
+probs: P(E=0|A=0,B=0)=0.7093; P(E=0|A=1,B=0)=0.9071; P(B=0)=0.3383; P(E=0|A=0,B=1)=0.8995; P(E=0|A=1,B=1)=0.9727",False,False,False
+nde-hard,0.0,,"nodes: A=Ueia; B=gljt; C=Ygup; D=fqwv; E=rggu; F=mywz
+edges: A->B, C->B, C->D, C->E, B->F, F->D, D->E
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1)=...; P(D=1|B=0)=...; P(B=1)=...; P(D=1|B=1,C=1)=...; P(D=1|B=1,C=0)=...",False,False,False
+nde-hard,0.0,0.0,"l; B=rainfull; C=quality of teaching; D=income level; E=employee performance; F=traffic congestion; G=talent; H=sales performance
+edges: A->B, A->C, B->H, B->G, C->F, C->G, D->G, E->F, E->G, F->H
+treatment: E
+outcome: H
+query: nde
+probs: P(H=1|E=1)=0.5; P(H=1|E=0)=0.3; P(H=0|E=1)=0.5; P(H=0|E=0)=0.7",True,True,True
+nde-hard,0.0795,,"nodes: A=education level; B=work experience; C=skill level; D=job satisfaction; E=job performance; F=salary; G=employee retention
+edges: A->C, B->D, B->E, B->F, C->D, C->G, E->D, E->F, E->G
+treatment: E
+outcome: F
+query: nde
+probs: P(F=1|E=1)=0.9039; P(F=1|E=0)=0.8244",False,False,False
+nde-hard,0.3162999999999999,,"nodes: A=afwv; B=jlqf; C=hbjn; D=hznl; E=b Integration; F=b Integration; G=xalz
+edges: A->B, A->C, A->D, A->E, B->F, C->F, D->F, E->F, F->C, F->D
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=1)=0.6130; P(C=1|A=0)=0.2967",False,False,False
+nde-hard,0.0,0.0,"nodes: A=Ioey; B=mjpn; C=wakd; D=Zhtv; E=ilvh; F=Ehlr; G=bqsd; H=Hjxq; I=jvbf; J=Zhtv; K=Hjxq
+edges: A->B, A->C, D->C, F->G, H->B, H->I, I->G, B->C, C->G
+treatment: J
+outcome: G
+query: nde
+probs: P(G=0|J=0)=0.5; P(G=0|J=1)=0.5",True,True,True
+nde-hard,0.4162,0.4162,"nodes: A=qryh; B=vluy; C=hxjp; D=xvnf; E=grar; F=cjvh; G=wdju; H=rnfm; I=kare
+edges: A->B, C->B, C->D, C->E, D->E, F->D, B->G, H->E, G->E, G->I
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=0)=0.4742; P(B=1|A=1)=0.0580",True,True,True
+nde-hard,0.1028,0.1028,"nodes: A=level of education; B=job experience; C=job performance; D=salary; E=employee engagement; F=workplace environment; G=job satisfaction
+edges: A->B, B->C, B->E, B->F, C->E, C->F, C->G, C->D, D->G
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=1)=0.1335; P(D=0|C=0)=0.2363",True,True,True
+nde-hard,0.0842999999999999,0.0843,"nodes: A=fzxs; B=wakx; C=pxot; D=whqn; E=uepe; F=xbek; G=pvhk; H=jtv
+edges: A->B, C->B, D->B, E->F, G->F, H->F, H->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.4160; P(B=0|A=0)=0.5003",True,True,True
+nde-hard,0.1125999999999999,0.1126,"nodes: A=rwgv; B=hkgp; C=wvql; D=pslg; E=fkzq; F=hlvf; G=zqtx
+edges: A->B, C->B, C->D, D->E, F->E, H->E, H->B, I->B
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.3831; P(B=0|A=0)=0.4957",True,True,True
+nde-hard,0.0,0.0,"nodes: A=ccrq; B=pynb; C=mugn; D=oome; E=bnwt; F=xtcv
+edges: A->B, A->C, A->D, A->E, B->D, B->E, C->D, D->F
+treatment: B
+outcome: F
+query: nde
+probs: P(F=0|B=0)=0.5; P(F=0|B=1)=0.5",True,True,True
+nde-hard,0.0174999999999999,0.0174999999999999,"nodes: A=rainfull; B=quality of teaching; C=humidity level; D=education level; E=government policies; F=wheather condition; G=amount of exercise
+edges: A->E, A->C, A->F, B->D, B->C, B->G, C->E, F->G, D->E
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1)=0.1632; P(D=1|B=0)=0.1807",True,True,True
+nde-hard,0.0,0.0,"nodes: A=ueia; B=gljt; C=ygup; D=mywz; E=fqwv; F=rggu
+edges: A->B, C->B, C->D, C->E, D->E, E->F
+treatment: A
+outcome: F
+query: nde
+probs: P(F=0|A=1)=0.5; P(F=0|A=0)=0.5",True,True,True
+nde-hard,0.0475,0.0474999999999999,"nodes: A=Qehz; B=hqef; C=mfoc; D=Pyqs; E=dcib; F=rvnc; G=jhvo; H=deag; I=flng
+edges: A->B, A->C, D->E, D->F, D->G, C->H, E->I, B->I, H->I
+treatment: D
+outcome: F
+query: nde
+probs: P(F=0|D=1)=0.1770; P(F=0|D=0)=0.2245",True,True,True
+nde-hard,0.3571290499999999,0.35712905,"=sales performance; F=talent; G=education level; H=traffic congestion; I=market demand
+edges: A->H, A->I, A->D, B->I, C->F, D->E, D->F, E->H, F->G, H->I
+treatment: H
+outcome: I
+query: nde
+probs: P(I=1|H=1,A=0)=0.1897; P(I=1|H=0,A=0)=0.5405; P(A=0)=0.6255; P(I=1|H=1,A=1)=0.1749; P(I=1|H=0,A=1)=0.5426",True,True,True
+nde-hard,0.0,,"nodes: A=severity of respiratory illnesses; B=sales performance; C=blood pressure; D=education level; E=quality of teaching; F=temperature
+edges: A->C, B->C, B->D, C->D, E->D, E->F, D->F
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1)=0; P(D=0|B=1)=0; P(D=1|B=0)=0; P(D=0|B=0)=0",False,False,False
+nde-hard,0.1779066,0.1779066000000001,"ng department; D=sales department; E=product development department; F=customer satisfaction
+edges: A->B, A->C, A->D, A->E, C->E, C->B, D->B, D->F, E->F
+treatment: D
+outcome: F
+query: nde
+probs: P(F=0|D=0,E=0)=0.2896; P(F=0|D=1,E=0)=0.0751; P(E=0)=0.5705; P(F=0|D=0,E=1)=0.1731; P(F=0|D=1,E=1)=0.0438",True,True,True
+nde-hard,0.0751,,"des: A=customer satisfaction; B=customer loyalty; C=customer retention; D=product quality; E=business growth; F=marketing campaign effectiveness; G=sales revenue
+edges: A->B, A->C, D->C, D->B, B->E, C->E, C->B, F->C, F->G
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.0961; P(B=0|A=1)=0.0210",False,False,False
+nde-hard,0.0,0.0,"nodes: A=ioey; B=mjpn; C=wakd; D=zhtv; E=ehlr; F=hjxq; G=zhtv; H=jvbf; I=eblr; J=bqsd
+edges: A->B, A->C, D->C, E->J, F->B, F->H, H->J, B->C, C->J
+treatment: F
+outcome: C
+query: nde
+probs: P(C=0|F=1)=0.5; P(C=0|F=0)=0.5",True,True,True
+nde-hard,0.1485951999999999,0.1485951999999999,"strategy; C=financial success; D=employee satisfaction; E=employee productivity; F=customer satisfaction
+edges: A->C, A->D, A->B, B->C, B->F, D->E, D->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1,A=0)=0.5010; P(C=1|B=0,A=0)=0.2993; P(A=0)=0.3896; P(C=1|B=1,A=1)=0.8765; P(C=1|B=0,A=1)=0.7618",True,True,True
+nde-hard,0.0032267312799999,,"ome: E
+query: nde
+probs: P(D=1)=0.3920; P(E=1|B=1,D=1,C=0)=0.8185; P(E=1|B=1,D=0,C=0)=0.8325; P(B=1|D=0,C=0)=0.4114; P(E=1|B=1,D=1,C=1)=0.9340; P(E=1|B=1,D=0,C=1)=0.9364; P(B=1|D=1,C=1)=0.2710; P(E=1|B=1,D=1,C=0)=0.8551; P(E=1|B=1,D=0,C=0)=0.8407; P(E=1|B=1,D=1,C=1)=0.9434; P(E=1|B=1,D=0,C=1)=0.9370",False,False,False
+nde-hard,0.2481999999999999,0.2481999999999999,"nodes: A=income level; B=education level; C=job experience; D=job satisfaction; E=work-life balance; F=salary; G=job stability; H=career growth
+edges: A->G, B->F, B->H, C->G, D->F, E->G, E->H, F->G
+treatment: B
+outcome: H
+query: nde
+probs: P(H=1|B=1)=0.8694; P(H=1|B=0)=0.6212",True,True,True
+nde-hard,0.0,,"overnment policies; C=income level; D=stress level; E=temperature; F=quality of teaching; G=market demand; H=severity of respiratory illnesses; I=education level
+edges: A->I, B->H, C->H, D->H, E->F, E->G, F->G, F->I, G->H, I->H
+treatment: F
+outcome: H
+query: nde
+probs: P(H=1|F=0)=...; P(H=1|F=1)=...",False,False,False
+nde-hard,0.2294286399999999,," D=sales performance; E=rainfull; F=education level; G=stress level; H=physical health
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: G
+outcome: F
+query: nde
+probs: P(F=0|H=0,G=0)=0.6874; P(F=0|H=0,G=1)=0.9206; P(G=1)=0.9514; P(F=0|H=1,G=0)=0.7969; P(F=0|H=1,G=1)=0.9525",False,False,False
+nde-hard,0.0,0.0,"nodes: A=air pressure; B=appearance; C=stress level; D=blood pressure; E=talent; F=employee performance
+edges: A->B, A->C, A->D, B->D, B->F, C->F, D->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=1|B=0)=?",True,True,True
+nde-hard,0.2953,0.2953,"nodes: A=rainfull; B=humidity level; C=employee performance; D=work-life balance; E=air pressure; F=education level; G=stress level; H=mental health
+edges: A->B, C->B, D->B, E->B, F->E, G->B, G->E, H->G
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.2790; P(B=0|A=0)=0.5743",True,True,True
+nde-hard,0.1111999999999999,0.0,"nodes: A=loen; B=uawp; C=qyfp; D=hfho; E=yegk; F=zqnn
+edges: A->B, A->C, A->D, A->E, B->F, C->F, D->F, E->F
+treatment: F
+outcome: B
+query: nde
+probs: P(B=0|F=0)=0.3435; P(B=0|F=1)=0.4547",False,False,False
+nde-hard,0.0,0.0,"nodes: A=eefl; B=soem; C=mjch; D=xrjz; E=gcow; F=qasu; G=nxsv; H=catl; I=ifoi
+edges: A->B, A->C, D->E, F->G, F->H, C->I, C->B, I->G, E->B, B->H
+treatment: C
+outcome: G
+query: nde
+probs: P(G=1|C=0)=0.5; P(G=1|C=1)=0.5",True,True,True
+nde-hard,0.1535616299999999,0.15356163,"odes: A=Ioey; B=mjpn; C=wakd; D=zhtv; E=ilvh; F=Ehlr; G=bqsd; H=Hjxq; I=jvbf; J=Zhtv; K=Mjpn
+edges: A->B, A->C, D->E, D->C, F->G, H->I, I->G, K->C, C->G
+treatment: C
+outcome: G
+query: nde
+probs: P(G=0|C=0,H=0)=0.3244; P(G=0|C=1,H=0)=0.1717; P(H=0)=0.2167; P(G=0|C=0,H=1)=0.3122; P(G=0|C=1,H=1)=0.1584",True,True,True
+nde-hard,0.1965519,,"nodes: A=blde; B=pnij; C=rgdi; D=smkg; E=exmq; F=owcy; G=haax; H=uujg; I=yple
+edges: A->B, C->D, E->D, F->D, G->H, G->I, H->I, H->B, I->D, B->D, D->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=1,H=0)=0.6507; P(D=1|B=0,H=0)=0.4599; P(H=0)=0.2530; P(D=1|B=1,H=1)=0.6542; P(D=1|B=0,H=1)=0.4557",False,False,False
+nde-hard,0.0,0.0,"nodes: A=income level; B=market demand; C=amount of exercise; D=temperature; E=physical health; F=mental health
+edges: A->B, A->F, B->D, B->E, E->D, E->F, F->E
+treatment: C
+outcome: F
+query: nde
+probs: P(F=0|C=1)=0.5 (assuming no other probabilities are given)",True,True,True
+nde-hard,0.0084,0.0084,"nodes: A=Znht; B=criy; C=rpgn; D=lluj; E=dpyz; F=hvpw; G=qtoi; H=lxwf
+edges: A->B, A->C, C->D, C->E, D->F, D->B, B->G, H->E, H->G
+treatment: H
+outcome: E
+query: nde
+probs: P(E=1|H=1)=0.8352; P(E=1|H=0)=0.8268",True,True,True
+nde-hard,0.41672848,0.41672848,"ob satisfaction; C=humidity level; D=talent; E=sales performance; F=air pressure; G=blood pressure
+edges: A->B, A->C, A->D, B->C, B->E, C->E, F->E, F->G
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.6966; P(C=0|B=0,A=0)=0.2143; P(A=0)=0.7956; P(C=0|B=1,A=1)=0.1910; P(C=0|B=0,A=1)=0.0295",True,True,True
+nde-hard,0.42885719,,"vzql; C=qgqs; D=wjcg; E=dkfj; F=qbjd; G=pmyy; H=dayw; I=qbjd; J=qevm
+edges: A->B, C->E, D->E, F->E, F->G, F->H, I->E, I->G, I->H, H->E, H->H, J->E, J->H
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0,H=0)=0.6186; P(B=0|A=1,H=0)=0.0555; P(H=0)=0.1869; P(B=0|A=0,H=1)=0.4234; P(B=0|A=1,H=1)=0.0254",False,False,False
+nde-hard,0.0928054,,"on; E=employee satisfaction; F=business growth; G=marketing strategy
+edges: A->B, A->C, A->D, A->E, A->F, C->B, G->C, B->D, B->E, B->F, D->E, E->E, F->E
+treatment: B
+outcome: E
+query: nde
+probs: P(E=1|B=1,A=0)=0.8680; P(E=1|B=0,A=0)=0.7041; P(A=0)=0.3780; P(E=1|B=1,A=1)=0.9800; P(E=1|B=0,A=1)=0.9304",False,False,False
+nde-hard,0.0,,"nodes: A=company; B=employees; C=management team; D=marketing department; E=sales department; F=finance department; G=product development
+edges: A->B, A->C, A->D, A->E, D->E, F->B, B->G
+treatment: F
+outcome: G
+query: nde
+probs: P(G=1|F=0)=...",False,False,False
+nde-hard,0.0,0.0,"nodes: A=Tsyz; B=glxo; C=zumf; D=isza; E=wsjp; F=adux; G=qroj
+edges: A->B, A->C, A->D, A->E, A->F, B->C, B->F, C->G, G->D, G->E, G->F
+treatment: B
+outcome: D
+query: nde
+probs: P(D=0|B=0)=0.5; P(D=0|B=1)=0.5",True,True,True
+nde-hard,0.12447925,0.12447925,"overnment policies; G=education level; H=severity of respiratory illnesses; I=blood pressure
+edges: A->B, A->H, B->G, C->D, C->E, C->F, D->I, H->G, G->I
+treatment: B
+outcome: G
+query: nde
+probs: P(G=1|B=0,A=0)=0.6121; P(G=1|B=1,A=0)=0.7483; P(A=0)=0.5675; P(G=1|B=0,A=1)=0.6527; P(G=1|B=1,A=1)=0.7618",True,True,True
+nde-hard,0.0,,"nodes: A=annual revenue; B=marketing budget; C=company's overall performance; D=customer retention rate; E=number of new customers acquired; F=customer satisfaction rating
+edges: A->B, A->C, A->D, B->E, B->D, B->C, E->C, E->D, E->F, D->C
+treatment: B
+outcome: F
+query: nde
+probs: P(F=0|B=1)=...",False,False,False
+nde-hard,0.0,0.0,"nodes: A=giov; B=tgpv; C=ozow; D=vzon; E=zflq; F=xmsf; G=nowk; H=shju; I=nivz
+edges: A->B, A->C, D->E, D->F, C->G, C->F, H->F, I->G, I->F, G->E
+treatment: A
+outcome: F
+query: nde
+probs: P(F=0|A=0)=0.5; P(F=0|A=1)=0.5",True,True,True
+nde-hard,0.1468999999999999,0.1468999999999999,"nodes: A=fxpi; B=mxiv; C=viue; D=radu; E=dazj; F=baew; G=flzn
+edges: A->B, C->B, C->D, D->E, D->F, F->E, F->B, F->G, F->B
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=1)=0.5568; P(B=1|A=0)=0.4099",True,True,True
+nde-hard,0.0,0.0,"nodes: A=appearance; B=talent; C=amount of exercise; D=job satisfaction; E=sales performance; F=government policies; G=stress level
+edges: B->A, C->D, C->E, C->F, C->G, E->D, A->D, D->G
+treatment: A
+outcome: G
+query: nde
+probs: P(G=1|A=0)=0.5 (assuming no other probabilities are given)",True,True,True
+nde-hard,0.0067558446999999,,": P(F=0|A=0,C=0)=0.1398; P(B=0|D=0,A=0,C=0)=0.1281; P(B=0|D=0,A=1,C=0)=0.0945; P(D=0|A=1,C=0)=0.1398; P(B=0|D=1,A=0,C=0)=0.0843; P(B=0|D=1,A=1,C=0)=0.0870; P(B=0|D=0,A=0,C=1)=0.1053; P(B=0|D=0,A=1,C=1)=0.0909; P(D=0|A=1,C=1)=0.2589; P(B=0|D=1,A=0,C=1)=0.0798; P(B=0|D=1,A=1,C=1)=0.0733; P(C=0)=0.2900",False,False,False
+nde-hard,0.1070191099999999,0.1070191099999999,"nce; E=talent; F=severity of respiratory illnesses; G=income level; H=job satisfaction
+edges: A->B, A->C, A->D, A->E, B->G, B->C, C->G, C->H, F->C, C->G
+treatment: C
+outcome: G
+query: nde
+probs: P(G=0|C=1,B=0)=0.8158; P(G=0|C=0,B=0)=0.7234; P(B=0)=0.6183; P(G=0|C=1,B=1)=0.4702; P(G=0|C=0,B=1)=0.3395",True,True,True
+nde-hard,0.0,,"nodes: A=management decisions; B=financial performance; C=customer satisfaction; D=employee productivity; E=product quality; F=company reputation
+edges: A->B, A->C, A->D, A->E, A->F, B->D, C->D, C->E, D->F
+treatment: B
+outcome: F
+query: nde
+probs: P(F=0|B=1)=...",False,False,False
+nde-hard,0.1474348999999999,0.1474348999999999," D=sales performance; E=rainfull; F=education level; G=stress level; H=physical health
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: H
+outcome: C
+query: nde
+probs: P(C=0|H=1,G=0)=0.4960; P(C=0|H=0,G=0)=0.7462; P(G=0)=0.3930; P(C=0|H=1,G=1)=0.8826; P(C=0|H=0,G=1)=0.9635",True,True,True
+nde-hard,0.3997999999999999,0.3997999999999999,"nodes: A=air pressure; B=job satisfaction; C=humidity level; D=blood pressure; E=mental health; F=sales performance; G=quality of teaching
+edges: A->D, A->E, A->F, A->G, B->C, B->F, C->D, C->E, E->F, E->G
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=1)=0.9632; P(D=0|C=0)=0.5634",True,True,True
+nde-hard,0.4423441999999999,0.4423441999999999,"quality of teaching; C=severity of respiratory illnesses; D=sales performance; E=blood pressure; F=temperature
+edges: C->E, D->E, D->F, E->A, A->B, B->F
+treatment: A
+outcome: B
+query: nde
+probs: P(B=1|A=0,E=0)=0.4836; P(B=1|A=1,E=0)=0.0427; P(E=0)=0.7593; P(B=1|A=0,E=1)=0.4891; P(B=1|A=1,E=1)=0.0422",True,True,True
+nde-hard,0.218,0.2179999999999999,"nodes: A=income level; B=market demand; C=temperature; D=amount of exercise; E=physical health; F=mental health
+edges: A->B, A->F, B->C, B->D, D->C, D->E, E->F
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=1)=0.4364; P(B=0|A=0)=0.2184",True,True,True
+nde-hard,0.11535218,0.11535218,"lnesses; F=work-life balance; G=income level
+edges: A->C, A->D, A->E, A->F, A->G, B->C, B->D, B->E, B->F, B->G, C->F, C->G, D->F, D->G, E->D, E->G, F->G
+treatment: A
+outcome: C
+query: nde
+probs: P(C=1|A=1,B=0)=0.0929; P(C=1|A=0,B=0)=0.2907; P(B=0)=0.3383; P(C=1|A=1,B=1)=0.0273; P(C=1|A=0,B=1)=0.1005",True,True,True
+nde-hard,0.0,0.0,"nodes: A=severity of respiratory illnesses; B=sales performance; C=blood pressure; D=temperature; E=education level; F=quality of teaching
+edges: A->C, B->C, B->D, C->E, E->F, F->D
+treatment: C
+outcome: F
+query: nde
+probs: P(F=1|C=0)=0; P(F=1|C=1)=0;",True,True,True
+nde-hard,0.0,0.0,"=product development department; D=customer satisfaction; E=company's reputation; F=customer feedback; G=sales department
+edges: A->B, A->C, A->E, A->F, B->D, B->C, C->D, C->E, D->E, C->G, G->C
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0)=0.5 (assuming no given probability for this scenario)",True,True,True
+nde-hard,0.3193832,0.3193832,"D=career choice; E=happiness level; F=job satisfaction; G=job stability; H=work-life balance
+edges: A->B, A->C, A->D, B->E, B->F, D->F, D->G, F->E, G->E
+treatment: D
+outcome: F
+query: nde
+probs: P(F=0|D=1,A=0)=0.1812; P(F=0|D=0,A=0)=0.5089; P(A=0)=0.6384; P(F=0|D=1,A=1)=0.1740; P(F=0|D=0,A=1)=0.4787",True,True,True
+nde-hard,0.35842512,0.35842512,"n; B=traffic congestion; C=availability of public transportation; D=travel time; E=arrival time; F=punctuality
+edges: A->B, C->B, C->E, B->E, D->E, E->F
+treatment: D
+outcome: E
+query: nde
+probs: P(E=1|D=1,B=0)=0.1020; P(E=1|D=0,B=0)=0.4773; P(B=0)=0.5488; P(E=1|D=1,B=1)=0.0964; P(E=1|D=0,B=1)=0.4343",True,True,True
+nde-hard,0.0262999999999999,0.0262999999999999,": A=amount of exercise; B=life expectancy; C=dietary habits; D=mental health; E=stress levels; F=immune system strength; G=overall well-being; H=quality of sleep
+edges: A->B, C->B, C->D, E->F, E->G, E->H, F->B, D->G, G->B
+treatment: D
+outcome: G
+query: nde
+probs: P(G=0|D=0)=0.3146; P(G=0|D=1)=0.2883",True,True,True
+nde-hard,0.0565999999999999,,"nodes: A=government policies; B=sales performance; C=education level; D=temperature; E=job satisfaction; F=weather condition; G=stress level; H=blood pressure
+edges: A->B, C->B, C->G, D->B, E->F, G->F, H->G, H->F, B->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.7350; P(B=0|A=1)=0.6784",False,False,False
+nde-hard,0.2355,0.2355,"nodes: A=management decisions; B=customer satisfaction; C=financial performance; D=product quality; E=company reputation; F=employee productivity
+edges: A->B, A->C, A->D, A->E, C->F, B->F, B->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.4626; P(B=0|A=1)=0.2271",True,True,True
+nde-hard,0.3251,0.0,": A=appearance; B=physical health; C=mental health; D=income level; E=sales performance; F=talent; G=education level; H=traffic congestion; I=market demand
+edges: A->B, A->C, A->D, B->C, C->F, D->F, D->E, E->H, F->G, H->I
+treatment: B
+outcome: I
+query: nde
+probs: P(I=1|B=0)=0.1159; P(I=1|B=1)=0.4410",False,False,False
+nde-hard,0.1882,0.1882,"nodes: A=air pressure; B=job satisfaction; C=humidity level; D=mental health; E=sales performance; F=quality of teaching; G=blood pressure
+edges: A->D, A->E, A->F, A->G, B->C, B->E, C->G, C->D, D->F, D->E
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=1)=0.8195; P(D=0|A=0)=0.6313",True,True,True
+nde-hard,0.37444605,0.37444605,"faction; C=financial performance; D=employee productivity; E=product quality; F=company reputation
+edges: A->B, A->C, A->D, A->E, C->D, B->D, B->E, D->F
+treatment: B
+outcome: E
+query: nde
+probs: P(E=1|B=0,A=0)=0.4306; P(E=1|B=1,A=0)=0.9277; P(A=0)=0.6065; P(E=1|B=0,A=1)=0.7988; P(E=1|B=1,A=1)=0.9842",True,True,True
+nde-hard,0.0,0.0,"nodes: A=weather conditions; B=temperature; C=crop yield; D=air pollution; E=humidity; F=soil fertility; G=rainfall
+edges: A->B, A->C, D->C, B->C, B->E, E->F, E->G, F->G, G->C
+treatment: A
+outcome: G
+query: nde
+probs: P(G=1|A=0)=0.5; P(G=1|A=1)=0.6",True,True,True
+nde-hard,0.180465,,"nodes: A=mxyu; B=drfx; C=khio; D=qoyt; E=maiv; F=ruim; G=wjdh
+edges: A->B, A->C, A->E, A->F, B->C, F->C, G->D, D->G
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=0,A=0)=0.6392; P(C=1|B=1,A=0)=0.8391; P(A=0)=0.3500; P(C=1|B=0,A=1)=0.6815; P(C=1|B=1,A=1)=0.8515",False,False,False
+nde-hard,0.0,0.0," level; E=employee performance; F=talent; G=severity of respiratory illnesses; H=amount of exercise; I=wheather condition
+edges: A->B, A->I, C->D, E->F, E->H, B->G, B->I, G->H, D->I, I->F
+treatment: A
+outcome: H
+query: nde
+probs: P(H=1|A=1)=0.5; P(H=1|A=0)=0.3; P(H=1|A=1,B=1)=0.6; P(H=1|A=0,B=0)=0.2",True,True,True
+nde-hard,0.112062957104,0.112062957104,"ome: F
+query: nde
+probs: P(A=0)=0.5426; P(F=1|C=0,B=1,A=0)=0.4327; P(F=1|C=0,B=0,A=0)=0.5413; P(C=0|B=0,A=0)=0.0852; P(F=1|C=1,B=1,A=0)=0.2168; P(F=1|C=1,B=0,A=0)=0.3292; P(F=1|C=0,B=1,A=1)=0.4714; P(F=1|C=0,B=0,A=1)=0.5366; P(C=0|B=0,A=1)=0.0555; P(F=1|C=1,B=1,A=1)=0.2168; P(F=1|C=1,B=0,A=1)=0.3316",True,True,True
+nde-hard,0.045914468564,," D
+query: nde
+probs: P(B=0|A=0)=0.4812; P(D=0|C=0,A=0,B=0)=0.3519; P(D=0|C=0,A=1,B=0)=0.0813; P(C=0|A=1,B=0)=0.2148; P(D=0|C=0,A=0,B=1)=0.0173; P(D=0|C=0,A=1,B=1)=0.0031; P(D=0|C=0,A=0,B=0)=0.3958; P(D=0|C=0,A=1,B=1)=0.0602; P(C=0|A=1,B=1)=0.0255; P(D=0|C=0,A=0,B=1)=0.0174; P(D=0|C=0,A=1,B=1)=0.0013",False,False,False
+nde-hard,0.1139999999999999,0.1139999999999999,"ressure; B=talent; C=mental health; D=income level; E=stress level; F=education level; G=severity of respiratory illnesses; H=amount of exercise; I=market demand
+edges: A->D, B->E, B->F, B->G, C->G, C->F, C->D, C->H, H->I
+treatment: C
+outcome: H
+query: nde
+probs: P(H=1|C=1)=0.4457; P(H=1|C=0)=0.3317",True,True,True
+nde-hard,0.0,0.0,"nodes: A=weather condition; B=traffic congestion; C=availability of public transportation; D=travel time; E=arrival time; F=punctuality
+edges: A->B, C->B, C->D, B->D, E->D, D->E, E->F
+treatment: A
+outcome: D
+query: nde
+probs: P(D=1|A=1,C=0)=0.5; P(D=1|A=0,C=0)=0.6; P(C=0)=0.3",True,True,True
+nde-hard,0.0,0.0,"nodes: A=mental health; B=work-life balance; C=weather condition; D=appearance; E=air pressure
+edges: A->B, A->C, B->C, C->D, D->E
+treatment: A
+outcome: E
+query: nde
+probs: P(E=1|A=0)=0; P(E=1|A=1)=0; P(B=0|A=0)=0; P(B=0|A=1)=0; P(C=0|B=0)=0; P(C=0|B=1)=0; P(D=0|C=0)=0; P(D=0|C=1)=0",True,True,True
+nde-hard,0.124386,0.124386,"mployee performance; F=talent; G=severity of respiratory illnesses; H=job satisfaction
+edges: A->B, A->C, A->D, A->E, A->F, B->C, B->D, C->D, C->H, G->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=1|B=1,A=0)=0.4676; P(C=1|B=0,A=0)=0.3260; P(A=0)=0.4300; P(C=1|B=1,A=1)=0.2901; P(C=1|B=0,A=1)=0.1787",True,True,True
+nde-hard,0.0,0.0,"s: A=stress level; B=air pressure; C=quality of teaching; D=rainfull; E=sales performance; F=talent; G=income level; H=employee performance; I=traffic congestion
+edges: A->B, A->C, D->E, D->F, C->I, C->F, G->F, H->F, H->I, I->E
+treatment: A
+outcome: E
+query: nde
+probs: P(E=1|A=1)=0.5; P(E=1|A=0)=0.5",True,True,True
+nde-hard,0.1914,0.0,"nodes: A=qgqs; B=wjcg; C=qbjd; D=qevm; E=dkfj; F=vzql; G=pmyy; H=dayw
+edges: A->B, B->E, C->E, C->F, C->G, C->H, H->E, H->F, H->G, E->F, E->G, E->D, F->D, G->D
+treatment: H
+outcome: D
+query: nde
+probs: P(D=0|H=0)=0.3641; P(D=0|H=1)=0.1727",False,False,False
+nde-hard,0.16612487,0.16612487,": A=air pressure; B=appearance; C=stress level; D=blood pressure; E=talent; F=employee performance
+edges: A->B, A->C, A->D, D->E, B->E, B->F, C->F, D->F
+treatment: D
+outcome: E
+query: nde
+probs: P(E=1|D=0,A=0)=0.6406; P(E=1|D=1,A=0)=0.8053; P(A=0)=0.6149; P(E=1|D=0,A=1)=0.6472; P(E=1|D=1,A=1)=0.8156",True,True,True
+nde-hard,0.3336,0.3336,"nodes: A=Qryh; B=vluy; C=Hxjp; D=xvnf; E=grar; F=Cjvh; G=wdju; H=Rnfm; I=kare
+edges: A->B, C->B, C->D, C->E, F->D, B->E, H->E, G->E, G->I
+treatment: F
+outcome: D
+query: nde
+probs: P(D=1|F=0)=0.3680; P(D=1|F=1)=0.7016",True,True,True
+nde-hard,0.0,,"nodes: A=Xnyj; B=zlar; C=nlza; D=ofua; E=vpia; F=pmqz; G=ukmj; H=opns
+edges: A->B, A->C, A->D, A->F, B->E, B->F, F->E, F->G, E->D
+treatment: B
+outcome: D
+query: nde
+probs:",False,False,True
+nde-hard,0.2730999999999999,0.2730999999999999,"er forecast; B=amount of exercise; C=type of diet; D=body weight; E=blood pressure; F=medication taken; G=stress level; H=cholesterol level; I=heart disease risk
+edges: A->D, B->D, B->E, B->F, C->E, D->H, G->F, H->F, H->I
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0)=0.5721; P(E=0|B=1)=0.8452",True,True,True
+nde-hard,0.0,0.0,"el; D=income level; E=employee performance; F=talent; G=severity of respiratory illnesses; H=amount of exercise; I=wheather condition
+edges: A->B, A->I, C->D, E->F, E->H, B->G, B->I, G->H, D->I, I->F
+treatment: C
+outcome: I
+query: nde
+probs: P(I=0|C=1)=0.5 (assuming no other probabilities are given)",True,True,True
+nde-hard,0.0189798799999999,0.0189798799999999,"nodes: A=rbye; B=eezd; C=hhlo; D=rthf
+edges: A->B, A->D, B->D, C->D
+treatment: B
+outcome: D
+query: nde
+probs: P(D=1|B=0,A=0)=0.5182; P(D=1|B=1,A=0)=0.5478; P(A=0)=0.4351; P(D=1|B=0,A=1)=0.0529; P(D=1|B=1,A=1)=0.0637",True,True,True
+nde-hard,0.0,0.0,"nodes: A=employee performance; B=sales performance; C=job satisfaction; D=market demand; E=physical health; F=government policies; G=education level; H=rainfull
+edges: A->B, A->C, A->D, A->E, C->E, C->F, D->G, D->B, E->F, G->H
+treatment: A
+outcome: H
+query: nde
+probs: P(H=1|A=1)=0.5; P(H=1|A=0)=0.5",True,True,True
+nde-hard,0.15648338,0.1564833799999999,"epartment; C=sales department; D=product development department; E=profit; F=customer satisfaction
+edges: A->B, A->C, A->D, B->D, B->E, C->E, C->F, D->F
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0,A=0)=0.3309; P(E=0|B=1,A=0)=0.1547; P(A=0)=0.8481; P(E=0|B=0,A=1)=0.0739; P(E=0|B=1,A=1)=0.0275",True,True,True
+nde-hard,0.0,0.0,"nodes: A=eefl; B=soem; C=mjch; D=xrjz; E=gcow; F=qasu; G=nxsv; H=catl; I=ifoi
+edges: A->B, A->C, D->E, F->G, F->H, C->I, I->G, B->H, E->B
+treatment: A
+outcome: G
+query: nde
+probs: P(G=0|A=0)=0.5; P(G=0|A=1)=0.5",True,True,True
+nde-hard,0.0,0.0,"perience; E=person's promotion likelihood; F=person's job satisfaction; G=person's job performance; H=person's income
+edges: A->B, A->E, B->C, B->D, C->E, C->F, D->F, D->G, E->G, F->G, H->D, H->G
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0)=0.5; P(E=1|B=0)=0.5; P(E=0|B=1)=0.5; P(E=1|B=1)=0.5",True,True,True
+nde-hard,0.0429,0.0429,"nodes: A=weather condition; B=market demand; C=appearance; D=sales performance; E=rainfull; F=education level; G=stress level; H=physical health
+edges: A->B, B->C, D->C, D->E, D->F, G->C, G->F, G->H, H->C, H->F
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1)=0.8907; P(C=0|B=0)=0.8478",True,True,True
+nde-hard,0.1177,,"nodes: A=physical health; B=education level; C=severity of respiratory illnesses; D=government policies; E=income level; F=traffic congestion
+edges: A->B, A->C, A->D, B->C, B->D, C->D, D->E, E->F, F->D
+treatment: A
+outcome: B
+query: nde
+probs: P(B=0|A=0)=0.1766; P(B=0|A=1)=0.2943",False,False,False
+nde-hard,0.0,,"nodes: A=company performance; B=revenue; C=marketing strategy; D=product quality; E=employee engagement; F=customer satisfaction; G=customer loyalty; H=customer retention
+edges: A->B, A->C, A->D, A->E, C->F, C->B, F->G, E->H, G->H
+treatment: A
+outcome: H
+query: nde
+probs: P(H=1|A=0)=...",False,False,False
+nde-hard,0.1386009999999999,0.1386009999999999," demand; E=education level; F=sales performance; G=government policies; H=rainfull
+edges: A->B, A->C, A->D, A->F, B->C, B->G, D->E, D->F, C->G, E->H
+treatment: A
+outcome: C
+query: nde
+probs: P(C=0|B=0,A=1)=0.3797; P(C=0|B=0,A=0)=0.1371; P(B=0|A=0)=0.4190; P(C=0|B=1,A=1)=0.0844; P(C=0|B=1,A=0)=0.0208",True,True,True
+nde-hard,0.0,0.0,"nodes: A=air pressure; B=education level; C=rainfull; D=employee performance; E=talent; F=income level; G=severity of respiratory illnesses; H=job satisfaction
+edges: A->B, A->C, A->D, A->E, B->F, B->C, C->F, C->H, G->C, F->D
+treatment: C
+outcome: D
+query: nde
+probs: P(D=0|C=0)=0.5; P(D=0|C=1)=0.5",True,True,True
+nde-hard,0.02498835,0.02498835,"nodes: A=physical health; B=employee performance; C=sales performance; D=appearance; E=temperature
+edges: A->B, A->C, A->D, B->C, B->E, D->E, D->C
+treatment: B
+outcome: C
+query: nde
+probs: P(C=0|B=1,A=0)=0.3045; P(C=0|B=0,A=0)=0.3258; P(A=0)=0.4495; P(C=0|B=1,A=1)=0.5115; P(C=0|B=0,A=1)=0.5395",True,True,True
+nde-hard,0.3163,0.3163,"everity of respiratory illnesses; C=talent; D=quality of teaching; E=sales performance; F=temperature; G=government policies; H=education level; I=blood pressure
+edges: A->B, A->C, D->E, D->F, D->G, C->H, B->H, H->I, E->I
+treatment: D
+outcome: E
+query: nde
+probs: P(E=1|D=0)=0.6335; P(E=1|D=1)=0.9498",True,True,True
+nde-hard,0.4016728982,,"eatment: A
+outcome: B
+query: nde
+probs: P(B=1|F=0,A=0,D=0)=0.6067; P(B=1|F=0,A=1,D=0)=0.0743; P(F=0|A=1,D=0)=0.8122; P(B=1|F=1,A=0,D=0)=0.4512; P(B=1|F=1,A=1,D=0)=0.0435; P(B=1|F=0,A=0,D=1)=0.3902; P(B=1|F=0,A=1,D=1)=0.0340; P(F=0|A=1,D=1)=0.8238; P(B=1|F=1,A=0,D=1)=0.2740; P(B=1|F=1,A=1,D=1)=0.0174",False,False,False
+nde-hard,0.3269811653719999,,"ome: E
+query: nde
+probs: P(C=0)=0.2418; P(E=0|B=0,A=0,C=0)=0.7370; P(E=0|B=0,A=1,C=0)=0.4140; P(B=0|A=1,C=0)=0.2934; P(E=0|B=1,A=0,C=0)=0.5877; P(E=0|B=1,A=1,C=0)=0.2388; P(E=0|B=0,A=0,C=1)=0.8500; P(E=0|B=0,A=1,C=1)=0.5783; P(B=0|A=1,C=1)=0.2520; P(E=0|B=1,A=0,C=1)=0.7372; P(E=0|B=1,A=1,C=1)=0.3977",False,False,False
+nde-hard,0.310398193178,,"ome: B
+query: nde
+probs: P(D=0)=0.7571; P(B=0|C=0,A=0,D=0)=0.6494; P(B=0|C=0,A=1,D=0)=0.9129; P(C=0|A=1,D=0)=0.2487; P(B=0|C=1,A=0,D=0)=0.5311; P(B=0|C=1,A=1,D=0)=0.8657; P(B=0|C=0,A=0,D=1)=0.6394; P(B=0|C=0,A=1,D=1)=0.9118; P(C=0|A=1,D=1)=0.6355; P(B=0|C=1,A=0,D=1)=0.5386; P(B=0|C=1,A=1,D=1)=0.8595",False,False,False
+nde-hard,0.0,0.0,"nodes: A=Tsyz; B=glxo; C=zumf; D=isza; E=wsjp; F=adux; G=qroj
+edges: A->C, A->D, A->E, A->F, B->C, B->F, C->G, G->D, G->E, G->F
+treatment: B
+outcome: E
+query: nde
+probs: P(E=0|B=0)=0.5; P(E=1|B=0)=0.5; P(E=0|B=1)=0.5; P(E=1|B=1)=0.5",True,True,True
+nde-hard,0.0408,,"nodes: A=education level; B=employee performance; C=work-life balance; D=air pressure; E=stress level; F=humidity level; G=mental health
+edges: A->B, A->D, B->D, C->D, C->E, D->E, D->F, E->F, E->G
+treatment: A
+outcome: D
+query: nde
+probs: P(D=0|A=0)=0.4835; P(D=0|A=1)=0.4427",False,False,False
+nde-hard,0.0,,"nodes: A=temperature; B=quality of teaching; C=humidity level; D=education level; E=rainfull; F=traffic congestion; G=income level
+edges: A->B, A->D, C->D, C->E, B->E, B->D, F->D, F->G, D->E
+treatment: F
+outcome: E
+query: nde
+probs: P(E=1|F=0)=...; P(E=1|F=1)=...; P(D=1|F=1)=...; P(E=1|D=1)=...",False,False,False

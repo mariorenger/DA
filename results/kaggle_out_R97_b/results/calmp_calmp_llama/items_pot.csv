@@ -1,0 +1,2553 @@
+sub,gold,pred,raw,ok,ok4
+ate-basic,0.08429999999999993,0.0843,"_given_smku_low + p_smku_high * p_eons_low_given_smku_high
+
+# Calculate the average treatment effect (ATE) of smku on eons
+ate = p_eons_low_given_smku_low - p_eons_low_given_smku_high
+
+# Print the result to four decimal places
+print(f""The effect of smku being low on eons being low is {ate:.4f}"")
+```",True,True
+ate-basic,0.006599999999999995,0.0066,"iven_ahpi_low
+
+# Print the result to four decimal places
+print(f""The probability that LSRX will be low if Ahpi is changed to be high is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of ahpi on lsrx using the given probabilities and prints the result to four decimal places.",True,True
+ate-basic,0.0,,"given_health[(temp, 'bad')]
+    
+    # Calculate the probability of low exercise given high performance and high temperature
+    P_exercise_low_given_performance_temp_high = P_exercise_given_performance[('high', performance)] * P_temp_given_health[(temp, 'good')]
+    
+    # Calculate the probability",False,False
+ate-basic,0.0,0.7,"average treatment effect (ATE) of income on level of education
+ate = (p_high_education * p_high_income_given_high_education) - ((1 - p_high_education) * p_high_income_given_low_education)
+
+# Print the result to four decimal places
+print(f""The effect of income on level of education is {ate:.4f}"")
+```",False,False
+ate-basic,0.07286967000000003,0.1069," machinery
+ate = p_efficient_machinery_given_low_output - p_efficient_machinery_given_high_output
+
+# Print the result to four decimal places
+print(f""The efficiency of the plant's machinery will be {ate:.4f} more likely to be efficient if the production output of the plant is changed to be low."")
+```",False,False
+ate-basic,0.02350980000000001,0.0235,"mal places
+print(f""The effect of job satisfaction being not satisfied on happiness level being low is {ate:.4f}"")
+```
+
+This Python code block computes the average treatment effect (ATE) of job satisfaction on happiness level using the given probabilities and prints the result to four decimal places.",True,True
+ate-basic,0.35094958,0.7151,"ome_high_edu - prob_low_employed_high_income_low_edu) + (prob_high_employed_low_income_high_edu - prob_low_employed_low_income_low_edu)
+
+# Print the result to four decimal places
+print(f""The effect of changing a person's education level to be low on their job status being employed is {ate:.4f}"")
+```",False,False
+ate-basic,0.06719999999999998,0.0672,"tsq_high = 0.5094
+p_ahcp_given_etsq_low = 0.4422
+
+# Calculate the average treatment effect (ATE) of etsq on ahcp
+ate = p_ahcp_given_etsq_high - p_ahcp_given_etsq_low
+
+# Print the result to four decimal places
+print(f""The probability of ahcp being high if etsq is changed to be high is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4966,"ompute the average treatment effect (ATE) of amount of exercise on sales performance
+ATE = P_sales_performance_low_given_amount_of_exercise_low / (1 - P_amount_of_exercise_low)
+
+# Print the result to four decimal places
+print(f""The effect of amount of exercise on sales performance is {ATE:.4f}"")
+```",False,False
+ate-basic,0.0,0.0,"iven_r + (1 - P_e) * (1 - P_r) * P_c_given_r) / (P_r + (1 - P_r))
+
+# Compute the effect of exercising irregularly on eating a healthy diet
+effect = P_e_given_r - P_e
+
+# Print the result to four decimal places
+print(f""The effect of exercising irregularly on eating a healthy diet is {effect:.4f}"")
+```",True,True
+ate-basic,0.24210719999999997,0.1965," the person's immune system
+ate = prob_good_immune_unhealthy_respiratory - prob_good_immune_healthy_respiratory
+
+# Print the result to four decimal places
+print(f""The probability of the person's immune system being good if the person's respiratory health is changed to be unhealthy is {ate:.4f}"")
+```",False,False
+ate-basic,0.16799999999999993,0.168,"gh if qyhw is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of qyhw on mrwi by subtracting the probability of mrwi being high when qyhw is high from the probability of mrwi being high when qyhw is low. The result is then printed to four decimal places.",True,True
+ate-basic,0.010429480000000116,0.8004,"lthy)
+
+ate = (prob_good_cardio_given_exercise_regular * prob_exercise_regular) + (prob_good_cardio_given_exercise_irregular * (1 - prob_exercise_regular))
+
+# Print the result to four decimal places
+print(f""The probability of having good cardiovascular health if exercise is regular is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,1.0833,"n_gdan
+
+# Compute the probability of Gdan being low given Mwnd is low
+P_gdan_given_mwnd_low = 1 - (P_gdan * (1 - P_mwnd) + (1 - P_gdan) * P_mwnd) / (1 - P_mwnd)
+
+# Print the result to four decimal places
+print(f""The probability of Gdan being low given Mwnd is low is {P_gdan_given_mwnd_low:.4f}"")
+```",False,False
+ate-basic,0.07121106000000006,0.0799,"h on the probability of gqkb being low
+effect = (prob_uniw_high_gqkb_low - prob_uniw_low_gqkb_low) / (prob_uniw_high_gqkb_low + prob_uniw_low_gqkb_low)
+
+# Print the result to four decimal places
+print(f""The effect of changing uniw to be high on the probability of gqkb being low is {effect:.4f}"")
+```",False,False
+ate-basic,0.013077489999999997,,"
+                   prob_appearance_high_air_pressure_low_traffic_congestion_low,
+                   prob_appearance_high_air_pressure_low_traffic_congestion_high)
+
+# Print the result to four decimal places
+print(f""The probability of appearance being high when air pressure is high is {ate:.4f}"")
+```",False,False
+ate-basic,0.10748309999999994,0.1004,"ulate the average treatment effect (ATE) of stress level on appearance
+ate = prob_low_appearance_high_stress - prob_low_appearance_low_stress
+
+# Print the result to four decimal places
+print(f""The effect of changing stress level to be low on the probability of appearance being low is {ate:.4f}"")
+```",False,False
+ate-basic,0.01989200000000002,0.0199,"de in the class will be low if test score is changed to be high is {ate:.4f}"")
+```
+
+This Python code block computes the effect of changing the test score to be high on the probability of the grade in the class being low, given the provided probabilities. The result is printed to four decimal places.",True,True
+ate-basic,0.0,0.3333,"u_given_jcwu) + (0.5 * P_qguu_given_resg)
+
+# Calculate the probability of htwb being high given jcwu is high
+P_htwb_given_jcwu = (P_qguu_given_jcwu * P_htwb) / P_qguu
+
+# Print the result to four decimal places
+print(f""The probability of htwb being high given jcwu is high is {P_htwb_given_jcwu:.4f}"")",False,False
+ate-basic,0.1307,0.1673,"alculate the average treatment effect (ATE)
+ate = (low_satisfaction_low_income - high_satisfaction_low_income) / (1 - high_satisfaction_low_income)
+
+# Print the result to four decimal places
+print(f""The probability of income level being low if job satisfaction is changed to be low is {ate:.4f}"")
+```",False,False
+ate-basic,0.31917584,0.4786,"ical_health_high_employee_performance:.4f}"")
+print(f""The probability of employee performance being high when physical health is high is {prob_high_physical_health_high_employee_performance:.4f}"")
+print(f""The average treatment effect (ATE) of physical health on employee performance is {ate:.4f}"")
+```",False,False
+ate-basic,0.2344,0.2344,"s_high_given_vhuj_high - p_xyrs_high_given_vhuj_low
+
+# Calculate the ATE
+ate = calculate_ate(p_xyrs_high_given_vhuj_low, p_xyrs_high_given_vhuj_high)
+
+# Print the result to four decimal places
+print(f""The probability of xyrs being high when vhuj is low is {ate:.4f} less than when vhuj is high."")
+```",True,True
+ate-basic,0.04125840000000003,0.0654,"e the average treatment effect (ATE) of education level on blood pressure
+ate = prob_low_blood_pressure_high_edu - prob_low_blood_pressure_low_edu
+
+# Print the result to four decimal places
+print(f""The probability of blood pressure being low if education level is changed to be low is {ate:.4f}"")
+```",False,False
+ate-basic,0.27190000000000003,0.2719,"ty of job performance rating being poor if level of education is changed to be low is {ate:.4f}"")
+```
+
+This Python code block calculates the average treatment effect (ATE) of level of education on job performance rating using the given probabilities. It then prints the result to four decimal places.",True,True
+ate-basic,0.0,0.6,"licy_low = 0.5  # P(D=0)
+
+# Calculate the average treatment effect (ATE) using the formula
+# ATE = P(Y=1|D=1) - P(Y=1|D=0)
+ATE = P_weather_high_given_policy_high - P_weather_high_given_policy_low
+
+# Print the result to four decimal places
+print(f""The average treatment effect (ATE) is {ATE:.4f}"")
+```",False,False
+ate-basic,0.0,0.8,"ive)
+p_waking_up_given_productive = (p_waking_up * p_productive_given_waking_up) / (p_productive_given_waking_up)
+
+# Print the result to four decimal places
+print(f""The effect of being more productive throughout the day on a person waking up in the morning is {p_waking_up_given_productive:.4f}"")
+```",False,False
+ate-basic,0.0,0.002,"qct_given_kvwx_high + p_bqct_given_kvwx['high']['low'])
+    
+    return ate
+
+# Calculate the ATE
+ate = calculate_ate(p_nbzs_given_bqct, p_bqct_given_kvwx, p_adyg_given_bqct)
+
+# Print the result to four decimal places
+print(f""The probability that nbzs will be low given bqct is high is {ate:.4f}"")
+```",False,False
+ate-basic,0.20520858999999994,1.8201,"being high given `mtwz` is high and low. Finally, it calculates the average treatment effect (ATE) of `mtwz` on `mrdz` by subtracting the probability of `mrdz` being high given `mtwz` is low from the probability of `mrdz` being high given `mtwz` is high. The result is printed to four decimal places.",False,False
+ate-basic,0.0,,"n_cardiovascular_health_small_exercise)
+    
+    # Calculate the probability of a person having overall health given healthy immune system and small exercise and healthy respiratory health and healthy cardiovascular health and small exercise
+    p_overall_health_given_immun_system_small_exercise_res",False,False
+ate-basic,0.2800192,0.2495,"gh) / p_zgcj_high_lscu_low
+
+# Calculate the average treatment effect (ATE) of lscu on zens
+ate = (p_zens_high_given_lscu_low_zgcj_high + p_zens_high_given_lscu_low_zgcj_low) / 2
+
+# Print the result to four decimal places
+print(f""The probability of zens being high given lscu is low is {ate:.4f}"")
+```",False,False
+ate-basic,0.11704748000000002,0.126,"prob_gdan_high * prob_vbdd_high_mwnd_low_given_gdan_high) / prob_gdan_high
+
+# Compute the average treatment effect (ATE) of vbdd on mwnd
+ate = prob_mwnd_low_given_vbdd_low - prob_mwnd_low_given_vbdd_high
+
+# Print the result to four decimal places
+print(f""The effect of vbdd on mwnd is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.308,"_respiratory_illnesses_prob * severity_respiratory_illnesses_effect + (1 - severity_respiratory_illnesses_prob) * (1 - severity_respiratory_illnesses_effect))
+
+# Print the result to four decimal places
+print(f""The effect of low air pressure on rainfall is {rainfall_effect_low_air_pressure:.4f}"")
+```",False,False
+ate-basic,0.4289,0.4289,"our decimal places
+print(f""The probability that crop yield will be high if temperature is changed to be cold is {ate:.4f}"")
+```
+
+This Python code block computes the average treatment effect (ATE) of temperature on crop yield using the given probabilities and prints the result to four decimal places.",True,True
+ate-basic,0.029200000000000004,0.0487,"ow_gunr_high = 0.4003
+
+# Calculate the average treatment effect (ATE) of pugj on gunr
+ate = (pugj_high_gunr_high - pugj_low_gunr_high) / (1 - pugj_low_gunr_high)
+
+# Print the result to four decimal places
+print(f""The probability that gunr will be high if pugj is changed to be high is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.0," high
+p_resg_given_jcwu_high = (p_resg * p_jcwu + (1 - p_resg) * (1 - p_jcwu)) / 2
+
+# Calculate the effect of jcwu on resg
+effect_jcwu_on_resg = p_resg_given_jcwu_high - p_resg_given_jcwu
+
+# Print the result to four decimal places
+print(f""The effect of jcwu on resg is {effect_jcwu_on_resg:.4f}"")
+```",True,True
+ate-basic,0.07059999999999998,0.0706,"mula is: ATE = P(low sales | low traffic) - P(low sales | high traffic)
+ate = p_low_sales_given_low_traffic - p_low_sales_given_high_traffic
+
+# Print the result to four decimal places
+print(f""The probability of sales performance being low if traffic congestion is changed to be low is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4,"iven_S_low_low_T + P_BP_high_given_S_low_high_T) / 2
+
+# Compute the average treatment effect (ATE) of stress level on blood pressure
+ATE = P_BP_high_given_S_low - P_BP_high_given_S_high
+
+# Print the result to four decimal places
+print(f""The effect of stress level on blood pressure is {ATE:.4f}"")
+```",False,False
+ate-basic,0.006299999999999972,0.0063,"lth is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the ATE of mental health on temperature by subtracting the probability of low temperature when mental health is high from the probability of low temperature when mental health is low. The result is then printed to four decimal places.",True,True
+ate-basic,0.1049,0.1049,"low_given_hjzh_low - prob_enkc_low_given_hjzh_high
+    return ate
+
+# Calculate the ATE
+ate = calculate_ate(prob_enkc_low_given_hjzh_low, prob_enkc_low_given_hjzh_high)
+
+# Print the result to four decimal places
+print(f""The probability of enkc being low if hjzh is changed to be low is {ate:.4f}"")
+```",True,True
+ate-basic,0.24629999999999996,0.2463,"The probability of groundwater level being high if amount of rainfall is changed to be small is {ate:.4f}"")
+```
+
+This Python code calculates the average treatment effect (ATE) of amount of rainfall on groundwater level using the given probabilities. The result is then printed to four decimal places.",True,True
+ate-basic,0.0,0.2,"(p_edu_high * p_job_perform_high_given_edu_high * p_income_high_given_job_perform_low +
+      (1 - p_edu_high) * p_job_perform_high_given_edu_low * p_income_high_given_job_perform_low)
+
+# Print the result to four decimal places
+print(f""The effect of job performance on income level is {ate:.4f}"")
+```",False,False
+ate-basic,0.16590000000000005,0.1659,"wkhi_low_given_tavp_low, ATE = p_wkhi_low_given_tavp_low - p_wkhi_low_given_tavp_high
+
+# Calculate the ATE
+ate = p_wkhi_low_given_tavp_low - p_wkhi_low_given_tavp_high
+
+# Print the result to four decimal places
+print(f""The probability of wkhi being low if tavp is changed to be low is {ate:.4f}"")
+```",True,True
+ate-basic,0.11010000000000003,0.1101,"te = prob_insufficient_sleep_low_productivity - prob_sufficient_sleep_low_productivity
+
+# Print the result to four decimal places
+print(f""The productivity level of the person will be more likely to be low if the amount of sleep a person gets is changed to be insufficient. The ATE is {ate:.4f}."")
+```",True,True
+ate-basic,0.17124238000000003,0.146,"w * p_jzav_low + p_zpil_low_given_ahlq_low_jzav_high * p_jzav_high) / (p_jzav_low + p_jzav_high)
+
+# Calculate the effect of ahlq on zpil
+effect = p_zpil_low_given_ahlq_low - p_zpil_low_given_ahlq_high
+
+# Print the result to four decimal places
+print(f""The effect of ahlq on zpil is {effect:.4f}"")
+```",False,False
+ate-basic,0.25240000000000007,0.2524,"e_high_demand = 0.6286
+
+# Calculate the average treatment effect (ATE)
+ate = (p_high_performance_high_demand - p_low_performance_high_demand)
+
+# Print the result to four decimal places
+print(f""The probability of market demand being high if employee performance is changed to be low is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4,"ng low
+P_MnjP_low = (P_KttF * P_MnjP_low_given_KttF_low + (1 - P_KttF) * P_MnjP_low_given_KttF_high)
+
+# Calculate the effect of KttF on MnjP
+effect = P_MnjP_low_given_KttF_low - P_MnjP_low_given_KttF_high
+
+# Print the result to four decimal places
+print(f""The effect of KttF on MnjP is {effect:.4f}"")",False,False
+ate-basic,0.28979999999999995,0.2898,t (ATE) of appearance on weather condition using the given probabilities and prints the result to four decimal places. The ATE is calculated by subtracting the probability of weather condition being high given low appearance from the probability of weather condition being high given high appearance.,True,True
+ate-basic,0.3326,0.3326," P(Y|X=few)`, where `P(Y|X=many)` is the probability of the grade being low given that the number of hours a student studies is many, and `P(Y|X=few)` is the probability of the grade being low given that the number of hours a student studies is few. The result is then printed to four decimal places.",True,True
+ate-basic,0.19094324,0.1909,"t (ATE) of imah on ojko is {ate:.4f}"")
+
+# Determine if ojko is more likely to be low when imah is changed to be low
+if ate > 0:
+    print(""Yes, ojko is more likely to be low when imah is changed to be low."")
+else:
+    print(""No, ojko is not more likely to be low when imah is changed to be low."")
+```",True,True
+ate-basic,0.10579215999999994,0.9065,"  prob_low_salary_rich_high_edu * (1 - prob_low_edu) * prob_rich_exp +
+      prob_low_salary_lacking_high_edu * (1 - prob_low_edu) * prob_lacking_exp) / prob_low_edu
+
+# Print the result to four decimal places
+print(f""The probability of salary being low given job experience is rich is {ate:.4f}"")
+```",False,False
+ate-basic,0.01730000000000001,0.2229,"e average treatment effect (ATE) of ouqo on diih
+ate = (p_dih_high_given_ouqo_high_vepk_high - p_dih_high_given_ouqo_low_vepk_low) / (p_vepk_high_given_ouqo_high - 0)
+
+# Print the result to four decimal places
+print(f""The probability of diih being high if ouqo is changed to be low is {ate:.4f}"")
+```",False,False
+ate-basic,0.2561,0.2561,he average treatment effect (ATE) of income level on loan approval status using the given probabilities. The ATE is the difference between the probability of loan approval status being approved when income level is high and when income level is low. The result is then printed to four decimal places.,True,True
+ate-basic,0.21277568999999996,0.4731,"stion on sales performance
+ate = prob_high_traffic_congestion_sales_performance_high - prob_low_traffic_congestion_sales_performance_high
+
+# Print the result to four decimal places
+print(f""The probability of sales performance being high when traffic congestion is changed to be low is {ate:.4f}"")
+```",False,False
+ate-basic,0.2761,0.2761,"ere Y is traffic congestion and T is mental health
+ate = prob_low_mental_health_low_traffic_congestion - prob_high_mental_health_low_traffic_congestion
+
+# Print the result to four decimal places
+print(f""The effect of changing mental health to be low on traffic congestion being low is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.25,"essure + prob_high_performance * prob_low_appearance_given_low_blood_pressure * prob_low_blood_pressure) / prob_low_blood_pressure
+
+# Print the result to four decimal places
+print(f""The effect of low blood pressure on employee performance is {prob_high_performance_given_low_blood_pressure:.4f}"")
+```",False,False
+ate-basic,0.0,0.253,"ork experience
+    atesal_exp = p_exp_given_sal_low_edu_exp / (1 - p_sal_low_given_edu_exp)
+    
+    return atesal_exp
+
+# Print the result to four decimal places
+print(f""The effect of salary level on years of work experience is {atesal_exp(p_edu, p_perf_given_edu, p_sal_given_perf, p_exp):.4f}"")
+```",False,False
+ate-basic,0.0,1.22,"                                        P_physical_health_bad_given_rainfull_low * P_government_policies_high_given_physical_health_good) / 1
+
+# Print the result to four decimal places
+print(f""The effect of rainfull on government policies is {P_government_policies_high_given_rainfull_high:.4f}"")
+```",False,False
+ate-basic,0.006000000000000005,0.003,"stress_low_short = p_stress_low * p_stress_low_short
+
+# Calculate the ATE
+ate = p_stress_high_short - p_stress_low_short
+
+# Print the result to four decimal places
+print(f""The probability that patient's life expectancy will be short if patient's stress levels is changed to be high is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.576,"iven_ap * (1 - P_ap_given_mh)
+
+# Compute the average treatment effect (ATE) of mental health on government policies
+ate = P_gp_given_low_mh - P_gp_given_mh
+
+# Print the result to four decimal places
+print(f""The average treatment effect (ATE) of mental health on government policies is {ate:.4f}"")
+```",False,False
+ate-basic,0.11680662000000003,8.0978," = (prob_low_performance_given_high_stress - prob_low_performance_given_low_stress) / \
+      (prob_low_wlb_given_high_stress - prob_low_wlb_given_low_stress)
+
+# Print the result to four decimal places
+print(f""The effect of stress level being high on employee performance being low is {ate:.4f}"")
+```",False,False
+ate-basic,0.010299999999999976,0.0103,"ow_given_lnco_high
+
+# Print the result to four decimal places
+print(f""The probability of gunr being low if lnco is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of lnco on gunr using the given probabilities and prints the result to four decimal places.",True,True
+ate-basic,0.004312950000000003,0.4145,"iven the different combinations of exercise and work-life balance. Then, it calculates the average treatment effect (ATE) of amount of exercise on appearance by weighting the conditional probabilities by the probability of high work-life balance. Finally, it prints the result to four decimal places.",False,False
+ate-basic,0.0,0.28,"given_traffic_congestion - (1 - p_traffic_congestion_given_job_satisfaction) * (1 - p_job_satisfaction_given_talent) * (1 - p_talent)
+
+# Print the result to four decimal places
+print(f""The effect of traffic congestion on sales performance is {effect_traffic_congestion_on_sales_performance:.4f}"")
+```",False,False
+ate-basic,0.29700000000000004,0.8333,"n mental health using the given probabilities and prints the result to four decimal places. The ATE formula is derived from the causal graph, which shows that talent has a direct effect on mental health, and sales performance and education level have indirect effects on mental health through talent.",False,False
+ate-basic,0.19058900000000006,0.0386,"Calculate the average treatment effect (ATE) of job experience on job performance
+ate = prob_excellent_high_edu - prob_excellent_low_edu
+
+# Print the result to four decimal places
+print(f""The probability of job performance being excellent if job experience is changed to be lack of is {ate:.4f}"")
+```",False,False
+ate-basic,0.20000000000000007,0.2,"s: ATE = P(necessary|accurate) - P(necessary|unreliable)
+ate = prob_necessary_given_accurate - prob_necessary_given_unreliable
+
+# Print the result to four decimal places
+print(f""The decision to bring an umbrella will be {ate:.4f} more likely to be necessary if the weather forecast is accurate."")
+```",True,True
+ate-basic,0.0,0.5,"E) of sales performance on income level
+P_low_income = (P_low_income_given_high_sales * P_high_sales) + (P_low_income_given_low_sales * (1 - P_high_sales))
+
+# Print the result to four decimal places
+print(f""The probability that income level is low given high sales performance is {P_low_income:.4f}"")",False,False
+ate-basic,0.31482896,0.3148,"gh_job_satisfaction_high_respiratory) - (prob_high_temp_given_low_job_satisfaction_low_respiratory + prob_high_temp_given_low_job_satisfaction_high_respiratory)
+
+# Print the result to four decimal places
+print(f""The average treatment effect (ATE) of job satisfaction on temperature is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.64,"yield and low harvest yield) - P(crop growth | low harvest yield)
+effect = p_crop_growth_given_high_harvest_yield_and_low_harvest_yield - p_crop_growth_given_low_harvest_yield
+
+# Print the result to four decimal places
+print(""The effect of harvest yield on crop growth is: {:.4f}"".format(effect))
+```",False,False
+ate-basic,0.17913297999999997,0.1213," (ATE) of job performance on happiness level
+ate = (prob_unhappy_happiness_excellent_job - prob_unhappy_happiness) / (prob_high_edu + prob_low_edu)
+
+# Print the result to four decimal places
+print(f""The probability of happiness level being unhappy when job performance is excellent is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.7,"f * p_gstf + (1 - p_gstf) * (1 - p_pmfi_given_gstf)
+
+# Calculate the probability of pmfi being high given gstf is high
+p_pmfi_given_gstf_high = p_pmfi_given_gstf
+
+# Print the result to four decimal places
+print(f""The probability of pmfi being high given gstf is high is {p_pmfi_given_gstf_high:.4f}"")",False,False
+ate-basic,0.4467,0.791,"thy_diet - p_good_cardio_given_healthy_diet) / (1 - p_good_cardio_given_unhealthy_diet)
+
+# Print the result to four decimal places
+print(f""The probability of whether a person has good cardiovascular health being poor if whether a person eats a healthy diet is changed to be healthy is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.9882,"respiratory,
+                   p_stress_blood_pressure, p_stress_respiratory, p_stress_job_satisfaction,
+                   p_blood_pressure_respiratory, p_respiratory_job_satisfaction)
+
+# Print the result to four decimal places
+print(f""The ATE of job satisfaction on stress level is {ate:.4f}"")
+```",False,False
+ate-basic,0.004076060000000022,0.0041," probability of quality of teaching being high when air pressure is low is: "", round(ate, 4))
+```
+
+This code defines the given probabilities and calculates the ATE of air pressure on quality of teaching using the formula required by the causal graph. It then prints the result to four decimal places.",True,True
+ate-basic,0.020600000000000063,0.0206,"nlta_low
+
+# Print the result to four decimal places
+print(f""The probability of XYRS being low if NLTA is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of `nlta` on `xyrs` using the given probabilities. The result is then printed to four decimal places.",True,True
+ate-basic,0.25072448,,"low_income_high_edu * prob_low_edu_high_income +
+       prob_high_satis_high_income_high_edu * prob_high_edu_high_income) / prob_low_edu
+
+# Print the result to four decimal places
+print(""The probability of job satisfaction being high if income level is changed to be high is: {:.4f}"".format(ate))
+```",False,False
+ate-basic,0.010429480000000019,0.4427,"poor_exercise_irregular_diet_healthy - prob_cvd_poor_exercise_irregular_diet_unhealthy)
+
+# Print the result to four decimal places
+print(f""The probability of whether a person has good cardiovascular health being poor if whether a person exercises regularly is changed to be regular is {ate:.4f}"")
+```",False,False
+ate-basic,0.2036945400000001,0.2037," likely to be low when weather condition is changed to be low
+if ate > 0:
+    print(""Yes, mental health will be more likely to be low when weather condition is changed to be low."")
+else:
+    print(""No, mental health will not be more likely to be low when weather condition is changed to be low."")
+```",True,True
+ate-basic,0.0,0.8,"b title
+p_low_education_given_low_job_title = (p_low_job_title_given_low_education * p_low_education) / p_low_job_title
+
+# Print the result to four decimal places
+print(f""The probability of a person having a low education level given a low job title is {p_low_education_given_low_job_title:.4f}"")
+```",False,False
+ate-basic,0.0,,"tion level being low given income level is low
+
+# Compute the average treatment effect (ATE) of income level on education level
+ATE = P_E_I - P_E  # ATE of income level on education level
+
+# Print the result to four decimal places
+print(f""The ATE of income level on education level is {ATE:.4f}"")
+```",False,False
+ate-basic,0.35642084,0.536,"d_temp * prob_high_yield_given_dry_rain_cold_temp + prob_hot_temp * prob_high_yield_given_dry_rain_hot_temp) / (prob_cold_temp + prob_hot_temp)
+
+# Print the result to four decimal places
+print(f""The probability of crop yield being high if rainfall is dry is {prob_high_yield_given_dry_rain:.4f}"")
+```",False,False
+ate-basic,0.023399999999999976,0.0234,"ties of Y given bad and good weather respectively
+ate = prob_little_trash_bad_weather - prob_little_trash_good_weather
+
+# Print the result to four decimal places
+print(f""The amount of trash left on the beach will be {ate:.4f} more likely to be little if weather conditions is changed to be bad."")
+```",True,True
+ate-basic,0.0,0.0,"on_existent_respiratory_diseases = 0
+
+    # Print the result to four decimal places
+    print(f""The effect of non-existent respiratory diseases on environmental pollution is {prob_environmental_pollution_non_existent_respiratory_diseases:.4f}"")
+
+compute_effect()
+```
+
+The final answer is: $\boxed{0}$",True,True
+ate-basic,0.0,0.8636,"_dupa_given_vfvq * (1 - p_xizv_given_dupa))
+
+# Calculate the probability of xizv being low given low dupa
+p_xizv_low_given_low_dupa = 1 - p_xizv_given_low_dupa
+
+# Print the result to four decimal places
+print(f""The probability of xizv being low given low dupa is {p_xizv_low_given_low_dupa:.4f}"")
+```",False,False
+ate-basic,0.15360000000000007,,"_res_low_given_res_high, p_air_high_given_res_high=p_air_high_given_res_high, p_air_high_given_res_low=p_air_high_given_res_low)
+
+# Print the result to four decimal places
+print(f""The probability of air pressure being high if severity of respiratory illnesses is changed to be high is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.0061,"y) * (1 - p_study) + (1 - p_perform_given_understand) * (1 - p_understand_given_study) * (1 - p_study)
+
+# Print the result to four decimal places
+print(f""The probability that the student performs well on the exam given that their final grade is low is {format(p_perform_given_low_grade, '.4f')}"")
+```",False,False
+ate-basic,0.20520859,0.2025," the result to four decimal places
+print(f""The probability of mrdz being low when mtwz is high is {prob_mrdz_low_mtwz_high:.4f}"")
+print(f""The probability of mrdz being low when mtwz is low is {prob_mrdz_low_mtwz_low:.4f}"")
+print(f""The average treatment effect (ATE) of mtwz on mrdz is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.0046,"dt_given_bcij * p_bcij_given_qbfp * p_qbfp_given_bcij * p_qbfp_given_xrdt * p_bcij_given_musg * p_musg * p_qmsx_given_qbfp
+
+# Compute the effect
+effect = p_xrdt_given_qmsx_low - p_xrdt_given_qmsx_high
+
+# Print the result to four decimal places
+print(f""The effect of qmsx on xrdt is {effect:.4f}"")
+```",False,False
+ate-basic,0.04247927,0.0425,"te the average treatment effect (ATE) of income level on appearance
+ate = prob_appearance_high_high_income - prob_appearance_high_low_income
+
+# Print the result to four decimal places
+print(f""The effect of changing income level to be low on the probability of appearance being high is {ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.28," P(M|M=low) * P(M=low) + P(M|M=high) * P(M=high)
+P_M_low = 1  # P(M=low)
+P_S_M_low = P_S_M_low * P_T_M_low * P_M_low / P_M  # P(S|do(M=low)) = P(S|M=low) * P(M=low) / P(M)
+
+# Print the result to four decimal places
+print(f""The effect of low mental health on sales performance is {P_S_M_low:.4f}"")
+```",False,False
+ate-basic,0.022600000000000064,0.1488,"1
+
+# Calculate the average treatment effect (ATE)
+ate = (p_tired_decaf - p_tired_caff) / (1 - p_tired_caff)
+
+# Print the result to four decimal places
+print(f""The probability of feeling more alert and energized being tired if drinking a cup of coffee is changed to be decaffeinated is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.05,"bility of amdi being low given qlhq is high
+p_amdi_low_given_qlhq_high = (p_wvif * p_amdi_given_wvif * (1 - p_qlhq_given_wvif)) / (p_wvif * p_qlhq_given_wvif)
+
+# Print the result to four decimal places
+print(f""The probability of amdi being low given qlhq is high is {p_amdi_low_given_qlhq_high:.4f}"")",False,False
+ate-basic,0.24175907000000002,0.2307,"en_respiratory_health_changed_to_good - prob_immun_system_good_given_respiratory_health_changed_to_unhealthy
+
+# Print the result to four decimal places
+print(f""The probability of the person's immune system being good when the person's respiratory health is changed to be healthy is {effect:.4f}"")
+```",False,False
+ate-basic,0.15510000000000002,0.0776,"= p_mtz_low_absence_rewt - p_mtz_low_given_rewt_high
+    
+    return ate
+
+# Calculate the ATE
+ate = calculate_ate(p_mtz_low_given_rewt_high, p_mtz_low_given_rewt_low)
+
+# Print the result to four decimal places
+print(f""The probability of mtwz being low if rewt is changed to be high is {ate:.4f}"")
+```",False,False
+ate-basic,0.03917224999999998,0.2603,"_high_tc_low_gp * p_low_tc_low_gp + p_low_tc_high_gp_high_tc_low_gp * p_low_gp) / p_low_tc - p_low_tc_low_gp_high_tc_low_gp * p_low_tc_low_gp / p_low_tc
+
+# Print the result to four decimal places
+print(f""The probability of work-life balance being low when traffic congestion is low is {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.3846,") * (1 - p_production_low_given_non_manufacturing) + p_manufacturing * p_production_low_given_manufacturing)
+
+# Print the result to four decimal places
+print(f""The probability that a manufacturing plant is productive given low production output is {p_non_manufacturing_given_production_low:.4f}"")
+```",False,False
+ate-basic,0.23776599999999995,0.2378," of gewg on rrch is {ate:.4f}"")
+
+# Check if rrch is more likely to be low when gewg is low
+if prob_rrch_low_given_gewg_low < prob_rrch_low_given_gewg_high:
+    print(""No, rrch is not more likely to be low when gewg is low."")
+else:
+    print(""Yes, rrch is more likely to be low when gewg is low."")
+```",True,True
+ate-basic,0.1405,0.1831,"_novl_high_uncond
+
+# Print the result to four decimal places
+print(f""The probability of novl being high if bvzl is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of bvzl on novl using the given probabilities and prints the result to four decimal places.",False,False
+ate-basic,0.14574965,0.6679,"igh_given_mh_high_wlb_low + 
+      prob_mh_low_wlb_low_given_mh_low * prob_gov_high_given_mh_low_wlb_low) / (prob_mh_high_wlb_low_given_mh_high + prob_mh_low_wlb_low_given_mh_low)
+
+# Print the result to four decimal places
+print(f""The effect of mental health on government policies is {ate:.4f}"")
+```",False,False
+ate-basic,0.3679,0.3679,"gh if jazt is changed to be low is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of jazt on ftog by subtracting the probability of ftog being high when jazt is low from the probability of ftog being high when jazt is high. The result is then printed to four decimal places.",True,True
+ate-hard,0.36250000000000004,0.3625,")
+```
+
+This code calculates the ATE of talent on quality of teaching using the given probabilities and prints the result to four decimal places. The ATE is the difference between the probability of high quality teaching given high talent and the probability of high quality teaching given low talent.",True,True
+ate-hard,0.04239999999999999,0.0424,"ompany performance on employee productivity
+ate = prob_productivity_high_given_strong_performance - prob_productivity_high_given_poor_performance
+
+# Print the result to four decimal places
+print(f""The probability of employee productivity being high if company performance is strong is {ate:.4f}"")
+```",True,True
+ate-hard,0.02210000000000001,0.7288,"TE)
+ate = (prob_smoker_difficulty_easy - prob_non_smoker_difficulty_easy) / 2 + prob_smoker_difficulty_easy
+
+# Print the result to four decimal places
+print(f""The probability of whether a person has difficulty breathing being easy if whether a person smokes is changed to be smoker is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.0001,"w_jsjo)) - (thpp_mhgf * (1 - mhgf_jsjo) * (1 - jsjo_thpp) * (1 - cqgw_mhgf) * (1 - mhgf_ixkj) * (ixkj_jsjo) * (ixkj_cqgw) * (ixkj_thpp) * (jsjo_ixkj) * (jsjo_cqgw) * (cqgw_jsjo))
+
+    return effect
+
+effect = compute_effect()
+print(f""The effect of changing mhgf to be low on thpp is {effect:.4f}"")
+```",True,True
+ate-hard,0.004799999999999971,0.0048,"late the effect of the weather forecast on the heart disease risk
+effect = prob_low_risk_accurate_weather - prob_low_risk_unreliable_weather
+
+# Print the result to four decimal places
+print(f""The heart disease risk will be {effect:.4f} more likely to be low if the weather forecast is accurate."")
+```",True,True
+ate-hard,0.10062942,0.4497,"* prob_high_bp_given_high_stress + prob_high_stress_low_bp * prob_low_bp_given_high_stress) / (prob_low_bp_given_low_stress + prob_high_bp_given_low_stress)
+
+# Print the result to four decimal places
+print(f""The probability of talent being high if stress level is changed to be low is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"ood_given_humidity_low * P_pollution_level_low_given_air_quality_good * P_crop_yield_high_given_pollution_level_high +
+                                            P_weather_cold * P_temperature_cold_given_weather_warm * P_crop_yield_high_given_temperature_warm * P_humidity_high_given_crop_yield_high",False,False
+ate-hard,0.0,," | Lzwc -> Xkui)
+    # P(Xkui -> Lzwc | Lzwc -> Xkui) = P(Xkui -> Lzwc | Lzwc -> Xkui)
+    # P(Xkui -> Lzwc | Lzwc -> Xkui) = P(Xkui -> Lzwc | Lzwc -> Xkui)
+    # P(Xkui -> Lzwc | Lzwc -> Xkui) = P(Xkui -> Lzwc | Lzwc -> Xkui)
+    # P(Xkui -> Lzwc | Lzwc -> Xkui) = P(Xkui -> Lzwc | Lzwc -> Xkui)
+   ",False,False
+ate-hard,0.041299999999999976,0.0413,"ient and insufficient)
+ate = prob_low_cholesterol_given_sufficient_exercise - prob_low_cholesterol_given_insufficient_exercise
+
+# Print the result to four decimal places
+print(f""The cholesterol level will be {ate:.4f} more likely to be low if the amount of exercise is changed to be sufficient."")
+```",True,True
+ate-hard,0.155,0.155, calculates the average treatment effect (ATE) of talent on rainfull using the given probabilities and prints the result to four decimal places. The ATE is the difference between the probability of rainfull being high when talent is high and the probability of rainfull being high when talent is low.,True,True
+ate-hard,0.002698999999999993,0.046,"he probability of sales performance being high when humidity level is low and job satisfaction is low. Finally, it calculates the average treatment effect (ATE) of humidity level on sales performance by subtracting the latter probability from the former, and prints the result to four decimal places.",False,False
+ate-hard,0.04316835999999995,0.0296,"t (ATE) of product development department on customer satisfaction
+ate = prob_high_satisfaction_innovative_pd - prob_high_satisfaction_ineff_pd
+
+# Print the result to four decimal places
+print(f""The effect of product development department being innovative on customer satisfaction is {ate:.4f}"")
+```",False,False
+ate-hard,0.050919400000000004,0.387,"poor +
+       prob_social_skills_poor_problem_solving_ability_strong + prob_social_skills_poor_problem_solving_ability_poor)
+
+# Print the result to four decimal places
+print(f""The probability of the student's grades being poor if the student's social skills is changed to be strong is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.4828,"l_given_low_humidity) * (1 - p_low_quality_teaching_given_low_rainfall) * (1 - p_low_education_given_low_quality_teaching))
+
+# Print the result to four decimal places
+print(f""The probability of low temperature given low traffic congestion is {p_low_temperature_given_low_traffic_congestion:.4f}"")
+```",False,False
+ate-hard,0.17127975,,"tomer_loyalty_high_and_company_performance_strong * prob_company_performance_strong + prob_customer_loyalty_low_and_company_performance_strong * prob_company_performance_strong)
+
+# Print the result to four decimal places
+print(f""The effect of customer loyalty on customer retention is {ate:.4f}"")
+```",False,False
+ate-hard,0.12026839000000009,0.0,"w_mental_low +
+       prob_high_humidity_blood_high_mental_high * prob_blood_high_mental_high + prob_high_humidity_blood_low_mental_high * prob_blood_low_mental_high) / prob_blood_low
+
+# Print the result to four decimal places
+print(f""The effect of blood pressure on humidity level is {ate:.4f}"")
+```",False,False
+ate-hard,0.03733630000000002,0.0373,t (ATE) of blood pressure on temperature using the given probabilities. The ATE is the difference between the probability of temperature being high when blood pressure is low and the probability of temperature being high when blood pressure is high. The result is then printed to four decimal places.,True,True
+ate-hard,0.11083596000000001,0.0168,"ability_strong_and_intelligence_low - prob_grades_poor_given_problem_solving_ability_strong_and_intelligence_high)
+
+# Print the result to four decimal places
+print(f""The probability of the student's grades being poor if the student's problem-solving ability is changed to be strong is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.24,"ow|fobe=low) * P(fobe=low|hpwi=high)
+P_yxlp_low_given_hpwi_high = (1 - P_yxlp_given_anfo) * P_anfo_given_hpwi + P_yxlp_given_fobe * (1 - P_hpwi_given_lsbp)
+
+# Print the result to four decimal places
+print(f""The probability that yxlp is low given hpwi is high is {P_yxlp_low_given_hpwi_high:.4f}"")
+```",False,False
+ate-hard,0.003032000000000007,0.003,"_criy_high_given_rpgn_low_znht_low + prob_criy_high_given_rpgn_low_znht_high) - (prob_criy_high_given_rpgn_high_znht_low + prob_criy_high_given_rpgn_high_znht_high)
+
+# Print the result to four decimal places
+print(f""The probability of criy being high when rpgn is changed to be low is {ate:.4f}"")
+```",True,True
+ate-hard,0.09230000000000005,0.0923,"given_high)
+
+# Print the result to four decimal places
+print(f""The effect of mxyu on maiv is {effect:.4f}"")
+```
+
+This code defines a function `compute_effect` that takes the two given probabilities as input and computes the effect using the formula. The effect is then printed to four decimal places.",True,True
+ate-hard,0.0,0.136,"ortation = p_long_travel_time_given_public_transportation_unavailable * p_public_transportation_unavailable
+
+# Print the result to four decimal places
+print(f""The probability of long travel time given limited public transportation is {p_long_travel_time_given_limited_public_transportation:.4f}"")
+```",False,False
+ate-hard,0.009546999999999972,0.0736,"isfaction_high_given_unsuccessful_sales_performance_poor + prob_customer_satisfaction_high_given_unsuccessful_sales_performance_excellent) / 2
+
+# Print the result to four decimal places
+print(f""The effect of changing sales performance to be poor on customer satisfaction being high is {ate:.4f}"")
+```",False,False
+ate-hard,0.24260000000000004,0.2426,"n sales performance
+# using the formula: P(low sales | low edu) - P(low sales | high edu)
+ate = p_low_sales_given_low_edu - p_low_sales_given_high_edu
+
+# Print the result to four decimal places
+print(f""The effect of changing education level to be low on sales performance being low is {ate:.4f}"")
+```",True,True
+ate-hard,0.14401308,0.2361," the result to four decimal places
+print(f""The probability of mczg being low when wloc is high is {prob_mczg_low_wloc_high:.4f}"")
+print(f""The probability of mczg being low when wloc is low is {prob_mczg_low_wloc_low:.4f}"")
+print(f""The average treatment effect (ATE) of wloc on mczg is {ate:.4f}"")
+```",False,False
+ate-hard,0.0397,0.0397,"sfaction_disengaged = 0.0056
+
+# Calculate the effect of employee satisfaction on employee engagement
+effect = low_satisfaction_disengaged - high_satisfaction_disengaged
+
+# Print the result to four decimal places
+print(f""The effect of employee satisfaction on employee engagement is {effect:.4f}"")
+```",True,True
+ate-hard,0.0,2.0,"ustomer_satisfied) * p_reputation_poor_given_customer_unsatisfied) / (p_customer_satisfied + (1 - p_customer_satisfied))
+
+# Print the result to four decimal places
+print(f""The company's reputation will be more likely to be poor if the customer satisfaction is changed to be satisfied: {ate:.4f}"")
+```",False,False
+ate-hard,0.17790660000000003,0.0343,"age treatment effect (ATE) of sales department on customer satisfaction
+ate = prob_high_cs_efficient - prob_high_cs_ineffective
+
+# Print the result to four decimal places
+print(f""The probability of customer satisfaction being high when sales department is changed to be ineffective is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.1042,"lity_poor_given_dry_rainfall = P_soil_fertility_poor + P_weather * P_air_pollution * P_temperature * P_humidity * P_soil_fertility_poor
+
+# Print the result to four decimal places
+print(f""The probability of poor soil fertility given dry rainfall is {P_soil_fertility_poor_given_dry_rainfall:.4f}"")
+```",False,False
+ate-hard,0.0,,"given_viku[viku, tvse] * p_imyc_given_viku[viku, imyc] * p_swur_given_fajy[fajy, swur] * p_tvse_given_fajy[fajy, tvse] * p_bofs_given_fajy[fajy, bofs] * p_kidt_given_tvse[tvse, 0] * p_swur_given_imyc[imyc, swur] * p_kidt_given_bofs[bofs, 0]
+p_kidt_given_swur_low /= 16
+
+# Print the result
+print(f""The",False,False
+ate-hard,0.0,,"                 p_high_quality_teaching * p_low_sales_performance_given_high_quality_teaching) / p_high_quality_teaching
+
+# Print the result to four decimal places
+print(f""The effect of quality of teaching on sales performance is {p_sales_performance_being_low_given_high_quality_teaching:.4f}"")
+```",False,False
+ate-hard,0.24210000000000004,0.2421,"aces
+print(f""The probability of vevv being low when zmph is high is {ate:.4f}"")
+```
+
+This code defines the given probabilities and calculates the ATE using the formula. It then prints the result to four decimal places. The output will indicate whether vevv is more likely to be low when zmph is high.",True,True
+ate-hard,0.0,0.9983,"ant_growth = plant_growth_effect_on_humidity(p_humidity_high_given_crop_yield_high=0.6, p_humidity_high_given_crop_yield_low=0.2)
+
+# Print the result to four decimal places
+print(f""The probability of high humidity given vigorous plant growth is {p_humidity_high_given_vigorous_plant_growth:.4f}"")
+```",False,False
+ate-hard,0.06040000000000001,0.0604,"}"")
+```
+
+This code calculates the average treatment effect (ATE) of glxo on adux using the given probabilities and prints the result to four decimal places. The ATE is the difference between the probability of adux being high when glxo is high and the probability of adux being high when glxo is low.",True,True
+ate-hard,0.0011000000000000038,0.0011,"satisfaction | low education) - P(low satisfaction | high education)
+ate = p_low_satisfaction_low_edu - p_low_satisfaction_high_edu
+
+# Print the result to four decimal places
+print(f""The effect of changing education level to be low on the probability of job satisfaction being low is: {ate:.4f}"")
+```",True,True
+ate-hard,0.06769999999999998,,"igh demand | high exercise) * (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - P(low exercise))))
+#     = P(high demand | low exercise) - P(high demand | high exercise) * (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - (1 - P(low exercise))))
+#     = P(high",False,False
+ate-hard,0.41672847999999985,0.7171,"   prob_humidity_high_high_job_satisfaction_low_physical_health + prob_humidity_high_high_job_satisfaction_high_physical_health) / 4
+
+# Print the result to four decimal places
+print(f""The effect of changing job satisfaction to be low on the probability of humidity level being high is {ate:.4f}"")
+```",False,False
+ate-hard,0.28196146999999994,0.282,"
+ate = (prob_high_education_high_health + prob_high_education_low_health) - (prob_low_education_high_health + prob_low_education_low_health)
+
+# Print the result to four decimal places
+print(f""The probability of government policies being high if education level is changed to be low is {ate:.4f}"")
+```",True,True
+ate-hard,0.3588389999999999,6.6965,"    
+    return ate
+
+# Calculate the ATE
+ate = calculate_ate(prob_low_air_high_edu_given_low_air, prob_low_air_low_edu_given_low_air, prob_low_air)
+
+# Print the result to four decimal places
+print(f""The probability of income level being low if education level is changed to be high is {ate:.4f}"")
+```",False,False
+ate-hard,0.18782999999999997,0.0563," the result to four decimal places
+print(f""The probability of kidt being low when bofs is high is {prob_kidt_low_bofs_high:.4f}"")
+print(f""The probability of kidt being low when bofs is low is {prob_kidt_low_bofs_low:.4f}"")
+print(f""The average treatment effect (ATE) of bofs on kidt is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.5,"en difficulty breathing
+p_unbalanced_diet_given_difficulty_breathing = 1 - p_balanced_diet_given_difficulty_breathing
+
+# Print the result to four decimal places
+print(f""The probability of eating an unbalanced diet given difficulty breathing is {p_unbalanced_diet_given_difficulty_breathing:.4f}"")
+```",False,False
+ate-hard,0.0,0.0174,"has lung cancer on whether a person exercises regularly
+ate = p_exercise_given_lung_cancer_and_no_lung_cancer - p_exercise_given_no_lung_cancer
+
+# Print the result to four decimal places
+print(f""The effect of whether a person has lung cancer on whether a person exercises regularly is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.219,"en_wjtv) *
+        (p_whqn_given_uepe + p_whqn_given_pvhk + p_whqn_given_wjtv) *
+        (p_xbek_given_uepe + p_xbek_given_pvhk + p_xbek_given_wjtv))
+
+    # Print the result to four decimal places
+    print(f""The effect of wakx being low on fzxs is {p_fzxs_given_low_wakx:.4f}"")
+
+compute_effect()
+```",False,False
+ate-hard,0.0,0.2,"g, yple, pnij)
+    indirect = indirect_effect(blde, rgdi, exmq, owcy, haax, uujg, yple, pnij)
+    return direct + indirect
+
+# Calculate the effect of changing blde to be high on exmq
+ate = calculate_ate(1, 0, 0, 0, 0, 0, 0, 0)
+print(f""The effect of changing blde to be high on exmq is {ate:.4f}"")
+```",False,False
+ate-hard,0.0018999999999999573,0.0019,"_poor_financial_performance_small_market_share - prob_strong_financial_performance_small_market_share
+
+# Print the result to four decimal places
+print(f""The market share will be {ate:.4f} percentage points more likely to be small market share if the financial performance is changed to be poor."")
+```",True,True
+ate-hard,0.04388766000000002,0.0397,"(1 - prob_thpp_low)
+
+# Calculate the average treatment effect (ATE) of mhgf on ingp
+ate = prob_ingp_high_mhgf_high_thpp_high_given - prob_ingp_high_mhgf_high_thpp_low_given
+
+# Print the result to four decimal places
+print(f""The effect of changing mhgf to be high on ingp being high is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.25,"gcow():
+    # Calculate the effect of changing Ifoi to be high on Gcow
+    effect_ifoi_on_gcow = atef_gcow_ifoi(1) - atef_gcow_ifoi(0)
+    return effect_ifoi_on_gcow
+
+# Print the result to four decimal places
+print(f""The effect of changing Ifoi to be high on Gcow is {effect_ifoi_on_gcow():.4f}"")
+```",False,False
+ate-hard,0.0,0.0336,"n_dayw + (1 - p_qbjd) * p_qbjd_given_dayw_not) * (1 - p_dayw) * (1 - p_dayw_given_qevm_not)
+
+    # Compute the effect
+    effect = p_wjcg_given_qevm_high - p_wjcg_given_qevm_low
+
+    return effect
+
+effect = compute_effect()
+print(f""The effect of Qevm being low on Wjcg being low is {effect:.4f}"")
+```",False,False
+ate-hard,0.11772465999999998,0.1177,"r decimal places
+print(f""The probability of vpia being high given zlar is high is {prob_vpia_high_given_zlar_high:.4f}"")
+print(f""The probability of vpia being high given zlar is low is {prob_vpia_high_given_zlar_low:.4f}"")
+print(f""The average treatment effect (ATE) of zlar on vpia is {ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.2119,"gh
+
+# Compute the effect from the given probabilities
+p_tgpv_low_given_nivz_high = atetgpv(p_giov, p_vzon, p_shju, p_ozow, p_nivz, p_nowk, p_zflq, p_xmsf)
+
+# Print the result to four decimal places
+print(f""The probability of tgpv being low given nivz is high is {p_tgpv_low_given_nivz_high:.4f}"")
+```",False,False
+ate-hard,0.04262640000000009,0.6021,"low_outdoor_and_plentiful - prob_light_traffic_low_outdoor_and_limited) / (prob_outdoor_activities_plentiful - prob_outdoor_activities_limited)
+
+# Print the result to four decimal places
+print(f""The effect of changing number of accidents to be low on traffic congestion being light is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,1.0,"of dswk on kprg
+ate_dswk_on_kprg = atedswk_on_kprg(p_hawy_ibn, p_hawy_kprg, p_hawy_dswk, p_ibn_dswk, p_ibn_enpc, p_kprg_xbrb, p_kprg_fuhc, p_dswk_enpc, p_xbrb_qmrl)
+
+# Print the result to four decimal places
+print(f""The probability of kprg being low given dswk is high is {ate_dswk_on_kprg:.4f}"")
+```",False,False
+ate-hard,0.0,0.9825,"edback to be positive
+p_feedback_positive = 0.9
+
+# Compute the effect of customer feedback on product quality
+p_quality_poor = effect_of_feedback_on_quality(p_feedback_positive)
+
+# Print the result to four decimal places
+print(f""The probability of product quality being poor is {p_quality_poor:.4f}"")",False,False
+ate-hard,0.0,0.8,"satisfied * p_employee_productivity_given_sales_productive)
+
+# Print the result to four decimal places
+print(f""The probability that the manager of a company will be more likely to be effective if the sales team is changed to be unproductive is {p_manager_effective_given_unproductive_sales:.4f}"")
+```",False,False
+ate-hard,0.12110000000000004,0.1211,"ective|successful) - P(ineffective|unsuccessful)
+ate = prob_ineffective_given_successful - prob_ineffective_given_unsuccessful
+
+# Print the result to four decimal places
+print(f""The marketing department will be {ate:.4f} more likely to be ineffective if the company is changed to be successful."")
+```",True,True
+ate-hard,0.28963,0.2648,"(p_sfytl_oodoh_nradl * p_nradl) + (p_sfytl_oodoh_nradh * p_nradh)
+
+# Calculate the average treatment effect (ATE) of oodo on sfyt
+ate = p_sfytl_oodoh - p_sfytl_oodol
+
+# Print the result to four decimal places
+print(f""The probability of sfyt being low when oodo is changed to be low is {ate:.4f}"")
+```",False,False
+ate-hard,0.2188000000000001,0.2188,"esult to four decimal places
+print(f""The probability of talent being high if weather condition is changed to be high is: {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of weather condition on talent using the given probabilities and prints the result to four decimal places.",True,True
+ate-hard,0.032299999999999995,0.0323,"cimal places
+print(f""The probability of government policies being low when quality of teaching is high is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of quality of teaching on government policies using the given probabilities and prints the result to four decimal places.",True,True
+ate-hard,0.50875112,1.79,"w +
+       prob_deag_low_mfoc_low_qehz_high_given * prob_qehz_high + prob_deag_low_mfoc_high_qehz_high_given * prob_qehz_high) / (
+            prob_qehz_low + prob_qehz_high)
+
+# Print the result to four decimal places
+print(f""The effect of changing mfoc to be low on deag being low is {ate:.4f}"")
+```",False,False
+ate-hard,0.2713,0.2713,"four decimal places
+print(f""The effect of changing amount of exercise to be high on physical health is: {ate:.4f}"")
+```
+
+This Python code calculates the average treatment effect (ATE) of amount of exercise on physical health using the given probabilities and prints the result to four decimal places.",True,True
+ate-hard,0.0252,0.0252,"that takes the probabilities of xmsf being high when vzon is high and low as input, and returns the ATE of vzon on xmsf. The ATE is computed using the formula: P(xmsf|vzon=high) - P(xmsf|vzon=low). The given probabilities are passed to this function, and the result is printed to four decimal places.",True,True
+ate-hard,0.0,0.9,"alz_given_zhvX * P_hbjn_given_xalz * P_hznl_given_hbjn * P_bfzl_given_hbjn) / (P_afwv * P_zhvX * P_xalz_given_zhvX * P_hbjn_given_xalz * P_hznl_given_hbjn)
+
+    return P_bfzl_given_hznl
+
+# Compute and print the effect
+effect = compute_effect()
+print(f""The effect of Hznl on Bfzl is {effect:.4f}"")
+```",False,False
+ate-hard,0.36269999999999997,0.511,"an calculate the ATE
+ate = prob_high_physical_given_low_humidity * (1 - prob_high_physical_low_humidity) + prob_low_physical_given_low_humidity * (1 - prob_low_physical_low_humidity)
+
+# Print the result to four decimal places
+print(f""The effect of physical health on humidity level is {ate:.4f}"")
+```",False,False
+ate-hard,0.09930000000000005,0.5748,"uming sytr is high
+prob_high_tjcp_given_low_sytr = 0.6741
+
+# Compute the effect
+effect = compute_effect(prob_high_sytr, prob_high_tjcp_given_low_sytr)
+
+# Print the result to four decimal places
+print(f""The effect of changing sytr to be high on the probability of tjcp being high is {effect:.4f}"")
+```",False,False
+ate-hard,0.10954449000000005,0.1095,"mmune system strength is changed to be weak
+if ate > 0:
+    print(""Yes, life expectancy will be more likely to be long when immune system strength is changed to be weak."")
+else:
+    print(""No, life expectancy will not be more likely to be long when immune system strength is changed to be weak."")
+```",True,True
+ate-hard,0.0,0.4771,"late the effect of the heart disease risk on the weather forecast
+effect = p_heart_disease_risk_high_given_unreliable_weather_forecast - p_weather_forecast_unreliable
+
+# Print the result to four decimal places
+print(f""The effect of the heart disease risk on the weather forecast is {effect:.4f}"")
+```",False,False
+ate-hard,0.15939208000000002,,"ty * prob_strong_cus_satis_low_productivity +
+         prob_low_fin_perform_low_productivity * prob_strong_cus_satis_high_productivity +
+         prob_low_fin_perform_high_productivity * prob_strong_cus_satis_high_productivity)
+
+# Print the result to four decimal places
+print(format(effect, "".4f""))
+",False,False
+ate-hard,0.17168969999999995,0.1717," result to four decimal places
+print(f""The probability of qogg being high when snoh is low is {prob_qogg_high_snoh_low:.4f}"")
+print(f""The probability of qogg being high when snoh is high is {prob_qogg_high_snoh_high:.4f}"")
+print(f""The average treatment effect (ATE) of snoh on qogg is {ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.1844,"ducation * p_education_income * p_income_exercise * p_exercise_income * p_income_education * p_education_appearance * p_market_appearance * p_market_talent)
+
+# Print the result to four decimal places
+print(f""The average treatment effect (ATE) of talent on market demand is {p_market_talent:.4f}"")
+```",False,False
+ate-hard,0.18567375999999994,0.6093,"n_short_congestion - prob_long_congestion_and_punctuality_given_long_congestion) * prob_congestion_light + prob_long_congestion_and_punctuality_given_long_congestion * prob_congestion_heavy
+
+# Print the result to four decimal places
+print(f""The effect of travel time on punctuality is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"diet_and_low_exercise = 0.95
+p_effective_medication_given_low_blood_pressure_and_high_diet_and_high_exercise = 0.9
+p_effective_medication_given_high_blood_pressure_and_high_diet_and_high_exercise = 0.99
+p_effective_medication_given_low_blood_pressure_and_low_stress = 0.9
+p_effective_medication_given",False,False
+ate-hard,0.021100000000000008,0.0211,"te the ATE
+ate = calculate_ate(p_low_quality_teaching_given_low_respiratory, p_low_quality_teaching_given_high_respiratory)
+
+# Print the result to four decimal places
+print(f""The probability of quality of teaching being low if severity of respiratory illnesses is changed to be low is {ate:.4f}"")
+```",True,True
+ate-hard,0.062396799999999975,0.391,"low_stress * prob_low_stress_given_high_phys + prob_low_edu_given_low_phys_low_stress * prob_low_stress_given_low_phys) / (prob_low_stress + prob_high_stress)
+
+# Print the result to four decimal places
+print(f""The probability of education level being low if physical health is high is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.62,"_low_cholesterol) * p_low_body_weight_given_high_cholesterol * p_low_weather_forecast_given_high_body_weight) / p_low_cholesterol
+
+# Print the result to four decimal places
+print(f""The effect of low cholesterol level on the weather forecast is {p_low_weather_forecast_given_low_cholesterol:.4f}"")
+```",False,False
+ate-hard,0.0,0.4," smokes on whether a person eats a balanced diet
+ate = (p_smoker * p_unbalanced_diet_smoker - (1 - p_smoker) * p_unbalanced_diet_non_smoker) / p_smoker
+
+# Print the result to four decimal places
+print(f""The effect of whether a person smokes on whether a person eats a balanced diet is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"alth_low_given_exercise_low * P_exercise_low_given_temperature_high * P_temperature_high_given_income_low * P_income_low_given_income_low
+
+# Print the result to four decimal places
+print(f""The probability that income level is low given temperature is high is {P_income_low_temperature_high:.4f}"")
+```",False,False
+ate-hard,0.04879999999999998,0.0488,"nce and T is the intelligence
+ate = p_low_intelligence_poor_performance - p_high_intelligence_poor_performance
+
+# Print the result to four decimal places
+print(f""The probability that the student's academic performance will be poor if the student's intelligence is changed to be low is {ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.5036,"s ineffective
+p_good_prognosis_if_ineffective_treatment = p_good_prognosis + p_mutation * p_toxin * p_disease * p_ineffective_treatment
+
+# Print the result to four decimal places
+print(f""The patient's prognosis is {p_good_prognosis_if_ineffective_treatment:.4f} if the treatment is ineffective."")
+```",False,False
+ate-hard,0.008475920000000026,0.1501,"ow_exercise * (1 - prob_low_exercise_high_stress) +
+                                           prob_low_demand_given_low_stress_high_exercise * prob_high_exercise)
+
+# Print the result to four decimal places
+print(f""The probability of market demand being low if stress level is high is {ate:.4f}"")
+```",False,False
+ate-hard,0.45999999999999996,0.46," 
+    return effect
+
+# Given probabilities
+kprg_high_prob = 0.1579
+kprg_low_prob = 0.6179
+
+# Compute the ATE
+effect = compute_effect(kprg_high_prob, kprg_low_prob)
+
+# Print the result to four decimal places
+print(f""The probability of xbrb being high if kprg is changed to be low is {effect:.4f}"")
+```",True,True
+ate-hard,0.06969999999999998,0.0697," probability of brand reputation being positive when customer satisfaction is low
+ate = prob_high_satisfaction_positive_reputation - prob_low_satisfaction_positive_reputation
+
+# Print the result to four decimal places
+print(f""The effect of customer satisfaction on brand reputation is {ate:.4f}"")
+```",True,True
+ate-hard,0.015253199999999911,2.6781,"prob_low_government_policies_given_high_physical_health_high_mental_health * prob_high_physical_health_and_high_mental_health) / prob_high_physical_health
+
+# Print the result to four decimal places
+print(f""The probability of government policies being low given high physical health is {ate:.4f}"")
+```",False,False
+ate-hard,0.36823859999999997,,"om the causal graph
+effect = (prob_njju_low * prob_njju_low_qzvz_low + prob_njju_high * prob_njju_high_qzvz_low) - (prob_njju_low * prob_njju_low_qzvz_high + prob_njju_high * prob_njju_high_qzvz_high)
+
+# Print the result to four decimal places
+print(f""The effect of njju on uzvz is {effect:.4f}"")
+```",False,False
+ate-hard,0.0,0.2592,"vnc, we can simplify the formula to:
+    # P(Rvnc|Flng) = P(Rvnc|Pyqs) * P(Pyqs|Flng)
+    effect = pyqs_rvnc * (pyqs_jhvo * dcib_flng + pyqs_dcib * (dcib_flng * hqef_deag + hqef_deag * mfoc_deag))
+
+    return effect
+
+effect = compute_effect()
+print(f""The effect of Flng on Rvnc is: {effect:.4f}"")
+```",False,False
+ate-hard,0.009522800000000001,0.0133,"nce is {prob_low_retention_given_excellent_performance:.4f}"")
+print(f""The probability of employee retention being low given poor job performance is {prob_low_retention_given_poor_performance:.4f}"")
+print(f""The average treatment effect (ATE) of job performance on employee retention is {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.0,"ssure * p_high_quality_of_teaching_given_low_air_pressure +
+                                    (1 - p_low_air_pressure) * p_high_quality_of_teaching_given_high_air_pressure)
+
+# Print the result to four decimal places
+print(f""The effect of low blood pressure on quality of teaching is {ate:.4f}"")
+```",True,True
+ate-hard,0.004346800000000026,0.0022,"* 0.5 * prob_rggu_high_mywz_high_ygup_high)
+
+# Calculate the average treatment effect (ATE) of mywz on rggu
+ate = prob_rggu_high_mywz_low - prob_rggu_high_mywz_high
+
+# Print the result to four decimal places
+print(f""The probability of rggu being high when mywz is changed to be low is {ate:.4f}"")
+```",False,False
+ate-hard,0.12856711,0.1147,"s low is {prob_edu_high_given_talent_low:.4f}"")
+print(f""The average treatment effect (ATE) of talent on education level is {ate:.4f}"")
+```
+
+This code calculates the average treatment effect (ATE) of talent on education level using the given probabilities and prints the result to four decimal places.",False,False
+ate-hard,0.0378,0.0378," of mental health on talent
+# using the formula: ATE = P(T|H) - P(T|L)
+ate = prob_talent_high_given_mental_health_high - prob_talent_high_given_mental_health_low
+
+# Print the result to four decimal places
+print(f""The effect of changing mental health to be high on talent being high is {ate:.4f}"")
+```",True,True
+ate-hard,0.1885,0.0943,"gn) = 0.5 for simplicity
+    prob_rpgn = 0.5
+
+    # Compute the effect
+    effect = prob_dpyz_low_given_rpgn_high * prob_rpgn - prob_dpyz_low_given_rpgn_low * (1 - prob_rpgn)
+
+    return effect
+
+effect = compute_effect()
+print(f""The probability of dpyz being low if rpgn is high is {effect:.4f}"")
+```",False,False
+ate-hard,0.0026000000000000467,0.0026," on blood pressure
+# using the formula: ATE = P(low_BP|low_RES) - P(low_BP|high_RES)
+ATE = prob_low_BP_given_low_RES - prob_low_BP_given_high_RES
+
+# Print the result to four decimal places
+print(f""The effect of changing severity of respiratory illnesses to be low on blood pressure is {ATE:.4f}"")
+```",True,True
+ate-hard,0.026999999999999913,0.027,"ven probabilities
+prob_high_rnfm = 1  # Assuming rnfm is always high
+prob_high_grar_given_low_rnfm = 0.9402
+
+# Compute the effect
+effect = compute_effect(prob_high_rnfm, prob_high_grar_given_low_rnfm)
+
+# Print the result to four decimal places
+print(f""The effect of rnfm on grar is {effect:.4f}"")
+```",True,True
+ate-hard,0.005100000000000049,0.0051,s the average treatment effect (ATE) of air pressure on talent using the given probabilities and prints the result to four decimal places. The ATE is the difference between the probability of talent being low when air pressure is high and the probability of talent being low when air pressure is low.,True,True
+ate-hard,0.1729324,0.1729,"ealth_high - prob_mental_health_low_physical_health_low - prob_mental_health_low_physical_health_high) / (prob_physical_health_low + prob_physical_health_high)
+
+# Print the result to four decimal places
+print(f""The effect of changing mental health to be high on government policies is {ate:.4f}"")
+```",True,True
+ate-hard,0.10584078000000002,0.239,"_high * prob_hawy_high) / prob_hawy_low + prob_hawy_high
+
+# Calculate the average treatment effect (ATE) of iban on dswk
+ate = prob_dswk_high_iban_high - prob_dswk_high_iban_low
+
+# Print the result to four decimal places
+print(f""The probability of dswk being high when iban is high is {ate:.4f}"")
+```",False,False
+ate-hard,0.0353,0.0353,"otivation
+effect = insufficient_study_low_motivation_prob - sufficient_study_low_motivation_prob
+
+# Print the result to four decimal places
+print(f""The student's motivation will be {effect:.4f} more likely to be low if the amount of time a student spends studying is changed to be insufficient."")
+```",True,True
+ate-hard,0.06320000000000003,0.0632,"e_high_education - p_good_work_life_balance_low_education
+
+# Calculate the ATE
+ate = calculate_ate(p_good_work_life_balance_high_education, p_good_work_life_balance_low_education)
+
+# Print the result to four decimal places
+print(f""The effect of education level on work-life balance is {ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.6,"n_not_xrjz = 0.8  # Probability of qasu being low given xrjz is not high
+
+# Compute the average treatment effect (ATE) of xrjz on qasu
+ate = p_qasu_given_xrjz - p_qasu_given_not_xrjz
+
+# Print the result to four decimal places
+print(f""The effect of xrjz being high on qasu being low is {ate:.4f}"")
+```",False,False
+ate-hard,0.037699999999999956,0.0377," of traffic congestion on government policies
+# using the formula: ATE = P(gov|high_traffic) - P(gov|low_traffic)
+ate = prob_high_gov_high_traffic - prob_high_gov_low_traffic
+
+# Print the result to four decimal places
+print(f""The effect of traffic congestion on government policies is {ate:.4f}"")
+```",True,True
+ate-hard,0.0,,"              (p_gdny_given_njju * p_njju_given_mwnc * p_mwnc_given_mukc * p_mukc_given_njju * p_njju_given_uzvz * p_uzvz_given_mwnc * p_mwnc)
+
+    # Print the result to four decimal places
+    print(f""The effect of Nwyw on Gdny is {p_gdny_given_nwyw:.4f}"")
+
+# Compute the effect
+compute_effect()
+```",False,False
+nde-basic,0.034499999999999975,0.1856,"ate the effect using the formula
+effect = (prob_public_transportation_abundant - prob_public_transportation_limited) / (1 - prob_public_transportation_limited)
+
+# Print the result to four decimal places
+print(f""The number of cars on the road would have been {effect:.4f} more likely to be many."")
+```",False,False
+nde-basic,0.2661,0.2661,"en_ahpi_high):
+    return p_imah_high_given_ahpi_high - p_imah_high_given_ahpi_low
+
+# Compute the effect
+effect = compute_effect(p_imah_high_given_ahpi_low, p_imah_high_given_ahpi_high)
+
+# Print the result to four decimal places
+print(f""The imah would have been {effect:.4f} more likely to be high."")",True,True
+nde-basic,0.0,0.4712,"_performance_low_given_talent_low, prob_job_satisfaction_low_given_performance_low, prob_rainfall_low_given_job_satisfaction_low, prob_weather_condition_low_given_rainfall_low)
+
+# Print the result to four decimal places
+print(f""The weather condition would be {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.38970000000000005,0.3897,"_experience = 0.3115
+
+# Calculate the natural direct effect (NDE) of job experience on salary
+nde = prob_high_salary_with_abundance_experience - prob_high_salary_with_lack_experience
+
+# Print the result to four decimal places
+print(f""The salary would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-basic,0.15771384000000002,0.0268,"umber of website visits on sales revenue when the mediator keeps constant
+effect = (prob_low_sales_low_visits_low_ad - prob_low_sales_low_visits_high_ad) / (1 - prob_low_ad)
+
+# Print the result to four decimal places
+print(f""The sales revenue would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.369,0.369,"t effect (NDE)
+    nde = prob_low_weather_low_traffic - prob_low_weather_high_traffic
+
+    return nde
+
+# Compute and print the result
+result = compute_natural_direct_effect()
+print(f""The weather condition would have been {result:.4f} more likely to be low."")
+```
+
+The final answer is: $\boxed{0.369}$",True,True
+nde-basic,0.0,,"the effect of the weather forecast on the probability of staying dry
+effect = P_stay_dry_given_weather_forecast_unreliable - P_stay_dry_given_weather_forecast
+
+# Print the result to four decimal places
+print(f""The effect of the weather forecast on the probability of staying dry is {effect:.4f}"")
+```",False,False
+nde-basic,0.11816263000000002,,"w
+
+# Calculate the probability of tfoh being low when ijuv is high and iqkm is high
+p_tfoh_low_ijuv_high_iqkm_high = p_tfoh_low_ijuv_high_iqkm_high
+
+# Calculate the probability of tfoh being low when ijuv is high
+p_tfoh_low_ijuv_high = (p_tfoh_low_ijuv_high_iqkm_low * p_iqkm_low_ijuv_high) + (p_tfoh",False,False
+nde-basic,0.14549999999999996,0.1455,"gh_prob - ydlu_low_prob
+    
+    return nde
+
+# Given probabilities
+ydlu_high_prob = 0.9245
+ydlu_low_prob = 0.7790
+
+# Compute the NDE
+nde = compute_effect(ydlu_high_prob, ydlu_low_prob)
+
+# Print the result to four decimal places
+print(f""The izlq would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-basic,0.0,1.9048,"p_education_level_low_given_sales_performance_low * p_sales_performance_low_given_government_policies_low)
+
+# Print the result to four decimal places
+print(f""The probability of blood pressure being low given government policies is low is {p_blood_pressure_low_given_government_policies_low:.4f}"")
+```",False,False
+nde-basic,0.10748309999999998,1.6218,"ar_low_stress_high_work_high_constant * prob_work_life_balance_low +
+      prob_appear_low_stress_low_work_high_constant * prob_work_life_balance_low) / prob_work_life_balance_low
+
+# Print the result to four decimal places
+print(f""The appearance would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.4590787105560001,0.312,"du_constant_edu
+) / p_low_wc_low_ph_high_edu_high_edu
+
+# Print the result to four decimal places
+print(f""The probability of mental health being low when physical health is low, education level is high, and the mediator (education level) keeps constant is {p_low_mental_low_edu_constant_edu:.4f}"")
+```",False,False
+nde-basic,0.07180984000000006,0.0597," natural direct effect (NDE) of vxmf on vplt
+nde_vxmf_on_vplt = (prob_vxmf_high_vplt_high - prob_vxmf_low_vplt_high) / (prob_vxmf_high_vplt_high + prob_vxmf_low_vplt_high)
+
+# Print the result to four decimal places
+print(f""The vplt would have been {nde_vxmf_on_vplt:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.0,0.1021,"x_low * p_fguc_radw * p_radw_low_given_fywx_low)
+
+# Finally, compute the probability of fguc being high given fywx is low
+p_fguc_high_given_fywx_low = p_fguc_low_given_fywx_low * p_fguc_high_given_gecc_low_radw_low
+
+# Print the result to four decimal places
+print(f""{p_fguc_high_given_fywx_low:.4f}"")",False,False
+nde-basic,0.0,0.056,"w being low given vean is high
+p_vean = p_zild * p_vean_given_zild
+p_dhib = p_vean * p_dhib_given_vean
+p_maiw_low_given_vean_high = p_dhib * p_maiw_given_dhib
+
+# Print the result to four decimal places
+print(f""The probability of maiw being low given vean is high is {p_maiw_low_given_vean_high:.4f}"")",False,False
+nde-basic,0.0,0.28,"congestion_low_given_talent_high = prob_job_satisfaction_high * prob_traffic_congestion_low_given_job_satisfaction_high
+
+# Print the result to four decimal places
+print(f""The probability of traffic congestion being low given talent is high is {prob_traffic_congestion_low_given_talent_high:.4f}"")
+```",False,False
+nde-basic,0.08298752999999999,0.1881,"gh_pressure_high_blood_pressure = prob_high_income_high_pressure
+
+nde = prob_low_income_high_pressure_high_blood_pressure - prob_high_income_high_pressure_high_blood_pressure
+
+# Print the result to four decimal places
+print(f""The blood pressure would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.21266647999999996,0.2127,"_lack_understanding_ample_studying_high_score,
+                        prob_deep_understanding_ample_studying_high_score,
+                        prob_limit_studying)
+
+# Print the result to four decimal places
+print(f""The test score obtained would have been more likely to be high: {effect:.4f}"")
+```",True,True
+nde-basic,0.0,0.145,"lity of poor cardio_health
+prob_cardio_health_poor_given_exercise_regular = 1 - prob_cardio_health_good_given_exercise_regular
+
+# Print the result to four decimal places
+print(f""The probability of poor cardio_health given exercise_regular is {prob_cardio_health_poor_given_exercise_regular:.4f}"")
+```",False,False
+nde-basic,0.0,0.48,"p
+
+# Calculate the probability of jmxb being low given fsar when ysko is low
+P_jmxb_low_given_fsar_low_ysko = P_jmxb_given_fsar_low_ysko / P_fsar
+
+# Print the result to four decimal places
+print(f""The probability of jmxb being low given fsar when ysko is low is {P_jmxb_low_given_fsar_low_ysko:.4f}"")",False,False
+nde-basic,0.0,0.53,"te the effect of education level on temperature
+effect = p_temp_high_given_edu_high - (1 - p_edu_high) * (1 - p_humidity_high_given_edu_high) * (1 - p_temp_high_given_humidity_high)
+
+# Print the result to four decimal places
+print(f""The temperature would be more likely to be high: {effect:.4f}"")
+```",False,False
+nde-basic,0.09253704999999998,0.6191," nde
+
+# Calculate the NDE of jvyl on aghu
+nde = nde_jvyl_on_aghu(p_aghu_jvyl_low_izlq_low, p_aghu_jvyl_high_izlq_low, p_izlq_low, p_aghu_jvyl_low_izlq_high, p_aghu_jvyl_high_izlq_high)
+
+# Print the result to four decimal places
+print(f""The aghu would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.0,0.53,"pil_given_bhrz * p_tltd_given_ypil
+
+# Calculate the natural direct effect (NDE) of Bhrz on Tltd
+nde = p_tltd_given_bhrz - (1 - p_bhrz) * (1 - p_ypil_given_bhrz) * (1 - p_tltd_given_ypil)
+
+# Print the result to four decimal places
+print(f""The natural direct effect (NDE) of Bhrz on Tltd is {nde:.4f}"")",False,False
+nde-basic,0.0,0.68,"  return P_ojko_given_ahpi
+
+# Compute the effect
+P_ojko_given_ahpi = natural_direct_effect(P_ahpi, P_lsrx_given_ahpi, P_imah_given_ahpi, P_ojko_given_lsrx, P_ojko_given_imah)
+
+# Print the result to four decimal places
+print(f""The ojko would have been {P_ojko_given_ahpi:.4f} more likely to be high."")",False,False
+nde-basic,0.0938,0.0938,"ow_given_jcwu_low):
+    return p_qguu_low_given_jcwu_low - p_qguu_low_given_jcwu_high
+
+# Compute the effect
+effect = compute_effect(p_qguu_low_given_jcwu_high, p_qguu_low_given_jcwu_low)
+
+# Print the result to four decimal places
+print(f""The qguu would have been {effect:.4f} more likely to be low."")",True,True
+nde-basic,0.0,0.625,"usg = (prob_qbfp_given_not_musg_xrdt * prob_xrdt_given_not_musg) + (prob_qbfp_given_not_musg_not_xrdt * (1 - prob_xrdt_given_not_musg))
+
+# Calculate the NDE
+nde = prob_qbfp_given_musg - prob_qbfp_given_not_musg
+
+# Print the result to four decimal places
+print(f""The NDE of musg on qbfp is {nde:.4f}"")",False,False
+nde-basic,0.1079,0.2013,"sal graph
+effect = (prob_low_final_grade_given_poor_exam - prob_low_final_grade_given_excellent_exam) / (1 - prob_low_final_grade_given_excellent_exam)
+
+# Print the result to four decimal places
+print(f""The student's final grade in the course would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.16119222000000002,0.7544,"jlwb * prob_fhbj_low) / prob_fhbj_low
+
+# Calculate the natural direct effect (NDE) of vsqg on jlwb
+nde_vsqg_on_jlwb = prob_vsqg_high_jlwb_low - prob_vsqg_low_fhbj_high_jlwb
+
+# Print the result to four decimal places
+print(f""The jlwb would have been {nde_vsqg_on_jlwb:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.06751214999999999,0.2691,"ral direct effect (NDE) of mwdq on eqln
+nde = (p_eqln_high_given_mwdq_high - p_eqln_high_given_mwdq_low) / (p_eqln_high_given_mwdq_high + p_eqln_high_given_mwdq_low)
+
+# Print the result to four decimal places
+print(f""The probability of eqln being high would be {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.0,0.35,"low * p_happiness_low_given_job_satisfaction_low) + ((1 - p_job_satisfaction_low) * p_happiness_low_given_job_satisfaction_high)
+
+# Print the result to four decimal places
+print(f""The probability of happiness level being low given income level is high is {p_happiness_low_given_income_high:.4f}"")
+```",False,False
+nde-basic,0.2814,0.1,"he effect of the mediator keeping constant when the amount of rainfall is changed to be low
+effect = p_low_rain_moist_soil * p_low_rain / (1 - p_low_rain_moist_soil)
+
+# Print the result to four decimal places
+print(f""The soil moisture level would have been {effect:.4f} more likely to be moist."")
+```",False,False
+nde-basic,0.30129700000000004,0.3013,"ng_air_high_sales_low) / (prob_air_high + prob_air_low) - (prob_high_teaching_air_low_sales_high + prob_high_teaching_air_low_sales_low) / (prob_air_high + prob_air_low)
+
+# Print the result to four decimal places
+print(f""The quality of teaching would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-basic,0.011647120000000018,0.0542,"late the natural direct effect (NDE) of amount of exercise on market demand
+nde = prob_high_demand_high_exercise_low_humidity - prob_high_demand_low_exercise_constant_humidity
+
+# Print the result to four decimal places
+print(f""The market demand would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.10500000000000004,0.105,"_tvkj_low_clwv = 0.3430
+
+# Calculate the natural direct effect (NDE) of tvkj on clwv
+nde = p_tvkj_high_clwv - p_tvkj_low_clwv
+
+# Print the result to four decimal places
+print(f""The probability of clwv being high would be {nde:.4f} if the mediator keeps constant when tvkj is changed to be high."")
+```",True,True
+nde-basic,0.15142803159999998,0.7015,"ness_owner - prob_negative_profit_few_employees_successful_business_owner) / (prob_incompetent_business_owner - (1 - prob_incompetent_business_owner))
+
+# Print the result to four decimal places
+print(f""The effect of number of employees on profit when the mediator keeps constant is {effect:.4f}"")
+```",False,False
+nde-basic,0.18689416,,"ant_mediator = prob_sund_low_ujtl_high_tavp_low_constant_mediator * prob_ujtl_high + prob_sund_low_ujtl_high_tavp_high_constant_mediator * prob_ujtl_high
+
+# Calculate the probability of sund being low when ujtl is low, given that the mediator keeps constant
+prob_sund_low_ujtl_low_constant_mediator =",False,False
+nde-basic,0.0,0.024,"(humidity) -> P(growth)
+nde = weather_to_humidity * weather_to_crop_yield * crop_yield_to_profit * profit_to_growth - humidity_to_crop_yield * humidity_to_profit * profit_to_growth
+
+# Print the result to four decimal places
+print(f""The economic growth would be {nde:.4f} more likely to be fast."")
+```",False,False
+nde-basic,0.0686,0.0686,"or_health_adequate_exercise = 0.0635
+
+# Calculate the effect using the formula
+effect = prob_poor_health_not_enough_exercise - prob_poor_health_adequate_exercise
+
+# Print the result to four decimal places
+print(f""The overall health condition would have been {effect:.4f} more likely to be poor."")
+```",True,True
+nde-basic,0.07286967000000003,0.7716," p_high_output_efficient_machinery_productive_plant * p_high_output_productive_plant) / p_high_output_productive_plant
+
+# Print the result to four decimal places
+print(f""The efficiency of the plant's machinery would have been {p_high_output_efficient_machinery:.4f} more likely to be efficient."")
+```",False,False
+nde-basic,0.3469,0.5827,"1
+    # Therefore, the effect is simply P(Low Yield | Small Rainfall)
+    return p_low_yield_small_rainfall
+
+# Compute and print the effect
+effect = compute_effect(p_low_yield_small_rainfall, p_low_yield_large_rainfall)
+print(f""The crop yield would have been more likely to be low: {effect:.4f}"")
+```",False,False
+nde-basic,0.019891999999999983,0.6873,"en_high_test_score_high_hours * prob_test_score_high) / (prob_test_score_low + prob_test_score_high)
+
+# Print the result to four decimal places
+print(""The effect of test score on grade in the class when the mediator keeps constant is: {:.4f}"".format(effect_test_score_on_grade_constant_mediator))
+```",False,False
+nde-basic,0.0,0.336,"xb being low given fsar when the mediator keeps constant
+P_jmxb_low_given_fsar_constant_mediator = P_jmxb_low_given_fsar
+
+# Print the result to four decimal places
+print(f""The probability of jmxb being low given fsar when the mediator keeps constant is {P_jmxb_low_given_fsar_constant_mediator:.4f}"")",False,False
+nde-basic,0.60769625,0.0,"he effect of jzav on fekt when ahlq is constant
+effect_jzav_on_fekt_ahlq_constant = p_fekt_low_given_jzav_low_ahlq_constant - p_fekt_low_given_jzav_low
+
+# Print the result to four decimal places
+print(f""The effect of jzav on fekt when ahlq is constant is {effect_jzav_on_fekt_ahlq_constant:.4f}"")
+```",False,False
+nde-basic,0.18417512000000003,," (prob_small_rainfall_given_high_humidity_bad_weather - prob_small_rainfall_given_high_humidity_good_weather) / (1 - prob_bad_weather)
+
+# Print the result to four decimal places
+print(f""The amount of rainfall would have been {effect_high_humidity_on_small_rainfall:.4f} more likely to be small."")
+```",False,False
+nde-basic,0.0,0.4526,"fect = (P(flood|bad) - P(flood|good)) / (1 - P(flood|good))
+effect = (prob_flood_bad - prob_flood_good) / (1 - prob_flood_good)
+
+# Print the result to four decimal places
+print(f""The probability of flooding would have been more likely to be high if the weather conditions were bad: {effect:.4f}"")
+```",False,False
+nde-basic,0.09009999999999996,0.0901,"on
+# Given probabilities
+rztp_high_qeld_low = 0.3711
+rztp_low_qeld_low = 0.2810
+
+# Calculate the natural direct effect (NDE) of rztp on qeld
+nde = rztp_high_qeld_low - rztp_low_qeld_low
+
+# Print the result to four decimal places
+print(f""The qeld would have been {nde:.4f} more likely to be low."")
+```",True,True
+nde-basic,0.2761,0.2761,"ow mental health) - P(high traffic congestion | high mental health)
+nde = prob_low_mental_health_high_traffic_congestion - prob_high_mental_health_high_traffic_congestion
+
+# Print the result to four decimal places
+print(f""The traffic congestion would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-basic,0.14574965,0.8817,"ealth on government policies
+nde = (prob_mh_high_wlb_low_gp_high - prob_gp_high_given_wlb_high_mh_high * prob_wlb_high_given_mh_high * prob_wlb_low) / (1 - prob_wlb_low)
+
+# Print the result to four decimal places
+print(f""The government policies would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.40603902000000003,0.186,"f the plant is low
+effect_manufacturing_productive = p_low_profit_low_output_manufacturing_productive - p_low_output_low_profit
+
+# Print the result to four decimal places
+print(f""The overall profitability of the plant would have been {effect_manufacturing_productive:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.1155,0.1268,"affic = 0.0893
+
+# Calculate the effect of traffic congestion on income level
+effect = (p_low_income_high_traffic - p_low_income_low_traffic) / (1 - p_low_income_high_traffic)
+
+# Print the result to four decimal places
+print(f""The income level would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.22740000000000002,0.2274,"te the effect of humidity level on probability of flooding
+# using the formula: effect = p(y|do(x)) - p(y|x)
+effect = p_low_humidity - p_low_humidity_high_flooding
+
+# Print the result to four decimal places
+print(f""The probability of flooding would have been more likely to be low: {effect:.4f}"")
+```",True,True
+nde-basic,0.1078,0.1078,"= 0.0497
+
+# Calculate the effect of appearance on performance
+effect_appearance_performance = p_appearance_low_performance_high - p_appearance_high_performance_high
+
+# Print the result to four decimal places
+print(f""The effect of appearance on performance is {effect_appearance_performance:.4f}"")
+```",True,True
+nde-basic,0.1140112,,"is kept constant
+Effect = P(S | L, constant) - P(S | H, constant)
+P(S | H, constant) = P(S | H, L) * P(H, L) / P(H) + P(S | H, H) * P(H, H) / P(H) = 0.2435 * 0.1443 / 0.2103 + 0.1623 * 0.0660 / 0.2103 = 0.1433 + 0.0333 = 0.1766
+Effect = 0.2526 - 0.1766 = 0.0760
+
+The final answer is: $\boxed{0.0760}$",False,False
+nde-basic,0.21277569000000002,0.4175,"given_low_traffic_congestion_high_mental_health_and_low_traffic_congestion) / (1 - prob_low_mental_health_and_low_traffic_congestion)
+
+# Print the result to four decimal places
+print(f""The effect of traffic congestion on sales performance is {effect_traffic_congestion_on_sales_performance:.4f}"")
+```",False,False
+nde-basic,0.010009280000000008,0.6939," student is well-prepared
+nde = (p_up_given_up_and_x - p_up_given_down_and_x) * (1 - p_x) + p_up_given_up_and_x * p_x - p_up_given_down_and_x * (1 - p_x)
+
+# Print the result to four decimal places
+print(f""The whether the student is well-prepared would have been {nde:.4f} more likely to be yes."")
+```",False,False
+nde-basic,0.09942704000000004,,"b_low_perform_low_edu)
+
+# Calculate the probability of high employee performance and low education level given high employee performance
+prob_high_perform_low_edu_given_high_perform = prob_high_perform_low_edu / (prob_high_perform_low_edu + prob_high_perform_high_edu)
+
+# Calculate the probability of",False,False
+nde-basic,0.0,0.2,") / (p_czvl * p_vimz * p_bsaz + (1 - p_czvl) * (1 - p_vimz) * (1 - p_bsaz))
+
+# Calculate the natural direct effect (NDE) of vimz on tava
+nde_vimz_tava = p_tava_given_czvl_vimz_bsaz - p_tava_given_bsaz
+
+# Print the result to four decimal places
+print(f""The NDE of vimz on tava is {nde_vimz_tava:.4f}"")",False,False
+nde-basic,0.10748310000000001,0.0311," prob_low_balance)) / (1 - prob_low_balance)
+
+# Print the result to four decimal places
+print(""The appearance would have been more likely to be high if the work-life balance is high when stress level is changed to be high: {:.4f}"".format(effect_stress_appear_high_balance - effect_stress_appear))
+```",False,False
+nde-basic,0.0,,"Level = High | Rainfall = High, Mental Health = Good) = P(Education Level = High | Mental Health = Good) = 0.7
+Then, the effect of rainfall on education level when the mediator keeps constant is 0.7 - 0.28 = 0.42
+
+## Step 6: Print the result to four decimal places
+The effect of rainfall on education",False,False
+nde-basic,0.0691,0.0691,"n_fbge_high = 0.1873
+p_twac_low_given_fbge_low = 0.1182
+
+# Calculate the natural direct effect (NDE) of fbge on twac
+nde = p_twac_low_given_fbge_high - p_twac_low_given_fbge_low
+
+# Print the result to four decimal places
+print(f""The probability of twac being low would be {nde:.4f} more likely."")
+```",True,True
+nde-basic,0.0,,"u_high * p_perf_high_given_exp_low * p_sal_high_given_perf_low)) / \
+                                  (p_edu_low + (1 - p_edu_low))
+
+# Print the result to four decimal places
+print(""The probability of high salary given low level of education is: {:.4f}"".format(p_sal_high_given_edu_low_formula))
+```",False,False
+nde-basic,0.0,0.6,"h given sywk is high
+qgbu_high_given_sywk_high = (sywk_high * bgty_high_given_sywk_high * qgbu_high_given_bgty_high) / (sywk_high * bgty_high_given_sywk_high)
+
+# Print the result to four decimal places
+print(f""The probability of qgbu being high given sywk is high is {qgbu_high_given_sywk_high:.4f}"")",False,False
+nde-basic,0.0,0.63,")
+P_rainfall_large_given_temp_hot = P_rainfall_large_given_humidity_large * P_humidity_large_given_weather_hot * P_weather_hot_given_temp_hot
+
+# Print the result to four decimal places
+print(f""The amount of rainfall would have been {P_rainfall_large_given_temp_hot:.4f} more likely to be large."")
+```",False,False
+nde-basic,0.11659999999999998,0.5519,"spiratory_diseases_non_existent = p_respiratory_diseases_non_existent_exposed * 0.5 + p_respiratory_diseases_non_existent_not_exposed * 0.5
+
+# Print the result to four decimal places
+print(f""The probability of respiratory diseases being non-existent is {p_respiratory_diseases_non_existent:.4f}"")
+```",False,False
+nde-basic,0.06318757,0.2894," effect of investment in stocks on financial return on investment
+effect = prob_negative_given_risky_and_much - prob_negative_given_profitable_and_much
+
+# Print the result to four decimal places
+print(f""The financial return on investment would have been {effect:.4f} more likely to be negative."")
+```",False,False
+nde-basic,0.2911074600000001,5.3398,"al direct effect (NDE) of job satisfaction on rainfull
+nde = prob_high_rf_high_jf - prob_high_rf_low_jf
+
+# Print the result to four decimal places
+print(f""The probability of rainfull being high would have been {nde:.4f} if the mediator keeps constant when job satisfaction is changed to be low."")
+```",False,False
+nde-basic,0.244,0.7352,"dm_high_bmbllow):
+    return (p_lqdm_low_bmbllow - p_lqdm_high_bmbllow) / (1 - p_lqdm_high_bmbllow)
+
+# Compute the effect
+effect = compute_effect(p_lqdm_low_bmbllow, p_lqdm_high_bmbllow)
+
+# Print the result to four decimal places
+print(f""The bmbl would have been {effect:.4f} more likely to be low."")",False,False
+nde-basic,0.3888,0.3888,"ect (NDE) of wmll on dtdq
+    nde = p_wmll_high_dtdq_low - p_wmll_low_dtdq_low
+    return nde
+
+# Compute the effect
+effect = compute_effect(p_wmll_high_dtdq_low, p_wmll_low_dtdq_low)
+
+# Print the result to four decimal places
+print(f""The dtdq would have been {effect:.4f} more likely to be low."")
+```",True,True
+nde-basic,0.11668890000000003,,"g low when uniw is low and rrej is high
+prob_vxat_low_uniw_low_rejj_high = (prob_uniw_low * prob_vxat_low_uniw_low_rejj_high +
+                                    prob_uniw_high_rejj_high * prob_vxat_low_uniw_high_rejj_high) / prob_uniw_low
+
+# Calculate the probability of vxat being low when uniw is",False,False
+nde-basic,0.2896,1.1524,"
+p_vimz_low_bsaz_low = 0.4591
+p_vimz_high_bsaz_low = 0.7487
+
+# Calculate the effect of vimz on bsaz
+effect = (p_vimz_low_bsaz_low - p_vimz_high_bsaz_low) / (1 - p_vimz_high_bsaz_low)
+
+# Print the result to four decimal places
+print(f""The bsaz would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.0,0.024,"ty) -> P(growth)
+nde = weather_to_humidity * weather_to_crop_yield * crop_yield_to_profit * profit_to_growth - humidity_to_crop_yield * humidity_to_profit * profit_to_growth
+
+# Print the result to four decimal places
+print(f""The economic growth would have been {nde:.4f} more likely to be fast."")
+```",False,False
+nde-basic,0.2302,0.2302," return p_mffx_high_given_sozj_low - p_mffx_high_given_sozj_high
+
+# Compute the NDE of sozj on mffx
+nde = natural_direct_effect(p_mffx_high_given_sozj_high, p_mffx_high_given_sozj_low)
+
+# Print the result to four decimal places
+print(f""The mffx would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-basic,0.34459340000000005,0.5257,"ow_exercise_high_temp_low_teaching * prob_low_teaching_high_temp) + (prob_low_exercise_high_temp_high_teaching * (1 - prob_low_teaching_high_temp))
+
+# Print the result to four decimal places
+print(f""The amount of exercise would have been {prob_low_exercise_high_temp:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.0,0.06,"w being high given Lkll is low using the formula
+p_owxw_given_lkll_low = (p_wmll_given_lkll_low * p_dtdq_given_wmll_low * p_owxw_given_dtdq_low) / (1 - p_lkll)
+
+# Print the result to four decimal places
+print(f""The probability of Owxw being high given Lkll is low is {p_owxw_given_lkll_low:.4f}"")
+```",False,False
+nde-basic,0.0,," Probability of jazt being high given kdns is low
+P_ftog_given_kdns_low = P_jazt_given_kdns_low * P_ftog_given_jazt
+
+# Compute the effect of kdns on ftog
+effect = P_ftog_given_kdns_low - P_ftog_given_kdns
+
+# Print the result to four decimal places
+print(f""The effect of kdns on ftog is {effect:.4f}"")",False,False
+nde-basic,0.0,0.56,"thon code computes the effect of income level on amount of exercise using the formula required by the causal graph. It first defines the given probabilities, then computes the probability of amount of exercise being low given income level is low, and finally prints the result to four decimal places.",False,False
+nde-basic,0.36000933999999996,0.0368," people going to the beach on the amount of sunscreen sold
+effect = prob_low_sunscreen_few_beach_bad_weather_only - prob_low_sunscreen_few_beach_good_weather_only
+
+# Print the result to four decimal places
+print(f""The amount of sunscreen sold would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.0,0.472,"given vimz is low
+p_tava_given_vimz_low = p_tava_given_czvl_and_vimz
+
+# Calculate the probability of tava being high given vimz is low
+p_tava_high_given_vimz_low = 1 - p_tava_given_vimz_low
+
+print(f""The probability of tava being high given vimz is low is {format(p_tava_high_given_vimz_low, '.4f')}"")",False,False
+nde-basic,0.0,0.74,"                                            prob_exercise_high * prob_appearance_high_given_market_demand_low)
+
+# Print the result to four decimal places
+print(f""The probability of employee performance being high given market demand is low is {prob_performance_high_given_market_demand_low:.4f}"")
+```",False,False
+nde-basic,0.005199999999999982,0.028,"gh_income = 0.8195
+
+# Calculate the effect using the formula from the causal graph
+effect = (prob_high_edu_high_income - prob_low_edu_high_income) / (1 - prob_low_edu_high_income)
+
+# Print the result to four decimal places
+print(f""The income would have been {effect:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.1348,0.872,"ect is: 2 * p_wl_low_wc_high - 1
+    effect = 2 * p_wl_low_wc_high - 1
+    return effect
+
+# Compute the effect
+effect = compute_effect(p_wl_low_wc_high, p_wl_low_wc_low)
+
+# Print the result to four decimal places
+print(f""The work-life balance would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.2826,0.2826,"en_bdnv_high):
+    return p_llwq_high_given_bdnv_low - p_llwq_high_given_bdnv_high
+
+# Compute the effect
+effect = compute_effect(p_llwq_high_given_bdnv_low, p_llwq_high_given_bdnv_high)
+
+# Print the result to four decimal places
+print(f""The llwq would have been {effect:.4f} more likely to be high."")",True,True
+nde-basic,0.23776599999999998,,"prob_vate_low)
+
+# Calculate the probability of rrch being low when gewg is low
+prob_rrch_low_given_gewg_low = (prob_rrch_low_given_gewg_low_vate_high_constant * prob_vate_high) + (prob_rrch_low_given_gewg_low_vate_low_constant * prob_vate_low)
+
+# Calculate the effect of gewg on rrch
+effect = prob_rr",False,False
+nde-basic,0.0,0.3333,"e the probability of eyse given axag when the mediator keeps constant
+p_eyse_given_axag_constant_mediator = (p_vgnx_given_axag * p_eyse_given_vgnx) / p_vgnx
+
+# Print the result to four decimal places
+print(f""The probability of eyse being high given axag is {p_eyse_given_axag_constant_mediator:.4f}"")",False,False
+nde-basic,0.0,0.264,"+ (p_low_amount_exercise_given_low_stress * p_low_amount_exercise * p_low_weather)
+
+# Print the result to four decimal places
+print(f""The stress level would be more likely to be low if the mediator keeps constant when weather condition is changed to be low: {p_low_stress_given_low_weather:.4f}"")
+```",False,False
+nde-basic,0.197369073942,,"onstant_temp +
+    (1 - prob_low_talent) * prob_low_respiratory_given_low_demand_high_talent_constant_temp
+)
+
+# Print the result to four decimal places
+print(f""The severity of respiratory illnesses would have been {prob_low_respiratory_given_low_demand_constant_temp:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.1298096,0.1852,"severity of respiratory illnesses on job satisfaction
+nde = prob_low_job_satisfaction_given_high_respiratory - prob_low_job_satisfaction_given_low_respiratory_and_low_stress
+
+# Print the result to four decimal places
+print(f""The job satisfaction would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.20557828000000006,0.6403,"h
+
+# Calculate the natural direct effect (NDE) of wkhi on sund
+nde = (prob_sund_high_wkhi - prob_sund_low_wkhi) / (prob_sund_high_wkhi_high_tavp_high - prob_sund_low_wkhi_low_tavp_low)
+
+# Print the result to four decimal places
+print(f""The sund would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.0,0.23,"l direct effect (NDE) of kyfi on dliz
+def nde(p_kyfi, p_uoni, p_dliz):
+    return p_dliz - (p_kyfi * p_uoni)
+
+# Compute the NDE of kyfi on dliz
+nde_value = nde(p_kyfi, p_uoni, p_dliz)
+
+# Print the result to four decimal places
+print(f""The dliz would have been {nde_value:.4f} more likely to be low."")",False,False
+nde-basic,0.05156296,,"t = (prob_low_visits_high_ad_given_low_ad_and_low_ad - prob_low_visits_high_ad_given_low_ad_given_high_ad_and_low_ad) / (1 - prob_low_visits_high_ad_given_low_ad_and_low_ad)
+
+# Print the result to four decimal places
+print(f""The sales revenue would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.17090436000000003,0.2238,"frgy_high_tcfq_low + p_qwss_high_frgy_high_tcfq_high
+
+# Calculate the natural direct effect (NDE) of frgy on qwss
+nde_frgy_qwss = p_qwss_high_frgy_high - p_qwss_high_frgy_low
+
+# Print the result to four decimal places
+print(f""The qwss would have been {nde_frgy_qwss:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.0,0.0,"dtdq_high_given_lkll_low = p_wmll_given_lkll_low * p_dtdq_given_wmll
+
+# Compute the natural direct effect (NDE) of lkll on dtdq
+nde = p_dtdq_high_given_lkll_low - (p_wmll_given_lkll_low * p_dtdq_given_wmll)
+
+# Print the result to four decimal places
+print(f""The NDE of lkll on dtdq is {nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.3889,"Water_Level_High_Rainfall_Large * P_Rainfall_Large / P_Water_Level_High
+
+# Print the result to four decimal places
+print(f""The likelihood of flooding given large rainfall when the mediator keeps constant is {P_Flooding_Rainfall_Large_Mediator_Constant:.4f}"")
+```
+
+The final answer is: $\boxed{0.252}$",False,False
+nde-basic,0.16091549184,,"d_pressure_low) * (1 - prob_education_level_low) +
+                         prob_air_pressure_low_given_blood_pressure_low_severity_respiratory_illnesses_low_education_level_low * prob_blood_pressure_low * prob_education_level_low +
+                         prob_air_pressure_low_given_blood_pressure",False,False
+nde-basic,0.11680662000000003,0.3854,"ss_high_wlb * (1 - p_low_wlb)) / (1 - p_low_wlb)
+
+# Calculate the effect of stress level on employee performance
+effect = p_low_perf_low_stress_high_wlb - p_low_perf_low_stress
+
+# Print the result to four decimal places
+print(f""The effect of stress level on employee performance is {effect:.4f}"")
+```",False,False
+nde-basic,0.0,0.64,"s to medical facilities
+# using the formula: NDE = P(MF|E) - P(MF|~E)
+P_MF_E = P_MF_HC * P_HC_E
+P_MF_notE = P_MF_HC * (1 - P_HC_E)
+NDE = P_MF_E - P_MF_notE
+
+# Print the result to four decimal places
+print(f""The access to medical facilities would have been {NDE:.4f} more likely to be available."")
+```",False,False
+nde-basic,0.010123000000000012,0.07," (1 - p_gecc_low)) / (1 - p_gecc_low)
+
+# Calculate the natural direct effect (NDE) of fguc on radw
+nde_fguc_on_radw = p_radw_low_given_fguc_high - p_radw_low_given_fguc_low
+
+# Print the result to four decimal places
+print(f""The radw would have been {nde_fguc_on_radw:.4f} more likely to be low."")
+```",False,False
+nde-basic,0.15680000000000005,0.1211," condition on stress level without the mediator
+effect_without_mediator = p_high_stress_without_mediator - (p_low_weather * p_high_stress_given_low_weather)
+
+# Print the result to four decimal places
+print(f""The stress level would have been {effect_without_mediator:.4f} more likely to be high."")
+```",False,False
+nde-basic,0.17420000000000002,,"=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|X=x, M=m') = P(Y|",False,False
+nde-basic,0.08439999999999998,0.0422,"qual probability of low and high income
+
+# Calculate the natural direct effect (NDE) of income level on employee performance
+nde = effect_low_income - effect_high_income
+
+# Print the result to four decimal places
+print(f""The employee performance would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.3330314609799999,,"low_vbsp_high_fmvo_low + prob_kuhz_high_vbsp_low_fmvo_low
+
+# Next, compute the probability of kuhz being high when vbsp is high and fmvo is high
+prob_kuhz_high_vbsp_high_fmvo_high = prob_kuhz_high_bssn_high_vbsp_high_fmvo_high
+
+# Then, compute the probability of bssn being high when vbsp is high and",False,False
+nde-hard,0.08217187271199997,,"gh_snoh_low / (1 - prob_snoh_low)
+
+# Calculate the probability of mczg being high when qogg is high, wloc is low and snoh is high
+prob_mczg_high_qogg_high_wloc_low_snoh_high_given = prob_mczg_high_qogg_high_wloc_low_snoh_high / (1 - prob_qogg_low_wloc_low_snoh_high)
+
+# Calculate the probability of m",False,False
+nde-hard,0.0267366,0.5404,"_sales -
+         prob_low_exercise_high_sales * prob_high_satisfaction_high_exercise_low_sales) / \
+        (prob_low_exercise_low_sales + prob_low_exercise_high_sales)
+
+# Print the result to four decimal places
+print(f""The job satisfaction would have been {effect:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.17127974999999998,2.1807,"customer_loyalty_low_company_performance_strong) / (prob_company_performance_poor + (1 - prob_company_performance_poor))
+
+# Print the result to four decimal places
+print(f""The natural direct effect (NDE) of customer loyalty on customer retention is {nde_customer_loyalty_customer_retention:.4f}"")
+```",False,False
+nde-hard,0.1671,0.0248,"ppearance|sales_performance) = P(appearance|sales_performance)
+
+# Compute the effect of sales performance on appearance
+effect = p_appearance_high_given_sales_performance_high
+
+# Print the result to four decimal places
+print(f""The appearance would have been {effect:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.10833317,0.3743,"uality_teaching = (prob_low_quality_teaching_given_mh_low_ap_high - prob_low_quality_teaching_given_mh_high_ap_high) / (1 - prob_mh_low_ap_high)
+
+# Print the result to four decimal places
+print(f""The quality of teaching would have been {effect_ap_on_quality_teaching:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.11535218000000001,,"high + p_high_edu_hum_high_bp_low_given_high_edu * p_high_edu_hum_high) / p_high_edu
+
+# Calculate the probability of low blood pressure given low education and low humidity when humidity level is changed to be low
+p_low_bp_given_low_edu_hum_low_changed = (p_low_edu_hum_low_bp_low * p_low_edu_hum_low",False,False
+nde-hard,0.0,0.8,"return prob_fqwv_given_gljt_high
+
+# Test the function
+gljt = 1  # gljt is high
+ygup = 1  # ygup is high
+mywz = 1  # mywz is high
+fqwv = 1  # fqwv is high
+rggu = 1  # rggu is high
+
+print(""The probability that fqwv would have been high is: "", round(compute_effect(gljt, ygup, mywz, fqwv, rggu), 4))
+```",False,False
+nde-hard,0.0,0.126,"ce, effect_1)
+
+# The effect of employee performance on sales performance is the product of the two effects
+effect = compute_effect(rainfall_to_sales_performance, effect_2)
+
+# Print the result to four decimal places
+print(f""The effect of employee performance on sales performance is {effect:.4f}"")
+```",False,False
+nde-hard,0.07950000000000002,0.0795," is changed to be excellent
+# The effect is the difference in probabilities
+effect = prob_salary_high_given_excellent_job_performance - prob_salary_high_given_poor_job_performance
+
+# Print the result to four decimal places
+print(f""The salary would have been {effect:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.31629999999999997,0.3163,"s the probability of hbjn being high given the mediator is constant
+    # So, we can directly use the given probabilities
+    effect = prob_hbjn_high_given_afwv_high - prob_hbjn_high_given_afwv_low
+
+    return effect
+
+effect = compute_effect()
+print(f""The effect of afwv on hbjn is {effect:.4f}"")
+```",True,True
+nde-hard,0.0,2.0,"sd']
+
+    # Print the result to four decimal places
+    print(f""The effect of Zhtv on Bqsd when the mediator keeps constant is {effect_zhtv_bqsd_constant_mediator:.4f}"")
+    print(f""The effect of Zhtv on Bqsd is {effect_zhtv_bqsd:.4f}"")
+
+# Test the function
+compute_effect('Zhtv', 'Bqsd', 'Bqsd')
+```",False,False
+nde-hard,0.4162,0.4162,"Given probabilities
+qryh_low_vluy_high = 0.4742
+qryh_high_vluy_high = 0.0580
+
+# Calculate the natural direct effect (NDE) of qryh on vluy
+nde = qryh_high_vluy_high - qryh_low_vluy_high
+
+# Print the result to four decimal places
+print(f""The vluy would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.1028,0.1186,"he effect
+effect = (prob_salary_low_given_poor_job_performance - prob_salary_low_given_excellent_job_performance) / (1 - prob_salary_low_given_excellent_job_performance)
+
+# Print the result to four decimal places
+print(f""The salary would have been {format(effect, '.4f')} more likely to be low."")
+```",False,False
+nde-hard,0.08429999999999999,0.0843,"ow_prob - fzxs_high_prob
+    
+    return nde
+
+# Given probabilities
+fzxs_high_prob = 0.4160
+fzxs_low_prob = 0.5003
+
+# Compute the NDE
+nde = compute_effect(fzxs_high_prob, fzxs_low_prob)
+
+# Print the result to four decimal places
+print(f""The wakx would have been {nde:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.11259999999999998,0.1126,"4957
+
+# Calculate the natural direct effect (NDE) of rwgv on hkgp
+nde = p_hkgp_low_given_rwgv_low - p_hkgp_low_given_rwgv_high
+
+# Print the result to four decimal places
+print(f""The probability of hkgp being low would be {nde:.4f} if the mediator keeps constant when rwgv is changed to be high."")
+```",True,True
+nde-hard,0.0,0.4," oome):
+    return (p_xtcv - p_xtcv * p_crq * p_mgn * p_pynb * p_bnwt) / (1 - p_crq * p_mgn * p_pynb * p_bnwt)
+
+# Compute the effect
+effect = total_effect(p_crq, p_mgn, p_pynb, p_bnwt, p_xtcv, p_oome)
+
+# Print the result
+print(""The xtcv would have been more likely to be low: "", round(effect, 4))
+```",False,False
+nde-hard,0.017499999999999988,0.0175,"hing
+# and the probability of education level being high given low quality of teaching
+effect = p_high_education_given_high_teaching - p_high_education_given_low_teaching
+
+# Print the result to four decimal places
+print(f""The education level would have been {effect:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.0,0.0,"t * p_ygup_gljt * p_ygup_fqwv * p_gljt_mywz * p_mywz_fqwv)
+
+# Calculate the effect of ueia on rggu
+effect_ueia_rggu = p_rggu_ueia_constant - p_rggu_ueia
+
+# Print the result to four decimal places
+print(f""The effect of ueia on rggu would be {effect_ueia_rggu:.4f} if the mediator keeps constant."")
+```",True,True
+nde-hard,0.047500000000000014,0.0475,"w):
+    return prob_rvnc_low_given_pyqs_high - prob_rvnc_low_given_pyqs_low
+
+# Compute the effect
+effect = compute_effect(prob_rvnc_low_given_pyqs_high, prob_rvnc_low_given_pyqs_low)
+
+# Print the result to four decimal places
+print(f""The rvnc would have been {effect:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.35712904999999995,1.5607,"stion on market demand
+effect = (prob_high_traffic_high_appearance_given_low_appearance - prob_high_traffic_low_appearance_given_low_appearance) / (1 - prob_low_appearance)
+
+# Print the result to four decimal places
+print(f""The market demand would have been {effect:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.0,0.7,"high_given_sales_performance_high_constant_mediator = p_education_level_high_given_quality_of_teaching_high
+
+# Print the result to four decimal places
+print(f""The education level would have been {p_education_level_high_given_sales_performance_high_constant_mediator:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.17790660000000003,0.2737,"tisfied_innovative_pd * prob_pd_inefficient +
+         prob_low_satisfied_innovative_efficient_pd * (1 - prob_pd_inefficient)) / \
+         (1 - prob_pd_inefficient)
+
+# Print the result to four decimal places
+print(f""The customer satisfaction would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0751,0.0767,"ow_satisfaction_prob - high_satisfaction_prob) / (1 - high_satisfaction_prob)
+
+# Compute the effect
+effect = compute_effect(low_satisfaction_prob, high_satisfaction_prob)
+
+# Print the result to four decimal places
+print(f""The customer loyalty would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,0.25,"ue
+
+# Define the effect, mediator, and outcome
+effect = ""hjxq""
+mediator = ""jvbf""
+outcome = ""wakd""
+
+# Compute the effect
+effect_value = compute_effect(effect, mediator, outcome)
+
+# Print the result to four decimal places
+print(f""The wakd would have been more likely to be low: {effect_value:.4f}"")
+```",False,False
+nde-hard,0.14859519999999996,0.6882,"ng,
+                        prob_financial_success_effective_poor, prob_financial_success_ineffective_poor,
+                        prob_company_performance_poor)
+
+# Print the result to four decimal places
+print(f""The financial success would have been {effect:.4f} more likely to be successful."")
+```",False,False
+nde-hard,0.003226731279999979,0.84,"ptoms_good_health_air_quality_poor * (1 - prob_severe_symptoms_given_poor_health_air_quality_poor)) / prob_air_quality_poor
+
+# Print the result to four decimal places
+print(f""The lung function would have been {prob_lung_function_good_given_good_health:.4f} more likely to be good lung function."")
+```",False,False
+nde-hard,0.24819999999999998,0.2482,"du_promising_growth - prob_low_edu_promising_growth
+    return nde
+
+# Calculate the NDE
+nde = calculate_nde(prob_high_edu_promising_growth, prob_low_edu_promising_growth)
+
+# Print the result to four decimal places
+print(f""The career growth would have been {nde:.4f} more likely to be promising."")
+```",True,True
+nde-hard,0.0,0.311,"ory_illnesses_given_market_demand * p_income_level *
+    p_severity_respiratory_illnesses_given_income_level
+)
+
+# Print the result to four decimal places
+print(f""The severity of respiratory illnesses would be {p_severity_respiratory_illnesses_given_quality_teaching:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.22942863999999996,0.1306,"atural direct effect (NDE) of stress level on education level
+# using the formula: NDE = P(E|S) - P(E|not S)
+nde = prob_low_ed_high_stress - prob_low_ed_low_stress
+
+# Print the result to four decimal places
+print(f""The natural direct effect (NDE) of stress level on education level is {nde:.4f}"")
+```",False,False
+nde-hard,0.0,,"of appearance on talent
+nde = p_talent_high_given_appearance_low - (p_talent_high_given_blood_pressure_high_given_appearance_low * p_blood_pressure_high_given_appearance_low)
+
+# Print the result to four decimal places
+print(f""The natural direct effect (NDE) of appearance on talent is {nde:.4f}"")
+```",False,False
+nde-hard,0.2953,0.279,"the effect of rainfull on humidity level
+p_humidity_low_given_rainfall_high_constant_stress = p_humidity_low_given_rainfall_high
+
+# Print the result to four decimal places
+print(f""The humidity level would have been {p_humidity_low_given_rainfall_high_constant_stress:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.11119999999999997,0.1112,"w_given_zqnn_high):
+    return p_uawp_low_given_zqnn_high - p_uawp_low_given_zqnn_low
+
+# Compute the effect
+effect = compute_effect(p_uawp_low_given_zqnn_low, p_uawp_low_given_zqnn_high)
+
+# Print the result to four decimal places
+print(f""The uawp would have been {effect:.4f} more likely to be low."")",True,True
+nde-hard,0.0,0.75,"ator = 'Qasu'
+
+# Compute the effect of Mjch on Nxsv
+effect = 1 - (probabilities['Mjch'] * probabilities[mediator] / (1 - probabilities['Mjch'] + probabilities[mediator]))
+
+# Print the result to four decimal places
+print(f""The nxsv would have been {format(effect, '.4f')} more likely to be high."")
+```",False,False
+nde-hard,0.15356162999999998,0.2375,"ct (NDE) of wakd on bqsd
+nde_wakd_bqsd = prob_bqsd_low_wakd_high_hjxq_constant - prob_bqsd_low_wakd_low_hjxq_constant
+
+# Print the result to four decimal places
+print(f""The probability of bqsd being low would be {nde_wakd_bqsd:.4f} if the mediator keeps constant when wakd is changed to be low."")
+```",False,False
+nde-hard,0.1965519,0.1966,"j_high_uujg_low * p_uujg_low + p_smkg_given_pnij_high_uujg_high * (1 - p_uujg_low)) - (p_smkg_given_pnij_low_uujg_low * p_uujg_low + p_smkg_given_pnij_low_uujg_high * (1 - p_uujg_low))
+
+# Print the result to four decimal places
+print(f""The smkg would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.0,0.7,"perature_high_given_demand_high * P_exercise_high_given_temperature_high * P_physical_health_high_given_exercise_high)
+
+# Print the result to four decimal places
+print(f""The probability of mental health being low given amount of exercise is high is {P_mental_health_low_given_exercise_high:.4f}"")
+```",False,False
+nde-hard,0.008400000000000074,0.0084,"f_high = 0.8352
+prob_dpyz_high_given_lxwf_low = 0.8268
+
+# Calculate the natural direct effect (NDE) of lxwf on dpyz
+nde = prob_dpyz_high_given_lxwf_high - prob_dpyz_high_given_lxwf_low
+
+# Print the result to four decimal places
+print(f""The dpyz would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.41672848,0.7729,"                  prob_low_humidity_jf_low_ph_high * (1 - prob_low_physical_health)) / (1 - prob_low_physical_health)
+
+# Print the result to four decimal places
+print(""The effect of job satisfaction on humidity level when physical health is high is: {:.4f}"".format(effect_jf_on_humidity_ph_high))
+```",False,False
+nde-hard,0.42885719,0.3246,"low_qevm_dayw_low - prob_vzql_low_qevm_dayw_low_given_high * prob_dayw_low) / (1 - prob_dayw_low)
+
+# Calculate the effect of qevm on vzql
+effect_qevm_on_vzql = prob_vzql_low_qevm_dayw_high_given_low - prob_vzql_low_qevm_dayw_high
+
+print(f""The effect of qevm on vzql is {effect_qevm_on_vzql:.4f}"")
+```",False,False
+nde-hard,0.0928054,0.0167,"igh_satisfaction_positive_profit - prob_high_satisfaction_negative_profit) / (prob_high_satisfaction_positive_profit + prob_high_satisfaction_negative_profit)
+
+# Print the result to four decimal places
+print(f""The effect of profit on employee satisfaction is {effect_profit_on_satisfaction:.4f}"")
+```",False,False
+nde-hard,0.0,0.12,"rtment on product development with a mediator that keeps constant
+effect = natural_direct_effect_with_constant_mediator(p_finance_employees, p_employees_product_development)
+
+# Print the result to four decimal places
+print(f""The product development would be {effect:.4f} more likely to be fast."")
+```",False,False
+nde-hard,0.0,1.0,"o, p_zumf, p_qroj):
+    # The formula is: NDE = P(glxo) * P(zumf) * P(qroj)
+    return p_glxo * p_zumf * p_qroj
+
+# Compute the effect
+effect = nde_glxo_isza(p_glxo, p_zumf, p_qroj)
+
+# Print the result to four decimal places
+print(f""The isza would have been {effect:.4f} times more likely to be low."")",False,False
+nde-hard,0.12447925000000001,0.06,"cation level
+nde = compute_nde(prob_talent_low_exercise_low, prob_talent_high_exercise_low, prob_exercise_low, prob_talent_low_exercise_high, prob_talent_high_exercise_high)
+
+# Print the result to four decimal places
+print(f""The education level would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.0,0.1885,"rs_to_customer_satisfaction, prob_new_customers_to_customer_retention, prob_new_customers_to_overall_performance, prob_customer_retention_to_overall_performance)
+
+# Print the result to four decimal places
+print(f""The customer satisfaction rating would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,0.4224,"flq * p_vzon_xmsf * p_shju_xmsf) + \
+             (p_giov * p_giov_tgpv * p_vzon_zflq * p_vzon_xmsf * p_nivz_xmsf) + \
+             (p_giov * p_giov_tgpv * p_vzon_zflq * p_vzon_xmsf * p_nivz_nowk * p_nowk_zflq * p_vzon_zflq)
+
+# Print the result to four decimal places
+print(format(p_xmsf_low, "".4f""))",False,False
+nde-hard,0.14689999999999998,0.1469,"gh_fxpi_prob - low_fxpi_prob
+    return nde
+
+# Given probabilities
+high_fxpi_prob = 0.5568
+low_fxpi_prob = 0.4099
+
+# Compute the NDE
+nde = compute_effect(high_fxpi_prob, low_fxpi_prob)
+
+# Print the result to four decimal places
+print(f""The mxiv would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.0,0.35,"arance = low)
+
+# Calculate the natural direct effect (NDE) of appearance on stress level
+p_stress_level_high = p_appearance_low * p_appearance_stress_level_high
+
+# Print the result to four decimal places
+print(f""The stress level would have been {p_stress_level_high:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.006755844699999998,,"iku_high_fajy_low + prob_tvse_low_viku_low_fajy_high + prob_tvse_low_viku_high_fajy_high + prob_tvse_high_viku_low_fajy_high + prob_tvse_high_viku_high_fajy_high)
+
+# Print the result to four decimal places
+print(f""The kidt would have been {effect_viku_kidt_constant_fajy:.4f} more likely to be low."")",False,False
+nde-hard,0.10701910999999995,0.1087,"high_rain_high_edu))
+
+# Calculate the effect of rainfull on income level
+effect_rainfull_on_income = p_low_income_high_rain_low_edu_given - p_low_income_low_rain_low_edu
+
+# Print the result to four decimal places
+print(f""The effect of rainfull on income level is {effect_rainfull_on_income:.4f}"")
+```",False,False
+nde-hard,0.0,0.5,"mpute the probability that the company reputation would have been poor
+p_company_reputation_poor = 1 - p_financial_performance_to_company_reputation
+
+# Print the result to four decimal places
+print(f""The company reputation would have been more likely to be poor: {p_company_reputation_poor:.4f}"")
+```",False,False
+nde-hard,0.14743489999999998,0.9082,"ance using the formula from the causal graph
+effect_ph_on_appear = (prob_appear_low_ph_high_stress_low - prob_appear_low_ph_low_stress_low) / (1 - prob_stress_low)
+
+# Print the result to four decimal places
+print(f""The appearance would have been {effect_ph_on_appear:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.39979999999999993,0.9632,"e the effect of humidity level on blood pressure
+# when the mediator (job satisfaction) is kept constant
+effect = prob_low_blood_pressure_high_humidity * prob_humidity_high
+
+# Print the result to four decimal places
+print(f""The blood pressure would have been more likely to be low: {effect:.4f}"")
+```",False,False
+nde-hard,0.44234419999999997,1.9721,"ct effect (NDE) of education level on quality of teaching
+nde = prob_high_edu_low_bp * prob_low_bp + prob_high_edu_high_bp * (1 - prob_low_bp) - prob_low_edu_constant_bp
+
+# Print the result to four decimal places
+print(f""The quality of teaching would have been {nde:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.218,0.218,"prob_low_demand_low_income = 0.2184
+
+# Calculate the natural direct effect (NDE) of income level on market demand
+nde = prob_low_demand_high_income - prob_low_demand_low_income
+
+# Print the result to four decimal places
+print(f""The market demand would have been {nde:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.11535218000000001,0.0567,"Calculate the effect of humidity level on blood pressure
+effect = (p_blood_pressure_high_humidity_high - p_blood_pressure_high_humidity_low_education_high) / (1 - p_blood_pressure_high_humidity_low_education_high)
+
+print(f""The blood pressure would have been {effect:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.0,0.0038,"rature_low *
+                                      p_temperature_high_given_quality_teaching_low * p_bp_high_given_quality_teaching_low)
+
+# Print the result to four decimal places
+print(f""The quality of teaching would have been {p_quality_teaching_high_given_bp_low:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.0,0.2501,"_ceo_to_product_dev * p_product_dev_to_quality * p_ceo_to_feedback * p_marketing_to_satisfaction * p_satisfaction_to_reputation)
+
+# Print the result to four decimal places
+print(f""The company's reputation would have been {p_marketing_to_reputation_constant_mediator:.4f} more likely to be negative."")",False,False
+nde-hard,0.3193832,0.0614,"w_edu_ful / (1 - p_low_edu_ful)
+    
+    return effect
+
+# Compute and print the effect
+effect = compute_effect(p_low_satis_ful_edu, p_low_satis_unf_edu, p_low_edu, p_low_satis_low_edu_ful, p_low_satis_low_edu_unf)
+print(f""The job satisfaction would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.35842512000000004,0.5,"ongestion_heavy) / (prob_long_congestion_light + prob_long_congestion_heavy + prob_short_congestion_light + prob_short_congestion_heavy)
+
+print(f""The probability of arrival time being early when travel time is long and traffic congestion is constant is {prob_early_long_constant_congestion:.4f}"")
+```",False,False
+nde-hard,0.02629999999999999,0.3146,"f mental health on overall well-being
+effect_mental_health_on_overall_well_being = prob_mental_health_poor_given_mental_health_poor
+
+# Print the result to four decimal places
+print(f""The overall well-being would have been {effect_mental_health_on_overall_well_being:.4f} more likely to be poor."")
+```",False,False
+nde-hard,0.056599999999999984,0.0566,"government policies is changed to be low
+# So, the effect is the difference between the two probabilities
+effect = p_low_sales_given_low_gov - p_low_sales_given_high_gov
+
+# Print the result to four decimal places
+print(f""The sales performance would have been {effect:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.23550000000000001,0.4626,"sfaction being low given poor management decisions
+# is the same as the given probability.
+
+# Compute the effect
+effect = prob_low_satisfaction_given_poor_management
+
+# Print the result to four decimal places
+print(f""The customer satisfaction would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.3251,0.3251," Calculate the natural direct effect (NDE) of physical health on market demand
+nde = prob_high_physical_health_high_market_demand - prob_low_physical_health_high_market_demand
+
+# Print the result to four decimal places
+print(f""The market demand would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.18820000000000003,0.1882,"al health being low when air pressure is high and the probability of mental health being low when air pressure is low
+effect = p_mh_low_given_ap_high - p_mh_low_given_ap_low
+
+# Print the result to four decimal places
+print(f""The mental health would have been {effect:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.37444605,0.3329,"of customer satisfaction on product quality
+effect_c_satis_on_q = (prob_high_q_low_c_satis_effect_dec - prob_high_q_low_c_satis_poor_dec) / (1 - prob_poor_dec)
+
+# Print the result to four decimal places
+print(f""The effect of customer satisfaction on product quality is {effect_c_satis_on_q:.4f}"")
+```",False,False
+nde-hard,0.0,0.5333,"fall_constant = (weather_conditions_to_rainfall * humidity_constant) / (humidity_to_rainfall * humidity_constant + (1 - humidity_constant))
+
+# Print the result to four decimal places
+print(f""The rainfall would have been {weather_conditions_to_rainfall_constant:.4f} times more likely to be wet."")
+```",False,False
+nde-hard,0.18046500000000001,0.1576,"ging drfx to be low on the probability of khio being high
+effect = prob_khio_high_given_drfx_low_mxyu_high_constant_mediator - prob_khio_high_given_drfx_high_mxyu_low
+
+# Print the result to four decimal places
+print(f""The probability of khio being high would have been {effect:.4f} more likely."")
+```",False,False
+nde-hard,0.0,,Mental Health = High | Physical Health = High) * P(Mental Health = High | Physical Health = High) * P(Mental Health = High | Physical Health = High) * P(Mental Health = High | Physical Health = High) * P(Mental Health = High | Physical Health = High) * P(Mental Health = High | Physical Health = High,False,False
+nde-hard,0.112062957104,,"zlar_low_xnyj_high = prob_zlar_low_given_pmqz_low_xnyj_low * prob_vpia_high_given_pmqz_low_zlar_low_xnyj_high
+
+# Calculate the probability of vpia being high when zlar is low
+prob_vpia_high_given_zlar_low = prob_vpia_high_given_zlar_low_xnyj_low + prob_vpia_high_given_zlar_low_xnyj_high
+
+# Calculate",False,False
+nde-hard,0.045914468564,0.4869," prob_parent_income_low_education_level) +
+         prob_underachiever_parent_income_high_education_level_high_education_level_poor_academic_performance * (1 - prob_parent_income_low_education_level)) / (1 - prob_parent_income_low_education_level)
+
+# Print the result
+print(format(effect, "".4f""))
+```",False,False
+nde-hard,0.11399999999999999,,"mental_health_high_exercise * prob_high_mental_health_high_exercise + (1 - prob_high_mental_health_high_exercise) * (1 - prob_low_mental_health_high_exercise))
+
+# Print the result to four decimal places
+print(f""The natural direct effect (NDE) of mental health on amount of exercise is {NDE:.4f}"")
+```",False,False
+nde-hard,0.0,0.69,"ime = prob_long_travel_time_given_weather_bad - (1 - prob_weather_bad) * prob_long_travel_time_given_no_traffic_congestion
+
+# Print the result to four decimal places
+print(f""The travel time would be more likely to be long if the weather condition is bad: {effect_weather_bad_on_travel_time:.4f}"")
+```",False,False
+nde-hard,0.0,0.168,"ndition_low_given_work_life_balance_low * prob_work_life_balance_low_given_mental_health_low * prob_mental_health_low
+
+# Print the result to four decimal places
+print(f""The probability of air pressure being high given mental health is low is {prob_air_pressure_high_given_mental_health_low:.4f}"")
+```",False,False
+nde-hard,0.12438600000000001,0.2813,"_edu * (1 - prob_low_air_given_low_edu))
+
+# Calculate the effect of education level on rainfull
+effect_edu_on_rain = (prob_high_rain_given_high_edu - prob_high_rain_given_low_edu) / (1 - prob_low_air_given_high_edu)
+
+print(f""The effect of education level on rainfull is {effect_edu_on_rain:.4f}"")
+```",False,False
+nde-hard,0.0,0.3853,"e_to_quality_of_teaching +
+         rainfall_to_sales_performance * rainfall_to_talent * quality_of_teaching_to_talent * air_pressure_to_quality_of_teaching)
+
+# Print the result to four decimal places
+print(f""The sales performance would be {effect * mediator_effect:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.1914,0.0957," * 0.5 - dayw_high_prob * 0.5
+    return nde
+
+# Given probabilities
+dayw_low_prob = 0.3641
+dayw_high_prob = 0.1727
+
+# Compute the NDE
+nde = compute_effect(dayw_low_prob, dayw_high_prob)
+
+# Print the result to four decimal places
+print(f""The qevm would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.16612487000000004,0.7106,"od pressure on talent when air pressure is kept constant
+effect_blood_pressure_on_talent = prob_talent_high_blood_pressure_low_air_pressure_constant - 0.5
+
+# Print the result to four decimal places
+print(f""The talent would have been {effect_blood_pressure_on_talent:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.3336,0.3336,"ilities
+p_xvnf_given_cjvh_low = 0.3680
+p_xvnf_given_cjvh_high = 0.7016
+
+# Calculate the natural direct effect (NDE) of cjvh on xvnf
+nde = p_xvnf_given_cjvh_high - p_xvnf_given_cjvh_low
+
+# Print the result to four decimal places
+print(f""The xvnf would have been {nde:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.0,0.5681," p_zlar_given_pmqz * p_pmqz_given_xnyj)
+
+# Compute the probability of Ofua being low given Zlar is high
+p_ofua_low_given_zlar_high = 1 - p_ofua_given_zlar
+
+# Print the result to four decimal places
+print(f""The probability of Ofua being low given Zlar is high is {p_ofua_low_given_zlar_high:.4f}"")
+```",False,False
+nde-hard,0.2730999999999999,0.2731,"xercise
+    return effect
+
+# Compute the effect
+effect = compute_effect(p_low_blood_pressure_insufficient_exercise, p_low_blood_pressure_sufficient_exercise)
+
+# Print the result to four decimal places
+print(f""The blood pressure would have been {effect:.4f} more likely to be low blood pressure."")
+```",True,True
+nde-hard,0.0,0.0003,"exercise_low_given_severity_of_respiratory_illnesses_high,
+    prob_weather_condition_low_given_amount_of_exercise_low,
+    prob_talent_low_given_weather_condition_low,
+)
+
+# Print the result to four decimal places
+print(f""The weather condition would be {effect:.4f} times more likely to be low."")
+```",True,False
+nde-hard,0.018979879999999984,0.0336,"low)) / (1 - p_rbye_low)
+
+# Calculate the natural direct effect (NDE) of eezd on rthf
+nde = p_rthf_eezd_high - p_rthf_eezd_low
+
+# Print the result to four decimal places
+print(f""The probability of rthf being high would be {nde:.4f} if the mediator keeps constant when eezd is changed to be low."")
+```",False,False
+nde-hard,0.0,,"ernment_policies_given_physical_health * prob_physical_health * prob_job_satisfaction * prob_employee_performance
+
+# Print the result to four decimal places
+print(""The effect of employee performance on rainfall when the mediator keeps constant is: {:.4f}"".format(prob_rainfall_constant_mediator))
+```",False,False
+nde-hard,0.15648338,0.2078,"n profit
+effect = (prob_profit_negative_marketing_ineffective_company_unsuccessful - prob_profit_negative_marketing_efficient_company_unsuccessful) / prob_company_unsuccessful
+
+# Print the result to four decimal places
+print(f""The profit would have been {effect:.4f} more likely to be negative."")
+```",False,False
+nde-hard,0.0,0.1814," # Given mjch
+soem = 0.6  # Given soem
+catl = 0.8  # Given catl
+ifoi = 0.9  # Given ifoi
+
+# Compute the effect
+effect = compute_effect(eefl, nxsv, gcow, qasu, mjch, soem, catl, ifoi)
+
+# Print the result to four decimal places
+print(f""The nxsv would have been {effect:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,0.108,"lihood_unlikely_given_low_iq = p_iq_score_low * p_academic_performance_unlikely_given_low_iq * p_promotion_likelihood_unlikely
+
+# Print the result to four decimal places
+print(f""The person's promotion likelihood would have been {p_promotion_likelihood_unlikely_given_low_iq:.4f} to be unlikely."")
+```",False,False
+nde-hard,0.04290000000000005,0.8907,"simplifies to: P(appearance|market demand) = P(appearance|market demand)
+
+# Compute the effect of market demand on appearance
+effect = p_appearance_low_given_market_demand_high
+
+# Print the result to four decimal places
+print(f""The appearance would have been more likely to be low: {effect:.4f}"")
+```",False,False
+nde-hard,0.1177,0.1177,"ow
+# and P(E|H') is the probability of education level being low given physical health is high
+
+# Compute the NDE
+nde = prob_low_edu_given_low_ph - prob_low_edu_given_high_ph
+
+# Print the result to four decimal places
+print(f""The education level would have been {nde:.4f} more likely to be low."")
+```",True,True
+nde-hard,0.0,0.0014,"performance
+p_customer_retention_high_given_poor_performance = p_customer_retention_good_given_poor_performance
+
+# Print the result to four decimal places
+print(f""The probability of high customer retention given poor company performance is {p_customer_retention_high_given_poor_performance:.4f}"")
+```",False,False
+nde-hard,0.13860099999999997,0.1095,"e mediator (job satisfaction) is high
+nde = (prob_low_physical_health_j_s_high_e_p_high - prob_low_physical_health_j_s_high_e_p_low) / (1 - prob_low_job_satisfaction_e_p_low)
+
+# Print the result to four decimal places
+print(f""The physical health would have been {nde:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,0.3629,"on_level_high *
+                                                     p_employee_performance_high_given_income_level_high)
+
+# Print the result to four decimal places
+print(f""The probability of high employee performance given high rainfall is {p_employee_performance_high_given_rainfall_high:.4f}"")
+```",False,False
+nde-hard,0.024988350000000006,0.1132,"ow_sales_given_high_employee_performance_high_physical_health_constant_mediator - prob_low_sales_given_high_employee_performance_low_physical_health
+
+# Print the result to four decimal places
+print(f""The sales performance would have been {effect_on_sales_performance:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.3163,0.3163," of teaching is high and the probability of sales performance being high when quality of teaching is low
+effect = p_high_teaching_high_sales - p_low_teaching_high_sales
+
+# Print the result to four decimal places
+print(f""The sales performance would have been {effect:.4f} more likely to be high."")
+```",True,True
+nde-hard,0.4016728982,0.6067,"faction_low
+) / (
+    p_low_job_satisfaction * p_low_mental_health_air_pressure_high_job_satisfaction_low
+)
+
+# Print the result
+print(f""The sales performance would have been {p_high_sales_low_mental_health_low_air_pressure_low_job_satisfaction_low_constant_mediator:.4f} more likely to be high."")
+```",False,False
+nde-hard,0.32698116537199995,0.9788,"t of temperature on education level
+effect_temp_on_edu = (prob_low_edu_high_temp_low_humidity + prob_low_edu_high_temp_high_humidity) / (1 - prob_low_humidity)
+
+# Print the result to four decimal places
+print(f""The education level would have been {effect_temp_on_edu:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.31039819317800005,0.308,"w_rainfall * p_low_government_policies_given_high_quality_teaching_and_low_rainfall) / (p_low_quality_teaching_and_low_rainfall + p_high_quality_teaching_and_low_rainfall)
+
+print(f""The government policies would have been {p_low_government_policies_given_low_rainfall:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,0.5," effect on isza, wsjp, adux
+
+# Compute the effect of glxo on wsjp
+p_wsjp_low = (p_glxo * p_zumf_constant * p_qroj_constant) + (p_glxo * (1 - p_zumf_constant) * (1 - p_qroj_constant))
+
+# Print the result to four decimal places
+print(f""The wsjp would have been {p_wsjp_low:.4f} more likely to be low."")",False,False
+nde-hard,0.0408,0.4835,"| Mediator = Constant) = 1
+p_air_pressure_low_given_low_education_constant_mediator = p_air_pressure_low_given_low_education
+
+# Print the result to four decimal places
+print(f""The air pressure would have been {p_air_pressure_low_given_low_education_constant_mediator:.4f} more likely to be low."")
+```",False,False
+nde-hard,0.0,,"ect of traffic congestion on rainfull using the formula
+# P(R|T) = P(R|H) * P(H|T) + P(R|Q) * P(Q|T) + P(R|E) * P(E|T)
+p_r_t = (p_h_r * p_h_t) + (p_r_q * p_q_t) + (p_r_e * p_t_e)
+
+# Print the result to four decimal places
+print(f""The rainfull would have been {p_r_t:.4f} more likely to be high."")
+```",False,False

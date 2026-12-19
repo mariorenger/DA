@@ -157,6 +157,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 18/12 | nguyenpn | hgcd-causal-h2 (R95_a) | 1,4 | 1,0 | Round 95: Llama reader ba ví dụ mẫu, FAS, IV và back-door |
 | 19/12 | nguyenpn | hgcd-causal-i2 (R96_a) | 2,0 | | Round 96: CaLM CEI-B, reader và CoT, Qwen và Llama; m81extend và mario123475 vẫn hết quota |
 | 19/12 | ngpnguyen | hgcd-causal-j2 (R97_a) | 2,5 | | Round 97: CaLM ATE-P và NDE-P, reader, CoT, PoT, Qwen và Llama |
-| 19/12 | nguyenpn | hgcd-causal-k2 (R96_a rerun) | 2,0 | | R96 chạy lại sau khi sửa lỗi khởi động (kernel i2 sập, không tốn kết quả) |
-| 19/12 | ngpnguyen | hgcd-causal-l2 (R97_a rerun) | 2,5 | | R97 chạy lại sau khi sửa lỗi khởi động (kernel j2 sập) |
+| 19/12 | nguyenpn | hgcd-causal-k2 (R96_a rerun) | 2,0 | 2,2 | R96 chạy lại sau khi sửa lỗi khởi động (kernel i2 sập, không tốn kết quả) |
+| 19/12 | ngpnguyen | hgcd-causal-l2 (R97_a rerun) | 2,5 | 3,0 | R97 chạy lại sau khi sửa lỗi khởi động (kernel j2 sập) |
 | 19/12 | nguyenpn | hgcd-causal-m2 (R98_a) | 2,0 | 2,0 | Round 98: mở niêm phong cặp 1000 đến 1414; reader và SFT hạt giống 2 |

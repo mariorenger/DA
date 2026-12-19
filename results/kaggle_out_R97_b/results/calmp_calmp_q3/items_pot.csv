@@ -1,0 +1,3737 @@
+sub,gold,pred,raw,ok,ok4
+ate-basic,0.08429999999999993,0.0843,"igh = 0.9288
+
+# The Average Treatment Effect (ATE) is the difference in the probability of eons being low
+# between the treatment (smku high) and control (smku low) groups.
+ate = p_eons_low_given_smku_low - p_eons_low_given_smku_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.006599999999999995,0.0066,"y of lsrx being low
+# when ahpi is low and when ahpi is high. Since we are interested in the effect of increasing ahpi
+# (from low to high), the ATE is calculated as:
+ate = prob_lsrx_low_given_ahpi_low - prob_lsrx_low_given_ahpi_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4896," ATE = E[temperature | employee_performance = 1] - E[temperature | employee_performance = 0]
+
+ate = np.mean(temperature[employee_performance == 1]) - np.mean(temperature[employee_performance == 0])
+
+print(f""The average treatment effect (ATE) of employee performance on temperature is: {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.5,"en the expected education_high when income is high and when it is low
+# Since we are considering the effect of increasing income (from low to high), ATE is:
+ate = p_education_high_given_income_high - p_education_high_given_income_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.07286967000000003,0.0729,"ff * 0.5097) + (p_eff_low_prod_high_man_prod * 0.4903)
+
+# Compute E[Efficiency | Production Low]
+e_eff_low = (p_eff_low_prod_low_man_ineff * 0.5097) + (p_eff_low_prod_low_man_prod * 0.4903)
+
+# Compute ATE
+ate = e_eff_high - e_eff_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.02350980000000001,0.0235,"n_high * p_happiness_low_job_not_satisfied_education_high
+)
+
+# Compute the Average Treatment Effect (ATE) on the probability of happiness level being low
+ate = p_happiness_low_job_not_satisfied - p_happiness_low_job_satisfied
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.35094958,0.3509,"yed_low_education = (
+    p_income_low * p_employed_low_education_low_income +
+    p_income_high * p_employed_low_education_high_income
+)
+
+# Compute ATE
+ate = expected_employed_high_education - expected_employed_low_education
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.06719999999999998,0.0336,"2
+
+# Assuming equal distribution of etsq being high or low (for average treatment effect)
+# ATE = 0.5 * (P(ahcp high | etsq high) - P(ahcp high | etsq low))
+ate = 0.5 * (prob_ahcp_high_given_etsq_high - prob_ahcp_high_given_etsq_low)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.0,"ues)
+
+    # Compute new Sales Performance
+    new_sales_performance = updated_values['Sales Performance']
+
+    # Compute the ATE (Average Treatment Effect)
+    ate = new_sales_performance - base_sales_performance
+    return ate
+
+# Compute and print the ATE
+ate = compute_ate()
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4,"ht) = 0.9
+# P(good cardiovascular health | unhealthy weight) = 0.2
+
+# Calculate the effect of regular exercise on eating a healthy diet
+# ATE = P(healthy diet | regular exercise) - P(healthy diet | irregular exercise)
+ate = 0.8 - 0.4
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.24210719999999997,0.2421,"ne_good_given_respiratory_healthy_exercise_large
+)
+
+# Compute the Average Treatment Effect (ATE) of respiratory health on immune system
+ate = p_immune_good_given_respiratory_healthy - p_immune_good_given_respiratory_unhealthy
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.16799999999999993,0.168,"on
+# Given probabilities
+p_mrwi_high_given_qyhw_low = 0.6325
+p_mrwi_high_given_qyhw_high = 0.4645
+
+# The average treatment effect (ATE) is the difference in probabilities
+ate = p_mrwi_high_given_qyhw_low - p_mrwi_high_given_qyhw_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.010429480000000116,0.0104," p_ch_good_given_exercise_irregular_and_eat_unhealthy + p_eat_healthy * p_ch_good_given_exercise_irregular_and_eat_healthy
+
+# ATE = expected_ch_regular - expected_ch_irregular
+ate = expected_ch_regular - expected_ch_irregular
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.2,"Gdan_high)
+
+# Compute P(Gdan = high | Mwnd = low)
+P_Gdan_high_given_Mwnd_low = (P_Mwnd_low_given_Gdan_high * P_Gdan_high) / P_Mwnd_low
+
+# Compute ATE = E[Gdan | do(Mwnd = low)] - E[Gdan]
+ATE = P_Gdan_high_given_Mwnd_low - P_Gdan_high
+
+# Print the result to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-basic,0.07121106000000006,0.0712,"ven_uniw_low = p_zwyp_low * p_gqkb_low_given_uniw_low_zwyp_low + p_zwyp_high * p_gqkb_low_given_uniw_low_zwyp_high
+
+# ATE = P(gqkb low | uniw high) - P(gqkb low | uniw low)
+ate = p_gqkb_low_given_uniw_high - p_gqkb_low_given_uniw_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.013077489999999997,0.0131,"e is low
+expected_appearance_low = p_air_low_traffic_low * p_traffic_low + p_air_low_traffic_high * p_traffic_high
+
+# ATE is the difference between the two expected appearances
+ate = expected_appearance_high - expected_appearance_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.10748309999999994,0.1075,"stress_low]
+e_appearance_low_stress_low = (
+    p_work_low * p_appearance_low_stress_low_work_low +
+    p_work_high * p_appearance_low_stress_low_work_high
+)
+
+# Compute ATE
+ate = e_appearance_low_stress_high - e_appearance_low_stress_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.01989200000000002,0.0199,"ny_hours) * p(low | low, many)
+e_low_given_low = p_hours_few * p_low_grade_given_low_test_few_hours + p_hours_many * p_low_grade_given_low_test_many_hours
+
+# ATE = E[low | high] - E[low | low]
+ate = e_low_given_high - e_low_given_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.0,"on htwb
+# However, based on the given structure, there is no direct or indirect causal link from jcwu to htwb
+# Therefore, changing jcwu does not affect htwb
+
+# Since there is no causal path from jcwu to htwb, the effect is zero
+
+# Compute and print the result
+result = 0.0
+print(f""{result:.4f}"")
+```",True,True
+ate-basic,0.1307,0.1307,"ion) and the control group (high job satisfaction)
+# ATE = P(low income | low job satisfaction) - P(low income | high job satisfaction)
+
+ate = p_low_income_given_low_job_satisfaction - p_low_income_given_high_job_satisfaction
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.31917584,0.3192,"P(gov_low) * p_high_perf_low_health_gov_low + P(gov_high) * p_high_perf_low_health_gov_high
+e_y0 = p_gov_low * p_high_perf_low_health_gov_low + p_gov_high * p_high_perf_low_health_gov_high
+
+# ATE = E[Y(1)] - E[Y(0)]
+ate = e_y1 - e_y0
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.2344,0.2344,"Effect) of vhuj on xyrs is the difference
+# between the probability of xyrs being high when vhuj is low
+# and the probability of xyrs being high when vhuj is high.
+
+ate = prob_xyrs_high_given_vhuj_low - prob_xyrs_high_given_vhuj_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.04125840000000003,0.0413,"h = (p_sales_low * p_bp_low_given_edu_high_sales_low) + (p_sales_high * p_bp_low_given_edu_high_sales_high)
+
+# Compute the Average Treatment Effect (ATE) of education level on blood pressure
+ate = p_bp_low_edu_high - p_bp_low_edu_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.27190000000000003,0.2719,"erformance rating being poor
+prob_poor_low_education = 0.4446
+prob_poor_high_education = 0.1727
+
+# The Average Treatment Effect (ATE) is the difference in probabilities
+ate = prob_poor_low_education - prob_poor_high_education
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.2," | PolicyLow]
+
+# Given probabilities
+p_weather_high_given_policy_high = 0.7
+p_weather_high_given_policy_low = 0.3
+p_policy_high = 0.5
+p_policy_low = 0.5
+
+# Compute ATE
+ate = (p_weather_high_given_policy_high * p_policy_high) - (p_weather_high_given_policy_low * p_policy_low)
+
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.46,"_productive) using the chain
+P_wake_up_given_be_productive = P_wake_up * P_drink_coffee_given_wake_up * P_feel_alert_given_drink_coffee * P_be_productive_given_feel_alert
+
+# Compute ATE
+ATE = P_wake_up_given_be_productive - P_wake_up
+
+# Print the result to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-basic,0.0,0.4," Nbzs, we are looking at the effect of changing Bqct on Nbzs
+
+# For simplicity, assume the following:
+# P(Nbzs | Bqct high) = 0.3
+# P(Nbzs | Bqct low) = 0.7
+
+# Compute the ATE: E[Nbzs | Bqct high] - E[Nbzs | Bqct low]
+ate = 0.3 - 0.7
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.20520858999999994,0.2052,"wz_low = p_rewt_low * p_mrdz_high_given_mtwz_low_rewt_low + p_rewt_high * p_mrdz_high_given_mtwz_low_rewt_high
+
+# ATE = E[mrdz_high | mtwz_high] - E[mrdz_high | mtwz_low]
+ate = e_mrdz_high_given_mtwz_high - e_mrdz_high_given_mtwz_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.484,"be small (E = 0)?
+# Since the effect is positive, increasing R increases E, so E is more likely to be high (E = 1)
+# Therefore, the answer is no, E is more likely to be high, not small
+
+# Print the result
+print(f""The effect of respiratory health on the amount of exercise is: {total_effect:.4f}"")
+```",False,False
+ate-basic,0.2800192,0.28,"low * p_zens_high_given_lscu_low_zgcj_low +
+    p_zgcj_high * p_zens_high_given_lscu_low_zgcj_high
+)
+
+# ATE = expected_zens_high_lscu_high - expected_zens_high_lscu_low
+ate = expected_zens_high_lscu_high - expected_zens_high_lscu_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.11704748000000002,0.117,"vbdd_low = (p_gdan_low * p_mwnd_low_given_vbdd_low_gdan_low) + (p_gdan_high * p_mwnd_low_given_vbdd_low_gdan_high)
+
+# ATE = E[mwnd_low | vbdd_high] - E[mwnd_low | vbdd_low]
+ate = e_mwnd_low_given_vbdd_high - e_mwnd_low_given_vbdd_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.1,"r Pressure = low] - E[Rainfull | Air Pressure = high]
+
+# Assuming:
+# E[Rainfull | Air Pressure = low] = 0.5 (probability of Rainfull being low)
+# E[Rainfull | Air Pressure = high] = 0.4 (original probability)
+
+# ATE = 0.5 - 0.4 = 0.1
+
+# Print the result to four decimal places
+print(f""{0.1:.4f}"")
+```",False,False
+ate-basic,0.4289,0.4289,"Effect (ATE) of temperature on crop yield
+# ATE = E[Y|T=1] - E[Y|T=0]
+# Here, T=1 is hot, T=0 is cold (assuming we are comparing cold to hot)
+# So ATE = p_high_yield_cold - p_high_yield_hot
+
+ate = p_high_yield_cold - p_high_yield_hot
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.029200000000000004,0.0292,"e Treatment Effect (ATE) is the difference between the probability of gunr being high
+# when pugj is high and the probability of gunr being high when pugj is low.
+ate = p_gunr_high_given_pugj_high - p_gunr_high_given_pugj_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.2,"ATE = P(Resg=low | Jcwu=high) - P(Resg=low | Jcwu=low)
+
+# Define probabilities
+p_jcwu_high = 0.7
+p_resg_low_given_jcwu_high = 0.4
+p_resg_low_given_jcwu_low = 0.6
+
+# Compute ATE
+ate = p_resg_low_given_jcwu_high - p_resg_low_given_jcwu_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.07059999999999998,0.0706,"= 0.1097
+
+# The Average Treatment Effect (ATE) is calculated as:
+# ATE = P(Low Sales | High Congestion) - P(Low Sales | Low Congestion)
+
+# Compute ATE
+ate = p_low_sales_given_high_congestion - p_low_sales_given_low_congestion
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.3,"ted_bp_high_stress_high = p_bp_high_given_stress_high * p_stress_high
+expected_bp_high_stress_low = p_bp_high_given_stress_low * p_stress_low
+
+# ATE = E[Y(1)] - E[Y(0)]
+ate = expected_bp_high_stress_high - expected_bp_high_stress_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.006299999999999972,0.0063,"mp_given_low_mh = 0.6527
+p_low_temp_given_high_mh = 0.6464
+
+# The Average Treatment Effect (ATE) is calculated as:
+# ATE = P(Low Temp | Low MH) - P(Low Temp | High MH)
+
+ate = p_low_temp_given_low_mh - p_low_temp_given_high_mh
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.1049,0.1049,"# The average treatment effect (ATE) is the difference in the probability of enkc being low
+# between the treated group (hjzh high) and the control group (hjzh low)
+ate = p_enkc_low_given_hjzh_low - p_enkc_low_given_hjzh_high
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.24629999999999996,0.2463,"`python
+# Given probabilities
+prob_high_groundwater_small_rain = 0.7420
+prob_high_groundwater_large_rain = 0.9883
+
+# Compute the Average Treatment Effect (ATE)
+ate = prob_high_groundwater_small_rain - prob_high_groundwater_large_rain
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.65,"ent Effect (ATE) of job performance on income level
+# ATE = P(high income | high job performance) - P(high income | low job performance)
+ate = p_high_income_given_high_job_performance - p_high_income_given_low_job_performance
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.16590000000000005,0.1659,"_wkhi_low_given_tavp_high = 0.6376
+
+# The effect of changing Tavp to low on the probability of Wkhi being low
+# is the difference between the probability of Wkhi being low when Tavp is low
+# and when Tavp is high.
+
+ate = p_wkhi_low_given_tavp_low - p_wkhi_low_given_tavp_high
+
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.11010000000000003,0.1101,"t_sleep = 0.3669
+prob_low_productivity_sufficient_sleep = 0.2568
+
+# The Average Treatment Effect (ATE) is the difference in probabilities
+ate = prob_low_productivity_insufficient_sleep - prob_low_productivity_sufficient_sleep
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.17124238000000003,0.1712,"is low
+e_zpil_low_ahlq_low = (p_jzav_low * p_zpil_low_given_ahlq_low_jzav_low) + (p_jzav_high * p_zpil_low_given_ahlq_low_jzav_high)
+
+# ATE = e_zpil_low_ahlq_high - e_zpil_low_ahlq_low
+ate = e_zpil_low_ahlq_high - e_zpil_low_ahlq_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.25240000000000007,0.2524,"e = 0.6286
+
+# The Average Treatment Effect (ATE) is calculated as:
+# ATE = P(high demand | high performance) - P(high demand | low performance)
+
+ate = p_high_demand_given_high_performance - p_high_demand_given_low_performance
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.3344,"n_kttf_high = np.mean(mnjp_binary[kttf == 1] == 0)
+
+# Compute the Average Treatment Effect (ATE) of Kttf on Mnjp
+# ATE = P(Mnjp=0 | Kttf=1) - P(Mnjp=0 | Kttf=0)
+ate = prob_mnjp_low_given_kttf_high - prob_mnjp_low_given_kttf_low
+
+print(f""Average Treatment Effect (ATE) of Kttf on Mnjp: {ate:.4f}"")
+```",False,False
+ate-basic,0.28979999999999995,0.2898,"igh_appearance_high = 0.7141
+
+# The ATE of appearance on weather condition is the difference in the probability of high weather
+# between high appearance and low appearance
+ate = p_high_appearance_high - p_high_appearance_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.3326,0.3326,"ob_low_grade_many_hours = 0.1690
+
+# The average treatment effect (ATE) is the difference in probabilities
+# between the treatment (many hours) and control (few hours)
+ate = prob_low_grade_few_hours - prob_low_grade_many_hours
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.19094324,0.1909," lsrx_high)
+e_joyko_low_imah_low = p_lsrx_low * p_joyko_low_imah_low_lsrx_low + p_lsrx_high * p_joyko_low_imah_low_lsrx_high
+
+# ATE = E[ojko_low | imah_high] - E[ojko_low | imah_low]
+ate = e_joyko_low_imah_high - e_joyko_low_imah_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.10579215999999994,0.1058,"n_job_experience_lacking_education_low) + \
+                             (p_education_high * p_salary_low_given_job_experience_lacking_education_high)
+
+# ATE = expected_salary_low_rich - expected_salary_low_lacking
+ate = expected_salary_low_rich - expected_salary_low_lacking
+
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.01730000000000001,0.0173,"`python
+# Given probabilities
+prob_diih_high_given_ouqo_low = 0.2402
+prob_diih_high_given_ouqo_high = 0.2229
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_diih_high_given_ouqo_low - prob_diih_high_given_ouqo_high
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.2561,0.2561,"```python
+# Given probabilities
+prob_high_income_approved = 0.8568
+prob_low_income_approved = 0.6007
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_low_income_approved - prob_high_income_approved
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.21277568999999996,0.2128,"gh) * P(sales_high | mh_high, tcong_low)
+e_sales_high_tcong_low = p_mh_low * p_sales_high_given_mh_low_tcong_low + p_mh_high * p_sales_high_given_mh_high_tcong_low
+
+# Compute ATE
+ate = e_sales_high_tcong_high - e_sales_high_tcong_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.2761,0.2761,"s traffic congestion being low
+# Here, Y(1) is p_low_traffic_given_high_mh (treated: high mental health)
+# Y(0) is p_low_traffic_given_low_mh (control: low mental health)
+ate = p_low_traffic_given_high_mh - p_low_traffic_given_low_mh
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.5," E more likely to be high,
+# we can infer that if the coefficient is positive, then lower B would lead to lower E.
+
+# For this example, we'll assume the coefficient is 0.5 (as per the given relationships)
+
+# Compute the ATE
+ate = 0.5
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.0,1269.8828,"up
+avg_salary_low = np.mean(salary[low_exp])
+avg_salary_high = np.mean(salary[high_exp])
+
+# ATE is the difference in average salary between high and low work experience
+ate = avg_salary_high - avg_salary_low
+
+print(f""The Average Treatment Effect (ATE) of work experience on salary is: {ate:.4f}"")
+```",False,False
+ate-basic,0.0,0.3667,"olicies when Rainfull is high, Y(0) is when Rainfull is low
+
+# Assume P(Government policies = high | Rainfull = low) = 0.3
+P_Gov_high_given_Rainfull_low = 0.3
+
+ATE = P_Gov_high_given_Rainfull_high - P_Gov_high_given_Rainfull_low
+
+print(f""The ATE of Rainfull on Government policies is: {ATE:.4f}"")
+```",False,False
+ate-basic,0.006000000000000005,0.006,"```python
+# Given probabilities
+p_short_life_high_stress = 0.0795
+p_short_life_low_stress = 0.0735
+
+# Calculate the Average Treatment Effect (ATE)
+ate = p_short_life_high_stress - p_short_life_low_stress
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4,"ute the ATE: E[Mental Health | Gov High] - E[Mental Health | Gov Low]
+# Since Mental Health is binary (Low = 0, High = 1), we compute the expected value as 1 - p_low
+
+ate = (1 - p_mh_low_given_gov_high) - (1 - p_mh_low_given_gov_low)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.11680662000000003,0.1168,"ow) * p_low_perf_low_stress_low_work + P(work_high) * p_low_perf_low_stress_high_work
+e_y0 = p_work_low * p_low_perf_low_stress_low_work + p_work_high * p_low_perf_low_stress_high_work
+
+# ATE = E[Y1] - E[Y0]
+ate = e_y1 - e_y0
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.010299999999999976,0.0103,"erage Treatment Effect (ATE) is the difference in the probability of the outcome (gunr low)
+# between the treated group (lnco high) and the control group (lnco low)
+ate = p_gunr_low_given_lnco_high - p_gunr_low_given_lnco_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.004312950000000003,0.0043,"en_exercise_low_work_low + p_work_high * p_appearance_low_given_exercise_low_work_high
+
+# ATE = P(appearance low | exercise high) - P(appearance low | exercise low)
+ate = p_appearance_low_exercise_high - p_appearance_low_exercise_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.3333,"iven_traffic = (P_traffic_given_job * P_job_satisfaction) / P_traffic
+
+# Now compute P(Sales Performance | Traffic Congestion)
+P_sales_given_job = 0.5
+
+P_sales_given_traffic = P_sales_given_job * P_job_given_traffic
+
+# Print the result to four decimal places
+print(f""{P_sales_given_traffic:.4f}"")
+```",False,False
+ate-basic,0.29700000000000004,0.297,"0.6848
+p_high_mh_high_talent = 0.9818
+
+# The Average Treatment Effect (ATE) on mental health is the difference
+# in the probability of high mental health between high and low talent.
+ate = p_high_mh_high_talent - p_high_mh_low_talent
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.19058900000000006,0.1906,"lent_low_education_lack_exp +
+    p_high_education * p_excellent_high_education_lack_exp
+)
+
+# ATE = expected performance with abundance - expected performance with lack
+ate = expected_performance_abundance - expected_performance_lack
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.20000000000000007,0.2,"e, it means that changing the forecast to be accurate
+# makes the decision to bring an umbrella less likely to be necessary
+# Therefore, the decision to bring an umbrella is less likely to be necessary
+# when the forecast is accurate
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.5,"e following:
+# P(SalesPerformanceHigh) = 0.5 (assumed prior)
+# P(SalesPerformanceLow) = 0.5 (assumed prior)
+# P(IncomeLevelHigh | SalesPerformanceHigh) = 0.8
+# P(IncomeLevelHigh | SalesPerformanceLow) = 0.3
+
+# Compute ATE
+ate = 0.8 - 0.3
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.31482896,0.3148,"ow = (p_sev_low * p_temp_high_given_job_low_sev_low) + (p_sev_high * p_temp_high_given_job_low_sev_high)
+
+# ATE = expected_temp_high_job_high - expected_temp_high_job_low
+ate = expected_temp_high_job_high - expected_temp_high_job_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.2,"everse the causality
+# For the sake of this hypothetical scenario, we assume the following:
+# P(Crop Growth = Healthy | Harvest Yield = High) = 0.6
+# P(Crop Growth = Healthy | Harvest Yield = Low) = 0.4
+
+# Compute ATE
+ate = 0.6 - 0.4
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.17913297999999997,0.1791,"job_poor = (
+    p_education_low * p_unhappy_job_poor_education_low +
+    p_education_high * p_unhappy_job_poor_education_high
+)
+
+# ATE = p_unhappy_job_excellent - p_unhappy_job_poor
+ate = p_unhappy_job_excellent - p_unhappy_job_poor
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.5,"stf on pmfi
+# ATE = E[pmfi | gstf=high] - E[pmfi | gstf=low]
+
+# Given:
+P_gstf_high = 0.6
+P_pmfi_high_given_gstf_high = 0.8
+P_pmfi_high_given_gstf_low = 0.3
+
+# Compute ATE
+ATE = P_pmfi_high_given_gstf_high - P_pmfi_high_given_gstf_low
+
+# Print the result to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-basic,0.4467,0.4467,"ython
+# Given probabilities
+prob_poor_cardio_healthy_diet = 0.1180
+prob_poor_cardio_unhealthy_diet = 0.5647
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_poor_cardio_unhealthy_diet - prob_poor_cardio_healthy_diet
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,,"* 0.5 + 0.5 * 0.5 = 0.25 + 0.25 = 0.5
+
+# So, if job satisfaction is high, stress level is more likely to be high
+
+# Now, we'll compute the effect using the formula
+effect_J_on_R = 0.5
+effect_R_on_S = 0.5
+effect_J_on_B = 0.5
+effect_B_on_S = 0.5
+
+total_effect = effect_J_on_R * effect_R_on_S + effect_J",False,False
+ate-basic,0.004076060000000022,0.0041,"_high_given_air_low = (
+    p_physical_low * p_quality_high_given_low_air_low_physical +
+    p_physical_high * p_quality_high_given_low_air_high_physical
+)
+
+# Compute ATE
+ate = e_quality_high_given_air_high - e_quality_high_given_air_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.020600000000000063,0.0206,"= 0.8199
+p_xyrs_low_given_nlta_high = 0.8405
+
+# The effect of changing nlta from high to low on the probability of xyrs being low
+# is the difference in these probabilities
+ate = p_xyrs_low_given_nlta_low - p_xyrs_low_given_nlta_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.25072448,0.2507,"given_income_low_education_low + p_education_high * p_job_high_given_income_low_education_high
+
+# ATE = E[Job Satisfaction | Income High] - E[Job Satisfaction | Income Low]
+ate = e_job_high_income_high - e_job_high_income_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.010429480000000019,0.0104,"irregular = (p_eat_unhealthy * p_poor_exercise_irregular_unhealthy) + (p_eat_healthy * p_poor_exercise_irregular_healthy)
+
+# Compute the Average Treatment Effect (ATE)
+ate = p_poor_exercise_irregular - p_poor_exercise_regular
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.2036945400000001,0.2037,"iven_weather_low_physical_low + p_physical_high * p_mental_low_given_weather_low_physical_high
+
+# ATE = E[mental_low | weather_high] - E[mental_low | weather_low]
+ate = e_mental_low_given_weather_high - e_mental_low_given_weather_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.3,"ion_low) / P_job_title_low
+
+# Compute the Average Treatment Effect (ATE) of job title on education level
+# ATE = P(education_low | job_title_low) - P(education_low)
+
+ATE = P_education_low_given_job_title_low - P_education_low
+
+# Print the result rounded to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-basic,0.0,0.0076,"he effect of income on education
+
+X = income.reshape(-1, 1)
+y = education
+
+# Fit a linear regression model
+coefficients = np.linalg.lstsq(X, y, rcond=None)[0]
+
+# The coefficient of income on education is the ATE
+ate = coefficients[0]
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.35642084,0.3564,"h_given_rainfall_dry_temp_hot
+e_y_rainfall_dry = p_temp_cold * p_crop_high_given_rainfall_dry_temp_cold + p_temp_hot * p_crop_high_given_rainfall_dry_temp_hot
+
+# ATE = E[Y | wet] - E[Y | dry]
+ate = e_y_rainfall_wet - e_y_rainfall_dry
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.023399999999999976,0.0234,"ather = 0.4400
+
+# The Average Treatment Effect (ATE) is the difference in probabilities
+# ATE = P(trash little | good weather) - P(trash little | bad weather)
+ate = p_trash_little_given_good_weather - p_trash_little_given_bad_weather
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.5,"0.3
+
+P_E_given_R = 0.8
+P_E_given_not_R = 0.3
+
+# Calculate the average treatment effect (ATE) of respiratory diseases on environmental pollution
+# ATE = E[E | R] - E[E | not R] = P(E|R) - P(E|not R)
+ATE = P_E_given_R - P_E_given_not_R
+
+# Print the result to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-basic,0.0,0.4,")
+
+# Let's compute this.
+
+# Hypothetical probabilities (based on the structure and the question)
+p_xizv_low_given_dupa_low = 0.7
+p_xizv_low_given_dupa_high = 0.3
+
+# Compute ATE
+ate = p_xizv_low_given_dupa_low - p_xizv_low_given_dupa_high
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.15360000000000007,0.1536,"thon
+# Given probabilities
+p_air_high_given_severity_high = 0.9745
+p_air_high_given_severity_low = 0.8209
+
+# Calculate the difference in probabilities (ATE)
+ate = p_air_high_given_severity_high - p_air_high_given_severity_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4,"formWell
+# ATE = E[PerformWell | FinalGrade = high] - E[PerformWell | FinalGrade = low]
+
+# For simplicity, we assume:
+# P(PerformWell | FinalGrade = high) = 0.8
+# P(PerformWell | FinalGrade = low) = 0.4
+
+# Compute ATE
+ate = 0.8 - 0.4
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.20520859,0.2052,"mtwz_low = (p_rewt_low * p_mrdz_low_given_mtwz_low_rewt_low) + (p_rewt_high * p_mrdz_low_given_mtwz_low_rewt_high)
+
+# ATE = P(mrdz low | mtwz high) - P(mrdz low | mtwz low)
+ate = p_mrdz_low_given_mtwz_high - p_mrdz_low_given_mtwz_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,," to reverse the relationship
+# Qbfp = Qmsx / coeff_Qmsx_Qbfp
+# So, if Qmsx is low, Qbfp will be lower
+
+# Compute the new Qbfp
+new_Qbfp = Qmsx_low / coeff_Qmsx_Qbfp
+
+# Compute the new Bcij based on the new Qbfp
+# Bcij = (new_Qbfp - Xrdt * coeff_Qbfp_Xrdt) / coeff_Qbfp_Bcij
+new_Bcij = (new_Qbfp - Xrdt",False,False
+ate-basic,0.04247927,0.0425," p_appearance_high_income_high_air_low +
+    p_air_high * p_appearance_high_income_high_air_high
+)
+
+# Compute the Average Treatment Effect (ATE)
+ate = expected_appearance_high_income_low - expected_appearance_high_income_high
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,,"_high = 0.3
+
+# Expected Sales Performance when Mental Health is high
+expected_sales_high = (
+    p_talent_high_high * p_education_high_high * 0.9 +
+    p_talent_high_high * p_education_low_high * 0.6 +
+    p_talent_low_high * p_education_high_high * 0.5 +
+    p_talent_low_high * p_education_low_high",False,False
+ate-basic,0.022600000000000064,0.0226,"probabilities
+prob_tired_with_caffeinated = 0.8481
+prob_tired_with_decaf = 0.8707
+
+# The ATE is the difference in the probability of being tired between the two groups
+ate = prob_tired_with_decaf - prob_tired_with_caffeinated
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.4149,"e will estimate the difference in means of amdi when qlhq is high vs low
+
+qlhq_high = qlhq > 0.5
+qlhq_low = qlhq <= 0.5
+
+amdi_high = amdi[qlhq_high]
+amdi_low = amdi[qlhq_low]
+
+ate = np.mean(amdi_high) - np.mean(amdi_low)
+
+print(f""The Average Treatment Effect (ATE) of qlhq on amdi is: {ate:.4f}"")
+```",False,False
+ate-basic,0.24175907000000002,0.2418,"rh_unhealthy = (
+    p_cv_healthy * p_immune_good_given_rh_unhealthy_cv_healthy +
+    p_cv_unhealthy * p_immune_good_given_rh_unhealthy_cv_unhealthy
+)
+
+# Compute ATE
+ate = e_immune_good_given_rh_healthy - e_immune_good_given_rh_unhealthy
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.15510000000000002,0.1551,".6696
+prob_mtwz_low_given_rewt_low = 0.8247
+
+# The effect of changing rewt from low to high on mtwz being low
+# ATE = P(mtwz low | rewt high) - P(mtwz low | rewt low)
+ate = prob_mtwz_low_given_rewt_high - prob_mtwz_low_given_rewt_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.03917224999999998,0.0392,"gov_high, tcong_low)
+e_wlb_low_tcong = p_gov_low * p_wlb_low_given_gov_low_tcong_low + p_gov_high * p_wlb_low_given_gov_high_tcong_low
+
+# ATE = E[WLB_low | tcong_high] - E[WLB_low | tcong_low]
+ate = e_wlb_high_tcong - e_wlb_low_tcong
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.0,0.36,"Compute the expected value of M under treatment (P=1)
+e_m1_treatment = p_p1 * p_m1_given_p1
+
+# Compute the expected value of M under control (P=0)
+e_m1_control = p_p0 * p_m1_given_p0
+
+# Compute ATE
+ate = e_m1_treatment - e_m1_control
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-basic,0.23776599999999995,0.2378,"_vate_low * p_rrch_low_given_gewg_low_vate_low +
+    p_vate_high * p_rrch_low_given_gewg_low_vate_high
+)
+
+# ATE = expected_rrch_low_gewg_high - expected_rrch_low_gewg_low
+ate = expected_rrch_low_gewg_high - expected_rrch_low_gewg_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.1405,0.1405,"age Treatment Effect) of bvzl on novl is the difference
+# between the probability of novl being high when bvzl is low
+# and the probability of novl being high when bvzl is high
+ate = prob_low_bvzl_high_novl - prob_high_bvzl_high_novl
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.14574965,0.1457,"gh | m_high, w) - P(gov_high | m_low, w)
+# over the distribution of work-life balance
+
+ate = p_work_low * (p_gov_high_m_high_w_low - p_gov_high_m_low_w_low) + \
+      p_work_high * (p_gov_high_m_high_w_high - p_gov_high_m_low_w_high)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-basic,0.3679,0.3679,"zt_high = 0.9241
+
+# The Average Treatment Effect (ATE) is the difference between the probability of ftog being high
+# when jazt is high and when jazt is low
+ate = prob_ftog_high_given_jazt_high - prob_ftog_high_given_jazt_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.36250000000000004,0.3625," of talent on quality of teaching
+# is the difference between the probability of high quality when talent is high
+# and the probability of high quality when talent is low.
+
+ate = p_high_talent_high_quality - p_low_talent_high_quality
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.04239999999999999,0.0424,"oductivity_strong_performance = 0.3545
+prob_high_productivity_poor_performance = 0.3121
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_high_productivity_strong_performance - prob_high_productivity_poor_performance
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.02210000000000001,0.0221,"```python
+# Given probabilities
+prob_easy_breathing_smoker = 0.7178
+prob_easy_breathing_non_smoker = 0.6957
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_easy_breathing_smoker - prob_easy_breathing_non_smoker
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.0086,"pe(-1, 1)
+y = thpp
+
+# Add intercept
+X = np.hstack([np.ones((n_samples, 1)), X])
+
+# Compute coefficients using ordinary least squares
+coeffs = np.linalg.lstsq(X, y, rcond=None)[0]
+
+# The coefficient for mhgf is the ATE
+ate = coeffs[1]
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.004799999999999971,0.0048,"en probabilities
+prob_low_heart_disease_unreliable = 0.4308
+prob_low_heart_disease_accurate = 0.4356
+
+# Calculate the difference in probabilities (ATE)
+ate = prob_low_heart_disease_accurate - prob_low_heart_disease_unreliable
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.10062942,0.1006,"low]
+e_talent_high_stress_low = (
+    p_blood_pressure_low * p_talent_high_stress_low_blood_low +
+    p_blood_pressure_high * p_talent_high_stress_low_blood_high
+)
+
+# Compute ATE
+ate = e_talent_high_stress_high - e_talent_high_stress_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.0004,"the model and check if the coefficient of crop_yield is positive or negative
+
+# Fit a linear regression model
+coefficients = np.polyfit(crop_yield, temperature, 1)
+slope = coefficients[0]
+
+# Print the result to four decimal places
+print(f""The effect of crop yield on temperature is: {slope:.4f}"")
+```",True,False
+ate-hard,0.0,,"bability of Lzwc being 1 when xkui is 0
+prob_high_Lzwc_when_xkui_low = model.predict_proba([[0]])[0][1]
+
+# The probability of Lzwc being low is 1 - prob_high_Lzwc_when_xkui_low
+prob_low_Lzwc_when_xkui_low = 1 - prob_high_Lzwc_when_xkui_low
+
+# Print the result to four decimal places
+print(f""{prob_low",False,False
+ate-hard,0.041299999999999976,0.0413,"obabilities
+prob_chol_low_sufficient_exercise = 0.2729
+prob_chol_low_insufficient_exercise = 0.2316
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_chol_low_sufficient_exercise - prob_chol_low_insufficient_exercise
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.155,0.155,"n = 0.3025
+
+# Calculate the Average Treatment Effect (ATE) on the probability of rain being high
+# ATE = E[Y(1) - Y(0)] = p_high_talent_high_rain - p_low_talent_high_rain
+ate = p_high_talent_high_rain - p_low_talent_high_rain
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.002698999999999993,0.0027,"es_high_given_hum_low = (
+    p_job_satisfaction_low * p_sales_high_given_hum_low_job_low +
+    p_job_satisfaction_high * p_sales_high_given_hum_low_job_high
+)
+
+# Compute ATE
+ate = e_sales_high_given_hum_high - e_sales_high_given_hum_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.04316835999999995,0.0432,"effective) + P(Sales Efficient) * P(High CS | Inefficient, Efficient)
+e_y0 = p_sales_ineffective * p_high_cs_inefficient_ineffective + p_sales_efficient * p_high_cs_inefficient_efficient
+
+# ATE = E[Y(1)] - E[Y(0)]
+ate = e_y1 - e_y0
+
+# Print the result with four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.050919400000000004,0.0509,"poor_problem_solving_strong +
+    p_problem_solving_poor * p_grades_poor_social_poor_problem_solving_poor
+)
+
+# Calculate the Average Treatment Effect (ATE)
+ate = expected_grades_poor_social_strong - expected_grades_poor_social_poor
+
+# Print the result with four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,,"ion_high = 1
+education_level_high = f * traffic_congestion_high + g * np.random.randn()
+quality_of_teaching_high = d * education_level_high + e * np.random.randn()
+temperature_high = a * quality_of_teaching_high + b * np.random.randn() + c * np.random.randn()
+
+# Compute the difference in temperature",False,False
+ate-hard,0.17127975,0.1713,"+
+    p_company_strong * p_low_loyalty_high_retention_company_strong
+)
+
+# ATE = Expected retention with high loyalty - Expected retention with low loyalty
+ate = expected_retention_high_loyalty - expected_retention_low_loyalty
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.12026839000000009,0.1203,"MH=Low) + P(MH=High) * P(H|BP=Low, MH=High)
+e_h_given_bp_low = p_mh_low * p_h_high_given_bp_low_mh_low + p_mh_high * p_h_high_given_bp_low_mh_high
+
+# ATE = E[H|BP=High] - E[H|BP=Low]
+ate = e_h_given_bp_high - e_h_given_bp_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.03733630000000002,0.0373," p_sales_low * p_temp_high_given_bp_high_sales_low + p_sales_high * p_temp_high_given_bp_high_sales_high
+
+# ATE = E[Temperature high | BP low] - E[Temperature high | BP high]
+ate = e_temp_high_given_bp_low - e_temp_high_given_bp_high
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.11083596000000001,0.1108,"# ATE = E[Y(1)] - E[Y(0)]
+
+e_y1 = p_intelligence_low * p_grades_poor_ps_strong_int_low + p_intelligence_high * p_grades_poor_ps_strong_int_high
+e_y0 = p_intelligence_low * p_grades_poor_ps_weak_int_low + p_intelligence_high * p_grades_poor_ps_weak_int_high
+
+ate = e_y1 - e_y0
+
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.28,"ple, we assume the effect is negative (e.g., -0.28)
+
+# For demonstration, we'll use a hypothetical value for the total effect
+# In a real scenario, this would be estimated from data
+total_effect = -0.28  # Hypothetical value
+
+# Print the result to four decimal places
+print(f""{total_effect:.4f}"")
+```",False,False
+ate-hard,0.003032000000000007,0.003,"low * p_criy_high_given_rpgn_low_znht_low +
+    p_znht_high * p_criy_high_given_rpgn_low_znht_high
+)
+
+# ATE = expected_criy_high_rpgn_high - expected_criy_high_rpgn_low
+ate = expected_criy_high_rpgn_high - expected_criy_high_rpgn_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.09230000000000005,0.0923,"bilities
+prob_maiv_low_given_mxyu_low = 0.5924
+prob_maiv_low_given_mxyu_high = 0.5001
+
+# The average treatment effect (ATE) is the difference in probabilities
+ate = prob_maiv_low_given_mxyu_low - prob_maiv_low_given_mxyu_high
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.3,"d new Tr
+Tr_original = Tr
+Tr_new = Tr_original + weights['T']['Tr'] * (T_new - T_original)
+
+# Compute the effect on Tr (travel time)
+effect_on_Tr = Tr_new - Tr_original
+
+# Print the result to four decimal places
+print(f""Effect of limited public transportation on travel time: {effect_on_Tr:.4f}"")
+```",False,False
+ate-hard,0.009546999999999972,0.0095,"ven_poor_sales_unsuccessful_company +
+    p_company_successful * p_high_cs_given_poor_sales_successful_company
+)
+
+# ATE = expected_cs_excellent_sales - expected_cs_poor_sales
+ate = expected_cs_excellent_sales - expected_cs_poor_sales
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.24260000000000004,0.2426,"iven probabilities
+p_low_sales_given_low_education = 0.6537
+p_low_sales_given_high_education = 0.8963
+
+# Calculate the difference in probabilities (ATE)
+ate = p_low_sales_given_low_education - p_low_sales_given_high_education
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.14401308,0.144,"ven_wloc_low = p_snoh_low * p_mczg_low_given_wloc_low_snoh_low + p_snoh_high * p_mczg_low_given_wloc_low_snoh_high
+
+# ATE = P(mczg low | wloc high) - P(mczg low | wloc low)
+ate = p_mczg_low_given_wloc_high - p_mczg_low_given_wloc_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0397,0.0397,"disengaged_low_satisfaction = 0.0453
+prob_disengaged_high_satisfaction = 0.0056
+
+# Calculate the Average Treatment Effect (ATE) on employee engagement
+ate = prob_disengaged_low_satisfaction - prob_disengaged_high_satisfaction
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.4979,"the average company reputation when customer satisfaction is 1 vs. 0
+
+ate = np.mean(company_reputation[customer_satisfaction == 1]) - np.mean(company_reputation[customer_satisfaction == 0])
+
+print(f""The average treatment effect (ATE) of customer satisfaction on company reputation is: {ate:.4f}"")
+```",False,False
+ate-hard,0.17790660000000003,0.1779,"hen sales is ineffective
+expected_y0 = (p_product_dev_inefficient * p_sales_ineffective_product_dev_inefficient) + (p_product_dev_innovative * p_sales_ineffective_product_dev_innovative)
+
+# Compute ATE
+ate = expected_y1 - expected_y0
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.3," being poor is 0.7
+# When rainfall is not dry (control), the probability of soil fertility being poor is 0.4
+
+# Compute ATE
+ate = (0.7 - 0.4)  # ATE = (Probability of poor soil fertility under treatment) - (Probability under control)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"We assume that the base probability of kidt being low is 0.5
+    # The ATE is the total effect (change in probability)
+    ate = total_effect
+
+    return ate
+
+# Compute the ATE
+ate = compute_ate(direct_effects, initial_probabilities)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,2.0,"= 10
+quality_low = 5
+
+sales_high = compute_sales_performance(quality_high)
+sales_low = compute_sales_performance(quality_low)
+
+# Compute the average treatment effect (ATE)
+ate = (sales_high - sales_low) / (quality_high - quality_low)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.24210000000000004,0.2421,"_given_zmph_low = 0.0883
+
+# The effect of zmph on vevv is the difference in the probability of vevv being low
+# between the two scenarios: zmph is high vs zmph is low
+ate = prob_vlow_given_zmph_high - prob_vlow_given_zmph_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.4896,"oise
+
+# Compute the average treatment effect (ATE) of plant growth on humidity
+# ATE = E[humidity | plant_growth = 1] - E[humidity | plant_growth = 0]
+
+ate = np.mean(humidity[plant_growth == 1]) - np.mean(humidity[plant_growth == 0])
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.06040000000000001,0.0604,"xo_high = 0.9670
+
+# The Average Treatment Effect (ATE) is the difference between the probability of adux being high
+# when glxo is high and when glxo is low
+ate = prob_adux_high_given_glxo_high - prob_adux_high_given_glxo_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0011000000000000038,0.0011,"satisfaction_low_education = 0.0741
+prob_low_job_satisfaction_high_education = 0.0730
+
+# Calculate the difference in probabilities (ATE)
+ate = prob_low_job_satisfaction_low_education - prob_low_job_satisfaction_high_education
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.06769999999999998,0.0677,"and_high_exercise = 0.5745
+
+# The ATE (Average Treatment Effect) is the difference in probabilities
+# ATE = P(high demand | high exercise) - P(high demand | low exercise)
+ate = p_high_demand_high_exercise - p_high_demand_low_exercise
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.41672847999999985,0.4167,"_high_job_low = (
+    p_physical_health_low * p_humidity_high_given_job_low_physical_low +
+    p_physical_health_high * p_humidity_high_given_job_low_physical_high
+)
+
+# Compute ATE
+ate = e_humidity_high_job_high - e_humidity_high_job_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.28196146999999994,0.282,"h | edu_low) * P(phys_high) + P(gov_high | edu_low, phys_low) * P(phys_low)
+e_y0 = p_gov_high_given_edu_low_phys_high * p_physical_high + p_gov_high_given_edu_low_phys_low * p_physical_low
+
+# ATE = E[Y(1)] - E[Y(0)]
+ate = e_y1 - e_y0
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.3588389999999999,0.3588,"w_given_education_low_air_low + p_air_high * p_income_low_given_education_low_air_high
+
+# ATE = P(income low | education high) - P(income low | education low)
+ate = p_income_low_given_education_high - p_income_low_given_education_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.18782999999999997,0.1878,"igh)
+e_kidt_low_bofs_low = p_fajy_low * p_kidt_low_given_bofs_low_fajy_low + p_fajy_high * p_kidt_low_given_bofs_low_fajy_high
+
+# ATE = E[kidt_low | bofs=high] - E[kidt_low | bofs=low]
+ate = e_kidt_low_bofs_high - e_kidt_low_bofs_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.5,"ncedDiet | DifficultyBreathing = 0]
+
+# Assume the following probabilities for the sake of the example:
+# P(DifficultyBreathing = 1) = 0.5
+# P(BalancedDiet = 1 | DifficultyBreathing = 1) = 0.3
+# P(BalancedDiet = 1 | DifficultyBreathing = 0) = 0.8
+
+# Compute ATE
+ate = 0.3 - 0.8
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.6,"the difference between the current probability of exercising with lung cancer and without it
+
+# ATE = p_exercise_given_lung_cancer - p_exercise_given_no_lung_cancer
+ate = p_exercise_given_lung_cancer - p_exercise_given_no_lung_cancer
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.0," no feedback loops, we can infer:
+# There is no direct or indirect path from wakx to fzxs
+# Therefore, changing wakx would not affect fzxs
+
+# So the answer is: No, changing wakx to be low would not make fzxs more likely to be low
+
+# Since there is no causal effect, the ATE is 0.0
+print(""0.0000"")
+```",True,True
+ate-hard,0.0,0.0,"ij -> smkg
+
+# Since the question is about the ATE of blde on exmq, and there is no direct or indirect causal link between blde and exmq,
+# the effect of blde on exmq is zero.
+
+# Therefore, changing blde to be high will not make exmq more likely to be low.
+
+# The result is 0.0000
+
+print(""0.0000"")
+```",True,True
+ate-hard,0.0018999999999999573,0.0019,"mall_market_share_poor = 0.2895
+prob_small_market_share_strong = 0.2876
+
+# The average treatment effect (ATE) is the difference between the two probabilities
+ate = prob_small_market_share_poor - prob_small_market_share_strong
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.04388766000000002,,"gh_thpp_low
+)
+
+# Compute E[ingp_high | mhgf_low]
+e_ingp_high_mhgf_low = (
+    p_thpp_high * p_ingp_high_mhgf_low_thpp_high +
+    p_th_low * p_ingp_high_mhgf_low_thpp_low
+)
+
+# Compute ATE
+ate = e_ingp_high_mhgf_high - e_ingp_high_mhgf_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.2,"ds to a decrease in gcow by 0.2 units (hypothetical effect size)
+# This is a simplified model for demonstration
+
+# Calculate the ATE
+ate = -0.2  # Negative sign indicates a negative effect (increase in ifoi leads to decrease in gcow)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"m, we assume it is fixed at 0
+# So, we compute the effect of qevm being 0 on wjcg through its effect on dkfj
+
+# Since wjcg affects dkfj, and qevm affects dkfj, we can compute the expected value of dkfj when qevm is 0
+# Then, since wjcg affects dkfj, we can compute the expected value of wjcg based on",False,False
+ate-hard,0.11772465999999998,0.1177,"high | zlar_low]
+e_vpia_high_given_zlar_low = (
+    p_xnyj_low * p_vpia_high_given_zlar_low_xnyj_low +
+    p_xnyj_high * p_vpia_high_given_zlar_low_xnyj_high
+)
+
+# Compute ATE
+ate = e_vpia_high_given_zlar_high - e_vpia_high_given_zlar_low
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.0," given direct effects
+# We'll assume all variables are binary and use a simple linear model with coefficients as direct effects
+
+# Since there is no path from Nivz to Tgpv, the effect is zero
+effect_nivz_on_tgpv = 0.0
+
+# Print the result to four decimal places
+print(f""{effect_nivz_on_tgpv:.4f}"")
+```",True,True
+ate-hard,0.04262640000000009,0.2177,"low * p_availability_plentiful * p_light_given_accidents_low_and_availability_plentiful
+)
+
+# The ATE is the difference between the two probabilities
+ate = p_light_with_low_accidents - p_light
+
+print(f""The average treatment effect (ATE) of number of accidents on traffic congestion is: {ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.5,"uhc]
+# E[kprg | dswk=0] = 0.5 * 0 + 0.5 * E[fuhc]
+
+# Since E[fuhc] = 0.5, then:
+# E[kprg | dswk=1] = 0.5 * 1 + 0.5 * 0.5 = 0.75
+# E[kprg | dswk=0] = 0.5 * 0 + 0.5 * 0.5 = 0.25
+# ATE = 0.75 - 0.25 = 0.5
+
+# Print the result
+print(f""The average treatment effect (ATE) of dswk on kprg is: {0.5:.4f}"")
+```",False,False
+ate-hard,0.0,0.28,"
+
+# The total effect is the product of the probabilities along the path
+# customer_feedback -> ceo: 0.5
+# ceo -> product_dev: 0.7
+# product_dev -> product_quality: 0.8
+
+# ATE = 0.5 * 0.7 * 0.8
+
+# Compute the ATE
+ate = 0.5 * 0.7 * 0.8
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,0.83,"productivity_to_manager) + (sales_to_satisfaction * satisfaction_to_manager)
+
+# If the sales team is changed to be unproductive, the effect is inverted
+# So we calculate the negative effect
+negative_effect = -total_effect
+
+# Print the result to four decimal places
+print(f""{negative_effect:.4f}"")
+```",False,False
+ate-hard,0.12110000000000004,0.1211,"between the probability of marketing being ineffective
+# when the company is successful and when it is unsuccessful.
+
+ate = p_marketing_ineffective_given_company_successful - p_marketing_ineffective_given_company_unsuccessful
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.28963,0.2896,"w]
+expected_sfyt_low_oddo_low = (
+    prob_nrad_low * prob_sfyt_low_given_oddo_low_nrad_low +
+    prob_nrad_high * prob_sfyt_low_given_oddo_low_nrad_high
+)
+
+# Compute ATE
+ate = expected_sfyt_low_oddo_high - expected_sfyt_low_oddo_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.2188000000000001,0.2188,"# The Average Treatment Effect (ATE) is the difference between the probability of talent being high
+# when weather condition is high and when it is low.
+ate = p_talent_high_given_weather_high - p_talent_high_given_weather_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.032299999999999995,0.0323,"# Calculate the Average Treatment Effect (ATE) on the outcome (government policies being low)
+# ATE = P(low government | high teaching) - P(low government | low teaching)
+ate = p_low_gov_high_teaching - p_low_gov_low_teaching
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.50875112,0.5088,"e if deag is more likely to be low when mfoc is low
+is_more_likely_low = expected_deag_low_mfoc_low < expected_deag_low_mfoc_high
+
+print(f""Average Treatment Effect (ATE) of mfoc on deag: {ate:.4f}"")
+print(f""Is deag more likely to be low when mfoc is low? {'Yes' if is_more_likely_low else 'No'}"")
+```",True,True
+ate-hard,0.2713,0.2713,"ect) is the difference between the probability of high health
+# when amount of exercise is high and the probability of high health when amount of exercise is low.
+ate = p_high_exercise_high_health - p_low_exercise_high_health
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0252,0.0252,"
+
+# The average treatment effect (ATE) is the difference between the probability of xmsf being high
+# when vzon is high and the probability when vzon is low
+ate = prob_xmsf_high_given_vzon_high - prob_xmsf_high_given_vzon_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,,"inomial(1, 0.4, n_samples))))
+
+# Generate bfzl based on Afwv and xalz
+bfzl = np.where((afwv == 1) & (xalz == 1), np.random.binomial(1, 0.9, n_samples),
+                np.where((afwv == 1) & (xalz == 0), np.random.binomial(1, 0.7, n_samples),
+                        np.where(afwv == 1, np.random.bin",False,False
+ate-hard,0.36269999999999997,0.3627,"cal_health = 0.2272
+p_low_humidity_low_physical_health = 0.5899
+
+# Calculate the Average Treatment Effect (ATE) on the probability of low humidity
+ate = p_low_humidity_high_physical_health - p_low_humidity_low_physical_health
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.09930000000000005,0.0993,"`python
+# Given probabilities
+prob_tjcp_high_given_sytr_high = 0.5748
+prob_tjcp_high_given_sytr_low = 0.6741
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_tjcp_high_given_sytr_high - prob_tjcp_high_given_sytr_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.10954449000000005,0.1095," system is weak
+expected_long_life_weak = (p_stress_high * p_long_life_weak_high) + (p_stress_low * p_long_life_weak_low)
+
+# Compute the Average Treatment Effect (ATE)
+ate = expected_long_life_strong - expected_long_life_weak
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.0,"ow
+
+# Define threshold for high heart disease risk
+high_heart_risk = heart_disease_risk > np.percentile(heart_disease_risk, 75)
+
+# Compute ATE
+ate = np.mean(weather_forecast[high_heart_risk]) - np.mean(weather_forecast[~high_heart_risk])
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.15939208000000002,0.1594,"_poor_cs_low + p_cs_high * p_high_prod_given_f_poor_cs_high
+e_high_prod_f_poor = p_cs_low * p_high_prod_given_f_poor_cs_low + p_cs_high * p_high_prod_given_f_poor_cs_high
+
+# Compute ATE
+ate = e_high_prod_f_strong - e_high_prod_f_poor
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.17168969999999995,0.1717,".7256
+P_snoh_low_wloc_high = 0.9293
+E_P_snoh_low = P_snoh_low_wloc_low * P_wloc_low + P_snoh_low_wloc_high * P_wloc_high
+
+# ATE = E[P(qogg high | snoh high, wloc)] - E[P(qogg high | snoh low, wloc)]
+ATE = E_P_snoh_high - E_P_snoh_low
+
+# Print the result to four decimal places
+print(f""{ATE:.4f}"")
+```",True,True
+ate-hard,0.0,0.008,"e(w_high)
+        md_high = appearance_to_market_demand(a_high)
+        market_demand_high += md_high
+
+    ate = (market_demand_high / trials) - (market_demand_low / trials)
+    return ate
+
+# Run the computation
+ate = compute_ate([0, 1])
+print(f""The ATE of talent on market demand is: {ate:.4f}"")
+```",False,False
+ate-hard,0.18567375999999994,0.1857,"_heavy * p_long_heavy
+
+# Expected punctuality when travel time is short
+expected_p_short = p_light * p_short_light + p_heavy * p_short_heavy
+
+# ATE = expected_p_long - expected_p_short
+ate = expected_p_long - expected_p_short
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.3,"proportional to the probability of taking medication (simplified)
+
+# Effect = Probability of effective medication with low BP - Probability of effective medication with normal BP
+effect = p_med_given_low_bp - p_med_given_normal_bp
+
+# Print the result to four decimal places
+print(f""{effect:.4f}"")
+```",False,False
+ate-hard,0.021100000000000008,0.0211,"verity_low_teaching = 0.8701
+
+# The ATE is the difference in the probability of low quality of teaching
+# between low and high severity of respiratory illnesses
+ate = p_low_severity_low_teaching - p_high_severity_low_teaching
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.062396799999999975,0.0624,"low * p_education_low_given_low_health_low_stress +
+    p_stress_high * p_education_low_given_low_health_high_stress
+)
+
+# ATE = expected_education_low_high_health - expected_education_low_low_health
+ate = expected_education_low_high_health - expected_education_low_low_health
+
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.4,"   # Ensure the probability is within [0, 1]
+    effect = max(0, min(1, effect))
+    return effect
+
+# Test the function with a low cholesterol level (e.g., 0)
+low_cholesterol = 0
+effect = compute_effect_on_weather(low_cholesterol)
+
+# Print the result to four decimal places
+print(f""{effect:.4f}"")
+```",False,False
+ate-hard,0.0,0.15,"sume a population where 50% smoke
+P_smoke = 0.5
+
+# Compute the Average Treatment Effect (ATE)
+ATE = (P_balanced_diet_given_smoke * P_smoke) + (P_balanced_diet_given_not_smoke * (1 - P_smoke)) - P_balanced_diet_given_not_smoke
+
+# Print the result rounded to four decimal places
+print(f""{ATE:.4f}"")
+```",False,False
+ate-hard,0.0,,"rature = 100.0
+# We'll use a fixed point iteration to find the equilibrium income level
+# given the high temperature
+
+# Perform fixed point iteration
+for _ in range(1000):
+    income_level = compute_income_level(temperature)
+
+# Print the result to four decimal places
+print(f""{income_level:.4f}"")
+```",False,False
+ate-hard,0.04879999999999998,0.0488,"mic_poor_low_intelligence = 0.2971
+p_academic_poor_high_intelligence = 0.2483
+
+# The average treatment effect (ATE) is the difference in probabilities
+ate = p_academic_poor_low_intelligence - p_academic_poor_high_intelligence
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.724,"tG))
+
+# Compute P(D) = P(D|G)P(G) + P(D|notG)P(notG)
+P_D = P_D_given_G * P_G + P_D_given_notG * (1 - P_G)
+
+# Compute P(P_good) when treatment is ineffective
+P_P_good = (P_D * P_P_good_given_D) + ((1 - P_D) * P_P_good_given_notD)
+
+# Print the result to four decimal places
+print(f""{P_P_good:.4f}"")
+```",False,False
+ate-hard,0.008475920000000026,0.0085,"low, exercise_high)
+e_demand_low = p_exercise_low * p_demand_low_stress_low_exercise_low + p_exercise_high * p_demand_low_stress_low_exercise_high
+
+# ATE = E[D|stress_high] - E[D|stress_low]
+ate = e_demand_high - e_demand_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.45999999999999996,0.46,"rg_high = 0.1579
+
+# The average treatment effect (ATE) is the difference between the probability of xbrb being high
+# when kprg is low and when kprg is high
+ate = prob_xbrb_high_given_kprg_low - prob_xbrb_high_given_kprg_high
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.06969999999999998,0.0697,"babilities
+p_brand_positive_high_satisfaction = 0.9705
+p_brand_positive_low_satisfaction = 0.9008
+
+# Calculate the difference in probabilities (ATE)
+ate = p_brand_positive_high_satisfaction - p_brand_positive_low_satisfaction
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.015253199999999911,0.0153," mental) + P(mental low) * P(low policies | low phys, low mental)
+e_y0 = p_mental_high * p_low_policies_given_low_phys_high_mental + p_mental_low * p_low_policies_given_low_phys_low_mental
+
+# ATE = E[Y(1)] - E[Y(0)]
+ate = e_y1 - e_y0
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.36823859999999997,,"njju_low = (
+    p_qlvs_low * p_uzvz_low_njju_low_qlvs_low +
+    p_ql_lvs_high * p_uzvz_low_njju_low_qlvs_high
+)
+
+# ATE = E[uzvz_low | njju_high] - E[uzvz_low | njju_low]
+ate = expected_uzvz_low_njju_high - expected_uzvz_low_njju_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.0,,"turn 0.8
+    else:
+        return 0.2
+
+def p_mfoc_1(qehz):
+    if qehz == 1:
+        return 0.7
+    else:
+        return 0.3
+
+def p_dcib_1(pyqs):
+    if pyqs == 1:
+        return 0.9
+    else:
+        return 0.1
+
+def p_jhvo_1(pyqs):
+    if pyqs == 1:
+        return 0.7
+    else:
+        return 0.3
+
+",False,False
+ate-hard,0.009522800000000001,0.0095,"ed_low_retention_poor = (
+    p_work_experience_limited * p_low_retention_poor_limited +
+    p_work_experience_valuable * p_low_retention_poor_valuable
+)
+
+# Compute ATE
+ate = expected_low_retention_excellent - expected_low_retention_poor
+
+# Print result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,,"effect
+
+# For simplicity, assume a base probability of 0.5 for high quality of teaching
+base_prob_high_teaching = 0.5
+change_in_prob = total_effect
+
+new_prob_high_teaching = base_prob_high_teaching + change_in_prob
+
+# Print the result to four decimal places
+print(f""{new_prob_high_teaching:.4f}"")
+```",False,False
+ate-hard,0.004346800000000026,0.0043,"ow = (p_rggu_high_given_mywz_low_ygup_low * p_ygup_low) + (p_rggu_high_given_mywz_low_ygup_high * p_ygup_high)
+
+# ATE = P(rggu_high | mywz_high) - P(rggu_high | mywz_low)
+ate = p_rggu_high_given_mywz_high - p_rggu_high_given_mywz_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.12856711,0.1286,"high_talent_low = p_severity_low * p_education_high_talent_low_severity_low + p_severity_high * p_education_high_talent_low_severity_high
+
+# Compute ATE
+ate = expected_education_high_talent_high - expected_education_high_talent_low
+
+# Print the result with four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0378,0.0378,"ies
+prob_talent_high_given_mental_high = 0.0294
+prob_talent_high_given_mental_low = 0.0672
+
+# Calculate the Average Treatment Effect (ATE) on talent
+ate = prob_talent_high_given_mental_high - prob_talent_high_given_mental_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.1885,0.1885,"treatment effect (ATE) is the difference between the probability of dpyz being low
+# when rpgn is high and the probability of dpyz being low when rpgn is low.
+ate = prob_dpyz_low_given_rpgn_high - prob_dpyz_low_given_rpgn_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0026000000000000467,0.0026,"severity high)
+
+# The ATE (Average Treatment Effect) is the difference in probabilities
+# ATE = P(blood pressure low | severity low) - P(blood pressure low | severity high)
+ate = p_low_severity_low_bp - p_high_severity_low_bp
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.026999999999999913,0.027,"`python
+# Given probabilities
+prob_grar_high_given_rnfm_high = 0.9672
+prob_grar_high_given_rnfm_low = 0.9402
+
+# Calculate the Average Treatment Effect (ATE)
+ate = prob_grar_high_given_rnfm_high - prob_grar_high_given_rnfm_low
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.005100000000000049,0.0051,"thon
+# Given probabilities
+p_talent_low_high_air_pressure = 0.3274
+p_talent_low_low_air_pressure = 0.3223
+
+# Calculate the difference in probabilities (ATE)
+ate = p_talent_low_high_air_pressure - p_talent_low_low_air_pressure
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.1729324,0.1729,"p_low)]
+
+ate = (p_gov_high_given_m_high_p_high * p_physical_high +
+       p_gov_high_given_m_high_p_low * p_physical_low -
+       p_gov_high_given_m_low_p_high * p_physical_high -
+       p_gov_high_given_m_low_p_low * p_physical_low)
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.10584078000000002,0.1058,"of dswk high when iban is low
+expected_dswk_high_iban_low = (p_dswk_high_iban_low_hawy_low * p_hawy_low) + (p_dswk_high_iban_low_hawy_high * p_hawy_high)
+
+# Compute ATE
+ate = expected_dswk_high_iban_high - expected_dswk_high_iban_low
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0353,0.0353,"```python
+# Given probabilities
+p_motivation_low_insufficient = 0.3895
+p_motivation_low_sufficient = 0.3542
+
+# Calculate the difference in probabilities (ATE)
+ate = p_motivation_low_insufficient - p_motivation_low_sufficient
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.06320000000000003,0.0632,"ion = 0.8275
+prob_work_life_balance_good_low_education = 0.7643
+
+# Calculate the Average Treatment Effect (ATE) on work-life balance
+ate = prob_work_life_balance_good_high_education - prob_work_life_balance_good_low_education
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,0.3,"stion is about whether increasing Xrjz makes Qasu more likely to be low, we'll assume that the effect is negative
+# For demonstration, we'll assume that the effect of Xrjz on Qasu is -0.3
+
+# Compute the ATE of Xrjz on Qasu
+ate = -0.3
+
+# Print the result to four decimal places
+print(f""{ate:.4f}"")
+```",False,False
+ate-hard,0.037699999999999956,0.0377,"robabilities
+prob_high_congestion_high_policies = 0.8367
+prob_low_congestion_high_policies = 0.7990
+
+# Calculate the difference in probability (ATE)
+ate = prob_high_congestion_high_policies - prob_low_congestion_high_policies
+
+# Print the result rounded to four decimal places
+print(f""{ate:.4f}"")
+```",True,True
+ate-hard,0.0,,"mple approach: compare the average Gdny when Nwyw is high vs low
+    nwyw_high = data['Nwyw'] == 1
+    nwyw_low = data['Nwyw'] == 0
+
+    gdn_high_nwyw_high = np.mean(data['Gdny'][nwyw_high])
+    gdn_high_nwyw_low = np.mean(data['Gdny'][nwyw_low])
+
+    ate = gdn_high_nwyw_high - gdn_high_nwyw_low
+   ",False,False
+nde-basic,0.034499999999999975,0.0345,"ator constant.
+# In this case, the mediator is the number of cars on the road, which is held constant.
+
+# Since the mediator is held constant, the NDE is the difference between the two probabilities
+nde = prob_abundant - prob_limited
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.2661,0.2661,"# Since the mediator (lsrx) is held constant, we assume the effect of ahpi on imah is direct,
+# and the NDE is simply the difference between the two probabilities.
+
+nde = prob_imah_high_given_ahpi_high - prob_imah_high_given_ahpi_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.384,"given_perf_high = P_satisfaction_high_given_perf_high * P_rain_high_given_satisfaction_high * P_weather_low_given_rain_high
+
+# Compute the natural direct effect (NDE)
+NDE = P_weather_low_given_perf_low - P_weather_low_given_perf_high
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.38970000000000005,0.3897,"rformance) is held constant, the effect is the difference
+# in the probability of high salary between the two levels of job experience.
+
+nde = prob_high_salary_with_abundance_job_experience - prob_high_salary_with_lack_job_experience
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.15771384000000002,0.2204,"ebsite visits on sales revenue
+# NDE = P(sales low | visits low, ad low) * P(ad low) + P(sales low | visits low, ad high) * P(ad high)
+
+p_ad_high = 1 - p_low_ad
+
+nde = p_low_visits_low_ad * p_low_ad + p_low_visits_high_ad * p_ad_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.369,0.369,"estion is low, and the probability of low weather when
+# traffic congestion is high, assuming the mediator (appearance and education)
+# is held constant.
+
+nde = p_low_weather_given_low_congestion - p_low_weather_given_high_congestion
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.58,"forecast unreliable) = 1 - P(dry | no umbrella) * P(no umbrella | unreliable)
+P_wet_given_unreliable = 1 - P_dry_given_no_umbrella * (1 - P_umbrella_given_unreliable)
+
+# Compute NDE
+NDE = P_wet_given_reliable - P_wet_given_unreliable
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.11816263000000002,,"e the mediator is kept constant, we use the probability when ijuv is high and ijuv is low, assuming mediator is constant
+
+# We use the probability when ijuv is high and ijuv is low, assuming mediator is constant
+# Since the mediator is kept constant, we use the probability when ijuv is high and ijuv",False,False
+nde-basic,0.14549999999999996,0.1455,"igh, izlq constant) - P(izlq high | ydlu low, izlq constant)
+
+# In this case, the mediator is held constant, so the effect is simply the difference in probabilities
+nde = prob_izlq_high_given_ydlu_high - prob_izlq_high_given_ydlu_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.0,"essure = Low | Government Policies = Low, Mediator = Constant)
+P_BloodPressure_Low_given_Gov_Low = P_BloodPressure_Low_given_Education_High
+
+# Compute NDE
+NDE = P_BloodPressure_Low_given_Gov_High - P_BloodPressure_Low_given_Gov_Low
+
+# Print the result with four decimal places
+print(f""{NDE:.4f}"")
+```",True,True
+nde-basic,0.10748309999999998,0.1083,"the difference in appearance low probability when stress level is high vs low, with work-life balance constant (low)
+nd_effect = p_appearance_low_given_stress_high_work_life_low - p_appearance_low_given_stress_low_work_life_low
+
+# Print the result to four decimal places
+print(f""{nd_effect:.4f}"")
+```",True,False
+nde-basic,0.4590787105560001,,"15
+p_weather_high_given_ph_high_education_low = 1 - p_weather_low_given_ph_high_education_low
+
+# For education_level_high:
+p_weather_low_given_ph_high_education_high = 0.7917
+p_weather_high_given_ph_high_education_high = 1 - p_weather_low_given_ph_high_education_high
+
+# Compute P(mental_health_low |",False,False
+nde-basic,0.07180984000000006,0.0718,"w_jiur_low
+delta_jiur_high = p_vplt_high_given_vxmf_high_jiur_high - p_vplt_high_given_vxmf_low_jiur_high
+
+# Compute the NDE as the weighted average of the differences
+nde = p_jiur_low * delta_jiur_low + p_jiur_high * delta_jiur_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.0,"effect on gecc (since we are holding gecc constant)
+# So, the effect of fywx on fguc is zero
+
+# Therefore, the answer is that fguc would not be more likely to be high when fywx is low and gecc is held constant
+
+# Print the result
+print(""The natural direct effect (NDE) of fywx on fguc is 0.0000"")
+```",True,True
+nde-basic,0.0,0.2,"=low)
+
+# Since Dhib is held constant at high when Vean is high, P(Maiw=low | Vean=high) = P_Maiw_low_given_Dhib_high
+# When Vean is low, we assume Dhib is low, so P(Maiw=low | Vean=low) = P_Maiw_low_given_Dhib_low
+
+NDE = P_Maiw_low_given_Dhib_high - P_Maiw_low_given_Dhib_low
+
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0,0.25,"w)
+p_tc_low_given_tl = p_js_high_given_tl * p_tc_low_given_js_high + (1 - p_js_high_given_tl) * p_tc_low_given_js_low
+
+# Natural Direct Effect (NDE) = P(traffic_congestion_low | talent_high) - P(traffic_congestion_low | talent_low)
+nde = p_tc_low_given_th - p_tc_low_given_tl
+
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.08298752999999999,0.078,"ir pressure value (we'll use air pressure low as it's more common)
+# So we use p_bp_high_given_income_low_air_low and p_bp_high_given_income_high_air_low
+
+nde = p_bp_high_given_income_low_air_low - p_bp_high_given_income_high_air_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.21266647999999996,0.8072,"ted) 
+#         + P(test high | understanding = deep, study = ample) * P(study = ample)
+
+# Calculate P(study = ample) = 1 - P(study = limited)
+p_study_ample = 1 - 0.4789
+
+# Calculate NDE
+nde = (0.7555 * 0.4789) + (0.8547 * p_study_ample)
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.61,"ven_R_0 = P_W_given_not_R
+P_C_given_W_0 = P_C_given_not_W
+P_C_with_R_0 = P_C_given_W_0 * P_W_given_R_0
+
+# Natural Direct Effect (NDE) is the difference between P(C) when R = 1 and R = 0, with W fixed
+NDE = P_C_with_R_1 - P_C_with_R_0
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0,1.0,"iltered = fsar[ysko_low] * ysko[ysko_low]  # Aplp when Ysko is low
+jmxb_low = jmxb[ysko_low] == 0
+
+# Compute the probability of Jmxb being low when Ysko is low
+prob_jmxb_low_given_ysko_low = np.mean(jmxb_low)
+
+# Print the result to four decimal places
+print(f""{prob_jmxb_low_given_ysko_low:.4f}"")
+```",False,False
+nde-basic,0.0,0.0,"idity is constant
+
+# But if the effect of education on humidity is not fully mediated, then the NDE would be non-zero
+# For the sake of this example, we assume that the effect of education on humidity is fully mediated
+
+# Therefore, the NDE is 0.0
+
+# Print the result
+print(""{0:.4f}"".format(0.0))
+```",True,True
+nde-basic,0.09253704999999998,0.1363,"low) * P(izlq=low)
+
+# But since izlq is kept constant at low, the formula simplifies to:
+# NDE = P(aghuhigh | jvyl=high, izlq=low) - P(aghuhigh | jvyl=low, izlq=low)
+
+nde = p_jvyl_high_izlq_low_aghuhigh - p_jvyl_low_izlq_low_aghuhigh
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.0,"z=low, we fix ypil to the value it would take when bhrz=high
+
+# So, the NDE is:
+nde = p_tltd_high_given_ypil_high - p_tltd_high_given_ypil_high
+
+# Since the mediator is fixed at the same value for both bhrz=high and bhrz=low,
+# the NDE is zero in this case
+
+# Print the result
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.2,"x_high = 0.7
+P_ojko_high_given_imah_high = 0.6
+P_ojko_high_given_lsrx_high_imah_high = 0.5
+P_ojko_high_given_lsrx_low_imah_low = 0.3
+
+# Compute the NDE
+NDE = P_ojko_high_given_lsrx_high_imah_high - P_ojko_high_given_lsrx_low_imah_low
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0938,0.0938,"diator constant) - P(qguu low | jcwu low, mediator constant)
+
+# Since the mediator is kept constant, the effect is simply the difference between the two probabilities
+nde = prob_qguu_low_given_jcwu_high - prob_qguu_low_given_jcwu_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.45," value of qbfp when xrdt and bcij are at their values given musg=high
+
+# P(qbfp=high | musg=high, mediator constant) = P(qbfp=high | xrdt=high, bcij=high) = 0.95
+# P(qbfp=high | musg=low, mediator constant) = P(qbfp=high | xrdt=low, bcij=low) = 0.5 (assumed)
+
+nde = 0.95 - 0.5
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.1079,0.1079,"robability of low grade
+# when the mediator (exam performance) is set to poor and the probability when it is set to excellent.
+nde = prob_low_grade_given_poor_exam_performance - prob_low_grade_given_excellent_exam_performance
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.16119222000000002,0.2729,"w when vsqg is high and fhbj is low,
+# with the probability when vsqg is low and fhbj is low.
+
+# The NDE is the difference between these two probabilities
+nde = p_jlwb_low_given_vsqg_high_fhbj_low - p_jlwb_low_given_vsqg_low_fhbj_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.06751214999999999,0.1591,"(watl low) + P(eqln high | mwdq high, watl high) * P(watl high)
+
+# Since P(watl high) = 1 - P(watl low)
+p_watl_high = 1 - p_watl_low
+
+# Compute NDE
+nde = (p_mwdq_high_watl_low * p_watl_low) + (p_mwdq_high_watl_high * p_watl_high)
+
+# Print result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.48,"job_satisfaction_low with probability 1 for simplicity
+p_happiness_low_given_income_low_job_low = p_happiness_low_given_job_low
+
+# Compute NDE
+nde = p_happiness_low_given_income_high_job_low - p_happiness_low_given_income_low_job_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.2814,0.2814,"isture) is held constant.
+
+# Since the mediator is held constant, the NDE is simply the difference in the
+# probability of soil moisture being moist between high and low rainfall.
+
+nde = p_soil_moist_high_rain - p_soil_moist_low_rain
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.30129700000000004,0.6702,"ales_low) * P(sales_low) + P(Q_high | air_high, sales_high) * P(sales_high)
+
+# Since sales_high = 1 - sales_low
+p_sales_high = 1 - p_sales_low
+
+# Compute NDE
+nde = p_air_high_sales_low * p_sales_low + p_air_high_sales_high * p_sales_high
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.011647120000000018,0.4553,"h)
+
+# Since p_humidity_low is given, p_humidity_high = 1 - p_humidity_low
+p_humidity_high = 1 - p_humidity_low
+
+# Compute NDE
+nde = p_exercise_low_humidity_low * p_humidity_low + p_exercise_low_humidity_high * p_humidity_high
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.10500000000000004,0.105,"wv high | tvkj high, mediator constant) - P(clwv high | tvkj low, mediator constant)
+
+# Since the mediator is kept constant, we use the given probabilities directly
+nde = prob_clwv_high_given_tvkj_high - prob_clwv_high_given_tvkj_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.15142803159999998,,"oyees_successful * P_revenue_low_many_employees_successful + P_profit_negative_high_rev_many_employees_successful * (1 - P_revenue_low_many_employees_successful)
+
+# Natural Direct Effect (NDE) is the difference in probability of profit being negative when number of employees changes from many to few",False,False
+nde-basic,0.18689416,0.0489," the mediator (tavp) is kept constant when ujtl is changed, we compare:
+# P(sund low | ujtl high, tavp low) vs P(sund low | ujtl high, tavp high)
+
+# Compute the NDE
+nde = p_sund_low_ujtl_high_tavp_low - p_sund_low_ujtl_high_tavp_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.252,"ty_low * 0.6  # P(profit = low) * P(growth | profit = low)
+
+# Step 5: Calculate NDE
+NDE = (P_growth_high_given_humidity_high + P_growth_low_given_humidity_high) - (P_growth_high_given_humidity_low + P_growth_low_given_humidity_low)
+
+# Print the result with four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0686,0.0686,"ng the mediator constant.
+# In this case, the mediator is assumed to be constant, so the NDE is simply the difference
+# between the two probabilities.
+
+nde = p_health_poor_exercise_not_enough - p_health_poor_exercise_adequate
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.07286967000000003,0.3783," 1 - P_inefficient
+
+P_efficient_high_output_inefficient = 0.3321
+P_efficient_high_output_productive = 0.4264
+
+# Compute NDE
+NDE = (P_efficient_high_output_inefficient * P_inefficient) + (P_efficient_high_output_productive * P_productive)
+
+# Print result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.3469,0.3469,"# Since the mediator is kept constant, the effect is simply the difference
+# between the probability of low yield when rainfall is small and when it is large.
+
+nde = p_low_yield_given_small_rain - p_low_yield_given_large_rain
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.019891999999999983,0.0195,"st_high_hours_many = 0.6974
+
+# Calculate the natural direct effect (NDE) of test score on grade in the class
+# NDE = E[Grade | Test=High, Hours=Few] - E[Grade | Test=Low, Hours=Few]
+
+nde = p_test_high_hours_few - p_test_low_hours_few
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,False
+nde-basic,0.0,,"=1) * P(Fsar=1) / P(Ysko=1) = 0.7 * 0.6 / 0.62 ≈ 0.6774
+# P(Fsar=0 | Ysko=1) = 1 - 0.6774 ≈ 0.3226
+# Then P(Aplp=1 | Ysko=1) = 0.8 * 0.6774 + 0.6 * 0.3226 ≈ 0.5419 + 0.1936 ≈ 0.7355
+# P(Jmxb=1 | Ysko=1) = P(Jmxb=1 | Aplp=1) * P(Aplp=1 | Ysko=1) + P(Jmxb=1 | Aplp=0) * P(Aplp=0 | Ysko=1)
+# = 0.9 * 0.7",False,False
+nde-basic,0.60769625,0.5935,"d term.
+
+# Given: P(ahlq_low | jzav_high) = 0.3075
+# So, for the first term, we use P(fekt_low | ahlq_low, jzav_high) = 0.1274
+
+# For the second term, we need P(fekt_low | ahlq_low, jzav_low) = 0.7209
+
+# Compute NDE
+nde = 0.1274 - 0.7209
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.18417512000000003,0.1842,"l_rainfall_given_high_humidity_bad_weather * p_weather_bad +
+    p_small_rainfall_given_high_humidity_good_weather * p_weather_good -
+    p_small_rainfall_given_low_humidity_bad_weather * p_weather_bad -
+    p_small_rainfall_given_low_humidity_good_weather * p_weather_good
+)
+
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.0,"e the average probability of flooding when weather is bad (holding humidity constant)
+p_flooding_bad = (p_flooding_bad_high + p_flooding_bad_low) / 2
+
+# Compute the natural direct effect (NDE)
+nde = p_flooding_good - p_flooding_bad
+
+# Print the result with four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.09009999999999996,0.0901,"ect effect (NDE) of rztp on qeld is the difference
+# in the probability of qeld being low when rztp is high vs. low,
+# assuming the mediator (mqrw) is held constant.
+
+nde = prob_qeld_low_given_rztp_high - prob_qeld_low_given_rztp_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.2761,0.2761,"g the question is asking for the difference
+# between the probability of high congestion when mental health is low and when it is high,
+# which is the natural direct effect.
+
+nde = p_high_congestion_low_mh - p_high_congestion_high_mh
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.14574965,0.3259," health on government policies
+# NDE = P(gov_high | mh_high, wlb_low) * P(wlb_low) + P(gov_high | mh_high, wlb_high) * P(wlb_high)
+
+p_wlb_high = 1 - p_wlb_low
+
+nde = (p_mh_high_wlb_low * p_wlb_low) + (p_mh_high_wlb_high * p_wlb_high)
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.40603902000000003,0.3717,"bility low | Inefficient)
+P_profit_low_given_ineff = (P_profit_low_given_prod_low_and_ineff * P_prod_low_given_inefficient) + (P_profit_low_given_prod_high_and_ineff * (1 - P_prod_low_given_inefficient))
+
+# Compute NDE
+NDE = P_profit_low_given_prod - P_profit_low_given_ineff
+
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.1155,0.1155,"ic congestion on income level
+# is calculated as the difference between the probability of low income
+# when congestion is high and when it is low.
+
+nde = p_low_income_given_high_congestion - p_low_income_given_low_congestion
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.22740000000000002,0.2274,"flooding being low when humidity is low
+# and the probability of flooding being low when humidity is high, assuming the mediator (weather conditions) is held constant.
+
+nde = p_flood_low_given_humid_low - p_flood_low_given_humid_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.1078,0.1078,"ding the mediator (mental health) constant.
+
+# Since the mediator is held constant, the NDE is simply the difference
+# between the two probabilities given.
+
+nde = p_high_performance_low_appearance - p_high_performance_high_appearance
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.1140112,0.3245,"on low) * P(education low)
+#      + P(severity low | performance low, education high) * P(education high)
+
+# Calculate P(education high)
+P_education_high = 1 - 0.5930
+
+# Calculate NDE
+NDE = (0.3650 * 0.5930) + (0.2654 * P_education_high)
+
+# Print result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.21277569000000002,0.2128,"igh = p_sales_low_given_mh_high_tcong_low - p_sales_low_given_mh_high_tcong_high
+
+# Overall NDE is the weighted average based on the probability of mental health being low or high
+nde = p_mh_low * nde_mh_low + p_mh_high * nde_mh_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.010009280000000008,0.0121,"es_given_understands_yes_studying_no = 0.8250
+p_well_prepared_yes_given_understands_no_studying_no = 0.8129
+
+# Compute NDE
+nde = p_well_prepared_yes_given_understands_yes_studying_no - p_well_prepared_yes_given_understands_no_studying_no
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.09942704000000004,0.0996,"verity high | low performance, high education)
+
+# Since the mediator (employee performance) is held constant at low, we use the probabilities
+# where performance is low and education level is changed.
+
+# Compute NDE
+nde = 0.6350 - 0.7346
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,False
+nde-basic,0.0,0.0," = high)
+
+# Since Bsaz is held constant at high, the value of P(Tava = low | Bsaz = high) is the same regardless of Vimz
+# So the NDE is zero
+
+# But to simulate the formula, we'll use the same value for both cases
+NDE = P_Tava_low_given_Bsaz_high - P_Tava_low_given_Bsaz_high
+
+print(f""{NDE:.4f}"")
+```",True,True
+nde-basic,0.10748310000000001,0.1075,"s_low_work_life_high * p_work_life_high)
+
+# Natural Direct Effect (NDE) is the difference in appearance probability when stress is changed, keeping work-life constant
+nde = p_appearance_high_stress_high - p_appearance_high_stress_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.16,"mpute P(E_high | R_high, M = P(M | R_high)) = P(E_high | M_high) * P(M_high | R_high)
+P_E_high_given_R_high = P_E_high_given_M_high * P_M_high_given_R_high
+
+# Natural Direct Effect (NDE)
+NDE = P_E_high_given_R_low - P_E_high_given_R_high
+
+# Print result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0691,0.0691,"difference
+# between the probability of twac being low when fbge is high and
+# the probability of twac being low when fbge is low, assuming the mediator is constant.
+
+nde = prob_twac_low_given_fbge_high - prob_twac_low_given_fbge_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.3,"0.6
+# P(high salary | low education) = 0.3
+
+# NDE = P(high salary | high education) - P(high salary | low education)
+P_high_salary_given_high_education = 0.6
+P_high_salary_given_low_education = 0.3
+
+nde = P_high_salary_given_high_education - P_high_salary_given_low_education
+
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.5,"gty_high_given_sywk_low = 0.3
+p_qgbu_high_given_bgty_high = 0.7
+p_qgbu_high_given_bgty_low = 0.2
+
+# Compute NDE
+nde = (p_qgbu_high_given_bgty_high * p_bgty_high_given_sywk_high) - (p_qgbu_high_given_bgty_low * p_bgty_high_given_sywk_low)
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,,"ther) / total
+        # Compute expected rainfall
+        for rain in rainfall_states:
+            p_rain = P_rainfall_given_weather[weather][rain]
+            expected_rainfall += prob * p_rain
+    return expected_rainfall
+
+# Compute the expected rainfall for hot and cold temperatures
+expected_rain",False,False
+nde-basic,0.11659999999999998,0.1166,"ility of respiratory diseases being non-existent
+# when exposure is present and when it is absent, assuming the mediator is held constant.
+
+nde = prob_respiratory_nonexistent_exposed - prob_respiratory_nonexistent_not_exposed
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.06318757,0.2404,"egative_given_profitable_saved_little * p_saved_little * p_profitable + \
+      p_negative_given_risky_saved_much * (1 - p_saved_little) * p_risky + \
+      p_negative_given_profitable_saved_much * (1 - p_saved_little) * p_profitable
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.2911074600000001,0.2864,"rain_high_high_job_satisfaction_low_performance = p_high_job_satisfaction_low_performance
+
+# Compute the NDE as the difference
+nde = p_rain_high_high_job_satisfaction_low_performance - p_rain_high_low_job_satisfaction_low_performance
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.244,0.244,"e mediator)
+
+# Since the mediator is held constant, the effect is simply the difference in the probability of bmbl being low
+# between the two levels of lqdm (low vs high)
+
+nde = p_bmdl_low_given_lqdm_low - p_bmdl_low_given_lqdm_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.3888,0.3888," the difference
+# between the probability of dtdq being low when wmll is high,
+# and the probability of dtdq being low when wmll is low, assuming the mediator is constant.
+
+nde = p_dtdq_low_given_wmll_high - p_dtdq_low_given_wmll_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.11668890000000003,0.0583,"of vxat_low when rrej is low
+E_vxat_low_rrej_low = term1 + term3
+
+# Total expected value of vxat_low when rrej is high
+E_vxat_low_rrej_high = term2 + term4
+
+# Natural Direct Effect (NDE)
+nde = E_vxat_low_rrej_low - E_vxat_low_rrej_high
+
+# Print result with four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.2896,0.2896,"ing the mediator is held constant.
+
+# Since the mediator is held constant, the NDE is the difference in the probability of bsaz being low
+# between the two levels of vimz.
+
+nde = p_bsaz_low_given_vimz_high - p_bsaz_low_given_vimz_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.16,"e P(economic_growth | no_humidity)
+P_economic_growth_given_no_humidity = P_farmer_profit_given_crop_yield * (1 - P_crop_yield_given_humidity)
+
+# Compute NDE
+NDE = P_economic_growth_given_humidity - P_economic_growth_given_no_humidity
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.2302,0.2302,"ween the probability of mffx being high when sozj is high
+# and the probability of mffx being high when sozj is low, assuming the mediator (taaz) is held constant.
+
+nde = prob_mffx_high_given_soaz_high - prob_mffx_high_given_soaz_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.34459340000000005,0.3577,"unt of exercise being low when temperature is low and quality is low
+p_amount_low_given_temp_low_quality_low = 0.6331
+
+# Step 4: Compute the NDE
+nde = p_amount_low_given_temp_high_quality_low - p_amount_low_given_temp_low_quality_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.2," zero
+# Therefore, the NDE is zero
+
+# But for demonstration, let's assume a hypothetical scenario where the effect is non-zero
+# For example, if P(owxw | wmll = low) = 0.4 and P(owxw | wmll = low) = 0.6
+
+# Compute NDE
+nde = 0.6 - 0.4
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.28," to be high when kdns is low?
+# We compare P(ftog = high | kdns = low, jazt = high) with P(ftog = high | kdns = high, jazt = high)
+
+# Compute the difference
+difference = P_ftog_high_given_jazt_high * (P_jazt_high - P_jazt_low)
+
+# Print the result to four decimal places
+print(f""{difference:.4f}"")
+```",False,False
+nde-basic,0.0,0.09,"h_given_I_low
+
+# Compute P(E_low | I_high, B = B(I_high)) = P(E_low | B_high) * P(B_high | I_high)
+P_E_low_I_high_B_high = P_E_low_given_B_high * P_B_high_given_I_high
+
+# Compute NDE
+NDE = P_E_low_I_low_B_high - P_E_low_I_high_B_high
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.36000933999999996,0.7523,"reen low | people few, weather good) * P(weather good)
+
+# Calculate P(weather good)
+p_weather_good = 1 - p_weather_bad
+
+# Calculate NDE
+nde = (p_low_sunscreen_few_bad * p_weather_bad) + (p_low_sunscreen_few_good * p_weather_good)
+
+# Print result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.0,"va_high_vimz = 0.8  # P(Tava | Bsaz high)
+
+# Compute Tava when Vimz is low (Bsaz is high)
+tava_low_vimz = 0.8  # P(Tava | Bsaz high)
+
+# The natural direct effect (NDE) is the difference in Tava when Vimz changes,
+# holding Bsaz constant.
+
+nde = tava_high_vimz - tava_low_vimz
+
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.144,"_EP_high_MD_high = P_E_high_given_MD_high * P_A_high_given_E_high * P_EP_high_given_A_high
+
+# Natural Direct Effect (NDE) = P(EP_high | MD_high, A constant) - P(EP_high | MD_low, A constant)
+NDE = P_EP_high_MD_high - P_EP_high_MD_low
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.005199999999999982,0.0052,"# holding the mediator (income) constant. In this case, the mediator is income itself,
+# so the NDE is simply the difference between the two probabilities.
+
+nde = p_high_income_given_high_education - p_high_income_given_low_education
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.1348,0.1348,"alance is the difference
+# in the probability of low work-life balance when weather is high, compared to when it is low,
+# assuming the mediator (talent) is held constant.
+
+nde = p_high_weather_low_balance - p_low_weather_low_balance
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.2826,0.2826,"erence
+# between the probability of llwq being high when bdnv is low
+# and the probability of llwq being high when bdnv is high, assuming the mediator is constant.
+
+nde = prob_llwq_high_given_bdnv_low - prob_llwq_high_given_bdnv_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.23776599999999998,0.228,"nstant at its marginal probability when gewg is changed
+# We use the probability of vate being low (p_vate_low) as the value to hold constant
+
+# Compute NDE
+nde = (p_rrch_low_given_gewg_high_vate_low - p_rrch_low_given_gewg_low_vate_low)
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.4,"robabilities for eyse when axag is high and low, with vgnx fixed
+P_eyse_high_axag = 0.7
+P_eyse_low_axag = 0.3
+
+# Compute the natural direct effect (NDE) as the difference in eyse probabilities
+NDE = P_eyse_high_axag - P_eyse_low_axag
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.0,,"SL being low when WC is high and QT is fixed
+P_SL_low_given_WC_high_and_QT_high = 0.4  # from P(SL=low | AE=high)
+P_SL_low_given_WC_high_and_QT_low = 0.7  # from P(SL=low | AE=low)
+
+# Compute the overall P(SL=low | WC=high) by weighting with QT distribution
+P_SL_low_given_WC_high = P_QT_high_given_W",False,False
+nde-basic,0.197369073942,,"high * (p_temp_low_given_market_high_talent_high * p_sev_low_temp_low['market_low_talent_high'] + p_temp_high_given_market_high_talent_high * p_sev_low_temp_high['market_low_talent_high'])
+
+# Total E[severity_low | market_low]
+e_sev_low_market_low = p_sev_low_market_low_talent_low + p_sev_low_market",False,False
+nde-basic,0.1298096,0.1298,"stress level
+
+# Compute the expected value of the difference
+nde = p_s_low * (p_js_low_given_s_low_and_r_high - p_js_low_given_s_low_and_r_low) + \
+      p_s_high * (p_js_low_given_s_high_and_r_high - p_js_low_given_s_high_and_r_low)
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.20557828000000006,0.2055,"
+# NDE = P(sund high | wkhi high, tavp low) - P(sund high | wkhi low, tavp low)
+
+# Since the mediator (tavp) is held constant at low when wkhi is changed,
+# we use the probabilities where tavp is low.
+
+# Compute NDE
+nde = 0.6700 - 0.4645
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.0,0.3,"w | kyfi=high, uoni=low)
+
+# Define the probabilities
+p_dliz_low_kyfi_low_uoni_low = 0.7
+p_dliz_low_kyfi_high_uoni_low = 0.4
+
+# Compute the natural direct effect (NDE)
+nde = p_dliz_low_kyfi_low_uoni_low - p_dliz_low_kyfi_high_uoni_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.05156296,0.2166,"Visits = P(VisitsLow | AdHigh))
+
+# Compute the NDE
+P_SalesLow_AdLow_VisitsLow = 0.3115
+P_SalesLow_AdLow_VisitsHigh = 0.0949
+P_VisitsLow_AdHigh = 0.0443
+
+# Compute the NDE
+NDE = P_SalesLow_AdLow_VisitsLow - P_SalesLow_AdLow_VisitsHigh
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-basic,0.17090436000000003,0.2244," tcfq_low)
+
+# Since tcfq is the mediator, we fix it at its value when frgy is low (tcfq_low)
+# So we use the probability when frgy is high and tcfq is low, minus the probability when frgy is low and tcfq is low
+
+nde = 0.0608 - 0.2852
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.0," is different, say P(wmll=high | lkll=high) = 0.5
+# Then P(dtdq=high | lkll=high, mediator=constant) = P(dtdq=high | wmll=high) = 0.6
+# So, the NDE is still 0.6 - 0.6 = 0.0
+
+# For demonstration, we'll compute the NDE as 0.0
+NDE = 0.0
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",True,True
+nde-basic,0.0,0.0,"ormal) - P(flood | rainfall = large, water_level = high)
+
+# Since water_level is kept constant (normal), we use the probability of flooding given water_level = normal
+# P(flood | water_level = normal) = 0.1
+
+# Therefore, the NDE is 0.1 - 0.1 = 0.0
+
+# Print the result
+print(""{0:.4f}"".format(0.0))
+```",True,True
+nde-basic,0.16091549184,0.2893,"84 * 0.0579) + (0.3916 * 0.0151)
+
+# Compute the weighted average of air pressure low when severity is low
+prob_air_low_severity_low = (0.6084 * 0.4372) + (0.3916 * 0.1646)
+
+# Compute the natural direct effect (NDE)
+nde = prob_air_low_severity_high - prob_air_low_severity_low
+
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.11680662000000003,0.1442,"d p_perf_low_given_stress_high_work_life_low
+
+# NDE = p_perf_low_given_stress_low_work_life_low - p_perf_low_given_stress_high_work_life_low
+nde = p_perf_low_given_stress_low_work_life_low - p_perf_low_given_stress_high_work_life_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-basic,0.0,0.7,"
+P_AMF_high_given_HC_high = P_AMF_high_given_HC_high
+
+# Compute the probability of high access to medical facilities when education is high and healthcare coverage is held constant
+P_AMF_high_NDE = P_AMF_high_given_HC_high
+
+# Print the result to four decimal places
+print(f""{P_AMF_high_NDE:.4f}"")
+```",False,False
+nde-basic,0.010123000000000012,0.0101,"y of radw low when fguc is high
+p_radw_low_fguc_high = (p_radw_low_given_fguc_high_gecc_low * p_gecc_low) + (p_radw_low_given_fguc_high_gecc_high * (1 - p_gecc_low))
+
+# Compute the NDE
+nde = p_radw_low_fguc_low - p_radw_low_fguc_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.15680000000000005,0.1568,"tant.
+
+# Since the mediator is held constant, the effect is simply the difference
+# in the probability of stress being high between the two weather conditions.
+
+nde = p_stress_high_given_weather_high - p_stress_high_given_weather_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.17420000000000002,0.1742,"robability of low humidity when severity is low
+# and the probability of low humidity when severity is high, assuming the mediator (blood pressure)
+# is held constant.
+
+nde = p_low_severity_low_humidity - p_high_severity_low_humidity
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-basic,0.08439999999999998,0.0844,"ompared to when income is high, assuming the mediator (employee performance)
+# is held constant. This is simply the difference between the two probabilities.
+
+nde = p_low_income_low_performance - p_high_income_low_performance
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.3330314609799999,0.3942,"mvo is low.
+
+# Compute the NDE
+bssn_low_given_vbsp_low_fmvo_low = 0.4143
+prob_kuhz_high_vbsp_high_bssn_low = 0.7086
+prob_kuhz_high_vbsp_low_bssn_low = 0.3144
+
+nde = prob_kuhz_high_vbsp_high_bssn_low - prob_kuhz_high_vbsp_low_bssn_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.08217187271199997,0.0032,"igh = 0.6404
+prob_mczg_high_wloc_low = 0.6048
+prob_snoh_low = 0.0903
+
+contribution_high = prob_mczg_high_wloc_high * prob_snoh_low
+contribution_low = prob_mczg_high_wloc_low * prob_snoh_low
+
+nde = contribution_high - contribution_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0267366,0.0267,"les_low_exercise +
+    (1 - p_low_exercise) * p_high_sales_high_exercise
+)
+
+# Natural Direct Effect (NDE) is the difference in expected job satisfaction
+nde = expected_job_satisfaction_high_sales - expected_job_satisfaction_low_sales
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.17127974999999998,0.9328,"strong] * P(Company_strong) + E[Ret_high | Loyalty_high, Company_poor] * P(Company_poor)
+
+nde = (p_ret_high_given_loyalty_high_company_strong * p_company_strong) + (p_ret_high_given_loyalty_high_company_poor * p_company_poor)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.1671,0.1671,"l direct effect (NDE) of sales performance on appearance is calculated as:
+# NDE = P(Appearance high | Sales high) - P(Appearance high | Sales low)
+
+nde = p_high_appearance_given_high_sales - p_high_appearance_given_low_sales
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.10833317,0.0254,"is high and when ap is low
+average_q_low_ap_high = (p_q_low_ap_high_mh_low + p_q_low_ap_high_mh_high) / 2
+average_q_low_ap_low = (p_q_low_ap_low_mh_low + p_q_low_ap_low_mh_high) / 2
+
+nde = average_q_low_ap_high - average_q_low_ap_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.11535218000000001,0.8352,"d pressure
+# NDE = E[Bp_low | Hum=Low, Educ=Low] * P(Educ=Low) + E[Bp_low | Hum=Low, Educ=High] * P(Educ=High)
+
+nde = (p_bp_low_given_low_hum_low_educ * p_low_education) + (p_bp_low_given_low_hum_high_educ * p_high_education)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.2,"ssume that when gljt is high, P(Fqwv=high) = 0.4
+# When gljt is low, P(Fqwv=high) = 0.2
+
+P_Fqwv_high_given_Gljt_high = 0.4
+P_Fqwv_high_given_Gljt_low = 0.2
+
+# Compute NDE
+NDE = P_Fqwv_high_given_Gljt_high - P_Fqwv_high_given_Gljt_low
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-hard,0.0,0.5,"zero
+
+# However, if we consider the effect through the indirect path (employee performance -> traffic congestion -> sales performance)
+# But since traffic congestion is held constant, the indirect path is blocked
+
+# Therefore, the NDE is zero
+
+# Print the result
+print(f""{sales_performance:.4f}"")
+```",False,False
+nde-hard,0.07950000000000002,0.0795,"r (job satisfaction) is held constant, we assume the effect
+# of job performance on salary is directly observed, and the NDE is the difference
+# between the two probabilities.
+
+nde = prob_high_salary_excellent - prob_high_salary_poor
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.31629999999999997,0.3163,"he difference in the probability of hbjn being high
+# when afwv is changed to high, while keeping the mediator constant (i.e., the effect not through the mediator)
+
+nde = prob_hbjn_high_given_afwv_high - prob_hbjn_high_given_afwv_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,,"qsd is high
+# So, P(Bqsd = low | Wakd = low) = 0.9, P(Bqsd = high | Wakd = low) = 0.1
+# P(Bqsd = low | Wakd = high) = 0.1, P(Bqsd = high | Wakd = high) = 0.9
+
+# Calculate the NDE of Zhtv on Bqsd
+# NDE = P(Bqsd = low | Zhtv = low) - P(Bqsd = low | Zhtv = high)
+
+# P(Bqsd = low | Zhtv = low) = P(Wakd =",False,False
+nde-hard,0.4162,0.4162,") of Qryh on Vluy is the difference in the probability of Vluy being high
+# when Qryh is changed from high to low, while keeping the mediator constant.
+
+# Compute the NDE
+nde = p_vluy_high_given_qryh_low - p_vluy_high_given_qryh_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.1028,0.1028,"when job performance is poor, assuming
+# the mediator (e.g., job experience, work-life balance, etc.) is held constant.
+
+nde_salary = prob_salary_low_given_job_performance_excellent - prob_salary_low_given_job_performance_poor
+
+# Print the result to four decimal places
+print(f""{nde_salary:.4f}"")
+```",True,True
+nde-hard,0.08429999999999999,0.0843,"(wakx low | fzxs high, mediator constant) - P(wakx low | fzxs low, mediator constant)
+
+# Since the mediator is kept constant, we use the given probabilities directly
+
+nde = prob_wakx_low_given_fzxs_high - prob_wakx_low_given_fzxs_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.11259999999999998,0.1126,"v on hkgp is the difference in the probability of hkgp being low
+# when rwgv is high versus when it is low, assuming the mediator (hkgp's mediator) is held constant.
+
+nde = prob_hkgp_low_given_rwgv_high - prob_hkgp_low_given_rwgv_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.0,"ability of Xtcv when Pynb is high (0.6)
+# Xtcv = Ccrq * Oome
+prob_xtcv_high_pynb = prob_ccrq * prob_oome
+
+# The natural direct effect (NDE) is the difference in Xtcv when Pynb is changed
+nde = prob_xtcv_high_pynb - prob_xtcv_low_pynb
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.017499999999999988,0.0175,"n teaching is low, holding the mediator (humidity level and weather condition)
+# constant. Since the mediator is held constant, we directly compute the difference.
+
+nde = p_high_teaching_high_education - p_low_teaching_high_education
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.196,"l direct effect (NDE) of Ueia on Rggu is the indirect effect
+# (as the direct effect of Ygup is not considered when it's held constant)
+
+# The NDE of Ueia on Rggu is the indirect effect
+nde_ueia_on_rggu = indirect_effect
+
+# Print the result to four decimal places
+print(f""{nde_ueia_on_rggu:.4f}"")
+```",False,False
+nde-hard,0.047500000000000014,0.0475,"diator constant) - P(rvnc low | pyqs low, mediator constant)
+
+# Since the mediator is kept constant, the effect is simply the difference between the two probabilities
+nde = prob_rvnc_low_given_pyqs_high - prob_rvnc_low_given_pyqs_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.35712904999999995,0.3571,"_high_appearance_high_congestion * p_high_appearance) +
+    (p_high_demand_low_appearance_high_congestion * p_low_appearance)
+) - (
+    (p_high_demand_high_appearance_low_congestion * p_high_appearance) +
+    (p_high_demand_low_appearance_low_congestion * p_low_appearance)
+)
+
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.09,"ionship for simplicity
+sales_to_education_effect = 0.3  # Increase in education level per unit increase in sales performance
+
+# Calculate the NDE
+nde = sales_to_education_effect * (sales_performance - 0.5)  # Assuming 0.5 as baseline
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.17790660000000003,0.1779,"_efficient = (
+    p_product_inefficient * p_low_cs_sales_efficient_product_inefficient +
+    p_product_innovative * p_low_cs_sales_efficient_product_innovative
+)
+
+# Compute NDE
+nde = e_low_cs_sales_ineffective - e_low_cs_sales_efficient
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0751,0.0751,"isfaction is low
+# and the probability of low loyalty when satisfaction is high, assuming the mediator (product quality, marketing) is held constant.
+
+nde = p_low_loyalty_given_low_satisfaction - p_low_loyalty_given_high_satisfaction
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.0,"bilities['Hjxq']
+    
+    # Compute the natural direct effect (NDE)
+    nde = p_wakd_low_high_hjxq - p_wakd_low
+    
+    return nde
+
+# Compute the NDE of Hjxq on Wakd
+nde = compute_natural_direct_effect(probabilities, direct_effects)
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.14859519999999996,0.1486," p_company_poor * p_financial_success_marketing_ineffective_company_poor + p_company_strong * p_financial_success_marketing_ineffective_company_strong
+
+# Compute NDE
+nde = expected_y_marketing_effective - expected_y_marketing_ineffective
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.003226731279999979,,"on is good | lung health is good, air quality is poor, respiratory symptoms is severe) * P(respiratory symptoms is severe | lung health is poor, air quality is poor) + P(lung function is good | lung health is good, air quality is poor, respiratory symptoms is mild) * P(respiratory symptoms is mild |",False,False
+nde-hard,0.24819999999999998,0.2482,"keeping the mediator constant,
+# the NDE is simply the difference between the career growth probability with high education and the baseline (low education).
+
+nde = prob_career_growth_high_education - prob_career_growth_low_education
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,,"igh * (1 - P_education_high_given_market_demand_high) * P_severity_high_given_market_demand_high +
+    (1 - P_market_demand_high_given_quality_high) * (1 - P_education_high_given_market_demand_low) * P_severity_high_given_market_demand_low +
+    P_stress_high * P_severity_high_given_stress_high + (1",False,False
+nde-hard,0.22942863999999996,0.2332," data:
+p_education_low_stress_low_physical_health_low = 0.6874
+p_education_low_stress_high_physical_health_low = 0.9206
+
+# Compute NDE
+nde = p_education_low_stress_low_physical_health_low - p_education_low_stress_high_physical_health_low
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.16,"* 0.3 * 0.8) + (0.4 * 0.7 * 0.5) + (0.6 * 0.3 * 0.3) + (0.6 * 0.7 * 0.2)
+
+    # Natural Direct Effect (NDE) of appearance on talent
+    nde = expected_talent_low - expected_talent_high
+
+    return nde
+
+# Compute and print the result
+result = compute_natural_direct_effect()
+print(f""{result:.4f}"")
+```",False,False
+nde-hard,0.2953,0.2953,"# in the probability of low humidity when rainfull is high, compared to when it is low,
+# assuming the mediator (stress level and work-life balance) are held constant.
+
+nde = p_low_humidity_high_rainfull - p_low_humidity_low_rainfull
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.11119999999999997,0.1112,"NDE) of zqnn on uawp is the difference in the probability of uawp being low
+# when zqnn is changed from high to low, while keeping the mediator constant.
+
+# Compute the NDE
+nde = p_uawp_low_given_zqnn_low - p_uawp_low_given_zqnn_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.0,"
+effect_ifoi_on_nxsv = probabilities['Nxsv'] - probabilities['Nxsv']  # Placeholder, actual computation needed
+
+# Natural Direct Effect (NDE) = effect_mjch_on_ifoi * effect_ifoi_on_nxsv
+nde = effect_mjch_on_ifoi * effect_ifoi_on_nxsv
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.15356162999999998,0.1527,"etween the probability of bqsd being low when wakd is low (with hjxq fixed at low)
+# and the probability of bqsd being low when wakd is high (with hjxq fixed at low)
+
+nde = p_bqsd_low_wakd_low_hjxq_low - p_bqsd_low_wakd_high_hjxq_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,False
+nde-hard,0.1965519,0.1966,"ute expected smkg when pnij is low
+expected_smkg_low = p_uujg_low * p_smkg_high_given_pnij_low_uujg_low + (1 - p_uujg_low) * p_smkg_high_given_pnij_low_uujg_high
+
+# Natural Direct Effect (NDE)
+nde = expected_smkg_high - expected_smkg_low
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.132,"he natural direct effect (NDE) is the difference in the probability of low mental health
+# when exercise is high vs when it is low, with the mediator held constant
+
+NDE = P_LowMentalHealth_HighExercise - P_LowMentalHealth_LowExercise
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-hard,0.008400000000000074,0.0084,"f dpyz being high when lxwf is high,
+# and the probability of dpyz being high when lxwf is low, 
+# assuming the mediator (rpgn, lluj, criy, etc.) is held constant.
+
+nde = prob_dpyz_high_given_lxwf_high - prob_dpyz_high_given_lxwf_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.41672848,0.4167,"mpute P(hum_low | job_low, health = p_health)
+p_hum_low_job_low = (p_health_low * p_hum_low_job_low_health_low) + (p_health_high * p_hum_low_job_low_health_high)
+
+# Natural Direct Effect (NDE)
+nde = p_hum_low_job_high - p_hum_low_job_low
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.42885719,0.4289,"ql_low_qevm_high_dayw_low) + ((1 - p_dayw_low) * p_vzql_low_qevm_high_dayw_high)
+
+# Natural Direct Effect (NDE) = expected_vzql_low_qevm_low - expected_vzql_low_qevm_high
+nde = expected_vzql_low_qevm_low - expected_vzql_low_qevm_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0928054,0.1639," is the difference between the probability of esp high when profit is positive and when it is negative, given company is unsuccessful
+effect = p_esp_high_profit_pos_company_unsuccessful - p_esp_high_profit_neg_company_unsuccessful
+
+# Print the result to four decimal places
+print(f""{effect:.4f}"")
+```",False,False
+nde-hard,0.0,0.0,"5
+P_employees_given_finance_inefficient = 0.6
+P_product_dev_given_finance_inefficient_employees_0_6 = 0.55
+
+# Compute NDE
+NDE = P_product_dev_given_finance_inefficient_employees_0_6 - P_product_dev_given_finance_inefficient_employees_0_6
+
+# Print result to four decimal places
+print(f""{NDE:.4f}"")
+```",True,True
+nde-hard,0.0,0.0,"
+# Assume P(isza = low | qroj = low) = 0.6 (arbitrary value)
+
+p_isza_low_glxo_high = 0.5 * 0.6
+
+# Natural Direct Effect (NDE) = P(isza = low | glxo = low) - P(isza = low | glxo = high)
+nde = p_isza_low_glxo_low - p_isza_low_glxo_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.12447925000000001,0.0773,"cise is low, we use the probability of exercise being low
+
+# Compute the effect of changing talent from high to low while keeping exercise constant
+effect = (p_talent_high_exercise_low - p_talent_low_exercise_low) * p_exercise_low
+
+# Print the result to four decimal places
+print(f""{effect:.4f}"")
+```",False,False
+nde-hard,0.0,0.72,"ion is kept constant, the effect of marketing on satisfaction is only through new customers
+# So, the NDE is marketing_to_new_customers * new_customers_to_satisfaction
+
+nde = marketing_to_new_customers * new_customers_to_satisfaction
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.0,"lues['nowk'] == 1:
+        xmsf += values['xmsf']
+    return xmsf
+
+# Compute the effect of Giov on xmsf when mediator (zflq) is kept constant
+# We'll assume zflq is kept at its default value (0)
+effect = compute_effect(0, 1, True)
+
+# Print the result to four decimal places
+print(f""{effect:.4f}"")
+```",True,True
+nde-hard,0.14689999999999998,0.1469,"n the probability of mxiv being high when fxpi is high,
+# and the probability of mxiv being high when fxpi is low,
+# assuming the mediator (baew) is held constant.
+
+nde = prob_mxiv_high_given_fxpi_high - prob_mxiv_high_given_fxpi_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,,"ow (exercise_low)
+P_job_satisfaction_high_low = 0.4
+
+# Compute job satisfaction for appearance_high (exercise_high)
+P_job_satisfaction_high_high = 0.7
+
+# Compute stress level for job satisfaction_low
+P_stress_high_low = 0.5
+
+# Compute stress level for job satisfaction_high
+P_stress_high_high = 0.8
+
+",False,False
+nde-hard,0.006755844699999998,,"fajy low)
+
+# P(kidt low | viku low, fajy low) = P(tvse low | viku low, fajy low) * P(kidt low | tvse low, viku low, fajy low) + P(tvse high | viku low, fajy low) * P(kidt low | tvse high, viku low, fajy low)
+
+# But we don't have P(tvse low | viku low, fajy low), so we use the given P(tvse low | viku",False,False
+nde-hard,0.10701910999999995,0.107,"xed
+expected_income_low_rainlow = (p_educ_low * p_income_low_given_rainlow_educlow) + (p_educ_high * p_income_low_given_rainlow_educhigh)
+
+# Natural Direct Effect (NDE)
+nde = expected_income_low_rainhigh - expected_income_low_rainlow
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.844," * customer_to_employee * employee_to_reputation
+
+# Financial -> Customer -> Product -> Reputation
+path3 = financial_to_customer * customer_to_product * product_to_reputation
+
+# NDE = path1 + path2 - path3
+nde = path1 + path2 - path3
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.14743489999999998,0.1474,"low = (
+    p_stress_low * p_appearance_low_given_ph_low_stress_low +
+    p_stress_high * p_appearance_low_given_ph_low_stress_high
+)
+
+# Natural Direct Effect (NDE)
+nde = p_appearance_low_given_ph_high - p_appearance_low_given_ph_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.39979999999999993,0.3998,"ow blood pressure when humidity is high
+# compared to when humidity is low, assuming the mediator (mental health, job satisfaction, etc.) is held constant.
+
+nde = p_low_blood_pressure_high_humidity - p_low_blood_pressure_low_humidity
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.44234419999999997,0.4423,"gh) * (P(Q_high | E_low, M_high) - P(Q_high | E_high, M_high))]
+
+nde = (
+    p_low_blood_pressure * (p_q_high_given_edu_low_blood_low - p_q_high_given_edu_high_blood_low) +
+    p_high_blood_pressure * (p_q_high_given_edu_low_blood_high - p_q_high_given_edu_high_blood_high)
+)
+
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.218,0.218,"f income
+# on market demand while holding market demand constant, the NDE is the difference
+# in the probability of market demand being low between high and low income levels.
+
+nde = p_low_demand_high_income - p_low_demand_low_income
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.11535218000000001,0.0495,"h) * P(E high) + P(BP high | H high, E low) * P(E low)
+
+nde = (p_high_blood_pressure_given_high_humidity_high_education * p_education_high) + \
+      (p_high_blood_pressure_given_high_humidity_low_education * p_education_low)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.08,"e = Low) = 0.4
+# P(Quality of Teaching = High | Education Level = High) = 0.8
+p_q_high_bp_low_sales_low = 0.7 * 0.4 * 0.8
+
+# Compute the natural direct effect (NDE)
+nde = p_q_high_bp_high_sales_low - p_q_high_bp_low_sales_low
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.222,"# So NDE = ceo_to_reputation * (1 - marketing_to_customer_satisfaction * customer_satisfaction_to_reputation)
+
+# Calculate NDE
+nd_e = ceo_to_reputation * (1 - marketing_to_customer_satisfaction * customer_satisfaction_to_reputation)
+
+# Print the result to four decimal places
+print(f""{nd_e:.4f}"")
+```",False,False
+nde-hard,0.3193832,0.3194,"_education_low * p_job_low_given_career_unfulfilling_education_low +
+    p_education_high * p_job_low_given_career_unfulfilling_education_high
+)
+
+# Compute NDE
+nde = p_job_low_given_career_fulfilling - p_job_low_given_career_unfulfilling
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.35842512000000004,0.0995,"ong, congestion light) * P(congestion light)
+#     + P(early | travel time long, congestion heavy) * P(congestion heavy)
+
+nde = (p_early_given_long_light * p_light_congestion) + (p_early_given_long_heavy * p_heavy_congestion)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.02629999999999999,0.0263,"# is the difference between the probability of overall well-being being poor
+# when mental health is poor, and when mental health is healthy.
+
+nde = prob_overall_poor_given_mental_poor - prob_overall_poor_given_mental_healthy
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.056599999999999984,0.0566,"ce the mediator is held constant, the effect is simply the difference
+# between the two probabilities of low sales given different levels of government policies.
+
+nde = p_low_sales_given_low_policies - p_low_sales_given_high_policies
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.23550000000000001,0.2355,"ction
+# when management decisions change, holding the mediator (product quality, financial performance, etc.) constant.
+
+nde = p_low_customer_satisfaction_given_poor_management - p_low_customer_satisfaction_given_effective_management
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.3251,0.3251," demand when physical health is changed, holding the mediator constant.
+
+# Since the mediator is held constant, the NDE is simply the difference between the two probabilities
+nde = p_high_demand_high_health - p_high_demand_low_health
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.18820000000000003,0.1882,"mental health being low when air pressure is high, compared to
+# when air pressure is low, assuming the mediator (other variables) are held constant.
+
+nde = p_low_mental_health_high_air_pressure - p_low_mental_health_low_air_pressure
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.37444605,0.3682,"pute the natural direct effect (NDE) of customer satisfaction on product quality
+# NDE = P(Q_high | CS_low, MD_effective) - P(Q_high | CS_low, MD_poor)
+
+nde = p_q_high_given_md_effective_and_cs_low - p_q_high_given_md_poor_and_cs_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.4,"| weather_conditions_bad) - P(rainfall_wet | weather_conditions_good)
+
+# Given probabilities
+p_weather_bad = 0.6
+p_rain_wet_given_bad = 0.7
+p_rain_wet_given_good = 0.3
+
+# Compute NDE
+nde = p_rain_wet_given_bad - p_rain_wet_given_good
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.18046500000000001,0.1999," P(khio high | drfx high, mxyu = P(mxyu low))
+
+# Compute the NDE
+p_mxyu_low = 0.3500
+p_khio_high_drfx_low_mxyu_low = 0.6392
+p_khio_high_drfx_high_mxyu_low = 0.8391
+
+nde = p_khio_high_drfx_low_mxyu_low - p_khio_high_drfx_high_mxyu_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.3,"y_illness=low, income_level=high, weather_condition=good) = 0.8
+# P(exercise=high | physical_health=low, mental_health=high, respiratory_illness=low, income_level=high, weather_condition=good) = 0.5
+
+# Compute the NDE
+nde = 0.8 - 0.5
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.112062957104,0.0869,"average probability of vpia being high when zlar is low and pmqz is low is:
+prob_vphia_high_zlar_low_pmqz_low = (0.5413 + 0.5366) / 2
+
+# Now compute the NDE
+nde = prob_vphia_high_zlar_high_pmqz_low - prob_vphia_high_zlar_low_pmqz_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.045914468564,,"58
+P_underachiever_given_academic_poor_income_high_education_high = 0.0602
+P_underachiever_given_academic_excellent_income_low_education_high = 0.0174
+P_underachiever_given_academic_excellent_income_high_education_high = 0.0013
+
+# Compute the natural direct effect (NDE) of parent's income on child's",False,False
+nde-hard,0.11399999999999999,0.114,"held constant.
+
+# Since the mediator is held constant, the NDE is simply the difference between
+# the probability of high exercise when mental health is high and when it is low.
+
+nde = p_high_mh_high_exercise - p_low_mh_high_exercise
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.42,"Weather = Good) = 0.2
+# P(Travel Time = Long | Traffic Congestion) = 0.7
+
+# So:
+# P(Travel Time = Long | Weather = Bad) = 0.8 * 0.7 = 0.56
+# P(Travel Time = Long | Weather = Good) = 0.2 * 0.7 = 0.14
+
+# NDE = 0.56 - 0.14 = 0.42
+
+# Compute and print the result
+nde = 0.56 - 0.14
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.2,"# Assume when mental health is high, air pressure is lower
+p_air_pressure_high_low_mental_health = 0.6
+p_air_pressure_high_high_mental_health = 0.4
+
+nde = p_air_pressure_high_low_mental_health - p_air_pressure_high_high_mental_health
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.12438600000000001,0.1244,"ducation_low = (
+    p_rain_high_given_education_low_air_low_weighted +
+    p_rain_high_given_education_low_air_high_weighted
+)
+
+# Natural Direct Effect (NDE)
+nde = expected_rain_high_education_high - expected_rain_high_education_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.0,"_low = 1 - P_stress_high
+
+# P(sales_high | stress_low, rainfull_high) = P(sales_high | rainfull_high)
+P_sales_high_stress_low = P_sales_high
+
+# NDE = P_sales_high - P_sales_high_stress_low
+NDE = P_sales_high - P_sales_high_stress_low
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",True,True
+nde-hard,0.1914,0.1914," low, while keeping the mediator (which in this case is qevm itself) constant.
+
+# Since the mediator is qevm, and we are keeping it constant when changing dayw, the NDE is:
+nde = p_qevm_low_given_dayw_low - p_qevm_low_given_dayw_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.16612487000000004,0.1661,"weighted by air pressure)
+expected_talent_high_bp = p_air_low * p_talent_high_given_bp_high_air_low + p_air_high * p_talent_high_given_bp_high_air_high
+
+# Natural Direct Effect (NDE)
+nde = expected_talent_high_bp - expected_talent_low_bp
+
+# Print result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.3336,0.3336,"jvh on xvnf is the difference in the probability of xvnf being high
+# when cjvh is changed from high to low, while keeping the mediator constant.
+
+# Compute the NDE
+nde = prob_xvnf_high_given_cjvh_low - prob_xvnf_high_given_cjvh_high
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.2,"m
+
+# Expected value of Ofua when Zlar is high (1)
+ofua_high = a * 1 + b * 0.5 + c
+
+# Expected value of Ofua when Zlar is low (0)
+ofua_low = a * 0 + b * 0.5 + c
+
+# Natural Direct Effect (NDE) of Zlar on Ofua
+nde = ofua_high - ofua_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.2730999999999999,0.2731," blood pressure
+# when exercise is sufficient and the probability when exercise is insufficient,
+# assuming the mediator (body weight, diet, etc.) is held constant.
+
+nde = p_low_bp_sufficient_exercise - p_low_bp_insufficient_exercise
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.2,"direct effect (NDE) of stress level on weather condition
+# NDE = P(weather_low | stress_high, mediator_constant) - P(weather_low | stress_low, mediator_constant)
+
+nde = P_weather_low_given_stress_high - P_weather_low_given_stress_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.018979879999999984,0.0129," NDE = P(rthf high | eezd high, rbye low) * P(rbye low) 
+#      - P(rthf high | eezd low, rbye low) * P(rbye low)
+
+nde = (p_rthf_high_given_eezd_high_rbye_low * p_rbye_low) - (p_rthf_high_given_eezd_low_rbye_low * p_rbye_low)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.6,"pute the NDE
+P_rainfull_high_high_employee = 0.8  # P(rainfull_high | market_demand_high, education_level_high)
+P_rainfull_high_low_employee = 0.2  # P(rainfull_high | market_demand_low, education_level_low)
+
+NDE = P_rainfull_high_high_employee - P_rainfull_high_low_employee
+
+print(f""{NDE:.4f}"")
+```",False,False
+nde-hard,0.15648338,0.1762,"mpany unsuccessful) - P(profit negative | marketing efficient, company unsuccessful)
+
+nde = p_profit_negative_given_marketing_ineffective_company_unsuccessful - p_profit_negative_given_marketing_efficient_company_unsuccessful
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.18,"icity
+        p_nxsv_low_given_eefl_high = p_nxsv_low * p_ifoi_high * p_mjch_high
+    
+    return p_nxsv_low_given_eefl_low
+
+# Compute the natural direct effect of eefl on nxsv
+n_de = compute_natural_direct_effect('low', 'constant')
+
+# Print the result to four decimal places
+print(f""{n_de:.4f}"")
+```",False,False
+nde-hard,0.0,0.335,"performance_high = P_promotion_given_academic_performance
+P_promotion_given_iq_high = P_academic_performance_high * P_promotion_given_academic_performance_high
+
+# Compute NDE
+NDE = P_promotion_given_iq_low - P_promotion_given_iq_high
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-hard,0.04290000000000005,0.0429,"
+# and the probability of appearance being low when market demand is low, assuming
+# the mediator (sales performance, stress level, etc.) is held constant.
+
+nde = p_appearance_low_given_market_high - p_appearance_low_given_market_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.1177,0.1177,"e probability of education level being low
+# when physical health is high, and when it is low (since we are keeping the mediator constant).
+
+nde = p_education_low_given_physical_health_high - p_education_low_given_physical_health_low
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.36," retention
+# NDE = P(retention_high | company_good) * P(company_good) - P(retention_high | company_poor) * P(company_poor)
+
+nde = (P_retention_high_given_good * P_company_good) - (P_retention_high_given_poor * P_company_poor)
+
+# Print the result rounded to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.13860099999999997,0.2426,"l direct effect (NDE) of employee performance on physical health
+# NDE = P(physical health low | job satisfaction low, employee performance high) - P(physical health low | job satisfaction low, employee performance low)
+nde = p1 - p2
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",False,False
+nde-hard,0.0,0.2205,"full on employee performance
+# (Assuming the mediator is held constant, so we only consider the direct path through income)
+nde_rainfull_to_employee_performance = income_effect_on_employee_performance
+
+# Print the result to four decimal places
+print(f""{nde_rainfull_to_employee_performance:.4f}"")
+```",False,False
+nde-hard,0.024988350000000006,0.025,"les low | ee low, ee_high) * P(ee_high) + P(sales low | ee low, ee_low) * P(ee_low)]
+
+nde = (
+    (p_sales_low_ee_high_ee_high * p_ee_high) + (p_sales_low_ee_high_ee_low * p_ee_low)
+) - (
+    (p_sales_low_ee_low_ee_high * p_ee_high) + (p_sales_low_ee_low_ee_low * p_ee_low)
+)
+
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.3163,0.3163,"obability of high sales when teaching quality is high
+# and the probability of high sales when teaching quality is low, assuming the mediator (exercise) is constant.
+
+nde = prob_high_sales_high_teaching - prob_high_sales_low_teaching
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.4016728982,,", js low) = 0.0743
+# Similarly, P(sales high | mh high, ap low, js low) = P(sales high | mh high, ap high, js low) = 0.0435
+
+p_sales_high_given_mh_low_ap_low_js_low = 0.0743
+p_sales_high_given_mh_high_ap_low_js_low = 0.0435
+
+# Compute P(sales high | ap low, js low)
+p_sales_high_given_ap_low_js_low =",False,False
+nde-hard,0.32698116537199995,,"- p_humidity_low) * p_education_low_temp_high_humid_high
+)
+
+# Step 2: Compute the probability of education level being low when temperature is low
+# We consider all combinations where temperature is low and humidity is low or high
+
+# For temperature low and humidity low:
+p_education_low_temp_low_hum",False,False
+nde-hard,0.31039819317800005,,"humidity, quality)] if (humidity, quality) in humidity_low else 0.0
+    # Get the probability of government policies being low given humidity, rainfull, and quality
+    p_gov_low = gov_policies_low[(humidity, 'high', quality)] if (humidity, 'high', quality) in gov_policies_low else 0.0
+    # Compute",False,False
+nde-hard,0.0,0.006," 0.9 = 0.36
+# Then, P(Wsjp=1 | Glxo=0) = P(Tsyz=1 | Glxo=0) * P(Qroj=1 | Glxo=0) = 0.4 * 0.36 = 0.144
+
+P_Wsjp_Glxo0 = (1 - P_Tsyz) * (P_Zumf * (1 - P_Adux))
+
+# Compute the natural direct effect (NDE)
+NDE = P_Wsjp_Glxo1 - P_Wsjp_Glxo0
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
+nde-hard,0.0408,0.0408,"k-life balance) is kept constant, the effect is directly the difference
+# between the probabilities of low air pressure when education level is low and high.
+
+nde = p_low_air_pressure_low_education - p_low_air_pressure_high_education
+
+# Print the result to four decimal places
+print(f""{nde:.4f}"")
+```",True,True
+nde-hard,0.0,0.65,"ic_low, mediator_constant)
+P_rainfull_high_given_low_education = 0.20
+P_rainfull_high_given_low_traffic = P_rainfull_high_given_low_education
+
+# Compute NDE
+NDE = P_rainfull_high_given_high_traffic - P_rainfull_high_given_low_traffic
+
+# Print the result to four decimal places
+print(f""{NDE:.4f}"")
+```",False,False
