@@ -358,3 +358,4 @@
 - 2026-12-19 13:10 giờ VN: R101_b (t2, ngpnguyen) chỉ có phần 14B CEI-B vì sửa nhầm build (phần thinking không vào); chuyển phần thinking 8000 token sang R101_c (nguyenpn u2). Ghi chú trong REVIEW.
 - 2026-12-19 13:50 giờ VN (06:50 UTC): kiểm tra định kỳ. Token đủ. R101_b (t2) và R101_c (u2) đang RUNNING. Không push thêm.
 - 2026-12-19 14:55 giờ VN: R101_c xong: thinking 8000 token CEI-B 50,0% và back-door 66,7% (24 câu mỗi họ); cách xa bộ đọc 49 và 31 điểm; tuyên bố baseline thinking được củng cố cho ngân sách đến 8000. R101_b (14B CEI-B) vẫn chạy.
+- 2026-12-19 15:55 giờ VN: R101_b xong: Qwen3-14B CEI-B bộ đọc 100,0% và CoT 51,0% (+49,0); cả hai họ khoảng cách không đóng ở 14B. Mọi kernel đã xong. Việc tiếp: cập nhật slide với Round 99, 100, 101 (agent opus), gói kết quả.

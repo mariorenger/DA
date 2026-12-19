@@ -1,0 +1,433 @@
+sub,nv,gold,pred,raw,ok,nvb,gen_tokens
+CEI-0.2,18,0,0,">K, D->E, D->J, D->F, D->Q, D->G, E->P, E->J, E->G, E->F, E->L, F->R, F->G, F->N, F->I, F->Q, F->O, F->L, G->H, G->I, H->I, H->J, H->O, H->M, H->R, I->P, I->M, I->J, I->N, I->K, I->R, J->R, J->P, J->Q, K->M, K->O, K->N, K->Q, K->L, L->P, L->R, L->M, M->P, M->N, N->R, N->Q, N->O, O->R, P->Q, Q->R  
+confounders: M-P, I-K, E-L, M-N, N-O, D-J, E-J, A-K, F-N, B-I, H-M, F-I, D-G, H-J  
+ask: identifiable",True,>=15,348
+CEI-0.2,7,1,1,"treatment: C  
+outcome: G  
+edges: A->F, A->E, A->G, B->D, B->E, C->E, D->E, D->F, E->F  
+confounders: E-F  
+ask: identifiable",True,<=8,57
+CEI-0.2,15,1,1," C  
+edges: A->F, A->H, A->D, A->I, A->B, A->E, B->I, B->O, B->N, B->J, B->K, B->F, B->M, B->E, C->F, C->H, C->J, C->D, C->G, D->F, D->G, D->E, E->H, E->L, E->N, E->M, F->I, F->N, F->H, F->M, F->L, F->O, F->G, G->L, G->K, G->M, G->I, H->O, H->J, H->N, H->M, H->L, I->J, I->N, J->K, J->M, J->O, K->M, L->M, M->N, M->O  
+confounders: C-J, B-E, F-L, C-H, D-F, H-N, B-O, D-G, C-G, J-K  
+ask: identifiable",True,>=15,252
+CEI-0.2,6,1,1,"treatment: A  
+outcome: A  
+edges: A->B, A->D, B->C, B->F, C->F, C->E, D->F, E->F  
+confounders: A-D  
+ask: identifiable",True,<=8,53
+CEI-0.2,15,1,1,"treatment: C  
+outcome: F  
+edges: A->D, A->H, B->L, B->O, B->G, B->K, B->N, B->H, C->H, C->D, D->L, D->J, D->F, D->M, E->J, E->G, E->K, E->L, F->K, G->O, G->M, G->H, H->L, H->M, H->J, H->K, I->N, I->L, I->O, I->J, J->K, J->N, J->O, K->M, K->N, L->O, N->O  
+confounders: J-K, I-N, D-J, E-L, B-L, C-H, A-H  
+ask: identifiable",True,>=15,187
+CEI-0.2,15,0,0,"treatment: G  
+outcome: K  
+edges: A->J, A->D, A->N, A->G, A->B, A->H, A->K, B->I, B->K, B->H, B->L, B->D, C->D, C->G, C->O, C->H, C->E, D->E, D->F, D->I, D->O, D->G, D->K, E->H, E->L, E->J, E->O, E->M, F->H, F->L, F->N, F->M, F->I, G->H, G->M, G->O, G->I, H->N, H->J, I->K, I->J, J->M, K->L, K->O, L->O, L->N, M->O  
+confounders: L-N, D-F, G-I, D-E, L-O, A-H, F-N, A-D, F-H  
+ask: identifiable",True,>=15,233
+CEI-0.2,15,0,0," A->I, A->B, B->J, B->H, B->F, B->E, B->I, B->C, B->M, B->K, C->I, C->H, C->E, C->N, C->F, D->E, D->J, D->H, D->K, D->F, D->O, D->L, D->M, E->N, E->M, E->K, E->L, E->G, F->M, F->G, F->N, F->O, G->K, G->O, G->J, G->L, G->M, G->N, H->K, H->J, H->L, I->K, I->L, I->O, J->O, J->M, K->N, K->M, L->O, L->N, M->N, N->O  
+confounders: G-K, L-O, J-M, F-O, I-K, C-H, E-N, B-C, G-L, D-H, A-L  
+ask: identifiable",True,>=15,275
+CEI-0.2,8,1,1,"treatment: D  
+outcome: E  
+edges: A->B, A->E, A->H, A->C, A->G, B->E, B->D, C->E, D->G, D->F, D->H, E->H  
+confounders: A-G, C-E  
+ask: identifiable",True,<=8,72
+CEI-0.2,20,0,0," I->T, I->R, I->M, J->R, J->T, J->Q, J->P, J->L, J->S, K->L, K->S, K->R, K->T, K->M, K->N, L->T, L->S, L->O, L->N, L->R, M->P, M->O, M->S, M->R, M->Q, N->O, N->Q, N->R, N->S, N->P, O->R, O->S, O->P, O->Q, O->T, P->R, P->Q, P->T, P->S, Q->T, R->S, R->T  
+confounders: G-R, A-K, K-S, B-O, G-J, R-T, B-P, D-S, K-L, K-M, K-T, E-T, F-I, H-J, C-D, L-O, O-P, A-P, E-K, B-E, E-O, C-I, K-R  
+ask: identifiable",True,>=15,563
+CEI-0.2,20,0,0," F->P, F->M, F->S, G->N, G->S, G->Q, G->P, G->L, G->T, H->M, H->T, H->N, H->O, H->S, H->K, I->L, I->K, I->J, I->R, I->M, I->P, I->N, J->T, J->O, J->M, K->O, K->Q, K->M, K->P, K->L, K->R, K->S, L->Q, M->O, M->Q, M->T, M->P, N->S, O->T, O->Q, O->R, O->S, P->S, P->T, P->Q, Q->S, S->T  
+confounders: I-L, H-K, K-R, A-M, P-Q, L-Q, B-O, G-T, G-S, M-Q, K-M, K-P, A-G, D-H, H-O, D-N, N-S  
+ask: identifiable",True,>=15,409
+CEI-0.2,19,1,1," A->L, B->E, B->F, B->R, B->S, B->K, B->O, B->D, C->Q, C->L, C->H, C->D, C->M, C->P, C->S, C->R, C->F, D->L, D->M, D->I, E->J, E->M, E->S, E->F, E->I, F->G, F->O, F->R, F->I, F->N, F->K, G->R, G->P, H->S, H->N, H->Q, H->I, H->M, I->R, I->L, I->S, J->S, J->Q, K->M, L->N, L->Q, L->R, M->R, O->P, O->S, P->Q, Q->R  
+confounders: P-Q, B-D, I-L, D-I, H-N, C-R, C-Q, F-K, Q-R, H-S, L-Q  
+ask: identifiable",True,>=15,279
+CEI-0.2,9,0,0,"treatment: D  
+outcome: I  
+edges: A->C, A->E, A->B, B->I, B->D, B->G, B->H, C->I, C->F, C->D, C->E, D->I, D->F, E->F, F->G, F->H, G->H, G->I, H->I  
+confounders: C-I, F-H, D-I  
+ask: identifiable",True,9-14,103
+CEI-0.2,17,1,1," E->F, E->G, F->G, F->M, F->K, F->I, F->L, F->N, F->J, F->P, F->O, G->N, G->H, G->J, G->K, G->Q, H->L, H->P, H->N, H->O, I->O, I->M, I->Q, I->L, I->K, J->K, J->N, J->L, J->O, J->Q, K->L, K->N, K->M, K->O, K->P, L->Q, L->P, L->M, L->O, M->N, M->O, N->O, N->P, N->Q, O->P, O->Q, P->Q  
+confounders: F-J, H-L, I-M, F-K, J-Q, C-E, B-K, L-Q, N-Q, H-O, J-O, B-L, G-N, F-M, F-O, K-P, K-N  
+ask: identifiable",True,>=15,413
+CEI-0.2,18,0,0,", E->L, E->Q, F->J, F->O, F->R, F->P, F->Q, F->H, G->Q, G->P, G->H, G->O, G->N, G->I, H->P, H->L, H->I, H->R, H->M, H->K, H->J, I->R, I->N, I->J, I->Q, J->K, J->M, J->Q, K->Q, K->R, K->O, K->P, L->N, L->Q, L->M, L->P, M->O, M->R, M->P, M->Q, N->Q, N->O, O->P, O->Q, O->R, P->Q  
+confounders: E-L, G-O, H-I, I-R, J-Q, M-O, K-R, F-J, G-I, K-Q, I-J, F-O, C-Q, C-J, C-D, A-O, G-N, L-N  
+ask: identifiable",True,>=15,448
+CEI-0.2,18,0,0,"treatment: B  
+outcome: Q  
+edges: A->K, B->F, B->P, B->Q, B->K, B->J, C->H, C->J, C->K, C->N, D->P, D->Q, D->K, D->J, D->H, D->R, D->E, E->L, E->N, E->G, E->P, E->K, E->Q, F->G, F->P, F->O, G->N, G->H, G->R, H->Q, H->L, H->I, I->L, I->Q, J->Q, L->O, L->N, M->Q, N->P, O->Q  
+confounders: B-Q, D-K, D-E, G-H, B-K, H-Q, G-N, E-L  
+ask: identifiable",True,>=15,202
+CEI-0.2,17,0,0,"treatment: A  
+outcome: F  
+edges: A->C, A->M, A->F, A->Q, B->E, B->O, B->C, C->O, C->L, C->G, D->Q, D->L, E->L, E->M, E->J, E->Q, F->O, F->K, F->Q, H->M, H->P, H->K, H->I, I->P, J->O, K->P, L->M, N->Q, N->P  
+confounders: H-P, C-G, C-O, A-F, E-J  
+ask: identifiable",True,>=15,149
+CEI-0.2,12,0,0,"treatment: B  
+outcome: H  
+edges: A->J, A->H, A->I, A->K, A->B, A->G, A->L, B->F, B->D, B->L, C->D, C->K, C->L, D->I, D->E, D->G, D->H, E->I, E->K, E->L, F->J, F->H, F->G, G->K, G->I, I->K, I->J  
+confounders: G-I, B-D, F-G, B-L, C-L  
+ask: identifiable",True,9-14,141
+CEI-0.2,17,0,0,"treatment: F  
+outcome: P  
+edges: A->O, A->B, A->Q, B->K, B->Q, B->O, B->G, C->O, C->G, C->Q, C->L, C->N, D->H, E->J, E->K, E->O, E->M, E->L, E->I, F->H, F->N, F->K, F->G, F->M, G->J, G->O, G->I, H->N, H->K, H->Q, H->J, H->I, H->P, I->L, I->O, I->Q, K->M, L->P, L->M, M->O, O->P  
+confounders: E-J, O-P, G-O, F-K, C-Q, H-P, E-L, L-P  
+ask: identifiable",True,>=15,206
+CEI-0.2,17,1,1,", B->M, B->Q, B->N, B->O, B->J, C->J, C->L, C->M, C->K, C->N, C->H, C->Q, D->F, D->I, D->N, D->J, E->M, E->I, E->H, E->N, E->L, E->K, F->K, F->L, F->Q, F->N, G->I, G->J, G->Q, G->N, H->N, I->O, I->L, I->Q, I->M, I->J, J->O, J->N, J->Q, J->P, K->L, K->M, K->O, L->M, M->P, M->Q, N->Q, N->O, N->P, O->P, O->Q  
+confounders: A-L, G-Q, D-I, B-J, F-N, D-J, B-I, B-O, C-H, E-H, B-M, F-Q  
+ask: identifiable",True,>=15,294
+CEI-0.2,15,0,0,"treatment: D  
+outcome: K  
+edges: A->E, A->M, A->J, A->O, A->K, B->H, B->M, B->L, B->J, C->D, C->E, C->J, C->K, C->I, C->G, D->O, D->J, D->E, D->L, D->G, E->G, E->H, F->J, F->L, F->I, F->N, G->O, G->H, G->L, G->M, H->J, H->I, H->O, H->K, I->M, I->K, K->L, L->O, L->M, M->O  
+confounders: F-J, A-J, D-E, H-O, E-H, K-L, D-L, G-O  
+ask: identifiable",True,>=15,202
+CEI-0.2,5,1,1,"treatment: D  
+outcome: C  
+edges: A->C, A->B, B->D, B->E, B->C, C->D, D->E  
+confounders: B-D  
+ask: identifiable",True,<=8,49
+CEI-0.2,8,1,1,"treatment: B  
+outcome: D  
+edges: A->H, A->C, A->F, A->E, B->E, B->G, B->D, B->F, C->E, C->D, C->F, C->H, D->G, D->E, E->G, F->H, G->H  
+confounders: D-G, E-G, F-H  
+ask: identifiable",True,<=8,95
+CEI-0.2,14,1,1,"treatment: N  
+outcome: N  
+edges: A->N, A->H, A->K, A->C, B->D, B->J, B->E, B->M, B->C, B->N, B->H, B->I, B->F, C->D, C->L, C->E, D->E, D->G, D->L, D->N, E->I, E->L, E->J, F->I, G->H, H->K, H->M, I->J, I->M, J->K, J->L, J->M, L->M, M->N  
+confounders: B-H, M-N, G-H, D-G, J-L, C-D  
+ask: identifiable",True,9-14,172
+CEI-0.2,18,1,1,"N, G->J, G->R, H->N, H->O, H->J, H->L, H->R, H->M, H->Q, H->K, I->J, I->N, I->L, I->Q, I->O, I->M, I->R, J->O, J->Q, J->L, J->K, J->M, K->Q, K->N, K->R, K->L, K->P, L->Q, L->M, L->O, L->P, M->O, M->P, M->R, M->N, M->Q, N->P, N->Q, N->O, N->R, O->R, O->P, O->Q, P->Q, P->R  
+confounders: H-K, C-N, K-N, K-P, F-I, M-P, I-N, E-O, B-I, L-Q, B-D, L-O, G-R, I-L, G-H, B-N, H-L, B-L, I-Q  
+ask: identifiable",True,>=15,467
+CEI-0.2,11,1,1,"treatment: K  
+outcome: J  
+edges: A->I, A->B, A->F, A->K, A->G, B->C, C->G, D->E, D->H, D->G, E->J, E->F, F->I, F->K, H->I  
+confounders: B-C, A-I, F-I  
+ask: identifiable",True,9-14,87
+CEI-0.4,6,1,1,"treatment: C  
+outcome: C  
+edges: A->D, A->C, A->E, A->B, B->C, B->E, B->D, C->F, C->D, E->F  
+confounders: E-F, C-F, B-D, A-E  
+ask: identifiable",True,<=8,70
+CEI-0.4,7,1,1,"treatment: D  
+outcome: D  
+edges: A->D, A->E, A->F, A->G, A->B, A->C, B->E, B->D, B->G, C->D, C->F, C->E, C->G, F->G  
+confounders: A-C, A-B, B-E, A-F, C-F  
+ask: identifiable",True,<=8,89
+CEI-0.4,12,0,0,"treatment: C  
+outcome: G  
+edges: A->F, A->K, A->L, A->E, A->D, A->C, A->J, B->K, B->J, B->H, B->D, B->I, B->C, C->K, C->G, C->L, C->F, C->H, C->J, D->K, D->L, D->I, D->H, E->K, E->I, E->J, E->L, E->G, F->K, F->I, F->L, F->H, G->H, G->L, G->I, H->K, H->J, H->L, I->L, I->K, J->K  
+confounders: J-K, E-G, A-E, B-H, D-I, A-F, F-K, A-L, A-J, C-G, B-J, H-L, H-J, A-D, C-L, D-K  
+ask: identifiable",True,9-14,230
+CEI-0.4,5,0,0,"treatment: C  
+outcome: E  
+edges: A->C, A->B, A->E, B->D, C->E  
+confounders: B-D, C-E  
+ask: identifiable",True,<=8,44
+CEI-0.4,8,1,1,"treatment: F  
+outcome: C  
+edges: A->B, A->C, A->H, A->D, A->F, B->D, B->C, B->G, B->H, B->F, C->G, C->E, D->E, D->H, E->H, F->H  
+confounders: A-C, F-H, A-H, B-G, B-F, C-E  
+ask: identifiable",True,<=8,100
+CEI-0.4,9,0,0,"treatment: C  
+outcome: I  
+edges: A->G, A->E, B->F, B->E, C->E, C->I, C->G, D->G, E->F, G->H, G->I  
+confounders: C-I, E-F, C-G, A-G  
+ask: identifiable",True,9-14,74
+CEI-0.4,12,0,0,"treatment: B  
+outcome: F  
+edges: A->C, A->F, A->E, A->K, A->B, A->J, A->D, B->F, B->D, B->I, B->G, B->C, B->L, B->J, C->H, C->E, C->K, C->G, D->F, D->G, E->J, E->K, E->I, F->I, F->K, F->J, F->L, F->G, G->I, G->L, H->K, I->L, I->K, I->J, J->K  
+confounders: B-I, I-J, A-C, C-G, E-K, B-F, A-K, B-D, F-G, G-I, A-D, B-L, C-H, B-G  
+ask: identifiable",True,9-14,200
+CEI-0.4,18,1,1,">F, D->H, D->P, D->M, D->R, D->I, D->K, E->P, E->N, E->H, E->F, E->K, E->R, F->N, F->K, G->O, G->K, G->M, H->K, H->R, I->R, I->O, I->M, J->Q, J->N, J->L, J->O, K->M, K->P, L->R, L->O, L->P, M->N, N->O, N->P, O->R, O->P, P->Q, P->R, Q->R  
+confounders: N-O, F-K, C-F, A-K, C-G, D-P, J-Q, E-K, C-M, J-N, D-I, O-P, J-O, L-O, A-G, B-L, A-L, D-M, C-P, A-O, H-K, K-P, I-R, C-I, N-P, C-D  
+ask: identifiable",True,>=15,364
+CEI-0.4,11,0,0,"treatment: C  
+outcome: G  
+edges: A->C, A->D, A->J, A->H, A->E, A->K, B->H, B->E, C->J, C->E, C->I, C->G, C->H, D->F, F->G, F->K, G->I, G->K, H->J, I->K  
+confounders: A-D, G-K, H-J, G-I, C-G, A-K, D-F, C-J  
+ask: identifiable",True,9-14,122
+CEI-0.4,8,0,0,"treatment: C  
+outcome: F  
+edges: A->C, A->D, A->B, A->F, A->E, C->F, C->D, C->G, C->E, C->H, D->F, E->G, F->H, F->G, G->H  
+confounders: F-G, C-D, A-C, C-H, A-D, C-G  
+ask: identifiable",True,<=8,96
+CEI-0.4,6,1,1,"treatment: C  
+outcome: F  
+edges: A->F, A->C, A->D, B->D, C->E  
+confounders: A-D, A-C  
+ask: identifiable",True,<=8,44
+CEI-0.4,17,0,0," C->I, C->Q, C->F, C->O, D->N, D->M, D->J, D->I, D->L, D->K, D->E, D->O, E->J, E->L, E->O, E->I, E->P, F->O, F->I, G->H, G->K, G->N, G->I, H->K, H->M, H->O, I->Q, I->M, I->J, J->N, J->K, J->Q, J->L, K->P, K->O, K->N, L->N, M->Q, M->N, N->O, N->Q, O->P  
+confounders: G-I, B-F, G-K, E-I, D-I, D-J, I-M, H-M, E-P, G-N, N-O, C-G, A-F, G-H, D-K, J-L, C-O, E-L, D-E, K-P, B-Q, A-E, A-D  
+ask: identifiable",True,>=15,323
+CEI-0.4,8,0,0,"treatment: B  
+outcome: F  
+edges: A->F, A->H, B->C, B->F, B->G, B->D, C->D, C->E, C->F, D->H, D->E, E->F, E->H, F->G, F->H  
+confounders: E-H, E-F, B-C, C-F, D-E, C-D  
+ask: identifiable",True,<=8,96
+CEI-0.4,9,1,1,"treatment: H  
+outcome: G  
+edges: A->E, A->I, A->B, A->H, A->C, B->H, B->G, B->I, B->C, C->H, C->F, C->G, C->E, C->D, D->E, D->F, D->I, E->I, E->G, F->H, G->I, G->H, H->I  
+confounders: A-I, F-H, D-F, B-I, G-H, E-G, C-D, G-I, C-H  
+ask: identifiable",True,9-14,137
+CEI-0.4,8,1,1,"treatment: C  
+outcome: C  
+edges: A->E, A->F, A->D, B->D, B->E, B->C, B->F, C->H, C->E, C->F, D->E, D->G, E->F, E->G, F->H, G->H  
+confounders: B-E, D-G, A-D, A-F, C-E, E-G  
+ask: identifiable",True,<=8,100
+CEI-0.4,6,0,0,"treatment: A  
+outcome: E  
+edges: A->E, A->C, B->D, C->F, C->D  
+confounders: A-E, B-D  
+ask: identifiable",True,<=8,44
+CEI-0.4,19,0,0,"C->D, C->K, C->P, D->M, D->H, D->Q, D->N, E->R, E->O, E->K, E->F, E->N, F->G, F->I, F->K, F->M, F->O, G->S, G->Q, G->H, G->K, G->O, H->K, H->I, H->M, H->L, I->N, I->S, I->K, J->P, J->S, J->K, K->P, K->L, K->O, K->N, L->Q, M->P, O->P, O->S, P->Q, Q->R, R->S  
+confounders: G-K, B-P, A-K, E-R, R-S, F-K, F-M, I-K, I-N, Q-R, B-R, E-K, B-L, K-P, A-N, I-S, A-R, O-S, K-O, M-P, H-L, F-I  
+ask: identifiable",True,>=15,312
+CEI-0.4,10,0,0,"treatment: B  
+outcome: G  
+edges: A->I, A->C, A->E, A->G, B->F, B->D, B->H, B->G, B->E, B->J, B->I, C->G, D->I, D->G, F->J, F->G, G->I, H->J, I->J  
+confounders: D-I, A-E, B-J, B-G, A-C, G-I, B-I  
+ask: identifiable",True,9-14,115
+CEI-0.4,8,1,1,"treatment: C  
+outcome: E  
+edges: A->H, A->D, B->H, B->D, B->C, C->H, C->G, C->D, D->H, D->G, D->F, E->G, F->G, F->H, G->H  
+confounders: D-H, D-G, C-G, E-G, F-G, G-H  
+ask: identifiable",True,<=8,96
+CEI-0.4,18,0,0,">P, E->G, E->I, E->O, E->L, E->P, F->H, F->N, F->J, F->K, G->L, G->H, G->R, G->Q, G->M, H->K, H->Q, H->P, H->M, H->L, I->P, I->N, I->Q, I->L, J->O, J->P, J->R, J->K, J->N, K->O, K->P, K->L, K->R, L->M, L->N, L->Q, M->R, N->P, N->Q, O->Q  
+confounders: D-F, E-G, G-H, J-N, C-L, D-I, C-G, A-I, E-L, M-R, D-L, O-Q, E-I, J-P, F-H, N-P, B-D, J-O, C-I, B-G, J-K, I-L, C-J, G-R, J-R, I-Q  
+ask: identifiable",True,>=15,360
+CEI-0.4,8,0,0,"treatment: A  
+outcome: C  
+edges: A->E, A->F, A->C, B->C, B->G, B->E, B->F, C->H, C->E, D->G, D->F, D->H, E->H, F->G, F->H, G->H  
+confounders: C-E, F-H, A-F, F-G, A-C, B-G  
+ask: identifiable",True,<=8,100
+CEI-0.4,8,1,1,"treatment: A  
+outcome: F  
+edges: A->D, A->C, A->H, A->E, B->C, B->E, B->H, B->G, C->F, C->E, C->D, C->G, D->G, D->H, D->F, D->E, E->H, E->G, F->G, F->H  
+confounders: D-G, A-E, C-G, B-G, F-H, D-E, D-H, D-F  
+ask: identifiable",True,<=8,122
+CEI-0.4,8,1,1,"treatment: F  
+outcome: D  
+edges: A->E, A->C, A->D, A->B, B->D, B->H, B->G, B->F, B->E, B->C, C->F, C->G, D->G, D->H, D->E, E->H, E->G, E->F  
+confounders: E-H, C-F, B-E, D-G, C-G, B-C, A-E  
+ask: identifiable",True,<=8,111
+CEI-0.4,7,0,0,"treatment: B  
+outcome: E  
+edges: A->G, A->D, A->C, A->B, A->F, B->D, B->G, B->C, B->E, C->G, C->E, C->F, D->G, D->E, E->G  
+confounders: E-G, A-B, C-F, B-E, A-C, D-G  
+ask: identifiable",True,<=8,96
+CEI-0.4,5,1,1,"treatment: B  
+outcome: C  
+edges: A->C, A->D, B->C, C->E, D->E  
+confounders: D-E, A-D  
+ask: identifiable",True,<=8,44
+CEI-0.6,15,1,1,", D->I, E->I, E->J, E->L, E->K, E->G, F->M, F->K, F->O, F->I, F->N, F->L, G->K, G->N, G->L, H->I, H->L, H->J, I->J, I->O, I->L, J->N, J->O, J->L, K->M, K->N, L->N, L->O, M->N, M->O, N->O  
+confounders: C-E, J-L, G-K, A-D, M-N, C-K, E-K, B-K, J-O, D-L, A-J, A-E, E-G, D-G, D-E, D-I, I-L, C-O, K-N, C-J, D-H, D-F, J-N, F-I, B-I, F-L, F-K, F-N, B-G, L-N, C-M, E-I, K-M, B-J, C-N, M-O  
+ask: identifiable",True,>=15,366
+CEI-0.6,9,0,0,"treatment: C  
+outcome: H  
+edges: A->E, A->H, A->F, B->D, B->E, B->I, B->H, B->C, C->E, C->G, C->H, C->I, C->D, C->F, D->I, E->G, E->I, E->H, E->F, F->H, F->I, F->G  
+confounders: A-H, B-H, E-G, A-E, C-E, C-I, C-D, B-E, E-H, E-F, B-I, B-C, D-I  
+ask: identifiable",True,9-14,145
+CEI-0.6,7,0,0,"treatment: C  
+outcome: D  
+edges: A->G, A->F, B->E, B->D, C->F, C->E, C->D, C->G, D->E, D->F, F->G  
+confounders: D-E, C-D, A-F, D-F, C-G, B-E  
+ask: identifiable",True,<=8,80
+CEI-0.6,18,0,0,"utcome: O  
+edges: A->O, A->N, B->P, B->D, B->J, B->F, B->I, B->E, C->G, C->H, C->M, C->O, D->L, D->H, D->I, E->L, E->H, E->R, F->Q, F->M, F->R, F->G, G->N, G->L, G->R, G->Q, H->Q, I->M, I->J, I->Q, J->O, J->L, K->M, K->N, M->N, M->Q, N->Q, O->Q, Q->R  
+confounders: J-L, E-L, A-N, K-M, I-M, B-J, F-Q, F-G, B-D, C-G, C-M, B-I, G-L, F-M, Q-R, B-E, K-N, E-R, B-F, B-P, C-O, D-H, F-R  
+ask: identifiable",True,>=15,243
+CEI-0.6,19,0,0,", F->K, F->J, F->I, F->G, G->O, G->P, H->I, H->N, I->S, I->P, I->K, I->O, J->S, J->Q, J->K, J->O, J->M, K->R, K->S, L->M, L->P, M->N, M->P, N->O, N->R, N->S, N->P, O->Q, O->R, P->R, P->S  
+confounders: G-O, I-K, B-H, M-P, H-N, D-E, L-M, E-O, K-R, M-N, B-F, A-G, I-O, C-O, J-O, F-K, N-O, C-F, C-Q, K-S, N-R, O-Q, J-M, A-I, A-R, B-P, N-P, I-S, G-P, A-S, E-P, P-R, B-G, N-S, F-I, P-S  
+ask: identifiable",True,>=15,366
+CEI-0.6,18,1,1,"treatment: O  
+outcome: O  
+edges: A->B, A->K, A->R, A->I, B->K, C->D, D->G, E->P, F->P, F->M, G->Q, G->I, G->P, H->M, I->K, J->M, K->Q, K->L, L->N, L->Q, M->R, N->R, O->Q  
+confounders: H-M, K-Q, J-M, I-K, A-I, N-R, G-Q, F-M, A-B, C-D, G-I, O-Q, L-Q  
+ask: identifiable",True,>=15,149
+CEI-0.6,17,0,0,", J->O, J->Q, K->Q, K->M, K->O, K->L, L->N, L->M, L->Q, M->P, M->N, M->O, N->Q, N->O, O->P, P->Q  
+confounders: D-L, C-H, B-Q, I-M, K-L, D-O, N-Q, B-E, A-L, C-P, A-J, E-I, H-K, G-L, M-P, H-J, H-M, E-Q, H-P, I-N, D-J, H-I, O-P, L-Q, A-Q, G-P, J-O, J-Q, B-P, D-P, K-O, K-Q, A-I, D-I, H-Q, D-N, G-N, A-K, B-J, F-H, I-O, D-K, D-M, L-M, A-M, G-O, C-K, G-I, G-J, I-K, E-K, J-M, D-Q, C-M  
+ask: identifiable",True,>=15,540
+CEI-0.6,11,1,1,"treatment: I  
+outcome: A  
+edges: A->H, A->F, A->D, A->G, A->E, B->D, B->J, B->K, B->I, B->C, B->H, C->D, C->K, C->H, C->F, D->E, D->J, D->K, D->F, D->I, E->I, E->F, F->J, F->G, G->K, G->J, H->K, I->K, J->K  
+confounders: G-K, D-E, C-F, H-K, C-D, J-K, F-J, B-I, E-F, C-H, E-I, F-G, B-K, D-I, A-H, B-C, A-F  
+ask: identifiable",True,9-14,185
+CEI-0.6,20,1,1,">M, I->T, I->J, I->Q, I->R, J->M, J->Q, J->N, J->K, K->P, K->L, L->Q, L->O, L->M, L->P, L->N, M->T, M->P, M->S, N->O, N->Q, N->S, N->R, O->R, O->S, Q->T, Q->S, Q->R, R->S, S->T  
+confounders: H-K, N-S, A-N, H-I, R-S, L-P, E-P, A-M, E-T, L-O, I-R, E-R, A-H, S-T, I-Q, A-G, L-M, O-S, D-L, O-R, A-J, E-N, I-J, N-R, J-N, C-K, M-S, Q-R, C-E, B-E, I-M, H-S, D-H, C-F, A-K, Q-S, H-J, K-P  
+ask: identifiable",True,>=15,388
+CEI-0.6,6,0,0,"treatment: D  
+outcome: E  
+edges: A->F, A->D, B->D, B->C, B->E, B->F, C->D, C->F, D->E, D->F  
+confounders: B-C, B-D, B-E, D-F, A-D, B-F  
+ask: identifiable",True,<=8,76
+CEI-0.6,19,1,1,", G->S, G->N, H->K, H->L, H->S, H->I, I->O, I->Q, J->O, K->M, K->O, K->Q, L->S, L->M, L->N, L->P, L->R, L->Q, M->S, N->O, N->R, N->S, O->S, O->R, P->Q, Q->S  
+confounders: D-R, N-O, B-C, E-O, D-P, C-F, E-K, I-Q, G-O, K-Q, E-Q, B-I, K-O, A-D, C-D, F-L, L-R, O-R, A-H, D-O, D-L, P-Q, B-P, C-I, L-M, C-H, L-S, L-P, E-I, B-R, H-S, F-M, D-F, G-P, H-K, E-G, L-Q, A-L, D-N, D-S, B-M, C-G  
+ask: identifiable",True,>=15,424
+CEI-0.6,14,1,1,"F, A->L, A->E, A->K, A->D, A->I, B->J, B->H, B->E, B->G, B->I, B->C, C->F, C->I, C->E, D->K, D->L, D->F, D->N, E->M, E->N, E->I, E->H, E->L, E->K, F->J, F->N, F->L, F->I, G->J, G->H, G->K, H->L, H->N, H->J, H->I, J->M, J->L, K->L, K->N, M->N  
+confounders: E-L, M-N, E-I, G-H, F-I, H-I, A-K, A-B, A-D, E-N, H-L, B-H, D-N, E-K, K-L, B-G, B-J, G-J, A-E, A-F, B-I, C-F, H-J, E-H, F-J  
+ask: identifiable",True,9-14,261
+CEI-0.6,15,0,0,"treatment: D  
+outcome: L  
+edges: A->D, A->M, A->B, B->K, B->H, B->M, B->L, C->D, C->H, C->J, C->N, C->I, D->F, D->I, D->J, D->E, E->N, E->I, E->O, F->J, G->H, H->K, H->M, H->J, I->N, I->O, I->L, I->K, K->M, L->M, L->N, M->O  
+confounders: A-B, H-J, F-J, A-D, I-K, I-O, B-M, H-M, M-O, D-E, C-N, C-D, D-I, C-I, D-F, E-N, E-I, E-O, D-J  
+ask: identifiable",True,>=15,203
+CEI-0.6,8,1,1,"treatment: A  
+outcome: B  
+edges: A->E, A->D, A->G, A->F, B->H, B->F, B->C, C->G, C->F, D->F, D->H, E->F, E->H, F->G, F->H  
+confounders: A-F, C-F, F-G, B-F, A-G, F-H, E-F, D-F, C-G  
+ask: identifiable",True,<=8,105
+CEI-0.6,5,1,1,"treatment: E  
+outcome: A  
+edges: A->C, A->D, A->B, B->E, C->E, D->E  
+confounders: A-C, D-E, A-B  
+ask: identifiable",True,<=8,51
+CEI-0.6,20,1,1,", K->S, K->O, K->R, K->Q, L->Q, L->N, L->M, L->P, M->N, M->Q, M->R, M->P, N->S, N->P, N->O, O->S, O->R, P->T, P->S, P->Q, R->S  
+confounders: C-G, E-F, F-L, N-O, B-S, G-P, L-P, H-Q, C-O, F-R, J-L, C-Q, A-E, D-O, A-M, B-G, L-M, L-N, N-P, B-D, G-I, D-K, G-M, B-L, C-T, K-S, R-S, P-Q, E-N, C-H, O-R, B-F, B-R, O-S, P-S, F-O, M-Q, G-Q, M-N, D-R, G-O, H-J, H-R, D-G, I-R, G-L, E-M, F-G  
+ask: identifiable",True,>=15,482
+CEI-0.6,10,0,0,"treatment: A  
+outcome: G  
+edges: A->E, A->G, B->F, B->G, C->D, C->E, C->I, C->F, D->G, E->J, E->I, F->I, F->G, G->I, G->H  
+confounders: G-H, G-I, A-G, C-D, C-F, C-I, E-J, C-E, F-I  
+ask: identifiable",True,9-14,105
+CEI-0.6,9,1,1,"treatment: H  
+outcome: B  
+edges: A->B, A->I, B->C, B->E, B->H, B->D, B->G, C->I, C->H, C->G, D->G, D->H, D->E, E->F, E->G, E->H, F->G, F->I, F->H, G->H, H->I  
+confounders: F-G, D-G, B-C, F-H, A-B, E-H, E-F, A-I, E-G, B-H, B-D, B-I, H-I  
+ask: identifiable",True,9-14,141
+CEI-0.6,6,1,1,"treatment: D  
+outcome: E  
+edges: A->C, A->F, A->E, B->D, C->E, C->F, D->E, D->F, E->F  
+confounders: D-F, A-C, E-F, A-F, C-F  
+ask: identifiable",True,<=8,69
+CEI-0.6,5,1,1,"treatment: E  
+outcome: D  
+edges: A->B, A->D, B->C, C->E  
+confounders: A-B, B-C  
+ask: identifiable",True,<=8,40
+CEI-0.6,6,1,1,"treatment: A  
+outcome: A  
+edges: A->D, A->B, A->C, B->C, B->F, C->E, C->F, D->E, E->F  
+confounders: C-E, C-F, E-F, D-E, A-C  
+ask: identifiable",True,<=8,69
+CEI-0.6,18,1,1,"K, J->R, J->N, J->O, J->L, K->O, K->P, L->P, L->O, L->N, M->O, M->R, M->N, M->Q, N->O, N->P, N->R, O->P, O->Q, P->Q, P->R  
+confounders: H-L, J-L, I-N, E-N, G-Q, L-O, H-N, C-G, J-O, A-I, D-J, F-P, E-H, O-P, H-M, B-K, J-N, P-Q, A-E, A-P, C-O, G-R, P-R, N-O, B-E, A-B, K-P, M-R, M-N, A-J, E-I, C-L, I-J, B-Q, E-P, C-Q, A-Q, A-N, A-D, I-Q, M-O, E-R, N-P, C-E, G-P, F-Q, C-H, J-R, B-R  
+ask: identifiable",True,>=15,497
+CEI-0.6,15,1,1,"treatment: M  
+outcome: K  
+edges: A->I, A->J, B->E, B->L, B->C, C->K, C->H, C->D, D->I, D->N, D->G, E->O, E->N, F->H, F->N, G->L, H->L, H->M, H->O, I->J, J->K, J->N, K->L, M->N, N->O  
+confounders: C-D, B-L, J-K, D-N, E-N, I-J, C-H, D-I, N-O, H-M, J-N, B-C, C-K, A-J, A-I  
+ask: identifiable",True,>=15,163
+CEI-0.6,11,0,0,"treatment: B  
+outcome: K  
+edges: A->K, A->D, A->H, A->E, B->K, B->H, B->I, C->I, C->J, C->H, C->K, C->E, D->I, D->H, D->J, E->F, E->I, F->K, G->I, G->K, G->H, H->K, J->K  
+confounders: C-H, E-I, C-J, H-K, G-I, A-K, D-H, G-H, B-I, D-I, B-K, A-D, D-J  
+ask: identifiable",True,9-14,149
+CEI-0.6,7,1,1,"treatment: B  
+outcome: C  
+edges: A->E, A->B, A->C, B->D, B->G, D->G, F->G  
+confounders: A-E, A-C, A-B, B-G  
+ask: identifiable",True,<=8,58
+CEI-0.8,11,1,1,"treatment: D  
+outcome: B  
+edges: A->B, A->K, A->F, A->H, B->K, B->D, B->H, B->J, C->H, C->F, C->D, D->E, D->H, E->H, F->H, G->H, G->J, H->I, H->K, H->J, I->J, J->K  
+confounders: I-J, D-E, G-J, A-K, F-H, C-D, A-H, D-H, A-B, H-K, C-F, H-J, H-I, C-H, J-K, B-K, B-J  
+ask: identifiable",True,9-14,157
+CEI-0.8,20,1,1,", H-L, P-Q, B-C, E-I, J-T, N-S, C-G, A-B, M-N, H-T, J-R, D-R, H-R, E-F, E-O, K-P, A-H, C-S, M-P, C-N, E-H, F-I, C-K, F-N, D-K, F-Q, K-Q, H-N, G-L, F-S, F-J, O-R, P-R, A-M, G-M, N-P, F-H, G-I, J-O, J-S, G-J, B-Q, L-M, F-M, C-Q, B-R, I-M, E-T, O-P, I-N, L-S, B-N, F-P, F-O, A-T, H-M, J-M, D-F, K-O, K-M, O-T, C-P, A-F, K-R, D-L, G-H, G-N, E-P, C-M, A-L, L-P, C-O, H-K, M-T, B-J, A-D  
+ask: identifiable",True,>=15,690
+CEI-0.8,10,0,0,"treatment: A  
+outcome: H  
+edges: A->F, A->C, A->G, A->J, B->I, B->J, B->F, B->G, B->E, C->J, C->I, D->H, D->F, E->I, F->H, G->H, H->I, H->J  
+confounders: H-J, G-H, E-I, C-J, D-F, A-J, D-H, B-E, A-G, B-G, B-F, B-I, H-I, F-H  
+ask: identifiable",True,9-14,132
+CEI-0.8,17,1,1,"P, H->J, H->I, H->P, H->K, H->Q, I->M, I->N, J->P, J->K, J->O, J->Q, K->N, K->Q, L->O, L->N, L->Q, M->N, N->P, N->O, P->Q  
+confounders: F-N, F-M, B-D, F-O, G-J, M-N, A-F, B-H, H-I, P-Q, H-J, I-N, C-M, C-G, E-O, B-L, C-F, A-M, E-N, J-K, G-K, H-Q, A-P, N-P, I-M, J-Q, G-Q, E-K, H-K, F-G, L-O, A-B, E-L, H-P, E-G, F-J, C-O, B-G, A-L, L-N, L-Q, A-J, C-D, A-Q, B-I, A-N, J-P, C-E, N-O  
+ask: identifiable",True,>=15,413
+CEI-0.8,13,0,0,">F, A->K, B->J, B->L, B->M, B->F, B->G, B->D, C->G, C->H, C->M, C->L, C->D, C->I, D->G, D->M, D->F, D->L, E->K, E->H, E->L, F->I, F->G, F->J, F->M, F->H, G->K, G->M, G->L, G->J, G->H, H->K, I->M, J->M, L->M  
+confounders: G-K, G-L, D-L, F-H, F-G, B-J, F-M, B-D, A-D, C-M, A-H, F-I, G-M, C-G, B-L, B-F, D-M, C-L, A-F, D-F, C-H, E-L, B-M, D-G, G-J, H-K, F-J, A-M, A-I, A-J, E-K, G-H  
+ask: identifiable",True,9-14,274
+CEI-0.8,20,1,1,"F->N, F->H, F->L, F->O, F->G, G->M, G->I, G->T, G->Q, G->S, G->N, G->R, H->J, H->M, H->K, H->T, I->Q, J->N, K->M, L->T, M->Q, M->P, N->O, O->P, O->S, P->R, Q->T, R->S  
+confounders: H-J, D-H, D-Q, E-O, R-S, D-K, F-O, B-P, C-R, G-M, G-I, L-T, G-Q, H-M, B-M, C-T, F-N, A-C, M-P, B-Q, P-R, D-O, H-T, G-N, M-Q, D-G, N-O, F-L, C-N, Q-T, E-I, B-E, A-S, B-C, A-B, B-G, J-N, B-J, F-G, B-K  
+ask: identifiable",True,>=15,346
+CEI-0.8,5,1,1,"treatment: E  
+outcome: B  
+edges: A->C, A->D, B->C, C->E, D->E  
+confounders: C-E, A-D, B-C, A-C  
+ask: identifiable",True,<=8,50
+CEI-0.8,7,0,0,"treatment: E  
+outcome: G  
+edges: A->G, A->C, A->D, A->B, B->E, B->D, B->F, C->G, C->E, D->G, D->E, D->F, E->G, E->F, F->G  
+confounders: B-D, C-G, B-E, A-B, F-G, A-D, E-F, B-F, C-E, D-F, D-G, D-E  
+ask: identifiable",True,<=8,114
+CEI-0.8,9,1,1,"treatment: E  
+outcome: C  
+edges: A->E, A->I, A->G, B->G, B->I, C->G, C->D, D->F, D->E, D->H, D->G, E->H, E->G, F->I, G->I, G->H, H->I  
+confounders: E-G, G-H, C-G, F-I, B-G, D-G, C-D, D-H, A-I, A-E, E-H, G-I, A-G  
+ask: identifiable",True,9-14,125
+CEI-0.8,16,0,0,", G->H, G->I, G->J, G->M, H->J, H->K, H->I, I->N, I->M, I->O, I->P, J->O, J->M, J->N, J->L, J->P, K->N, K->O, L->N, L->M, M->N  
+confounders: E-L, J-M, H-K, C-F, E-N, L-M, G-N, C-L, L-N, B-G, D-K, E-H, F-J, B-K, F-O, G-I, C-J, F-I, I-O, H-J, C-I, I-N, A-J, C-N, G-J, J-N, D-G, B-L, K-N, C-E, H-I, J-P, E-G, D-L, G-M, F-L, E-F, K-O, A-H, I-M, B-I, B-F, A-M, J-L, A-K, A-I, C-K, G-L  
+ask: identifiable",True,>=15,402
+CEI-0.8,9,1,1,"treatment: H  
+outcome: G  
+edges: A->D, A->C, A->I, A->G, A->H, B->H, B->D, B->G, B->E, C->H, D->E, D->H, E->H, E->G, F->G, G->H, H->I  
+confounders: B-D, A-G, H-I, D-E, C-H, E-H, A-C, A-H, D-H, B-E, F-G, G-H, E-G  
+ask: identifiable",True,9-14,125
+CEI-0.8,8,0,0,"treatment: D  
+outcome: E  
+edges: A->E, A->H, A->C, A->B, B->G, D->G, D->E, E->H, F->G  
+confounders: A-H, E-H, A-E, B-G, D-G, D-E, A-C  
+ask: identifiable",True,<=8,75
+CEI-0.8,16,1,1,", I->L, J->M, J->P, J->L, K->L, K->P, L->M, M->P, M->O, N->O, O->P  
+confounders: D-O, A-N, E-F, E-G, D-F, I-J, B-M, B-I, B-L, G-O, D-L, A-E, A-B, F-K, B-G, C-D, M-O, D-P, H-P, C-L, H-N, G-K, J-L, A-D, A-P, G-N, C-J, D-I, F-M, L-M, I-M, H-J, G-I, N-O, C-P, K-P, G-L, E-I, E-P, D-H, I-N, I-O, F-L, I-L, D-J, J-M, B-P, C-O, C-G, F-O, D-M, E-M, C-F, D-G, A-M, C-E, E-O, H-K, M-P, D-K  
+ask: identifiable",True,>=15,498
+CEI-0.8,19,1,1,", B-G, B-F, K-S, K-Q, A-F, P-R, D-R, A-G, E-Q, H-M, C-H, I-R, J-L, E-L, A-D, D-I, B-O, K-M, L-N, E-H, A-K, A-N, H-R, Q-R, G-L, D-G, K-P, F-L, Q-S, J-P, C-S, G-I, C-J, F-I, E-P, A-B, C-D, G-P, E-J, D-Q, I-P, B-I, L-P, H-O, C-Q, K-N, G-H, J-Q, B-R, I-K, I-N, B-L, A-C, C-L, K-L, J-K, P-S, B-M, B-S, C-E, A-H, J-O, D-O, B-K, J-S, C-F, F-O, A-M, A-Q, F-Q, D-J, F-M, G-Q, C-N, C-R, A-S  
+ask: identifiable",True,>=15,690
+CEI-0.8,18,1,1,"treatment: P  
+outcome: E  
+edges: A->B, A->K, A->R, A->I, B->K, C->D, D->G, E->P, F->P, F->M, G->Q, G->I, G->P, H->M, I->K, J->M, K->Q, K->L, L->N, L->Q, M->R, N->R, O->Q  
+confounders: F-P, M-R, G-P, H-M, I-K, E-P, G-Q, A-K, F-M, C-D, J-M, G-I, K-L, N-R, A-B, A-R, K-Q, D-G  
+ask: identifiable",True,>=15,164
+CEI-0.8,6,1,1,"treatment: D  
+outcome: A  
+edges: A->B, A->C, A->F, B->C, B->F, B->E, D->F, D->E, E->F  
+confounders: A-C, D-F, A-B, E-F, A-F, B-F, D-E  
+ask: identifiable",True,<=8,75
+CEI-0.8,14,0,0,"D->J, D->N, D->I, D->H, E->F, E->J, E->I, E->G, E->L, E->M, F->L, G->K, G->M, H->N, H->L, H->M, H->I, I->N, I->J, I->M, I->K, J->K, J->N, J->L, J->M, K->N, K->M, L->N  
+confounders: D-N, H-M, D-E, D-I, E-G, A-G, I-J, D-M, H-I, D-F, C-H, B-E, C-G, C-M, H-L, E-L, I-K, E-J, J-M, I-M, E-F, E-M, I-N, C-N, B-C, A-J, G-M, C-F, D-H, A-E, A-K, A-H, H-N, A-D, J-K, A-B, J-N, A-N, L-N, C-J  
+ask: identifiable",True,9-14,342
+CEI-0.8,18,1,1,", L->N, L->R, L->M, M->R, M->O, N->R, N->O, O->P, O->R, P->Q, Q->R  
+confounders: O-R, E-I, A-F, G-M, O-P, A-H, I-O, F-O, N-O, G-N, C-E, A-O, C-R, H-P, C-N, G-R, J-R, H-K, A-P, C-F, E-P, B-P, B-F, A-G, A-L, G-P, L-M, C-O, E-L, F-N, B-K, F-Q, H-I, P-Q, N-R, I-J, K-N, A-B, A-N, B-J, Q-R, B-I, G-I, F-K, K-M, M-R, D-P, E-R, I-L, B-L, C-M, D-M, E-J, L-N, E-O, E-N, G-Q, B-O, M-O, G-O  
+ask: identifiable",True,>=15,498
+CEI-0.8,5,1,1,"treatment: B  
+outcome: A  
+edges: A->B, A->C, B->D, B->E, C->E  
+confounders: A-C, A-B, B-D, C-E  
+ask: identifiable",True,<=8,50
+CEI-0.8,7,1,1,"treatment: G  
+outcome: C  
+edges: A->B, A->D, A->F, A->G, B->E, B->D, B->F, C->E, C->G, C->D, D->F, D->E, E->F, E->G, F->G  
+confounders: C-D, D-E, F-G, D-F, C-E, A-B, B-D, B-E, A-F, C-G, A-D, A-G  
+ask: identifiable",True,<=8,114
+CEI-0.8,7,0,0,"treatment: B  
+outcome: F  
+edges: A->E, A->F, A->B, B->F, B->G, C->G, C->E, C->D, C->F, D->E, E->G, E->F, F->G  
+confounders: B-G, F-G, E-G, A-E, E-F, B-F, A-F, C-F, D-E, C-G  
+ask: identifiable",True,<=8,100
+CEI-0.8,18,1,1,", P->R  
+confounders: F-K, B-E, A-M, C-J, C-R, I-O, D-O, C-M, E-P, I-M, L-Q, H-Q, M-O, B-M, I-R, A-L, A-I, F-M, L-P, P-Q, C-E, A-E, D-P, J-R, E-N, P-R, K-Q, G-N, C-D, F-I, A-J, H-K, M-R, G-K, N-R, A-B, B-C, B-N, A-O, J-K, C-K, C-Q, L-O, L-R, L-M, E-M, J-Q, F-G, N-Q, M-P, B-K, I-L, E-F, A-C, B-I, O-R, D-L, B-H, E-Q, J-N, F-N, A-K, B-D, D-R, O-P, D-Q, K-L, K-O, A-G, E-J, H-N, E-H  
+ask: identifiable",True,>=15,598
+CEI-0.8,10,0,0,"treatment: D  
+outcome: G  
+edges: A->D, A->E, A->J, B->G, B->H, B->F, B->E, C->E, C->F, C->G, D->I, D->G, E->I, F->J, F->I, G->J, G->H, H->J, I->J  
+confounders: B-F, G-J, F-I, B-G, D-G, B-H, E-I, I-J, G-H, F-J, C-E, B-E, D-I, H-J, A-E  
+ask: identifiable",True,9-14,139
+CEI-0.8,20,0,0,", S->T  
+confounders: C-G, A-H, F-P, J-Q, E-L, H-R, H-I, Q-R, A-T, I-S, J-M, B-Q, A-C, F-J, P-T, E-P, C-D, I-Q, K-P, C-J, E-F, J-T, E-J, G-N, A-L, K-L, K-Q, A-P, A-E, M-Q, D-S, G-P, K-T, E-I, D-H, B-C, J-O, E-T, E-G, D-L, G-T, J-N, B-S, L-S, B-I, P-R, D-T, C-Q, A-D, L-R, L-N, I-M, D-I, C-K, D-R, L-M, G-M, B-K, F-I, D-N, B-T, F-N, S-T, E-N, C-P, M-S, G-R, I-K, I-T, F-R, O-Q, N-R  
+ask: identifiable",True,>=15,598
+CEI-0.8,7,0,0,"treatment: B  
+outcome: E  
+edges: A->C, A->F, A->G, B->G, B->D, C->E, D->G, D->E, E->G  
+confounders: A-C, C-E, E-G, B-D, A-F, D-G, B-G  
+ask: identifiable",True,<=8,75
