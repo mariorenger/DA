@@ -301,14 +301,16 @@ def _rdd_local_jump(df: pd.DataFrame, rv: str, cutoff: float, d_col: str) -> Dic
 
 
 def _iv_first_stage(df: pd.DataFrame, z_cols: List[str], d_col: str, ctrl_cols: List[str]) -> Dict[str, Any]:
-    z_p = [z for z in z_cols if z in df.columns and z != d_col]
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()]
+    z_p = list(dict.fromkeys(z for z in z_cols if z in df.columns and z != d_col))
     if not z_p or d_col not in df.columns:
         return {"ok": False, "reason": "missing_cols"}
-    c_p = [
+    c_p = list(dict.fromkeys(
         c for c in ctrl_cols
         if c in df.columns and c not in z_p and c != d_col
         and pd.to_numeric(df[c], errors="coerce").notna().mean() >= 0.8
-    ][:20]
+    ))[:20]
     sub = df[[d_col] + z_p + c_p].apply(pd.to_numeric, errors="coerce").dropna()
     if len(sub) < max(20, len(z_p) + len(c_p) + 5) or sub[d_col].nunique() < 2:
         # Retry unconditionally if optional controls dropped too many rows (e.g., CRB IV q=74)
@@ -343,6 +345,8 @@ def _iv_first_stage(df: pd.DataFrame, z_cols: List[str], d_col: str, ctrl_cols: 
 
 
 def _did_panel_check(df: pd.DataFrame, g_col: str, t_col: str, d_col: str) -> Dict[str, Any]:
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()]
     if not all(c in df.columns for c in (g_col, t_col, d_col)) or len({g_col, t_col, d_col}) < 3:
         return {"ok": False, "reason": "invalid_cols"}
     sub = df[[g_col, t_col, d_col]].dropna()
@@ -498,6 +502,8 @@ def screen_ovb_unclassified(
     """
     if spec.get("strategy") not in ("Conditional Exogeneity", "Difference-in-Differences", "Instrumental Variable"):
         return []
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()]
     if not (t_col and y_col and t_col in df.columns and y_col in df.columns):
         return []
     if len(df) > 15_000:
@@ -697,6 +703,8 @@ def evaluate_hypothesis(
     scoring_mode: str = "legacy",
 ) -> FalsificationResult:
     """Compute log L_falsify(D | h) and structured Causal Diagnostic Certificate."""
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()]
     ll_int, fl_int, d_int = check_integrity(df, spec)
     t_col, y_col = d_int.get("t_col"), d_int.get("y_col")
 

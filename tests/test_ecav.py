@@ -349,3 +349,25 @@ def test_notebook_bundles_import_cleanly():
             assert proc.returncode == 0, f"{nb_name} import failed:\n{proc.stderr}"
 
 
+def test_duplicate_csv_columns_no_series_ambiguity():
+    rng = np.random.default_rng(123)
+    n = 120
+    d = rng.binomial(1, 0.5, n)
+    z = rng.normal(0, 1, n)
+    y = 1.5 * d + rng.normal(0, 0.5, n)
+    df = pd.DataFrame(
+        np.column_stack([d, d, y, z, z]),
+        columns=["d", "d", "y", "z", "z"],
+    )
+    with tempfile.TemporaryDirectory() as td:
+        csv_p = Path(td) / "dup.csv"
+        df.to_csv(csv_p, index=False)
+        res = evaluate_hypothesis(
+            df, csv_p,
+            {"strategy": "Instrumental Variable", "treatments": ["d"], "outcomes": ["y"], "controls": ["z"], "instrument": ["z"], "is_encouragement_design": False},
+            code=None, enable_refutation=False, enable_ovb_route=True, scoring_mode="evalue",
+        )
+        assert isinstance(res.log_likelihood, float)
+
+
+

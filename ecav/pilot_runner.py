@@ -214,9 +214,9 @@ class HFBackend(BaseBackend):
         do_sample = temperature > 1e-5
         target_n = n if do_sample else 1
 
-        def _gen_once(num_seq: int):
+        def _gen_once(num_seq: int, enc_in=None, max_nt: Optional[int] = None):
             gen_kw: Dict[str, Any] = {
-                "max_new_tokens": max_new_tokens,
+                "max_new_tokens": max_nt if max_nt is not None else max_new_tokens,
                 "do_sample": do_sample,
                 "num_return_sequences": num_seq,
                 "pad_token_id": self.tok.pad_token_id,
@@ -225,23 +225,36 @@ class HFBackend(BaseBackend):
                 gen_kw["temperature"] = temperature
                 gen_kw["top_p"] = 0.9
             with self.torch.no_grad():
-                return self.model.generate(**enc, **gen_kw)
+                return self.model.generate(**(enc_in if enc_in is not None else enc), **gen_kw)
 
         outs = []
         try:
-            out_ids = _gen_once(target_n)
-            for i in range(out_ids.shape[0]):
-                new_ids = out_ids[i, ptok:]
-                outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok, int(new_ids.shape[0])))
-        except RuntimeError as e:
-            if "out of memory" in str(e).lower() and target_n > 1:
-                self.torch.cuda.empty_cache()
-                for _ in range(target_n):
-                    out_ids = _gen_once(1)
-                    new_ids = out_ids[0, ptok:]
+            try:
+                out_ids = _gen_once(target_n)
+                for i in range(out_ids.shape[0]):
+                    new_ids = out_ids[i, ptok:]
                     outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok, int(new_ids.shape[0])))
-            else:
-                raise
+            except RuntimeError as e:
+                if "out of memory" in str(e).lower():
+                    if self.torch.cuda.is_available():
+                        self.torch.cuda.empty_cache()
+                    if target_n > 1:
+                        for _ in range(target_n):
+                            out_ids = _gen_once(1)
+                            new_ids = out_ids[0, ptok:]
+                            outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok, int(new_ids.shape[0])))
+                    else:
+                        # Single-sequence OOM fallback: trim context & generation length once
+                        enc_short = self.tok(prompt, return_tensors="pt", truncation=True, max_length=3400).to(self.model.device)
+                        ptok_short = int(enc_short["input_ids"].shape[1])
+                        out_ids = _gen_once(1, enc_in=enc_short, max_nt=min(max_new_tokens, 900))
+                        new_ids = out_ids[0, ptok_short:]
+                        outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok_short, int(new_ids.shape[0])))
+                else:
+                    raise
+        finally:
+            if self.torch.cuda.is_available():
+                self.torch.cuda.empty_cache()
         return outs
 
 
@@ -358,6 +371,8 @@ def run_single_query(
     metadata = (crb_dir / q_item["metadata_path"]).read_text(encoding="utf-8", errors="replace")
     csv_path = crb_dir / q_item["data_path"]
     df = pd.read_csv(csv_path, low_memory=False)
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()]
     profile = build_dataset_profile(csv_path, df=df)
 
     record: Dict[str, Any] = {

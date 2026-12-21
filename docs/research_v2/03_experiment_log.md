@@ -89,3 +89,35 @@
 - **Kiểm thử:** `tests/test_ecav.py` **9/9 ĐẠT** (thêm test `posterior_sign_agreement` và test giải nén/import cả 2 notebook); smoke test CPU mock 4 câu `dev` với `scoring_mode=evalue` + `M2_bayesfalsify_cvrp` + `analyze_pilot.py` chạy sạch (`mean_n_eff=1,514`, `mean_id_var_share=0,4062`, `mean_sign_agreement=0,9933`).
 - **Trạng thái Kaggle (21:07 UTC, ~3h26m):** `m81extend/ecav-pilot-qwen3-8b` **`RUNNING`**, `mario123475/ecav-pilot-llama31-8b` **`RUNNING`**.
 
+### [2026-12-21 23:04 UTC] Hoàn tất Pilot Pha 2 trên cả 2 họ mô hình 8B — Phán quyết Trung thực: **PIVOT**
+- Cả hai kernel đều đạt **`KernelWorkerStatus.COMPLETE`**:
+  - `m81extend/ecav-pilot-qwen3-8b` (**284,7 phút**, 47 câu `dev` / 37 cụm; lỗi runtime: 4 OOM `q=63, 69, 71, 110` + 1 cột trùng `q=119`).
+  - `mario123475/ecav-pilot-llama31-8b` (**305,9 phút**, 47 câu `dev` / 37 cụm; lỗi runtime: 1 OOM `q=69` + 1 cột trùng `q=63`).
+- *(Ghi chú tải tệp: số liệu tổng hợp, 95% CI paired cluster bootstrap và log shard thu trực tiếp từ `api.kaggle.com`; việc tải `raw_candidates.jsonl.gz` hiện chờ người dùng thêm `www.kaggleusercontent.com` vào allowed hosts. Đã **tạm dừng** trigger `0dad6ace-a2d3-56c0-a07d-c3bc32f7e8b8` cho tới khi tải xong tệp thô.)*
+
+#### Kết quả định lượng (`dev`, 47 truy vấn / 37 cụm bài báo)
+
+| Mô hình | Nhánh | FullID (%) | Strat (%) | Ctrl (%) | InCI (%) | `tok_out` | Ghi chú |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Qwen/Qwen3-8B** | `B1_pot` | 27,7 | 68,1 | 74,5 | 19,1 | 1190 | Baseline 1 lượt |
+| **Qwen/Qwen3-8B** | `B2_pot_sc` | **29,8** | 68,1 | **76,6** | **23,4** | 2132 | Self-Consistency $K=3$ |
+| **Qwen/Qwen3-8B** | `B3_react` | **29,8** | 68,1 | **76,6** | 12,8 | 1346 | Phản biện chung không $L_{\text{falsify}}$ |
+| **Qwen/Qwen3-8B** | `M1_bayesfalsify` | 21,3 | **72,3** *(+4,3)* | 63,8 *(-12,8)* | 17,0 | 1429 | 12 cặp F-DPO; 11/47 spec curve hợp lệ (`mean_n_eff=1,182`) |
+| **Llama-3.1-8B-Instruct** | `B1_pot` | **19,1** | 74,5 | **68,1** | **6,4** | 1387 | Baseline 1 lượt |
+| **Llama-3.1-8B-Instruct** | `B2_pot_sc` | 12,8 | **76,6** | 63,8 | 2,1 | 2138 | Self-Consistency $K=3$ |
+| **Llama-3.1-8B-Instruct** | `B3_react` | 14,9 | 74,5 | 63,8 | 2,1 | 1432 | Phản biện chung không $L_{\text{falsify}}$ |
+| **Llama-3.1-8B-Instruct** | `M1_bayesfalsify` | 8,5 | 57,5 *(-17,0)* | 66,0 | 2,1 | 2421 | 2 cặp F-DPO; 4/47 spec curve hợp lệ (`mean_n_eff=1,0`) |
+
+- **Chênh lệch ghép cặp theo cụm (`M1 - X`, 95% CI):**
+  - Qwen3-8B: `FullID` `-8,5` `[-20,5; +2,2]` vs B2/B3 (`-6,4` `[-19,1; +5,6]` vs B1); **`Strat` `+4,3`** `[-5,9; +15,6]` vs B1/B3; **`Ctrl` `-12,8`** `[-24,4; -4,2]` vs B2/B3 *(suy giảm có ý nghĩa thống kê)*; `InCI` `+4,3` `[-6,5; +13,5]` vs B3, `-6,4` vs B2.
+  - Llama-3.1-8B: `FullID` `-10,6` `[-20,0; -2,2]` vs B1 (`-6,4` vs B3); `Strat` `-17,0` `[-33,3; 0,0]` vs B1; `Ctrl` `+2,1` vs B2/B3.
+- **Kiểm định giả thuyết đăng ký trước:** `H-P2a` **KHÔNG ĐẠT**, `H-P2b` **KHÔNG ĐẠT**, `H-P2c` **KHÔNG ĐẠT**; `H-P2d` **CHƯA ĐẠT SỐ LƯỢNG** (`12` Qwen, `2` Llama `< 15`, chờ tải `raw_candidates.jsonl.gz` để kiểm tra precision vàng).
+- **Phán quyết Go/No-Go: PIVOT.** **Tuyệt đối giữ nguyên niêm phong `test_sealed` (124 câu).**
+
+#### Chẩn đoán nguyên nhân gốc (4 cơ chế cụ thể)
+1. **Tự đầu độc bằng OVB chưa lọc (`M1` v1):** Điều kiện `if best_fr.needs_revision() or best_fr.ovb_audit_candidates:` ép mô hình sửa ở lượt 2 ngay cả khi `flags == []`, nhét các cột OVB hàng đầu (mà Gate D5 đã chứng minh là biến kiểm soát xấu nhiều hơn biến tốt, `AUC_bad_vs_min = 0,444`) — giải thích trực tiếp hiện tượng Qwen3-8B **tăng +4,3% `Strategy`** ở cả 2 shard nhưng **rơi -12,8% `Controls`** (`[-24,4; -4,2]`).
+2. **Cắt cụt token do prompt lượt 1 quá nặng:** `build_role_decomposition_messages` ép sinh đồng thời suy luận + `variable_roles` + `identification_output` + mã Python trong `max_new_tokens=1100`, khiến Llama-3.1-8B bị tràn (`tok_out=2421`, `-17,0%` `Strategy`, chỉ `4/47` ước lượng chạy được; Qwen `11/47`).
+3. **Thiếu vòng sửa traceback riêng trong `M1`** (khác với `B1_pot`).
+4. **Lỗi kỹ thuật trong log đã được vá ngay trong nhánh:** cột CSV trùng tên gây `ValueError: The truth value of a Series is ambiguous` (`q=63, 119`), T4 OOM khi `num_return_sequences=1` (`q=63, 69, 71, 110`), và tải CRB v3 vào `/kaggle/working/crb_v3` làm phình đầu ra Kaggle (>3500 tệp).
+
+
