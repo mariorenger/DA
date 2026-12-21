@@ -146,7 +146,7 @@ class HFBackend(BaseBackend):
         self.tok = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
         if self.tok.pad_token_id is None:
             self.tok.pad_token = self.tok.eos_token
-        kw: Dict[str, Any] = {"device_map": "auto", "trust_remote_code": True}
+        kw: Dict[str, Any] = {"device_map": {"": 0} if torch.cuda.device_count() == 1 else "auto", "trust_remote_code": True}
         if load_in_4bit:
             kw["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True,
@@ -177,25 +177,39 @@ class HFBackend(BaseBackend):
         n: int = 1,
     ) -> List[Tuple[str, int, int]]:
         prompt = self._format_prompt(messages)
-        enc = self.tok(prompt, return_tensors="pt").to(self.model.device)
+        enc = self.tok(prompt, return_tensors="pt", truncation=True, max_length=5500).to(self.model.device)
         ptok = int(enc["input_ids"].shape[1])
         do_sample = temperature > 1e-5
-        gen_kw: Dict[str, Any] = {
-            "max_new_tokens": max_new_tokens,
-            "do_sample": do_sample,
-            "num_return_sequences": n if do_sample else 1,
-            "pad_token_id": self.tok.pad_token_id,
-        }
-        if do_sample:
-            gen_kw["temperature"] = temperature
-            gen_kw["top_p"] = 0.9
-        with self.torch.no_grad():
-            out_ids = self.model.generate(**enc, **gen_kw)
+        target_n = n if do_sample else 1
+
+        def _gen_once(num_seq: int):
+            gen_kw: Dict[str, Any] = {
+                "max_new_tokens": max_new_tokens,
+                "do_sample": do_sample,
+                "num_return_sequences": num_seq,
+                "pad_token_id": self.tok.pad_token_id,
+            }
+            if do_sample:
+                gen_kw["temperature"] = temperature
+                gen_kw["top_p"] = 0.9
+            with self.torch.no_grad():
+                return self.model.generate(**enc, **gen_kw)
+
         outs = []
-        for i in range(out_ids.shape[0]):
-            new_ids = out_ids[i, ptok:]
-            text = self.tok.decode(new_ids, skip_special_tokens=True)
-            outs.append((text, ptok, int(new_ids.shape[0])))
+        try:
+            out_ids = _gen_once(target_n)
+            for i in range(out_ids.shape[0]):
+                new_ids = out_ids[i, ptok:]
+                outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok, int(new_ids.shape[0])))
+        except RuntimeError as e:
+            if "out of memory" in str(e).lower() and target_n > 1:
+                self.torch.cuda.empty_cache()
+                for _ in range(target_n):
+                    out_ids = _gen_once(1)
+                    new_ids = out_ids[0, ptok:]
+                    outs.append((self.tok.decode(new_ids, skip_special_tokens=True), ptok, int(new_ids.shape[0])))
+            else:
+                raise
         return outs
 
 
@@ -311,7 +325,7 @@ def run_single_query(
     metadata = (crb_dir / q_item["metadata_path"]).read_text(encoding="utf-8", errors="replace")
     csv_path = crb_dir / q_item["data_path"]
     df = pd.read_csv(csv_path, low_memory=False)
-    profile = build_dataset_profile(csv_path)
+    profile = build_dataset_profile(csv_path, df=df)
 
     record: Dict[str, Any] = {
         "index": q_idx,
@@ -475,104 +489,36 @@ def run_single_query(
     return record
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--crb_dir", type=Path, required=True)
-    ap.add_argument("--split", type=Path, default=Path("results/ecav/crb_split.json"))
-    ap.add_argument("--subset", choices=["dev", "test_sealed", "all"], default="dev")
-    ap.add_argument("--question_field", choices=["causal_question", "vague_question"], default="causal_question")
-    ap.add_argument("--arms", nargs="+", default=["B1_pot", "B2_pot_sc", "B3_react", "M1_bayesfalsify"])
-    ap.add_argument("--backend", choices=["mock", "hf", "vllm"], default="mock")
-    ap.add_argument("--model", default="Qwen/Qwen3-8B")
-    ap.add_argument("--load_in_4bit", action="store_true")
-    ap.add_argument("--enable_thinking", action="store_true")
-    ap.add_argument("--tp", type=int, default=1)
-    ap.add_argument("--sc_k", type=int, default=3)
-    ap.add_argument("--bf_k", type=int, default=2)
-    ap.add_argument("--max_new_tokens", type=int, default=1200)
-    ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--outdir", type=Path, required=True)
-    args = ap.parse_args()
-
-    args.outdir.mkdir(parents=True, exist_ok=True)
-    queries = json.load(open(args.crb_dir / "causal_queries.json"))
-    split = json.load(open(args.split))
-    if args.subset == "dev":
-        q_ids = split["dev_ids"]
-    elif args.subset == "test_sealed":
-        q_ids = split["test_sealed_ids"]
-    else:
-        q_ids = split["dev_ids"] + split["test_sealed_ids"]
-    if args.limit > 0:
-        q_ids = q_ids[: args.limit]
-
-    if args.backend == "mock":
-        backend: BaseBackend = MockBackend(args.crb_dir)
-    elif args.backend == "hf":
-        backend = HFBackend(args.model, load_in_4bit=args.load_in_4bit, enable_thinking=args.enable_thinking)
-    else:
-        backend = VLLMBackend(args.model, tensor_parallel_size=args.tp, enable_thinking=args.enable_thinking)
-
-    ckpt_path = args.outdir / "checkpoint.jsonl"
-    done_records: Dict[str, Dict[str, Any]] = {}
-    if ckpt_path.exists():
-        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                done_records[str(rec["index"])] = rec
-        print(f"Resumed {len(done_records)} completed queries from checkpoint.", flush=True)
-
-    t0 = time.time()
-    with ckpt_path.open("a", encoding="utf-8") as ck_f:
-        for i, q_idx in enumerate(q_ids):
-            if str(q_idx) in done_records:
-                continue
-            rec = run_single_query(
-                str(q_idx),
-                queries[str(q_idx)],
-                args.crb_dir,
-                backend,
-                arms=args.arms,
-                question_field=args.question_field,
-                sc_k=args.sc_k,
-                bf_k=args.bf_k,
-                max_new_tokens=args.max_new_tokens,
-                python_exe=sys.executable,
-            )
-            done_records[str(q_idx)] = rec
-            ck_f.write(json.dumps(rec, default=str) + "\n")
-            ck_f.flush()
-            if (i + 1) % 5 == 0 or (i + 1) == len(q_ids):
-                print(f"[{(time.time()-t0)/60:5.1f}m] Completed {i+1}/{len(q_ids)} (q={q_idx})", flush=True)
-
-    # Save compressed raw candidates for offline CPU ablations & Label-Free F-DPO
+def _finalize_outputs(
+    args: argparse.Namespace, q_ids: List[str], done_records: Dict[str, Dict[str, Any]]
+) -> None:
+    present_ids = [str(q) for q in q_ids if str(q) in done_records]
     raw_gz = args.outdir / "raw_candidates.jsonl.gz"
     with gzip.open(raw_gz, "wt", encoding="utf-8") as gf:
-        for q_idx in q_ids:
-            gf.write(json.dumps(done_records[str(q_idx)], default=str) + "\n")
+        for q_idx in present_ids:
+            gf.write(json.dumps(done_records[q_idx], default=str) + "\n")
 
-    # Official CRB v3 evaluation + paired cluster-bootstrap diffs + token accounting
     summary: Dict[str, Any] = {
         "model": args.model,
         "backend": args.backend,
         "subset": args.subset,
         "question_field": args.question_field,
-        "n_queries": len(q_ids),
+        "n_queries": len(present_ids),
         "arms": {},
         "paired_diffs_vs_M1": {},
     }
     eval_by_arm = {}
     for arm in args.arms:
-        preds = {str(q_idx): done_records[str(q_idx)]["arms"][arm]["pred"] for q_idx in q_ids}
+        preds = {q_idx: done_records[q_idx]["arms"].get(arm, {}).get("pred", {}) for q_idx in present_ids}
         ev_res = evaluate_predictions(args.crb_dir, preds, auto_rescale=True)
         eval_by_arm[arm] = ev_res
-        ptoks = [done_records[str(q_idx)]["arms"][arm]["prompt_tokens"] for q_idx in q_ids]
-        ctoks = [done_records[str(q_idx)]["arms"][arm]["completion_tokens"] for q_idx in q_ids]
+        ptoks = [done_records[q_idx]["arms"].get(arm, {}).get("prompt_tokens", 0) for q_idx in present_ids]
+        ctoks = [done_records[q_idx]["arms"].get(arm, {}).get("completion_tokens", 0) for q_idx in present_ids]
         summary["arms"][arm] = {
             "overall": ev_res["overall"],
             "by_strategy": ev_res["by_strategy"],
-            "mean_prompt_tokens": round(float(np.mean(ptoks)), 1),
-            "mean_completion_tokens": round(float(np.mean(ctoks)), 1),
+            "mean_prompt_tokens": round(float(np.mean(ptoks)), 1) if ptoks else 0.0,
+            "mean_completion_tokens": round(float(np.mean(ctoks)), 1) if ctoks else 0.0,
         }
 
     if "M1_bayesfalsify" in eval_by_arm:
@@ -597,8 +543,112 @@ def main():
             f"| Strat={100*ov['strategy_correct']['mean']:5.1f}% "
             f"| Ctrl={100*ov['controls_correct']['mean']:5.1f}% "
             f"| InCI={100*ov['within_gold_ci']['mean']:5.1f}% "
-            f"| tok_out={summary['arms'][arm]['mean_completion_tokens']:.0f}"
+            f"| tok_out={summary['arms'][arm]['mean_completion_tokens']:.0f}",
+            flush=True,
         )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--crb_dir", type=Path, required=True)
+    ap.add_argument("--split", type=Path, default=Path("results/ecav/crb_split.json"))
+    ap.add_argument("--subset", choices=["dev", "test_sealed", "all"], default="dev")
+    ap.add_argument("--question_field", choices=["causal_question", "vague_question"], default="causal_question")
+    ap.add_argument("--arms", nargs="+", default=["B1_pot", "B2_pot_sc", "B3_react", "M1_bayesfalsify"])
+    ap.add_argument("--backend", choices=["mock", "hf", "vllm"], default="mock")
+    ap.add_argument("--model", default="Qwen/Qwen3-8B")
+    ap.add_argument("--load_in_4bit", action="store_true")
+    ap.add_argument("--enable_thinking", action="store_true")
+    ap.add_argument("--tp", type=int, default=1)
+    ap.add_argument("--sc_k", type=int, default=3)
+    ap.add_argument("--bf_k", type=int, default=2)
+    ap.add_argument("--max_new_tokens", type=int, default=1100)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--shard_idx", type=int, default=0)
+    ap.add_argument("--num_shards", type=int, default=1)
+    ap.add_argument("--merge_dirs", nargs="*", type=Path, default=None)
+    ap.add_argument("--outdir", type=Path, required=True)
+    args = ap.parse_args()
+
+    args.outdir.mkdir(parents=True, exist_ok=True)
+    queries = json.load(open(args.crb_dir / "causal_queries.json"))
+    split = json.load(open(args.split))
+    if args.subset == "dev":
+        all_ids = split["dev_ids"]
+    elif args.subset == "test_sealed":
+        all_ids = split["test_sealed_ids"]
+    else:
+        all_ids = split["dev_ids"] + split["test_sealed_ids"]
+    if args.limit > 0:
+        all_ids = all_ids[: args.limit]
+
+    # Merge-only mode (combine Shard 0 + Shard 1 outputs cleanly)
+    if args.merge_dirs:
+        merged: Dict[str, Dict[str, Any]] = {}
+        for md in args.merge_dirs:
+            ck = md / "checkpoint.jsonl"
+            if ck.exists():
+                for line in ck.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        rec = json.loads(line)
+                        merged[str(rec["index"])] = rec
+        print(f"Merged {len(merged)} records from {len(args.merge_dirs)} shards.", flush=True)
+        _finalize_outputs(args, all_ids, merged)
+        return
+
+    q_ids = [q for idx, q in enumerate(all_ids) if idx % args.num_shards == args.shard_idx]
+    print(f"Shard {args.shard_idx}/{args.num_shards}: running {len(q_ids)} queries on {args.model} ({args.backend})", flush=True)
+
+    if args.backend == "mock":
+        backend: BaseBackend = MockBackend(args.crb_dir)
+    elif args.backend == "hf":
+        backend = HFBackend(args.model, load_in_4bit=args.load_in_4bit, enable_thinking=args.enable_thinking)
+    else:
+        backend = VLLMBackend(args.model, tensor_parallel_size=args.tp, enable_thinking=args.enable_thinking)
+
+    ckpt_path = args.outdir / "checkpoint.jsonl"
+    done_records: Dict[str, Dict[str, Any]] = {}
+    if ckpt_path.exists():
+        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done_records[str(rec["index"])] = rec
+        print(f"Resumed {len(done_records)} completed queries from checkpoint.", flush=True)
+
+    t0 = time.time()
+    with ckpt_path.open("a", encoding="utf-8") as ck_f:
+        for i, q_idx in enumerate(q_ids):
+            if str(q_idx) in done_records:
+                continue
+            try:
+                rec = run_single_query(
+                    str(q_idx),
+                    queries[str(q_idx)],
+                    args.crb_dir,
+                    backend,
+                    arms=args.arms,
+                    question_field=args.question_field,
+                    sc_k=args.sc_k,
+                    bf_k=args.bf_k,
+                    max_new_tokens=args.max_new_tokens,
+                    python_exe=sys.executable,
+                )
+            except Exception as e:
+                print(f"[WARN] Query {q_idx} failed: {e}", flush=True)
+                rec = {
+                    "index": str(q_idx),
+                    "question_field": args.question_field,
+                    "error": str(e)[:300],
+                    "arms": {a: {"pred": {}, "prompt_tokens": 0, "completion_tokens": 0} for a in args.arms},
+                    "raw_candidates": [],
+                }
+            done_records[str(q_idx)] = rec
+            ck_f.write(json.dumps(rec, default=str) + "\n")
+            ck_f.flush()
+            if (i + 1) % 3 == 0 or (i + 1) == len(q_ids):
+                print(f"[S{args.shard_idx} {(time.time()-t0)/60:5.1f}m] Completed {i+1}/{len(q_ids)} (q={q_idx})", flush=True)
+
+    _finalize_outputs(args, q_ids, done_records)
 
 
 if __name__ == "__main__":

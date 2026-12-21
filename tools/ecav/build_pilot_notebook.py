@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build a self-contained Kaggle 2xT4 notebook for the BayesFalsify Phase-2 Pilot on CRB v3.
 
-Embeds the clean `ecav/` package and sealed `results/ecav/crb_split.json` directly into the notebook
-so Kaggle kernels need zero external git pulls or private datasets.
+Runs Shard 0 on GPU 0 and Shard 1 on GPU 1 in parallel (cutting 47-query pilot runtime in half),
+then merges both shards cleanly and extracts Label-Free F-DPO pairs + Specification Curve Uncertainty.
 
 Usage:
-    python tools/ecav/build_pilot_notebook.py --out notebooks/ecav_pilot_kaggle.ipynb
+    python tools/ecav/build_pilot_notebook.py --model Qwen/Qwen3-8B --out notebooks/ecav_pilot_kaggle.ipynb
 """
 from __future__ import annotations
 
@@ -56,32 +56,40 @@ def make_md_cell(src: str) -> dict:
     }
 
 
-def build_notebook(repo_root: Path, out_path: Path) -> None:
+def build_notebook(
+    repo_root: Path,
+    out_path: Path,
+    model_name: str = "Qwen/Qwen3-8B",
+    subset: str = "dev",
+    question_field: str = "causal_question",
+    enable_thinking: bool = False,
+) -> None:
     payload = pack_files(repo_root)
 
     cells = [
         make_md_cell(
-            "# BayesFalsify Phase-2 Pilot on CausalReasoningBenchmark v3 (Kaggle 2×T4)\n\n"
-            "Runs strictly controlled equal-schema evaluation on the 47-query `dev` split (37 paper clusters):\n"
+            f"# BayesFalsify Phase-2 Pilot on CausalReasoningBenchmark v3 (`{model_name}`, 2×T4)\n\n"
+            f"Runs strictly controlled equal-schema evaluation on `{subset}` (`{question_field}`) sharded across both T4 GPUs:\n"
             "- `B1_pot`: Standard PoT + traceback repair\n"
             "- `B2_pot_sc`: Self-Consistent PoT (K=3)\n"
             "- `B3_react`: 2-turn generic self-critique (no falsification diagnostics)\n"
             "- `M1_bayesfalsify`: Semantic Causal Role Decomposition + L_falsify(D | h) + Posterior Revision"
         ),
         make_code_cell(
-            "# Cell 1: Configuration (override via environment variables if needed)\n"
-            "import os\n"
-            "MODEL = os.environ.get('ECAV_MODEL', 'Qwen/Qwen3-8B')\n"
-            "BACKEND = os.environ.get('ECAV_BACKEND', 'hf')  # 'hf' (4-bit) or 'vllm'\n"
-            "SUBSET = os.environ.get('ECAV_SUBSET', 'dev')\n"
-            "QUESTION_FIELD = os.environ.get('ECAV_QFIELD', 'causal_question')  # or 'vague_question'\n"
-            "LIMIT = int(os.environ.get('ECAV_LIMIT', '0'))  # 0 = all 47 dev queries\n"
-            "ENABLE_THINKING = os.environ.get('ECAV_THINK', '0') == '1'\n"
+            "import os, torch\n"
+            f"MODEL = {model_name!r}\n"
+            f"SUBSET = {subset!r}\n"
+            f"QUESTION_FIELD = {question_field!r}\n"
+            f"ENABLE_THINKING = {enable_thinking!r}\n"
+            "N_GPUS = max(1, torch.cuda.device_count())\n"
             "OUTDIR = '/kaggle/working/ecav_pilot_out'\n"
-            "print(dict(MODEL=MODEL, BACKEND=BACKEND, SUBSET=SUBSET, QUESTION_FIELD=QUESTION_FIELD, LIMIT=LIMIT))\n"
+            "os.makedirs(OUTDIR, exist_ok=True)\n"
+            "print(dict(MODEL=MODEL, SUBSET=SUBSET, QUESTION_FIELD=QUESTION_FIELD, N_GPUS=N_GPUS))\n"
+            "for i in range(torch.cuda.device_count()):\n"
+            "    print(f'GPU {i}:', torch.cuda.get_device_name(i))\n"
         ),
         make_code_cell(
-            "# Cell 2: Install econometric + quantization dependencies\n"
+            "# Cell 2: Install econometric + 4-bit quantization dependencies\n"
             "import subprocess, sys\n"
             "pkgs = ['statsmodels', 'linearmodels', 'bitsandbytes', 'accelerate', 'huggingface_hub', 'pydantic']\n"
             "subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q'] + pkgs)\n"
@@ -100,7 +108,7 @@ def build_notebook(repo_root: Path, out_path: Path) -> None:
             "print('Unpacked files:', sorted(bundle.keys()))\n"
         ),
         make_code_cell(
-            "# Cell 4: Download CausalReasoningBenchmark v3 from HuggingFace\n"
+            "# Cell 4: Pre-download CRB v3 and HuggingFace model weights once into cache\n"
             "from huggingface_hub import snapshot_download\n"
             "CRB_DIR = snapshot_download(\n"
             "    repo_id='syrgkanislab/CausalReasoningBenchmark',\n"
@@ -108,39 +116,77 @@ def build_notebook(repo_root: Path, out_path: Path) -> None:
             "    local_dir='/kaggle/working/crb_v3',\n"
             ")\n"
             "print('CRB v3 ready at:', CRB_DIR)\n"
+            "MODEL_DIR = snapshot_download(repo_id=MODEL)\n"
+            "print('Model cached at:', MODEL_DIR)\n"
         ),
         make_code_cell(
-            "# Cell 5: Run BayesFalsify Pilot & Equal-Cost Baselines\n"
-            "import subprocess, sys\n"
-            "cmd = [\n"
+            "# Cell 5: Launch parallel GPU workers (Shard 0 on GPU 0, Shard 1 on GPU 1)\n"
+            "import os, subprocess, sys, time\n"
+            "t0 = time.time()\n"
+            "num_shards = min(2, N_GPUS)\n"
+            "procs = []\n"
+            "shard_dirs = []\n"
+            "for s in range(num_shards):\n"
+            "    sdir = f'{OUTDIR}/shard_{s}'\n"
+            "    shard_dirs.append(sdir)\n"
+            "    env = os.environ.copy()\n"
+            "    env['CUDA_VISIBLE_DEVICES'] = str(s)\n"
+            "    cmd = [\n"
+            "        sys.executable, '-m', 'ecav.pilot_runner',\n"
+            "        '--crb_dir', CRB_DIR,\n"
+            "        '--split', '/kaggle/working/results/ecav/crb_split.json',\n"
+            "        '--subset', SUBSET,\n"
+            "        '--question_field', QUESTION_FIELD,\n"
+            "        '--backend', 'hf',\n"
+            "        '--model', MODEL_DIR,\n"
+            "        '--load_in_4bit',\n"
+            "        '--shard_idx', str(s),\n"
+            "        '--num_shards', str(num_shards),\n"
+            "        '--outdir', sdir,\n"
+            "    ]\n"
+            "    if ENABLE_THINKING:\n"
+            "        cmd.append('--enable_thinking')\n"
+            "    log_f = open(f'{OUTDIR}/shard_{s}.log', 'w')\n"
+            "    p = subprocess.Popen(cmd, cwd='/kaggle/working', env=env, stdout=log_f, stderr=subprocess.STDOUT)\n"
+            "    procs.append((s, p, log_f))\n"
+            "    print(f'Started shard {s} on GPU {s}, pid={p.pid}', flush=True)\n"
+            "for s, p, log_f in procs:\n"
+            "    rc = p.wait()\n"
+            "    log_f.close()\n"
+            "    print(f'=== Shard {s} finished rc={rc} ({(time.time()-t0)/60:.1f} min) ===')\n"
+            "    print(open(f'{OUTDIR}/shard_{s}.log').read()[-2500:])\n"
+            "    if rc != 0:\n"
+            "        raise RuntimeError(f'Shard {s} failed with rc={rc}')\n"
+        ),
+        make_code_cell(
+            "# Cell 6: Merge shards, run official CRB v3 eval, extract Label-Free F-DPO pairs & Spec Curve\n"
+            "import json, subprocess, sys\n"
+            "from pathlib import Path\n"
+            "merge_cmd = [\n"
             "    sys.executable, '-m', 'ecav.pilot_runner',\n"
             "    '--crb_dir', CRB_DIR,\n"
             "    '--split', '/kaggle/working/results/ecav/crb_split.json',\n"
             "    '--subset', SUBSET,\n"
             "    '--question_field', QUESTION_FIELD,\n"
-            "    '--backend', BACKEND,\n"
+            "    '--backend', 'hf',\n"
             "    '--model', MODEL,\n"
-            "    '--load_in_4bit',\n"
+            "    '--merge_dirs', *shard_dirs,\n"
             "    '--outdir', OUTDIR,\n"
             "]\n"
-            "if LIMIT > 0:\n"
-            "    cmd += ['--limit', str(LIMIT)]\n"
-            "if ENABLE_THINKING:\n"
-            "    cmd += ['--enable_thinking']\n"
-            "print('Running:', ' '.join(cmd))\n"
-            "subprocess.check_call(cmd, cwd='/kaggle/working')\n"
-        ),
-        make_code_cell(
-            "# Cell 6: Extract Label-Free F-DPO Preference Pairs & Print Final Summary\n"
-            "import json, subprocess, sys\n"
-            "from pathlib import Path\n"
+            "subprocess.check_call(merge_cmd, cwd='/kaggle/working')\n"
             "subprocess.check_call([\n"
             "    sys.executable, '-m', 'ecav.fdpo_pairs',\n"
             "    f'{OUTDIR}/raw_candidates.jsonl.gz',\n"
             "    '--out', f'{OUTDIR}/fdpo_pairs.jsonl.gz',\n"
             "], cwd='/kaggle/working')\n"
+            "sc_out = subprocess.check_output([\n"
+            "    sys.executable, '-m', 'ecav.spec_curve',\n"
+            "    f'{OUTDIR}/raw_candidates.jsonl.gz',\n"
+            "], cwd='/kaggle/working', text=True)\n"
+            "Path(f'{OUTDIR}/spec_curve.json').write_text(sc_out)\n"
+            "print('Spec curve:', sc_out)\n"
             "summary = json.loads(Path(f'{OUTDIR}/summary.json').read_text())\n"
-            "print(json.dumps(summary['paired_diffs_vs_M1'], indent=2))\n"
+            "print('Paired diffs vs M1:', json.dumps(summary['paired_diffs_vs_M1'], indent=2))\n"
         ),
     ]
 
@@ -155,11 +201,22 @@ def build_notebook(repo_root: Path, out_path: Path) -> None:
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(nb, indent=1), encoding="utf-8")
-    print(f"Built {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
+    print(f"Built {out_path} ({out_path.stat().st_size / 1024:.1f} KB) for {model_name}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="Qwen/Qwen3-8B")
+    ap.add_argument("--subset", default="dev")
+    ap.add_argument("--question_field", default="causal_question")
+    ap.add_argument("--enable_thinking", action="store_true")
     ap.add_argument("--out", type=Path, default=Path("notebooks/ecav_pilot_kaggle.ipynb"))
     args = ap.parse_args()
-    build_notebook(Path(__file__).resolve().parents[2], args.out)
+    build_notebook(
+        Path(__file__).resolve().parents[2],
+        args.out,
+        model_name=args.model,
+        subset=args.subset,
+        question_field=args.question_field,
+        enable_thinking=args.enable_thinking,
+    )

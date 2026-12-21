@@ -10,7 +10,7 @@ so zero performance gap can come from unfair schema hints or hidden conventions.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -42,9 +42,10 @@ Python script requirements (`estimation_code`):
 - Must print a single JSON line at the end: `print(json.dumps({"effect_estimate": float(est), "standard_error": float(se)}))`."""
 
 
-def build_dataset_profile(csv_path: Path, max_cols: int = 45) -> str:
+def build_dataset_profile(csv_path: Path, max_cols: int = 45, df: Optional[pd.DataFrame] = None) -> str:
     """Zero-gold compact summary of the CSV table, shared identically across all arms."""
-    df = pd.read_csv(csv_path, low_memory=False)
+    if df is None:
+        df = pd.read_csv(csv_path, low_memory=False)
     n_rows, n_cols = df.shape
     lines = [f"Dataset shape: {n_rows} rows x {n_cols} columns."]
     cols = list(df.columns)

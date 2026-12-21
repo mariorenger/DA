@@ -43,3 +43,15 @@
 - Dữ liệu lưu: [results/ecav/gate_d6.json](../../results/ecav/gate_d6.json).
 - Kết quả: **30/40 (75,0%)** kịch bản chạy được (8 lỗi RDD thiếu `rdrobust`, 2 timeout); **30/30 (100,0%)** tái lập khớp hiệu ứng vàng trong biên 5%; **28/29 (96,6%)** vượt qua kiểm định giả dược hoán vị $Y$ (tỷ lệ báo động giả chỉ **3,4%**). **Verdict: QUA.**
 
+---
+
+## 2026-12-21 (Pha 2 — Pilot GPU trên Kaggle 2×T4, 47 câu `dev` / 37 cụm bài báo CRB v3)
+
+### [2026-12-21 17:40 UTC] Đẩy 2 kernel Pilot Pha 2 song song (2 họ mô hình >7B)
+- Nâng cấp `ecav/pilot_runner.py` hỗ trợ chia 2 shard song song trên 2 GPU T4 (`CUDA_VISIBLE_DEVICES=0` và `1`, mỗi GPU 23–24 câu) rồi tự gộp, kèm OOM fallback và lỗi từng câu độc lập.
+- Tài khoản ưu tiên (theo yêu cầu người dùng):
+  1. **`m81extend/ecav-pilot-qwen3-8b`**: `Qwen/Qwen3-8B` (NF4 4-bit, `dev` 47 câu, `causal_question`, 4 nhánh `B1_pot`, `B2_pot_sc`, `B3_react`, `M1_bayesfalsify`, ước lượng ~1,5 giờ).
+  2. **`mario123475/ecav-pilot-llama31-8b`**: `NousResearch/Meta-Llama-3.1-8B-Instruct` (NF4 4-bit, `dev` 47 câu, `causal_question`, 4 nhánh tương tự, ước lượng ~1,5 giờ).
+- Giả thuyết đăng ký trước: `H-P2a..d` tại [02_cpu_gates_and_preregistration.md](02_cpu_gates_and_preregistration.md).
+
+
