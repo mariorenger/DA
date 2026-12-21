@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -110,6 +110,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("rewrite") else
                [sys.executable, "-m", "hgcd.syntax", "--model", model, "--outdir", out, *extra]
                if preset.startswith("syntax") else
+               [sys.executable, "-m", "hgcd.synaug", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("synaug") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1370,6 +1372,14 @@ NOTEBOOKS = {
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
 }""",
+    "R105_a": """{
+    "g": {"0": [("sa_q3_aug", "Qwen/Qwen3-8B", "synaug", ("--load_in_4bit", "--arm", "aug"))],
+          "1": [("sa_q3_noaug", "Qwen/Qwen3-8B", "synaug", ("--load_in_4bit", "--arm", "noaug"))]},
+}""",
+    "R105_b": """{
+    "g": {"0": [("sa_llama_aug", "NousResearch/Meta-Llama-3.1-8B-Instruct", "synaug", ("--load_in_4bit", "--arm", "aug"))],
+          "1": [("sa_llama_noaug", "NousResearch/Meta-Llama-3.1-8B-Instruct", "synaug", ("--load_in_4bit", "--arm", "noaug"))]},
+}""",
     "R104_a": """{
     "g": {"0": [("syn_q3", "Qwen/Qwen3-8B", "syntax", ("--load_in_4bit", "--n_pairs", "120"))],
           "1": [("syn_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "syntax", ("--load_in_4bit", "--n_pairs", "120"))]},
@@ -1448,6 +1458,30 @@ NOTEBOOKS = {
 VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
+def module_list():
+    """HGCD_MIN=mod1,mod2 builds a notebook with only the modules the entries import at module level (a notebook above about 1.16 MB is refused by Kaggle);
+    HGCD_SLIM=1 drops r55_translations; otherwise every module."""
+    mn = os.environ.get("HGCD_MIN")
+    if mn:
+        import ast
+        def top(mod):
+            t = ast.parse(open(os.path.join(ROOT, "hgcd", f"{mod}.py")).read()); out = set()
+            for n in t.body:
+                if isinstance(n, (ast.FunctionDef, ast.ClassDef)):
+                    continue
+                for m in ast.walk(n):
+                    if isinstance(m, ast.ImportFrom) and m.level == 1:
+                        out |= {m.module.split(".")[0]} if m.module else {a.name for a in m.names}
+            return {d for d in out if os.path.exists(os.path.join(ROOT, "hgcd", f"{d}.py"))}
+        seen, st = set(), mn.split(",") + ["__init__"]
+        while st:
+            m = st.pop()
+            if m not in seen:
+                seen.add(m); st += list(top(m))
+        return [x for x in MODULES if x in seen]
+    return [x for x in MODULES if x != "r55_translations"] if os.environ.get("HGCD_SLIM") else MODULES
+
+
 def build():
     for name, phases in NOTEBOOKS.items():
         build_one(name, phases)
@@ -1463,7 +1497,7 @@ def build_one(name, phases):
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]
-    for m in ([x for x in MODULES if x != "r55_translations"] if os.environ.get("HGCD_SLIM") else MODULES):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
+    for m in module_list():   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
     if name.startswith(("R66", "R68", "R72")):                      # the metadata of the tabular items (258 kB) goes along as a data file
