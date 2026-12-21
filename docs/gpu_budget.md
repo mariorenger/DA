@@ -170,3 +170,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 21/12 | m81extend | hgcd-causal-w2 (R102_a) | 5,0 | | Round 102: LLM viết lại tự do 120 cặp E4a, thẩm phán họ khác, bộ đọc Llama và Qwen3-8B (hai GPU, 2,5 giờ mỗi GPU) |
 | 21/12 | mario123475 | hgcd-causal-x2 (R103_a) | 4,0 | | Round 103: Qwen3-32B CEI-B 60 câu, bộ đọc và CoT (hai GPU) |
 | 21/12 | mario123475 | hgcd-causal-y2 (R103_b) | 4,0 | | Round 103: Qwen3-32B BAS-C 60 câu, bộ đọc và CoT (hai GPU) |
+| 21/12 | m81extend | hgcd-causal-w2 (R102_a) | 5,0 | 2,1 | Round 102 xong (kernel chạy khoảng 1 giờ mỗi GPU) |
+| 21/12 | m81extend | hgcd-causal-z2 (R104_a) | 2,0 | | Round 104: bộ đọc trên cú pháp đúng theo cấu tạo, ví dụ mẫu gốc và đa cú pháp (Qwen3-8B và Llama) |

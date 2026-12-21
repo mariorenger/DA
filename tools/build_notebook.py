@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -108,6 +108,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("calm") else
                [sys.executable, "-m", "hgcd.rewrite", "--model", model, "--outdir", out, *extra]
                if preset.startswith("rewrite") else
+               [sys.executable, "-m", "hgcd.syntax", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("syntax") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1367,6 +1369,10 @@ NOTEBOOKS = {
 }""",
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
+}""",
+    "R104_a": """{
+    "g": {"0": [("syn_q3", "Qwen/Qwen3-8B", "syntax", ("--load_in_4bit", "--n_pairs", "120"))],
+          "1": [("syn_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "syntax", ("--load_in_4bit", "--n_pairs", "120"))]},
 }""",
     "R103_a": """{
     "g": {"0,1": [("m32_cei", "unsloth/Qwen3-32B-bnb-4bit", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "15", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "2"))]},
