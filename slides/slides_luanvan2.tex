@@ -581,27 +581,27 @@ Một mô hình viết lại 120 cặp phát triển bằng giọng văn tin t�
 \chot{Tuyên bố bộ đọc bền với cách diễn đạt tự do bị rút. Còn lại: bộ đọc chính xác trên câu chữ gốc và ba cách viết bằng luật, và giữ khoảng 90\% khi người viết là mô hình 14B.}
 \end{frame}
 
-\begin{frame}{Cú pháp sinh theo luật tách lỗi bộ đọc khỏi lỗi người viết}
+\begin{frame}{Hỗn hợp huấn luyện có một cú pháp hướng kết quả trước sửa phụ thuộc cú pháp}
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}rrrrrr@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}rrrrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Qwen3-8B} & \multicolumn{3}{c}{Llama-3.1-8B} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Cú pháp câu cạnh & Prompted & Gốc & Đa cú pháp & Prompted & Gốc & Đa cú pháp \\
+ & \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cú pháp câu cạnh & Prompted & Gốc & Một hướng & Hai hướng & Prompted & Gốc & Một hướng & Hai hướng \\
 \midrule
-Chuỗi, A affects B, which in turn affects C & 94,2 & 99,2 & 93,3 & 95,0 & 99,2 & 85,0 \\
-Từng cạnh, Changes in A lead to changes in B & 95,8 & 99,2 & 98,3 & 96,7 & 98,3 & 97,5 \\
-Bị động, B is directly affected by A & 89,2 & 28,3 & 60,8 & 73,3 & 18,3 & 53,3 \\
-Bị điều khiển, B is causally driven by A & 89,2 & 27,5 & 60,8 & 71,7 & 18,3 & 53,3 \\
+Chuỗi & 94,2 & 99,2 & 93,3 & 97,5 & 95,0 & 99,2 & 85,0 & 95,8 \\
+Từng cạnh & 95,8 & 99,2 & 98,3 & 100,0 & 96,7 & 98,3 & 97,5 & 100,0 \\
+Bị động & 89,2 & 28,3 & 60,8 & 98,3 & 73,3 & 18,3 & 53,3 & 96,7 \\
+Bị điều khiển, giữ ngoài & 89,2 & 27,5 & 60,8 & \textbf{92,5} & 71,7 & 18,3 & 53,3 & \textbf{95,8} \\
+Tự do, Llama viết & 65,8 & 80,8 & 75,0 & 72,5 & 74,2 & 82,5 & 76,7 & 76,7 \\
+Tự do, Qwen3-14B viết & 90,0 & 93,3 & 91,7 & 95,0 & 90,8 & 90,0 & 87,5 & 96,7 \\
 \bottomrule
 \end{tabularx}
-\vspace{2pt}
+\vspace{3pt}
 
 \footnotesize
-Cột Gốc và Đa cú pháp là bộ đọc huấn luyện trên câu chữ gốc và trên hỗn hợp chuỗi, từng cạnh và câu gốc; hai cú pháp cuối chưa từng xuất hiện khi huấn luyện. Bốn cú pháp sinh từ đồ thị nên đúng theo cấu tạo: một bộ phân tích đọc ngược khôi phục đúng tập cạnh ở 11320 trên 11320 bản dựng. Bộ đọc prompted của Qwen3-8B giữ trên 89\%, còn Llama mất 23 đến 28 điểm ở hai câu hướng kết quả trước, nên mức mất 34 điểm của Qwen3-8B ở văn bản do Llama viết không do cú pháp mà chủ yếu do người viết đổi cấu trúc. Ví dụ mẫu viết bằng cú pháp khác không sửa được lỗi.
-
-Bộ đọc huấn luyện trên câu chữ gốc sụp xuống 18 đến 28\% ở hai cú pháp hướng kết quả trước vì đọc chúng theo thứ tự nguyên nhân trước. Huấn luyện đa cú pháp tăng thêm $+32{,}5$ \ci{+21{,}7}{+43{,}3} ở Qwen3-8B và $+35{,}0$ \ci{+25{,}0}{+45{,}0} ở Llama nhưng vẫn dưới bộ đọc prompted. Trên văn bản tự do do Llama viết, bộ đọc huấn luyện trên câu chữ gốc lại hơn bộ đọc prompted $+15{,}0$ \ci{+8{,}3}{+22{,}5} ở Qwen3-8B và $+8{,}3$ \ci{+0{,}8}{+15{,}8} ở Llama, nên hai bộ đọc hỏng ở chỗ khác nhau.
-\chot{Bộ đọc phụ thuộc cách phát biểu cạnh: thứ tự từ đảo làm hỏng bộ đọc huấn luyện và bộ đọc prompted của Llama. Một lần chạy, mỗi ô 120 cặp, khoảng tin cậy khoảng $\pm8$ điểm.}
+Độ đúng theo cặp trên 120 cặp. Bốn cú pháp đầu sinh từ đồ thị nên đúng theo cấu tạo, và một bộ phân tích đọc ngược khôi phục đúng tập cạnh ở 11320 trên 11320 bản dựng. Prompted dùng bốn ví dụ mẫu. Gốc, Một hướng và Hai hướng là bộ đọc QLoRA huấn luyện khoảng một giờ trên 1200 câu sinh, chỉ với câu chữ gốc, với hỗn hợp cú pháp nguyên nhân trước, hoặc thêm cú pháp bị động hướng kết quả trước. Cách phát biểu bị điều khiển luôn được giữ ngoài huấn luyện; nó cùng thứ tự từ với cú pháp bị động, nên kết quả là khái quát trong một thứ tự từ. Ở Llama, Hai hướng hơn bộ đọc prompted $+24{,}2$ \ci{+15{,}8}{+32{,}5} trên cách phát biểu giữ ngoài.
+\chot{Phụ thuộc cú pháp sửa được bằng dữ liệu sinh đúng theo cấu tạo, không cần thêm chú thích. Mất mát trên văn bản tự do do Llama viết không sửa được, nên thuộc về người viết và văn phong. Một lần chạy, khoảng tin cậy khoảng $\pm8$ điểm mỗi ô.}
 \end{frame}
 
 %% ============================================================================
@@ -889,7 +889,7 @@ Trên CaLM, engine định danh với đầu vào do mô hình chuyển định 
 \textbf{Giới hạn.} Mọi bộ dữ liệu dùng để tuyên bố đều tổng hợp và khuôn mẫu; câu hỏi nêu sẵn đồ thị và xác suất. Ba cổng dữ liệu thật đã đóng, nên chưa có kết quả nào trên dữ liệu thật. Mỗi trục chỉ có một họ benchmark tổng hợp: CLadder và E4a dựng từ nó cho hỏi đáp, CaLM cho đồ thị lớn. Phần lớn các ô là một lần chạy với giải mã tham lam, nên phương sai hạt giống chỉ đáng kể ở các nhánh tinh chỉnh, nơi Qwen3-8B có ba hạt giống. Baseline thinking chỉ đo ở Qwen3-8B, trên tập con 100 đến 150 mục ở 4000 token và 24 mục ở 8000 token, nơi hai phần ba thế hệ BAS-C vẫn bị cắt; Qwen3-14B chỉ đo ở CEI-B và cửa sau, CoT không thinking. Ở P-task, 33\% đáp án vàng bằng 0 và PoT ngang bộ đọc ở ATE có hiệu ứng khác 0. Trên E4a và CaLM, một parser tất định đạt trần, nên vai trò của mô hình ở bước đọc chưa được chứng minh ngoài CLadder. Lời giải mẫu chéo họ đủ cho Qwen3-8B nhưng không đủ cho Llama ở hai nhiệm vụ cửa sau. Lớp quy ước của engine trên CLadder thiết kế sau khi xem kết quả và chỉ được trình bày như khám phá.
 \vspace{6pt}
 
-\textbf{Công việc sau.} Câu viết lại tự do có bảo đảm giữ cấu trúc hoặc có người kiểm, để tách lỗi người viết khỏi lỗi bộ đọc, và bộ đọc huấn luyện với một cú pháp hướng kết quả trước; thinking với ngân sách lớn hơn trên tập đủ cỡ; một bộ benchmark thứ hai độc lập với CaLM; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
+\textbf{Công việc sau.} Câu viết lại tự do có bảo đảm giữ cấu trúc hoặc có người kiểm, để tách lỗi người viết khỏi lỗi bộ đọc, và bộ đọc huấn luyện trên văn bản tự do có kiểm; thinking với ngân sách lớn hơn trên tập đủ cỡ; một bộ benchmark thứ hai độc lập với CaLM; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
 \end{frame}
 
 \begin{frame}{Giao phép suy luận định danh cho engine là cách đáng tin ở cỡ 8B và 14B}
