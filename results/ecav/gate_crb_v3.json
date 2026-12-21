@@ -1,0 +1,150 @@
+{
+  "D0": {
+    "n_queries": 174,
+    "unscorable_gold": [
+      [
+        "75",
+        "Instrumental Variable"
+      ],
+      [
+        "128",
+        "Conditional Exogeneity"
+      ],
+      [
+        "131",
+        "Conditional Exogeneity"
+      ]
+    ],
+    "strat_counts": {
+      "Difference-in-Differences": 67,
+      "Instrumental Variable": 22,
+      "Regression Discontinuity": 44,
+      "Conditional Exogeneity": 40,
+      "RCT": 1
+    },
+    "n_clusters_by_strat": {
+      "Difference-in-Differences": 37,
+      "Instrumental Variable": 22,
+      "Regression Discontinuity": 39,
+      "Conditional Exogeneity": 40,
+      "RCT": 1
+    },
+    "has_minimal_ctrl": {
+      "Difference-in-Differences": 26,
+      "Instrumental Variable": 13,
+      "Regression Discontinuity": 1,
+      "Conditional Exogeneity": 40
+    },
+    "has_bad_or_post_ctrl": {
+      "Difference-in-Differences": 32,
+      "Instrumental Variable": 14,
+      "Conditional Exogeneity": 4,
+      "Regression Discontinuity": 3,
+      "RCT": 1
+    },
+    "has_vague_question": 174,
+    "readable_csv_le_80mb": 173,
+    "big_csv_gt_80mb": 1
+  },
+  "D1": {
+    "CE_evaluated": 37,
+    "CE_flagged_imbalanced": 0.9459,
+    "CE_flagged_imbalanced_CI": [
+      0.8649,
+      1.0
+    ],
+    "CE_median_max_smd": 0.394,
+    "RCT_rows": [
+      {
+        "k": "170",
+        "strat": "RCT",
+        "cluster": "textbook/causaldata/nsw_mixtape",
+        "imbalanced": 0.0,
+        "max_smd": 0.30398643906182043,
+        "prop_auc": 0.5574324324324325,
+        "min_p_bonf": 0.016294241173632606
+      }
+    ],
+    "IV_enc_evaluated": 21,
+    "IV_enc_true_count": 8,
+    "IV_enc_false_count": 13,
+    "IV_non_enc_AUC_by_max_smd": 0.5673,
+    "IV_enc_true_median_smd": 1.322,
+    "IV_enc_false_median_smd": 1.892
+  },
+  "D2": {
+    "n_rdd_eval": 31,
+    "gold_sig_jump_t_ge_2_5": 0.7419,
+    "gold_sig_CI": [
+      0.5588,
+      0.9032
+    ],
+    "gold_sharp_frac": 0.5484,
+    "AUC_vs_wrong_cutoff": 0.8629,
+    "AUC_vs_wrong_cutoff_CI": [
+      0.7727,
+      0.9435
+    ],
+    "AUC_vs_wrong_rv": 0.8276,
+    "AUC_vs_wrong_rv_CI": [
+      0.663,
+      0.9562
+    ]
+  },
+  "D3": {
+    "n_iv_eval": 21,
+    "gold_F_ge_10": 0.8571,
+    "gold_F_ge_10_CI": [
+      0.7143,
+      1.0
+    ],
+    "median_gold_F": 145.98,
+    "AUC_vs_distractor_cols": 0.7268,
+    "AUC_vs_distractor_CI": [
+      0.5791,
+      0.8592
+    ]
+  },
+  "D4": {
+    "n_did_eval": 67,
+    "gold_valid_rate": 0.9552,
+    "gold_valid_CI": [
+      0.8906,
+      1.0
+    ],
+    "corrupt_false_pass_rate": 0.3199,
+    "corrupt_false_pass_CI": [
+      0.2362,
+      0.4028
+    ],
+    "AUC_gold_vs_corrupt": 0.8621,
+    "AUC_CI": [
+      0.8176,
+      0.9034
+    ]
+  },
+  "D5": {
+    "n_ovb_eval": 38,
+    "AUC_min_vs_irrelevant_CH": 0.5978,
+    "AUC_CH_CI": [
+      0.4795,
+      0.719
+    ],
+    "AUC_min_vs_irrelevant_shiftSE": 0.5646,
+    "AUC_shiftSE_CI": [
+      0.4517,
+      0.6812
+    ],
+    "Top5_recall_minimal_controls": 0.5539,
+    "Top5_recall_CI": [
+      0.3939,
+      0.703
+    ],
+    "n_bad_vs_min_eval": 16,
+    "AUC_bad_vs_min_CH": 0.4436,
+    "AUC_bad_vs_min_CI": [
+      0.3271,
+      0.5525
+    ]
+  }
+}
