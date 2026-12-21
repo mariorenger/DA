@@ -298,3 +298,54 @@ def test_causalds_adapter_and_conformal_abstention():
         assert s["items_with_non_id_or_abstain_schema"] == 1
         assert s["by_rung"] == {"1": 1, "2": 1}
 
+
+def test_spec_curve_posterior_sign_agreement():
+    from ecav.spec_curve import compute_posterior_spec_curve
+
+    cands = [
+        {"log_likelihood": 0.0, "exec_effect": 2.0, "exec_se": 0.5},
+        {"log_likelihood": -0.2, "exec_effect": 1.5, "exec_se": 0.4},
+        {"log_likelihood": -1.0, "exec_effect": -0.5, "exec_se": 0.6},
+    ]
+    sc = compute_posterior_spec_curve(cands, beta=1.0)
+    assert sc["ok"] is True
+    assert sc["se_total"] >= sc["se_estimation"]
+    assert 0.5 < sc["posterior_sign_agreement"] < 1.0
+
+
+def test_notebook_bundles_import_cleanly():
+    import ast
+    import base64
+    import subprocess
+    import zlib
+
+    for nb_name in ("ecav_pilot_kaggle.ipynb", "ecav_fdpo_kaggle.ipynb"):
+        nb_path = Path(__file__).resolve().parents[1] / "notebooks" / nb_name
+        assert nb_path.exists(), f"Missing notebook: {nb_path}"
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        cell3_src = "".join(nb["cells"][3]["source"])
+        payload = None
+        for node in ast.parse(cell3_src).body:
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "PAYLOAD" for t in node.targets):
+                payload = ast.literal_eval(node.value)
+                break
+        assert payload is not None, f"PAYLOAD not found in {nb_name}"
+        bundle = json.loads(zlib.decompress(base64.b64decode(payload)).decode("utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            for rel, text in bundle.items():
+                p = Path(td) / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            env = os.environ.copy()
+            env["PYTHONPATH"] = td
+            mods = "ecav.falsifier, ecav.cvrp, ecav.evalue, ecav.pilot_runner, ecav.fdpo_pairs, ecav.spec_curve"
+            proc = subprocess.run(
+                [sys.executable, "-c", f"import {mods}; print('OK')"],
+                cwd=td,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            assert proc.returncode == 0, f"{nb_name} import failed:\n{proc.stderr}"
+
+

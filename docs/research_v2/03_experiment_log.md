@@ -79,3 +79,13 @@
 - `m81extend/ecav-pilot-qwen3-8b`: **`KernelWorkerStatus.RUNNING`** (~2h34m).
 - `mario123475/ecav-pilot-llama31-8b`: **`KernelWorkerStatus.RUNNING`** (~2h34m).
 - Trigger cron theo giờ (`0dad6ace-a2d3-56c0-a07d-c3bc32f7e8b8`) tiếp tục hoạt động.
+
+### [2026-12-21 21:07 UTC] Hoàn thiện Pipeline Turnkey Pha 3, Notebook F-DPO & Kiểm tra Kaggle
+- **`ecav/spec_curve.py` & `tools/ecav/analyze_pilot.py`:** bổ sung `score_key`, `posterior_sign_agreement` (`mean_sign_agreement`), 2 ablation offline 0-GPU (`M1_spec_curve_bma`, `M1_evalue_rerank`), và `build_error_repair_audit` (`M1` sửa vs làm hỏng từng truy vấn so với `B1_pot`/`B3_react`).
+- **`ecav/pilot_runner.py`:** bổ sung `--scoring_mode {legacy,evalue}`, `--lora_adapter` cho `HFBackend`, lưu `e_value`/`calibrated_ll` trên từng ứng viên, và thêm nhánh **`M2_bayesfalsify_cvrp`** (kèm nhánh mock CVRP để kiểm thử CPU).
+- **Notebook Kaggle tự chứa đã kiểm chứng giải nén & import cô lập:**
+  - Cập nhật [notebooks/ecav_pilot_kaggle.ipynb](../../notebooks/ecav_pilot_kaggle.ipynb) (**55,0 KB**): vá thiếu `ecav/evalue.py` + `ecav/cvrp.py`, hỗ trợ `--arms`/`--scoring_mode`/`--lora_adapter`, và truyền `--crb_dir` cho `ecav.fdpo_pairs`.
+  - Tạo mới [tools/ecav/build_fdpo_notebook.py](../../tools/ecav/build_fdpo_notebook.py) → [notebooks/ecav_fdpo_kaggle.ipynb](../../notebooks/ecav_fdpo_kaggle.ipynb) (**58,3 KB**) để huấn luyện QLoRA `rDPO` + đánh giá 2×T4.
+- **Kiểm thử:** `tests/test_ecav.py` **9/9 ĐẠT** (thêm test `posterior_sign_agreement` và test giải nén/import cả 2 notebook); smoke test CPU mock 4 câu `dev` với `scoring_mode=evalue` + `M2_bayesfalsify_cvrp` + `analyze_pilot.py` chạy sạch (`mean_n_eff=1,514`, `mean_id_var_share=0,4062`, `mean_sign_agreement=0,9933`).
+- **Trạng thái Kaggle (21:07 UTC, ~3h26m):** `m81extend/ecav-pilot-qwen3-8b` **`RUNNING`**, `mario123475/ecav-pilot-llama31-8b` **`RUNNING`**.
+

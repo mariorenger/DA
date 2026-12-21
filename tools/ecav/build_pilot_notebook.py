@@ -19,6 +19,8 @@ ECAV_FILES = [
     "ecav/__init__.py",
     "ecav/splits.py",
     "ecav/schema.py",
+    "ecav/evalue.py",
+    "ecav/cvrp.py",
     "ecav/falsifier.py",
     "ecav/prompts.py",
     "ecav/evaluator.py",
@@ -63,17 +65,18 @@ def build_notebook(
     subset: str = "dev",
     question_field: str = "causal_question",
     enable_thinking: bool = False,
+    arms: list[str] | None = None,
+    scoring_mode: str = "legacy",
+    lora_adapter: str | None = None,
 ) -> None:
     payload = pack_files(repo_root)
+    arms_list = arms or ["B1_pot", "B2_pot_sc", "B3_react", "M1_bayesfalsify"]
 
     cells = [
         make_md_cell(
-            f"# BayesFalsify Phase-2 Pilot on CausalReasoningBenchmark v3 (`{model_name}`, 2×T4)\n\n"
-            f"Runs strictly controlled equal-schema evaluation on `{subset}` (`{question_field}`) sharded across both T4 GPUs:\n"
-            "- `B1_pot`: Standard PoT + traceback repair\n"
-            "- `B2_pot_sc`: Self-Consistent PoT (K=3)\n"
-            "- `B3_react`: 2-turn generic self-critique (no falsification diagnostics)\n"
-            "- `M1_bayesfalsify`: Semantic Causal Role Decomposition + L_falsify(D | h) + Posterior Revision"
+            f"# BayesFalsify Phase-2/3 Evaluation on CausalReasoningBenchmark v3 (`{model_name}`, 2×T4)\n\n"
+            f"Runs strictly controlled equal-schema evaluation on `{subset}` (`{question_field}`, `scoring_mode={scoring_mode}`) sharded across both T4 GPUs:\n"
+            + "\n".join(f"- `{a}`" for a in arms_list)
         ),
         make_code_cell(
             "import os, torch\n"
@@ -81,17 +84,20 @@ def build_notebook(
             f"SUBSET = {subset!r}\n"
             f"QUESTION_FIELD = {question_field!r}\n"
             f"ENABLE_THINKING = {enable_thinking!r}\n"
+            f"ARMS = {arms_list!r}\n"
+            f"SCORING_MODE = {scoring_mode!r}\n"
+            f"LORA_ADAPTER = {lora_adapter!r}\n"
             "N_GPUS = max(1, torch.cuda.device_count())\n"
             "OUTDIR = '/kaggle/working/ecav_pilot_out'\n"
             "os.makedirs(OUTDIR, exist_ok=True)\n"
-            "print(dict(MODEL=MODEL, SUBSET=SUBSET, QUESTION_FIELD=QUESTION_FIELD, N_GPUS=N_GPUS))\n"
+            "print(dict(MODEL=MODEL, SUBSET=SUBSET, QUESTION_FIELD=QUESTION_FIELD, ARMS=ARMS, SCORING_MODE=SCORING_MODE, LORA_ADAPTER=LORA_ADAPTER, N_GPUS=N_GPUS))\n"
             "for i in range(torch.cuda.device_count()):\n"
             "    print(f'GPU {i}:', torch.cuda.get_device_name(i))\n"
         ),
         make_code_cell(
             "# Cell 2: Install econometric + 4-bit quantization dependencies\n"
             "import subprocess, sys\n"
-            "pkgs = ['statsmodels', 'linearmodels', 'bitsandbytes', 'accelerate', 'huggingface_hub', 'pydantic']\n"
+            "pkgs = ['statsmodels', 'linearmodels', 'bitsandbytes', 'accelerate', 'peft', 'huggingface_hub', 'pydantic']\n"
             "subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q'] + pkgs)\n"
             "subprocess.call([sys.executable, '-m', 'pip', 'install', '-q', 'rdrobust'])\n"
         ),
@@ -137,6 +143,8 @@ def build_notebook(
             "        '--split', '/kaggle/working/results/ecav/crb_split.json',\n"
             "        '--subset', SUBSET,\n"
             "        '--question_field', QUESTION_FIELD,\n"
+            "        '--arms', *ARMS,\n"
+            "        '--scoring_mode', SCORING_MODE,\n"
             "        '--backend', 'hf',\n"
             "        '--model', MODEL_DIR,\n"
             "        '--load_in_4bit',\n"
@@ -144,6 +152,8 @@ def build_notebook(
             "        '--num_shards', str(num_shards),\n"
             "        '--outdir', sdir,\n"
             "    ]\n"
+            "    if LORA_ADAPTER:\n"
+            "        cmd.extend(['--lora_adapter', LORA_ADAPTER])\n"
             "    if ENABLE_THINKING:\n"
             "        cmd.append('--enable_thinking')\n"
             "    log_f = open(f'{OUTDIR}/shard_{s}.log', 'w')\n"
@@ -168,6 +178,8 @@ def build_notebook(
             "    '--split', '/kaggle/working/results/ecav/crb_split.json',\n"
             "    '--subset', SUBSET,\n"
             "    '--question_field', QUESTION_FIELD,\n"
+            "    '--arms', *ARMS,\n"
+            "    '--scoring_mode', SCORING_MODE,\n"
             "    '--backend', 'hf',\n"
             "    '--model', MODEL,\n"
             "    '--merge_dirs', *shard_dirs,\n"
@@ -177,6 +189,7 @@ def build_notebook(
             "subprocess.check_call([\n"
             "    sys.executable, '-m', 'ecav.fdpo_pairs',\n"
             "    f'{OUTDIR}/raw_candidates.jsonl.gz',\n"
+            "    '--crb_dir', CRB_DIR,\n"
             "    '--out', f'{OUTDIR}/fdpo_pairs.jsonl.gz',\n"
             "], cwd='/kaggle/working')\n"
             "sc_out = subprocess.check_output([\n"
@@ -210,6 +223,9 @@ if __name__ == "__main__":
     ap.add_argument("--subset", default="dev")
     ap.add_argument("--question_field", default="causal_question")
     ap.add_argument("--enable_thinking", action="store_true")
+    ap.add_argument("--arms", nargs="+", default=["B1_pot", "B2_pot_sc", "B3_react", "M1_bayesfalsify"])
+    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="legacy")
+    ap.add_argument("--lora_adapter", default=None)
     ap.add_argument("--out", type=Path, default=Path("notebooks/ecav_pilot_kaggle.ipynb"))
     args = ap.parse_args()
     build_notebook(
@@ -219,4 +235,7 @@ if __name__ == "__main__":
         subset=args.subset,
         question_field=args.question_field,
         enable_thinking=args.enable_thinking,
+        arms=args.arms,
+        scoring_mode=args.scoring_mode,
+        lora_adapter=args.lora_adapter,
     )

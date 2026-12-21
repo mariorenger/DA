@@ -27,14 +27,70 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ecav.evaluator import evaluate_predictions, paired_cluster_diff
+from ecav.falsifier import evaluate_hypothesis
 from ecav.fdpo_pairs import extract_fdpo_pairs
 from ecav.pilot_runner import attach_exec_numbers
-from ecav.spec_curve import analyze_raw_file
+from ecav.spec_curve import analyze_raw_file, compute_posterior_spec_curve
 
 
-def reconstruct_offline_ablations(raw_gz: Path) -> Dict[str, Dict[str, Dict[str, Any]]]:
+def _safe_evalue_rescore(
+    cands: List[Dict[str, Any]],
+    q_item: Dict[str, Any],
+    crb_dir: Path,
+    csv_cache: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Re-score saved M1_* candidates with Proposition 2 calibrated e-value (0 GPU)."""
+    import pandas as pd
+
+    data_path = q_item["data_path"]
+    if data_path not in csv_cache:
+        dp = crb_dir / data_path
+        if not dp.exists() or dp.stat().st_size > 80_000_000:
+            csv_cache[data_path] = None
+        else:
+            try:
+                csv_cache[data_path] = pd.read_csv(dp, low_memory=False)
+            except Exception:
+                csv_cache[data_path] = None
+    df = csv_cache[data_path]
+    if df is None:
+        return max(cands, key=lambda c: float(c.get("log_likelihood", -999.0)))
+
+    best_cand = None
+    best_score = -1e9
+    for c in cands:
+        if c.get("calibrated_ll") is not None:
+            sc = float(c["calibrated_ll"])
+        else:
+            fr = evaluate_hypothesis(
+                df,
+                crb_dir / data_path,
+                c.get("spec") or {},
+                code=None,
+                enable_design=True,
+                enable_ovb_route=False,
+                enable_refutation=False,
+                scoring_mode="evalue",
+            )
+            # Combine calibrated design/placebo log-likelihood with saved refutation viability
+            has_exec = c.get("exec_effect") is not None
+            sc = float(fr.log_likelihood) + (0.0 if has_exec else -2.5)
+        if sc > best_score:
+            best_score = sc
+            best_cand = c
+    return best_cand or cands[0]
+
+
+def reconstruct_offline_ablations(raw_gz: Path, crb_dir: Path | None = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
     role_only: Dict[str, Dict[str, Any]] = {}
     rerank_only: Dict[str, Dict[str, Any]] = {}
+    spec_curve_bma: Dict[str, Dict[str, Any]] = {}
+    evalue_rerank: Dict[str, Dict[str, Any]] = {}
+    queries: Dict[str, Any] = {}
+    if crb_dir is not None and (crb_dir / "causal_queries.json").exists():
+        queries = json.loads((crb_dir / "causal_queries.json").read_text(encoding="utf-8"))
+    csv_cache: Dict[str, Any] = {}
+
     with gzip.open(raw_gz, "rt", encoding="utf-8") as f:
         for line in f:
             if not line.strip():
@@ -42,6 +98,7 @@ def reconstruct_offline_ablations(raw_gz: Path) -> Dict[str, Dict[str, Dict[str,
             rec = json.loads(line)
             k = str(rec["index"])
             props = [c for c in rec.get("raw_candidates", []) if str(c.get("arm", "")).startswith("M1_prop_")]
+            all_m1 = [c for c in rec.get("raw_candidates", []) if str(c.get("arm", "")).startswith("M1_")]
             if props:
                 # M1_prop_0 is the greedy Turn-1 proposal (temperature=0.0)
                 p0 = next((c for c in props if c["arm"] == "M1_prop_0"), props[0])
@@ -52,7 +109,32 @@ def reconstruct_offline_ablations(raw_gz: Path) -> Dict[str, Dict[str, Dict[str,
             else:
                 role_only[k] = {}
                 rerank_only[k] = {}
-    return {"M1_role_only": role_only, "M1_rerank_only": rerank_only}
+
+            # Extension #2: Posterior-Weighted Specification Curve BMA (0 extra GPU)
+            base_pred = dict((rec.get("arms", {}).get("M1_bayesfalsify") or {}).get("pred") or {})
+            if all_m1:
+                sc = compute_posterior_spec_curve(all_m1, beta=1.0)
+                if sc.get("ok") and sc.get("se_total", 0.0) > 0.0:
+                    base_pred["effect_estimate"] = float(sc["posterior_mean_tau"])
+                    base_pred["standard_error"] = float(sc["se_total"])
+            spec_curve_bma[k] = base_pred
+
+            # Proposition 2: E-Value Calibrated Rerank across saved M1_* candidates (0 GPU)
+            if crb_dir is not None and all_m1 and k in queries:
+                best_ev = _safe_evalue_rescore(all_m1, queries[k], crb_dir, csv_cache)
+                evalue_rerank[k] = attach_exec_numbers(best_ev.get("spec") or {}, best_ev.get("exec_effect"), best_ev.get("exec_se"))
+            elif all_m1:
+                best_ev = max(all_m1, key=lambda c: float(c.get("calibrated_ll", c.get("log_likelihood", -999.0))))
+                evalue_rerank[k] = attach_exec_numbers(best_ev.get("spec") or {}, best_ev.get("exec_effect"), best_ev.get("exec_se"))
+            else:
+                evalue_rerank[k] = {}
+
+    return {
+        "M1_role_only": role_only,
+        "M1_rerank_only": rerank_only,
+        "M1_evalue_rerank": evalue_rerank,
+        "M1_spec_curve_bma": spec_curve_bma,
+    }
 
 
 def _score_pair_list(
@@ -123,6 +205,41 @@ def audit_fdpo_pairs(crb_dir: Path, raw_gz: Path, min_chosen_ll: float = -1.5, m
     }
 
 
+def build_error_repair_audit(evals: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """Summarize exact queries fixed vs broken by M1_bayesfalsify relative to B1_pot and B3_react."""
+    if "M1_bayesfalsify" not in evals:
+        return {}
+    m1_map = {str(r["index"]): r for r in evals["M1_bayesfalsify"]["per_item"]}
+    audit: Dict[str, Any] = {}
+    for ref in ("B1_pot", "B3_react"):
+        if ref not in evals:
+            continue
+        ref_map = {str(r["index"]): r for r in evals[ref]["per_item"]}
+        fixed_full, broken_full = [], []
+        fixed_strat, fixed_ctrl, fixed_ci = [], [], []
+        for k in sorted(set(m1_map) & set(ref_map), key=int):
+            a, b = m1_map[k], ref_map[k]
+            tag = {"index": k, "strategy": a["strategy"]}
+            if a["identification_spec_correct"] > b["identification_spec_correct"]:
+                fixed_full.append(tag)
+            elif a["identification_spec_correct"] < b["identification_spec_correct"]:
+                broken_full.append(tag)
+            if a["strategy_correct"] > b["strategy_correct"]:
+                fixed_strat.append(tag)
+            if a["controls_correct"] > b["controls_correct"]:
+                fixed_ctrl.append(tag)
+            if a["within_gold_ci"] > b["within_gold_ci"]:
+                fixed_ci.append(tag)
+        audit[f"M1_vs_{ref}"] = {
+            "fixed_full_id": fixed_full,
+            "broken_full_id": broken_full,
+            "fixed_strategy": fixed_strat,
+            "fixed_controls": fixed_ctrl,
+            "fixed_within_ci": fixed_ci,
+        }
+    return audit
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--crb_dir", type=Path, required=True)
@@ -144,22 +261,27 @@ def main():
             for arm, payload in rec.get("arms", {}).items():
                 arm_preds.setdefault(arm, {})[k] = payload.get("pred") or {}
 
-    abl = reconstruct_offline_ablations(raw_gz)
+    abl = reconstruct_offline_ablations(raw_gz, crb_dir=args.crb_dir)
     arm_preds.update(abl)
 
     evals = {arm: evaluate_predictions(args.crb_dir, preds, auto_rescale=True) for arm, preds in arm_preds.items()}
     fdpo_audit = audit_fdpo_pairs(args.crb_dir, raw_gz)
     sc_audit = analyze_raw_file(raw_gz)
+    repair_audit = build_error_repair_audit(evals)
 
     print("=== PILOT + OFFLINE ABLATION TABLE ===")
-    order = ["B1_pot", "B2_pot_sc", "B3_react", "M1_role_only", "M1_rerank_only", "M1_bayesfalsify"]
+    order = [
+        "B1_pot", "B2_pot_sc", "B3_react",
+        "M1_role_only", "M1_rerank_only", "M1_evalue_rerank",
+        "M1_bayesfalsify", "M1_spec_curve_bma", "M2_bayesfalsify_cvrp",
+    ]
     for arm in order:
         if arm not in evals:
             continue
         ov = evals[arm]["overall"]
         tok = summary["arms"].get(arm, {}).get("mean_completion_tokens", "-")
         print(
-            f"{arm:16s} | FullID={100*ov['identification_spec_correct']['mean']:5.1f}% "
+            f"{arm:20s} | FullID={100*ov['identification_spec_correct']['mean']:5.1f}% "
             f"{[round(100*x,1) for x in ov['identification_spec_correct']['ci95']]} "
             f"| Strat={100*ov['strategy_correct']['mean']:5.1f}% "
             f"| Ctrl={100*ov['controls_correct']['mean']:5.1f}% "
@@ -171,7 +293,7 @@ def main():
     diffs = {}
     if "M1_bayesfalsify" in evals:
         print("\n=== PAIRED CLUSTER-BOOTSTRAP DIFFS (M1_bayesfalsify minus X) ===")
-        for ref in ("B1_pot", "B2_pot_sc", "B3_react", "M1_role_only", "M1_rerank_only"):
+        for ref in ("B1_pot", "B2_pot_sc", "B3_react", "M1_role_only", "M1_rerank_only", "M1_evalue_rerank", "M1_spec_curve_bma"):
             if ref not in evals:
                 continue
             diffs[ref] = {
@@ -181,7 +303,7 @@ def main():
             d_id = diffs[ref]["identification_spec_correct"]
             d_ci = diffs[ref]["within_gold_ci"]
             print(
-                f"M1 - {ref:14s} | FullID: {100*d_id['diff']:+5.1f} {[round(100*x,1) for x in d_id['ci95']]} "
+                f"M1 - {ref:18s} | FullID: {100*d_id['diff']:+5.1f} {[round(100*x,1) for x in d_id['ci95']]} "
                 f"| InCI: {100*d_ci['diff']:+5.1f} {[round(100*x,1) for x in d_ci['ci95']]}"
             )
 
@@ -189,6 +311,13 @@ def main():
     print(json.dumps(fdpo_audit, indent=2))
     print("\n=== SPECIFICATION CURVE UNCERTAINTY ===")
     print(json.dumps({k: v for k, v in sc_audit.items() if k != "per_query"}, indent=2))
+    if repair_audit:
+        print("\n=== ERROR-REPAIR CASE COUNTS ===")
+        for key, val in repair_audit.items():
+            print(
+                f"  {key}: fixed_full_id={len(val['fixed_full_id'])}, broken_full_id={len(val['broken_full_id'])}, "
+                f"fixed_strat={len(val['fixed_strategy'])}, fixed_ctrl={len(val['fixed_controls'])}, fixed_ci={len(val['fixed_within_ci'])}"
+            )
 
     report = {
         "model": summary.get("model"),
@@ -197,6 +326,7 @@ def main():
         "paired_diffs": diffs,
         "fdpo_audit": fdpo_audit,
         "spec_curve": {k: v for k, v in sc_audit.items() if k != "per_query"},
+        "error_repair_audit": repair_audit,
     }
     out_p = args.out or (args.pilot_dir / "analysis_report.json")
     out_p.write_text(json.dumps(report, indent=2), encoding="utf-8")

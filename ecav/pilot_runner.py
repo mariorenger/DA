@@ -36,6 +36,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
+from .cvrp import build_cvrp_messages, parse_cvrp_response, select_controls_cvrp
 from .evaluator import evaluate_predictions, paired_cluster_diff
 from .falsifier import FalsificationResult, evaluate_hypothesis, execute_estimation_code
 from .prompts import (
@@ -89,6 +90,27 @@ class MockBackend(BaseBackend):
         y_col = cols[1] if len(cols) > 1 else "y"
         c_col = cols[2] if len(cols) > 2 else None
 
+        if "CANDIDATE COVARIATES TO CLASSIFY" in last_user:
+            cands = [
+                line.strip()[2:].strip()
+                for line in last_user.splitlines()
+                if line.strip().startswith("- ")
+            ]
+            probes = []
+            for idx_c, col in enumerate(cands[:10]):
+                role = "pre_treatment_confounder" if idx_c == 0 else ("post_treatment_mediator" if idx_c == 1 else "instrument_or_irrelevant")
+                aff = role == "post_treatment_mediator"
+                probes.append({
+                    "col": col,
+                    "role": role,
+                    "affected_by_treatment": aff,
+                    "measured_after_treatment": aff,
+                    "confidence": 0.9,
+                })
+            txt = f"```json\n{json.dumps({'variable_role_probes': probes}, indent=2)}\n```"
+            ptok = sum(len(m["content"].split()) for m in messages)
+            return [(txt, ptok, len(txt.split()))] * n
+
         is_revision = "CAUSAL DIAGNOSTIC CERTIFICATE" in last_user
         outs = []
         for i in range(n):
@@ -137,9 +159,15 @@ class MockBackend(BaseBackend):
 
 
 class HFBackend(BaseBackend):
-    """HuggingFace Transformers backend (4-bit NF4 or fp16, supports Qwen3 thinking toggle)."""
+    """HuggingFace Transformers backend (4-bit NF4 or fp16, supports Qwen3 thinking toggle and LoRA)."""
 
-    def __init__(self, model_name: str, load_in_4bit: bool = True, enable_thinking: bool = False):
+    def __init__(
+        self,
+        model_name: str,
+        load_in_4bit: bool = True,
+        enable_thinking: bool = False,
+        lora_adapter: Optional[str] = None,
+    ):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -157,6 +185,10 @@ class HFBackend(BaseBackend):
         else:
             kw["torch_dtype"] = torch.float16
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **kw)
+        if lora_adapter:
+            from peft import PeftModel
+
+            self.model = PeftModel.from_pretrained(self.model, lora_adapter)
         self.model.eval()
         self.enable_thinking = enable_thinking
         self.torch = torch
@@ -320,6 +352,7 @@ def run_single_query(
     bf_k: int = 2,
     max_new_tokens: int = 1200,
     python_exe: Optional[str] = None,
+    scoring_mode: str = "legacy",
 ) -> Dict[str, Any]:
     question = q_item.get(question_field) or q_item["causal_question"]
     metadata = (crb_dir / q_item["metadata_path"]).read_text(encoding="utf-8", errors="replace")
@@ -418,8 +451,8 @@ def run_single_query(
             "completion_tokens": b1_tok0[1] + ct_r,
         }
 
-    # --- Arm M1: BayesFalsify (Role Decomposition + K-Proposal + L_falsify + Posterior Revision) ---
-    if "M1_bayesfalsify" in arms:
+    # --- Arm M1 / M2: BayesFalsify (+ optional Extension #1 CVRP stage for M2) ---
+    if "M1_bayesfalsify" in arms or "M2_bayesfalsify_cvrp" in arms:
         role_msgs = build_role_decomposition_messages(question, metadata, profile)
         # Generate 1 greedy + (bf_k - 1) diverse proposals
         proposals = backend.generate(role_msgs, max_new_tokens=max_new_tokens, temperature=0.0, n=1)
@@ -431,7 +464,10 @@ def run_single_query(
         scored: List[Tuple[FalsificationResult, str, Dict[str, Any], Optional[str]]] = []
         for idx_p, (txt, _, _) in enumerate(proposals):
             sp, cd = parse_candidate(txt)
-            fr = evaluate_hypothesis(df, csv_path, sp, cd, python_exe=python_exe, placebo_seed=int(q_idx) + 100 + idx_p)
+            fr = evaluate_hypothesis(
+                df, csv_path, sp, cd, python_exe=python_exe,
+                placebo_seed=int(q_idx) + 100 + idx_p, scoring_mode=scoring_mode,
+            )
             scored.append((fr, txt, sp, cd))
             record["raw_candidates"].append({
                 "arm": f"M1_prop_{idx_p}",
@@ -439,6 +475,8 @@ def run_single_query(
                 "spec": sp,
                 "code": cd,
                 "log_likelihood": fr.log_likelihood,
+                "e_value": fr.e_value,
+                "calibrated_ll": fr.calibrated_ll,
                 "components": fr.components,
                 "flags": fr.flags,
                 "ovb_audit": fr.ovb_audit_candidates,
@@ -458,7 +496,10 @@ def run_single_query(
             tok_in += pt_v
             tok_out += ct_v
             r_sp, r_cd = parse_candidate(r_txt)
-            r_fr = evaluate_hypothesis(df, csv_path, r_sp, r_cd, python_exe=python_exe, placebo_seed=int(q_idx) + 200)
+            r_fr = evaluate_hypothesis(
+                df, csv_path, r_sp, r_cd, python_exe=python_exe,
+                placebo_seed=int(q_idx) + 200, scoring_mode=scoring_mode,
+            )
             record["raw_candidates"].append({
                 "arm": "M1_posterior_rev",
                 "text": r_txt,
@@ -466,6 +507,8 @@ def run_single_query(
                 "code": r_cd,
                 "certificate": cert,
                 "log_likelihood": r_fr.log_likelihood,
+                "e_value": r_fr.e_value,
+                "calibrated_ll": r_fr.calibrated_ll,
                 "components": r_fr.components,
                 "flags": r_fr.flags,
                 "exec_effect": r_fr.exec_effect,
@@ -473,18 +516,86 @@ def run_single_query(
             })
             # Accept revision if its falsification likelihood is >= initial (monotonic posterior ascent)
             if r_fr.log_likelihood >= best_fr.log_likelihood - 1e-6:
-                best_fr, best_sp = r_fr, r_sp
+                best_fr, best_txt, best_sp, best_cd = r_fr, r_txt, r_sp, r_cd
                 revised = True
 
-        final_m1 = attach_exec_numbers(best_sp, best_fr.exec_effect, best_fr.exec_se)
-        record["arms"]["M1_bayesfalsify"] = {
-            "pred": final_m1,
-            "log_likelihood": best_fr.log_likelihood,
-            "flags_remaining": best_fr.flags,
-            "revised": revised,
-            "prompt_tokens": tok_in,
-            "completion_tokens": tok_out,
-        }
+        if "M1_bayesfalsify" in arms:
+            final_m1 = attach_exec_numbers(best_sp, best_fr.exec_effect, best_fr.exec_se)
+            record["arms"]["M1_bayesfalsify"] = {
+                "pred": final_m1,
+                "log_likelihood": best_fr.log_likelihood,
+                "e_value": best_fr.e_value,
+                "calibrated_ll": best_fr.calibrated_ll,
+                "flags_remaining": best_fr.flags,
+                "revised": revised,
+                "prompt_tokens": tok_in,
+                "completion_tokens": tok_out,
+            }
+
+        if "M2_bayesfalsify_cvrp" in arms:
+            m2_fr, m2_sp = best_fr, dict(best_sp)
+            m2_in, m2_out = tok_in, tok_out
+            cvrp_vetoed: List[str] = []
+            if (
+                m2_sp.get("strategy") in ("Conditional Exogeneity", "Difference-in-Differences", "Instrumental Variable")
+                and m2_sp.get("treatments")
+                and m2_sp.get("outcomes")
+            ):
+                t_cols = list(m2_sp.get("treatments") or [])
+                y_cols = list(m2_sp.get("outcomes") or [])
+                design_set = set(m2_sp.get("instrument") or [])
+                for sf in ("running_variable", "time_variable", "group_variable"):
+                    if m2_sp.get(sf):
+                        design_set.add(m2_sp[sf])
+                cand_cols = [c for c in df.columns if c not in set(t_cols) | set(y_cols) | design_set]
+                if cand_cols and t_cols[0] in df.columns and y_cols[0] in df.columns:
+                    cvrp_msgs = build_cvrp_messages(
+                        question, metadata, t_cols, y_cols, cand_cols, strategy=m2_sp.get("strategy")
+                    )
+                    c_txt, pt_c, ct_c = backend.generate(cvrp_msgs, max_new_tokens=max_new_tokens, temperature=0.0, n=1)[0]
+                    m2_in += pt_c
+                    m2_out += ct_c
+                    probes = parse_cvrp_response(c_txt, valid_cols=cand_cols)
+                    cvrp_res = select_controls_cvrp(df, t_cols[0], y_cols[0], probes, design_cols=design_set)
+                    cvrp_vetoed = list(cvrp_res.get("vetoed") or [])
+                    new_ctrls = list(cvrp_res.get("selected_controls") or [])
+                    old_ctrls = list(m2_sp.get("controls") or [])
+                    vetoed_hit = bool(set(old_ctrls) & set(cvrp_vetoed))
+                    if (new_ctrls != old_ctrls) and (new_ctrls or vetoed_hit):
+                        cvrp_sp = dict(m2_sp, controls=new_ctrls)
+                        cvrp_fr = evaluate_hypothesis(
+                            df, csv_path, cvrp_sp, best_cd, python_exe=python_exe,
+                            placebo_seed=int(q_idx) + 300, scoring_mode=scoring_mode,
+                        )
+                        record["raw_candidates"].append({
+                            "arm": "M2_cvrp",
+                            "text": c_txt,
+                            "spec": cvrp_sp,
+                            "code": best_cd,
+                            "log_likelihood": cvrp_fr.log_likelihood,
+                            "e_value": cvrp_fr.e_value,
+                            "calibrated_ll": cvrp_fr.calibrated_ll,
+                            "components": cvrp_fr.components,
+                            "flags": cvrp_fr.flags,
+                            "cvrp_vetoed": cvrp_vetoed,
+                            "exec_effect": cvrp_fr.exec_effect,
+                            "exec_se": cvrp_fr.exec_se,
+                        })
+                        if cvrp_fr.log_likelihood >= m2_fr.log_likelihood - 1e-6:
+                            m2_fr, m2_sp = cvrp_fr, cvrp_sp
+
+            final_m2 = attach_exec_numbers(m2_sp, m2_fr.exec_effect, m2_fr.exec_se)
+            record["arms"]["M2_bayesfalsify_cvrp"] = {
+                "pred": final_m2,
+                "log_likelihood": m2_fr.log_likelihood,
+                "e_value": m2_fr.e_value,
+                "calibrated_ll": m2_fr.calibrated_ll,
+                "flags_remaining": m2_fr.flags,
+                "revised": revised,
+                "cvrp_vetoed": cvrp_vetoed,
+                "prompt_tokens": m2_in,
+                "completion_tokens": m2_out,
+            }
 
     return record
 
@@ -558,6 +669,8 @@ def main():
     ap.add_argument("--backend", choices=["mock", "hf", "vllm"], default="mock")
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--load_in_4bit", action="store_true")
+    ap.add_argument("--lora_adapter", default=None)
+    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="legacy")
     ap.add_argument("--enable_thinking", action="store_true")
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--sc_k", type=int, default=3)
@@ -597,12 +710,17 @@ def main():
         return
 
     q_ids = [q for idx, q in enumerate(all_ids) if idx % args.num_shards == args.shard_idx]
-    print(f"Shard {args.shard_idx}/{args.num_shards}: running {len(q_ids)} queries on {args.model} ({args.backend})", flush=True)
+    print(f"Shard {args.shard_idx}/{args.num_shards}: running {len(q_ids)} queries on {args.model} ({args.backend}, scoring={args.scoring_mode})", flush=True)
 
     if args.backend == "mock":
         backend: BaseBackend = MockBackend(args.crb_dir)
     elif args.backend == "hf":
-        backend = HFBackend(args.model, load_in_4bit=args.load_in_4bit, enable_thinking=args.enable_thinking)
+        backend = HFBackend(
+            args.model,
+            load_in_4bit=args.load_in_4bit,
+            enable_thinking=args.enable_thinking,
+            lora_adapter=args.lora_adapter,
+        )
     else:
         backend = VLLMBackend(args.model, tensor_parallel_size=args.tp, enable_thinking=args.enable_thinking)
 
@@ -632,6 +750,7 @@ def main():
                     bf_k=args.bf_k,
                     max_new_tokens=args.max_new_tokens,
                     python_exe=sys.executable,
+                    scoring_mode=args.scoring_mode,
                 )
             except Exception as e:
                 print(f"[WARN] Query {q_idx} failed: {e}", flush=True)
