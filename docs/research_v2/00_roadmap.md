@@ -35,3 +35,12 @@ $$P(h \mid Q, M, \mathcal{D}) \propto \underbrace{P_{\text{LLM}}(h \mid Q, M)^{\
   1. Chạy xác nhận một lần trên 124 câu `test_sealed` (cả `causal_question` lẫn `vague_question`) trên đa họ/cỡ mô hình (`Qwen3-8B`, `Llama-3.1-8B`, `Qwen3-14B`, `Qwen3-32B`).
   2. Huấn luyện **Label-Free `F-DPO` (rDPO)** từ cặp không nhãn vàng (CRB `dev` + cảnh sinh mới `CausalDS`) và đo cải thiện ở chế độ LLM 1 lượt + đo quên.
   3. Đánh giá mở rộng trên **CausalDS** (bổ sung *E-Value + Conformal Abstention*) và báo cáo *Posterior-Weighted Specification Curve Uncertainty*.
+
+## 4. Quy ước Phân tầng Mô hình cho Nhánh `antigravity/research`
+
+- **Tầng Mô hình Mạnh (Planning / `pro`):** Đề xuất phương pháp nghiên cứu, xây dựng mệnh đề toán học, thiết kế thí nghiệm và giả thuyết đăng ký trước, phản biện (red-team), đánh giá Go/No-Go, và kiểm chéo nguồn/số liệu cuối cùng trước khi đưa vào paper hoặc slide.
+- **Tầng Mô hình Nhẹ (Execution / subagent `flash` cho survey & code theo chỉ dẫn; `flash_lite` chỉ cho tra cứu đơn giản):** Thực hiện khảo sát tài liệu theo danh sách câu hỏi và tiêu chí xác minh do mô hình mạnh giao; viết mã theo đặc tả kỹ thuật chi tiết; chạy unit test, cổng CPU, đẩy/tải kernel Kaggle và cập nhật nhật ký thí nghiệm.
+- **Hai hàng rào kiểm soát bắt buộc:**
+  1. *Kiểm soát khảo sát:* Mọi trích dẫn, mã arXiv và con số benchmark do agent nhẹ thu thập phải kèm URL và đoạn trích gốc, và được mô hình mạnh kiểm chéo trước khi đưa vào tài liệu chính hoặc bài báo (khớp quy ước `CLAUDE.md` mục 3b).
+  2. *Kiểm soát mã nguồn:* Mô hình nhẹ chỉ viết mã theo đặc tả rõ giao diện, công thức và bẫy cần tránh; mọi mô-đun mới bắt buộc qua unit test và kiểm tra chống rò rỉ (`dev` vs `test_sealed`) trên CPU trước khi chạy GPU.
+
