@@ -180,3 +180,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 21/12 | m81extend | hgcd-causal-a3 (R105_a) | 3,0 | 1,1 | Round 105 xong (hai GPU, khoảng 66 phút mỗi GPU) |
 | 21/12 | m81extend | hgcd-causal-b3 (R105_b) | 3,0 | 1,0 | Round 105 xong (hai GPU) |
 | 21/12 | m81extend | hgcd-causal-c3 (R106_a) | 1,7 | | Round 106: bộ đọc huấn luyện hỗn hợp có cú pháp hướng kết quả trước, hai epoch (hai GPU) |
+| 21/12 | m81extend | hgcd-causal-c3 (R106_a) | 1,7 | 1,6 | Round 106 xong (hai GPU, khoảng 90 phút mỗi GPU) |
