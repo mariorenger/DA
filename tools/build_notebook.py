@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -106,6 +106,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("calmp") else
                [sys.executable, "-m", "hgcd.calm", "--model", model, "--outdir", out, *extra]
                if preset.startswith("calm") else
+               [sys.executable, "-m", "hgcd.rewrite", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("rewrite") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1365,6 +1367,10 @@ NOTEBOOKS = {
 }""",
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
+}""",
+    "R102_a": """{
+    "g": {"0": [("rw0", "Qwen/Qwen3-8B", "rewrite", ("--load_in_4bit", "--n_pairs", "120", "--pair_offset", "500", "--n_shards", "2", "--shard", "0"))],
+          "1": [("rw1", "Qwen/Qwen3-8B", "rewrite", ("--load_in_4bit", "--n_pairs", "120", "--pair_offset", "500", "--n_shards", "2", "--shard", "1"))]},
 }""",
     "R101_c": """{
     "g": {"0": [("th8_cei", "Qwen/Qwen3-8B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "6", "--arms", "cot", "--thinking", "--max_new_cot", "8000", "--bs", "6"))],
