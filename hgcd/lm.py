@@ -39,6 +39,19 @@ class LM:
             self.model.to(dtype)
         if not device_map:
             self.model.to(device or ("cuda" if cuda else "cpu"))
+        if load_in_4bit and "bnb-4bit" in name and dtype == torch.float16:   # a pre-quantized checkpoint stores bfloat16 as the compute dtype; T4 has no bfloat16 units, so compute in float16 like the other 4-bit runs
+            try:
+                import bitsandbytes as bnb
+                n_fix = 0
+                for m in self.model.modules():
+                    if isinstance(m, bnb.nn.Linear4bit):
+                        m.compute_dtype = torch.float16; n_fix += 1
+                        qs = getattr(m.weight, "quant_state", None)
+                        if qs is not None and getattr(qs, "dtype", None) == torch.bfloat16:
+                            qs.dtype = torch.float16
+                print(f"[lm] {name}: compute dtype of {n_fix} Linear4bit modules set to float16", flush=True)
+            except Exception as e:
+                print(f"[lm] compute dtype patch failed: {e}", flush=True)
         self.model.eval()
         self.device = next(self.model.parameters()).device
         self.n_boundary_fallback = 0

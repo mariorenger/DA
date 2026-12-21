@@ -168,3 +168,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 19/12 | ngpnguyen | hgcd-causal-t2 (R101_b) | 2,5 | 2,0 | Qwen3-14B CEI-B và thinking 8000 token trên tập con nhỏ |
 | 19/12 | nguyenpn | hgcd-causal-u2 (R101_c) | 2,0 | 2,3 | Qwen3-8B thinking 8000 token trên 48 câu |
 | 21/12 | m81extend | hgcd-causal-w2 (R102_a) | 5,0 | | Round 102: LLM viết lại tự do 120 cặp E4a, thẩm phán họ khác, bộ đọc Llama và Qwen3-8B (hai GPU, 2,5 giờ mỗi GPU) |
+| 21/12 | mario123475 | hgcd-causal-x2 (R103_a) | 4,0 | | Round 103: Qwen3-32B CEI-B 60 câu, bộ đọc và CoT (hai GPU) |
+| 21/12 | mario123475 | hgcd-causal-y2 (R103_b) | 4,0 | | Round 103: Qwen3-32B BAS-C 60 câu, bộ đọc và CoT (hai GPU) |

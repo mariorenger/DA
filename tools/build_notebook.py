@@ -1368,6 +1368,12 @@ NOTEBOOKS = {
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
 }""",
+    "R103_a": """{
+    "g": {"0,1": [("m32_cei", "unsloth/Qwen3-32B-bnb-4bit", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "15", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "2"))]},
+}""",
+    "R103_b": """{
+    "g": {"0,1": [("m32_bas", "unsloth/Qwen3-32B-bnb-4bit", "calm", ("--load_in_4bit", "--subs", "max-BAS", "min-BAS", "mix-BAS", "--n_per", "20", "--n_demos", "1", "--max_new_reader", "1000", "--bs", "2"))]},
+}""",
     "R102_a": """{
     "g": {"0": [("rw0", "Qwen/Qwen3-8B", "rewrite", ("--load_in_4bit", "--n_pairs", "120", "--pair_offset", "500", "--n_shards", "2", "--shard", "0"))],
           "1": [("rw1", "Qwen/Qwen3-8B", "rewrite", ("--load_in_4bit", "--n_pairs", "120", "--pair_offset", "500", "--n_shards", "2", "--shard", "1"))]},
