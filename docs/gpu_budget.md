@@ -177,3 +177,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 21/12 | m81extend | hgcd-causal-b3 (R105_b) | 3,0 | | Round 105: Llama QLoRA aug và noaug (hai GPU) |
 | 21/12 | mario123475 | hgcd-causal-x2 (R103_a) | 4,0 | 3,5 | Round 103 xong (hai GPU) |
 | 21/12 | mario123475 | hgcd-causal-y2 (R103_b) | 4,0 | 3,0 | Round 103 xong (hai GPU) |
+| 21/12 | m81extend | hgcd-causal-a3 (R105_a) | 3,0 | 1,1 | Round 105 xong (hai GPU, khoảng 66 phút mỗi GPU) |
+| 21/12 | m81extend | hgcd-causal-b3 (R105_b) | 3,0 | 1,0 | Round 105 xong (hai GPU) |
