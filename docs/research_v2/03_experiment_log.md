@@ -54,4 +54,28 @@
   2. **`mario123475/ecav-pilot-llama31-8b`**: `NousResearch/Meta-Llama-3.1-8B-Instruct` (NF4 4-bit, `dev` 47 câu, `causal_question`, 4 nhánh tương tự, ước lượng ~1,5 giờ).
 - Giả thuyết đăng ký trước: `H-P2a..d` tại [02_cpu_gates_and_preregistration.md](02_cpu_gates_and_preregistration.md).
 
+---
 
+## 2026-12-21 (Nghiên cứu Đan xen CPU khi Pilot GPU đang chạy — Gates D7–D9 & Hoàn thiện Mở rộng)
+
+### [2026-12-21 20:08 UTC] Hoàn thiện `ecav/cvrp.py`, ghép cặp nội chiến lược F-DPO & Kiểm toán Trích dẫn
+- **Mở rộng #1 (`ecav/cvrp.py`):** phân loại 5 vai trò theo Cinelli, Forney & Pearl (2024), veto cứng biến hậu can thiệp/mediator/collider/design và xếp hạng dữ liệu an toàn (`R^2_{T~W} + R^2_{Y~W|T}`).
+- **Nâng cấp Mệnh đề 3 (`ecav/fdpo_pairs.py`, `tools/ecav/analyze_pilot.py`):** bật mặc định `intra_strategy_only=True` (tránh verifier hacking liên chiến lược), bổ sung gắn `prompt`, và kiểm toán song song `intra_strategy` vs `all_pairs`.
+- **Kiểm toán bảng đối thủ & trích dẫn:** [04_competitor_tables_and_citation_audit.md](04_competitor_tables_and_citation_audit.md) xác minh số liệu gốc CRB v3 (Bảng 2–7), CausalDS (Bảng 1–2), CauSciBench (ICML'26 vs preprint), InterveneBench/STRIDES (gắn nhãn nguồn thứ cấp), Vovk & Wang (2021), Chowdhury et al. (2024), và Cinelli–Forney–Pearl (2024).
+
+### [2026-12-21 20:10 UTC] Cổng D8 (CVRP CPU Screening) & Cổng D9 (CausalDS Metadata + Conformal MC)
+- **D8 (`results/ecav/gate_d8_cvrp.json`, $n_{\text{all}}=105, n_{\text{dev}}=31$):** `CVRP+data` đạt `controls_correct` **33,6%** ở $\rho=0{,}80$ (+8,8 vs `raw_ovb_only` 24,8%), **47,0%** ở $\rho=0{,}90$ (+22,1, `BadExcl=90,8%`), **99,1%** ở $\rho=1{,}00$ (`BadExcl=100,0%`); vượt trội so với `include_all_covariates` (`BadExcl=7,2%`). **QUA.**
+- **D9 (`results/ecav/gate_d9_causalds.json`):** tải metadata `andleb/causalds` qua GitHub API (`huggingface.co` bị chặn DNS cục bộ) về `$SCRATCH/causalds_meta`; kiểm tra `exam_12345` (100 câu / 100 scene; Rung 1/2/3 = 28/51/21; `clean/proxy/proxy_hard` = 48/32/20; 54/100 có schema `non_id`/abstain; 21 dạng `output_variant` nhị phân/dấu/argmax); kiểm chứng conformal MC tại $\alpha \in \{0{,}05; 0{,}10; 0{,}20\}$ (rủi ro lỗi bất định danh lần lượt `0,0337`, `0,1070`, `0,1893`). **QUA.**
+
+### [2026-12-21 20:14 UTC] Cổng D7 (Hiệu chuẩn E-Value Mệnh đề 2 + Tương phản Giả dược $\Delta_{\text{plac}}$) & Unit Tests
+- Sau lần chạy đầu phát hiện bão hòa D2 RDD (AUC `0,7177 / 0,6706`) và lỗi rơi mẫu NaN ở IV `q=74` (`mean_e` IV `25,74`), đã bổ sung đúng **Mệnh đề 2 phần 3** (`placebo_contrast` đối xứng Imbens–Lemieux cho RDD và hoán vị công cụ cho IV) cùng fallback vô điều kiện `_iv_first_stage` và bảo vệ kiểm định bất định `too_few_rows` trong `ecav/falsifier.py`.
+- **D7 (`results/ecav/gate_d7_evalue.json`):**
+  - Monte Carlo bất biến $m_s$ ($\rho=0{,}7$, 5000 mẫu): `mean_e` $\in [0{,}9783; 1{,}0149]$, `P(E>=20)` $\le 0{,}0006$ trên $m \in \{1,2,3,5\}$.
+  - Hiệu chuẩn rỗng `all_valid` ($n=170$): `mean_e = 1,0759` `[0,6867; 1,7138]`, `median_e = 0,500`, **`P(E>=20) = 0,59%`**; riêng IV `mean_e = 0,767`, DiD `1,374`, RDD `1,161`, CE `0,539`, RCT ($n=1$) `3,917` (`P>=10 = 0,0%`); `dev_only` ($n=47$) `mean_e = 0,9817`, `P>=10 = 0,0%`.
+  - Phân biệt (`all_valid`): **D1a** `94,29%` (`E>=20`), **D2 vs cutoff sai** `0,8629`, **D2 vs RV sai** `0,8423` *(+0,015 vs legacy)*, **D3 IV** `0,7834` *(+0,057 vs legacy)*, **D4 DiD** `0,8318`. **QUA.**
+- **Unit tests (`tests/test_ecav.py`):** **7/7 ĐẠT** (gồm e-value MC + RDD placebo contrast, CVRP veto mediator mạnh, intra-strategy F-DPO, và CausalDS adapter/conformal).
+
+### [2026-12-21 20:15 UTC] Kiểm tra trạng thái Pilot Kaggle
+- `m81extend/ecav-pilot-qwen3-8b`: **`KernelWorkerStatus.RUNNING`** (~2h34m).
+- `mario123475/ecav-pilot-llama31-8b`: **`KernelWorkerStatus.RUNNING`** (~2h34m).
+- Trigger cron theo giờ (`0dad6ace-a2d3-56c0-a07d-c3bc32f7e8b8`) tiếp tục hoạt động.

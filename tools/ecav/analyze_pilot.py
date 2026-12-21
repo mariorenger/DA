@@ -55,20 +55,23 @@ def reconstruct_offline_ablations(raw_gz: Path) -> Dict[str, Dict[str, Dict[str,
     return {"M1_role_only": role_only, "M1_rerank_only": rerank_only}
 
 
-def audit_fdpo_pairs(crb_dir: Path, raw_gz: Path, min_chosen_ll: float = -1.5, min_margin: float = 1.5) -> Dict[str, Any]:
-    """Check H-P2d & Proposition 3: on dev only, how often is label-free `chosen` >= `rejected` on CRB gold?"""
-    sys.path.insert(0, str(crb_dir.resolve() / "evaluation_scripts"))
-    import evaluate_result as ev
-    from ecav.schema import extract_json_object, normalize_spec
-
-    queries = json.load(open(crb_dir / "causal_queries.json"))
-    pairs = extract_fdpo_pairs(raw_gz, min_chosen_ll=min_chosen_ll, min_margin=min_margin)
+def _score_pair_list(
+    pairs: List[Dict[str, Any]],
+    queries: Dict[str, Any],
+    crb_dir: Path,
+    ev: Any,
+    extract_json_object: Any,
+    normalize_spec: Any,
+) -> Dict[str, Any]:
     if not pairs:
         return {"n_pairs": 0}
-
     strict_better = 0
     ge_or_better = 0
     strict_worse = 0
+    keys = [
+        "strategy_correct", "causal_quantity_correct", "treatments_correct", "outcomes_correct",
+        "minimal_controlling_set_included", "post_treatment_set_excluded", "strategy_specific_fields_correct",
+    ]
     for p in pairs:
         q = queries[str(p["index"])]
         gold_spec = json.load(open(crb_dir / q["identification_spec"]))
@@ -76,11 +79,6 @@ def audit_fdpo_pairs(crb_dir: Path, raw_gz: Path, min_chosen_ll: float = -1.5, m
         sp_neg = normalize_spec(extract_json_object(p["rejected"]))
         m_pos = ev.evaluate_identification(gold_spec, sp_pos)
         m_neg = ev.evaluate_identification(gold_spec, sp_neg)
-        # Count fraction of 7 core checks passed
-        keys = [
-            "strategy_correct", "causal_quantity_correct", "treatments_correct", "outcomes_correct",
-            "minimal_controlling_set_included", "post_treatment_set_excluded", "strategy_specific_fields_correct",
-        ]
         s_pos = sum(bool(m_pos[k]) for k in keys)
         s_neg = sum(bool(m_neg[k]) for k in keys)
         if s_pos > s_neg:
@@ -99,6 +97,29 @@ def audit_fdpo_pairs(crb_dir: Path, raw_gz: Path, min_chosen_ll: float = -1.5, m
         "chosen_strictly_worse_flip": strict_worse,
         "precision_ge": round(ge_or_better / n, 4),
         "empirical_flip_rate": round(strict_worse / n, 4),
+    }
+
+
+def audit_fdpo_pairs(crb_dir: Path, raw_gz: Path, min_chosen_ll: float = -1.5, min_margin: float = 1.5) -> Dict[str, Any]:
+    """Check H-P2d & Proposition 3: audit both intra_strategy and all_pairs on dev."""
+    sys.path.insert(0, str(crb_dir.resolve() / "evaluation_scripts"))
+    import evaluate_result as ev
+    from ecav.schema import extract_json_object, normalize_spec
+
+    queries = json.load(open(crb_dir / "causal_queries.json"))
+    pairs_intra = extract_fdpo_pairs(
+        raw_gz, min_chosen_ll=min_chosen_ll, min_margin=min_margin, intra_strategy_only=True
+    )
+    pairs_all = extract_fdpo_pairs(
+        raw_gz, min_chosen_ll=min_chosen_ll, min_margin=min_margin, intra_strategy_only=False
+    )
+    res_intra = _score_pair_list(pairs_intra, queries, crb_dir, ev, extract_json_object, normalize_spec)
+    res_all = _score_pair_list(pairs_all, queries, crb_dir, ev, extract_json_object, normalize_spec)
+    primary = res_intra if res_intra.get("n_pairs", 0) > 0 else res_all
+    return {
+        **primary,
+        "intra_strategy": res_intra,
+        "all_pairs": res_all,
     }
 
 

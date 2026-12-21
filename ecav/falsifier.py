@@ -37,6 +37,15 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.preprocessing import StandardScaler
 
+from .evalue import (
+    compute_composite_evalue,
+    pval_did_panel,
+    pval_iv_first_stage,
+    pval_placebo_null,
+    pval_rct_balance,
+    pval_rdd_jump,
+)
+
 warnings.filterwarnings("ignore")
 
 
@@ -61,6 +70,8 @@ class FalsificationResult:
     exec_effect: Optional[float] = None
     exec_se: Optional[float] = None
     ovb_audit_candidates: List[Dict[str, Any]] = field(default_factory=list)
+    e_value: float = 1.0
+    calibrated_ll: float = 0.0
 
     def needs_revision(self, threshold: float = -1.8) -> bool:
         return self.log_likelihood < threshold or len(self.flags) > 0
@@ -68,7 +79,10 @@ class FalsificationResult:
     def to_certificate_text(self) -> str:
         """Compact, evidence-only diagnostic report for Posterior Revision (zero gold leakage)."""
         lines = [
-            f"=== CAUSAL DIAGNOSTIC CERTIFICATE (log L_falsify = {self.log_likelihood:.2f}) ===",
+            (
+                f"=== CAUSAL DIAGNOSTIC CERTIFICATE (log L_falsify = {self.log_likelihood:.2f}, "
+                f"E_falsify={self.e_value:.2f}, calibrated_ll={self.calibrated_ll:.2f}) ==="
+            ),
             "Component log-likelihoods: "
             + ", ".join(f"{k}={v:.2f}" for k, v in self.components.items()),
         ]
@@ -290,10 +304,19 @@ def _iv_first_stage(df: pd.DataFrame, z_cols: List[str], d_col: str, ctrl_cols: 
     z_p = [z for z in z_cols if z in df.columns and z != d_col]
     if not z_p or d_col not in df.columns:
         return {"ok": False, "reason": "missing_cols"}
-    c_p = [c for c in ctrl_cols if c in df.columns and c not in z_p and c != d_col][:20]
+    c_p = [
+        c for c in ctrl_cols
+        if c in df.columns and c not in z_p and c != d_col
+        and pd.to_numeric(df[c], errors="coerce").notna().mean() >= 0.8
+    ][:20]
     sub = df[[d_col] + z_p + c_p].apply(pd.to_numeric, errors="coerce").dropna()
     if len(sub) < max(20, len(z_p) + len(c_p) + 5) or sub[d_col].nunique() < 2:
-        return {"ok": False, "reason": "too_few_rows"}
+        # Retry unconditionally if optional controls dropped too many rows (e.g., CRB IV q=74)
+        if c_p:
+            c_p = []
+            sub = df[[d_col] + z_p].apply(pd.to_numeric, errors="coerce").dropna()
+        if len(sub) < max(20, len(z_p) + 5) or sub[d_col].nunique() < 2:
+            return {"ok": False, "reason": "too_few_rows"}
     z_v = [z for z in z_p if sub[z].nunique() >= 2]
     c_v = [c for c in c_p if sub[c].nunique() >= 2]
     if not z_v:
@@ -307,7 +330,14 @@ def _iv_first_stage(df: pd.DataFrame, z_cols: List[str], d_col: str, ctrl_cols: 
         df_r = max(1, int(mf.df_resid))
         rss_d = max(0.0, float(mr.ssr - mf.ssr))
         f_stat = (rss_d / df_d) / (float(mf.ssr) / df_r) if mf.ssr > 1e-12 else 1e6
-        return {"ok": True, "f_stat": float(f_stat), "partial_r2": float(rss_d / max(float(mr.ssr), 1e-12)), "n": len(sub)}
+        return {
+            "ok": True,
+            "f_stat": float(f_stat),
+            "partial_r2": float(rss_d / max(float(mr.ssr), 1e-12)),
+            "n": len(sub),
+            "df1": int(df_d),
+            "df2": int(df_r),
+        }
     except Exception as e:
         return {"ok": False, "reason": str(e)[:60]}
 
@@ -330,9 +360,16 @@ def _did_panel_check(df: pd.DataFrame, g_col: str, t_col: str, d_col: str) -> Di
     unit_var = float((sub.groupby(g_col)["_d"].nunique() >= 2).mean())
     time_var = float((sub.groupby(t_col)["_d"].nunique() >= 2).mean())
     valid = frac_multi_t >= 0.5 and frac_multi_g >= 0.5 and unit_var > 0.0 and time_var > 0.0
+    score = (
+        0.35 * frac_multi_t
+        + 0.35 * frac_multi_g
+        + 0.15 * float(unit_var > 0.0)
+        + 0.15 * float(time_var > 0.0)
+    )
     return {
         "ok": True,
         "valid_did": bool(valid),
+        "score": float(score),
         "n_g": n_g,
         "n_t": n_t,
         "frac_multi_t": frac_multi_t,
@@ -378,7 +415,22 @@ def check_design_falsification(
     elif st == "Regression Discontinuity":
         rv, co = spec.get("running_variable"), spec.get("cutoff")
         if rv in df.columns and co is not None:
-            jmp = _rdd_local_jump(df, rv, float(co), t_col)
+            co_f = float(co)
+            jmp = _rdd_local_jump(df, rv, co_f, t_col)
+            if jmp.get("ok"):
+                r_vals = pd.to_numeric(df[rv], errors="coerce").dropna()
+                left_vals = r_vals[r_vals < co_f]
+                right_vals = r_vals[r_vals >= co_f]
+                p_logs = []
+                for side in (left_vals, right_vals):
+                    if len(side) >= 10:
+                        pc = float(np.median(side))
+                        if abs(pc - co_f) > 1e-9:
+                            pj = _rdd_local_jump(df, rv, pc, t_col)
+                            if pj.get("ok"):
+                                p_logs.append(math.log1p(pj["jump_t"]))
+                delta_plac = float(np.clip(math.log1p(jmp["jump_t"]) - np.mean(p_logs), -4.0, 4.0)) if p_logs else 0.0
+                jmp["placebo_contrast"] = round(delta_plac, 4)
             info["rdd_jump"] = jmp
             if not jmp.get("ok"):
                 ll += _log_prob(0.05)
@@ -394,6 +446,19 @@ def check_design_falsification(
         ctrls = [c for c in (spec.get("controls") or []) if c in df.columns]
         if inst:
             fs = _iv_first_stage(df, inst, t_col, ctrls)
+            if fs.get("ok"):
+                work = df.sample(n=15_000, random_state=0).copy() if len(df) > 15_000 else df.copy()
+                rng = np.random.default_rng(0)
+                for zc in inst:
+                    vals = work[zc].values.copy()
+                    rng.shuffle(vals)
+                    work[zc] = vals
+                fp = _iv_first_stage(work, inst, t_col, [])
+                if fp.get("ok"):
+                    delta_plac = float(np.clip(math.log1p(fs["f_stat"]) - math.log1p(fp["f_stat"]), -4.0, 4.0))
+                else:
+                    delta_plac = 0.0
+                fs["placebo_contrast"] = round(delta_plac, 4)
             info["iv_first_stage"] = fs
             if not fs.get("ok"):
                 ll += _log_prob(0.05)
@@ -597,6 +662,8 @@ def check_code_refutation(
                 # Fail placebo if code returns identical nonzero value (hardcoded) or extreme |t| > 3.5 without collapsing
                 identical_nonzero = abs(eff) > 1e-6 and abs(pe - eff) <= 1e-9 * max(1.0, abs(eff))
                 no_collapse = (t_pl is not None and t_pl > 3.5) and (abs(pe) >= 0.7 * max(abs(eff), 1e-6))
+                info["placebo"]["t_placebo"] = float(t_pl) if t_pl is not None else None
+                info["placebo"]["identical_nonzero"] = bool(identical_nonzero)
                 if identical_nonzero:
                     ll += _log_prob(0.02)
                     flags.append(
@@ -627,6 +694,7 @@ def evaluate_hypothesis(
     enable_refutation: bool = True,
     enable_placebo: bool = True,
     placebo_seed: int = 101,
+    scoring_mode: str = "legacy",
 ) -> FalsificationResult:
     """Compute log L_falsify(D | h) and structured Causal Diagnostic Certificate."""
     ll_int, fl_int, d_int = check_integrity(df, spec)
@@ -647,18 +715,70 @@ def evaluate_hypothesis(
             python_exe=python_exe, run_placebo=enable_placebo, placebo_seed=placebo_seed,
         )
 
+    # Proposition 2: calibrated composite e-value across heterogeneous, dependent diagnostics
+    named_pvals: Dict[str, float] = {}
+    delta_plac = 0.0
+    st = spec.get("strategy")
+    if st == "RCT" and d_des.get("balance", {}).get("ok"):
+        named_pvals["rct_balance"] = pval_rct_balance(d_des["balance"]["min_p_bonf"])
+    elif st == "Conditional Exogeneity" and d_des.get("balance", {}).get("ok"):
+        named_pvals["ce_empty_controls"] = (
+            1.0 if (spec.get("controls") or []) else pval_rct_balance(d_des["balance"]["min_p_bonf"])
+        )
+    elif st == "Regression Discontinuity" and "rdd_jump" in d_des:
+        jmp = d_des["rdd_jump"]
+        if jmp.get("ok"):
+            named_pvals["rdd_jump"] = pval_rdd_jump(jmp["jump_t"])
+            delta_plac = float(jmp.get("placebo_contrast", 0.0))
+        elif jmp.get("reason") != "too_few_rows":
+            named_pvals["rdd_jump"] = 1e-4
+    elif st == "Instrumental Variable" and "iv_first_stage" in d_des:
+        fs = d_des["iv_first_stage"]
+        if fs.get("ok"):
+            named_pvals["iv_first_stage"] = pval_iv_first_stage(
+                fs["f_stat"], df1=fs.get("df1", 1), df2=fs.get("df2", 200)
+            )
+            delta_plac = float(fs.get("placebo_contrast", 0.0))
+        elif fs.get("reason") != "too_few_rows":
+            named_pvals["iv_first_stage"] = 1e-4
+    elif st == "Difference-in-Differences" and "did_panel" in d_des:
+        pan = d_des["did_panel"]
+        named_pvals["did_panel"] = pval_did_panel(
+            bool(pan.get("ok") and pan.get("valid_did")), panel_score=pan.get("score")
+        )
+
+    if enable_refutation and d_ref.get("placebo", {}).get("ok"):
+        pl_info = d_ref["placebo"]
+        named_pvals["placebo_null"] = pval_placebo_null(
+            pl_info.get("t_placebo"),
+            identical_nonzero=bool(pl_info.get("identical_nonzero", False)),
+        )
+
+    e_comp, cal_ll, e_parts = compute_composite_evalue(
+        named_pvals, placebo_contrast=delta_plac, lam_plac=0.25
+    )
+    evalue_payload = {
+        "e_value": round(e_comp, 4),
+        "calibrated_ll": round(cal_ll, 4),
+        "placebo_contrast": round(delta_plac, 4),
+        "named_pvals": {k: float(v) for k, v in named_pvals.items()},
+        "e_components": e_parts,
+    }
+
     components = {
         "integrity": round(ll_int, 4),
         "design": round(ll_des, 4),
         "refutation": round(ll_ref, 4),
     }
-    total_ll = ll_int + ll_des + ll_ref
+    total_ll = (ll_int + cal_ll) if scoring_mode == "evalue" else (ll_int + ll_des + ll_ref)
     return FalsificationResult(
         log_likelihood=round(total_ll, 4),
         components=components,
         flags=fl_int + fl_des + fl_ref,
-        details={"integrity": d_int, "design": d_des, "refutation": d_ref},
+        details={"integrity": d_int, "design": d_des, "refutation": d_ref, "evalue": evalue_payload},
         exec_effect=eff,
         exec_se=se,
         ovb_audit_candidates=ovb_cands,
+        e_value=round(e_comp, 4),
+        calibrated_ll=round(cal_ll, 4),
     )

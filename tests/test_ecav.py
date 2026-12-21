@@ -135,3 +135,166 @@ def test_falsifier_catches_weak_iv_and_broken_rdd():
             code=None, enable_refutation=False, enable_ovb_route=False,
         )
         assert r_rdd_good.log_likelihood > r_rdd_bad.log_likelihood
+
+
+def test_evalue_calibration_and_falsifier_integration():
+    from ecav.evalue import compute_composite_evalue, merge_evalues, p_to_e, pval_did_panel
+
+    assert abs(p_to_e(1.0, kappa=0.5) - 0.5) < 1e-9
+    assert p_to_e(1e-4, kappa=0.5) > 40.0
+    assert abs(merge_evalues([0.5, 1.5]) - 1.0) < 1e-9
+    assert pval_did_panel(True, panel_score=0.8) == 1.0
+    assert pval_did_panel(False, panel_score=0.1) < pval_did_panel(False, panel_score=0.9)
+
+    # Monte Carlo null calibration across m_s in {1, 4}
+    rng = np.random.default_rng(42)
+    for m in (1, 4):
+        es = [
+            compute_composite_evalue({f"p{j}": float(u) for j, u in enumerate(rng.uniform(0.0, 1.0, m))})[0]
+            for _ in range(3000)
+        ]
+        assert np.mean(es) <= 1.05, f"m={m} mean E={np.mean(es)}"
+
+    # Integration with evaluate_hypothesis(..., scoring_mode="evalue")
+    n = 300
+    age = rng.normal(0, 1, n)
+    p_d = 1.0 / (1.0 + np.exp(-(2.5 * age)))
+    d = rng.binomial(1, p_d)
+    y = 2.0 * d + age + rng.normal(0, 0.5, n)
+    df = pd.DataFrame({"d": d, "y": y, "age": age})
+    with tempfile.TemporaryDirectory() as td:
+        csv_p = Path(td) / "data.csv"
+        df.to_csv(csv_p, index=False)
+        r_bad = evaluate_hypothesis(
+            df, csv_p,
+            {"strategy": "RCT", "treatments": ["d"], "outcomes": ["y"], "controls": []},
+            code=None, enable_refutation=False, enable_ovb_route=False, scoring_mode="evalue",
+        )
+        r_good = evaluate_hypothesis(
+            df, csv_p,
+            {"strategy": "Conditional Exogeneity", "treatments": ["d"], "outcomes": ["y"], "controls": ["age"]},
+            code=None, enable_refutation=False, enable_ovb_route=False, scoring_mode="evalue",
+        )
+        assert r_bad.e_value > 10.0
+        assert r_good.e_value <= 1.0
+        assert r_good.log_likelihood > r_bad.log_likelihood
+        assert "E_falsify=" in r_bad.to_certificate_text()
+        assert "evalue" in r_bad.details
+
+        # Proposition 2 Part 3: sharp RDD placebo contrast distinguishes true cutoff vs wrong cutoff
+        rv = rng.uniform(-1.0, 1.0, n)
+        d_rdd = (rv >= 0.0).astype(float)
+        df_rdd = pd.DataFrame({"rv": rv, "d_rdd": d_rdd, "y": 1.5 * d_rdd + rng.normal(0, 0.5, n)})
+        rdd_csv = Path(td) / "rdd.csv"
+        df_rdd.to_csv(rdd_csv, index=False)
+        r_true = evaluate_hypothesis(
+            df_rdd, rdd_csv,
+            {"strategy": "Regression Discontinuity", "treatments": ["d_rdd"], "outcomes": ["y"], "controls": [], "running_variable": "rv", "cutoff": 0.0},
+            code=None, enable_refutation=False, enable_ovb_route=False, scoring_mode="evalue",
+        )
+        r_wrong = evaluate_hypothesis(
+            df_rdd, rdd_csv,
+            {"strategy": "Regression Discontinuity", "treatments": ["d_rdd"], "outcomes": ["y"], "controls": [], "running_variable": "rv", "cutoff": 0.5},
+            code=None, enable_refutation=False, enable_ovb_route=False, scoring_mode="evalue",
+        )
+        assert r_true.details["evalue"]["placebo_contrast"] > r_wrong.details["evalue"]["placebo_contrast"]
+        assert r_true.calibrated_ll > r_wrong.calibrated_ll
+
+
+def test_cvrp_vetoes_strong_mediator_and_keeps_confounder():
+    from ecav.cvrp import build_cvrp_messages, parse_cvrp_response, select_controls_cvrp, symbolic_bad_control_veto
+
+    rng = np.random.default_rng(7)
+    n = 500
+    conf = rng.normal(0, 1, n)
+    noise = rng.normal(0, 1, n)
+    d = 0.6 * conf + rng.normal(0, 0.8, n)
+    # Mediator has MUCH stronger correlation with BOTH d and y than true confounder
+    med = 1.5 * d + rng.normal(0, 0.2, n)
+    y = 1.5 * med + 0.5 * conf + rng.normal(0, 0.5, n)
+    df = pd.DataFrame({"d": d, "y": y, "conf": conf, "med": med, "noise": noise})
+
+    msgs = build_cvrp_messages("Effect of d on y", "conf is baseline; med is post-treatment.", ["d"], ["y"], ["conf", "med", "noise"], strategy="Conditional Exogeneity")
+    assert len(msgs) == 2 and "med" in msgs[1]["content"]
+
+    llm_txt = """```json
+    {"variable_role_probes": [
+      {"col": "conf", "role": "confounder", "affected_by_treatment": false, "measured_after_treatment": false, "confidence": 0.9},
+      {"col": "med", "role": "post_treatment_mediator", "affected_by_treatment": true, "measured_after_treatment": true, "confidence": 0.95},
+      {"col": "noise", "role": "irrelevant", "affected_by_treatment": false, "measured_after_treatment": false, "confidence": 0.85}
+    ]}
+    ```"""
+    probes = parse_cvrp_response(llm_txt, valid_cols=["conf", "med", "noise"])
+    vetted, vetoed, reasons = symbolic_bad_control_veto(probes)
+    assert vetted == ["conf"]
+    assert "med" in vetoed and "noise" in vetoed
+    assert reasons["med"] == "affected_by_treatment"
+
+    sel = select_controls_cvrp(df, "d", "y", probes)
+    assert sel["selected_controls"] == ["conf"]
+    assert "med" not in sel["selected_controls"]
+
+
+def test_fdpo_intra_strategy_pairing_filters_cross_strategy():
+    import gzip
+
+    rec = {
+        "index": "10",
+        "raw_candidates": [
+            {"arm": "p0", "text": "CE good response", "spec": {"strategy": "Conditional Exogeneity"}, "log_likelihood": 0.0, "flags": []},
+            {"arm": "p1", "text": "RDD good response", "spec": {"strategy": "Regression Discontinuity"}, "log_likelihood": -0.2, "flags": []},
+            {"arm": "p2", "text": "RDD bad cutoff response", "spec": {"strategy": "Regression Discontinuity"}, "log_likelihood": -3.0, "flags": ["RDD WARNING"]},
+        ],
+    }
+    with tempfile.TemporaryDirectory() as td:
+        gz_p = Path(td) / "raw.jsonl.gz"
+        with gzip.open(gz_p, "wt", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+
+        intra = extract_fdpo_pairs(gz_p, min_chosen_ll=-1.5, min_margin=1.5, intra_strategy_only=True)
+        assert len(intra) == 1
+        assert intra[0]["same_strategy"] is True
+        assert intra[0]["chosen_strategy"] == "Regression Discontinuity"
+        assert intra[0]["rejected_strategy"] == "Regression Discontinuity"
+        assert intra[0]["chosen_arm"] == "p1" and intra[0]["rejected_arm"] == "p2"
+
+        both = extract_fdpo_pairs(gz_p, min_chosen_ll=-1.5, min_margin=1.5, intra_strategy_only=False)
+        assert len(both) == 1
+        assert both[0]["chosen_strategy"] == "Conditional Exogeneity"
+        assert both[0]["rejected_strategy"] == "Regression Discontinuity"
+        assert both[0]["same_strategy"] is False
+
+
+def test_causalds_adapter_and_conformal_abstention():
+    from ecav.causalds_adapter import (
+        calibrate_abstention_threshold,
+        decide_with_abstention,
+        evaluate_abstention_curve,
+        summarize_causalds_exam,
+    )
+
+    tau = calibrate_abstention_threshold([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0], alpha=0.20)
+    assert tau == 2.0
+    assert decide_with_abstention(2.5, tau, 1.23)["final_answer"] == "ABSTAIN"
+    assert decide_with_abstention(1.5, tau, 1.23)["final_answer"] == 1.23
+    curve = evaluate_abstention_curve([True, True, False, False], [3.0, 1.0, 0.5, 2.5], tau)
+    assert curve["abstention_recall"] == 0.5 and curve["false_abstention_rate"] == 0.5
+
+    with tempfile.TemporaryDirectory() as td:
+        base = Path(td) / "benchmark" / "main"
+        base.mkdir(parents=True)
+        exam = {
+            "exam_id": "test_exam",
+            "seed": 1,
+            "items": [
+                {"scene_id": "s1", "task_type": "identification", "rung": 2, "output_type": "bool", "output_variant": "identifiable", "observation_variant": "clean", "input_mode": "data", "is_symbolic": False, "scene_structure_label": "iv", "response_schema": {"enum": ["yes", "non_id"]}, "prompt": "Is ATE identifiable?", "scoring_key": {}},
+                {"scene_id": "s2", "task_type": "prediction", "rung": 1, "output_type": "float", "output_variant": "point", "observation_variant": "proxy", "input_mode": "data", "is_symbolic": False, "scene_structure_label": "chain", "response_schema": {"type": "number"}, "prompt": "Predict Y.", "scoring_key": {}},
+            ],
+        }
+        (base / "exam.json").write_text(json.dumps(exam), encoding="utf-8")
+        (base / "exam_composition.json").write_text(json.dumps({"requested": {"total_scenes": 2, "composition": {"name": "realistic"}}}), encoding="utf-8")
+        s = summarize_causalds_exam(Path(td))
+        assert s["n_items"] == 2 and s["n_unique_scenes"] == 2
+        assert s["items_with_non_id_or_abstain_schema"] == 1
+        assert s["by_rung"] == {"1": 1, "2": 1}
+

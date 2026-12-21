@@ -89,3 +89,68 @@ def evaluate_abstention_curve(
         "unidentifiable_error_risk": round(risk_unid, 4),
         "false_abstention_rate": round(false_abs, 4),
     }
+
+
+def summarize_causalds_exam(causalds_dir: Path, split: str = "benchmark/main") -> Dict[str, Any]:
+    """Summarize task composition, rung counts, observation variants, and non-ID pool metadata."""
+    import collections
+
+    manifest = load_causalds_exam_manifest(causalds_dir, split=split)
+    exam = manifest.get("exam") or {}
+    items = exam.get("items") or []
+    comp = manifest.get("composition") or {}
+
+    by_rung = collections.Counter()
+    by_task_type = collections.Counter()
+    by_output_type = collections.Counter()
+    by_output_variant = collections.Counter()
+    by_obs_variant = collections.Counter()
+    by_input_mode = collections.Counter()
+    by_symbolic = collections.Counter()
+    by_struct = collections.Counter()
+    has_non_id_option = 0
+    scenes = set()
+
+    for it in items:
+        scenes.add(str(it.get("scene_id")))
+        by_rung[str(it.get("rung"))] += 1
+        by_task_type[str(it.get("task_type"))] += 1
+        by_output_type[str(it.get("output_type"))] += 1
+        by_output_variant[str(it.get("output_variant"))] += 1
+        by_obs_variant[str(it.get("observation_variant"))] += 1
+        by_input_mode[str(it.get("input_mode"))] += 1
+        by_symbolic[str(bool(it.get("is_symbolic")))] += 1
+        by_struct[str(it.get("scene_structure_label"))] += 1
+        schema_str = json.dumps(it.get("response_schema") or {})
+        prompt_str = str(it.get("prompt") or "").lower()
+        scoring_str = json.dumps(it.get("scoring_key") or {}).lower()
+        if any(tok in schema_str.lower() or tok in prompt_str or tok in scoring_str for tok in ("non_id", "abstain", "identifiable", "not_identifiable")):
+            has_non_id_option += 1
+
+    # Explicit binary/boolean/sign/argmax tasks live in output_variant (output_type is json/csv)
+    n_binary_or_sign_variant = sum(
+        v
+        for k, v in by_output_variant.items()
+        if any(tok in k.lower() for tok in ("bool", "sign", "argmax"))
+    )
+    n_items = len(items)
+    return {
+        "exam_id": exam.get("exam_id"),
+        "seed": exam.get("seed"),
+        "n_items": n_items,
+        "n_unique_scenes": len(scenes),
+        "by_rung": dict(sorted(by_rung.items())),
+        "by_task_type": dict(sorted(by_task_type.items())),
+        "by_output_type": dict(sorted(by_output_type.items())),
+        "by_output_variant": dict(sorted(by_output_variant.items())),
+        "by_observation_variant": dict(sorted(by_obs_variant.items())),
+        "by_input_mode": dict(sorted(by_input_mode.items())),
+        "by_is_symbolic": dict(sorted(by_symbolic.items())),
+        "by_structure_label": dict(sorted(by_struct.items())),
+        "items_with_non_id_or_abstain_schema": int(has_non_id_option),
+        "frac_non_id_or_abstain_schema": round(has_non_id_option / n_items, 4) if n_items else 0.0,
+        "n_binary_or_sign_output_variant": int(n_binary_or_sign_variant),
+        "binary_random_floor": 0.5,
+        "composition_name": (comp.get("requested") or {}).get("composition", {}).get("name"),
+        "composition_total_scenes": (comp.get("requested") or {}).get("total_scenes"),
+    }

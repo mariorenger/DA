@@ -1,0 +1,172 @@
+{
+  "gate": "D9_causalds_metadata_and_conformal",
+  "exam_summary": {
+    "exam_id": "exam_12345",
+    "seed": 12345,
+    "n_items": 100,
+    "n_unique_scenes": 100,
+    "by_rung": {
+      "1": 28,
+      "2": 51,
+      "3": 21
+    },
+    "by_task_type": {
+      "association": 11,
+      "bias_diagnostic": 7,
+      "causal_sketch": 17,
+      "collider_phenomenon": 2,
+      "counterfactual_effect": 7,
+      "counterfactual_identification": 12,
+      "effect_estimate": 13,
+      "identification": 14,
+      "mediation_effect": 2,
+      "prediction": 15
+    },
+    "by_output_type": {
+      "csv": 15,
+      "json": 85
+    },
+    "by_output_variant": {
+      "all_minimal_adjustment_sets": 10,
+      "argmax_change": 2,
+      "ate_point": 3,
+      "ate_uq_95": 10,
+      "collider_bias_boolean": 1,
+      "delta_point": 9,
+      "edges_only": 11,
+      "effect_point": 4,
+      "forbidden_controls_list": 6,
+      "identifiable_boolean": 12,
+      "induced_association_boolean": 1,
+      "induced_association_strength_point": 1,
+      "method_label": 1,
+      "n_valid_adjustment_sets": 3,
+      "point_predictor": 8,
+      "prediction_interval": 7,
+      "sign_only": 5,
+      "skeleton_edges": 6
+    },
+    "by_observation_variant": {
+      "clean": 48,
+      "proxy": 32,
+      "proxy_hard": 20
+    },
+    "by_input_mode": {
+      "parquet": 51,
+      "symbolic": 49
+    },
+    "by_is_symbolic": {
+      "False": 51,
+      "True": 49
+    },
+    "by_structure_label": {
+      "arrowhead": 2,
+      "chain": 5,
+      "collider": 3,
+      "confounding": 25,
+      "diamond": 1,
+      "diamondcut": 2,
+      "double_nc": 1,
+      "fork": 4,
+      "frontdoor": 3,
+      "grafted": 21,
+      "iv": 27,
+      "mediation": 4,
+      "triangle": 2
+    },
+    "items_with_non_id_or_abstain_schema": 54,
+    "frac_non_id_or_abstain_schema": 0.54,
+    "n_binary_or_sign_output_variant": 21,
+    "binary_random_floor": 0.5,
+    "composition_name": "realistic",
+    "composition_total_scenes": 844
+  },
+  "sample_scenes": [
+    {
+      "scene_id": "scene_000007",
+      "story_chars": 1560,
+      "story_preview": "# scene_000007  During a large-scale military cohort study, researchers generated a Blinded Randomization Code for Deployment-a continuous value drawn from a un",
+      "gt_top_keys": [
+        "association",
+        "causal",
+        "conditional_associations",
+        "conditional_associations_by_id",
+        "conditional_associations_by_name",
+        "counterfactual_identification",
+        "ett",
+        "graph",
+        "mapping",
+        "mediators",
+        "metadata",
+        "outcome_stats",
+        "scene_id",
+        "splits"
+      ],
+      "graph_type_len": "dict:14"
+    },
+    {
+      "scene_id": "scene_000014",
+      "story_chars": 1380,
+      "story_preview": "# scene_000014  When a patient arrives at the triage desk, the clinician must weigh two critical but distinct factors to determine whether Hospital Admission is",
+      "gt_top_keys": [
+        "association",
+        "causal",
+        "conditional_associations",
+        "conditional_associations_by_id",
+        "conditional_associations_by_name",
+        "counterfactual_identification",
+        "ett",
+        "graph",
+        "mapping",
+        "mediators",
+        "metadata",
+        "outcome_stats",
+        "scene_id",
+        "splits"
+      ],
+      "graph_type_len": "dict:14"
+    },
+    {
+      "scene_id": "scene_000018",
+      "story_chars": 829,
+      "story_preview": "# scene_000018  In a longitudinal occupational health study, researchers measured Systemic Inflammatory Biomarker Level in manufacturing workers with chronic so",
+      "gt_top_keys": [
+        "association",
+        "causal",
+        "conditional_associations",
+        "conditional_associations_by_id",
+        "conditional_associations_by_name",
+        "counterfactual_identification",
+        "ett",
+        "graph",
+        "mapping",
+        "mediators",
+        "metadata",
+        "outcome_stats",
+        "scene_id",
+        "splits"
+      ],
+      "graph_type_len": "dict:14"
+    }
+  ],
+  "conformal_abstention_mc": {
+    "alpha=0.05": {
+      "mean_unid_error_risk": 0.0337,
+      "target_le_alpha": true,
+      "mean_abstention_recall": 0.9663,
+      "mean_false_abstention_rate": 0.5028
+    },
+    "alpha=0.10": {
+      "mean_unid_error_risk": 0.107,
+      "target_le_alpha": true,
+      "mean_abstention_recall": 0.893,
+      "mean_false_abstention_rate": 0.2296
+    },
+    "alpha=0.20": {
+      "mean_unid_error_risk": 0.1893,
+      "target_le_alpha": true,
+      "mean_abstention_recall": 0.8107,
+      "mean_false_abstention_rate": 0.0949
+    }
+  }
+}

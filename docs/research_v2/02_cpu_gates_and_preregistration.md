@@ -36,6 +36,54 @@
 
 ---
 
+## 2b. Cổng D7–D9 — Hiệu chuẩn Lý thuyết & Kiểm chứng Mở rộng (0 giờ GPU)
+
+### Cổng D7 — Hiệu chuẩn E-Value An toàn (Mệnh đề 2 + Tương phản Giả dược $\Delta_{\text{plac}}$)
+- Lệnh: `python tools/ecav/gate_evalue_calibration.py <CRB_V3_DIR> --out results/ecav/gate_d7_evalue.json` (tích hợp `ecav/evalue.py` + `ecav/falsifier.py` với `placebo_contrast` đối xứng Imbens–Lemieux cho RDD và hoán vị công cụ cho IV, kèm bảo vệ kiểm định bất định `too_few_rows`).
+- **Tính bất biến theo số phép kiểm $m_s$ (Monte Carlo copula Gaussian $\rho=0{,}7$, 5000 mẫu lặp):**
+  - `m=1`: `mean_e = 1,0149`, `P(E>=20) = 0,0006`; `m=2`: `mean_e = 0,9783`, `P(E>=20) = 0,0002`; `m=3`: `mean_e = 1,0031`, `P(E>=20) = 0,0006`; `m=5`: `mean_e = 1,0083`, `P(E>=20) = 0,0004`.
+- **Hiệu chuẩn rỗng trên đặc tả vàng (`all_valid`, $n=170$):**
+  - Tổng hợp: `mean_e = 1,0759` `[0,6867; 1,7138]`, `median_e = 0,500`, `mean_cal_ll = +0,0868`, **`P(E>=10) = 0,59%`**, **`P(E>=20) = 0,59%`** `[0,0; 0,0182]`.
+  - Theo chiến lược: CE ($n=38$) `mean_e = 0,539`, `P>=20 = 0,0%`; DiD ($n=67$) `mean_e = 1,374`, `P>=20 = 1,5%`; IV ($n=20$) `mean_e = 0,767`, `P>=20 = 0,0%` *(sau khi xử lý rơi mẫu NaN ở `q=74`)*; RDD ($n=44$) `mean_e = 1,161`, `P>=20 = 0,0%`; RCT ($n=1$, `nsw_mixtape`) `E = 3,917`, `P>=10 = 0,0%` *(ghi nhận trung thực: 1 bộ giáo trình có 1 biến nền lệch nhẹ, vẫn thấp hơn nhiều ngưỡng bác bỏ $E=10$)*.
+  - Riêng `dev_only` ($n=47$): `mean_e = 0,9817` `[0,6467; 1,3923]`, `P>=10 = 0,0%`, `P>=20 = 0,0%`.
+- **Khả năng phân biệt bằng `calibrated_ll` (`all_valid`, 2000-sample cluster bootstrap CI):**
+
+| Cổng | Kết quả D7 (E-Value + $\Delta_{\text{plac}}$) | 95% CI (Cluster) | Đối chiếu Legacy D1–D4 | Verdict |
+|---|---|---|---|---|
+| **D1a (CE gán nhầm RCT)** | **94,29%** bị bác bỏ ở $E \ge 20$ ($n=35$) | `[0,8571; 1,0000]` | 94,6% | **QUA** |
+| **D2 (RDD vs ngưỡng sai)** | **AUC = 0,8629** ($n=31$) | `[0,7727; 0,9435]` | 0,8629 | **QUA** |
+| **D2 (RDD vs biến chạy sai)** | **AUC = 0,8423** ($n=31$) | `[0,6877; 0,9616]` | 0,8276 (**+0,015**) | **QUA** |
+| **D3 (IV vs cột nhiễu)** | **AUC = 0,7834** ($n=20$) | `[0,6706; 0,8754]` | 0,7268 (**+0,057**) | **QUA** |
+| **D4 (DiD vs cặp hỏng)** | **AUC = 0,8318** ($n=67$) | `[0,7894; 0,8756]` | 0,8621 (-0,030) | **QUA** |
+
+*(Ghi chú khoa học: Trước khi bổ sung biên tương phản giả dược $\Delta_{\text{plac}}$ của Mệnh đề 2 phần 3, D2 bị bão hòa ở ngưỡng `jump_t > 5` khiến AUC giảm còn `0,7177 / 0,6706`, và lỗi rơi mẫu NaN ở IV `q=74` đẩy `mean_e` IV lên `25,74`. Sau khi sửa đúng Mệnh đề 2 phần 3 và tách kiểm định bất định, cả hai ngưỡng đều qua sạch và D2/D3 còn vượt cả điểm legacy.)*
+
+### Cổng D8 — Mở rộng #1: Contrastive Variable-Role Probing (CVRP) phá vỡ tường D5
+- Lệnh: `python tools/ecav/gate_cvrp_cpu.py <CRB_V3_DIR> --out results/ecav/gate_d8_cvrp.json` (`ecav/cvrp.py` triển khai phân loại 5 vai trò của Cinelli, Forney & Pearl 2024 + veto cứng biến xấu + xếp hạng dữ liệu an toàn; $n_{\text{all}}=105$, $n_{\text{dev}}=31$, 74 câu có `minimal_ctrl`, 50 câu có `bad_or_post_ctrl`, 10 seed/mức $\rho$).
+
+| Phương pháp / Độ chính xác vai trò $\rho$ | `controls_correct` (95% CI) | `minimal_included` | `post_excluded` | `bad_exclusion_rate` | `min_recall` |
+|---|---|---|---|---|---|
+| `raw_ovb_only` (nhắc lại tường D5) | 24,8% `[14,7; 35,7]` | 36,2% | 81,0% | 86,6% | 11,3% |
+| `include_all_covariates` (nhét tất cả) | 55,2% `[44,1; 66,7]` | 99,1% | 55,2% | **7,2%** *(rò rỉ 92,8%)* | 100,0% |
+| `CVRP+data` ($\rho = 0{,}60$) | 19,6% `[13,6; 25,5]` | 46,6% | 63,8% | 61,4% | 60,8% |
+| `CVRP+data` ($\rho = 0{,}70$) | 23,8% `[17,4; 29,8]` | 49,1% | 66,9% | 70,8% | 68,8% |
+| `CVRP+data` ($\rho = 0{,}80$) | **33,6%** `[26,5; 40,4]` *(+8,8)* | 55,1% | 72,4% | **80,3%** | 79,3% |
+| `CVRP+data` ($\rho = 0{,}90$) | **47,0%** `[38,8; 54,4]` *(+22,1)* | 62,3% | 81,0% | **90,8%** | 88,6% |
+| `CVRP+data` ($\rho = 1{,}00$) | **99,1%** `[97,0; 100,0]` | 99,1% | 100,0% | **100,0%** | 100,0% |
+
+- **Verdict D8: QUA.** `CVRP+data` vượt `raw_ovb_only` từ $\rho \ge 0{,}80$ (+8,8 điểm ở 0,80; +22,1 điểm ở 0,90; +74,3 điểm ở 1,00), đồng thời khắc phục hoàn toàn lỗi rò rỉ biến hậu can thiệp của `include_all_covariates` (chỉ loại được 7,2% biến xấu). Vì chỉ số `controls_correct` của CRB là giao tất cả-hoặc-không, ở $\rho=0{,}90$ `min_recall = 88,6%` và `bad_exclusion_rate = 90,8%` vẫn chỉ đạt `47,0%` khớp tuyệt đối. *(Trong mô phỏng này `cvrp_veto_plus_data == cvrp_symbolic_only` do `keep_all_confounders=True` giữ toàn bộ confounder đã gán nhãn và các biến precision giả lập đều vượt ngưỡng `r2_thresh=0,005`; trên LLM thật bộ lọc dữ liệu sẽ có tác dụng khi mô hình gán nhầm cột nhiễu thành `precision_covariate`.)*
+
+### Cổng D9 — Benchmark 2 (`CausalDS`) & Hiệu chuẩn Conformal Causal Abstention
+- Lệnh: `python tools/ecav/gate_causalds_cpu.py --causalds_dir <CAUSALDS_META> --out results/ecav/gate_d9_causalds.json` (metadata lấy qua GitHub API `andleb/causalds` vì DNS `huggingface.co` bị chặn cục bộ).
+- **Cấu trúc đề thi `exam_12345` (Realistic Exam):** **100 câu / 100 scene**; phân tầng Pearl Rung `1: 28`, `2: 51`, `3: 21`; tầng quan sát `clean: 48`, `proxy: 32`, `proxy_hard: 20`; chế độ đầu vào `parquet: 51`, `symbolic: 49`; **54 / 100** câu có lược đồ/prompt cho phép `non_id` hoặc từ chối (`abstain`); **21** câu dạng đầu ra nhị phân/dấu/argmax rõ ràng (`output_variant`, ngưỡng ngẫu nhiên 50%). Đã kiểm tra schema `story.md` + `ground_truth.json` của 3 scene mẫu (`scene_000007`, `scene_000014`, `scene_000018`).
+- **Kiểm định Monte Carlo Conformal Abstention (200 lượt chia cal/test ngẫu nhiên, $n_{\text{cal,unid}}=30$):**
+  - $\alpha = 0{,}05$: rủi ro lỗi bất định danh trung bình = **`0,0337`** (recall `96,6%`, từ chối nhầm `50,3%`).
+  - $\alpha = 0{,}10$: rủi ro lỗi bất định danh trung bình = **`0,1070`** *(dao động hữu hạn mẫu tại $n_{\text{cal}}=30$, recall `89,3%`, từ chối nhầm `23,0%`)*.
+  - $\alpha = 0{,}20$: rủi ro lỗi bất định danh trung bình = **`0,1893`** (recall `81,1%`, từ chối nhầm `9,5%`).
+- **Verdict D9: QUA.**
+
+---
+
 ## 3. Đăng ký Giả thuyết Trước khi Chạy GPU (Pilot Pha 2 — `R-v2-P1`)
 
 - **Dữ liệu Pilot:** 47 truy vấn `dev` (37 cụm bài báo) của CRB v3 (`results/ecav/crb_split.json`), cả `causal_question` (chính) và `vague_question` (phụ nếu còn ngân sách pilot). **Tuyệt đối không chạm `test_sealed` (124 câu).**

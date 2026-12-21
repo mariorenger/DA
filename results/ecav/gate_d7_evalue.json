@@ -1,0 +1,393 @@
+{
+  "gate": "D7_evalue_calibration",
+  "mc_ms_invariance_rho_0.7": {
+    "m=1": {
+      "mean_e": 1.0149,
+      "median_e": 0.7022,
+      "p_e_ge_10": 0.004,
+      "p_e_ge_20": 0.0006
+    },
+    "m=2": {
+      "mean_e": 0.9783,
+      "median_e": 0.729,
+      "p_e_ge_10": 0.0016,
+      "p_e_ge_20": 0.0002
+    },
+    "m=3": {
+      "mean_e": 1.0031,
+      "median_e": 0.7367,
+      "p_e_ge_10": 0.0024,
+      "p_e_ge_20": 0.0006
+    },
+    "m=5": {
+      "mean_e": 1.0083,
+      "median_e": 0.7569,
+      "p_e_ge_10": 0.0014,
+      "p_e_ge_20": 0.0004
+    }
+  },
+  "all_valid": {
+    "null_calibration_overall": {
+      "n": 170,
+      "mean_e": 1.0759,
+      "mean_e_CI": [
+        0.6867,
+        1.7138
+      ],
+      "median_e": 0.5,
+      "mean_cal_ll": 0.0868,
+      "mean_cal_ll_CI": [
+        -0.007,
+        0.1851
+      ],
+      "rate_e_ge_10": 0.0059,
+      "rate_e_ge_10_CI": [
+        0.0,
+        0.0182
+      ],
+      "rate_e_ge_20": 0.0059,
+      "rate_e_ge_20_CI": [
+        0.0,
+        0.0182
+      ]
+    },
+    "null_calibration_by_strategy": {
+      "Conditional Exogeneity": {
+        "n": 38,
+        "mean_e": 0.5395,
+        "mean_e_CI": [
+          0.5,
+          0.5789
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": 0.0,
+        "mean_cal_ll_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "Difference-in-Differences": {
+        "n": 67,
+        "mean_e": 1.3741,
+        "mean_e_CI": [
+          0.5,
+          3.1582
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": -0.1066,
+        "mean_cal_ll_CI": [
+          -0.2758,
+          0.0
+        ],
+        "rate_e_ge_10": 0.0149,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0484
+        ],
+        "rate_e_ge_20": 0.0149,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0484
+        ]
+      },
+      "Instrumental Variable": {
+        "n": 20,
+        "mean_e": 0.7667,
+        "mean_e_CI": [
+          0.5012,
+          1.23
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": 0.7779,
+        "mean_cal_ll_CI": [
+          0.4716,
+          0.9793
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "RCT": {
+        "n": 1,
+        "mean_e": 3.917,
+        "mean_e_CI": [
+          3.917,
+          3.917
+        ],
+        "median_e": 3.917,
+        "mean_cal_ll": -1.3653,
+        "mean_cal_ll_CI": [
+          -1.3653,
+          -1.3653
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "Regression Discontinuity": {
+        "n": 44,
+        "mean_e": 1.161,
+        "mean_e_CI": [
+          0.8452,
+          1.5136
+        ],
+        "median_e": 0.5314,
+        "mean_cal_ll": 0.175,
+        "mean_cal_ll_CI": [
+          -0.0692,
+          0.4198
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "discrimination": {
+      "D1a_CE_as_RCT": {
+        "n_ce": 35,
+        "CE_flagged_e_ge_10": 0.9429,
+        "CE_flagged_e_ge_10_CI": [
+          0.8571,
+          1.0
+        ],
+        "CE_flagged_e_ge_20": 0.9429,
+        "CE_flagged_e_ge_20_CI": [
+          0.8571,
+          1.0
+        ],
+        "RCT_true_e_values": [
+          3.917
+        ]
+      },
+      "D2_RDD": {
+        "n": 31,
+        "AUC_vs_wrong_cutoff": 0.8629,
+        "AUC_vs_wrong_cutoff_CI": [
+          0.7727,
+          0.9435
+        ],
+        "AUC_vs_wrong_rv": 0.8423,
+        "AUC_vs_wrong_rv_CI": [
+          0.6877,
+          0.9616
+        ]
+      },
+      "D3_IV": {
+        "n": 20,
+        "AUC_vs_distractor_cols": 0.7834,
+        "AUC_vs_distractor_CI": [
+          0.6706,
+          0.8754
+        ]
+      },
+      "D4_DiD": {
+        "n": 67,
+        "AUC_gold_vs_corrupt": 0.8318,
+        "AUC_CI": [
+          0.7894,
+          0.8756
+        ]
+      }
+    }
+  },
+  "dev_only": {
+    "null_calibration_overall": {
+      "n": 47,
+      "mean_e": 0.9817,
+      "mean_e_CI": [
+        0.6467,
+        1.3923
+      ],
+      "median_e": 0.5,
+      "mean_cal_ll": 0.0063,
+      "mean_cal_ll_CI": [
+        -0.1978,
+        0.2002
+      ],
+      "rate_e_ge_10": 0.0,
+      "rate_e_ge_10_CI": [
+        0.0,
+        0.0
+      ],
+      "rate_e_ge_20": 0.0,
+      "rate_e_ge_20_CI": [
+        0.0,
+        0.0
+      ]
+    },
+    "null_calibration_by_strategy": {
+      "Conditional Exogeneity": {
+        "n": 10,
+        "mean_e": 0.6,
+        "mean_e_CI": [
+          0.5,
+          0.75
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": 0.0,
+        "mean_cal_ll_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "Difference-in-Differences": {
+        "n": 19,
+        "mean_e": 0.7386,
+        "mean_e_CI": [
+          0.5,
+          1.3001
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": -0.0851,
+        "mean_cal_ll_CI": [
+          -0.2852,
+          0.0
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "Instrumental Variable": {
+        "n": 6,
+        "mean_e": 1.3804,
+        "mean_e_CI": [
+          0.5,
+          2.7044
+        ],
+        "median_e": 0.5,
+        "mean_cal_ll": 0.3506,
+        "mean_cal_ll_CI": [
+          -0.4619,
+          0.9751
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      },
+      "Regression Discontinuity": {
+        "n": 12,
+        "mean_e": 1.4852,
+        "mean_e_CI": [
+          0.6022,
+          2.3096
+        ],
+        "median_e": 0.531,
+        "mean_cal_ll": -0.0158,
+        "mean_cal_ll_CI": [
+          -0.5572,
+          0.5552
+        ],
+        "rate_e_ge_10": 0.0,
+        "rate_e_ge_10_CI": [
+          0.0,
+          0.0
+        ],
+        "rate_e_ge_20": 0.0,
+        "rate_e_ge_20_CI": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "discrimination": {
+      "D1a_CE_as_RCT": {
+        "n_ce": 8,
+        "CE_flagged_e_ge_10": 1.0,
+        "CE_flagged_e_ge_10_CI": [
+          1.0,
+          1.0
+        ],
+        "CE_flagged_e_ge_20": 1.0,
+        "CE_flagged_e_ge_20_CI": [
+          1.0,
+          1.0
+        ],
+        "RCT_true_e_values": []
+      },
+      "D2_RDD": {
+        "n": 11,
+        "AUC_vs_wrong_cutoff": 0.7955,
+        "AUC_vs_wrong_cutoff_CI": [
+          0.6458,
+          0.95
+        ],
+        "AUC_vs_wrong_rv": 0.8571,
+        "AUC_vs_wrong_rv_CI": [
+          0.5714,
+          1.0
+        ]
+      },
+      "D3_IV": {
+        "n": 6,
+        "AUC_vs_distractor_cols": 0.6724,
+        "AUC_vs_distractor_CI": [
+          0.378,
+          0.9224
+        ]
+      },
+      "D4_DiD": {
+        "n": 19,
+        "AUC_gold_vs_corrupt": 0.8011,
+        "AUC_CI": [
+          0.726,
+          0.8641
+        ]
+      }
+    }
+  }
+}
