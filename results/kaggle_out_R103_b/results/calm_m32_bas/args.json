@@ -1,0 +1,23 @@
+{
+ "model": "unsloth/Qwen3-32B-bnb-4bit",
+ "outdir": "/kaggle/working/results/calm_m32_bas",
+ "load_in_4bit": true,
+ "n_per": 20,
+ "max_new_cot": 1800,
+ "max_new_reader": 1000,
+ "bs": 2,
+ "arms": [
+  "reader",
+  "cot"
+ ],
+ "device_map": "auto",
+ "subs": [
+  "max-BAS",
+  "min-BAS",
+  "mix-BAS"
+ ],
+ "n_demos": 1,
+ "thinking": false,
+ "demo_subs": null,
+ "oracle": false
+}
