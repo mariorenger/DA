@@ -20,7 +20,7 @@ from .specread import FMT, answer_of, parse_spec, spec_text
 
 T0 = time.time()
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
-SEEN = ["orig", "chain", "changes"]; HELD = ["passive", "depends"]
+SEEN = ["orig", "chain", "changes"]; HELD = ["passive", "depends"]   # arm aug2 moves passive into the training mix, depends stays held out
 
 
 def _log(m):
@@ -60,7 +60,7 @@ def run(a):
     user = lambda q: f"{FMT}\n\nQuestion: {q}"
     rng = random.Random(a.seed); data_tr = []
     for p in D["train"][:a.n_train]:
-        syn = rng.choice(SEEN) if a.arm == "aug" else "orig"
+        syn = rng.choice(SEEN) if a.arm == "aug" else rng.choice(SEEN + ["passive"]) if a.arm == "aug2" else "orig"
         data_tr.append(_tok(tok, lm.prompt([{"role": "user", "content": user(render(p, syn))}]), spec_text(parse_backadj(p)), a.max_len))
     model = lm.model; model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); model.enable_input_require_grads()
@@ -69,7 +69,9 @@ def run(a):
     for p in params:
         p.data = p.data.float()
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
-    order = list(range(len(data_tr))); random.Random(a.seed + 1).shuffle(order)
+    order = []
+    for ep in range(a.epochs):
+        o = list(range(len(data_tr))); random.Random(a.seed + 1 + ep).shuffle(o); order += o
     n_steps = math.ceil(len(order) / a.accum)
     if a.max_steps:
         n_steps = min(n_steps, a.max_steps); order = order[:n_steps * a.accum]
@@ -115,8 +117,8 @@ def run(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="Qwen/Qwen3-8B"); ap.add_argument("--outdir", required=True); ap.add_argument("--arm", choices=["aug", "noaug"], required=True)
-    ap.add_argument("--n_train", type=int, default=1200); ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16)
+    ap.add_argument("--model", default="Qwen/Qwen3-8B"); ap.add_argument("--outdir", required=True); ap.add_argument("--arm", choices=["aug", "aug2", "noaug"], required=True)
+    ap.add_argument("--n_train", type=int, default=1200); ap.add_argument("--epochs", type=int, default=1); ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16)
     ap.add_argument("--max_len", type=int, default=1024); ap.add_argument("--max_steps", type=int, default=0); ap.add_argument("--train_hours", type=float, default=2.2)
     ap.add_argument("--n_pairs", type=int, default=120); ap.add_argument("--bs", type=int, default=12); ap.add_argument("--max_new", type=int, default=200); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device_map", default="auto"); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--tiny", action="store_true")
