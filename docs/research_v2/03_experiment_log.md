@@ -196,6 +196,32 @@
 
 - **Ý nghĩa học thuật then chốt:** Khi tách riêng sai số viết mã thư viện Python bằng ước lượng trực giao DML/AIPW chạy trên **chính đặc tả $\phi$ của từng nhánh**, ngay cả `M1_v1` đã **đứng #1 toàn cục trên cả 2 họ mô hình** (`42,5%` trên Qwen3-8B, `40,4%` trên Llama-3.1-8B — vượt mọi baseline `+8,5%` đến `+14,9%` trên Llama và `+2,1%` đến `+6,3%` trên Qwen) và có tỷ lệ đặc tả ước lượng hợp lệ cao nhất (`70,2%` Qwen, `68,1%` Llama). Lưu báo cáo JSON tại `results/ecav/pilot_{qwen3_8b,llama31_8b}/epistemic_audit.json`.
 
+### [2026-12-22 07:35 UTC] Hoàn tất Pilot Pivot **`M1_v2`** — `Llama-3.1-8B-Instruct` (`mario123475/ecav-pilot-v2-llama31-8b`)
+- **Trạng thái:** **`COMPLETE`** (**290,1 phút**, **47/47 câu sạch, 0 lỗi OOM / 0 lỗi trùng cột**; `m81extend/ecav-pilot-v2-qwen3-8b` vẫn đang `RUNNING` nên giữ nguyên lịch cron kiểm tra).
+- **Lưu kết quả đầy đủ tại:** `results/ecav/pilot_v2_llama31_8b/{summary,analysis_report,epistemic_audit,spec_curve}.json`, `raw_candidates.jsonl.gz`, `fdpo_pairs.jsonl.gz`, `shard_{0,1}.log`.
+
+#### Bảng Kết quả `Llama-3.1-8B-Instruct` `v2` (`dev`, 47 câu / 37 cụm, `scoring_mode=evalue`)
+
+| Nhánh | FullID (%) | Strat (%) | Ctrl (%) | Fields (%) | LLM InCI (%) | **Orth InCI (%)** *(DML/AIPW trên $\phi$)* | `tok_out` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `B1_pot` | **19,1** | **72,3** | **70,2** | 51,1 | 12,8 | 34,0 | 1161 |
+| `B2_pot_sc` | 12,8 | 68,1 | 68,1 | 44,7 | 6,4 | 21,3 | 2209 |
+| `B3_react` | 12,8 | 66,0 | 66,0 | **57,5** | 10,6 | 40,4 | 1402 |
+| `M1_role_only` *(offline)* | 8,5 | 51,1 | 68,1 | 42,5 | 12,8 | — | — |
+| `M1_bayesfalsify` *(v2)* | 14,9 *(+6,4 vs v1)* | 68,1 *(+10,6 vs v1)* | 66,0 | 48,9 | 12,8 *(+10,7 vs v1)* | **51,1 (#1!)** | 2235 |
+| `M1_spec_curve_bma` *(offline)* | 14,9 | 68,1 | 66,0 | 48,9 | **17,0 (#1!)** | — | — |
+| `M2_bayesfalsify_cvrp` *(v2)* | 14,9 | 68,1 | 66,0 | 48,9 | 12,8 | **51,1 (#1!)** | 2410 |
+
+- **Bước nhảy `v2 vs v1` trên `M1_bayesfalsify` (Llama-3.1-8B):**
+  - `FullID`: **`8,5% → 14,9%` (+6,4%)**; `Strat`: **`57,5% → 68,1%` (+10,6%)**; `LLM_Est%`: **`6,4% → 25,5%` (gấp 4×, #1 mọi nhánh)**; `InCI` (code LLM): **`2,1% → 12,8%`** (và **`17,0%` #1 toàn cục** dưới `M1_spec_curve_bma`!).
+  - Tỷ lệ thiếu `strategy` lượt 1 (`M1_prop_0`) giảm từ **`16/45` (35,6%) → `6/47` (12,8%)**.
+  - Đóng góp thuần của Falsification (`M1 - M1_role_only`): **`FullID +6,4%` `[0,0; +14,3]`**, **`Strat +17,0%`** (`51,1% → 68,1%`).
+  - Vượt cả 2 baseline cùng ngân sách token (`B2_pot_sc`: `FullID +2,1%`, `InCI +6,4%`; `B3_react`: `FullID +2,1%`, `Strat +2,1%`, `InCI +2,1%`).
+- **Đột phá `H-P2d` / Mệnh đề 3 (`Label-Free F-DPO`):** tăng từ `2` cặp (`50%` flip ở `v1`) lên **`28` cặp `all_pairs` (`22/28` strictly better, `precision_ge = 100,0%`, `flip_rate = 0,0%`!)** và **`10` cặp `intra_strategy` (`6/10` strictly better, `precision_ge = 100,0%`, `flip_rate = 0,0%`!)** — **ĐẠT XUẤT SẮC `H-P2d`!**
+- **Đột phá `BayesFalsify+` (Track A Orthogonal DML/AIPW trên đúng $\phi$ từng nhánh):** `M1_v2` / `M2_cvrp` đạt **`51,1% InCI`** (`Orth_Est% = 72,3%`, `SameSign = 100,0%`), vượt **`B1_pot` +17,1%**, **`B2_pot_sc` +29,8%**, và **`B3_react` +10,7%**!
+- **Ghi chú trung thực:** trên `M2_cvrp`, CVRP phủ quyết biến xấu ở 8 câu và đổi `controls` ở 1 câu (bảo toàn 100% không làm tụt điểm do Delta-Merge an toàn); vẫn chờ `m81extend/ecav-pilot-v2-qwen3-8b` hoàn tất để đưa phán quyết Go/No-Go tổng hợp trên cả 2 họ mô hình 8B.
+
+
 
 
 
