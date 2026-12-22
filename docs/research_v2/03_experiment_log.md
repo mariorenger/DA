@@ -221,6 +221,39 @@
 - **Đột phá `BayesFalsify+` (Track A Orthogonal DML/AIPW trên đúng $\phi$ từng nhánh):** `M1_v2` / `M2_cvrp` đạt **`51,1% InCI`** (`Orth_Est% = 72,3%`, `SameSign = 100,0%`), vượt **`B1_pot` +17,1%**, **`B2_pot_sc` +29,8%**, và **`B3_react` +10,7%**!
 - **Ghi chú trung thực:** trên `M2_cvrp`, CVRP phủ quyết biến xấu ở 8 câu và đổi `controls` ở 1 câu (bảo toàn 100% không làm tụt điểm do Delta-Merge an toàn); vẫn chờ `m81extend/ecav-pilot-v2-qwen3-8b` hoàn tất để đưa phán quyết Go/No-Go tổng hợp trên cả 2 họ mô hình 8B.
 
+### [2026-12-22 08:36 UTC] Hoàn tất Pilot Pivot **`M1_v2`** — `Qwen/Qwen3-8B` (`m81extend/ecav-pilot-v2-qwen3-8b`) & Tổng hợp 2 Họ Mô hình 8B
+- **Trạng thái:** **`COMPLETE`** (**329,3 phút**, 46/47 câu sạch; 0 lỗi OOM; còn 1 lỗi `Series ambiguous` ở `q=119`). Đã **xóa trigger cron** `e6e72b4a-da05-55ed-b622-1ecfbe691d3c` sau khi cả 2 kernel hoàn tất.
+- **Lưu kết quả đầy đủ tại:** `results/ecav/pilot_v2_qwen3_8b/{summary,analysis_report,epistemic_audit,spec_curve}.json`, `raw_candidates.jsonl.gz`, `fdpo_pairs.jsonl.gz`, `shard_{0,1}.log`.
+
+#### 1. Bảng Kết quả `Qwen/Qwen3-8B` `v2` (`dev`, 47 câu / 37 cụm, `scoring_mode=evalue`)
+
+| Nhánh | FullID (%) | Strat (%) | Ctrl (%) | Fields (%) | LLM InCI (%) | **Orth Est% / Orth InCI (%)** *(DML/AIPW trên $\phi$)* | `tok_out` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `B1_pot` | 25,5 | 63,8 | 76,6 | 57,5 | **44,7** | 72,3 / 46,8 | 1142 |
+| `B2_pot_sc` | 25,5 | **70,2** | 76,6 | 59,6 | 36,2 | 74,5 / 48,9 | 2422 |
+| `B3_react` | 23,4 | 66,0 | 74,5 | 57,5 | 36,2 | 70,2 / 46,8 | 1571 |
+| `M1_role_only` *(offline)* | **34,0** | **70,2** | **76,6** | **61,7** | 17,0 | — | — |
+| **`M1_bayesfalsify` (`v2`)** | **34,0 (#1! +12,7 vs v1)** | **70,2** | **76,6 (+12,8 vs v1)** | **61,7 (#1!)** | 29,8 *(+12,8 vs v1)* | **80,8 / 55,3 (#1!)** | **1562** |
+| `M2_bayesfalsify_cvrp` (`v2`) | **34,0 (#1!)** | **70,2** | **76,6** | **61,7 (#1!)** | 29,8 | **80,8 / 55,3 (#1!)** | 1898 |
+
+- **Chênh lệch ghép cặp theo cụm (`M1_v2 - X`, 95% CI):**
+  - vs `B1_pot`: **`FullID +8,5%`** `[-4,9; +23,1]`, `LLM_InCI -14,9%` `[-26,1; -4,1]`, **`Orth_InCI +8,5%`** (`55,3%` vs `46,8%`).
+  - vs `B2_pot_sc`: **`FullID +8,5%`** `[-10,9; +28,0]` *(ít hơn 35% token: 1562 vs 2422)*, **`Orth_InCI +6,4%`** (`55,3%` vs `48,9%`).
+  - vs `B3_react`: **`FullID +10,6%`** `[-2,3; +23,9]` *(cùng ngân sách token: 1562 vs 1571)*, **`Orth_InCI +8,5%`** (`55,3%` vs `46,8%`).
+  - vs `M1_role_only`: `FullID +0,0%`, **`LLM_InCI +12,8%` `[+4,2; +23,3]`** *(có ý nghĩa thống kê — đóng góp trực tiếp của Stage 2B locked-spec code repair: sửa sạch 6/22 script mà không làm hỏng 1 đặc tả nào!)*.
+- **Phân rã theo chiến lược (`Qwen3-8B v2`):**
+  - **Conditional Exogeneity (`n=10`):** `Strat = 100,0%` *(vs `40–50%` ở B1/B2/B3!)*, `Ctrl` hồi phục **`30,0% → 80,0%` (+50,0% vs v1!)**, `InCI = 50,0%`.
+  - **Difference-in-Differences (`n=19`):** **`FullID = 63,2%`** *(gấp đôi mọi baseline: `31,6%` B1/B3, `26,3%` B2!)*, `Strat = 100,0%`.
+  - **Hạn chế trung thực cần ghi nhận:** (a) trên `IV (n=6)` và `RDD (n=12)`, `M1_v2` còn thấp hơn `B1/B2` (`IV Strat 16,7%` vs `50–66,7%`; `RDD FullID 8,3%` vs `16,7%`); (b) trên mã tự viết `LLM_InCI`, Qwen hay gõ `res.std_errors` thay vì `res.bse` (5 câu DiD) hoặc `timeout` trên panel lớn (3 câu) — nhưng khi chạy `BayesFalsify+` (DML/TWFE trực giao trên chính $\phi$ của LLM), `M1_v2` nhảy lên **`55,3% InCI` (#1 toàn cục)**; (c) trên Qwen3-8B `v2`, `M1_prop_0` đã quá ổn định nên chỉ sinh `1` cặp F-DPO (`precision_ge = 100,0%`, `flip_rate = 0,0%`), xác nhận Track C cần rollout $G \in \{4, 8\}$ + thêm cảnh `CausalDS` không nhãn.
+
+#### 2. Tổng kết Pha 2 Pivot (`M1_v2` + `BayesFalsify+`) trên Cả 2 Họ Mô hình 8B — Phán quyết: **CONDITIONAL GO → PHA 3**
+- **Vượt ngưỡng đăng ký trước `+8% FullID` trên Qwen3-8B (`+8,5%` vs B1/B2, `+10,6%` vs B3)** và **đứng #1 tuyệt đối trên cả 2 họ mô hình với `BayesFalsify+` (`Orth_InCI` trên chính $\phi$ từng nhánh):**
+  - `Qwen/Qwen3-8B`: **`55,3%`** vs `46,8%` (`B1`), `48,9%` (`B2`), `46,8%` (`B3`) (`+6,4%` đến `+8,5%`).
+  - `Llama-3.1-8B`: **`51,1%`** vs `34,0%` (`B1`), `21,3%` (`B2`), `40,4%` (`B3`) (`+10,7%` đến `+29,8%`).
+- **`H-P2d` / Mệnh đề 3 (`Label-Free F-DPO`):** **`precision_ge = 100,0%`, `empirical_flip_rate = 0,0%`** trên cả 2 họ mô hình (`28` cặp Llama, `1` cặp Qwen).
+- **Bảo toàn niêm phong:** **`test_sealed` (124 câu) tiếp tục giữ niêm phong** cho tới khi hoàn tất 3 bước Pha 3 chuẩn bị (vá lỗi `q=119` + chỉnh nhẹ prompt IV/RDD; chạy kiểm chứng `Qwen/Qwen3-14B` trên `dev` + `F-DPO`/`CausalDS`), rồi mới mở khóa `test_sealed` **một lần duy nhất** cho bảng kết quả bài báo.
+
+
 
 
 

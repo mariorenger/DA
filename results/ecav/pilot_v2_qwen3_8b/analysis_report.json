@@ -1,0 +1,1695 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "n_queries": 47,
+  "evals": {
+    "B1_pot": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.2553,
+          "ci95": [
+            0.1276,
+            0.4
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.6383,
+          "ci95": [
+            0.4748,
+            0.7885
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.5532,
+          "ci95": [
+            0.3912,
+            0.7115
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7955,
+            0.9787
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9362,
+          "ci95": [
+            0.8571,
+            1.0
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.6222,
+            0.898
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7907,
+            0.9783
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7169,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.5745,
+          "ci95": [
+            0.4167,
+            0.7333
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.4468,
+          "ci95": [
+            0.2927,
+            0.5957
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.4894,
+          "ci95": [
+            0.3409,
+            0.6305
+          ]
+        },
+        "null_agree": {
+          "mean": 0.5106,
+          "ci95": [
+            0.3555,
+            0.6591
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0213,
+          "ci95": [
+            0.0,
+            0.0652
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.6383,
+          "ci95": [
+            0.4898,
+            0.7727
+          ]
+        },
+        "median_pct_error": 64.51,
+        "mean_ci_jaccard": 0.1697
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 0.4,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.9
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3158,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.5263,
+          "null_agree": 0.4211
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.5,
+          "identification_spec_correct": 0.1667,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.3333,
+          "identification_spec_correct": 0.1667,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.25,
+          "null_agree": 0.3333
+        }
+      }
+    },
+    "B2_pot_sc": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.2553,
+          "ci95": [
+            0.1224,
+            0.3903
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5476,
+            0.8333
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.6383,
+          "ci95": [
+            0.4782,
+            0.796
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8261,
+            0.9804
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9362,
+          "ci95": [
+            0.8571,
+            1.0
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.6222,
+            0.898
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7907,
+            0.9783
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8723,
+          "ci95": [
+            0.7391,
+            0.9778
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.5957,
+          "ci95": [
+            0.4222,
+            0.7609
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.3617,
+          "ci95": [
+            0.2128,
+            0.52
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1915,
+            0.4898
+          ]
+        },
+        "null_agree": {
+          "mean": 0.4255,
+          "ci95": [
+            0.2765,
+            0.587
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0213,
+          "ci95": [
+            0.0,
+            0.0652
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.5957,
+          "ci95": [
+            0.4348,
+            0.7551
+          ]
+        },
+        "median_pct_error": 55.03,
+        "mean_ci_jaccard": 0.1384
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 0.5,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.8
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.2632,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.3684,
+          "null_agree": 0.3158
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.6667,
+          "identification_spec_correct": 0.3333,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.4167,
+          "identification_spec_correct": 0.1667,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.25,
+          "null_agree": 0.25
+        }
+      }
+    },
+    "B3_react": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.234,
+          "ci95": [
+            0.1087,
+            0.3801
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.6596,
+          "ci95": [
+            0.5111,
+            0.7925
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.5532,
+          "ci95": [
+            0.4,
+            0.7022
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7955,
+            0.9787
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.98
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.7447,
+          "ci95": [
+            0.5918,
+            0.8864
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.8723,
+          "ci95": [
+            0.7609,
+            0.9592
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7169,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.5745,
+          "ci95": [
+            0.4186,
+            0.7255
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.3617,
+          "ci95": [
+            0.2157,
+            0.5106
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.4255,
+          "ci95": [
+            0.2727,
+            0.5778
+          ]
+        },
+        "null_agree": {
+          "mean": 0.4468,
+          "ci95": [
+            0.3018,
+            0.5962
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0213,
+          "ci95": [
+            0.0,
+            0.0652
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.5532,
+          "ci95": [
+            0.4091,
+            0.6957
+          ]
+        },
+        "median_pct_error": 60.82,
+        "mean_ci_jaccard": 0.1549
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 0.5,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.4,
+          "null_agree": 0.8
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 0.9474,
+          "identification_spec_correct": 0.3158,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.4737,
+          "null_agree": 0.4211
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.5,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.1667,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.3333
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.4167,
+          "identification_spec_correct": 0.1667,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.25
+        }
+      }
+    },
+    "M1_bayesfalsify": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7755,
+            0.9796
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8261,
+            0.98
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.2979,
+          "ci95": [
+            0.1627,
+            0.44
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.3404,
+          "ci95": [
+            0.2,
+            0.4792
+          ]
+        },
+        "null_agree": {
+          "mean": 0.4255,
+          "ci95": [
+            0.279,
+            0.5814
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.4681,
+          "ci95": [
+            0.3255,
+            0.617
+          ]
+        },
+        "median_pct_error": 46.37,
+        "mean_ci_jaccard": 0.1274
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.8
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.2632,
+          "null_agree": 0.2105
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.4167
+        }
+      }
+    },
+    "M2_bayesfalsify_cvrp": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7755,
+            0.9796
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8261,
+            0.98
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.2979,
+          "ci95": [
+            0.1627,
+            0.44
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.3404,
+          "ci95": [
+            0.2,
+            0.4792
+          ]
+        },
+        "null_agree": {
+          "mean": 0.4255,
+          "ci95": [
+            0.279,
+            0.5814
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.4681,
+          "ci95": [
+            0.3255,
+            0.617
+          ]
+        },
+        "median_pct_error": 46.37,
+        "mean_ci_jaccard": 0.1274
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.8
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.2632,
+          "null_agree": 0.2105
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.4167
+        }
+      }
+    },
+    "M1_role_only": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8723,
+          "ci95": [
+            0.75,
+            0.9773
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7955,
+            0.9778
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0625,
+            0.2917
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0638,
+            0.2979
+          ]
+        },
+        "null_agree": {
+          "mean": 0.234,
+          "ci95": [
+            0.1111,
+            0.38
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.2766,
+          "ci95": [
+            0.1489,
+            0.4186
+          ]
+        },
+        "median_pct_error": 95.46,
+        "mean_ci_jaccard": 0.05
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.1,
+          "null_agree": 0.2
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.1579,
+          "null_agree": 0.0526
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.4167
+        }
+      }
+    },
+    "M1_rerank_only": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7755,
+            0.9796
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8261,
+            0.98
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0625,
+            0.2917
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0638,
+            0.2979
+          ]
+        },
+        "null_agree": {
+          "mean": 0.1915,
+          "ci95": [
+            0.0816,
+            0.3267
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.234,
+          "ci95": [
+            0.1163,
+            0.3673
+          ]
+        },
+        "median_pct_error": 76.42,
+        "mean_ci_jaccard": 0.05
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.1,
+          "null_agree": 0.1
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.1579,
+          "null_agree": 0.0526
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.3333
+        }
+      }
+    },
+    "M1_evalue_rerank": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7234,
+            0.9574
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7955,
+            0.9778
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0625,
+            0.2917
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.1702,
+          "ci95": [
+            0.0638,
+            0.2979
+          ]
+        },
+        "null_agree": {
+          "mean": 0.1915,
+          "ci95": [
+            0.0816,
+            0.3267
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.234,
+          "ci95": [
+            0.1163,
+            0.3673
+          ]
+        },
+        "median_pct_error": 76.42,
+        "mean_ci_jaccard": 0.05
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.1,
+          "null_agree": 0.1
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.1579,
+          "null_agree": 0.0526
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.3333
+        }
+      }
+    },
+    "M1_spec_curve_bma": {
+      "overall": {
+        "identification_spec_correct": {
+          "mean": 0.3404,
+          "ci95": [
+            0.1667,
+            0.5098
+          ]
+        },
+        "strategy_correct": {
+          "mean": 0.7021,
+          "ci95": [
+            0.5349,
+            0.8431
+          ]
+        },
+        "causal_quantity_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.439,
+            0.7679
+          ]
+        },
+        "treatments_correct": {
+          "mean": 0.8936,
+          "ci95": [
+            0.7755,
+            0.9796
+          ]
+        },
+        "outcomes_correct": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8261,
+            0.98
+          ]
+        },
+        "controls_correct": {
+          "mean": 0.766,
+          "ci95": [
+            0.619,
+            0.8958
+          ]
+        },
+        "minimal_controlling_set_included": {
+          "mean": 0.9149,
+          "ci95": [
+            0.8222,
+            0.9808
+          ]
+        },
+        "post_treatment_set_excluded": {
+          "mean": 0.8511,
+          "ci95": [
+            0.7111,
+            0.9583
+          ]
+        },
+        "strategy_specific_fields_correct": {
+          "mean": 0.617,
+          "ci95": [
+            0.4374,
+            0.766
+          ]
+        },
+        "within_gold_ci": {
+          "mean": 0.2979,
+          "ci95": [
+            0.1627,
+            0.44
+          ]
+        },
+        "ci_overlap": {
+          "mean": 0.3404,
+          "ci95": [
+            0.2,
+            0.4792
+          ]
+        },
+        "null_agree": {
+          "mean": 0.4043,
+          "ci95": [
+            0.2553,
+            0.5582
+          ]
+        },
+        "opposite_dir": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "has_estimate": {
+          "mean": 0.4681,
+          "ci95": [
+            0.3255,
+            0.617
+          ]
+        },
+        "median_pct_error": 50.38,
+        "mean_ci_jaccard": 0.1286
+      },
+      "by_strategy": {
+        "Conditional Exogeneity": {
+          "n": 10,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.3,
+          "controls_correct": 0.8,
+          "within_gold_ci": 0.5,
+          "null_agree": 0.8
+        },
+        "Difference-in-Differences": {
+          "n": 19,
+          "strategy_correct": 1.0,
+          "identification_spec_correct": 0.6316,
+          "controls_correct": 0.7895,
+          "within_gold_ci": 0.2632,
+          "null_agree": 0.2105
+        },
+        "Instrumental Variable": {
+          "n": 6,
+          "strategy_correct": 0.1667,
+          "identification_spec_correct": 0.0,
+          "controls_correct": 0.3333,
+          "within_gold_ci": 0.3333,
+          "null_agree": 0.5
+        },
+        "Regression Discontinuity": {
+          "n": 12,
+          "strategy_correct": 0.25,
+          "identification_spec_correct": 0.0833,
+          "controls_correct": 0.9167,
+          "within_gold_ci": 0.1667,
+          "null_agree": 0.3333
+        }
+      }
+    }
+  },
+  "paired_diffs": {
+    "B1_pot": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0851,
+        "ci95": [
+          -0.0488,
+          0.2309
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0638,
+        "ci95": [
+          -0.0625,
+          0.1876
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0638
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": -0.1489,
+        "ci95": [
+          -0.2609,
+          -0.0408
+        ]
+      }
+    },
+    "B2_pot_sc": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0851,
+        "ci95": [
+          -0.1087,
+          0.28
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          -0.1489,
+          0.1458
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0638
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": -0.0638,
+        "ci95": [
+          -0.1739,
+          0.0426
+        ]
+      }
+    },
+    "B3_react": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.1064,
+        "ci95": [
+          -0.0233,
+          0.2392
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0426,
+        "ci95": [
+          -0.1042,
+          0.1957
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0213,
+        "ci95": [
+          -0.0455,
+          0.0931
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": -0.0638,
+        "ci95": [
+          -0.1861,
+          0.0612
+        ]
+      }
+    },
+    "M1_role_only": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": 0.1277,
+        "ci95": [
+          0.0425,
+          0.2326
+        ]
+      }
+    },
+    "M1_rerank_only": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": 0.1277,
+        "ci95": [
+          0.0425,
+          0.2326
+        ]
+      }
+    },
+    "M1_evalue_rerank": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": 0.1277,
+        "ci95": [
+          0.0425,
+          0.2326
+        ]
+      }
+    },
+    "M1_spec_curve_bma": {
+      "identification_spec_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "strategy_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "controls_correct": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "within_gold_ci": {
+        "n": 47,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "fdpo_audit": {
+    "n_pairs": 1,
+    "chosen_strictly_better": 1,
+    "chosen_ge_rejected": 1,
+    "chosen_strictly_worse_flip": 0,
+    "precision_ge": 1.0,
+    "empirical_flip_rate": 0.0,
+    "intra_strategy": {
+      "n_pairs": 0
+    },
+    "all_pairs": {
+      "n_pairs": 1,
+      "chosen_strictly_better": 1,
+      "chosen_ge_rejected": 1,
+      "chosen_strictly_worse_flip": 0,
+      "precision_ge": 1.0,
+      "empirical_flip_rate": 0.0
+    }
+  },
+  "spec_curve": {
+    "n_queries": 23,
+    "mean_n_eff": 1.381,
+    "mean_id_var_share": 0.0471,
+    "mean_sign_agreement": 0.9565
+  },
+  "error_repair_audit": {
+    "M1_vs_B1_pot": {
+      "fixed_full_id": [
+        {
+          "index": "2",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "30",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "31",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "41",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "55",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "56",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "143",
+          "strategy": "Conditional Exogeneity"
+        }
+      ],
+      "broken_full_id": [
+        {
+          "index": "99",
+          "strategy": "Regression Discontinuity"
+        },
+        {
+          "index": "136",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "156",
+          "strategy": "Instrumental Variable"
+        }
+      ],
+      "fixed_strategy": [
+        {
+          "index": "123",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "138",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "143",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "144",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "153",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "165",
+          "strategy": "Conditional Exogeneity"
+        }
+      ],
+      "fixed_controls": [
+        {
+          "index": "63",
+          "strategy": "Instrumental Variable"
+        }
+      ],
+      "fixed_within_ci": [
+        {
+          "index": "71",
+          "strategy": "Instrumental Variable"
+        }
+      ]
+    },
+    "M1_vs_B3_react": {
+      "fixed_full_id": [
+        {
+          "index": "2",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "30",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "31",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "41",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "55",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "56",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "143",
+          "strategy": "Conditional Exogeneity"
+        }
+      ],
+      "broken_full_id": [
+        {
+          "index": "99",
+          "strategy": "Regression Discontinuity"
+        },
+        {
+          "index": "136",
+          "strategy": "Conditional Exogeneity"
+        }
+      ],
+      "fixed_strategy": [
+        {
+          "index": "10",
+          "strategy": "Difference-in-Differences"
+        },
+        {
+          "index": "123",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "138",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "143",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "144",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "153",
+          "strategy": "Conditional Exogeneity"
+        },
+        {
+          "index": "156",
+          "strategy": "Instrumental Variable"
+        }
+      ],
+      "fixed_controls": [
+        {
+          "index": "63",
+          "strategy": "Instrumental Variable"
+        },
+        {
+          "index": "78",
+          "strategy": "Instrumental Variable"
+        }
+      ],
+      "fixed_within_ci": [
+        {
+          "index": "71",
+          "strategy": "Instrumental Variable"
+        },
+        {
+          "index": "102",
+          "strategy": "Regression Discontinuity"
+        },
+        {
+          "index": "143",
+          "strategy": "Conditional Exogeneity"
+        }
+      ]
+    }
+  }
+}
