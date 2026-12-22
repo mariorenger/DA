@@ -120,4 +120,55 @@
 3. **Thiếu vòng sửa traceback riêng trong `M1`** (khác với `B1_pot`).
 4. **Lỗi kỹ thuật trong log đã được vá ngay trong nhánh:** cột CSV trùng tên gây `ValueError: The truth value of a Series is ambiguous` (`q=63, 119`), T4 OOM khi `num_return_sequences=1` (`q=63, 69, 71, 110`), và tải CRB v3 vào `/kaggle/working/crb_v3` làm phình đầu ra Kaggle (>3500 tệp).
 
+### [2026-12-22 02:12 UTC] Tải trọn bộ đầu ra Pilot Pha 2 & Khám nghiệm Pháp y `raw_candidates.jsonl.gz`
+- Sau khi `www.kaggleusercontent.com` được mở, đã tải đầy đủ 14 tệp đầu ra nhẹ (`results/ecav/pilot_qwen3_8b/` ~230 KB và `results/ecav/pilot_llama31_8b/` ~320 KB, gồm `raw_candidates.jsonl.gz`, `fdpo_pairs.jsonl.gz`, `spec_curve.json`, `analysis_report.json`, log 2 shard) và xóa trigger định kỳ `0dad6ace-a2d3-56c0-a07d-c3bc32f7e8b8`.
+
+#### 1. Bảng Ablation Offline 0-GPU & Tín hiệu Dương tính đã Kiểm chứng (`dev`, 47 câu / 37 cụm)
+
+| Mô hình | Nhánh | FullID (%) | Strat (%) | Qty (%) | Ctrl (%) | Fields (%) | InCI (%) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Qwen/Qwen3-8B** | `B1_pot` | 27,7 | 68,1 | 55,3 | 74,5 | 55,3 | 19,1 |
+| **Qwen/Qwen3-8B** | `B2_pot_sc` | **29,8** | 68,1 | **66,0** | **76,6** | 53,2 | **23,4** |
+| **Qwen/Qwen3-8B** | `B3_react` | **29,8** | 68,1 | 55,3 | **76,6** | 55,3 | 12,8 |
+| **Qwen/Qwen3-8B** | `M1_role_only` *(offline)* | 25,5 | 70,2 | 63,8 | 63,8 | 51,1 | 2,1 |
+| **Qwen/Qwen3-8B** | `M1_rerank_only` *(legacy, offline)* | 19,1 | 70,2 | — | 63,8 | 46,8 | 8,5 |
+| **Qwen/Qwen3-8B** | `M1_evalue_rerank` *(Mệnh đề 2, offline)* | 23,4 | **72,3** | 63,8 | 63,8 | 51,1 | 14,9 |
+| **Qwen/Qwen3-8B** | `M1_bayesfalsify` *(v1, legacy)* | 21,3 | **72,3** | 63,8 | 63,8 | 48,9 | 17,0 |
+| **Llama-3.1-8B** | `B1_pot` | **19,1** | 74,5 | — | **68,1** | — | **6,4** |
+| **Llama-3.1-8B** | `M1_role_only` *(offline)* | 8,5 | 44,7 | — | 61,7 | 40,4 | 0,0 |
+| **Llama-3.1-8B** | `M1_bayesfalsify` *(v1, legacy)* | 8,5 | 57,5 | — | 66,0 | 44,7 | 2,1 *(BMA: 4,3)* |
+
+- **Các tín hiệu học thuật dương tính rõ rệt từ dữ liệu thô:**
+  1. **Kiểm chứng phản bác thiết kế (`Balance` / `DiD` / `RDD` / `IV`) hoạt động cực mạnh trên Conditional Exogeneity (`n=10`):** Qwen3-8B tăng `CE Strategy` từ **`70,0% → 100,0%` (+30,0%)**; Llama-3.1-8B tăng từ **`50,0% → 90,0%` (+40,0%)** (dập sạch nhầm lẫn `CE ↔ RCT`).
+  2. **Đóng góp thuần của vòng Falsification (`M1 - M1_role_only`):** trên Qwen3-8B tăng `InCI` **`+14,9%` `[+4,8%; +27,1%]`** *(có ý nghĩa thống kê)* và `Strat` `+2,1%` (`+4,3%` vượt cả 3 baseline); trên Llama-3.1-8B kéo `Strat` hồi phục **`+12,8%`** (`44,7% → 57,5%`), `Ctrl` `+4,3%`, `Fields` `+4,3%`.
+  3. **Mệnh đề 2 (E-value hiệu chuẩn + $\Delta_{\text{plac}}$) thắng trực tiếp `legacy` trên cùng tập ứng viên:** `M1_evalue_rerank > M1_rerank_only` tăng **`+4,3%` FullID** (`19,1% → 23,4%`), **`+2,1%` Strat**, **`+4,3%` Fields**, **`+6,4%` InCI**.
+  4. **Mệnh đề 3 (`H-P2d` F-DPO intra-strategy):** trên Qwen3-8B `intra_strategy` đạt **`precision_ge = 90,91%` (`empirical_flip_rate = 9,09%`, 11 cặp)**; trên Llama-3.1-8B `intra_strategy` đạt **`100%` precision (`0%` flip)** so với `all_pairs` **`50%` flip** — xác nhận trực tiếp Mệnh đề 3.
+
+#### 2. Bốn Nguyên nhân Gốc Chính xác (đã kiểm chứng trên `raw_candidates.jsonl.gz`, đính chính suy đoán trước khi tải tệp)
+1. **Lỗi thiết kế prompt `build_role_decomposition_messages` (gây tụt `Controls` và `Qty` NGAY Ở LƯỢT 1 `M1_role_only`, TRƯỚC KHI falsification chạy):**
+   - Yêu cầu chia cột vào `design_variables` khiến Qwen3-8B nhét 7 biến chỉ báo địa điểm `x19..x25` của bộ IHDP (`q=123, 140, 143, 144, 148`, 5/10 câu CE) ra khỏi `controls` (`18c` thay vì `25c` như `B1`), đánh sập `CE Controls` từ **`80% → 30%`**!
+   - Dòng 113 `ecav/prompts.py` liệt kê `(ATE/ATT/LATE/CATE)` nhưng **bỏ quên `ATC`**, khiến `q=136` và `q=148` chuyển sai từ `ATC` (mà `B1` đoán đúng) sang `ATE`/`ATT`.
+   - Dòng 111–112 viết cụm `"randomized experiment vs observational confounding vs natural experiment"` khiến Llama-3.1-8B chép nguyên văn `"Natural Experiment"` / `"Observational with confounding"` vào trường `"strategy"` (**16/45 câu = 35,6%** bị thiếu `strategy` hợp lệ ở lượt 1).
+2. **Sụp đổ tỷ lệ thực thi mã Python trên cả 4 nhánh (`B1_pot_init`: 8/42 Qwen, 1/45 Llama; `M1_prop_0`: 1/42 Qwen, 0/45 Llama):**
+   - `NameError: name 'json' is not defined` (6/42 Qwen `M1_prop_0`, 7/42 `M1_prop_1`, 7/45 Llama `M1_prop_0`) do prompt yêu cầu `print(json.dumps(...))` nhưng sandbox không pre-import `json`.
+   - 8B LLM bịa đặt đường dẫn API `statsmodels`/`linearmodels` (`from linearmodels.panel import entities`, `from statsmodels.discrete import DiD / MixedOLS`, `IVRegressionPanel`) và không xử lý `NaN` / cột hằng trước khi đưa vào `OLS`/`IV2SLS`.
+3. **Trộn phạt lỗi chạy mã (`-2,0`) vào chung `log_likelihood` nhận dạng nhân quả:**
+   - Do 41/42 ứng viên `M1_prop_0` lỗi chạy mã, lượt 2 bị kích hoạt hàng loạt chỉ để sửa Python nhưng lại cho phép mô hình đổi luôn đặc tả đúng (ví dụ `q=53`: `P0` đúng `grp=municipality`, lượt 2 sửa `KeyError` nhưng vô tình đổi `grp` thành `interaction`).
+4. **Pilot Pha 2 chạy `scoring_mode="legacy"`** (đẩy lên Kaggle trước commit D7 `evalue.py`), chưa dùng E-value hiệu chuẩn + $\Delta_{\text{plac}}$ và chưa có CVRP.
+
+#### 3. Thiết kế Phẫu thuật cho **`M1_v2` (Factorized Posterior BayesFalsify)**
+1. **Phân rã Hậu nghiệm (Factorized Joint Posterior):** tách rõ
+   $$P(\phi, c \mid Q, M, \mathcal{D}) = P(\phi \mid Q, M, \mathcal{D}) \cdot P(c \mid \phi, Q, M, \mathcal{D})$$
+   - **Hậu nghiệm Nhận dạng $P(\phi \mid Q, M, \mathcal{D})$** chỉ tính trên `calibrated_ll` (E-value + $\Delta_{\text{plac}}$ + kiểm tra cột/thiết kế) — **KHÔNG** để lỗi runtime Python đè lên đặc tả nhân quả hợp lệ.
+   - **Lượt 2 phân nhánh sạch:** (a) nếu có cờ **phản bác thiết kế/cột** (`design_flags`), mới yêu cầu LLM sửa đặc tả $\phi$ theo Causal Diagnostic Certificate (và có hướng dẫn cụ thể không hoảng loạn đổi chiến lược khi chỉ trùng cột treatment=instrument/RV như `q=78, 99`); (b) nếu đặc tả $\phi$ sạch (`design_flags == []`) nhưng mã Python lỗi, khóa cố định $\phi^*$ và chỉ chạy **sửa mã Python theo traceback** (bảo toàn 100% đặc tả đúng!).
+2. **Làm sạch Prompt Lượt 1 (`build_role_decomposition_messages`) — đồng chuẩn với `B1` nhưng bổ sung đúng cơ chế nhận dạng vai trò biến:**
+   - Giữ nguyên enum đầy đủ 5 chiến lược và đủ 7 estimand (có `ATC`, `CATT`, `CLATE`).
+   - Không ép nhét biến tiền-can-thiệp vào `design_variables`: ghi rõ chỉ có `instrument`, `running_variable`, `time_variable`, `group_variable` là `design_variables`; mọi biến đo trước can thiệp (kể cả site/indicator/cohort indicators như `x19..x25` hay thu nhập trước can thiệp như `re74, re75`) đều là `pre_treatment_confounders`.
+   - Loại bỏ các cụm từ dễ bị sao chép nhầm thành tên chiến lược (`"Natural Experiment"`, `"Observational with confounding"`).
+3. **Môi trường Thực thi & Hướng dẫn API Công bằng cho MỌI Nhánh (`B1`, `B2`, `B3`, `M1_v2`):**
+   - Pre-import chuẩn (`import json, math, sys, warnings; import numpy as np; import pandas as pd`) trong runner `execute_estimation_code` áp dụng công bằng cho **tất cả các nhánh** (xóa hoàn toàn `NameError: json`).
+   - Thêm 4 dòng API chuẩn ngắn gọn (`smf.ols`, `sm.OLS`, `IV2SLS`, `dropna`) vào `SCHEMA_SPEC_TEXT` **dùng chung cho mọi nhánh** để mọi baseline và `M1_v2` cùng thoát bẫy bịa đặt `from statsmodels.discrete import DiD`.
+4. **Kích hoạt `scoring_mode="evalue"` mặc định + CVRP chọn lọc** (chỉ kích hoạt CVRP cho truy vấn `Conditional Exogeneity` có `ovb_audit` thật sự).
+
+
 
