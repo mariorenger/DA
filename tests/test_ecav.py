@@ -450,5 +450,61 @@ def test_factorized_posterior_locks_verified_spec_during_code_repair():
         assert abs(m1["pred"]["effect_estimate"] - 2.0) < 0.5
 
 
+def test_cinelli_hazlett_rv_exact_properties():
+    from ecav.epistemic_audit import compute_cinelli_hazlett_rv
+
+    # Strong effect: t=10, df=100 -> f=1.0 -> RV_{q=1} = 0.5*(sqrt(5)-1) = 0.61803...
+    r_strong = compute_cinelli_hazlett_rv(estimate=2.0, se=0.2, df_resid=100, q=1.0, alpha=0.05)
+    assert r_strong["ok"] is True
+    assert abs(r_strong["rv_q"] - 0.61803) < 1e-3
+    assert 0.0 < r_strong["rv_q_alpha"] < r_strong["rv_q"]
+
+    # Weak non-significant effect: t=1.0, df=100 -> RV_{q=1, alpha=0.05} must be 0.0
+    r_weak = compute_cinelli_hazlett_rv(estimate=0.2, se=0.2, df_resid=100, q=1.0, alpha=0.05)
+    assert r_weak["ok"] is True
+    assert r_weak["rv_q"] > 0.0
+    assert r_weak["rv_q_alpha"] == 0.0
+
+
+def test_dml_plr_and_aipw_recover_true_nonlinear_effect():
+    from ecav.epistemic_audit import estimate_dml_plr
+
+    rng = np.random.default_rng(2026)
+    n = 400
+    x1 = rng.normal(0, 1, n)
+    x2 = rng.normal(0, 1, n)
+    logits = 0.7 * x1 - 0.5 * x2
+    p = 1.0 / (1.0 + np.exp(-logits))
+    d = rng.binomial(1, p, n).astype(float)
+    y = 2.5 * d + 1.2 * x1 + 0.8 * (x2 ** 2) + rng.normal(0, 0.5, n)
+    df = pd.DataFrame({"d": d, "y": y, "x1": x1, "x2": x2})
+
+    res = estimate_dml_plr(df, "d", "y", ["x1", "x2"], n_splits=5, seed=42)
+    assert res["ok"] is True
+    assert abs(res["estimate"] - 2.5) < 0.35
+    assert res["se"] is not None and res["se"] > 0
+    assert "aipw_estimate" in res and abs(res["aipw_estimate"] - 2.5) < 0.35
+
+
+def test_rdd_density_manipulation_detects_bunching():
+    from ecav.epistemic_audit import check_rdd_density_manipulation
+
+    rng = np.random.default_rng(77)
+    # Clean uniform running variable around 0
+    df_clean = pd.DataFrame({"rv": rng.uniform(-1.0, 1.0, 600)})
+    r_clean = check_rdd_density_manipulation(df_clean, "rv", 0.0)
+    assert r_clean["ok"] is True
+    assert r_clean["manipulation_suspected"] is False
+
+    # Strongly bunched running variable just above 0
+    rv_bunched = np.concatenate([rng.uniform(-1.0, 0.0, 200), rng.uniform(0.0, 0.25, 220), rng.uniform(0.25, 1.0, 180)])
+    df_bad = pd.DataFrame({"rv": rv_bunched})
+    r_bad = check_rdd_density_manipulation(df_bad, "rv", 0.0)
+    assert r_bad["ok"] is True
+    assert r_bad["manipulation_suspected"] is True
+    assert r_bad["ratio_right_left"] > 1.5
+
+
+
 
 

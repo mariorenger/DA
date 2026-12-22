@@ -178,6 +178,25 @@
   - `mario123475/ecav-pilot-v2-llama31-8b` (`NousResearch/Meta-Llama-3.1-8B-Instruct`, 5 nhánh, `scoring_mode=evalue`) — trạng thái: **`RUNNING`**.
 - **Tự động hóa:** đã tạo lịch cron theo giờ (`30 * * * *`, giờ Việt Nam) tự động theo dõi, tải đầu ra, phân tích `v2` vs `v1` & `H-P2a..d`, cập nhật log, commit/push và báo cáo.
 
+### [2026-12-22 02:41 UTC] Mở rộng Học thuật Hợp nhất (`BayesFalsify+`) & Phát hiện Đột phá Track A (0-GPU CPU)
+- **Tài liệu thiết kế & bàn giao đa-agent:** tạo mới [`docs/research_v2/05_unified_method_extensions_and_agent_handoff.md`](05_unified_method_extensions_and_agent_handoff.md) (7 trụ cột hợp nhất dưới hậu nghiệm phân rã + danh sách 3 phương pháp cố tình loại trừ + 4 Track lệnh chạy trực tiếp cho agent khác).
+- **Mô-đun mới & Kiểm thử:** triển khai [`ecav/epistemic_audit.py`](../../ecav/epistemic_audit.py) và CLI [`tools/ecav/run_epistemic_audit.py`](../../tools/ecav/run_epistemic_audit.py) (Cross-Fitted Orthogonal PLR-DML/AIPW theo Chernozhukov et al. 2018; giá trị bền vững chính xác Cinelli–Hazlett 2020 $\text{RV}_{q=1}, \text{RV}_{q=1,\alpha=0.05}$; kiểm định mật độ biên RDD cảm hứng Cattaneo–Jansson–Ma 2020; ổn định mẫu con 80%). **`15/15` unit tests ĐẠT** trong `tests/test_ecav.py`.
+- **Phát hiện thực nghiệm lớn trên dữ liệu Pilot Pha 2 (`dev`, 47 câu / 37 cụm) — Phân rã Sai số Nhận dạng vs Sai số Lập trình Ước lượng (điều kiện chặt trên chính đặc tả $\phi$ từng nhánh sinh ra, 0 luật cứng):**
+
+| Mô hình | Nhánh | `LLM_Est%` | `LLM_InCI` (%) | `Orth_Est%` | **`Orth_InCI` (%)** | `Orth − LLM` (95% Cluster CI) | `Med RV_{q=1}` |
+|---|---|---:|---:|---:|---:|---|---:|
+| **Qwen3-8B** | `B1_pot` | 25,5 | 19,1 | 61,7 | 40,4 | `+21,3%` `[+6,5; +36,2]` | 0,089 |
+| **Qwen3-8B** | `B2_pot_sc` | 29,8 | 23,4 | 59,6 | 36,2 | `+12,8%` `[+0,0; +27,3]` | 0,095 |
+| **Qwen3-8B** | `B3_react` | 19,1 | 12,8 | 59,6 | 38,3 | `+25,5%` `[+10,0; +41,2]` | 0,092 |
+| **Qwen3-8B** | **`M1_bayesfalsify`** *(v1)* | 23,4 | 17,0 | **70,2** | **42,5** *(Hạng 1)* | **`+25,5%` `[+10,2; +41,7]`** | 0,055 |
+| **Llama-3.1-8B** | `B1_pot` | 6,4 | 6,4 | 40,4 | 25,5 | `+19,1%` `[+6,8; +32,6]` | 0,141 |
+| **Llama-3.1-8B** | `B2_pot_sc` | 4,3 | 2,1 | 55,3 | 31,9 | `+29,8%` `[+16,3; +45,5]` | 0,125 |
+| **Llama-3.1-8B** | `B3_react` | 4,3 | 2,1 | 40,4 | 27,7 | `+25,5%` `[+13,5; +39,1]` | 0,141 |
+| **Llama-3.1-8B** | **`M1_bayesfalsify`** *(v1)* | 6,4 | 2,1 | **68,1** | **40,4** *(Hạng 1)* | **`+38,3%` `[+21,3; +55,6]`** | 0,103 |
+
+- **Ý nghĩa học thuật then chốt:** Khi tách riêng sai số viết mã thư viện Python bằng ước lượng trực giao DML/AIPW chạy trên **chính đặc tả $\phi$ của từng nhánh**, ngay cả `M1_v1` đã **đứng #1 toàn cục trên cả 2 họ mô hình** (`42,5%` trên Qwen3-8B, `40,4%` trên Llama-3.1-8B — vượt mọi baseline `+8,5%` đến `+14,9%` trên Llama và `+2,1%` đến `+6,3%` trên Qwen) và có tỷ lệ đặc tả ước lượng hợp lệ cao nhất (`70,2%` Qwen, `68,1%` Llama). Lưu báo cáo JSON tại `results/ecav/pilot_{qwen3_8b,llama31_8b}/epistemic_audit.json`.
+
+
 
 
 

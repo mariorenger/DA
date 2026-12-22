@@ -20,11 +20,13 @@ $$P(h \mid Q, M, \mathcal{D}) \propto \underbrace{P_{\text{LLM}}(h \mid Q, M)^{\
 | [01_academic_survey_and_method_theory.md](01_academic_survey_and_method_theory.md) | Khảo sát chuyên sâu 2024–2026 (kinh tế lượng, benchmark, agents, label-free RL/DPO), 3 Mệnh đề hình thức & 3 mở rộng đột phá | **Hoàn tất** |
 | [02_cpu_gates_and_preregistration.md](02_cpu_gates_and_preregistration.md) | Kết quả đầy đủ 7 cổng sàng lọc CPU (D0–D6), khóa tập chia `dev`/`test_sealed` và đăng ký trước giả thuyết cho Pilot Pha 2 | **Hoàn tất** |
 | [03_experiment_log.md](03_experiment_log.md) | Nhật ký thí nghiệm có ngày giờ, số liệu, ngân sách token và verdict theo từng pha | **Đang cập nhật liên tục** |
-| `ecav/` | Gói mã nguồn sạch, độc lập (`splits.py`, `schema.py`, `falsifier.py`, `prompts.py`, `evaluator.py`, `pilot_runner.py`, `fdpo_pairs.py`) | **Đã qua test CPU** |
+| [04_competitor_tables_and_citation_audit.md](04_competitor_tables_and_citation_audit.md) | Bảng đối thủ & kiểm toán trích dẫn gốc (CRB v3, CausalDS, CauSciBench, Vovk–Wang, Chowdhury, Cinelli–Forney–Pearl) | **Hoàn tất** |
+| [05_unified_method_extensions_and_agent_handoff.md](05_unified_method_extensions_and_agent_handoff.md) | Kiến trúc hợp nhất 7 trụ cột (`BayesFalsify+`: E-value, CVRP, DML/AIPW, RV_q, SpecCurve, Conformal CausalDS, F-DPO/F-GRPO) & Hàng đợi chạy đa-agent | **Hoàn tất (sẵn sàng chạy)** |
+| `ecav/` | Gói mã nguồn sạch, độc lập (`splits`, `schema`, `evalue`, `cvrp`, `falsifier`, `epistemic_audit`, `prompts`, `evaluator`, `pilot_runner`, `fdpo_pairs`, `spec_curve`, `train_fdpo`, `causalds_adapter`) | **15/15 unit tests ĐẠT** |
 | `results/ecav/crb_split.json` | Tập chia khóa theo cụm bài báo: `dev` (47 câu, 37 cụm) và `test_sealed` (124 câu, 99 cụm), loại 3 câu vàng lỗi (`75, 128, 131`) | **Đã khóa** |
-| `tools/ecav/` | Bộ kiểm cổng CPU (`gate_crb_diagnostics.py`, `gate_d6_placebo.py`) & bộ đóng gói notebook Kaggle (`build_pilot_notebook.py`) | **Đã chạy & kiểm chứng** |
-| `notebooks/ecav_pilot_kaggle.ipynb` | Notebook Kaggle 2×T4 tự chứa, sẵn sàng chạy Pilot Pha 2 ngay khi có `KAGGLE_API_TOKEN` | **Sẵn sàng đẩy** |
-| `tests/test_ecav.py` | Kiểm thử đơn vị và tích hợp trên CPU cho schema, falsifier (RCT/IV/RDD/placebo) | **Đạt 100%** |
+| `tools/ecav/` | Bộ kiểm cổng CPU (`D0–D9`), `analyze_pilot.py`, `run_epistemic_audit.py` & bộ đóng gói notebook Kaggle (`build_pilot_notebook.py`, `build_fdpo_notebook.py`) | **Đã chạy & kiểm chứng** |
+| `notebooks/ecav_pilot_kaggle.ipynb` & `ecav_fdpo_kaggle.ipynb` | Notebook Kaggle 2×T4 tự chứa cho Pilot `M1_v2 + M2_cvrp` (`scoring_mode=evalue`) và huấn luyện QLoRA `rDPO` | **Đang chạy `M1_v2`** |
+| `tests/test_ecav.py` | Kiểm thử đơn vị và tích hợp trên CPU (schema, e-value, CVRP, Factorized Posterior, DML/AIPW, RV_q, RDD density, notebooks) | **15/15 ĐẠT** |
 
 ## 3. Kế hoạch Ba Pha & Luật Dừng Khoa học
 
