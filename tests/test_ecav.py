@@ -370,4 +370,85 @@ def test_duplicate_csv_columns_no_series_ambiguity():
         assert isinstance(res.log_likelihood, float)
 
 
+def test_fair_preamble_fixes_missing_json_import():
+    from ecav.falsifier import execute_estimation_code
+
+    df = pd.DataFrame({"d": [0, 1, 0, 1, 0, 1], "y": [1.0, 3.0, 1.2, 2.8, 0.9, 3.1]})
+    with tempfile.TemporaryDirectory() as td:
+        csv_p = Path(td) / "toy.csv"
+        df.to_csv(csv_p, index=False)
+        # Deliberately omits `import json` and `import pandas as pd`
+        code = (
+            "df = pd.read_csv('data.csv')\n"
+            "est = df.loc[df.d==1, 'y'].mean() - df.loc[df.d==0, 'y'].mean()\n"
+            "print(json.dumps({'effect_estimate': float(est), 'standard_error': 0.25}))\n"
+        )
+        ex = execute_estimation_code(code, csv_p)
+        assert ex["ok"] is True
+        assert abs(ex["effect"] - 1.933333) < 0.05
+        assert abs(ex["se"] - 0.25) < 1e-6
+
+
+def test_factorized_posterior_locks_verified_spec_during_code_repair():
+    from ecav.pilot_runner import BaseBackend, run_single_query
+
+    rng = np.random.default_rng(99)
+    n = 120
+    x1 = rng.normal(0, 1, n)
+    d = (x1 + rng.normal(0, 1, n) > 0).astype(int)
+    y = 2.0 * d + 1.5 * x1 + rng.normal(0, 0.5, n)
+    df = pd.DataFrame({"d": d, "y": y, "x1": x1})
+
+    class BrokenCodeGoodSpecBackend(BaseBackend):
+        def __init__(self):
+            self.calls = 0
+
+        def generate(self, messages, max_new_tokens=1200, temperature=0.0, n=1):
+            self.calls += 1
+            last = messages[-1]["content"]
+            if "is LOCKED as:" in last:
+                # Stage 2B: returns fixed Python code ONLY (even if it mentions another strategy in prose)
+                txt = (
+                    "Fixed script:\n```python\n"
+                    "import statsmodels.api as sm\n"
+                    "df = pd.read_csv('data.csv')\n"
+                    "m = sm.OLS(df['y'], sm.add_constant(df[['d', 'x1']])).fit(cov_type='HC1')\n"
+                    "print(json.dumps({'effect_estimate': float(m.params['d']), 'standard_error': float(m.bse['d'])}))\n"
+                    "```\n"
+                )
+                return [(txt, 50, 40)] * n
+            # Stage 1: valid CE spec with broken code
+            spec = {
+                "variable_roles": {"pre_treatment_confounders": ["x1"], "post_treatment_or_bad_controls": [], "design_variables": ["d", "y"]},
+                "identification_output": {
+                    "strategy": "Conditional Exogeneity",
+                    "causal_quantity": "ATC",
+                    "treatments": ["d"],
+                    "outcomes": ["y"],
+                    "controls": ["x1"],
+                },
+            }
+            txt = f"```json\n{json.dumps(spec)}\n```\n```python\nraise RuntimeError('hallucinated import')\n```"
+            return [(txt, 50, 40)] * n
+
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        df.to_csv(td_p / "d.csv", index=False)
+        (td_p / "m.txt").write_text("Observational study with pre-treatment x1.", encoding="utf-8")
+        q_item = {"causal_question": "What is the ATC of d on y?", "metadata_path": "m.txt", "data_path": "d.csv"}
+        rec = run_single_query(
+            "1", q_item, td_p, BrokenCodeGoodSpecBackend(),
+            arms=["M1_bayesfalsify"], bf_k=1, scoring_mode="evalue",
+        )
+        m1 = rec["arms"]["M1_bayesfalsify"]
+        assert m1["code_repaired"] is True
+        assert m1["revised"] is False
+        assert m1["pred"]["strategy"] == "Conditional Exogeneity"
+        assert m1["pred"]["causal_quantity"] == "ATC"
+        assert m1["pred"]["controls"] == ["x1"]
+        assert m1["pred"]["effect_estimate"] is not None
+        assert abs(m1["pred"]["effect_estimate"] - 2.0) < 0.5
+
+
+
 

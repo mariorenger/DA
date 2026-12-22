@@ -38,7 +38,8 @@ SCHEMA_SPEC_TEXT = """Required JSON schema for `identification_output`:
 
 Python script requirements (`estimation_code`):
 - Must read the CSV from `data.csv` (or `sys.argv[1]` if provided, defaulting to `'data.csv'`).
-- Must use only standard scientific Python libraries (`pandas`, `numpy`, `scipy`, `statsmodels`, `linearmodels`, `sklearn`).
+- Use ONLY verified standard imports: `import json, sys, numpy as np, pandas as pd, statsmodels.api as sm, statsmodels.formula.api as smf` (and `from linearmodels.iv import IV2SLS` for 2SLS IV). Never invent non-existent imports (such as `statsmodels.discrete.DiD` or `linearmodels.panel.entities`).
+- Handle missing values cleanly before fitting (e.g., `sub = df[cols].dropna()` or `smf.ols(..., data=df).fit(cov_type='HC1')`; for DiD panel fixed effects use `smf.ols('y ~ treat + C(group) + C(time) + ...', data=df).fit(cov_type='cluster', cov_kwds={'groups': sub[group]})` or `HC1`).
 - Must print a single JSON line at the end: `print(json.dumps({"effect_estimate": float(est), "standard_error": float(se)}))`."""
 
 
@@ -102,19 +103,24 @@ def build_role_decomposition_messages(question: str, metadata: str, profile: str
     sys_msg = (
         "You are an expert empirical causal-inference researcher. "
         "Before choosing controls or writing code, explicitly classify the causal and temporal role "
-        "of relevant variables from the study context so that pre-treatment confounders are included "
+        "of relevant variables from the study context so that all pre-treatment confounders are included "
         "and post-treatment variables, mediators, and colliders are strictly excluded."
     )
     user_msg = (
         _base_context(question, metadata, profile)
         + "\n\nFollow these steps explicitly:\n"
-        "Step 1 (Design & Assignment Mechanism): Determine how treatment is assigned (randomized experiment vs "
-        "observational confounding vs natural experiment: IV, RDD threshold, or DiD panel). Match the estimand "
-        "(ATE/ATT/LATE/CATE) to the exact design.\n"
+        'Step 1 (Design & Estimand): Choose `strategy` strictly from {"RCT", "Conditional Exogeneity", '
+        '"Instrumental Variable", "Regression Discontinuity", "Difference-in-Differences"} and '
+        '`causal_quantity` strictly from {"ATE", "ATT", "ATC", "LATE", "CATE", "CATT", "CLATE", "Other/Unclear"} '
+        "(pay close attention to whether the question asks for ATE, ATT, or ATC).\n"
         "Step 2 (Semantic Causal Role Classification): Partition relevant CSV columns into:\n"
-        "  - `pre_treatment_confounders`: measured BEFORE treatment that affect treatment and/or outcome.\n"
-        "  - `post_treatment_or_bad_controls`: measured AFTER treatment, mediators, colliders, or alternative outcomes (MUST EXCLUDE from controls).\n"
-        "  - `design_variables`: instruments, running variable, panel unit/time indices.\n"
+        "  - `pre_treatment_confounders`: ALL covariates measured BEFORE treatment (including demographic, "
+        "baseline, pre-treatment outcome lags, and site/cohort indicator columns) — include these in `controls`.\n"
+        "  - `post_treatment_or_bad_controls`: ONLY variables realized/measured AFTER treatment, mediators, "
+        "colliders, or alternative outcomes — strictly EXCLUDE from `controls`.\n"
+        "  - `design_variables`: ONLY the treatment, outcome, and exact strategy-specific columns "
+        "(`instrument`, `running_variable`, `time_variable`, `group_variable`); NEVER place pre-treatment "
+        "covariate or site indicators here.\n"
         "Step 3 (Output): Emit a ```json``` block with keys `variable_roles` and `identification_output`, "
         "followed by a ```python``` block implementing the estimator on `data.csv` and printing "
         "`{\"effect_estimate\": ..., \"standard_error\": ...}`."
@@ -135,6 +141,49 @@ def build_traceback_repair_messages(
                 "Fix the Python script so it runs cleanly on `data.csv` and prints "
                 "`{\"effect_estimate\": ..., \"standard_error\": ...}`. "
                 "Return the updated ```json``` block (`identification_output`) and ```python``` block."
+            ),
+        },
+    ]
+
+
+def build_code_only_repair_messages(
+    prev_messages: List[Dict[str, str]],
+    prev_response: str,
+    locked_spec: Dict[str, Any],
+    traceback_text: str,
+) -> List[Dict[str, str]]:
+    """Factorized Posterior Stage 2B: repair Python code ONLY while keeping verified spec locked."""
+    import json as _json
+
+    spec_summary = {
+        k: locked_spec.get(k)
+        for k in (
+            "strategy",
+            "causal_quantity",
+            "treatments",
+            "outcomes",
+            "controls",
+            "instrument",
+            "running_variable",
+            "cutoff",
+            "time_variable",
+            "group_variable",
+        )
+        if locked_spec.get(k) is not None
+    }
+    return prev_messages + [
+        {"role": "assistant", "content": prev_response},
+        {
+            "role": "user",
+            "content": (
+                "Your causal identification specification PASSED all empirical falsification checks "
+                "and is LOCKED as:\n"
+                f"```json\n{_json.dumps(spec_summary, indent=2)}\n```\n\n"
+                f"However, your Python estimation script failed with:\n{traceback_text}\n\n"
+                "Fix ONLY the Python script so that it implements the exact locked specification above "
+                "using verified libraries (`pandas`, `numpy`, `statsmodels.api`, `statsmodels.formula.api`, "
+                "`linearmodels.iv.IV2SLS`), handles NaNs/collinearity cleanly, and prints "
+                "`{\"effect_estimate\": ..., \"standard_error\": ...}`. Output a single ```python``` block."
             ),
         },
     ]
@@ -170,14 +219,17 @@ def build_posterior_revision_messages(
             "content": (
                 f"An executable statistical falsification check was run on your proposed specification and code "
                 f"against `data.csv`:\n\n{certificate_text}\n\n"
-                "Use this empirical evidence together with the study metadata to revise your hypothesis:\n"
-                "1. Address every FALSIFICATION WARNING (e.g., if RCT is falsified by strong covariate imbalance, "
-                "re-evaluate whether this is Conditional Exogeneity / IV / DiD / RDD; if IV first-stage F is weak, "
-                "RDD jump is absent, DiD panel fails, or placebo refutation fails, correct the variable/design/code).\n"
-                "2. For any variable flagged in OMITTED-VARIABLE SENSITIVITY AUDIT, check the study metadata: "
-                "add it to `controls` ONLY if it is a pre-treatment confounder; explicitly place it in "
-                "`post_treatment_or_bad_controls` if it is post-treatment, a mediator, or a collider.\n"
-                "3. Output your revised ```json``` block (`variable_roles` + `identification_output`) and ```python``` block."
+                "Use this empirical evidence together with the study metadata to revise ONLY the flagged flaws:\n"
+                "1. Address every FALSIFICATION WARNING directly:\n"
+                "   - If RCT is falsified by strong covariate imbalance, re-evaluate whether this is Conditional "
+                "Exogeneity (with pre-treatment controls), IV, DiD, or RDD.\n"
+                "   - If IV/RDD/DiD failed because a column name was missing or duplicated across roles "
+                "(e.g., instrument == treatment, running_variable == treatment, or group_variable == treatment), "
+                "fix the exact column assignment from the metadata FIRST rather than abandoning a valid design.\n"
+                "   - If placebo refutation failed, ensure the script actually regresses the declared outcome column.\n"
+                "2. Keep all unflagged, already-verified fields (including pre-treatment controls and causal_quantity) intact.\n"
+                '3. Output your revised ```json``` block (`variable_roles` + `identification_output` with exact canonical '
+                "`strategy` and `causal_quantity`) and clean executable ```python``` block."
             ),
         },
     ]

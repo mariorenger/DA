@@ -72,11 +72,29 @@ class FalsificationResult:
     ovb_audit_candidates: List[Dict[str, Any]] = field(default_factory=list)
     e_value: float = 1.0
     calibrated_ll: float = 0.0
+    spec_flags: List[str] = field(default_factory=list)
+    code_flags: List[str] = field(default_factory=list)
 
     def needs_revision(self, threshold: float = -1.8) -> bool:
         return self.log_likelihood < threshold or len(self.flags) > 0
 
-    def to_certificate_text(self) -> str:
+    def spec_needs_revision(self, threshold: float = -1.8) -> bool:
+        """True iff empirical design/integrity/placebo falsification flagged the specification."""
+        if self.spec_flags:
+            return True
+        if any("PLACEBO REFUTATION" in f for f in self.code_flags):
+            return True
+        return self.calibrated_ll < threshold
+
+    def code_needs_repair(self) -> bool:
+        """True iff identification spec passed falsification but Python estimation failed."""
+        if self.spec_needs_revision():
+            return False
+        if self.exec_effect is None or self.exec_se is None:
+            return True
+        return any("Code-spec mismatch" in f for f in self.code_flags)
+
+    def to_certificate_text(self, include_ovb: bool = False) -> str:
         """Compact, evidence-only diagnostic report for Posterior Revision (zero gold leakage)."""
         lines = [
             (
@@ -95,7 +113,7 @@ class FalsificationResult:
                 lines.append(f"  - {fl}")
         else:
             lines.append("All structural and executable falsification checks PASSED.")
-        if self.ovb_audit_candidates:
+        if include_ovb and self.ovb_audit_candidates:
             lines.append(
                 "OMITTED-VARIABLE SENSITIVITY AUDIT (high joint association with D and Y; "
                 "ONLY add to `controls` if semantically PRE-TREATMENT confounder; EXCLUDE if post-treatment/mediator/collider):"
@@ -562,6 +580,22 @@ def execute_estimation_code(
 
         # Patch any .csv string literal to point to local_csv
         patched = re.sub(r"""(['"])([^'"\n]*?\.csv)\1""", f"'{local_csv.as_posix()}'", code)
+        # Fair shared standard preamble (eliminates NameError: json across ALL arms equally)
+        preamble = (
+            "import json, math, sys, warnings\n"
+            "warnings.filterwarnings('ignore')\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+        )
+        lines = patched.splitlines(keepends=True)
+        insert_at = 0
+        while insert_at < len(lines) and (
+            lines[insert_at].strip() == ""
+            or lines[insert_at].lstrip().startswith("#")
+            or lines[insert_at].lstrip().startswith("from __future__ import")
+        ):
+            insert_at += 1
+        patched = "".join(lines[:insert_at]) + preamble + "".join(lines[insert_at:])
         run_py = td_p / "estimate.py"
         run_py.write_text(patched, encoding="utf-8")
         try:
@@ -789,4 +823,6 @@ def evaluate_hypothesis(
         ovb_audit_candidates=ovb_cands,
         e_value=round(e_comp, 4),
         calibrated_ll=round(cal_ll, 4),
+        spec_flags=fl_int + fl_des,
+        code_flags=fl_ref,
     )

@@ -66,7 +66,7 @@ def build_notebook(
     question_field: str = "causal_question",
     enable_thinking: bool = False,
     arms: list[str] | None = None,
-    scoring_mode: str = "legacy",
+    scoring_mode: str = "evalue",
     lora_adapter: str | None = None,
 ) -> None:
     payload = pack_files(repo_root)
@@ -225,7 +225,7 @@ if __name__ == "__main__":
     ap.add_argument("--question_field", default="causal_question")
     ap.add_argument("--enable_thinking", action="store_true")
     ap.add_argument("--arms", nargs="+", default=["B1_pot", "B2_pot_sc", "B3_react", "M1_bayesfalsify"])
-    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="legacy")
+    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="evalue")
     ap.add_argument("--lora_adapter", default=None)
     ap.add_argument("--out", type=Path, default=Path("notebooks/ecav_pilot_kaggle.ipynb"))
     args = ap.parse_args()

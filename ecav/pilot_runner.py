@@ -40,6 +40,7 @@ from .cvrp import build_cvrp_messages, parse_cvrp_response, select_controls_cvrp
 from .evaluator import evaluate_predictions, paired_cluster_diff
 from .falsifier import FalsificationResult, evaluate_hypothesis, execute_estimation_code
 from .prompts import (
+    build_code_only_repair_messages,
     build_dataset_profile,
     build_generic_reflection_messages,
     build_posterior_revision_messages,
@@ -365,7 +366,7 @@ def run_single_query(
     bf_k: int = 2,
     max_new_tokens: int = 1200,
     python_exe: Optional[str] = None,
-    scoring_mode: str = "legacy",
+    scoring_mode: str = "evalue",
 ) -> Dict[str, Any]:
     question = q_item.get(question_field) or q_item["causal_question"]
     metadata = (crb_dir / q_item["metadata_path"]).read_text(encoding="utf-8", errors="replace")
@@ -499,13 +500,22 @@ def run_single_query(
                 "exec_se": fr.exec_se,
             })
 
-        # Select highest-posterior initial candidate
-        scored.sort(key=lambda x: x[0].log_likelihood, reverse=True)
+        # Select highest-posterior initial candidate (identification posterior first, exec tie-breaker second)
+        scored.sort(
+            key=lambda x: (
+                x[0].log_likelihood,
+                1 if (x[0].exec_effect is not None and x[0].exec_se is not None) else 0,
+                1 if x[0].exec_effect is not None else 0,
+            ),
+            reverse=True,
+        )
         best_fr, best_txt, best_sp, best_cd = scored[0]
 
         revised = False
-        if best_fr.needs_revision() or best_fr.ovb_audit_candidates:
-            cert = best_fr.to_certificate_text()
+        code_repaired = False
+        if best_fr.spec_needs_revision():
+            # Stage 2A: Spec/Design/Placebo Falsification -> Posterior Revision
+            cert = best_fr.to_certificate_text(include_ovb=False)
             rev_msgs = build_posterior_revision_messages(role_msgs, best_txt, cert)
             r_txt, pt_v, ct_v = backend.generate(rev_msgs, max_new_tokens=max_new_tokens, temperature=0.0, n=1)[0]
             tok_in += pt_v
@@ -526,13 +536,55 @@ def run_single_query(
                 "calibrated_ll": r_fr.calibrated_ll,
                 "components": r_fr.components,
                 "flags": r_fr.flags,
+                "spec_flags": r_fr.spec_flags,
+                "code_flags": r_fr.code_flags,
                 "exec_effect": r_fr.exec_effect,
                 "exec_se": r_fr.exec_se,
             })
-            # Accept revision if its falsification likelihood is >= initial (monotonic posterior ascent)
-            if r_fr.log_likelihood >= best_fr.log_likelihood - 1e-6:
+            # Strict monotonic posterior ascent on identification likelihood (ties broken only by gaining exec)
+            better_id = r_fr.log_likelihood > best_fr.log_likelihood + 1e-6
+            tie_fixed_exec = (
+                abs(r_fr.log_likelihood - best_fr.log_likelihood) <= 1e-6
+                and r_fr.exec_effect is not None
+                and best_fr.exec_effect is None
+            )
+            if better_id or tie_fixed_exec:
                 best_fr, best_txt, best_sp, best_cd = r_fr, r_txt, r_sp, r_cd
                 revised = True
+        elif best_fr.code_needs_repair():
+            # Stage 2B: Factorized Posterior — spec PASSED empirical falsification, LOCK spec & repair code ONLY
+            tb = (
+                (best_fr.details.get("refutation", {}).get("exec", {}) or {}).get("traceback")
+                or "; ".join(best_fr.code_flags)
+                or "execution_failed"
+            )
+            crep_msgs = build_code_only_repair_messages(role_msgs, best_txt, best_sp, tb)
+            r_txt, pt_v, ct_v = backend.generate(crep_msgs, max_new_tokens=max_new_tokens, temperature=0.0, n=1)[0]
+            tok_in += pt_v
+            tok_out += ct_v
+            r_cd = extract_python_code(r_txt, None)
+            r_fr = evaluate_hypothesis(
+                df, csv_path, best_sp, r_cd, python_exe=python_exe,
+                placebo_seed=int(q_idx) + 250, scoring_mode=scoring_mode,
+            )
+            record["raw_candidates"].append({
+                "arm": "M1_code_repair",
+                "text": r_txt,
+                "spec": best_sp,
+                "code": r_cd,
+                "log_likelihood": r_fr.log_likelihood,
+                "e_value": r_fr.e_value,
+                "calibrated_ll": r_fr.calibrated_ll,
+                "components": r_fr.components,
+                "flags": r_fr.flags,
+                "spec_flags": r_fr.spec_flags,
+                "code_flags": r_fr.code_flags,
+                "exec_effect": r_fr.exec_effect,
+                "exec_se": r_fr.exec_se,
+            })
+            if r_fr.exec_effect is not None and not r_fr.spec_needs_revision():
+                best_fr, best_cd = r_fr, r_cd
+                code_repaired = True
 
         if "M1_bayesfalsify" in arms:
             final_m1 = attach_exec_numbers(best_sp, best_fr.exec_effect, best_fr.exec_se)
@@ -543,6 +595,7 @@ def run_single_query(
                 "calibrated_ll": best_fr.calibrated_ll,
                 "flags_remaining": best_fr.flags,
                 "revised": revised,
+                "code_repaired": code_repaired,
                 "prompt_tokens": tok_in,
                 "completion_tokens": tok_out,
             }
@@ -551,18 +604,27 @@ def run_single_query(
             m2_fr, m2_sp = best_fr, dict(best_sp)
             m2_in, m2_out = tok_in, tok_out
             cvrp_vetoed: List[str] = []
-            if (
-                m2_sp.get("strategy") in ("Conditional Exogeneity", "Difference-in-Differences", "Instrumental Variable")
+            run_cvrp = (
+                (m2_sp.get("strategy") == "Conditional Exogeneity" or bool(m2_fr.ovb_audit_candidates))
+                and m2_sp.get("strategy") in ("Conditional Exogeneity", "Difference-in-Differences", "Instrumental Variable")
                 and m2_sp.get("treatments")
                 and m2_sp.get("outcomes")
-            ):
+            )
+            if run_cvrp:
                 t_cols = list(m2_sp.get("treatments") or [])
                 y_cols = list(m2_sp.get("outcomes") or [])
                 design_set = set(m2_sp.get("instrument") or [])
                 for sf in ("running_variable", "time_variable", "group_variable"):
                     if m2_sp.get(sf):
                         design_set.add(m2_sp[sf])
-                cand_cols = [c for c in df.columns if c not in set(t_cols) | set(y_cols) | design_set]
+                excl_base = set(t_cols) | set(y_cols) | design_set
+                old_ctrls = [c for c in (m2_sp.get("controls") or []) if c in df.columns and c not in excl_base]
+                ovb_cols = [c["col"] for c in (m2_fr.ovb_audit_candidates or []) if c.get("col") in df.columns and c["col"] not in excl_base]
+                # Prioritize existing controls + OVB candidates first so truncation never drops probed controls
+                cand_cols: List[str] = []
+                for c in old_ctrls + ovb_cols + [col for col in df.columns if col not in excl_base]:
+                    if c not in cand_cols:
+                        cand_cols.append(c)
                 if cand_cols and t_cols[0] in df.columns and y_cols[0] in df.columns:
                     cvrp_msgs = build_cvrp_messages(
                         question, metadata, t_cols, y_cols, cand_cols, strategy=m2_sp.get("strategy")
@@ -572,11 +634,32 @@ def run_single_query(
                     m2_out += ct_c
                     probes = parse_cvrp_response(c_txt, valid_cols=cand_cols)
                     cvrp_res = select_controls_cvrp(df, t_cols[0], y_cols[0], probes, design_cols=design_set)
-                    cvrp_vetoed = list(cvrp_res.get("vetoed") or [])
-                    new_ctrls = list(cvrp_res.get("selected_controls") or [])
-                    old_ctrls = list(m2_sp.get("controls") or [])
-                    vetoed_hit = bool(set(old_ctrls) & set(cvrp_vetoed))
-                    if (new_ctrls != old_ctrls) and (new_ctrls or vetoed_hit):
+                    # Safe Delta-Merge: veto high-confidence bad controls; add high-confidence confounders;
+                    # preserve unprobed old_ctrls so partial JSON output never truncates valid covariates.
+                    bad_veto_set = {
+                        col
+                        for col, p in probes.items()
+                        if (
+                            p.get("role") in ("post_treatment_mediator", "collider_or_selection")
+                            or p.get("affected_by_treatment")
+                            or p.get("measured_after_treatment")
+                        )
+                        and float(p.get("confidence", 0.0)) >= 0.7
+                    }
+                    cvrp_vetoed = sorted(bad_veto_set | set(cvrp_res.get("vetoed") or []))
+                    new_ctrls = [c for c in old_ctrls if c not in bad_veto_set]
+                    for col, p in probes.items():
+                        if (
+                            col not in new_ctrls
+                            and col not in excl_base
+                            and col not in bad_veto_set
+                            and p.get("role") == "pre_treatment_confounder"
+                            and not p.get("affected_by_treatment")
+                            and not p.get("measured_after_treatment")
+                            and float(p.get("confidence", 0.0)) >= 0.75
+                        ):
+                            new_ctrls.append(col)
+                    if new_ctrls != old_ctrls:
                         cvrp_sp = dict(m2_sp, controls=new_ctrls)
                         cvrp_fr = evaluate_hypothesis(
                             df, csv_path, cvrp_sp, best_cd, python_exe=python_exe,
@@ -607,6 +690,7 @@ def run_single_query(
                 "calibrated_ll": m2_fr.calibrated_ll,
                 "flags_remaining": m2_fr.flags,
                 "revised": revised,
+                "code_repaired": code_repaired,
                 "cvrp_vetoed": cvrp_vetoed,
                 "prompt_tokens": m2_in,
                 "completion_tokens": m2_out,
@@ -685,7 +769,7 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--load_in_4bit", action="store_true")
     ap.add_argument("--lora_adapter", default=None)
-    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="legacy")
+    ap.add_argument("--scoring_mode", choices=["legacy", "evalue"], default="evalue")
     ap.add_argument("--enable_thinking", action="store_true")
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--sc_k", type=int, default=3)
