@@ -91,3 +91,8 @@ Bốn round mới sau khi quota đầy lại, mọi round đều đăng ký trư
 
 ## 12. Trạng thái 22/12/2026 00:10 giờ VN (sau Round 106)
 Round 106: bộ đọc QLoRA huấn luyện một giờ trên 1200 câu sinh với hỗn hợp bốn cú pháp trong đó có một cú pháp hướng kết quả trước đọc đúng mọi cú pháp sinh theo luật, kể cả cách phát biểu giữ ngoài (92,5 ở Qwen3-8B, 95,8 ở Llama; bộ đọc prompted của Llama chỉ 71,7). Đây là kết quả cải thiện mô hình đo được, có đối chứng (không tăng cường, tăng cường một hướng, prompted) và có giới hạn: một hạt giống, 120 cặp, cách phát biểu giữ ngoài cùng thứ tự từ với một cú pháp trong hỗn hợp. Mất mát trên văn bản viết lại tự do do Llama viết (72 đến 77) không sửa được bằng cú pháp, thuộc về người viết và văn phong. Việc có thể làm tiếp: hạt giống thứ hai cho aug2, văn bản tự do có người kiểm, miền thật. Slide 45 trang đã cập nhật. Không có kernel nào đang chạy.
+
+## 13. Quyết định 22/12/2026 (sau Rounds 108 và 109)
+Chưa có đột phá, chưa đủ A*. Đóng: chọn đặc tả bằng kiểm định dữ liệu (Round 108), BayesFalsify (đối chiếu pilot v2), huấn luyện bộ đọc trên văn bản tự do (Round 109 vào vùng giữa của luật đã đăng ký). Không mở: ReCITE vì đồ thị có vòng lặp và văn bản dài; NoisyCausal vì là dữ liệu tổng hợp và cùng ý tưởng.
+Đi tiếp: chốt luận văn trên kết quả mạnh nhất, hệ đọc cộng engine trên CLadder, E4a và CaLM, kèm các kết quả âm có đăng ký trước. Không mở thêm hướng mới có GPU trước khi bản thảo xong. Dữ liệu thật vẫn là giới hạn phải nêu.
+Chỉ mở lại nếu có bộ văn bản thật ngắn, đồ thị không vòng lặp và do người chú thích.

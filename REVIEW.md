@@ -2715,3 +2715,19 @@ Why. On the Llama-written texts the readers lose 18 to 34 points of pair accurac
 Sample: 60 of the 120 pairs, drawn with seed 109 (120 texts written by Llama-3.1-8B), shuffled so that the two texts of a pair are apart. Annotation: Claude reads each text alone, with the factor names, without the gold graph, the original question, the partner or any reader output, and writes the directed edges that the text states. A factor pair is annotated as an edge when the text says that one directly affects the other; in "A affects B, which in turn affects C" the edges are A to B and B to C. The annotation file is committed before it is compared with anything. A template of 30 of the same texts is prepared for an independent human annotation; until it is filled the result is stated as resting on one annotator that is a language model.
 Definitions: a text is faithful when the annotated edge set equals the gold edge set; a pair is faithful when both texts are. Primary reader: the aug2 reader of Round 106, both models; the noaug and the prompted readers are descriptive.
 Decision rule on the faithful pairs, pair accuracy of the aug2 reader: at least 90% for both models, the loss belongs to the writer, the claim is restated on that basis and no training is done; at most 80% for both models, there is a reader gap and one GPU pilot of at most two hours is designed; anything else, or fewer than 20 faithful pairs, reported as unresolved and closed. Descriptive: agreement of each reader with the annotated edge set on all 120 texts.
+
+### Round 109 verdict (22/12/2026, CPU; annotation committed at 22237ca before the comparison; `tools/analyze_r109.py`, `results/reader/r109/`)
+120 texts, 60 pairs. The annotated edge set equals the gold edge set on 89 texts (74%); 30 texts lose an edge and 10 state another one; both texts are faithful in 34 pairs (57%). The rule applied to the annotated edges gives the gold answer to both questions in 44 pairs, so **a reader that reads these texts without error would score 73.3%, not 100%**.
+
+| Pair accuracy | all 60 pairs | 34 faithful pairs | 26 changed pairs |
+|---|---|---|---|
+| Qwen3-8B, aug2 (primary) | 68.3 | **85.3 [75.7, 96.3]** | 46.2 |
+| Llama-3.1-8B, aug2 (primary) | 71.7 | **91.2 [81.8, 100.0]** | 46.2 |
+| Qwen3-8B, noaug | 80.0 | 94.1 [87.2, 100.0] | 61.5 |
+| Llama-3.1-8B, noaug | 78.3 | 91.2 [80.6, 100.0] | 61.5 |
+| Qwen3-8B, prompted | 65.0 | 82.4 [73.0, 93.1] | 42.3 |
+| Llama-3.1-8B, prompted | 73.3 | 85.3 [73.1, 96.8] | 57.7 |
+
+Decision rule: not at least 90% for both primary readers, not at most 80% for both, so **unresolved and closed; no GPU pilot**. The noaug reader reaches 90% for both models but was registered as descriptive and is not used for the decision.
+What is learned: most of the loss reported in Round 102 for the Llama-written texts comes from texts that no longer state the graph (examples: texts 28, 29, 30, 58, 67 and 72 state no direct effect at all). On faithful texts the readers lose 6 to 18 points against the original wording, with intervals of about 10 points on each side. The edge set of the readers equals the annotation on 46 to 80% of the faithful texts although the answers are right in most pairs, so exact reading of free text is not solved.
+Consequences: the sentence "the free-text loss belongs to the writer" (Round 106) is replaced by "mostly to the writer". The free_L set must not be used as a test of reading again without a check of each text. Limits: one annotator, a language model; 15 texts marked ambiguous, 3 of them in faithful pairs; one sample of the development range. A template of 30 texts for a human annotator is in `results/reader/r109/chu_thich_tay_30_van_ban.md`.

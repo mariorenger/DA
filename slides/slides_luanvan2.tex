@@ -1,7 +1,7 @@
 %% ============================================================================
-%% Slide luận văn, bản 2: toàn bộ nghiên cứu giai đoạn 2 đến Round 101.
+%% Slide luận văn, bản 2: toàn bộ nghiên cứu giai đoạn 2 đến Round 109.
 %% Học viên: Nguyễn Nam Hán | GVHD: PGS.TS. Nguyễn Thị Kim Anh
-%% Số liệu: REVIEW.md Rounds 61 đến 101 và đính chính Round 97; docs/EVAL_6.md cho các kiểm CPU sau đánh giá.
+%% Số liệu: REVIEW.md Rounds 61 đến 109 và đính chính Round 97; docs/EVAL_6.md cho các kiểm CPU sau đánh giá.
 %% Hình: figs/*.tex (TikZ, pgfplots) và ../paper/report/figs. Biên dịch: pdflatex hai lần.
 %% ============================================================================
 \documentclass[aspectratio=169,t,9pt]{beamer}
@@ -581,6 +581,26 @@ Một mô hình viết lại 120 cặp phát triển bằng giọng văn tin t�
 \chot{Tuyên bố bộ đọc bền với cách diễn đạt tự do bị rút. Còn lại: bộ đọc chính xác trên câu chữ gốc và ba cách viết bằng luật, và giữ khoảng 90\% khi người viết là mô hình 14B.}
 \end{frame}
 
+\begin{frame}{Phần lớn mất mát trên văn bản viết lại đến từ việc người viết đổi đồ thị}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Độ đúng theo cặp & Mọi cặp, 60 & Giữ đúng đồ thị, 34 & Đã đổi đồ thị, 26 \\
+\midrule
+Qwen3-8B, bộ đọc hai hướng & 68,3 & \textbf{85,3} \ci{75{,}7}{96{,}3} & 46,2 \\
+Llama-3.1-8B, bộ đọc hai hướng & 71,7 & \textbf{91,2} \ci{81{,}8}{100{,}0} & 46,2 \\
+Qwen3-8B, prompted & 65,0 & 82,4 \ci{73{,}0}{93{,}1} & 42,3 \\
+Llama-3.1-8B, prompted & 73,3 & 85,3 \ci{73{,}1}{96{,}8} & 57,7 \\
+\midrule
+Bộ đọc không có lỗi & 73,3 & 100,0 & 38,5 \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+
+Để tách hai nguồn lỗi, 120 văn bản do Llama viết được chú thích cạnh mà không xem đồ thị gốc, câu hỏi gốc hay đầu ra bộ đọc, và bản chú thích được khóa trước khi so sánh. Có 26\% văn bản không còn nêu đúng đồ thị gốc. Vì vậy một bộ đọc không có lỗi cũng chỉ đạt 73,3\% trên mẫu này. Trên các cặp giữ đúng đồ thị, bộ đọc còn mất 9 đến 18 điểm so với câu chữ gốc.
+\chot{Kết quả nằm giữa hai ngưỡng đã đăng ký là 80 và 90, nên không huấn luyện thêm. Giới hạn: người chú thích duy nhất là một mô hình ngôn ngữ, và 15 văn bản có quan hệ mơ hồ.}
+\end{frame}
+
 \begin{frame}{Hỗn hợp huấn luyện có một cú pháp hướng kết quả trước sửa phụ thuộc cú pháp}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}rrrrrrrr@{}}
@@ -601,7 +621,7 @@ Tự do, Qwen3-14B viết & 90,0 & 93,3 & 91,7 & 95,0 & 90,8 & 90,0 & 87,5 & 96,
 
 \footnotesize
 Độ đúng theo cặp trên 120 cặp. Bốn cú pháp đầu sinh từ đồ thị nên đúng theo cấu tạo, và một bộ phân tích đọc ngược khôi phục đúng tập cạnh ở 11320 trên 11320 bản dựng. Prompted dùng bốn ví dụ mẫu. Gốc, Một hướng và Hai hướng là bộ đọc QLoRA huấn luyện khoảng một giờ trên 1200 câu sinh, chỉ với câu chữ gốc, với hỗn hợp cú pháp nguyên nhân trước, hoặc thêm cú pháp bị động hướng kết quả trước. Cách phát biểu bị điều khiển luôn được giữ ngoài huấn luyện; nó cùng thứ tự từ với cú pháp bị động, nên kết quả là khái quát trong một thứ tự từ. Ở Llama, Hai hướng hơn bộ đọc prompted $+24{,}2$ \ci{+15{,}8}{+32{,}5} trên cách phát biểu giữ ngoài.
-\chot{Phụ thuộc cú pháp sửa được bằng dữ liệu sinh đúng theo cấu tạo, không cần thêm chú thích. Mất mát trên văn bản tự do do Llama viết không sửa được, nên thuộc về người viết và văn phong. Một lần chạy, khoảng tin cậy khoảng $\pm8$ điểm mỗi ô.}
+\chot{Phụ thuộc cú pháp sửa được bằng dữ liệu sinh đúng theo cấu tạo, không cần thêm chú thích. Mất mát trên văn bản tự do do Llama viết không sửa được bằng cách này, phần lớn vì văn bản đã đổi đồ thị. Một lần chạy, khoảng tin cậy khoảng $\pm8$ điểm mỗi ô.}
 \end{frame}
 
 %% ============================================================================
@@ -868,6 +888,28 @@ Bằng chứng một phần cho câu bị từ chối & hơn CoT $+5$ & $-7{,}2$
 Ba cổng dữ liệu thật đóng vì cùng một lý do có số liệu: hiệu ứng vàng phụ thuộc estimand riêng của từng bài báo mà bộ ước lượng chung không tái lập, kể cả khi đặc tả là đặc tả vàng. Nút thắt nằm ở chuẩn bị dữ liệu, không ở mô hình ngôn ngữ.
 \end{frame}
 
+\begin{frame}{Trên nghiên cứu thật, chọn đặc tả bằng kiểm định dữ liệu không nhân bản ở mô hình thứ hai}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+Đặc tả đúng toàn bộ, 124 câu niêm phong & Qwen3-8B & Llama-3.1-8B \\
+\midrule
+Bầu đa số trên tám mẫu & 29,0 & 13,7 \\
+Chỉ kiểm tên cột và trường bắt buộc & 30,6 & 12,1 \\
+Xáo kết quả kiểm định & 30,5 & 14,3 \\
+Bộ chọn có kiểm định dữ liệu & \textbf{41,1} & 16,9 \\
+Có ít nhất một mẫu đúng & 47,6 & 24,2 \\
+\midrule
+Bộ chọn trừ bầu đa số & $+12{,}1$ \ci{+0{,}9}{+25{,}4} & $+3{,}2$ \ci{-2{,}4}{+9{,}8} \\
+Như trên, bỏ bộ IHDP & $+2{,}9$ \ci{0{,}0}{+6{,}7} & $+3{,}9$ \ci{-2{,}9}{+11{,}4} \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+
+Mô hình viết tám đặc tả định danh cho mỗi câu của CausalReasoningBenchmark, rồi các phép kiểm trên chính bảng dữ liệu loại đặc tả mâu thuẫn. Trên 47 câu phát triển của ứng viên cũ, bộ chọn hơn bầu đa số ở cả hai mô hình. Khi chấm một lần trên 124 câu niêm phong, giả thuyết đăng ký trước không đạt. Ở Qwen3-8B, 12 trong 15 câu thắng thuộc cùng bộ IHDP và cùng một kiểu sửa.
+\chot{Mức tăng phát triển không được xác nhận, nên hướng này đóng. Ở hơn một nửa số câu, không mẫu nào trong tám mẫu đúng: nút thắt là viết ra đặc tả đúng, không phải chọn.}
+\end{frame}
+
 %% ============================================================================
 \section{Kết luận}
 
@@ -886,10 +928,10 @@ Trên CaLM, engine định danh với đầu vào do mô hình chuyển định 
 \end{frame}
 
 \begin{frame}{Giới hạn chính là dữ liệu tổng hợp và một họ benchmark cho mỗi trục}
-\textbf{Giới hạn.} Mọi bộ dữ liệu dùng để tuyên bố đều tổng hợp và khuôn mẫu; câu hỏi nêu sẵn đồ thị và xác suất. Ba cổng dữ liệu thật đã đóng, nên chưa có kết quả nào trên dữ liệu thật. Mỗi trục chỉ có một họ benchmark tổng hợp: CLadder và E4a dựng từ nó cho hỏi đáp, CaLM cho đồ thị lớn. Phần lớn các ô là một lần chạy với giải mã tham lam, nên phương sai hạt giống chỉ đáng kể ở các nhánh tinh chỉnh, nơi Qwen3-8B có ba hạt giống. Baseline thinking chỉ đo ở Qwen3-8B, trên tập con 100 đến 150 mục ở 4000 token và 24 mục ở 8000 token, nơi hai phần ba thế hệ BAS-C vẫn bị cắt; Qwen3-14B chỉ đo ở CEI-B và cửa sau, CoT không thinking. Ở P-task, 33\% đáp án vàng bằng 0 và PoT ngang bộ đọc ở ATE có hiệu ứng khác 0. Trên E4a và CaLM, một parser tất định đạt trần, nên vai trò của mô hình ở bước đọc chưa được chứng minh ngoài CLadder. Lời giải mẫu chéo họ đủ cho Qwen3-8B nhưng không đủ cho Llama ở hai nhiệm vụ cửa sau. Lớp quy ước của engine trên CLadder thiết kế sau khi xem kết quả và chỉ được trình bày như khám phá.
+\textbf{Giới hạn.} Mọi bộ dữ liệu dùng để tuyên bố đều tổng hợp và khuôn mẫu; câu hỏi nêu sẵn đồ thị và xác suất. Ba cổng dữ liệu thật đã đóng và bộ chọn đặc tả trên dữ liệu thật không được xác nhận, nên chưa có mức tăng nào trên dữ liệu thật. Mỗi trục chỉ có một họ benchmark tổng hợp: CLadder và E4a dựng từ nó cho hỏi đáp, CaLM cho đồ thị lớn. Phần lớn các ô là một lần chạy với giải mã tham lam, nên phương sai hạt giống chỉ đáng kể ở các nhánh tinh chỉnh, nơi Qwen3-8B có ba hạt giống. Baseline thinking chỉ đo ở Qwen3-8B, trên tập con 100 đến 150 mục ở 4000 token và 24 mục ở 8000 token, nơi hai phần ba thế hệ BAS-C vẫn bị cắt; Qwen3-14B chỉ đo ở CEI-B và cửa sau, CoT không thinking. Ở P-task, 33\% đáp án vàng bằng 0 và PoT ngang bộ đọc ở ATE có hiệu ứng khác 0. Trên E4a và CaLM, một parser tất định đạt trần, nên vai trò của mô hình ở bước đọc chưa được chứng minh ngoài CLadder. Lời giải mẫu chéo họ đủ cho Qwen3-8B nhưng không đủ cho Llama ở hai nhiệm vụ cửa sau. Lớp quy ước của engine trên CLadder thiết kế sau khi xem kết quả và chỉ được trình bày như khám phá.
 \vspace{6pt}
 
-\textbf{Công việc sau.} Câu viết lại tự do có bảo đảm giữ cấu trúc hoặc có người kiểm, để tách lỗi người viết khỏi lỗi bộ đọc, và bộ đọc huấn luyện trên văn bản tự do có kiểm; thinking với ngân sách lớn hơn trên tập đủ cỡ; một bộ benchmark thứ hai độc lập với CaLM; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
+\textbf{Công việc sau.} Văn bản tự do do người viết từ đồ thị cho trước, và bộ đọc huấn luyện trên văn bản tự do đã kiểm từng câu; thinking với ngân sách lớn hơn trên tập đủ cỡ; một bộ benchmark thứ hai độc lập với CaLM; và một miền thật có đầu vào có cấu trúc, nơi định danh có giá trị ngoài dữ liệu tổng hợp.
 \end{frame}
 
 \begin{frame}{Giao phép suy luận định danh cho engine là cách đáng tin ở cỡ 8B và 14B}

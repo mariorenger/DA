@@ -407,3 +407,8 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - InCI theo mã của mô hình: M1 29,8 thua B1 44,7 ở Qwen3-8B, khoảng tin cậy của họ [-26,1; -4,1].
 - Cặp F-DPO: Llama 28 cặp từ 20 câu, bản được chọn đúng toàn bộ ở 5 cặp; Qwen3-8B 1 cặp, dưới ngưỡng 15 đã đăng ký.
 - Cùng 47 câu, prompt chỉ hỏi đặc tả của Round 108, một lượt greedy: 36,2 với 354 token ở Qwen3-8B, 14,9 với 362 token ở Llama; M1 34,0 với 1.562 token và 14,9 với 2.235 token.
+
+## 22/12/2026: quyết định hướng, khảo sát có mục tiêu và Round 109
+- Dừng hẳn BayesFalsify và chọn đặc tả trên CRB. Khảo sát: ReCITE (arXiv 2505.18931, đã mở bài) loại vì văn bản trung bình khoảng 40 nghìn ký tự và 90,4% đồ thị có vòng lặp; NoisyCausal (arXiv 2605.04313, đã mở bài) là dữ liệu tổng hợp và cùng ý tưởng trích đồ thị trước, xếp vào công trình liên quan; "Failure Modes of LLMs for Causal Reasoning on Narratives" (arXiv 2410.23884) mới đọc qua kết quả tìm kiếm, chưa mở bài.
+- Round 109, CPU: chú thích mù 120 văn bản do Llama viết lại. 26% văn bản đã đổi đồ thị; bộ đọc hoàn hảo cũng chỉ đạt 73,3% theo cặp. Trên 34 cặp giữ đúng đồ thị, bộ đọc aug2 đạt 85,3 (Qwen3-8B) và 91,2 (Llama). Vùng giữa của luật đã đăng ký: đóng, không chạy GPU.
+- Việc còn lại: hoàn thiện luận văn; người dùng chú thích tay 30 văn bản để có người kiểm độc lập.
