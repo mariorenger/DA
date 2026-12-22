@@ -183,3 +183,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 21/12 | m81extend | hgcd-causal-c3 (R106_a) | 1,7 | 1,6 | Round 106 xong (hai GPU, khoảng 90 phút mỗi GPU) |
 | 22/12 | m81extend | hgcd-causal-d3 (R108_q3) | 1,5 | | Round 108: Qwen3-8B, 171 câu CRB, 8 mẫu, tham lam và thinking (vLLM, hai GPU) |
 | 22/12 | mario123475 | hgcd-causal-d3 (R108_llama) | 1,0 | | Round 108: Llama-3.1-8B, 171 câu CRB, 8 mẫu và tham lam (vLLM, hai GPU) |
+| 22/12 | m81extend, mario123475 | hgcd-causal-d3 (R108) | | 0,1 | Đã xóa sau vài phút theo yêu cầu chuyển tài khoản, không tải đầu ra |
+| 22/12 | nguyenpn | crb-spec-qwen3-8b (R108_q3) | 1,5 | | Round 108, thay cho kernel trên m81extend |
+| 22/12 | ngpnguyen | crb-spec-llama31-8b (R108_llama) | 1,0 | | Round 108, thay cho kernel trên mario123475 |
