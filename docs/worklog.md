@@ -390,3 +390,7 @@
 
 ## 22/12/2026 05:50 UTC: Round 108, diễn tập trên dev với Llama-3.1-8B
 Kernel ngpnguyen/crb-spec-llama31-8b xong; dữ liệu thô ở `results/crb_candidates/r108_llama31_8b.json.gz`. Chỉ chấm phần dev (47 câu): 7,74 trên 8 mẫu đọc được (96,8%, ngưỡng 90%). D 21,3, V 12,8, D trừ V +8,5 [0,0, 18,2], 4 thắng 0 thua; D trừ static +10,6 [2,3, 20,5]; D trừ placebo +8,8 [0,8, 17,8]; greedy 14,9. Phần niêm phong chưa mở, chờ Qwen3-8B qua cùng kiểm tra.
+
+## 22/12/2026 05:59 UTC: Round 108, diễn tập trên dev với Qwen3-8B, trước khi mở phần niêm phong
+Kernel nguyenpn/crb-spec-qwen3-8b xong; dữ liệu thô ở `results/crb_candidates/r108_qwen3_8b.json.gz`. Dev 47 câu: 7,98 trên 8 mẫu đọc được. V 36,2, C 29,8, D 40,4, K 44,7, static 29,8, placebo 29,6, greedy 36,2, thinking 25,5 (1.440 token). D trừ V +4,3 [-16,3, 24,6], 5 thắng 3 thua, và **bỏ cụm IHDP thì D trừ V là -7,5 [-19,4, 0,0]**: phần tăng nằm trọn trong cụm IHDP, 3 câu thua do bước đồng thuận (C trừ V -6,4). Chỉ số đẹp hơn của K không được dùng để đổi bộ chọn; D giữ nguyên như đăng ký.
+Hai điều kiện mở phần niêm phong đều đạt (đọc được trên 90% ở cả hai mô hình; D trừ V không cùng nhỏ hơn hoặc bằng 0). Phần niêm phong được chấm một lần ngay sau commit này.
