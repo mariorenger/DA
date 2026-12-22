@@ -2676,3 +2676,33 @@ H-108a (primary): on the sealed items D minus V is at least +5.0 points in ident
 Reading rules: H-108a and H-108b met: "tests of a specification against its own data improve the choice among an 8B model's specifications on real studies", with the strategies where it holds; H-108a met for one model only: reported as not replicated; H-108a not met: the development gain is reported as not confirmed. Whatever the result, no second look, and the result enters the thesis.
 
 Amendment to Round 108 (22/12/2026, 03:40 UTC, before any output was read): at the user's request the two kernels moved to nguyenpn/crb-spec-qwen3-8b and ngpnguyen/crb-spec-llama31-8b (same notebooks, same seed). The first two kernels (m81extend and mario123475, hgcd-causal-d3) ran for a few minutes, were deleted, and no output was downloaded. Work on this direction continues on the branch `claude/crb-spec-selection`; the levels of evidence for calling the result a breakthrough are fixed in `docs/crb/README.md` before the results.
+
+### Round 108 verdict (22/12/2026, sealed part scored once)
+Rehearsal on the 47 development items first: 99.8% (Qwen3-8B) and 96.8% (Llama) of the samples parse; D minus V +4.3 [-16.3, +24.6] and +8.5 [0.0, +18.2]. Both opening conditions held, the rehearsal was committed (bfc3ed3) and nothing was changed. In the Qwen rehearsal D minus V without IHDP was already -7.5 [-19.4, 0.0].
+
+Sealed, 124 items, 79 clusters, identification_spec_correct:
+
+| | V | C | D | K | static | stat | P | greedy | thinking | oracle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-8B | 29.0 | 28.2 | 41.1 | 40.3 | 30.6 | 39.5 | 30.5 | 30.6 | 29.8 | 47.6 |
+| Llama-3.1-8B | 13.7 | 13.7 | 16.9 | 11.3 | 12.1 | 18.5 | 14.3 | 12.9 | | 24.2 |
+
+| D minus | Qwen3-8B | wins, losses | Llama-3.1-8B | wins, losses |
+|---|---|---|---|---|
+| V | +12.1 [+0.9, +25.4] | 15, 0 | +3.2 [-2.4, +9.8] | 7, 3 |
+| V, without IHDP | +2.9 [0.0, +6.7] | 3, 0 | +3.9 [-2.9, +11.4] | 7, 3 |
+| static | +10.5 [0.0, +23.9] | 13, 0 | +4.8 [+0.7, +11.2] | 6, 0 |
+| P | +10.6 [0.0, +23.5] | 17, 2 | +2.6 [-1.6, +7.8] | 11, 6 |
+| greedy | +10.5 [+0.9, +19.3] | 15, 2 | +4.0 [-3.5, +12.7] | 10, 5 |
+| thinking | +11.3 [0.0, +20.5] | 21, 7 | | |
+
+- H-108a: NOT MET. Qwen3-8B passes, Llama does not (+3.2, below +5.0, interval contains 0). By the reading rule: reported as not replicated.
+- H-108b: met as written (lower bound +0.7 for Llama, positive for both), but it does not carry a claim without H-108a.
+- H-108c: NOT MET (lower bound not above 0 for either model).
+- Level in `docs/crb/README.md`: 0. The direction is closed; ideas C1 to C3 are not opened.
+
+Where the changes come from (descriptive, `tools/case_study/r108_why.py`). For Qwen3-8B 12 of the 15 wins are one data set, IHDP, and one correction: the majority vote calls the study a randomised trial, the balance check rejects it, and the next strategy is conditional exogeneity. That is one correct decision counted 12 times, on a semi-synthetic data set. Outside IHDP there are 3 wins and no loss on 103 items. For Llama 4 of the 7 wins are the check that a DiD treatment is not absorbed by the two-way effects, and the 3 losses are RDD items, 2 of them set off by the column and field checks. The development gain of Round 107 in RDD is not seen on the sealed items (Qwen 7 to 8, Llama 9 to 6 of 32).
+
+Also seen, on the sealed items: consensus voting adds nothing (-0.8 and 0.0); a thinking answer of 1,455 tokens is at the level of one greedy answer (29.8 and 30.6); the ceiling of any selector on these samples is 47.6 and 24.2, so most errors are specifications that are never written. The interval of the Llama difference reaches +9.8, so a gain of 5 points is not excluded either; the test is inconclusive for a small effect and negative for the registered one. The split is no longer sealed.
+
+Allowed sentence: "checking a specification against its own data did not give a gain confirmed across two model families on 124 real-study questions; the gain of Qwen3-8B comes mainly from one data set."

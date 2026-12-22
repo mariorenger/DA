@@ -25,7 +25,8 @@ Mã: `hgcd/specselect.py`, không có tham số nào được dò.
 | Bước | Trạng thái |
 |---|---|
 | Round 107, 47 câu phát triển, CPU | Xong. Ba giả thuyết đều đạt |
-| Round 108, 124 câu niêm phong, một lần chấm | Đang sinh ứng viên trên `nguyenpn/crb-spec-qwen3-8b` và `ngpnguyen/crb-spec-llama31-8b` |
+| Round 108, 124 câu niêm phong, một lần chấm | Xong. **H-108a không đạt**: Qwen3-8B +12,1 [+0,9; +25,4], Llama-3.1-8B +3,2 [-2,4; +9,8] |
+| Kết luận | **Mức 0, không có đột phá, đóng hướng** |
 
 ## Thế nào là đột phá (viết ngày 22/12/2026, trước khi có kết quả Round 108)
 | Mức | Điều kiện | Được nói gì |
@@ -35,7 +36,7 @@ Mã: `hgcd/specselect.py`, không có tham số nào được dò.
 | 2 | Mức 1, và hơn bản chỉ kiểm tên cột và trường bắt buộc (H-108b), và hơn giả dược (H-108c) | Kiểm định trên dữ liệu có đóng góp riêng, không chỉ là lọc lỗi cú pháp |
 | 3 | Mức 2, và không thua một lượt thinking cùng chi phí, và lặp lại trên mô hình 14B, và trên một bộ dữ liệu thật thứ hai | Đủ cơ sở để viết bài và gọi là đột phá |
 
-Hiện chưa đạt mức nào. Round 107 chỉ là giấy phép để đi tiếp.
+**Kết quả ngày 22/12/2026: mức 0.** Mức tăng chỉ có ở một trong hai mô hình, và 12 trong 15 câu thắng của Qwen3-8B thuộc cùng bộ IHDP với cùng một kiểu sửa. Bỏ IHDP, mức tăng còn +2,9 [0,0; +6,7]. Chi tiết ở `docs/crb/RESULTS.md` mục 4.
 
 ## Chạy lại
 Dữ liệu CRB là bản chụp của bộ HF `syrgkanislab/CausalReasoningBenchmark`, 530 MB, để ngoài repo. Gọi thư mục đó là `CRB`.

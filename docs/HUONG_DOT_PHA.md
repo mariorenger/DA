@@ -16,6 +16,8 @@ Còn thiếu cho A*: bộ thứ hai là dữ liệu thật hoặc có câu hỏi
 
 Đề cương bài khả dĩ: (1) độ đúng CLadder thổi phồng năng lực, thước đo cặp đổi một cạnh tách được CoT, mô hình đầu cuối và hệ engine; (2) hệ engine cộng bộ đọc đạt gần tuyệt đối với bốn ví dụ mẫu; (3) phân tích âm: dữ liệu đối lập giúp một họ mô hình, can thiệp hidden state (IIT) không học được; (4) giới hạn: một loại truy vấn, một bộ dữ liệu.
 
+Cập nhật 22/12/2026, Round 108, nhánh `claude/crb-spec-selection`: hướng chọn đặc tả bằng kiểm định dữ liệu trên nghiên cứu thật ĐÓNG. Trên 124 câu niêm phong, mức tăng so với bầu đa số là +12,1 [+0,9; +25,4] ở Qwen3-8B và +3,2 [-2,4; +9,8] ở Llama, không nhân bản; 12 trong 15 câu thắng của Qwen3-8B là một bộ dữ liệu IHDP. Điều kiện dữ liệu thật cho A* vẫn thiếu.
+
 ## 2. Đã có (vững, dùng cho luận văn)
 
 1. Hệ LLM dịch sang biểu diễn hình thức, engine định danh tính đáp án, LLM viết lời: trên 1100 câu CLadder chưa thấy đạt 90,3 (Qwen3-8B), 80,4, 79,5, 82,1 (ba họ khác), hơn RAG kèm tự nhất quán +15,2 đến +20,9 điểm ở token thấp hơn. Giới hạn: dữ liệu tổng hợp, ba cổng dữ liệu thật đã thất bại.

@@ -11,10 +11,10 @@ Quy ước: mỗi ý tưởng một dòng, không xóa dòng đã bỏ. Cột "N
 | B1 | 22/12 | Đặc tả đúng đã có trong các ứng viên, bài toán là chọn | Đối chiếu dữ liệu thô của A2 | Có ít nhất một bản đúng: 51,1% và 40,4% | Đi tiếp |
 | B2 | 22/12 | Chọn bằng đồng thuận theo từng trường | Nhánh này | Round 107, so với bầu đa số | 0,0 và -2,1. Không có tác dụng |
 | B3 | 22/12 | Loại đặc tả mâu thuẫn với dữ liệu, chỉ so trong cùng một chiến lược | Nhánh này. Tránh thiên lệch về CE thấy ở A2 | Round 107 | +12,8 và +8,5 so với bầu đa số. Đi tiếp |
-| B4 | 22/12 | Kiểm định của B3 có hơn việc chỉ kiểm tên cột và trường bắt buộc không | Tự phản biện B3 | Khám phá trên tập phát triển | +6,4 ở cả hai, cận dưới bằng 0. Chờ H-108b |
-| B5 | 22/12 | B3 trên ứng viên mới và 124 câu niêm phong | Luật đọc Round 107 | Round 108 | Đang chạy |
+| B4 | 22/12 | Kiểm định của B3 có hơn việc chỉ kiểm tên cột và trường bắt buộc không | Tự phản biện B3 | Khám phá trên tập phát triển | +6,4 ở cả hai, cận dưới bằng 0. Niêm phong: +10,5 [0,0; +23,9] và +4,8 [+0,7; +11,2], đạt về hình thức nhưng không dùng riêng được khi B5 hỏng |
+| B5 | 22/12 | B3 trên ứng viên mới và 124 câu niêm phong | Luật đọc Round 107 | Round 108 | **Không xác nhận.** Qwen +12,1 [+0,9; +25,4], Llama +3,2 [-2,4; +9,8]. 12 trong 15 câu thắng của Qwen là IHDP. Đóng hướng |
 
-## Ý tưởng chờ, chỉ mở khi B5 qua
+## Ý tưởng chờ, chỉ mở khi B5 qua (B5 không qua ngày 22/12/2026, nên cả ba không mở)
 | Mã | Ý tưởng | Vì sao | Cổng trước khi tốn GPU |
 |---|---|---|---|
 | C1 | Trả lỗi kiểm định cho mô hình để sinh lại đúng trường bị bác bỏ, khóa các trường còn lại | Khoảng một nửa số câu không có ứng viên nào đúng, nên chỉ chọn thì chạm trần | Đếm số câu trượt vì đúng một trường mà kiểm định chỉ ra được |
