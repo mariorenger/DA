@@ -8,6 +8,7 @@ Quy ước: mỗi ý tưởng một dòng, không xóa dòng đã bỏ. Cột "N
 | A2 | 21/12 | Chấm đặc tả bằng hợp lý bác bỏ rồi cho mô hình sửa (BayesFalsify) | antigravity | Pilot 47 câu, hai mô hình | Thua baseline: 21,3 so với 29,8 và 8,5 so với 19,1 |
 | A3 | 21/12 | Huấn luyện DPO từ cặp do kiểm định sinh ra | antigravity | Độ tốt của cặp | 0 trên 11 cặp có bản được chọn tốt hơn. Chưa có tín hiệu để huấn luyện |
 | A4 | 22/12 | Mô hình viết đặc tả, bộ ước lượng cố định tính | Nhánh cũ (CLadder); antigravity dùng lại với DML | Trần với đặc tả vàng 70,2% | Giữ kiến trúc. Bỏ DML: thấp hơn chênh lệch trung bình thô |
+| A5 | 22/12 | BayesFalsify v2: prompt phân vai biến mới, khóa đặc tả khi sửa mã | antigravity 4a30293 | Đối chiếu dữ liệu thô, 47 câu phát triển | Qwen3-8B 34,0 so với 25,5, khoảng tin cậy chứa 0; Llama 14,9 so với 19,1. Trên Qwen3-8B câu trả lời đầu tiên đã đạt 34,0, phần bác bỏ góp 0,0 |
 | B1 | 22/12 | Đặc tả đúng đã có trong các ứng viên, bài toán là chọn | Đối chiếu dữ liệu thô của A2 | Có ít nhất một bản đúng: 51,1% và 40,4% | Đi tiếp |
 | B2 | 22/12 | Chọn bằng đồng thuận theo từng trường | Nhánh này | Round 107, so với bầu đa số | 0,0 và -2,1. Không có tác dụng |
 | B3 | 22/12 | Loại đặc tả mâu thuẫn với dữ liệu, chỉ so trong cùng một chiến lược | Nhánh này. Tránh thiên lệch về CE thấy ở A2 | Round 107 | +12,8 và +8,5 so với bầu đa số. Đi tiếp |

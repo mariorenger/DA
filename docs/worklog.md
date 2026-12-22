@@ -397,3 +397,13 @@ Hai điều kiện mở phần niêm phong đều đạt (đọc được trên 
 
 ## 22/12/2026 06:10 UTC: Round 108, phần niêm phong, chấm một lần
 124 câu, 79 cụm. D trừ V: Qwen3-8B +12,1 [+0,9; +25,4], 15 thắng 0 thua; Llama +3,2 [-2,4; +9,8], 7 thắng 3 thua. H-108a không đạt, H-108c không đạt, mức 0, đóng hướng. 12 trong 15 câu thắng của Qwen là IHDP, bỏ IHDP còn +2,9 [0,0; +6,7]. Số liệu: `results/reader/r108_*.json`, verdict ở REVIEW.md, bảng ở `docs/crb/RESULTS.md` mục 4.
+
+## 22/12/2026: đối chiếu pilot v2 của nhánh antigravity (commit 4a30293, chỉ đọc)
+Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 câu phát triển, 31 cụm khi gộp IHDP.
+- Số đặc tả đúng toàn bộ của họ tính lại đúng: Qwen3-8B M1 34,0, B1 25,5, B2 25,5, B3 23,4; Llama M1 14,9, B1 19,1, B2 12,8, B3 12,8.
+- M1 trừ B1: +8,5 [-4,8; +23,3] ở Qwen3-8B, 7 thắng 3 thua; -4,3 [-19,1; +12,5] ở Llama. Không có khoảng tin cậy nào của M1 trừ baseline loại 0.
+- Ở Qwen3-8B câu trả lời đầu tiên của M1, trước mọi kiểm định, đã đạt 34,0; vòng bác bỏ đổi 1 trên 47 đặc tả và góp 0,0. Mức tăng đến từ prompt. B1, B2, B3 không được dùng prompt đó, và prompt được viết lại sau khi xem lỗi trên chính 47 câu này. Ở Llama vòng bác bỏ góp +6,4 [0,0; +13,0], 3 câu.
+- Chỉ số Orth InCI 55,3 bằng đúng mức sàn: chênh lệch trung bình thô trên cùng đặc tả đạt 55,3 cho mọi nhánh ở Qwen3-8B; Llama 51,1 so với sàn 51,1. File epistemic_audit của họ có cột hybrid, trong đó B2 59,6 và B1 55,3 cao hơn M1 51,1 ở Qwen3-8B, không có trong báo cáo.
+- InCI theo mã của mô hình: M1 29,8 thua B1 44,7 ở Qwen3-8B, khoảng tin cậy của họ [-26,1; -4,1].
+- Cặp F-DPO: Llama 28 cặp từ 20 câu, bản được chọn đúng toàn bộ ở 5 cặp; Qwen3-8B 1 cặp, dưới ngưỡng 15 đã đăng ký.
+- Cùng 47 câu, prompt chỉ hỏi đặc tả của Round 108, một lượt greedy: 36,2 với 354 token ở Qwen3-8B, 14,9 với 362 token ở Llama; M1 34,0 với 1.562 token và 14,9 với 2.235 token.
