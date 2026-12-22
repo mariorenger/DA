@@ -170,5 +170,14 @@
    - Thêm 4 dòng API chuẩn ngắn gọn (`smf.ols`, `sm.OLS`, `IV2SLS`, `dropna`) vào `SCHEMA_SPEC_TEXT` **dùng chung cho mọi nhánh** để mọi baseline và `M1_v2` cùng thoát bẫy bịa đặt `from statsmodels.discrete import DiD`.
 4. **Kích hoạt `scoring_mode="evalue"` mặc định + CVRP chọn lọc** (chỉ kích hoạt CVRP cho truy vấn `Conditional Exogeneity` có `ovb_audit` thật sự).
 
+### [2026-12-22 02:20 UTC] Triển khai & Khởi chạy Pilot Pivot **`M1_v2`** (5 nhánh, `scoring_mode=evalue`) trên Kaggle 2×T4
+- **Mã nguồn (`1c2edbf`):** cập nhật `ecav/falsifier.py`, `ecav/prompts.py`, `ecav/schema.py`, `ecav/pilot_runner.py`, `tools/ecav/build_pilot_notebook.py`, đóng gói lại 2 notebook tự chứa (`ecav_pilot_kaggle.ipynb` 58,1 KB, `ecav_fdpo_kaggle.ipynb` 61,4 KB).
+- **Kiểm thử trước khi chạy GPU:** **`12/12` unit tests ĐẠT** (thêm `test_fair_preamble_fixes_missing_json_import` và `test_factorized_posterior_locks_verified_spec_during_code_repair`) + smoke test CPU 4 câu `dev` chạy sạch toàn bộ 5 nhánh (`B1_pot`, `B2_pot_sc`, `B3_react`, `M1_bayesfalsify`, `M2_bayesfalsify_cvrp`) + `analyze_pilot.py`.
+- **Khởi chạy song song 2 họ mô hình 8B trên tập `dev` (47 câu / 37 cụm; `test_sealed` 124 câu vẫn niêm phong tuyệt đối):**
+  - `m81extend/ecav-pilot-v2-qwen3-8b` (`Qwen/Qwen3-8B`, 5 nhánh, `scoring_mode=evalue`) — trạng thái: **`RUNNING`**.
+  - `mario123475/ecav-pilot-v2-llama31-8b` (`NousResearch/Meta-Llama-3.1-8B-Instruct`, 5 nhánh, `scoring_mode=evalue`) — trạng thái: **`RUNNING`**.
+- **Tự động hóa:** đã tạo lịch cron theo giờ (`30 * * * *`, giờ Việt Nam) tự động theo dõi, tải đầu ra, phân tích `v2` vs `v1` & `H-P2a..d`, cập nhật log, commit/push và báo cáo.
+
+
 
 
