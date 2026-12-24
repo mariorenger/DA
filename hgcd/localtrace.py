@@ -281,7 +281,7 @@ def main():
     ap.add_argument("--max_len", type=int, default=1400); ap.add_argument("--max_steps", type=int, default=0); ap.add_argument("--train_hours", type=float, default=1.6); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--bs", type=int, default=16); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto")
     ap.add_argument("--e4a_from", type=int, default=0); ap.add_argument("--e4a_n", type=int, default=200); ap.add_argument("--big_n", type=int, default=60); ap.add_argument("--big_seed", type=int, default=9001)
-    ap.add_argument("--cladder_n", type=int, default=165); ap.add_argument("--max_new", type=int, default=0)
+    ap.add_argument("--big_file", default="", help="larger pairs read from a file instead of generated"); ap.add_argument("--cladder_n", type=int, default=165); ap.add_argument("--max_new", type=int, default=0)
     ap.add_argument("--header_n", type=int, default=0); ap.add_argument("--header_seed", type=int, default=5200); ap.add_argument("--gold_n", type=int, default=0, help="pairs of the larger set also answered with the right names and edge lines given")
     ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training")
     a = ap.parse_args()
@@ -319,7 +319,10 @@ def main():
     b = 24 if a.fmt == "ans" else 420 if a.fmt == "line" else 700 if a.fmt == "local" else 760; B = 24 if a.fmt == "ans" else 1100 if a.fmt == "line" else 1300
     P = get_e4a()[a.e4a_from:a.e4a_from + a.e4a_n]
     if P: ev("e4a", P, mk(P), b)
-    P = big_pairs(a.big_n, a.big_seed) if a.big_n else []
+    if a.big_file:
+        import gzip
+        with gzip.open(a.big_file, "rt") as f: P = [json.loads(l) for l in f][:a.big_n]
+    else: P = big_pairs(a.big_n, a.big_seed) if a.big_n else []
     if P: ev("big", P, mk(P), B)
     if a.gold_n:
         G = P[:a.gold_n]; Q = mk(G); ev("gold", G, Q, B, [graph_prefix(q[1], a.fmt) for q in Q])

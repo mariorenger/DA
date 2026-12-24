@@ -121,3 +121,6 @@ Kết quả đáng giữ nhất tới nay của hướng này: chỉ dạy suy l
 
 ### Sau Round 112 (24/12/2026)
 Lần đầu qua mốc 80 trên đồ thị 7 đến 10 biến: 86,0% cặp [80,0, 91,3] với Qwen3-8B, suy luận chỉ dạy ở 4 đến 6 biến, không engine khi trả lời; E4a 96,0 và CLADDER 100,0. Chưa được tuyên bố hơn baseline vì baseline chỉ đáp án bị sập khi huấn luyện. Đang chạy: baseline mạnh hơn với hai seed, Llama-3.1-8B và seed thứ hai của Qwen. Chỉ khi cả bốn giả thuyết đạt mới mở 300 cặp niêm phong, rồi sang nhiều loại truy vấn và dữ liệu thật.
+
+### Sau Round 112b và 113 (24/12/2026)
+Cửa 1 (đồ thị lớn hơn và Llama) đạt trên tập phát triển: Qwen3-8B 86,0 và 91,3 (hai seed), Llama-3.1-8B 92,0 trên cặp 7 đến 10 biến; CLADDER back-door 95,8 đến 100. Đọc đồ thị tốt hơn 9 điểm nhưng điểm trả lời gần như không đổi (+1,3 [-5,3, 8,0]), nên không tối ưu phần đọc thêm. Mức hơn baseline (+34) chưa được trích dẫn vì baseline chỉ đáp án còn yếu. Round 114 huấn luyện baseline mạnh hơn và đo thinking; chỉ mở tập niêm phong sau đó. Song song trên CPU: cửa 2 (nhiều loại truy vấn) và cửa 3 (47 câu dữ liệu thật).
