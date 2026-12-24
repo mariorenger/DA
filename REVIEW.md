@@ -2829,3 +2829,22 @@ The rule says that Llama follows when all four hold. Two are open because of fai
 Round 112b (R112_b, nguyenpn, 2.3 h). (1) The Round 111 local adapter on the 300 questions of seed 9103; it decides the second half of H-112a (`read` minus local, right graph, lower bound above 0). (2) Answer-only baseline that is favoured: 4000 questions with partners plus 960 larger questions with their answers, accumulation 16 as in Round 86, two seeds, about 1.3 times the training time of `read`. It counts as trained when its final loss is below 0.10. H-112c is judged against the better trained seed: at least +15, lower bound above 0. If both seeds collapse, the baseline is run once more at a lower learning rate.
 Round 113 (R113_a, ngpnguyen, 2.4 h). The `read` arm of Round 112, unchanged, on Llama-3.1-8B (seed 0) and on Qwen3-8B with training seed 1. H-113a: Llama at least 80 on the larger pairs, at least 88.3 on E4a and at least 95.8 on CLADDER. H-113b: Qwen3-8B seed 1 at least 80 on the larger pairs.
 Rules. H-112a, H-112c, H-113a and H-113b hold: the sealed 300 are read once with both models and the trained baseline, then gate 2 (more query types) and gate 3 (real data). H-112c fails: the claim that the written derivation gives the accuracy is dropped at this size. H-113a fails: the result is stated for Qwen3-8B only, and the first wrong lines of Llama are read before anything else is run. H-113b fails: the effect is reported as unstable over seeds and a third seed decides.
+
+## Round 112b and Round 113 verdict (24/12/2026): the four open hypotheses hold, on two models and two training seeds
+Kernels complete, 2.1 h and 2.5 h. Same 150 larger pairs (seed 9103), 95% intervals by pair. Reasoning is trained on 4 to 6 variables only in all derivation arms.
+
+| arm | pairs, larger graphs | right graph (300) | both method verdicts right | no wrong line | E4a pairs | CLADDER |
+|---|---|---|---|---|---|---|
+| Qwen3-8B read, seed 0 | 86.0 [80.0, 91.3] | 90.7 | 92.0 | 47.7 | 96.0 | 100.0 |
+| Qwen3-8B read, seed 1 | 91.3 [86.7, 95.3] | 93.7 | 94.0 | 43.0 | 92.0 | 95.8 |
+| Llama-3.1-8B read, seed 0 | 92.0 [87.3, 96.0] | 99.0 | 94.0 | 59.0 | 95.3 | 98.8 |
+| Qwen3-8B local (Round 111) | 84.7 [78.7, 90.0] | 81.7 | 90.3 | 41.7 | 95.3 | 94.5 |
+| Qwen3-8B answer only, seed 1 | 52.0 [44.0, 60.0] | | | | 68.7 | 79.4 |
+| Qwen3-8B answer only, seed 0 | 22.7 [16.7, 29.3], collapsed | | | | 18.7 | 45.5 |
+
+- H-112a **met**: 90.7 against 90, and +9.0 [4.0, 14.3] over local on the same questions.
+- H-112c **met**: +34.0 [25.3, 43.3] over the answer-only seed that trained (final loss 0.083, below the 0.10 set in advance). The other seed collapsed (0.162) and is not used. The baseline saw 4960 questions against 2080, and the answers of 960 larger ones, for 91 minutes against 65.
+- H-113a **met**: Llama 92.0, 95.3 and 98.8.
+- H-113b **met**: 91.3.
+
+Limits. (1) Better reading did not give a measurable gain in answers: `read` minus local on pairs is +1.3 [-5.3, 8.0]. The gain over the path list (Round 111) and over the answer-only model comes from the local search, not from the reading format. (2) Fewer than 60% of the derivations have no wrong line; the accuracy measure is kinder than the derivation measure in every arm. (3) No baseline that reasons without this training has been run on the larger graphs; plain chain of thought and thinking are known on E4a only. (4) One query type, synthetic text, the graph stated in the question. (5) The 150 pairs of seed 9103 have been used for several arms and are development data from here on.
