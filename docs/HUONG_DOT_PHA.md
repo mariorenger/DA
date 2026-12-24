@@ -110,3 +110,5 @@ Khảo sát miền khác (`docs/survey/phase2/M_other_domains_for_reasoning.md`)
 - Tổng quát: chưa có. Round 110 chỉ là một loại câu (chọn tập hiệu chỉnh), dữ liệu tổng hợp, đồ thị nêu sẵn trong đề, một họ mô hình.
 - Dùng thực tế: chưa có. Khi đồ thị đã nêu sẵn thì engine giải được rẻ hơn, nên giá trị thực tế chỉ xuất hiện ở nơi engine không chạy được: đề không nêu đồ thị rõ ràng.
 Không gọi là đạt mục tiêu nếu chỉ thắng ở loại câu này. Ba cửa phải qua, theo thứ tự: (1) đồ thị lớn hơn và Llama; (2) nhiều loại câu, đo trên CLADDER toàn bộ và CaLM, bộ không dùng để huấn luyện; (3) dữ liệu thật, đo trên 47 câu phát triển của CausalReasoningBenchmark, so với chính mô hình trước huấn luyện. Tập 124 câu niêm phong đã dùng, nên muốn xác nhận trên dữ liệu thật phải có tập mới.
+
+Năm hướng mở rộng đã khảo sát kèm code và luật chọn: `docs/proposals5/README.md`. Thứ tự hiện tại: sửa weight ở head đọc cạnh, DAG trong attention, module khe nhớ, DAG thành weight, soft token trước infer. Cả năm chưa giải trường hợp đề không nêu đồ thị.
