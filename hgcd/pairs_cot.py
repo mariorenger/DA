@@ -24,7 +24,7 @@ def main():
     t0 = time.time(); lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit)
     if a.twin:
         from .alltrace import EVAL, twins
-        pairs = [dict(id=p["id"], graph_id=f"n{p['a']['n']}", story_id=p["id"], kind=p["a"]["qtype"], prompt_a=p["a"]["prompt"], label_a=p["a"]["label"], prompt_b=p["b"]["prompt"], label_b=p["b"]["label"]) for p in twins(*EVAL["big"], True)[:a.big_n]]
+        pairs = [dict(id=p["id"], graph_id=f"n{p['a']['n']}", story_id=p["id"], kind=p["a"]["qtype"], prompt_a=p["a"]["prompt"], label_a=p["a"]["label"], prompt_b=p["b"]["prompt"], label_b=p["b"]["label"]) for p in twins(*EVAL["big"])[:a.big_n]]
     elif a.big_n:
         from .localtrace import big_pairs
         pairs = big_pairs(150, a.big_seed)[:a.big_n]

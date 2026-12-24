@@ -333,9 +333,11 @@ def effect(rng, q, rule, n=None):
     return None if it and rule == "instrument" and (it["value"] > 0) != (truth > 0) else it       # the Wald ratio is the average effect only when effects are homogeneous
 
 
-def twin(rng, q, n, deep=None) -> Optional[List[dict]]:
+def twin(rng, q, n, deep=None, extra=0, flip=True) -> Optional[List[dict]]:
     """Two questions with the same numbers: z -> X in one, X -> z in the other. The edge is covered, so both graphs carry the same joint. The numbers are given for
-    an adjustment variable w; deep: w is not z, so the turned arrow is not next to w and its validity takes more than one look-up."""
+    an adjustment variable w; deep: w is not z, so the turned arrow is not next to w and its validity takes more than one look-up.
+    extra: that many other variables also have their numbers stated; adjusting for any of them is wrong in the graph with z -> X and, with flip, gives the wrong sign.
+    flip: the right adjusted difference and the raw difference have opposite signs (the two answers differ); otherwise the same sign (the two answers agree)."""
     g = random_dag(rng, n)
     if g is None: return None
     C = [z for z in g if z not in ("X", "Y") and not nx.has_path(g, "X", z)]
@@ -346,17 +348,24 @@ def twin(rng, q, n, deep=None) -> Optional[List[dict]]:
     if clear(g, "X", "Y") or not clear(h, "X", "Y"): return None
     dx = nx.descendants(g, "X"); dh = nx.descendants(h, "X"); W = [w for w in g if w not in ("X", "Y") and w not in dx and w in dh and clear(g, "X", "Y", {w}) and (deep is None or (w != z) == deep)]
     if not W or is_cladder_like(g) or is_cladder_like(h): return None
-    w = rng.choice(W)
-    B = [blocks(q, "none", None), blocks(q, "back-door", w)]; rng.shuffle(B); K = key(B)
-    for _ in range(40):
+    w = rng.choice(W); D = [d for d in g if d not in ("X", "Y", w) and (d in dx or not clear(g, "X", "Y", {d}))]
+    if len(D) < extra or (extra and all(d in dx for d in D)): return None
+    D = rng.sample(D, extra)
+    if extra and all(d in dx for d in D): return None              # at least one wrong variable that the list of descendants of X does not rule out
+    easy = [d for d in [w] + D if g.has_edge(d, "Y") and d not in dx]
+    if extra and easy == [w] and rng.random() < .7: return None    # keeps the rule "take the parent of Y that X does not cause" from solving most pairs
+    B = [blocks(q, "none", None)] + [blocks(q, "back-door", d) for d in [w] + D]; rng.shuffle(B); K = key(B)
+    for _ in range(60):
         M = Model.draw(g, rng); a = M.ate() if q == "ate" else M.ett(); b = M.p({"Y": 1}, {"X": 1}) - M.p({"Y": 1}, {"X": 0})
-        if a * b < 0 and min(abs(a), abs(b)) > .03: break
+        if (a * b < 0) != flip or min(abs(a), abs(b)) < .035: continue
+        c = [sum(M.p({d: k}, {} if q == "ate" else {"X": 1}) * (M.p({"Y": 1}, {"X": 1, d: k}) - M.p({"Y": 1}, {"X": 0, d: k})) for k in (0, 1)) for d in D]
+        if not flip or all(u * a < 0 and abs(u) > .035 for u in c): break
     else: return None
     N = M.turned(z); T = {k: round(M.p({k[0]: 1}, dict(k[1])), 2) for k in K}
     if any(not 0 < t < 1 for t in T.values()): return None
     tx = Text(g, rng); ty = Text(h, rng, tx); up = rng.random() < .5; r = [effect_item(q, tx, T, (), up, "back-door", truth=a, gap=0.0), effect_item(q, ty, T, (), up, "none", truth=N.ate() if q == "ate" else N.ett(), gap=float(max(abs(N.p({v: 1}, {"X": x, z: k}) - M.p({v: 1}, {"X": x, z: k})) for v in g if v not in ("X", z) for x in (0, 1) for k in (0, 1))))]
-    if None in r or r[0]["label"] == r[1]["label"] or any((i["value"] > 0) != (i["truth"] > 0) for i in r): return None
-    for i in r: i["deep"] = w != z
+    if None in r or (r[0]["label"] != r[1]["label"]) != flip or any((i["value"] > 0) != (i["truth"] > 0) for i in r): return None
+    for i in r: i["deep"], i["flip"], i["extra"] = w != z, flip, extra
     if rng.random() < .5: r.reverse()
     return r
 
@@ -448,19 +457,19 @@ def generate(n, seed, sizes=None, seen=None) -> List[dict]:
     while len(out) < n:
         a, b, _ = W[(k * 17) % len(W)]; k += 1; size = lambda lo: rng.choice(sizes) if sizes else lo
         while True:
-            if a == "twin": r = twin(rng, b, size(rng.choice([4, 5, 5, 6, 6] if cnt[a, b] % 2 else [3, 4, 4, 5, 5, 6, 6])), cnt[a, b] % 2 == 1)
+            if a == "twin": m = cnt[a, b] % 4; r = twin(rng, b, size(rng.choice([5, 6, 6] if m else [3, 4, 4, 5, 5, 6, 6])), m > 0, [0, 1, 1, 2][m], (cnt[a, b] // 4) % 2 == 0 if m else True)
             else: r = one(rng, a, b, size(None)); r = [r] if r and (r["label"] == "yes") == (cnt[a, b] % 2 == 0) else None
             if r and not any(i["prompt"] in seen for i in r): break
         cnt[a, b] += 1; seen |= {i["prompt"] for i in r}; out += [dict(i, twin=a == "twin") for i in r]
     return out[:n]
 
 
-def twins(n, seed, sizes, deep=None) -> List[dict]:
+def twins(n, seed, sizes, deep=None, extra=0, flip=True) -> List[dict]:
     """n pairs for evaluation: two thirds ate, one third ett, sizes in turn, which graph comes first is balanced by the generator."""
     rng = random.Random(seed); out = []; seen = set()
     while len(out) < n:
         q = "ett" if len(out) % 3 == 2 else "ate"; r = None
-        while not r or r[0]["prompt"] in seen: r = twin(rng, q, sizes[len(out) % len(sizes)], deep)
+        while not r or r[0]["prompt"] in seen: r = twin(rng, q, sizes[len(out) % len(sizes)], deep, extra, flip)
         seen.add(r[0]["prompt"]); out.append(dict(id=f"twin{seed}_{len(out)}", a=r[0], b=r[1]))
     return out
 
@@ -470,7 +479,7 @@ def selftest(seed=1, n=400):
     for it in I: C[it["qtype"], it["rule"], it["twin"]].append(((it["value"] > 0) == (it["truth"] > 0), len(it["local"].split()), it["label"] == "yes"))
     for k, v in sorted(C.items()): print(f"{k[0]:18s} {k[1]:10s} {'twin' if k[2] else '':4s} n {len(v):4d} sign {100 * sum(x[0] for x in v) / len(v):.1f} words {max(x[1] for x in v)} yes {sum(x[2] for x in v) / len(v):.2f}")
     for sizes in ((5, 6), (7, 8, 9)):
-        P = twins(24, seed + 50, sizes, True); num = lambda t: t.split("relationships: ")[1].split(". ")
+        P = twins(24, seed + 50, sizes, True, 1); num = lambda t: t.split("relationships: ")[1].split(". ")
         for p in P:
             a, b = p["a"], p["b"]; assert a["label"] != b["label"] and max(a["gap"], b["gap"]) < 1e-9 and sorted(x for x in num(a["prompt"]) if "%" in x) == sorted(x for x in num(b["prompt"]) if "%" in x)
         print("twins", sizes, len(P), "same numbers, same joint, opposite answers; words", max(len(p[k]["local"].split()) for p in P for k in "ab"), "first is yes", np.mean([p["a"]["label"] == "yes" for p in P]))
@@ -488,12 +497,12 @@ def build(n, seed, sizes=None, step=150) -> List[dict]:
     seen = set(); return [x for x in out if not (x["prompt"] in seen or seen.add(x["prompt"]))]
 
 
-EVAL = dict(big=(200, 9115, (7, 8, 9)), small=(100, 9116, (5, 6)))      # deep twin pairs, development data; at 4 variables every such pair is a CLADDER graph
+EVAL = dict(big=(200, 9115, (7, 8, 9), True, 2, True), agree=(75, 9117, (7, 8, 9), True, 2, False), small=(60, 9116, (5, 6), True, 1, True))      # n, seed, sizes, deep, extra, flip; development data
 
 
 def training(a) -> List[dict]:
     """local and direct: the same questions, full target up to 6 variables, names, graph and numbers only at 7 to 9. ans: more questions, answers at both sizes."""
-    I = build(a.n_train, 11) + methods(a.n_methods, 100); H = build(a.header_n, 12, (7, 8, 9)); ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v, True) for k in "ab"}
+    I = build(a.n_train, 11) + methods(a.n_methods, 100); H = build(a.header_n, 12, (7, 8, 9)); ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v) for k in "ab"}
     if a.fmt == "ans": out = [dict(prompt=x["prompt"], trace="", label=x["label"], aux=[-1] * 5) for x in I + H]
     else: out = [dict(prompt=x["prompt"], trace=x[a.fmt], label=x["label"], aux=[-1] * 5) for x in I] + [dict(prompt=x["prompt"], trace=x["open"], label=x["label"], aux=[-1] * 5, open=True) for x in H]
     return [x for x in out if x["prompt"] not in ev]
@@ -517,10 +526,10 @@ def main(a):
         for i, r in zip(o, g): outs[i] = r
         d = pd.DataFrame(dict(key=[q[0] for q in qs], qtype=[q[1] for q in qs], gold=[q[3] for q in qs], pred=[parse_yes(r) for r in outs], raw=outs)); d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), by_type=d.groupby("qtype").ok.mean().round(3).to_dict(), answered=float(d.pred.notna().mean()))
-        if name != "cladder": k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
+        if name in ("big", "small"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     for name, v in EVAL.items():
-        P = twins(*v, True)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 1500 if name == "big" else 1100)
+        P = twins(*v)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P if name != "agree" or p[k]["rule"] == "back-door"], 1300 if name == "small" else 2200)      # agree: only the questions that need an adjustment
     rec = inputs()["llama"]; f = load("full_v1.5_default.csv"); f["id"] = f["id"].astype(str); f = f.set_index("id"); ids = list(rec); random.Random(115).shuffle(ids)
     ev("cladder", [(i, f.loc[i, "query_type"], f.loc[i, "prompt"], rec[i][2]) for i in ids[:a.cladder_n]], 900)
 

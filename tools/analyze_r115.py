@@ -10,7 +10,8 @@ def ci(v, cl):
 A = {k: f"{ROOT}/alltrace_at_{'llama' if k.startswith('ll_') else 'q3'}_{k.removeprefix('ll_')}" for k in ("local", "direct", "ans", "ll_local", "ll_direct", "ll_ans")}; A = {k: p for k, p in A.items() if os.path.exists(p)}
 uses = lambda t: (re.findall(r"^Use .*$", str(t), re.M) or [""])[-1].strip(); pr = {}
 for s, v in EVAL.items():
-    P = twins(*v, True); n = len(P); id_ = np.arange(n); q = np.array([p["a"]["qtype"] for p in P]); size = np.array([p["a"]["n"] for p in P])
+    if s == "agree": continue
+    P = twins(*v); n = len(P); id_ = np.arange(n); q = np.array([p["a"]["qtype"] for p in P]); size = np.array([p["a"]["n"] for p in P])
     for k, p in A.items():
         x = pd.read_csv(f"{p}/items_{s}.csv.gz"); assert list(x.key) == [p_["id"] + a for a in "ab" for p_ in P]; ok = x.ok.to_numpy(bool); pr[s, k] = (ok[:n] & ok[n:]).astype(float)
         print(s, k, "pair", ci(pr[s, k], id_), "question", round(100 * ok.mean(), 1), "answered", round(100 * x.pred.notna().mean(), 1), "ate", round(100 * pr[s, k][q == "ate"].mean(), 1), "ett", round(100 * pr[s, k][q == "ett"].mean(), 1), {int(z): round(100 * pr[s, k][size == z].mean(), 1) for z in sorted(set(size))})
@@ -18,6 +19,9 @@ for s, v in EVAL.items():
             ref = [p_[a]["direct"] for a in "ab" for p_ in P]; same = np.array([uses(r) == uses(t) for r, t in zip(x.raw, ref)]); head = np.array([str(r).split("Asked:")[0].strip() == t.split("Asked:")[0].strip() for r, t in zip(x.raw, ref)]); print("    right formula", round(100 * same.mean(), 1), "head copied exactly", round(100 * head.mean(), 1), "right given right formula", round(100 * ok[same].mean(), 1), "right given wrong formula", round(100 * ok[~same].mean(), 1) if (~same).any() else None)
     for a, b in (("local", "direct"), ("local", "ans"), ("direct", "ans"), ("ll_local", "ll_direct"), ("ll_local", "ll_ans")):
         if a in A and b in A: print("  ", s, a, "minus", b, ci(pr[s, a] - pr[s, b], id_))
+Q = [p[a] for a in "ab" for p in twins(*EVAL["agree"]) if p[a]["rule"] == "back-door"]
+for k, p in A.items():
+    x = pd.read_csv(f"{p}/items_agree.csv.gz"); assert list(x.gold) == [i["label"] for i in Q]; print("agree (right and raw difference have the same sign; a rule that flips the raw sign gets 0)", k, "question", ci(x.ok, np.arange(len(x))), "" if "ans" in k else f"right formula {100 * np.mean([uses(r) == uses(i['direct']) for r, i in zip(x.raw, Q)]):.1f}")
 t = f"{ROOT}/pcot_th_q3_twin/items_big.csv.gz"
 if os.path.exists(t) and "local" in A:
     t = pd.read_csv(t); m = len(t); th = t.pair_ok.astype(float).to_numpy(); print("thinking pair", ci(th, np.arange(m)), "local minus thinking on the same", m, ci(pr["big", "local"][:m] - th, np.arange(m)), "finished", round(100 * np.mean([("</think>" in str(r)) for r in list(t.raw_a) + list(t.raw_b)]), 1), "question", round(100 * np.r_[t.ok_a, t.ok_b].mean(), 1))
