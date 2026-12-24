@@ -103,3 +103,4 @@ Người dùng không nhận engine làm phần suy luận. Engine chỉ còn l�
 Đang chạy: Round 110, chuỗi suy luận mà mỗi dòng chỉ phụ thuộc các dòng ngay trước nó, so với chuỗi liệt kê đường, cùng dữ liệu cặp đổi cạnh.
 Bước sau nếu còn khoảng trống: đối lập phản thực ở mức bước, câu bị từ chối là lời giải của đồ thị đổi một cạnh kể từ dòng đầu tiên hai lời giải khác nhau.
 Điều kiện để gọi là đột phá: không dùng engine lúc trả lời, đạt ở cả Qwen và Llama, giữ được trên đồ thị 7 đến 10 biến khi chỉ học đồ thị 4 đến 6 biến, hơn thinking ngân sách dài, và không làm giảm điểm CLADDER toàn bộ. Chưa điều kiện nào được kiểm.
+Khảo sát miền khác (`docs/survey/phase2/M_other_domains_for_reasoning.md`) cho ba thành phần có thể thêm: học qua bộ nhớ bằng mặt nạ attention, phản thực trên trạng thái đã viết, và thầy chính xác trên lỗi thật của mô hình. Chỉ thêm khi Round 110 còn khoảng trống.

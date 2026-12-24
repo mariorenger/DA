@@ -417,3 +417,4 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - CPU, mổ output đã lưu của trace-v3 (Round 85): 13/13 câu sai của CLADDER là bỏ sót đường cửa sau sau khi đã chép cạnh đúng; lỗi dòng liệt kê đường 4, 16, 38, 75, 100% khi có 0, 1, 2, 3, 4 đường; đồ thị V1->X, V1->Y, X->Y chỉ đúng 3% (63 câu), bỏ cạnh X->Y thì 96% (28 câu). File `tools/r110_steps.py`, `tools/r110_diag.py`.
 - Viết `hgcd/localtrace.py`: chuỗi suy luận dạng line và local, bộ dò dòng sai đầu tiên, tập đồ thị 7 đến 10 biến (60 cặp phát triển, 300 cặp niêm phong). Cổng CPU: khớp luật back-door trên mọi câu đã thử.
 - Đăng ký Round 110, đẩy R110_a lên nguyenpn (Qwen3-8B, local và line trên hai GPU, ước lượng 2,0 giờ).
+- Khảo sát M (bộ nhớ, học thuật toán, trung thực của CoT, DAgger, tự sửa lỗi): 10 bài mở PDF, ba thành phần đề xuất và luật chọn theo kết quả Round 110. File `docs/survey/phase2/M_other_domains_for_reasoning.md`.
