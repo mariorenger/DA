@@ -19,9 +19,13 @@ def main():
     ap.add_argument("--pair_offset", type=int, default=500); ap.add_argument("--n_pairs", type=int, default=300)
     ap.add_argument("--big_n", type=int, default=0, help="pairs on graphs of 7 to 10 variables instead of E4a"); ap.add_argument("--big_seed", type=int, default=9103)
     ap.add_argument("--thinking", action="store_true"); ap.add_argument("--max_new", type=int, default=520); ap.add_argument("--bs", type=int, default=12); ap.add_argument("--device_map", default="auto")
+    ap.add_argument("--twin", action="store_true", help="with --big_n: the pairs with equal numbers of Round 115 instead of the back-door choice pairs")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     t0 = time.time(); lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit)
-    if a.big_n:
+    if a.twin:
+        from .alltrace import EVAL, twins
+        pairs = [dict(id=p["id"], graph_id=f"n{p['a']['n']}", story_id=p["id"], kind=p["a"]["qtype"], prompt_a=p["a"]["prompt"], label_a=p["a"]["label"], prompt_b=p["b"]["prompt"], label_b=p["b"]["label"]) for p in twins(*EVAL["big"], True)[:a.big_n]]
+    elif a.big_n:
         from .localtrace import big_pairs
         pairs = big_pairs(150, a.big_seed)[:a.big_n]
     else: pairs = get_e4a()[a.pair_offset:a.pair_offset + a.n_pairs]

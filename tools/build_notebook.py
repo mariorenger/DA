@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -114,6 +114,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("synaug") else
                [sys.executable, "-m", "hgcd.localtrace", "--model", model, "--outdir", out, *extra]
                if preset.startswith("localtrace") else
+               [sys.executable, "-m", "hgcd.alltrace", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("alltrace") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1395,6 +1397,14 @@ NOTEBOOKS = {
     "R114_b": """{
     "g": {"0": [("lt_llama_ans8_s0", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "5000", "--header_n", "1000", "--accum", "8", "--train_hours", "2.6", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--bs", "24", "--fmt", "ans", "--seed", "0"))],
           "1": [("th_q3_big", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--big_n", "50", "--big_seed", "9103", "--thinking", "--max_new", "6000", "--bs", "8"))]},
+}""",
+    "R115_a": """{
+    "g": {"0": [("at_q3_local", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "local", "--seed", "0"))],
+          "1": [("at_q3_direct", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "direct", "--seed", "0"))]},
+}""",
+    "R115_b": """{
+    "g": {"0": [("at_q3_ans", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
+          "1": [("th_q3_twin", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--twin", "--big_n", "50", "--thinking", "--max_new", "6000", "--bs", "8"))]},
 }""",
     "R111_llama": """{
     "g": {"0": [("lt_llama_local_h", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local"))],
