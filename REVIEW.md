@@ -2775,3 +2775,36 @@ Evaluation: 150 fresh larger pairs (seed 9102), the first 75 also with the right
 - H-111d (nothing lost): local at least 88.3 on E4a and at least 95.8 on CLADDER.
 - H-111e (goal): local at least 80 on the larger pairs.
 Rules. a, d and e hold: Llama-3.1-8B with the same protocol, then the sealed 300 once, then the 47 real development items and more query types. a holds and e fails: the reasoning is the limit; the first wrong lines with the header given decide between P2 and P4. a fails: reading stays the limit, and the next step is on reading, not on a module that takes the graph as given. c fails: locality is dropped and the shorter line format is kept. Sealed set not read. Estimates: R111_a 2.1 h, R111_b 0.8 h.
+
+## Round 111 verdict (24/12/2026): the search written step by step carries over to larger graphs, the path list does not; reading is still the limit
+Both kernels report ERROR, and the logs show why: the last notebook cell imports a report module that is not in the slim notebook. All registered outputs are complete. Qwen3-8B, one seed, 150 fresh larger pairs, 95% intervals by pair.
+
+| | pair accuracy, larger graphs | right graph read (300 questions) | derivation with no wrong line | E4a pairs | CLADDER |
+|---|---|---|---|---|---|
+| local, Round 111 | 79.3 [72.7, 85.3] | 81.3 | 46.0 | 95.3 [90.2, 99.2] | 94.5 |
+| line, Round 111 | 50.0 [42.0, 58.0] | 83.0 | 26.0 | 83.3 [75.0, 91.0] | 93.9 |
+| local, Round 110 adapter | 56.7 [48.7, 64.7] | 38.7 | 16.7 | 91.3 | 98.8 |
+| line, Round 110 adapter | 49.3 [41.3, 57.3] | 53.3 | 20.0 | 88.0 | 98.2 |
+
+- H-111a **not met**: 81.3 against 85.
+- H-111b **met**: +22.7 [14.7, 30.7]. The new arm has 260 steps against 200, so this is not matched in compute.
+- H-111c **met**: local minus line +29.3 [20.0, 38.7], same questions and steps. In both arms the reasoning was trained on 4 to 6 variables only.
+- H-111d **not met**: E4a holds (95.3), CLADDER falls to 94.5 against 95.8.
+- H-111e **not met**: 79.3 against 80.
+
+By the registered rule a fails, so the next step is on reading. Llama, the sealed set, P2 and P4 are not run.
+
+What the outputs say, post hoc (`tools/r111_gate.py`, `tools/r111_errors.py`, `tools/r111_faith.py`). (1) On the same first 75 larger pairs, giving the right names and edges moves local from 77.3 to 92.0, +14.7 [6.7, 22.7], and line from 41.3 to 45.3, +4.0 [-2.7, 10.7]. Reading limits local; the path list limits line. (2) When the graph the model wrote implies another answer than the truth, the model follows its own graph in 17 of 17 cases, and the final answer agrees with its own two method verdicts in 300 of 300. The answer therefore depends on the written derivation. (3) Accuracy overstates the derivations: 130 of 268 right answers on the larger graphs have at least one wrong line, 40 of them a wrong graph. Both method verdicts are right in 259 of 300. (4) The 9 lost CLADDER questions come from two story templates only, five where one edge of a two-effect sentence is attached to the wrong variable and four where a neighbour is dropped in one search line although the table above it is right; 165 questions are thus far fewer than 165 independent cases.
+
+No baseline trained on the same questions without derivations has been run at this size, so no improvement over a same-cost baseline is claimed on the larger graphs yet.
+
+## Round 112 registration (24/12/2026, before the run): reading made local as well
+CPU gate on the 56 wrong graphs of 300: 21 only lose edges, 18 keep the cause and attach a wrong effect, 13 only add edges, 2 reverse one, 5 also have a wrong name; categories overlap slightly. No single kind is the majority. An edge that moves five or more places when the edges are sorted is lost more often (8.7% against 1.3%), yet most lost edges do not move. What the kinds share is that one line has to summarise the whole text: look up every symbol, group and sort. The change is therefore the principle that worked for the search, applied to reading: one line per sentence, in the order of the text, each name next to its symbol, then one line that reads the two methods. The sorted edge line is removed; tables, descendants and search are unchanged.
+Arms, Qwen3-8B, the same 1600 + 480 questions and 260 steps as Round 111. (1) `read`, the new format. (2) `ans`, answer only on the same questions; it also sees the answers of the 480 larger questions, which the derivation arms never do, so it is favoured. (3) The Round 111 local adapter, evaluation only.
+Evaluation: 150 new larger pairs (seed 9103, not in training and not in 9102), the first 75 with the graph given for `read` and local, E4a pairs 0 to 149, 165 CLADDER questions.
+- H-112a (reading): `read` writes the right graph in at least 90% of the 300 larger questions, and more often than local on the same questions, lower bound above 0.
+- H-112b (goal, unchanged from Round 111): `read` at least 80 on the larger pairs.
+- H-112c (baseline): `read` minus `ans` at least +15 on the larger pairs, lower bound above 0.
+- H-112d (nothing lost, unchanged): `read` at least 88.3 on E4a and at least 95.8 on CLADDER.
+Secondary, no threshold: `read` minus local on pairs, share of derivations with no wrong line, both method verdicts right.
+Rules. All hold: Llama-3.1-8B with the same protocol, then the sealed 300 once, then gates 2 and 3. a fails: no third round on reading synthetic back-door text; the better of the two formats goes to gate 2 (more query types) and gate 3 (real data). a holds and b fails: the search is the limit and the first wrong lines decide between P2 and P4. c fails: the derivation is not what gives accuracy at this size and the claim is dropped. Only d fails on CLADDER: the format is kept, the sealed set stays closed, and gate 2 trains on mixed query types before CLADDER is measured again. Estimate: one kernel, 2.3 h.

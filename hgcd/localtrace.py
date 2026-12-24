@@ -4,7 +4,10 @@ Two derivation formats over the same questions, the same edge line and the same 
   local  every line needs only the lines above it: parents and children per variable, descendants of X, then for each method a search over (variable, direction)
          with a written queue (the reachability test of d-separation in the graph without the arrows out of X). The number of lines grows with the number of
          variables and not with the number of paths.
-Both are deterministic functions of (names, edges, X, Y, methods), so the first wrong line of a generated derivation can be found exactly against the edges the
+  read   (Round 112) the derivation of local, but the graph is read one sentence at a time, the name next to its symbol, in the order of the text; one more line reads
+         the two methods. It replaces the single sorted edge line, which had to summarise the whole text at once.
+  ans    no derivation, the answer only (baseline on the same questions).
+All are deterministic functions of (names, edges, X, Y, methods), so the first wrong line of a generated derivation can be found exactly against the edges the
 model itself wrote (`first_error`).
   python -m hgcd.localtrace --selftest
   python -m hgcd.localtrace --model Qwen/Qwen3-8B --load_in_4bit --fmt local --pairs --outdir out"""
@@ -19,7 +22,7 @@ from .causalengine2 import backdoor_valid
 from .pairs import label_of, parse_backadj, partner_of
 from .synth import backdoor_paths, fmt_path
 
-FMT = ("line", "local")
+FMT = ("line", "local", "read")
 
 
 def spec_of(prompt: str) -> Optional[dict]:
@@ -28,7 +31,7 @@ def spec_of(prompt: str) -> Optional[dict]:
         return None
     vs = [v for v in dict.fromkeys(list(d["order"]) + [d["x"], d["y"]] + [z for z in (d["z1"], d["z2"]) if z]) if v not in (d["x"], d["y"])]
     sym = {d["x"]: "X", d["y"]: "Y", **{v: f"V{i + 1}" for i, v in enumerate(vs)}}
-    return dict(names=[("X", d["x"])] + [(sym[v], v) for v in vs] + [("Y", d["y"])], edges=sorted({(sym[a], sym[b]) for a, b in d["edges"]}),
+    return dict(names=[("X", d["x"])] + [(sym[v], v) for v in vs] + [("Y", d["y"])], edges=sorted({(sym[a], sym[b]) for a, b in d["edges"]}), seq=list(dict.fromkeys((sym[a], sym[b]) for a, b in d["edges"])),
                 z=[sym[z] if z else None for z in (d["z1"], d["z2"])])
 
 
@@ -106,28 +109,49 @@ def _local(s, g):
     return out, val
 
 
+def _reading(s) -> List[str]:
+    """One line per sentence of the text (consecutive edges with the same cause), then the two methods."""
+    n = dict(s["names"]); G = []
+    for a, b in s.get("seq") or s["edges"]:
+        if not G or G[-1][0] != a: G.append((a, []))
+        G[-1][1].append(b)
+    return [f"{n[a]} {a} -> " + ", ".join(f"{n[b]} {b}" for b in B) for a, B in G] + ["; ".join(f"Method {k} adjusts for " + (f"{n[z]} {z}" if z else "nothing") for k, z in enumerate(s["z"], 1)) + "."]
+
+
+def read_graph(raw: str, fmt: str):
+    """(lines, names {symbol: name}, edges by symbol, number of lines up to the graph, name next to a symbol always agrees with the first line)"""
+    L = [x.strip() for x in str(raw).split("\n") if x.strip()]; art = lambda v: re.sub(r"^(the|a|an) ", "", v.strip().lower())
+    nm = {k: art(v) for k, v in re.findall(r"(\w+) = ([^;]+?)(?:;|\.$)", L[0].replace("Let ", ""))} if L else {}
+    if fmt != "read": return L, nm, re.findall(r"(\w+)->(\w+)", L[1]) if len(L) > 1 else [], 2, True
+    W, i, ok = [], 1, True
+    while i < len(L) and " -> " in L[i]:
+        a, bs = L[i].split(" -> ", 1); part = [x.strip().rsplit(" ", 1) for x in [a] + bs.split(", ")]
+        ok &= all(len(x) == 2 and nm.get(x[1]) == art(x[0]) for x in part); W += [(part[0][-1], x[-1]) for x in part[1:]]; i += 1
+    return L, nm, W, i, ok
+
+
 def derive(s: dict, fmt: str) -> Tuple[str, str]:
     g = nx.DiGraph(); g.add_nodes_from(k for k, _ in s["names"]); g.add_edges_from(s["edges"])
     body, val = (_line if fmt == "line" else _local)(s, g)
     last, ans = _verdict(val[0], val[1], s["z"])
-    return "\n".join(["Let " + "; ".join(f"{k} = {n}" for k, n in s["names"]) + ".", ",".join(f"{a}->{b}" for a, b in s["edges"])] + body + [last]), ans
+    return "\n".join(["Let " + "; ".join(f"{k} = {n}" for k, n in s["names"]) + "."] + (_reading(s) if fmt == "read" else [",".join(f"{a}->{b}" for a, b in s["edges"])]) + body + [last]), ans
 
 
 def first_error(raw: str, prompt: str, fmt: str) -> str:
     """Kind of the first wrong line. The edges are compared with the text; every later line with what follows from the edges the model wrote."""
-    s = spec_of(prompt); L = [x.strip() for x in str(raw).strip().split("\n") if x.strip()]
+    s = spec_of(prompt); L, nm, W, i0, ok = read_graph(raw, fmt)
     if len(L) < 3: return "format"
-    nm = {k: re.sub(r"^(the|a|an) ", "", v.strip().lower()) for k, v in re.findall(r"(\w+) = ([^;]+?)(?:;|\.$)", L[0].replace("Let ", ""))}
     inv = {v: k for k, v in nm.items()}
     if set(inv) != {n for _, n in s["names"]} or nm.get("X") != dict(s["names"])["X"] or nm.get("Y") != dict(s["names"])["Y"]: return "names"
-    W = re.findall(r"(\w+)->(\w+)", L[1]); true = {(inv[dict(s["names"])[a]], inv[dict(s["names"])[b]]) for a, b in s["edges"]}
-    if set(W) != true: return "edges"
+    true = {(inv[dict(s["names"])[a]], inv[dict(s["names"])[b]]) for a, b in s["edges"]}
+    if set(W) != true or not ok: return "edges"
     z = [inv[dict(s["names"])[t]] if t else None for t in s["z"]]
-    t, ans = derive(dict(names=list(nm.items()), edges=W, z=z), fmt); T = t.split("\n") + [f"Answer: {ans}"]
-    for i in range(2, len(T)):
+    t, ans = derive(dict(names=list(nm.items()), edges=W, seq=W, z=z), fmt); T = t.split("\n") + [f"Answer: {ans}"]
+    for i in range(i0, len(T)):
         if i >= len(L): return "cut"
         if L[i] != T[i]:
             h = T[i]
+            if fmt == "read" and i == i0: return "method reading"
             return next((n for p, n in (("Back-door", "path list"), ("Parents", "table"), ("Children", "table"), ("Descendants", "descendants"), ("Method", "method line"), ("Go up", "search"),
                                         ("Answer", "answer"), ("Both", "verdict")) if h.startswith(p)), "search")
     return "none"
@@ -154,7 +178,7 @@ def train_items(n: int, seed: int, pairs: bool, fmt: str) -> List[dict]:
             qs.append((q[0], q[1]))
         new = []
         for p, lab in qs:
-            t, ans = derive(spec_of(p), fmt); assert ans == lab, (p, ans, lab)
+            t, ans = derive(spec_of(p), "line" if fmt == "ans" else fmt); assert ans == lab, (p, ans, lab)
             new.append(dict(prompt=p, trace=t, label=lab, aux=[-1] * 5))
         out += new
         if len(out) >= n: break
@@ -196,13 +220,19 @@ def big_pairs(n: int, seed: int, lo: int = 7, hi: int = 10) -> List[dict]:
 HEAD = {"line": 2, "local": 4}      # lines that only restate the graph: names and edges, and for local the two neighbour tables
 
 
+def graph_prefix(prompt: str, fmt: str) -> str:
+    """The names and the graph as the format writes them, without the methods and without the tables."""
+    s = spec_of(prompt); return "\n".join(derive(s, fmt)[0].split("\n")[:len(_reading(s)) if fmt == "read" else 2]) + "\n"
+
+
 def header_items(n: int, seed: int, fmt: str) -> List[dict]:
     """n questions (edge-swap partners included) on graphs of 7 to 10 variables whose target stops before any reasoning, so that reading is trained at that size and reasoning is not."""
     out = []
     for x in big_pairs(n // 2, seed):
         for k in "ab":
-            t, _ = derive(spec_of(x["prompt_" + k]), fmt)
-            out.append(dict(prompt=x["prompt_" + k], trace="\n".join(t.split("\n")[:HEAD[fmt]]) + "\n", label=x["label_" + k], aux=[-1] * 5, open=True))
+            if fmt == "ans": out.append(dict(prompt=x["prompt_" + k], trace="", label=x["label_" + k], aux=[-1] * 5)); continue     # the baseline does see these answers
+            s = spec_of(x["prompt_" + k]); t, _ = derive(s, fmt); h = len(_reading(s)) + 3 if fmt == "read" else HEAD[fmt]
+            out.append(dict(prompt=x["prompt_" + k], trace="\n".join(t.split("\n")[:h]) + "\n", label=x["label_" + k], aux=[-1] * 5, open=True))
     return out
 
 
@@ -240,7 +270,7 @@ def selftest():
 def main():
     import numpy as np, pandas as pd
     ap = argparse.ArgumentParser()
-    ap.add_argument("--selftest", action="store_true"); ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=FMT); ap.add_argument("--pairs", action="store_true")
+    ap.add_argument("--selftest", action="store_true"); ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=FMT + ("ans",)); ap.add_argument("--pairs", action="store_true")
     ap.add_argument("--n_train", type=int, default=2000); ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16)
     ap.add_argument("--max_len", type=int, default=1400); ap.add_argument("--max_steps", type=int, default=0); ap.add_argument("--train_hours", type=float, default=1.6); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--bs", type=int, default=16); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto")
@@ -255,7 +285,7 @@ def main():
     from .cladder4 import ANS
     from .lm import LM
     from .pairs import get_e4a
-    a.arm = "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
+    a.arm = "ans" if a.fmt == "ans" else "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     items = [] if a.adapter_glob else train_items(a.n_train, 100, a.pairs, a.fmt) + (header_items(a.header_n, a.header_seed, a.fmt) if a.header_n else [])
     D._log(f"{a.fmt} pairs={a.pairs}: {len(items)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in items).encode()).hexdigest()[:12]}")
@@ -273,20 +303,20 @@ def main():
         n0 = [len(lm.tok(q[1]).input_ids) for q in qs]; o = sorted(range(len(qs)), key=lambda i: n0[i]); outs = [None] * len(qs)
         g = D.generate_eval(lm, [lm.prompt([{"role": "user", "content": qs[i][1] + ANS}]) + (pre[i] if pre else "") for i in o], argparse.Namespace(bs=a.bs, max_new=a.max_new or budget))
         for i, r in zip(o, g): outs[i] = (pre[i] if pre else "") + r
-        d = pd.DataFrame(dict(key=[q[0] for q in qs], gold=[q[2] for q in qs], pred=[parse_yes(r) for r in outs], error=[first_error(r, q[1], a.fmt) for r, q in zip(outs, qs)], raw=outs))
+        d = pd.DataFrame(dict(key=[q[0] for q in qs], gold=[q[2] for q in qs], pred=[parse_yes(r) for r in outs], error=["" if a.fmt == "ans" else first_error(r, q[1], a.fmt) for r, q in zip(outs, qs)], raw=outs))
         d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), chain_right=float((d.error == "none").mean()), errors=d.error.value_counts().to_dict())
         if P:
             k = len(P); ok = d.ok.to_numpy(); s.update(pair=float(np.mean(ok[:k] & ok[k:])), orig=float(ok[:k].mean()), pert=float(ok[k:].mean()))
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     mk = lambda P: [(x["id"] + "a", x["prompt_a"], x["label_a"]) for x in P] + [(x["id"] + "b", x["prompt_b"], x["label_b"]) for x in P]
-    b = 420 if a.fmt == "line" else 700
+    b = 24 if a.fmt == "ans" else 420 if a.fmt == "line" else 700 if a.fmt == "local" else 760; B = 24 if a.fmt == "ans" else 1100 if a.fmt == "line" else 1300
     P = get_e4a()[a.e4a_from:a.e4a_from + a.e4a_n]
     if P: ev("e4a", P, mk(P), b)
     P = big_pairs(a.big_n, a.big_seed) if a.big_n else []
-    if P: ev("big", P, mk(P), 1100)
+    if P: ev("big", P, mk(P), B)
     if a.gold_n:
-        G = P[:a.gold_n]; Q = mk(G); ev("gold", G, Q, 1100, ["\n".join(derive(spec_of(q[1]), a.fmt)[0].split("\n")[:2]) + "\n" for q in Q])
+        G = P[:a.gold_n]; Q = mk(G); ev("gold", G, Q, B, [graph_prefix(q[1], a.fmt) for q in Q])
     if a.cladder_n:
         from .reader import inputs
         rec = inputs()["llama"]; full = load("full_v1.5_default.csv"); full["id"] = full["id"].astype(str); f = full.set_index("id")
