@@ -49,6 +49,7 @@ def read_synth(name):
 
 
 def target_of(it, arm):
+    if it.get("open"): return it["trace"]            # a target cut before the reasoning: no answer line, and train() removes the end token
     return f"Answer: {it['label']}" if arm == "ans" else it["trace"].strip() + f"\nAnswer: {it['label']}"
 
 
@@ -60,6 +61,7 @@ def train(lm: LM, items, a):
     for it in items:
         pt = lm.prompt([{"role": "user", "content": it["prompt"] + ANS}])
         ids, lab = _tok(tok, pt, target_of(it, a.arm), a.max_len)
+        if it.get("open") and ids[-1] in (tok.eos_token_id, model.config.eos_token_id): ids, lab = ids[:-1], lab[:-1]
         n_prompt = len(tok(pt, add_special_tokens=False).input_ids)
         enc.append((ids, lab, n_prompt, it["aux"]))
     model.config.use_cache = False

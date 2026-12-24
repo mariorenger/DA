@@ -1374,6 +1374,14 @@ NOTEBOOKS = {
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
 }""",
+    "R111_a": """{
+    "g": {"0": [("lt_q3_local_h", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local"))],
+          "1": [("lt_q3_line_h", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "line"))]},
+}""",
+    "R111_b": """{
+    "g": {"0": [("lt_q3_local_r110", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--e4a_n", "0", "--cladder_n", "0", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/localtrace_lt_q3_local/adapter/adapter_config.json"))],
+          "1": [("lt_q3_line_r110", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--e4a_n", "0", "--cladder_n", "0", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "line", "--adapter_glob", "/kaggle/input/**/localtrace_lt_q3_line/adapter/adapter_config.json"))]},
+}""",
     "R110_a": """{
     "g": {"0": [("lt_q3_local", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--e4a_n", "150", "--big_n", "60", "--bs", "24", "--fmt", "local"))],
           "1": [("lt_q3_line", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--e4a_n", "150", "--big_n", "60", "--bs", "24", "--fmt", "line"))]},

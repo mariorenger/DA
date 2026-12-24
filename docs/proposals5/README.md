@@ -31,6 +31,9 @@ Thứ hạng là đánh giá của phiên chính, không phải kết quả đo.
 - Local đạt trên đồ thị nhỏ nhưng hỏng trên đồ thị lớn vì chuỗi dài: P3, và phải báo module một mình đạt bao nhiêu.
 - Local đạt cả hai tập: không thêm module nào; chuyển sang Llama, nhiều loại câu, và đề không nêu đồ thị.
 - Cả hai dạng không quá 81: đóng theo luật đã đăng ký.
+
+**Bổ sung sau khi có kết quả Round 110:** luật trên thiếu nhánh cho lỗi ở dòng tên biến và dòng cạnh, và đó lại là phần lớn lỗi (56/59 trên E4a, 87/113 trên đồ thị lớn). Cả năm hướng coi dòng cạnh là đúng nên chưa hướng nào được chạy; xem Round 111 trong `REVIEW.md`.
+
 Mỗi hướng phải đăng ký ngưỡng riêng trong `REVIEW.md` trước khi chạy GPU.
 
 ## File

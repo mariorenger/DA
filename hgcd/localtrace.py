@@ -193,6 +193,19 @@ def big_pairs(n: int, seed: int, lo: int = 7, hi: int = 10) -> List[dict]:
         synth.random_graph, synth.COMPOUND = keep, comp
 
 
+HEAD = {"line": 2, "local": 4}      # lines that only restate the graph: names and edges, and for local the two neighbour tables
+
+
+def header_items(n: int, seed: int, fmt: str) -> List[dict]:
+    """n questions (edge-swap partners included) on graphs of 7 to 10 variables whose target stops before any reasoning, so that reading is trained at that size and reasoning is not."""
+    out = []
+    for x in big_pairs(n // 2, seed):
+        for k in "ab":
+            t, _ = derive(spec_of(x["prompt_" + k]), fmt)
+            out.append(dict(prompt=x["prompt_" + k], trace="\n".join(t.split("\n")[:HEAD[fmt]]) + "\n", label=x["label_" + k], aux=[-1] * 5, open=True))
+    return out
+
+
 def selftest():
     import sys
     t0 = time.time(); n = 0; mx = 0
@@ -233,6 +246,8 @@ def main():
     ap.add_argument("--bs", type=int, default=16); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto")
     ap.add_argument("--e4a_from", type=int, default=0); ap.add_argument("--e4a_n", type=int, default=200); ap.add_argument("--big_n", type=int, default=60); ap.add_argument("--big_seed", type=int, default=9001)
     ap.add_argument("--cladder_n", type=int, default=165); ap.add_argument("--max_new", type=int, default=0)
+    ap.add_argument("--header_n", type=int, default=0); ap.add_argument("--header_seed", type=int, default=5200); ap.add_argument("--gold_n", type=int, default=0, help="pairs of the larger set also answered with the right names and edge lines given")
+    ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training")
     a = ap.parse_args()
     if a.selftest: return selftest()
     from . import distill as D
@@ -242,15 +257,22 @@ def main():
     from .pairs import get_e4a
     a.arm = "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
-    items = train_items(a.n_train, 100, a.pairs, a.fmt)
+    items = [] if a.adapter_glob else train_items(a.n_train, 100, a.pairs, a.fmt) + (header_items(a.header_n, a.header_seed, a.fmt) if a.header_n else [])
     D._log(f"{a.fmt} pairs={a.pairs}: {len(items)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in items).encode()).hexdigest()[:12]}")
-    lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); info = D.train(lm, items, a); D._log(str(info))
+    lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit)
+    if a.adapter_glob:
+        import glob
+        from peft import PeftModel
+        g = sorted(glob.glob(a.adapter_glob, recursive=True)); assert len(g) == 1, g
+        lm.model = PeftModel.from_pretrained(lm.model, os.path.dirname(g[0])); lm.model.eval(); info = dict(adapter=g[0])
+    else: info = D.train(lm, items, a)
+    D._log(str(info))
     summ = dict(fmt=a.fmt, pairs=a.pairs, train=info)
 
-    def ev(name, P, qs, budget):       # qs: (key, prompt, gold); raw outputs are written after every set
+    def ev(name, P, qs, budget, pre=None):       # qs: (key, prompt, gold); raw outputs are written after every set
         n0 = [len(lm.tok(q[1]).input_ids) for q in qs]; o = sorted(range(len(qs)), key=lambda i: n0[i]); outs = [None] * len(qs)
-        g = D.generate_eval(lm, [lm.prompt([{"role": "user", "content": qs[i][1] + ANS}]) for i in o], argparse.Namespace(bs=a.bs, max_new=a.max_new or budget))
-        for i, r in zip(o, g): outs[i] = r
+        g = D.generate_eval(lm, [lm.prompt([{"role": "user", "content": qs[i][1] + ANS}]) + (pre[i] if pre else "") for i in o], argparse.Namespace(bs=a.bs, max_new=a.max_new or budget))
+        for i, r in zip(o, g): outs[i] = (pre[i] if pre else "") + r
         d = pd.DataFrame(dict(key=[q[0] for q in qs], gold=[q[2] for q in qs], pred=[parse_yes(r) for r in outs], error=[first_error(r, q[1], a.fmt) for r, q in zip(outs, qs)], raw=outs))
         d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), chain_right=float((d.error == "none").mean()), errors=d.error.value_counts().to_dict())
@@ -263,6 +285,8 @@ def main():
     if P: ev("e4a", P, mk(P), b)
     P = big_pairs(a.big_n, a.big_seed) if a.big_n else []
     if P: ev("big", P, mk(P), 1100)
+    if a.gold_n:
+        G = P[:a.gold_n]; Q = mk(G); ev("gold", G, Q, 1100, ["\n".join(derive(spec_of(q[1]), a.fmt)[0].split("\n")[:2]) + "\n" for q in Q])
     if a.cladder_n:
         from .reader import inputs
         rec = inputs()["llama"]; full = load("full_v1.5_default.csv"); full["id"] = full["id"].astype(str); f = full.set_index("id")
