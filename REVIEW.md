@@ -2808,3 +2808,24 @@ Evaluation: 150 new larger pairs (seed 9103, not in training and not in 9102), t
 - H-112d (nothing lost, unchanged): `read` at least 88.3 on E4a and at least 95.8 on CLADDER.
 Secondary, no threshold: `read` minus local on pairs, share of derivations with no wrong line, both method verdicts right.
 Rules. All hold: Llama-3.1-8B with the same protocol, then the sealed 300 once, then gates 2 and 3. a fails: no third round on reading synthetic back-door text; the better of the two formats goes to gate 2 (more query types) and gate 3 (real data). a holds and b fails: the search is the limit and the first wrong lines decide between P2 and P4. c fails: the derivation is not what gives accuracy at this size and the claim is dropped. Only d fails on CLADDER: the format is kept, the sealed set stays closed, and gate 2 trains on mixed query types before CLADDER is measured again. Estimate: one kernel, 2.3 h.
+
+## Round 112 verdict (24/12/2026): reading one sentence at a time passes the goal on larger graphs; two of the comparisons did not run properly
+Kernel complete, 2.2 h. Qwen3-8B, one seed, 150 new larger pairs (seed 9103), 95% intervals by pair.
+
+| | pairs, larger graphs | right graph (300 questions) | both method verdicts right | derivation with no wrong line | E4a pairs | CLADDER |
+|---|---|---|---|---|---|---|
+| read | 86.0 [80.0, 91.3] | 90.7 [86.3, 94.3] | 92.0 | 47.7 | 96.0 [90.6, 100.0] | 100.0 |
+| answer only (collapsed) | 16.0 | | | | 21.3 | 42.4 |
+
+- H-112a **not decided**: 90.7 reaches the level of 90, but the comparison with the Round 111 local adapter did not run. A dataset that holds a single folder is apparently unpacked without that folder, so the adapter path matched nothing.
+- H-112b **met**: 86.0 against 80, reasoning trained on 4 to 6 variables only.
+- H-112c **not evaluable**: the difference is +70.0, but the baseline did not train. Its loss ends at 0.165, chance on the one undecided token is 0.173, and it scores below chance on CLADDER. This is the collapse already seen in Rounds 85 and 87. Answer-only training that did not collapse reached 64 to 88 on E4a pairs, so this number must not be used as a comparison.
+- H-112d **met**: E4a 96.0, CLADDER 100.0.
+
+Post hoc. With the graph given, the first 75 pairs go from 85.3 to 90.7, +5.3 [1.3, 10.7]; for local in Round 111 the same step was worth +14.7. Reading now costs less than the search. On E4a and CLADDER most lines counted as wrong are another way of writing the same content: the name is dropped and only the symbol kept, or a misspelt word of the question is corrected (`tools/r112_labels.py`). On the larger graphs the wrong lines are real ones: a parent left out of the table, a neighbour left out of a search line, a variable named twice. Round 111 and Round 112 use different larger questions, so 86.0 and 79.3 are not compared here.
+
+## Round 112b and Round 113 registration (24/12/2026, before the runs)
+The rule says that Llama follows when all four hold. Two are open because of failed arms, not because of the method, so the missing arms and the replication run side by side; the order changes, no threshold does. The sealed set stays closed until both are read.
+Round 112b (R112_b, nguyenpn, 2.3 h). (1) The Round 111 local adapter on the 300 questions of seed 9103; it decides the second half of H-112a (`read` minus local, right graph, lower bound above 0). (2) Answer-only baseline that is favoured: 4000 questions with partners plus 960 larger questions with their answers, accumulation 16 as in Round 86, two seeds, about 1.3 times the training time of `read`. It counts as trained when its final loss is below 0.10. H-112c is judged against the better trained seed: at least +15, lower bound above 0. If both seeds collapse, the baseline is run once more at a lower learning rate.
+Round 113 (R113_a, ngpnguyen, 2.4 h). The `read` arm of Round 112, unchanged, on Llama-3.1-8B (seed 0) and on Qwen3-8B with training seed 1. H-113a: Llama at least 80 on the larger pairs, at least 88.3 on E4a and at least 95.8 on CLADDER. H-113b: Qwen3-8B seed 1 at least 80 on the larger pairs.
+Rules. H-112a, H-112c, H-113a and H-113b hold: the sealed 300 are read once with both models and the trained baseline, then gate 2 (more query types) and gate 3 (real data). H-112c fails: the claim that the written derivation gives the accuracy is dropped at this size. H-113a fails: the result is stated for Qwen3-8B only, and the first wrong lines of Llama are read before anything else is run. H-113b fails: the effect is reported as unstable over seeds and a third seed decides.

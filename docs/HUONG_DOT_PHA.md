@@ -118,3 +118,6 @@ Mô hình tự viết suy luận, không engine khi trả lời: 91,3% cặp E4a
 
 ### Sau Round 111 (24/12/2026)
 Kết quả đáng giữ nhất tới nay của hướng này: chỉ dạy suy luận trên đồ thị 4 đến 6 biến, chuỗi mà mỗi dòng chỉ cần vài dòng ngay trước đạt 79,3% cặp trên đồ thị 7 đến 10 biến, còn chuỗi liệt kê đường chỉ đạt 50,0%, hiệu +29,3 [20,0, 38,7] ở cùng câu hỏi và cùng số bước. Chưa phải đột phá: một seed, một mô hình, một loại câu, dữ liệu tổng hợp, thiếu baseline chỉ đáp án ở cỡ này, CLADDER giảm còn 94,5, và 54% chuỗi trên đồ thị lớn có ít nhất một dòng sai. Ba ngưỡng a, d, e hỏng nên cổng 1 chưa qua. Round 112 áp cùng nguyên lý cho phần đọc, kèm baseline chỉ đáp án. Nếu đọc vẫn dưới ngưỡng thì dừng làm phần đọc trên dữ liệu tổng hợp, chuyển sang nhiều loại truy vấn và dữ liệu thật.
+
+### Sau Round 112 (24/12/2026)
+Lần đầu qua mốc 80 trên đồ thị 7 đến 10 biến: 86,0% cặp [80,0, 91,3] với Qwen3-8B, suy luận chỉ dạy ở 4 đến 6 biến, không engine khi trả lời; E4a 96,0 và CLADDER 100,0. Chưa được tuyên bố hơn baseline vì baseline chỉ đáp án bị sập khi huấn luyện. Đang chạy: baseline mạnh hơn với hai seed, Llama-3.1-8B và seed thứ hai của Qwen. Chỉ khi cả bốn giả thuyết đạt mới mở 300 cặp niêm phong, rồi sang nhiều loại truy vấn và dữ liệu thật.

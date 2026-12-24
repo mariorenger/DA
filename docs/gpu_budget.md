@@ -191,4 +191,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 24/12 | nguyenpn | llm-causal-r110a (R110_a) | 2,0 | 1,5 | Round 110: Qwen3-8B học suy luận từng dòng, local và line cùng dữ liệu cặp (hai GPU) |
 | 24/12 | nguyenpn | llm-causal-r111a (R111_a) | 2,1 | 2,2 | Round 111: dạy đọc đồ thị 7 đến 10 biến, không dạy suy luận ở cỡ đó; local và line (hai GPU) |
 | 24/12 | nguyenpn | llm-causal-r111b (R111_b) | 0,8 | 1,1 | Round 111: hai adapter Round 110 trả lời cùng 150 cặp lớn mới (hai GPU) |
-| 24/12 | nguyenpn | llm-causal-r112a (R112_a) | 2,3 | | Round 112: đọc đồ thị từng câu, baseline chỉ đáp án trên cùng câu hỏi, adapter local của Round 111 trên 150 cặp mới (hai GPU) |
+| 24/12 | nguyenpn | llm-causal-r112a (R112_a) | 2,3 | 2,2 | Round 112: đọc đồ thị từng câu, baseline chỉ đáp án trên cùng câu hỏi, adapter local của Round 111 trên 150 cặp mới (hai GPU) |
+| 24/12 | nguyenpn | llm-causal-r112b (R112_b) | 2,3 | | Chạy bù Round 112: adapter local Round 111 trên cùng câu hỏi, baseline chỉ đáp án được huấn luyện mạnh hơn, hai seed (hai GPU) |
+| 24/12 | ngpnguyen | llm-causal-r113a (R113_a) | 2,4 | | Round 113: định dạng đọc từng câu trên Llama-3.1-8B và Qwen3-8B seed 1 (hai GPU) |

@@ -1379,6 +1379,15 @@ NOTEBOOKS = {
           "1": [("lt_q3_ans", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--gold_n", "0", "--bs", "24", "--fmt", "ans")),
                 ("lt_q3_local_r111", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--e4a_n", "0", "--cladder_n", "0", "--big_n", "150", "--big_seed", "9103", "--gold_n", "75", "--bs", "24", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/localtrace_lt_q3_local_h/adapter/adapter_config.json"))]},
 }""",
+    "R112_b": """{
+    "g": {"0": [("lt_q3_local_r111", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--e4a_n", "0", "--cladder_n", "0", "--big_n", "150", "--big_seed", "9103", "--bs", "24", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/adapter_config.json")),
+                ("lt_q3_ans_s0", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "4000", "--header_n", "960", "--accum", "16", "--train_hours", "2.2", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--bs", "24", "--fmt", "ans", "--seed", "0"))],
+          "1": [("lt_q3_ans_s1", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "4000", "--header_n", "960", "--accum", "16", "--train_hours", "2.2", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--bs", "24", "--fmt", "ans", "--seed", "1"))]},
+}""",
+    "R113_a": """{
+    "g": {"0": [("lt_llama_read", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--gold_n", "75", "--bs", "24", "--fmt", "read", "--seed", "0"))],
+          "1": [("lt_q3_read_s1", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9103", "--gold_n", "75", "--bs", "24", "--fmt", "read", "--seed", "1"))]},
+}""",
     "R111_llama": """{
     "g": {"0": [("lt_llama_local_h", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local"))],
           "1": [("lt_llama_line_h", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "line"))]},
