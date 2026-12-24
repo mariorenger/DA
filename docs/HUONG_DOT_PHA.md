@@ -104,3 +104,9 @@ Người dùng không nhận engine làm phần suy luận. Engine chỉ còn l�
 Bước sau nếu còn khoảng trống: đối lập phản thực ở mức bước, câu bị từ chối là lời giải của đồ thị đổi một cạnh kể từ dòng đầu tiên hai lời giải khác nhau.
 Điều kiện để gọi là đột phá: không dùng engine lúc trả lời, đạt ở cả Qwen và Llama, giữ được trên đồ thị 7 đến 10 biến khi chỉ học đồ thị 4 đến 6 biến, hơn thinking ngân sách dài, và không làm giảm điểm CLADDER toàn bộ. Chưa điều kiện nào được kiểm.
 Khảo sát miền khác (`docs/survey/phase2/M_other_domains_for_reasoning.md`) cho ba thành phần có thể thêm: học qua bộ nhớ bằng mặt nạ attention, phản thực trên trạng thái đã viết, và thầy chính xác trên lỗi thật của mô hình. Chỉ thêm khi Round 110 còn khoảng trống.
+
+### Đối chiếu với mục tiêu gốc (24/12/2026)
+- Causal LLM: đúng, mô hình tự suy luận lúc trả lời, không có engine.
+- Tổng quát: chưa có. Round 110 chỉ là một loại câu (chọn tập hiệu chỉnh), dữ liệu tổng hợp, đồ thị nêu sẵn trong đề, một họ mô hình.
+- Dùng thực tế: chưa có. Khi đồ thị đã nêu sẵn thì engine giải được rẻ hơn, nên giá trị thực tế chỉ xuất hiện ở nơi engine không chạy được: đề không nêu đồ thị rõ ràng.
+Không gọi là đạt mục tiêu nếu chỉ thắng ở loại câu này. Ba cửa phải qua, theo thứ tự: (1) đồ thị lớn hơn và Llama; (2) nhiều loại câu, đo trên CLADDER toàn bộ và CaLM, bộ không dùng để huấn luyện; (3) dữ liệu thật, đo trên 47 câu phát triển của CausalReasoningBenchmark, so với chính mô hình trước huấn luyện. Tập 124 câu niêm phong đã dùng, nên muốn xác nhận trên dữ liệu thật phải có tập mới.
