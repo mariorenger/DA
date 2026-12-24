@@ -443,3 +443,8 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Cổng CPU trên CLADDER, so thẳng với nhãn (`tools/gate2_labels.py`), các câu có giá trị cách ngưỡng ít nhất 0,02: ate 1336/1336, ett 1058/1058, nie 700/700, nde 288/290, marginal 1421/1426, exp_away 130/130, collider_bias 158/158, correlation 1314/1340. Không xử lý được 158 câu ett trên đồ thị confounding vì đề cho P(V1) chứ không cho P(V1 | X=1). Loại det-counterfactual chưa qua cổng này.
 - Phép đo mới, cặp cùng số khác một mũi tên. Bản đầu có đường tắt: quy tắc "X không có cha thì lấy hiệu thô" đúng cả 200/200 và 100/100 cặp. Phát hiện bằng CPU trước khi chạy GPU. Sửa bằng cách cho thêm số của các biến hiệu chỉnh sai; quy tắc tắt tốt nhất còn 60, trừ quy tắc đảo dấu hiệu thô (100), quy tắc này được 0 trên tập `agree`. Số liệu: `results/synth/twin_shortcuts_r115.txt`.
 - Các phép đo cạnh đảo của Round 110 đến 114 chưa được kiểm đường tắt theo cách này; cần kiểm trước khi trích dẫn thêm.
+
+## 24/12/2026 (23:45 UTC): Round 115 đã lên Kaggle; kiểm đường tắt trên các cặp cũ
+- R115_a chạy trên nguyenpn, R115_b trên ngpnguyen, cả hai ở trạng thái RUNNING lúc 23:15 UTC.
+- Phân tích hậu nghiệm trên đầu ra đã lưu của Round 112 đến 114: quy tắc "X có cha thì hiệu chỉnh" giải đúng 57,3 phần trăm cặp lớn và 71,3 phần trăm cặp E4a. Trên 64 cặp lớn mà quy tắc này sai, chuỗi suy luận hơn baseline chỉ đáp án +34,4 [21,1; 46,9] với Qwen3-8B và +71,9 [59,4; 84,4] với Llama; trên 86 cặp còn lại chỉ +3,5 và +7,0. Chưa phải kết luận: cách tách được chọn sau khi có kết quả, cần đăng ký riêng trên cặp mới. Verdict H-114a giữ nguyên là không đạt.
+- File: `results/synth/pair_shortcuts_r110.txt`, `results/synth/shortcut_use_r114.txt`.
