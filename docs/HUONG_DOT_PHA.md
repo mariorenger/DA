@@ -96,3 +96,10 @@ Round 106: bộ đọc QLoRA huấn luyện một giờ trên 1200 câu sinh v�
 Chưa có đột phá, chưa đủ A*. Đóng: chọn đặc tả bằng kiểm định dữ liệu (Round 108), BayesFalsify (đối chiếu pilot v2), huấn luyện bộ đọc trên văn bản tự do (Round 109 vào vùng giữa của luật đã đăng ký). Không mở: ReCITE vì đồ thị có vòng lặp và văn bản dài; NoisyCausal vì là dữ liệu tổng hợp và cùng ý tưởng.
 Đi tiếp: chốt luận văn trên kết quả mạnh nhất, hệ đọc cộng engine trên CLadder, E4a và CaLM, kèm các kết quả âm có đăng ký trước. Không mở thêm hướng mới có GPU trước khi bản thảo xong. Dữ liệu thật vẫn là giới hạn phải nêu.
 Chỉ mở lại nếu có bộ văn bản thật ngắn, đồ thị không vòng lặp và do người chú thích.
+
+## 14. Hướng đang theo từ 24/12/2026: LLM tự suy luận nhân quả
+Người dùng không nhận engine làm phần suy luận. Engine chỉ còn là baseline và là người viết lời giải huấn luyện, không có mặt lúc trả lời. Mục 13 về việc không mở hướng GPU mới được thay bằng mục này.
+Điểm tựa: mô hình đã huấn luyện chép cạnh đúng nhưng đọc thuộc bước liệt kê đường, sai 13/13 câu ở đúng bước đó; đồ thị nhiễu cơ bản có thêm cạnh X->Y chỉ đúng 3%, bỏ cạnh đó thì 96%.
+Đang chạy: Round 110, chuỗi suy luận mà mỗi dòng chỉ phụ thuộc các dòng ngay trước nó, so với chuỗi liệt kê đường, cùng dữ liệu cặp đổi cạnh.
+Bước sau nếu còn khoảng trống: đối lập phản thực ở mức bước, câu bị từ chối là lời giải của đồ thị đổi một cạnh kể từ dòng đầu tiên hai lời giải khác nhau.
+Điều kiện để gọi là đột phá: không dùng engine lúc trả lời, đạt ở cả Qwen và Llama, giữ được trên đồ thị 7 đến 10 biến khi chỉ học đồ thị 4 đến 6 biến, hơn thinking ngân sách dài, và không làm giảm điểm CLADDER toàn bộ. Chưa điều kiện nào được kiểm.
