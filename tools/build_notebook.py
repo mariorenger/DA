@@ -1526,7 +1526,8 @@ def build_one(name, phases):
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))
     cells.append(nbf.v4.new_markdown_cell("## Results"))
-    cells.append(nbf.v4.new_code_cell(REPORT))
+    if "report" in module_list():                                    # a slim notebook has no hgcd.report: the cell failed after all jobs and marked the kernel as an error
+        cells.append(nbf.v4.new_code_cell(REPORT))
     cells.append(nbf.v4.new_code_cell(
         "import shutil\n"
         "shutil.make_archive(f'{OUT}_{NOTEBOOK}', 'zip', OUT)\n"
