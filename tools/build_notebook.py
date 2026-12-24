@@ -1374,6 +1374,10 @@ NOTEBOOKS = {
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
 }""",
+    "R112_llama": """{
+    "g": {"0": [("lt_llama_local_h", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local"))],
+          "1": [("lt_llama_line_h", "NousResearch/Meta-Llama-3.1-8B-Instruct", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "line"))]},
+}""",
     "R111_a": """{
     "g": {"0": [("lt_q3_local_h", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "local"))],
           "1": [("lt_q3_line_h", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--header_n", "480", "--train_hours", "1.8", "--e4a_n", "150", "--big_n", "150", "--big_seed", "9102", "--gold_n", "75", "--bs", "24", "--fmt", "line"))]},
