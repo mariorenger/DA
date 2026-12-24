@@ -115,3 +115,6 @@ Năm hướng mở rộng đã khảo sát kèm code và luật chọn: `docs/pr
 
 ### Sau Round 110 (24/12/2026)
 Mô hình tự viết suy luận, không engine khi trả lời: 91,3% cặp E4a (một seed, tập phát triển), 55,0% cặp trên đồ thị 7 đến 10 biến. Nút thắt đã chuyển từ suy luận sang đọc đồ thị. Cổng 1 chưa qua. Round 111 dạy đọc ở cỡ lớn mà không dạy suy luận ở cỡ đó, để đo xem suy luận có tự khái quát theo cỡ không. Năm hướng P1 đến P5 tạm hoãn vì đều coi dòng cạnh là đúng.
+
+### Sau Round 111 (24/12/2026)
+Kết quả đáng giữ nhất tới nay của hướng này: chỉ dạy suy luận trên đồ thị 4 đến 6 biến, chuỗi mà mỗi dòng chỉ cần vài dòng ngay trước đạt 79,3% cặp trên đồ thị 7 đến 10 biến, còn chuỗi liệt kê đường chỉ đạt 50,0%, hiệu +29,3 [20,0, 38,7] ở cùng câu hỏi và cùng số bước. Chưa phải đột phá: một seed, một mô hình, một loại câu, dữ liệu tổng hợp, thiếu baseline chỉ đáp án ở cỡ này, CLADDER giảm còn 94,5, và 54% chuỗi trên đồ thị lớn có ít nhất một dòng sai. Ba ngưỡng a, d, e hỏng nên cổng 1 chưa qua. Round 112 áp cùng nguyên lý cho phần đọc, kèm baseline chỉ đáp án. Nếu đọc vẫn dưới ngưỡng thì dừng làm phần đọc trên dữ liệu tổng hợp, chuyển sang nhiều loại truy vấn và dữ liệu thật.
