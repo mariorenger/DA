@@ -188,3 +188,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 22/12 | ngpnguyen | crb-spec-llama31-8b (R108_llama) | 1,0 | | Round 108, thay cho kernel trên mario123475 |
 | 22/12 | nguyenpn | crb-spec-qwen3-8b (R108_q3) | 1,5 | 2,2 | Round 108 xong, ứng viên lưu ở `results/crb_candidates/r108_qwen3_8b.json.gz` |
 | 22/12 | ngpnguyen | crb-spec-llama31-8b (R108_llama) | 1,0 | 1,3 | Round 108 xong, ứng viên lưu ở `results/crb_candidates/r108_llama31_8b.json.gz` |
+| 24/12 | nguyenpn | llm-causal-r110a (R110_a) | 2,0 | | Round 110: Qwen3-8B học suy luận từng dòng, local và line cùng dữ liệu cặp (hai GPU) |

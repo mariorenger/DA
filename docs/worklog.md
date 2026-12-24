@@ -412,3 +412,8 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Dừng hẳn BayesFalsify và chọn đặc tả trên CRB. Khảo sát: ReCITE (arXiv 2505.18931, đã mở bài) loại vì văn bản trung bình khoảng 40 nghìn ký tự và 90,4% đồ thị có vòng lặp; NoisyCausal (arXiv 2605.04313, đã mở bài) là dữ liệu tổng hợp và cùng ý tưởng trích đồ thị trước, xếp vào công trình liên quan; "Failure Modes of LLMs for Causal Reasoning on Narratives" (arXiv 2410.23884) mới đọc qua kết quả tìm kiếm, chưa mở bài.
 - Round 109, CPU: chú thích mù 120 văn bản do Llama viết lại. 26% văn bản đã đổi đồ thị; bộ đọc hoàn hảo cũng chỉ đạt 73,3% theo cặp. Trên 34 cặp giữ đúng đồ thị, bộ đọc aug2 đạt 85,3 (Qwen3-8B) và 91,2 (Llama). Vùng giữa của luật đã đăng ký: đóng, không chạy GPU.
 - Việc còn lại: hoàn thiện luận văn; người dùng chú thích tay 30 văn bản để có người kiểm độc lập.
+
+## 24/12/2026: đổi hướng theo yêu cầu người dùng, LLM tự suy luận nhân quả, engine chỉ là baseline và người viết dữ liệu huấn luyện
+- CPU, mổ output đã lưu của trace-v3 (Round 85): 13/13 câu sai của CLADDER là bỏ sót đường cửa sau sau khi đã chép cạnh đúng; lỗi dòng liệt kê đường 4, 16, 38, 75, 100% khi có 0, 1, 2, 3, 4 đường; đồ thị V1->X, V1->Y, X->Y chỉ đúng 3% (63 câu), bỏ cạnh X->Y thì 96% (28 câu). File `tools/r110_steps.py`, `tools/r110_diag.py`.
+- Viết `hgcd/localtrace.py`: chuỗi suy luận dạng line và local, bộ dò dòng sai đầu tiên, tập đồ thị 7 đến 10 biến (60 cặp phát triển, 300 cặp niêm phong). Cổng CPU: khớp luật back-door trên mọi câu đã thử.
+- Đăng ký Round 110, đẩy R110_a lên nguyenpn (Qwen3-8B, local và line trên hai GPU, ước lượng 2,0 giờ).

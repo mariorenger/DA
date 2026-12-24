@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -112,6 +112,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("syntax") else
                [sys.executable, "-m", "hgcd.synaug", "--model", model, "--outdir", out, *extra]
                if preset.startswith("synaug") else
+               [sys.executable, "-m", "hgcd.localtrace", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("localtrace") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1371,6 +1373,10 @@ NOTEBOOKS = {
 }""",
     "R101_b": """{
     "g": {"0": [("m14_cei", "Qwen/Qwen3-14B", "calm", ("--load_in_4bit", "--subs", "CEI-0.2", "CEI-0.4", "CEI-0.6", "CEI-0.8", "--n_per", "25", "--n_demos", "2", "--max_new_reader", "1400", "--bs", "4"))]},
+}""",
+    "R110_a": """{
+    "g": {"0": [("lt_q3_local", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--e4a_n", "150", "--big_n", "60", "--bs", "24", "--fmt", "local"))],
+          "1": [("lt_q3_line", "Qwen/Qwen3-8B", "localtrace", ("--load_in_4bit", "--pairs", "--n_train", "1600", "--e4a_n", "150", "--big_n", "60", "--bs", "24", "--fmt", "line"))]},
 }""",
     "R106_a": """{
     "g": {"0": [("sa_q3_aug2", "Qwen/Qwen3-8B", "synaug", ("--load_in_4bit", "--arm", "aug2", "--epochs", "2", "--train_hours", "2.5"))],
