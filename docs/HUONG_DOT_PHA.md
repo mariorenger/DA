@@ -124,3 +124,5 @@ Lần đầu qua mốc 80 trên đồ thị 7 đến 10 biến: 86,0% cặp [80,
 
 ### Sau Round 112b và 113 (24/12/2026)
 Cửa 1 (đồ thị lớn hơn và Llama) đạt trên tập phát triển: Qwen3-8B 86,0 và 91,3 (hai seed), Llama-3.1-8B 92,0 trên cặp 7 đến 10 biến; CLADDER back-door 95,8 đến 100. Đọc đồ thị tốt hơn 9 điểm nhưng điểm trả lời gần như không đổi (+1,3 [-5,3, 8,0]), nên không tối ưu phần đọc thêm. Mức hơn baseline (+34) chưa được trích dẫn vì baseline chỉ đáp án còn yếu. Round 114 huấn luyện baseline mạnh hơn và đo thinking; chỉ mở tập niêm phong sau đó. Song song trên CPU: cửa 2 (nhiều loại truy vấn) và cửa 3 (47 câu dữ liệu thật).
+
+Chuẩn bị cửa 2 và 3 trên CPU (24/12/2026). Cửa 2 khả thi: `hgcd/alltrace.py` sinh chuỗi suy luận cho 8 loại câu, công thức chỉ được nêu sau khi bước tìm kiếm cho phép, và khớp dấu với can thiệp thật. Cửa 3 như đã viết thì không đo được hướng này, vì không câu nào trong 47 câu thật nêu đồ thị. Phương án thay thế để xét sau Round 114: (a) đồ thị đã công bố trong tài liệu với tên biến thật và văn bản diễn đạt tự do; (b) mô hình tự viết bảng vai trò và thời điểm của biến từ mô tả nghiên cứu, rồi suy luận trên bảng đó.
