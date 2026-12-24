@@ -157,6 +157,12 @@ def first_error(raw: str, prompt: str, fmt: str) -> str:
     return "none"
 
 
+def verdicts_of(raw: str) -> Dict[str, bool]:
+    """The validity the model wrote for each method (search formats)."""
+    v = {a: b == "valid" for a, b in re.findall(r"^Method (\d) is (valid|not valid)", raw, re.M)}
+    v.update({a: False for a in re.findall(r"so Method (\d) is not valid", raw)}); return v
+
+
 # ---- data
 
 def cladder_graph(prompt: str) -> bool:
