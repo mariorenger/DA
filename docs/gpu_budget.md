@@ -194,5 +194,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 24/12 | nguyenpn | llm-causal-r112a (R112_a) | 2,3 | 2,2 | Round 112: đọc đồ thị từng câu, baseline chỉ đáp án trên cùng câu hỏi, adapter local của Round 111 trên 150 cặp mới (hai GPU) |
 | 24/12 | nguyenpn | llm-causal-r112b (R112_b) | 2,3 | 2,1 | Chạy bù Round 112: adapter local Round 111 trên cùng câu hỏi, baseline chỉ đáp án được huấn luyện mạnh hơn, hai seed (hai GPU) |
 | 24/12 | ngpnguyen | llm-causal-r113a (R113_a) | 2,4 | 2,5 | Round 113: định dạng đọc từng câu trên Llama-3.1-8B và Qwen3-8B seed 1 (hai GPU) |
-| 24/12 | nguyenpn | llm-causal-r114a (R114_a) | 2,5 | | Round 114: baseline chỉ đáp án của Qwen3-8B, 6000 câu, 750 bước, hai seed (hai GPU) |
-| 24/12 | ngpnguyen | llm-causal-r114b (R114_b) | 2,5 | | Round 114: baseline chỉ đáp án của Llama-3.1-8B; Qwen3-8B chưa huấn luyện, thinking 6000 token, 50 cặp lớn |
+| 24/12 | nguyenpn | llm-causal-r114a (R114_a) | 2,5 | 2,0 | Round 114: baseline chỉ đáp án của Qwen3-8B, 6000 câu, 750 bước, hai seed (hai GPU) |
+| 24/12 | ngpnguyen | llm-causal-r114b (R114_b) | 2,5 | 2,7 | Round 114: baseline chỉ đáp án của Llama-3.1-8B; Qwen3-8B chưa huấn luyện, thinking 6000 token, 50 cặp lớn |

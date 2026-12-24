@@ -2860,3 +2860,21 @@ Rules. A run counts as trained if its final loss is below 0.10. The baseline of 
 - H-114c: mean of the two `read` seeds minus thinking, on the 50 pairs, at least +15 points, lower bound above 0. An unfinished answer counts as wrong; the accuracy on finished answers is also reported.
 If a run collapses for Llama, one more seed. If H-114a fails, the claim of a gain in accuracy on larger graphs is dropped for Qwen and the sealed pairs are used only if the gain at lower data cost is still of interest. If H-114c fails, the claim is limited to the cost, tokens per answer, and says so.
 Sealed run, fixed now, to be started only after this verdict if H-114a and H-114b hold: `read` Qwen seeds 0 and 1, `read` Llama, and the baseline of each model, on the 300 sealed larger pairs and on E4a pairs 1000 to 1414. The latter were read before for older arms (answer only 67.5, with pairs 87.7, reader and rule 98.1) and never in this direction. Thresholds: each `read` arm at least 80 on the sealed larger pairs, and at least +15 over its own baseline with the lower bound above 0. Both Qwen seeds and their mean are reported. Before the sealed file is read, every adapter answers 5 pairs of seed 9103 and must reproduce the saved answers.
+
+## Round 114 verdict (24/12/2026): against a properly trained baseline the gain of Qwen3-8B is below the threshold; the sealed pairs stay closed
+Kernels complete, 2.0 h and 2.7 h. All three answer-only runs trained (final loss 0.018, 0.013, 0.058). `tools/analyze_r114.py`, raw outputs in `results/localtrace_r114`.
+
+| arm | pairs, larger graphs (150) | E4a pairs (150) | CLADDER back-door (165) |
+|---|---|---|---|
+| Qwen3-8B read, seeds 0 and 1 | 86.0 [80.0, 91.3], 91.3 [86.7, 95.3] | 96.0, 92.0 | 100.0, 95.8 |
+| Qwen3-8B answer only, seeds 0 and 1 | 71.3 [64.0, 78.7], 72.7 [65.3, 79.3] | 92.7, 89.3 | 98.2, 97.0 |
+| Llama-3.1-8B read | 92.0 [87.3, 96.0] | 95.3 | 98.8 |
+| Llama-3.1-8B answer only | 57.3 [49.3, 65.3] | 71.3 | 99.4 |
+| Qwen3-8B untrained, thinking, 50 pairs | 12.0 [4.0, 22.0] | | |
+
+- H-114a **not met**: 86.0 minus 72.7 is +13.3 [5.3, 21.3], below +15. The lower bound is above 0. The other combinations of seeds are +14.7, +18.7 and +20.0; the rule named the lower seed against the best baseline, and that is the figure used.
+- H-114b **met**: +34.7 [26.7, 42.7], one baseline seed.
+- H-114c **met**: +77.0 [66.0, 87.0]. 48 of 50 pairs were finished, 12.5 on those, 2845 tokens per answer; single questions are at chance (52.0).
+- Consequence by the registered rule: the claim of a gain in accuracy on larger graphs is dropped for Qwen3-8B, and the sealed run is not started because it required both H-114a and H-114b.
+
+Reading. (1) The +34 of Round 112b was mostly an undertrained baseline; it is not to be quoted. (2) At the trained size and on CLADDER the derivation gives Qwen3-8B nothing measurable over the answer alone: +3.3 [-5.7, 13.9] and -0.7 [-9.0, 7.6] on E4a against the first baseline seed. For Llama E4a differs by +24.0 [13.0, 33.3] and CLADDER does not. (3) What the baseline had and the derivation arms did not: 6000 questions against 2080, and the answers of 1000 questions at the larger size, while the derivation arms saw only the graph lines at that size. This is a fact about cost, noted after the result, and does not change the verdict. (4) Back-door choice has a one-word answer that a model can learn to give directly. Whether a written derivation is needed is better tested on questions that also need an estimand and arithmetic.
