@@ -2988,3 +2988,13 @@ Purpose: test the trained models outside made-up names and random tables. A pass
 - Networks: the discrete networks with tables of K1 (`tools/gate_idq`), development families of `split.json` only; the 40 sealed families stay closed.
 - A pair: a covered arrow between Z and X in the published graph (either direction), a descendant Y of X in both graphs, X, Y and the adjustment variable w binary, published tables unchanged. Only the ancestors of X, Y, Z and w are kept, 4 to 9 nodes. With Z -> X some binary w is a valid set and the raw difference is confounded; with X -> Z the raw difference is the effect. The two effects have opposite signs, both at least 0.035 in size.
 - **Needed: at least 15 development families with one such pair.** Below that the statistic, clustered by family, says nothing, and the idea is dropped. Reported without a threshold: families with w different from Z, and the same counts when only the size condition holds (no opposite sign).
+
+### Gate 3b verdict: NOT MET, dropped (`tools/gate_idq/gate3b.py`)
+One development family (criminal, two networks) has a pair with opposite answers; 15 were needed. The graph and size conditions hold in 12 families (102 pairs) and both effects reach 0.035 in 12 (57 pairs), but the raw and the adjusted difference almost never disagree in sign with published tables. The opposite-answer pair is a stress test of our own making and not a situation that these networks show. This is a limit to state next to every Round 115 and 116 number.
+
+### Post hoc on the engine comparison of Rounds 115 and 116 (CPU, saved outputs, `tools/r116_fair_engine.py`)
+The engine column `ret1` uses the untrained base model with one retrieved example as its reader, so it is not "the same reader" as the trained model; earlier text that says so is wrong. When the engine gets the graph, numbers and question that the trained model itself wrote (CLADDER without `backadj`):
+- Llama, the 660 questions: the engine can run on 495 of 553; there the model has 90.1 and the engine 93.1, with the same answer on 93.7%. Over all 553 the model has 88.6 and the engine 83.4 (+5.2 [1.6, 10.1]), because the engine gives nothing on malformed text.
+- Llama, the 440 of Round 115: 92.0 and 93.7 where the engine runs (348 of 382). Qwen3-8B seed 0: 90.9 and 94.3 (353 of 382).
+- So the gain over the engine comes from reading and from tolerating malformed text, not from better reasoning. No sentence may say that the model reasons better than the engine.
+- `collider_bias` on the 660 questions: Llama 20.0 of 15 questions, untrained 46.7, engine 93.3. The model writes the right descendants of X and then says "X causes Y". By the per-type clause of H-115c this would be a drop of more than 10 points.
