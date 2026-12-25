@@ -546,20 +546,26 @@ def main(a):
         D._log(f"{name}: {len(C)} outputs continued after the numbers")
         d = pd.DataFrame(dict(pred_first=first, continued=[i in set(C) for i in range(len(qs))], key=[q[0] for q in qs], qtype=[q[1] for q in qs], gold=[q[3] for q in qs], pred=[parse_yes(r) for r in outs], raw=outs)); d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), by_type=d.groupby("qtype").ok.mean().round(3).to_dict(), answered=float(d.pred.notna().mean()))
-        if name in ("big", "small"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
+        if name in ("big", "small", "main", "hard", "check"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
-    for name, v in EVAL.items():
+    if a.pairs_file:                 # Round 116: a sealed file instead of the development sets, opened only when the adapter reproduces its saved answers
+        import gzip
+        P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
+        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(a.saved_items).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
+        raw = gzip.open(a.pairs_file, "rt").read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
+        for name in ("main", "agree", "hard"): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], 2200)
+    for name, v in ({} if a.pairs_file else EVAL).items():
         P = twins(*v)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P if name != "agree" or p[k]["rule"] == "back-door"], 1300 if name == "small" else 2200)      # agree: only the questions that need an adjustment
     if not a.cladder_n: return
     rec = inputs()["llama"]; f = load("full_v1.5_default.csv"); f["id"] = f["id"].astype(str); f = f.set_index("id"); ids = list(rec); random.Random(115).shuffle(ids)
-    ev("cladder", [(i, f.loc[i, "query_type"], f.loc[i, "prompt"], rec[i][2]) for i in ids[:a.cladder_n]], 900)
+    ev("cladder", [(i, f.loc[i, "query_type"], f.loc[i, "prompt"], rec[i][2]) for i in ids[a.cladder_from:a.cladder_from + a.cladder_n]], 900)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
     ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
-    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
+    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
     if a.outdir: main(a)
     else:
