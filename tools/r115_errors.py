@@ -1,11 +1,10 @@
-"""Round 115, descriptive, saved outputs only: where the written search goes wrong, and accuracy where the best one-look rule fails. Usage: python3 tools/r115_errors.py [ROOT]"""
+"""Round 115, descriptive, saved outputs only: where the written search goes wrong, and accuracy where the best one-look rule fails. The first wrong part follows the order of the text and is not the cause of a wrong answer; for causes see r115_stages.py. Usage: python3 tools/r115_errors.py [ROOT]"""
 import re, sys; sys.path.insert(0, "."); sys.path.insert(0, "tools")
 from collections import Counter
 import numpy as np, pandas as pd
 from hgcd.alltrace import EVAL, twins
 import twin_shortcuts as S
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/alltrace_r115"; rng = np.random.default_rng(1)
-SEC = [("names or edges", r"^Let |->.*(?<!\.)$|unobserved"), ]
 def ci(v): v = np.asarray(v, float); i = rng.integers(0, len(v), (4000, len(v))); b = v[i].mean(1); return f"{100*v.mean():.1f} [{100*np.quantile(b,.025):.1f}, {100*np.quantile(b,.975):.1f}] n {len(v)}"
 def cut(t):
     L = str(t).split("\n"); at = lambda p: next((i for i, l in enumerate(L) if re.match(p, l)), len(L)); st, ask, dsc, use = at("States:"), at("Asked:"), at("Descendants of X"), at("Use ")

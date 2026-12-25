@@ -18,6 +18,8 @@ Còn thiếu cho A*: bộ thứ hai là dữ liệu thật hoặc có câu hỏi
 
 Cập nhật 22/12/2026, Round 108, nhánh `claude/crb-spec-selection`: hướng chọn đặc tả bằng kiểm định dữ liệu trên nghiên cứu thật ĐÓNG. Trên 124 câu niêm phong, mức tăng so với bầu đa số là +12,1 [+0,9; +25,4] ở Qwen3-8B và +3,2 [-2,4; +9,8] ở Llama, không nhân bản; 12 trong 15 câu thắng của Qwen3-8B là một bộ dữ liệu IHDP. Điều kiện dữ liệu thật cho A* vẫn thiếu.
 
+Cập nhật 25/12/2026, Round 115: hướng chính hiện nay là **mô hình tự suy luận bằng tìm kiếm viết ra từng bước**, engine chỉ viết dữ liệu huấn luyện. Trên cặp cùng số liệu khác một mũi tên, 7 đến 9 biến, mô hình viết tìm kiếm đạt 67,5% cặp, mô hình nêu thẳng công thức 7,5%, chỉ đáp án 2,5% (H-115a, b, c đều đạt, Qwen3-8B seed 0). Trên 440 câu CLADDER đủ mười loại đạt 91,1, hơn mô hình chưa huấn luyện +17,3 [12,4; 21,7] và ngang engine kèm bộ đọc (88,6). Lỗi lớn nhất còn lại: 68 trên 400 câu mô hình bỏ hẳn phần tìm kiếm rồi đoán, chiếm 37 trên 69 câu sai; đây là chỗ cải tiến kế tiếp. Giới hạn: chỉ hơn quy tắc đơn giản tốt nhất 8,3 điểm; tổng hợp; đồ thị được nêu trong đề. Không gọi là đóng góp có nhân bản nếu Llama (R115_d) hoặc seed 1 (R115_e) không đạt +10 với cận dưới trên 0. Còn thiếu cho A*: nhân bản, tập niêm phong mới, dữ liệu thật.
+
 ## 2. Đã có (vững, dùng cho luận văn)
 
 1. Hệ LLM dịch sang biểu diễn hình thức, engine định danh tính đáp án, LLM viết lời: trên 1100 câu CLadder chưa thấy đạt 90,3 (Qwen3-8B), 80,4, 79,5, 82,1 (ba họ khác), hơn RAG kèm tự nhất quán +15,2 đến +20,9 điểm ở token thấp hơn. Giới hạn: dữ liệu tổng hợp, ba cổng dữ liệu thật đã thất bại.
