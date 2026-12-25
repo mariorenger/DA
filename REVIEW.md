@@ -2998,3 +2998,28 @@ The engine column `ret1` uses the untrained base model with one retrieved exampl
 - Llama, the 440 of Round 115: 92.0 and 93.7 where the engine runs (348 of 382). Qwen3-8B seed 0: 90.9 and 94.3 (353 of 382).
 - So the gain over the engine comes from reading and from tolerating malformed text, not from better reasoning. No sentence may say that the model reasons better than the engine.
 - `collider_bias` on the 660 questions: Llama 20.0 of 15 questions, untrained 46.7, engine 93.3. The model writes the right descendants of X and then says "X causes Y". By the per-type clause of H-115c this would be a drop of more than 10 points.
+
+## Round 116 verdict (sealed set opened once, 25/12/2026; `tools/analyze_r116.py`, outputs in `results/sealed_r116`): H-116a, H-116b, H-116c and H-116d are met by both models
+Check before opening: 20 of 20 saved answers reproduced for both Llama adapters and for Qwen3-8B `direct`, 19 of 20 for Qwen3-8B `local`. Kernels: 3.1 h (Qwen3-8B, m81extend) and 2.75 h (Llama, mario123475).
+
+| | Qwen3-8B seed 0 | Llama-3.1-8B |
+|---|---|---|
+| main pairs, `local` / `direct` | 64.0 [54.0, 73.0] / 6.0 [2.0, 11.0] | 86.0 [79.0, 92.0] / 28.0 [19.0, 37.0] |
+| difference (H-116a, at least +10) | +58.0 [48.0, 68.0] | +58.0 [46.0, 69.0] |
+| `agree`, `local` (at least 70) / `direct` | 93.3 / 100.0 | 84.0 / 97.3 |
+| hard pairs, `local` / `direct` | 66.0 [57.0, 75.0] / 12.0 [6.0, 19.0] | 77.0 [69.0, 85.0] / 28.0 [20.0, 37.0] |
+| difference (H-116b) | +54.0 [43.0, 64.0] | +49.0 [39.0, 59.0] |
+| hard pairs, `local` minus "first variable in the text" at 39.0 (H-116c) | +27.0 [15.0, 38.0] | +38.0 [27.0, 49.0] |
+| other 660 CLADDER questions, `local` / engine / untrained | 88.9 / 88.6 / 73.6 | 90.3 / 78.9 / 62.4 |
+| `local` minus engine (H-116d) | +0.3 [-4.7, 5.0], bound needed above -5 | +11.4 [7.2, 14.6], needed +5 |
+
+What the verdict allows: on sealed synthetic questions with the graph stated, an 8B model taught to write the search chooses the formula by the graph, and the same model taught to state the formula does not, in two model families.
+
+What it does not allow, stated with it:
+- **Qwen3-8B on the main pairs is not above the strongest simple rule** (a parent of Y that is not a descendant of X, 60.2): +3.8 [-7.6, 14.8]. Llama is: +25.8 [15.8, 35.8]. The evidence that Qwen3-8B does more than this rule is the hard set, where the rule fails by construction.
+- H-116d for Qwen3-8B passes by 0.3 points on the bound.
+- **`collider_bias` falls in both models**: 26.7 and 20.0 on 15 questions, against 60.0 and 46.7 untrained. The per-type clause of H-115c would fail on these questions. "Works on all ten types" is not allowed.
+- The gain over the engine is a gain in reading. On the model's own written graph and numbers the engine has 91.7 against 88.3 (Qwen3-8B, 515 of 553 questions) and 93.1 against 90.1 (Llama, 495 of 553).
+- Llama `local` loses 13.3 points to `direct` on `agree` (84.0 and 97.3); it had 97.3 on development. 4 of its 12 errors there have no answer (post hoc).
+- Qwen3-8B writes no complete search on 33 of 200 main and 26 of 200 hard questions; about half of its errors there (18 of 37, 14 of 35) are among them (post hoc).
+- One seed per model. Nothing on real data; gates 3a and 3b are both not met.
