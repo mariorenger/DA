@@ -1,0 +1,6 @@
+% Hình cho báo cáo tiến độ 25/12/2026. Hai màu chuỗi đã qua kiểm mù màu: suy dẫn xanh, chỉ đáp án cam, mốc khác xám.
+\definecolor{sA}{HTML}{257DE0}\definecolor{sB}{HTML}{F47230}\definecolor{sC}{HTML}{6B7280}
+\newcommand{\tdaxis}[2]{% #1: tung độ trên, #2: tung độ dưới
+  \foreach \v in {0,20,40,60,80,100}{\draw[light, line width=0.4pt] (\v,#1)--(\v,#2); \node[font=\scriptsize, text=mid, below] at (\v,#2) {\v};}}
+\newcommand{\tdpt}[6]{% y, giá trị, dưới, trên, màu, nhãn giá trị
+  \draw[#5, line width=1.4pt] (#3,#1)--(#4,#1); \fill[white] (#2,#1) circle[radius=1.15mm]; \fill[#5] (#2,#1) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west, text=ink] at (103,#1) {#6};}

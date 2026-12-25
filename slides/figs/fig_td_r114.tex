@@ -1,0 +1,14 @@
+% Số liệu: tools/analyze_r114.py, 150 cặp seed 9103, thinking 50 cặp đầu.
+\begin{tikzpicture}[x=0.068cm,y=0.52cm]
+\tdaxis{0.6}{-7.4}
+\node[font=\scriptsize, anchor=east, text=mid] at (-2,0.45) {\textbf{Qwen3-8B}};
+\node[font=\scriptsize, anchor=east] at (-2,-0.4) {suy dẫn, seed 0}; \tdpt{-0.4}{86.0}{80.0}{91.3}{sA}{86,0}
+\node[font=\scriptsize, anchor=east] at (-2,-1.2) {suy dẫn, seed 1}; \tdpt{-1.2}{91.3}{86.7}{95.3}{sA}{91,3}
+\node[font=\scriptsize, anchor=east] at (-2,-2.0) {chỉ đáp án, seed 0}; \tdpt{-2.0}{71.3}{64.0}{78.7}{sB}{71,3}
+\node[font=\scriptsize, anchor=east] at (-2,-2.8) {chỉ đáp án, seed 1}; \tdpt{-2.8}{72.7}{65.3}{79.3}{sB}{72,7}
+\node[font=\scriptsize, anchor=east] at (-2,-3.6) {thinking, chưa huấn luyện}; \tdpt{-3.6}{12.0}{4.0}{22.0}{sC}{12,0}
+\node[font=\scriptsize, anchor=east, text=mid] at (-2,-4.75) {\textbf{Llama-3.1-8B}};
+\node[font=\scriptsize, anchor=east] at (-2,-5.6) {suy dẫn}; \tdpt{-5.6}{92.0}{87.3}{96.0}{sA}{92,0}
+\node[font=\scriptsize, anchor=east] at (-2,-6.4) {chỉ đáp án}; \tdpt{-6.4}{57.3}{49.3}{65.3}{sB}{57,3}
+\node[font=\scriptsize, text=mid] at (50,-9.2) {độ đúng cặp trên đồ thị 7 đến 10 biến, phần trăm, khoảng tin cậy 95\%};
+\end{tikzpicture}

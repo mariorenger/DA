@@ -1,0 +1,12 @@
+% Cặp thật trong tập nhỏ của Round 115 (seed 9116, 6 biến). lone=X, nevoka=Z, zuwu=W, wuqi=V, xerize=U, nebuka=Y.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{vn/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small}}
+\foreach \s/\t in {0/a,6.9/b}{\begin{scope}[xshift=\s cm]
+\node[vn] (X\t) at (0,0) {$X$}; \node[vn] (Z\t) at (0,1.7) {$Z$}; \node[vn] (W\t) at (1.9,1.7) {$W$}; \node[vn] (Y\t) at (3.0,0) {$Y$}; \node[vn] (V\t) at (3.6,1.7) {$V$}; \node[vn] (U\t) at (5.0,1.7) {$U$};
+\draw[arr] (X\t)--(Y\t); \draw[arr] (Z\t)--(W\t); \draw[arr] (W\t)--(Y\t); \draw[arr] (V\t)--(Y\t); \draw[arr] (U\t)--(V\t);\end{scope}}
+\draw[-{Latex[length=2.4mm]}, rust, very thick] (Xa)--(Za); \draw[-{Latex[length=2.4mm]}, rust, very thick] (Zb)--(Xb);
+\node[font=\small\bfseries, navy] at (2.2,2.6) {Câu thứ nhất}; \node[font=\small\bfseries, navy] at (9.1,2.6) {Câu thứ hai};
+\node[font=\scriptsize, align=center, text width=5.4cm] at (2.2,-1.05) {$X$ không có cha, lấy hiệu thô:\\$0{,}48-0{,}70=-0{,}22$};
+\node[font=\scriptsize, align=center, text width=6.2cm] at (9.1,-1.05) {đường $X\leftarrow Z\to W\to Y$ mở, hiệu chỉnh theo $W$:\\$0{,}22\cdot 0{,}21+0{,}78\cdot(-0{,}02)=+0{,}031$};
+\node[draw=rust, fill=sand, rounded corners=2pt, font=\small] at (2.2,-1.85) {tăng $Y$? \textbf{không}}; \node[draw=leaf, fill=mint, rounded corners=2pt, font=\small] at (9.1,-1.85) {tăng $Y$? \textbf{có}};
+\end{tikzpicture}

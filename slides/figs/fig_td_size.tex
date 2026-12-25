@@ -1,0 +1,16 @@
+% Số liệu: tools/analyze_r114.py; số cặp theo cỡ 42, 38, 39, 31; Qwen lấy trung bình hai seed.
+\pgfplotsset{tdline/.style={width=6.0cm, height=4.5cm, ymin=0, ymax=105, xmin=6.8, xmax=10.2, xtick={7,8,9,10}, ytick={0,25,50,75,100}, axis lines*=left, axis line style={light}, tick style={draw=none}, ymajorgrids, grid style={light, line width=0.3pt}, tick label style={font=\scriptsize, text=mid}, title style={font=\scriptsize\bfseries, text=ink, yshift=-1mm}, xlabel={số biến}, label style={font=\scriptsize, text=mid}, clip=false}}
+\begin{tikzpicture}
+\begin{axis}[tdline, title={Qwen3-8B}]
+\addplot[sA, line width=1.2pt, mark=*, mark size=1.6pt] coordinates {(7,90.5)(8,90.8)(9,88.5)(10,83.9)};
+\addplot[sB, line width=1.2pt, mark=square*, mark size=1.5pt] coordinates {(7,73.8)(8,77.6)(9,68.0)(10,67.8)};
+\node[font=\scriptsize, anchor=south, fill=white, inner sep=1pt] at (axis cs:9.35,89) {suy dẫn}; \node[font=\scriptsize, anchor=north, fill=white, inner sep=1pt] at (axis cs:9.35,65) {chỉ đáp án};
+\node[font=\scriptsize, anchor=west] at (axis cs:10.05,83.9) {83,9}; \node[font=\scriptsize, anchor=west] at (axis cs:10.05,67.8) {67,8};
+\end{axis}
+\begin{axis}[tdline, title={Llama-3.1-8B}, xshift=6.6cm]
+\addplot[sA, line width=1.2pt, mark=*, mark size=1.6pt] coordinates {(7,100)(8,97.4)(9,87.2)(10,80.6)};
+\addplot[sB, line width=1.2pt, mark=square*, mark size=1.5pt] coordinates {(7,64.3)(8,63.2)(9,53.8)(10,45.2)};
+\node[font=\scriptsize, anchor=north, fill=white, inner sep=1pt] at (axis cs:7.4,94) {suy dẫn}; \node[font=\scriptsize, anchor=north, fill=white, inner sep=1pt] at (axis cs:7.5,60) {chỉ đáp án};
+\node[font=\scriptsize, anchor=west] at (axis cs:10.05,80.6) {80,6}; \node[font=\scriptsize, anchor=west] at (axis cs:10.05,45.2) {45,2};
+\end{axis}
+\end{tikzpicture}

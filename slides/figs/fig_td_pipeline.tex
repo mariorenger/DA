@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=7mm]
+\node[font=\small\bfseries, text=mid, anchor=east] (t1) at (0,0) {Huấn luyện};
+\node[gry, right=4mm of t1, text width=2.3cm] (a) {Đồ thị ngẫu nhiên 4 đến 6 biến};
+\node[det, right=of a, text width=2.5cm] (b) {Engine viết lời giải chuẩn từng dòng};
+\node[llm, right=of b, text width=2.6cm] (c) {QLoRA trên Qwen3-8B, Llama-3.1-8B};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\node[font=\small\bfseries, text=mid, anchor=east] (t2) at (0,-2.1) {Trả lời};
+\node[gry, right=4mm of t2, text width=2.3cm] (d) {Đề bài bằng tiếng Anh};
+\node[llm, right=of d, text width=2.5cm] (e) {LLM tự đọc đồ thị, viết từng dòng};
+\node[llm, right=of e, text width=2.6cm] (f) {LLM tự tìm đường, chọn công thức};
+\node[gry, right=of f, text width=1.6cm] (g) {Đáp án};
+\draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g); \draw[arr, dashed, mid] (c)--(f) node[midway, right, font=\scriptsize, text=mid]{adapter};
+\end{tikzpicture}

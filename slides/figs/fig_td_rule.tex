@@ -1,0 +1,12 @@
+% Số liệu: results/synth/shortcut_use_r114.txt; Qwen lấy trung bình hai seed. Phân tích hậu nghiệm.
+\begin{tikzpicture}[x=0.052cm,y=0.5cm]
+\tdaxis{0.6}{-6.2}
+\node[font=\scriptsize, anchor=east, text=mid] at (-2,0.4) {\textbf{86 cặp quy tắc giải được}};
+\node[font=\scriptsize, anchor=east] at (-2,-0.5) {Qwen3-8B}; \draw[light, line width=1.2pt] (91.9,-0.5)--(95.4,-0.5); \fill[sB] (91.9,-0.5) circle[radius=0.9mm]; \fill[sA] (95.4,-0.5) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (103,-0.5) {$+3{,}5\ [-1{,}7;\,9{,}3]$};
+\node[font=\scriptsize, anchor=east] at (-2,-1.5) {Llama-3.1-8B}; \draw[light, line width=1.2pt] (90.7,-1.5)--(97.7,-1.5); \fill[sB] (90.7,-1.5) circle[radius=0.9mm]; \fill[sA] (97.7,-1.5) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (103,-1.5) {$+7{,}0\ [0{,}0;\,14{,}0]$};
+\node[font=\scriptsize, anchor=east, text=mid] at (-2,-3.0) {\textbf{64 cặp quy tắc sai}};
+\node[font=\scriptsize, anchor=east] at (-2,-4.0) {Qwen3-8B}; \draw[light, line width=1.2pt] (45.3,-4.0)--(79.7,-4.0); \fill[sB] (45.3,-4.0) circle[radius=0.9mm]; \fill[sA] (79.7,-4.0) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (103,-4.0) {$+34{,}4\ [21{,}1;\,46{,}9]$};
+\node[font=\scriptsize, anchor=east] at (-2,-5.0) {Llama-3.1-8B}; \draw[light, line width=1.2pt] (12.5,-5.0)--(84.4,-5.0); \fill[sB] (12.5,-5.0) circle[radius=0.9mm]; \fill[sA] (84.4,-5.0) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (103,-5.0) {$+71{,}9\ [59{,}4;\,84{,}4]$};
+\fill[sB] (6,1.5) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (8,1.5) {chỉ đáp án}; \fill[sA] (50,1.5) circle[radius=0.9mm]; \node[font=\scriptsize, anchor=west] at (52,1.5) {suy dẫn}; \node[font=\scriptsize, anchor=west, text=mid] at (103,1.5) {chênh lệch};
+\node[font=\scriptsize, text=mid] at (50,-8.0) {độ đúng cặp, phần trăm};
+\end{tikzpicture}

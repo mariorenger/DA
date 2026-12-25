@@ -1,0 +1,237 @@
+%% Báo cáo tiến độ 22 đến 25/12/2026. Hình dùng chung với slides/slides_tiendo_2512.tex.
+%% Biên dịch: pdflatex hai lần trong thư mục này.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,pgfplots,caption,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{sky}{HTML}{E6EEF7}
+\definecolor{rust}{HTML}{9A3412}
+\definecolor{leaf}{HTML}{2F6B3A}
+\definecolor{mint}{HTML}{E4F0E6}
+\definecolor{sand}{HTML}{F8EEE2}
+\newcommand{\dop}{\operatorname{do}}
+\tikzset{
+  box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=sky, font=\small, minimum height=11mm},
+  llm/.style={box, fill=sky},
+  det/.style={box, draw=leaf, fill=mint},
+  gry/.style={box, draw=mid, fill=soft},
+  fb/.style={box, draw=rust, fill=sand},
+  arr/.style={-{Latex[length=2mm]}, navy, thick},
+  node/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small},
+}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\cih}[2]{[#1;\,#2]}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\input{../../slides/figs/fig_td_macros}
+\title{Dạy mô hình ngôn ngữ tự suy luận nhân quả trên đồ thị\\[4pt]\large Báo cáo tiến độ từ 22 đến 25 tháng 12 năm 2026}
+\author{Học viên: Nguyễn Nam Hán\\ Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Kim Anh}
+\date{Số liệu chốt lúc 14 giờ ngày 25/12/2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Giai đoạn này chuyển từ hệ thống dùng engine nhân quả sang mô hình ngôn ngữ tự suy luận. Mô hình 8 tỷ tham số được dạy bằng lời giải viết thành các bước tìm kiếm nhỏ trên đồ thị. Phần suy luận chỉ được dạy ở đồ thị 4 đến 6 biến. Trên 150 cặp đồ thị 7 đến 10 biến, Qwen3-8B đạt 86,0 và 91,3\% ở hai seed, Llama-3.1-8B đạt 92,0\%. So với baseline học thẳng đáp án từ 6000 câu, Llama hơn 34,7 điểm và Qwen3-8B hơn 13,3 điểm, thấp hơn ngưỡng 15 điểm đã đăng ký. Vòng 115 kiểm tra liệu phần tìm kiếm có thật sự cần thiết khi hai câu có số liệu giống hệt nhau. Các đối chứng đã xong chỉ đạt 2 đến 5\%, nhánh chính gặp lỗi bộ nhớ và đang chạy lại, nên giả thuyết chính chưa có phán quyết. Toàn bộ kết quả của hướng mới nằm trên dữ liệu tổng hợp. Hướng thử trên nghiên cứu thật ngày 22/12 không nhân bản ở mô hình thứ hai.
+\end{abstract}
+
+\section{Câu hỏi và cách làm việc}
+Các vòng trước cho thấy một engine nhân quả kèm bộ đọc cấu trúc đạt điểm cao trên CLADDER. Phần suy luận khi đó là chương trình, không phải mô hình. Yêu cầu của giai đoạn này là mô hình tự suy luận nhân quả, engine chỉ được dùng làm baseline và để viết dữ liệu huấn luyện.
+
+Mỗi vòng thí nghiệm có giả thuyết, ngưỡng và cách đọc kết quả được ghi vào \texttt{REVIEW.md} và commit trước khi có số liệu. Khoảng tin cậy trong báo cáo là khoảng 95\% từ bootstrap theo cặp hoặc theo cụm câu chuyện. Các phân tích nảy ra sau khi xem kết quả được nói rõ là hậu nghiệm và không đổi phán quyết nào. Bảng~\ref{tab:rounds} tóm tắt chín vòng.
+
+\begin{table}[h]\centering\small
+\caption{Chín vòng thí nghiệm từ 22 đến 25/12.}\label{tab:rounds}
+\begin{tabularx}{\textwidth}{@{}rlXP{5.4cm}@{}}
+\toprule
+Vòng & Ngày & Nội dung & Phán quyết \\
+\midrule
+107, 108 & 22/12 & Chọn đặc tả nhân quả bằng kiểm định dữ liệu trên nghiên cứu thật & Đạt trên tập phát triển, không nhân bản trên tập niêm phong; đóng hướng \\
+109 & 22/12 & Nguyên nhân bộ đọc mất điểm trên văn bản tự do & Chưa phân định; đóng \\
+110 & 24/12 & Mô hình tự suy luận, so hai cách viết lời giải & Một trên bốn giả thuyết đạt \\
+111 & 24/12 & Dạy đọc ở cỡ lớn, không dạy suy luận ở cỡ đó & Hai giả thuyết so sánh đạt, ba ngưỡng mức không đạt \\
+112, 113 & 24/12 & Đọc từng câu, thêm Llama và seed thứ hai & Đạt, nhưng baseline còn yếu \\
+114 & 24/12 & Baseline mạnh hơn và thinking & Llama đạt, Qwen3-8B không đạt \\
+115 & 25/12 & Cặp cùng số liệu, khác một mũi tên & Nhánh chính đang chạy lại \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hai kết quả khép lại hướng cũ}
+\subsection{Chọn đặc tả trên nghiên cứu thật}
+CausalReasoningBenchmark yêu cầu mô hình đọc mô tả một nghiên cứu và viết đặc tả định danh gồm chiến lược, biến can thiệp, kết quả và biến hiệu chỉnh. Với mỗi câu, mô hình sinh tám đặc tả. Bộ chọn loại các đặc tả trái với dữ liệu của chính nghiên cứu rồi lấy đặc tả được đồng thuận nhất. Baseline là bầu đa số trên cùng tám đặc tả nên chi phí token bằng nhau.
+
+Trên 47 câu phát triển, bộ chọn hơn baseline 12,8 điểm \cih{4,3}{23,3} với Qwen3-8B và 8,5 điểm \cih{2,0}{17,1} với Llama. Trên 124 câu niêm phong, Qwen3-8B tăng từ 29,0 lên 41,1, tức 12,1 điểm \cih{0,9}{25,4}, còn Llama tăng từ 13,7 lên 16,9, tức 3,2 điểm \cih{$-$2,4}{9,8}. Ngưỡng cần 5 điểm ở cả hai mô hình nên giả thuyết không đạt.
+
+Mức tăng của Qwen3-8B cũng không rộng. Trong 15 câu được sửa đúng, 12 câu thuộc bộ IHDP và cùng một lỗi, đó là gọi nghiên cứu quan sát là thử nghiệm ngẫu nhiên. Khi bỏ IHDP, mức tăng còn 2,9 điểm. Trần của mọi bộ chọn trên tám đặc tả là 47,6\% với Qwen3-8B và 24,2\% với Llama. Giới hạn chính vì vậy là mô hình thường không sinh ra được đặc tả đúng nào để chọn.
+
+\subsection{Bộ đọc cấu trúc trên văn bản tự do}
+Khi đề bài được Llama viết lại tự do, bộ đọc cấu trúc mất 18 đến 34 điểm. Vòng 109 chú thích lại đồ thị của 120 văn bản trước khi xem đáp án. Chỉ 89 văn bản, tức 74\%, còn nêu đúng đồ thị gốc. Một bộ đọc hoàn hảo cũng chỉ đạt 73,3\% trên bộ này. Trên 34 cặp giữ đúng đồ thị, bộ đọc đạt 85,3\% \cih{75,7}{96,3} với Qwen3-8B và 91,2\% \cih{81,8}{100} với Llama.
+
+Phần lớn điểm mất là do dữ liệu chứ không phải do bộ đọc. Quy tắc đã đăng ký cần từ 90\% để kết luận bộ đọc ổn hoặc tối đa 80\% để huấn luyện thêm. Kết quả nằm giữa hai mốc nên không kết luận. Việc chú thích do một mô hình ngôn ngữ làm và chưa có người kiểm độc lập.
+
+\section{Chẩn đoán dẫn tới phương pháp mới}
+Mô hình huấn luyện ở vòng 85 viết lời giải gồm danh sách cạnh, một dòng liệt kê mọi đường cửa sau, rồi kết luận. Trong 165 câu back-door của CLADDER, nó sai 13 câu. Cả 13 câu có danh sách cạnh đúng và đều bỏ sót một đường ở dòng kế tiếp. Trên các câu tổng hợp, tỷ lệ sai ở dòng này tăng từ 4\% khi không có đường cửa sau nào lên 16, 38, 75 và 100\% khi có một, hai, ba và bốn đường. Hai nhóm cuối chỉ có 8 và 5 câu.
+
+Từ đó có giả thuyết của phương pháp. Khi một dòng phải tóm cả đồ thị, mô hình đoán theo khuôn đã gặp. Khi mỗi dòng chỉ phụ thuộc vào vài dòng ngay trước nó, mô hình có thể thật sự tính.
+
+\section{Phương pháp}
+\subsection{Bài toán}
+Phép $\mathrm{do}(X=x)$ gán giá trị cho $X$ và cắt mọi cạnh đi vào $X$. Tập $S$ thỏa tiêu chí cửa sau khi $S$ không chứa hậu duệ của $X$ và chặn mọi đường từ $X$ tới $Y$ bắt đầu bằng một cạnh đi vào $X$. Khi đó
+\begin{equation}
+P(y\mid \mathrm{do}(x))=\sum_{s}P(y\mid x,s)\,P(s).
+\end{equation}
+Vòng 110 đến 114 chỉ hỏi phương pháp nào hợp lệ. Vòng 115 hỏi thêm dấu của hiệu ứng, nên mô hình phải chọn công thức và tính số:
+\begin{align}
+\mathrm{ATE}&=\sum_s P(s)\,[P(Y{=}1\mid X{=}1,s)-P(Y{=}1\mid X{=}0,s)],\\
+\mathrm{ETT}&=\sum_s P(s\mid X{=}1)\,[P(Y{=}1\mid X{=}1,s)-P(Y{=}1\mid X{=}0,s)].
+\end{align}
+
+\subsection{Lời giải viết thành tìm kiếm}
+Lời giải mẫu mô phỏng kiểm tra d-separation bằng tìm kiếm theo chiều rộng. Mỗi trạng thái gồm một biến và chiều đi tới biến đó. Tìm kiếm đi lên từ $X$. Tại một collider, nó chỉ đi tiếp khi collider đó hoặc một hậu duệ nằm trong tập hiệu chỉnh. Mỗi phương án cần tối đa $2n$ trạng thái với $n$ biến, còn số đường có thể tăng theo hàm mũ. Dưới đây là một trích đoạn thật.
+
+{\small\begin{verbatim}
+Adjusting for V2: not a descendant of X.
+Go up from X. Queue: V1 up
+V1 up: free. Next V2 down. Queue: V2 down
+V2 down: collider open, adjusted. Next V1 up. Queue: empty
+Adjusting for V2 is valid, Y is not reached.
+\end{verbatim}}
+
+Đối chứng của cách viết này là lời giải liệt kê đường, trong đó mọi đường cửa sau nằm trên một dòng. Từ vòng 112, phần đọc đề cũng theo nguyên lý trên: mỗi câu văn thành một dòng, thay cho một dòng gom toàn bộ cạnh.
+
+\subsection{Huấn luyện và thước đo}
+Hình~\ref{fig:pipe} cho thấy vai trò của engine. Mô hình gốc được lượng tử hóa NF4 và huấn luyện bằng LoRA hạng 16, tốc độ học $10^{-4}$. Dữ liệu có 1600 câu với lời giải đầy đủ ở 4 đến 6 biến. Mỗi câu đi kèm câu đối ứng khác đúng một cạnh. Thêm 480 câu ở 7 đến 10 biến có lời giải mẫu dừng sau phần đọc đồ thị. Nhờ vậy điểm trên đồ thị lớn đo được khả năng suy luận ở cỡ chưa học. Mọi câu có đồ thị trùng với đồ thị của CLADDER bị loại.
+
+\begin{figure}[h]\centering
+\resizebox{0.86\textwidth}{!}{\input{../../slides/figs/fig_td_pipeline}}
+\caption{Engine chỉ xuất hiện khi viết dữ liệu huấn luyện. Lúc trả lời chỉ có mô hình ngôn ngữ.}\label{fig:pipe}
+\end{figure}
+
+Thước đo chính là độ đúng cặp. Mỗi cặp gồm hai câu khác nhau một cạnh và có đáp án trái nhau. Cặp chỉ được tính khi cả hai câu đều đúng. Hệ không đọc cạnh được 0\%, hệ đoán ngẫu nhiên được 25\%. Tập E4a gồm 150 cặp nhỏ dựng từ câu văn của CLADDER. Tập đồ thị lớn gồm 150 cặp 7 đến 10 biến. Ngoài ra có 165 câu back-door của CLADDER để kiểm tra mô hình không bị giảm điểm trên bộ chuẩn.
+
+\section{Kết quả trên câu hỏi back-door}
+\subsection{Tìm kiếm từng bước so với liệt kê đường}
+Ở vòng 110, Qwen3-8B với lời giải tìm kiếm đạt 91,3\% \cih{84,8}{96,6} trên E4a, so với 88,0\% của liệt kê đường. Trên 60 cặp lớn, hai con số là 55,0 và 40,0, chênh 15,0 điểm \cih{$-$1,7}{30,0}. Chỉ ngưỡng 90\% trên E4a đạt. Dòng sai đầu tiên nằm ở phần đọc đồ thị trong 56 trên 59 lời giải sai của E4a và 87 trên 113 lời giải sai ở đồ thị lớn.
+
+Vòng 111 vì thế dạy đọc ở cỡ lớn cho cả hai cách viết. Bảng~\ref{tab:r111} cho kết quả. Hai cách viết đọc đồ thị giỏi như nhau nhưng chênh 29,3 điểm \cih{20,0}{38,7} ở độ đúng cặp. Khi cho sẵn đồ thị đúng trên 75 cặp đầu, tìm kiếm từng bước tăng từ 77,3 lên 92,0, còn liệt kê đường chỉ từ 41,3 lên 45,3. Liệt kê đường bị giới hạn bởi suy luận, tìm kiếm từng bước bị giới hạn bởi việc đọc. Đây là bằng chứng rõ nhất về vai trò của cách viết lời giải, trên một mô hình và một seed.
+
+\begin{table}[h]\centering\small
+\caption{Kết quả trên đồ thị 7 đến 10 biến, phần trăm. Hai dòng đầu thuộc vòng 111, ba dòng sau thuộc vòng 112 và 113 trên 150 cặp mới.}\label{tab:r111}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\toprule
+Mô hình và cách viết & Độ đúng cặp & Đọc đúng & Không dòng sai & E4a & CLADDER \\
+\midrule
+Qwen3-8B, tìm kiếm từng bước & 79,3 \cih{72,7}{85,3} & 81,3 & 46,0 & 95,3 & 94,5 \\
+Qwen3-8B, liệt kê đường & 50,0 \cih{42,0}{58,0} & 83,0 & 26,0 & 83,3 & 93,9 \\
+\midrule
+Qwen3-8B seed 0, thêm đọc từng câu & 86,0 \cih{80,0}{91,3} & 90,7 & 47,7 & 96,0 & 100,0 \\
+Qwen3-8B seed 1, thêm đọc từng câu & 91,3 \cih{86,7}{95,3} & 93,7 & 43,0 & 92,0 & 95,8 \\
+Llama-3.1-8B, thêm đọc từng câu & 92,0 \cih{87,3}{96,0} & 99,0 & 59,0 & 95,3 & 98,8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Đọc từng câu và nhân bản}
+Đọc từng câu làm tỷ lệ đọc đúng đồ thị tăng 9,0 điểm \cih{4,0}{14,3} so với bản vòng 111 trên cùng tập mới. Độ đúng cặp chỉ tăng 1,3 điểm \cih{$-$5,3}{8,0}, nên chưa đo được lợi ích ở đáp án cuối. Kết quả trên 80\% lặp lại ở hai mô hình và hai seed.
+
+\subsection{Đáp án có phụ thuộc vào lời giải không}
+Phép đếm hậu nghiệm trên 300 câu của vòng 111 cho thấy đáp án cuối khớp với các phán quyết mà mô hình vừa viết ở cả 300 câu. Trong 17 câu mà đồ thị mô hình viết sai và dẫn tới đáp án khác, đáp án theo đồ thị mô hình viết ở cả 17 câu. Mặt khác, 130 trên 268 đáp án đúng đi kèm ít nhất một dòng sai, trong đó 40 lời giải ghi sai đồ thị. Các phép đếm này mang tính tương quan. Để khẳng định quan hệ nhân quả cần can thiệp vào dòng đồ thị trong lúc mô hình trả lời.
+
+\subsection{So với baseline mạnh}
+Baseline ở vòng 112 chỉ học đáp án trên ít câu nên yếu. Khoảng cách 34 điểm tính từ baseline đó không được trích dẫn. Vòng 114 huấn luyện lại baseline với 6000 câu, gấp 2,9 lần nhánh suy dẫn, trong đó có đáp án của 1000 câu cỡ lớn.
+
+\begin{figure}[h]\centering
+\resizebox{0.80\textwidth}{!}{\input{../../slides/figs/fig_td_r114}}
+\caption{Độ đúng cặp trên đồ thị 7 đến 10 biến. Thinking đo trên 50 cặp đầu.}\label{fig:r114}
+\end{figure}
+
+Quy tắc đăng ký lấy seed thấp của nhánh suy dẫn trừ seed cao của baseline, ngưỡng 15 điểm. Qwen3-8B hơn 13,3 điểm \cih{5,3}{21,3} nên không đạt. Llama hơn 34,7 điểm \cih{26,7}{42,7} nên đạt. So với chế độ thinking của Qwen3-8B chưa huấn luyện, mức hơn là 77,0 điểm \cih{66,0}{87,0}. Thinking dùng trung bình 2845 token mỗi câu nhưng từng câu đơn chỉ đúng 52\%, ngang mức đoán. Điều kiện mở tập niêm phong cần cả hai mô hình đạt nên tập đó vẫn đóng.
+
+\begin{figure}[h]\centering
+\resizebox{0.86\textwidth}{!}{\input{../../slides/figs/fig_td_size}}
+\caption{Độ đúng cặp theo số biến, phần trăm. Số cặp ở 7, 8, 9 và 10 biến là 42, 38, 39 và 31.}\label{fig:size}
+\end{figure}
+
+Hình~\ref{fig:size} cho thấy nhánh suy dẫn cao hơn ở cả bốn cỡ và cả hai nhánh giảm khi đồ thị lớn lên. Số cặp mỗi cỡ nhỏ nên chưa kết luận được về tốc độ giảm. Ở cỡ nhỏ, viết lời giải không cho Qwen3-8B lợi ích đo được: chênh lệch trên E4a là 3,3 điểm \cih{$-$5,7}{13,9}. Với Llama, chênh lệch đó là 24,0 điểm \cih{13,0}{33,3}.
+
+\subsection{Phân tích hậu nghiệm về đường tắt}
+Xét quy tắc nhìn một bước: nếu $X$ có cha thì hiệu chỉnh, nếu không thì thôi. Quy tắc này giải được 86 trên 150 cặp lớn, tức 57,3\%. Trên các cặp đó, hai nhánh gần ngang nhau. Trên 64 cặp mà quy tắc sai, nhánh suy dẫn hơn 34,4 điểm \cih{21,1}{46,9} với Qwen3-8B và 71,9 điểm \cih{59,4}{84,4} với Llama, như ở Hình~\ref{fig:rule}.
+
+\begin{figure}[h]\centering
+\resizebox{0.80\textwidth}{!}{\input{../../slides/figs/fig_td_rule}}
+\caption{Độ đúng cặp tách theo việc quy tắc nhìn một bước có giải được cặp hay không. Với Qwen3-8B là trung bình hai seed.}\label{fig:rule}
+\end{figure}
+
+Kết quả gợi ý rằng mô hình chỉ học đáp án dựa vào một dấu hiệu gần với quy tắc này. Cách chia nhóm được chọn sau khi thấy số liệu nên cần đăng ký lại trên cặp mới trước khi tuyên bố. Phân tích cũng chỉ ra một điểm yếu của thước đo: trên E4a, quy tắc nhìn một bước giải được 71,3\% cặp và một quy tắc dài hơn giải được 88,0\%. Điểm E4a cao vì vậy chưa chứng minh mô hình theo được collider.
+
+\section{Vòng 115: cùng số liệu, khác một mũi tên}
+\subsection{Thiết kế}
+Hai câu trong một cặp có số liệu giống hệt nhau và chỉ khác chiều của cạnh giữa $Z$ và $X$. Cạnh $Z\to X$ được phủ, nghĩa là $\mathrm{pa}(X)=\mathrm{pa}(Z)\cup\{Z\}$. Với $\mathbf u=\mathrm{pa}(Z)$ ta có
+\begin{equation}
+P(z\mid\mathbf u)\,P(x\mid\mathbf u,z)=P(x,z\mid\mathbf u)=P(x\mid\mathbf u)\,P(z\mid\mathbf u,x),
+\end{equation}
+nên đảo cạnh giữ nguyên phân phối đồng thời. Các cặp được chọn sao cho hiệu ứng của $X$ lên $Y$ đổi dấu. Hệ bỏ qua đồ thị không thể đúng cặp nào. Biến hiệu chỉnh đúng $W$ khác $Z$, và đề còn cho số liệu của các biến hiệu chỉnh sai.
+
+\begin{figure}[h]\centering
+\resizebox{0.86\textwidth}{!}{\input{../../slides/figs/fig_td_twin}}
+\caption{Một cặp thật. Hai câu cho cùng số liệu nhưng có đáp án trái nhau.}\label{fig:twin}
+\end{figure}
+
+Có bốn nhánh. Nhánh suy dẫn đầy đủ viết đồ thị, số liệu, tìm kiếm, công thức và phép tính. Nhánh nêu thẳng công thức học cùng câu hỏi và cùng lời giải nhưng bỏ phần tìm kiếm. Nhánh chỉ đáp án học 6000 câu. Nhánh thinking không huấn luyện. Tập chính gồm 200 cặp 7 đến 9 biến. Tập kiểm soát gồm 75 câu mà hiệu thô và hiệu đã hiệu chỉnh cùng dấu, dùng để phát hiện mô hình thắng cặp chỉ bằng cách đảo dấu.
+
+Giả thuyết chính yêu cầu nhánh suy dẫn đầy đủ hơn nhánh nêu thẳng công thức ít nhất 10 điểm với cận dưới trên 0, và đạt ít nhất 70\% trên tập kiểm soát. Giả thuyết phụ thứ nhất yêu cầu hơn nhánh chỉ đáp án 15 điểm. Giả thuyết phụ thứ hai yêu cầu hơn mô hình chưa huấn luyện 5 điểm trên 440 câu CLADDER đủ mười loại, và không loại nào có từ 15 câu giảm quá 10 điểm.
+
+\subsection{Kết quả tạm thời}
+\begin{table}[h]\centering\small
+\caption{Kết quả đã có của vòng 115, Qwen3-8B, phần trăm.}\label{tab:r115}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Nhánh & 200 cặp chính & Tập kiểm soát & CLADDER, 440 câu \\
+\midrule
+Suy dẫn đầy đủ & đang chạy lại & đang chạy lại & đang chạy lại \\
+Nêu thẳng công thức, bản tạm & 5,0 \cih{2,0}{8,0} & 57,3 \cih{46,7}{68,0} & 85,9 \cih{80,6}{89,9} \\
+Chỉ đáp án & 2,5 \cih{0,5}{5,0} & 98,7 \cih{96,0}{100} & 74,3 \cih{68,9}{79,1} \\
+Thinking, 50 cặp đầu & 2,0 & & \\
+Chưa huấn luyện, CoT thường & & & 73,9 \\
+Engine kèm bộ đọc & & & 88,6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nhánh chỉ đáp án gần như luôn đúng trên tập kiểm soát và gần 0 trên cặp chính, giống hành vi của quy tắc luôn lấy hiệu thô. Nhánh nêu thẳng công thức tính đúng 96,4\% khi công thức đúng, nhưng chỉ chọn đúng công thức ở 34,8\% số câu. Khó khăn vì vậy nằm ở việc chọn công thức từ đồ thị, không ở số học. Quy tắc đơn giản tốt nhất đã thử giải được 60\% cặp chính, nên nhánh suy dẫn đầy đủ cũng cần được so với mốc này.
+
+Trên CLADDER, nhánh nêu thẳng công thức hơn mô hình chưa huấn luyện 12,0 điểm \cih{5,6}{17,0}. Mức tăng tập trung ở ETT, từ 38,8 lên 89,8, và phản thực tất định, từ 69,6 lên 92,4. Câu hỏi chọn tập back-door chỉ đạt 53,4\%, gần mức đoán. Mức tăng này không cần phần tìm kiếm nên không phải bằng chứng cho ý tưởng chính.
+
+\subsection{Sự cố và cách xử lý}
+Phần huấn luyện của nhánh suy dẫn đầy đủ bị cắt ở bước 194 trên 263 do giới hạn thời gian. Sau đó lô đánh giá đầu tiên làm tràn bộ nhớ GPU, nên nhánh này không có số liệu nào. Cùng lúc phát hiện nhánh nêu thẳng công thức bỏ trống 116 trên 400 câu, dừng ở đúng chỗ lời giải mẫu cỡ lớn dừng lại. Đây là bất lợi do thiết kế.
+
+Một quy tắc viết tiếp được đăng ký trước khi thấy kết quả của nhánh chính. Câu dừng sau phần số liệu được nối bằng từ mở đầu của dòng kế tiếp, giống nhau ở hai nhánh và không chứa thông tin đáp án. Ngưỡng và cách đọc giữ nguyên. Con số 5,0\% ở Bảng~\ref{tab:r115} có thể tăng sau khi đánh giá lại.
+
+\subsection{Phần đang chạy và cách đọc}
+Lần chạy lại của Qwen3-8B seed 0 dự kiến xong khoảng 15 giờ ngày 25/12. Các lần lặp trên Llama và seed 1 dự kiến xong khoảng 18 giờ 30. Phán quyết chỉ lấy từ Qwen3-8B seed 0. Nếu đạt, phần tìm kiếm chỉ được gọi là đóng góp có nhân bản khi cả ba lần chạy cùng đạt. Nếu không đạt, tuyên bố về tìm kiếm cục bộ bị bỏ, không thử thêm định dạng nào, và công việc chuyển sang dữ liệu thật.
+
+\section{Đánh giá}
+\textbf{Với luận văn.} Kết quả hiện có đủ làm một chương. Mô hình tự suy luận không cần engine, kết quả lặp lại trên hai mô hình, có đối chứng về cách viết lời giải và có baseline mạnh.
+
+\textbf{Với hội nghị hạng A*.} Chưa đủ. Vai trò của phần tìm kiếm trong bài toán có tính số chưa được xác nhận, và chưa có kết quả tốt nào trên dữ liệu thật. Dạy bằng lời giải từng bước và chia nhỏ bước đã có tiền lệ, trong đó có CauGym và RLCausal cho suy luận nhân quả. Phần có thể là đóng góp là thước đo cặp cùng phân phối khác một mũi tên, cùng bằng chứng về tìm kiếm cục bộ nếu giả thuyết chính đạt.
+
+\textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 114 nằm trên tập phát triển. Vòng 110, 111 và baseline của Llama chỉ có một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai. Với 200 cặp, nửa độ rộng khoảng tin cậy là 8 đến 9 điểm, nên một mức tăng thật đúng 10 điểm có khoảng một nửa khả năng bị bỏ lỡ.
+
+\section{Kế hoạch}
+Việc đầu tiên là đọc phán quyết vòng 115 và cập nhật báo cáo này. Việc tiếp theo là nối hướng tự suy luận với dữ liệu thật. Trong 47 câu phát triển của CausalReasoningBenchmark, không câu nào nêu sẵn đồ thị, nên mô hình hiện tại chưa áp dụng trực tiếp được.
+
+Có hai phương án. Phương án thứ nhất lấy đồ thị nhân quả đã công bố, giữ tên biến thật và diễn đạt tự do; rủi ro là mô hình đã nhớ đồ thị nổi tiếng. Phương án thứ hai để mô hình đọc mô tả nghiên cứu, viết bảng vai trò và thời điểm của từng biến, rồi suy luận trên bảng đó; rủi ro là sai ở bước dựng bảng làm hỏng mọi bước sau. Cả hai phải qua một cổng đo trần trên CPU trước khi dùng GPU.
+
+\section*{Nơi lưu}
+\sloppy Mã nguồn, đầu ra nguyên văn của mô hình và nhật ký nằm trên nhánh \texttt{claude/crb-spec-selection}. Đăng ký và phán quyết ở \texttt{REVIEW.md}, mục Round 107 đến 115. Các bảng tính lại được trên CPU bằng các script \texttt{analyze\_r110.py} đến \texttt{analyze\_r115.py} trong thư mục \texttt{tools}.
+\end{document}

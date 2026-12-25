@@ -461,3 +461,4 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 
 ## 25/12/2026 (05:37 UTC): ngừng dùng nguyenpn và ngpnguyen
 - Người dùng yêu cầu chỉ chạy nốt lượt hiện tại (R115_c). Các kernel sau chỉ dùng mario123475 và m81extend.
+- 2026-12-25 07:00 UTC: viết slide tiến độ `slides/slides_tiendo_2512.pdf` (29 trang) và báo cáo `docs/bao_cao_tien_do/bao_cao_tien_do_2512.pdf` (8 trang) cho Round 107 đến 115, hình dùng chung `slides/figs/fig_td_*.tex`. Số lấy từ REVIEW.md; Round 115 ghi rõ là chưa có phán quyết, cần cập nhật khi R115_c xong.
