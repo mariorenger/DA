@@ -517,19 +517,40 @@ def main(a):
     from .reader import inputs
     a.arm = "ans" if a.fmt == "ans" else "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
-    I = training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
-    lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); summ = dict(fmt=a.fmt, train=D.train(lm, I, a)); D._log(str(summ))
+    if not a.adapter_glob: I = training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
+    lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); summ = dict(fmt=a.fmt)
+    if a.adapter_glob:
+        import glob
+        from peft import PeftModel
+        g = sorted(glob.glob(a.adapter_glob, recursive=True)); assert len(g) == 1, g
+        lm.model = PeftModel.from_pretrained(lm.model, os.path.dirname(g[0])); lm.model.eval(); summ["adapter"] = g[0]
+    else: summ["train"] = D.train(lm, I, a)
+    D._log(str(summ))
+
+    def gen(ps, budget, bs):         # halves the batch when the GPU is full
+        import torch
+        out = []; i = 0
+        while i < len(ps):
+            try: out += lm.generate(ps[i:i + bs], max_new_tokens=budget, batch_size=bs, stop=lm.tok.eos_token); i += bs; continue
+            except torch.cuda.OutOfMemoryError: assert bs > 1
+            torch.cuda.empty_cache(); bs = max(1, bs // 2); D._log(f"out of memory, batch {bs}")
+        return out
 
     def ev(name, qs, budget):        # qs: (key, type, prompt, gold)
         L = [len(lm.tok(q[2]).input_ids) for q in qs]; o = sorted(range(len(qs)), key=lambda i: L[i]); outs = [None] * len(qs)
-        g = D.generate_eval(lm, [lm.prompt([{"role": "user", "content": qs[i][2] + ANS}]) for i in o], argparse.Namespace(bs=a.bs, max_new=24 if a.fmt == "ans" else budget))
+        pt = [lm.prompt([{"role": "user", "content": q[2] + ANS}]) for q in qs]; g = gen([pt[i] for i in o], 24 if a.fmt == "ans" else budget, a.bs if budget < 1500 else a.bs_long)
         for i, r in zip(o, g): outs[i] = r
-        d = pd.DataFrame(dict(key=[q[0] for q in qs], qtype=[q[1] for q in qs], gold=[q[3] for q in qs], pred=[parse_yes(r) for r in outs], raw=outs)); d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
+        first = [parse_yes(r) for r in outs]; cue = {"local": "Numbers allow:", "direct": "Use"}.get(a.fmt)       # an output that ends right after the numbers is continued with the opening words of the next line, the same rule for both formats
+        C = [i for i in o if cue and first[i] is None and outs[i].strip().split("\n")[-1].startswith("Asked:") and qs[i][1] in ("ate", "ett")]
+        for i, r in zip(C, gen([pt[i] + outs[i].strip() + "\n" + cue for i in C], budget, a.bs if budget < 1500 else a.bs_long)): outs[i] = outs[i].strip() + "\n" + cue + r
+        D._log(f"{name}: {len(C)} outputs continued after the numbers")
+        d = pd.DataFrame(dict(pred_first=first, continued=[i in set(C) for i in range(len(qs))], key=[q[0] for q in qs], qtype=[q[1] for q in qs], gold=[q[3] for q in qs], pred=[parse_yes(r) for r in outs], raw=outs)); d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), by_type=d.groupby("qtype").ok.mean().round(3).to_dict(), answered=float(d.pred.notna().mean()))
         if name in ("big", "small"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     for name, v in EVAL.items():
         P = twins(*v)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P if name != "agree" or p[k]["rule"] == "back-door"], 1300 if name == "small" else 2200)      # agree: only the questions that need an adjustment
+    if not a.cladder_n: return
     rec = inputs()["llama"]; f = load("full_v1.5_default.csv"); f["id"] = f["id"].astype(str); f = f.set_index("id"); ids = list(rec); random.Random(115).shuffle(ids)
     ev("cladder", [(i, f.loc[i, "query_type"], f.loc[i, "prompt"], rec[i][2]) for i in ids[:a.cladder_n]], 900)
 
@@ -538,7 +559,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
     ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
-    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
+    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
     if a.outdir: main(a)
     else:

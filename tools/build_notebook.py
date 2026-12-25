@@ -1402,6 +1402,10 @@ NOTEBOOKS = {
     "g": {"0": [("at_q3_local", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "local", "--seed", "0"))],
           "1": [("at_q3_direct", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "direct", "--seed", "0"))]},
 }""",
+    "R115_c": """{
+    "g": {"0": [("at_q3_local", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "local", "--seed", "0", "--train_hours", "3.6", "--bs", "16"))],
+          "1": [("at_q3_direct_c", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "direct", "--seed", "0", "--bs", "16", "--cladder_n", "0", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_direct/adapter/adapter_config.json"))]},
+}""",
     "R115_b": """{
     "g": {"0": [("at_q3_ans", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
           "1": [("th_q3_twin", "Qwen/Qwen3-8B", "pcot", ("--load_in_4bit", "--twin", "--big_n", "50", "--thinking", "--max_new", "6000", "--bs", "8"))]},
