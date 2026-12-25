@@ -3013,13 +3013,13 @@ Check before opening: 20 of 20 saved answers reproduced for both Llama adapters 
 | other 660 CLADDER questions, `local` / engine / untrained | 88.9 / 88.6 / 73.6 | 90.3 / 78.9 / 62.4 |
 | `local` minus engine (H-116d) | +0.3 [-4.7, 5.0], bound needed above -5 | +11.4 [7.2, 14.6], needed +5 |
 
-What the verdict allows: on sealed synthetic questions with the graph stated, an 8B model taught to write the search chooses the formula by the graph, and the same model taught to state the formula does not, in two model families.
+What the verdict allows: on sealed synthetic questions with the graph stated, an 8B model taught to write the search chooses the formula by the graph, and the same model taught to state the formula, with the same questions and the same number of steps, mostly does not (6 and 28% of the pairs), in two model families. `direct` may need more data to learn the choice; this was not tested.
 
 What it does not allow, stated with it:
 - **Qwen3-8B on the main pairs is not above the strongest simple rule** (a parent of Y that is not a descendant of X, 60.2): +3.8 [-7.6, 14.8]. Llama is: +25.8 [15.8, 35.8]. The evidence that Qwen3-8B does more than this rule is the hard set, where the rule fails by construction.
 - H-116d for Qwen3-8B passes by 0.3 points on the bound.
-- **`collider_bias` falls in both models**: 26.7 and 20.0 on 15 questions, against 60.0 and 46.7 untrained. The per-type clause of H-115c would fail on these questions. "Works on all ten types" is not allowed.
-- The gain over the engine is a gain in reading. On the model's own written graph and numbers the engine has 91.7 against 88.3 (Qwen3-8B, 515 of 553 questions) and 93.1 against 90.1 (Llama, 495 of 553).
+- **`collider_bias` falls in both models**: 26.7 and 20.0 on 15 questions, against 60.0 and 46.7 untrained. This is a failure of reasoning, not of reading: on the graph that Qwen3-8B itself wrote the engine is right and the model is not. The per-type clause of H-115c would fail on these questions; in Round 115 the sample held 4 questions of this type, below the 15 needed for the clause, so H-115c could not see it. Pooled over all 1100 questions (19 of this type): 26.3 and 31.6, against 52.6 and 47.4 untrained and 100.0 and 94.7 for the engine; no other type is below the untrained model. Likely cause, post hoc and not tested: the training set has 30 questions of this type of 2100, and in 20 of them X causes Y, while in the CLADDER questions of this type it never does; both models repeat the more frequent sentence. "Works on all ten types" is not allowed.
+- Only Llama has a measured gain over the engine, and it is a gain in reading; Qwen3-8B has none (+0.3 [-4.7, 5.0]). On the model's own written graph and numbers the engine has 91.7 against 88.3 (Qwen3-8B, 515 of 553 questions) and 93.1 against 90.1 (Llama, 495 of 553).
 - Llama `local` loses 13.3 points to `direct` on `agree` (84.0 and 97.3); it had 97.3 on development. 4 of its 12 errors there have no answer (post hoc).
 - Qwen3-8B writes no complete search on 33 of 200 main and 26 of 200 hard questions; about half of its errors there (18 of 37, 14 of 35) are among them (post hoc).
 - One seed per model. Nothing on real data; gates 3a and 3b are both not met.
