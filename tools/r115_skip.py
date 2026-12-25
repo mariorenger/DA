@@ -2,7 +2,7 @@
 import re, pandas as pd
 from pathlib import Path
 from hgcd.alltrace import EVAL, twins
-D="results/alltrace_r115/alltrace_at_q3_local"; L=[]
+import sys; D=sys.argv[1] if len(sys.argv)>1 else "results/alltrace_r115/alltrace_at_q3_local"; L=[]
 for s in ("small","big"):
     P=twins(*EVAL[s]); it=[p[a] for a in "ab" for p in P]; x=pd.read_csv(f"{D}/items_{s}.csv.gz"); t=x.raw.astype(str)
     has=lambda p: t.str.contains(p,regex=True)
