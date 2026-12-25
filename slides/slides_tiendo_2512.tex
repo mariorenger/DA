@@ -74,7 +74,7 @@
 \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
 \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
 \end{tabular}}
-\date{Số liệu chốt lúc 16 giờ 30 ngày 25/12/2026}
+\date{Số liệu chốt lúc 18 giờ 50 ngày 25/12/2026}
 \begin{document}
 \begin{frame}[plain,noframenumbering]\titlepage\end{frame}
 
@@ -91,11 +91,11 @@ Câu hỏi & Kết quả đo được & Trạng thái \\
 Mô hình có tự suy luận trên đồ thị lớn hơn lúc học không? & Qwen3-8B đạt 86,0 và 91,3\%, Llama-3.1-8B đạt 92,0\% trên cặp 7 đến 10 biến, dù chỉ học suy luận ở 4 đến 6 biến & Có, trên tập phát triển \\
 Cách viết lời giải có quan trọng không? & Tìm kiếm từng bước hơn liệt kê đường 29,3 điểm \ci{20{,}0}{38{,}7} & Có, một seed \\
 Có hơn mô hình chỉ học đáp án không? & Llama hơn 34,7 điểm; Qwen hơn 13,3 điểm, dưới ngưỡng 15 đã đăng ký & Đạt ở một trên hai mô hình \\
-Tìm kiếm có cần khi phải chọn công thức và tính số không? & Có tìm kiếm 67,5\% cặp; nêu thẳng công thức 7,5\%; chỉ đáp án 2,5\% & Có, một seed, đang nhân bản \\
+Tìm kiếm có cần khi phải chọn công thức và tính số không? & Có tìm kiếm đúng 67,5; 80,5 và 89,0\% cặp ở ba lần chạy; nêu thẳng công thức 7,5; 5,0 và 21,5\% & Có, nhân bản ở hai mô hình \\
 Có dùng được trên dữ liệu thật không? & Hướng thử ngày 22/12 không nhân bản ở mô hình thứ hai & Chưa \\
 \bottomrule
 \end{tabularx}
-\chot{Kết quả mạnh trên dữ liệu tổng hợp. Còn thiếu nhân bản cho vòng 115, tập niêm phong và dữ liệu thật.}
+\chot{Kết quả mạnh và có nhân bản trên dữ liệu tổng hợp. Tập niêm phong đang được đo. Còn thiếu dữ liệu thật.}
 \end{frame}
 
 \begin{frame}{Chín vòng thí nghiệm trong bốn ngày, mỗi vòng có ngưỡng ghi trước khi chạy}
@@ -110,7 +110,7 @@ Vòng & Ngày & Nội dung & Phán quyết \\
 111 & 24/12 & Dạy đọc ở cỡ lớn, không dạy suy luận ở cỡ đó & Tìm kiếm từng bước hơn hẳn; ba ngưỡng mức không đạt \\
 112, 113 & 24/12 & Đọc từng câu; thêm Llama và seed thứ hai & Các giả thuyết đạt, baseline còn yếu \\
 114 & 24/12 & Huấn luyện lại baseline cho đủ mạnh, thêm thinking & Llama đạt, Qwen không đạt \\
-115 & 25/12 & Cặp cùng số liệu, khác một mũi tên & Cả ba giả thuyết đạt ở Qwen3-8B seed 0; hai lần lặp đang chạy \\
+115 & 25/12 & Cặp cùng số liệu, khác một mũi tên & Cả ba giả thuyết đạt; lặp lại ở Qwen3-8B seed 1 và Llama \\
 \bottomrule
 \end{tabularx}
 \vspace{4pt}
@@ -475,7 +475,7 @@ Cả ba giả thuyết đạt. Suy dẫn đầy đủ hơn nêu thẳng công th
 Hai đối chứng đúng trên 96\% tập kiểm soát và dưới 8\% trên cặp chính, giống hành vi luôn lấy hiệu thô. Suy dẫn đầy đủ ngang engine kèm bộ đọc trên CLADDER, chênh $+2{,}5$ \ci{-1{,}5}{6{,}1}.
 \vspace{4pt}
 
-Trên cặp 5 và 6 biến, cỡ đã học lời giải, hai nhánh đạt 85,0 và 8,3\%. Đối chứng thất bại ngay ở cỡ này, nên mức hơn 60 điểm đo lợi ích của việc viết tìm kiếm. Khả năng sang cỡ mới nằm ở chỗ nhánh đầy đủ còn 67,5 từ 85,0. Tất cả đo trên \textbf{một mô hình và một seed}.
+Trên cặp 5 và 6 biến, cỡ đã học lời giải, hai nhánh đạt 85,0 và 8,3\%. Đối chứng thất bại ngay ở cỡ này, nên mức hơn 60 điểm đo lợi ích của việc viết tìm kiếm. Khả năng sang cỡ mới nằm ở chỗ nhánh đầy đủ còn 67,5 từ 85,0. Slide này là Qwen3-8B seed 0; hai lần lặp ở cuối phần.
 \end{frame}
 
 \begin{frame}{Hơn nửa số câu sai là do mô hình bỏ phần tìm kiếm rồi đoán}
@@ -567,27 +567,55 @@ Ngưỡng và cách đọc & Giữ nguyên \\
 Quy tắc viết tiếp được dùng cho 118 câu của nhánh nêu thẳng công thức và không câu nào của nhánh suy dẫn đầy đủ. Nó nâng đối chứng từ 4,5 lên 7,5\%. Không dùng quy tắc này, chênh lệch là 63,0 điểm \ci{56{,}0}{70{,}0}, nên kết luận không phụ thuộc vào nó.
 \end{frame}
 
-\begin{frame}{Hai lần lặp quyết định vòng 115 có được gọi là đóng góp nhân bản hay không}
+\begin{frame}{Cả ba lần chạy đạt quy tắc nhân bản: viết tìm kiếm hơn từ 60 đến 76 điểm}
 \small
-\begin{tabularx}{\textwidth}{@{}P{3.6cm}XXP{2.6cm}@{}}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
 \toprule
-Lần chạy & Suy dẫn đầy đủ và nêu thẳng công thức & Chỉ đáp án, cặp chính & Trạng thái \\
+ & Qwen3-8B seed 0 & Qwen3-8B seed 1 & Llama-3.1-8B \\
 \midrule
-Qwen3-8B seed 0 & 67,5 và 7,5 & 2,5 \ci{0{,}5}{5{,}0} & Xong \\
-Llama-3.1-8B & \hl{đang chạy} & 4,0 \ci{1{,}5}{7{,}0} & Chờ tối 25/12 \\
-Qwen3-8B seed 1 & \hl{đang chạy} & 2,5 \ci{0{,}5}{4{,}5} & Chờ tối 25/12 \\
+Suy dẫn đầy đủ, 200 cặp & 67,5 \ci{60{,}5}{73{,}5} & 80,5 \ci{75{,}0}{86{,}0} & \textbf{89,0} \ci{84{,}5}{93{,}0} \\
+Nêu thẳng công thức & 7,5 \ci{4{,}0}{11{,}5} & 5,0 \ci{2{,}5}{8{,}0} & 21,5 \ci{16{,}0}{27{,}5} \\
+Chỉ đáp án & 2,5 \ci{0{,}5}{5{,}0} & 2,5 \ci{0{,}5}{5{,}0} & 4,0 \ci{1{,}5}{7{,}0} \\
+Chênh lệch do tìm kiếm & $+60{,}0$ \ci{52{,}5}{67{,}0} & $+75{,}5$ \ci{69{,}5}{81{,}5} & $+67{,}5$ \ci{61{,}0}{74{,}0} \\
+Tập kiểm soát & 92,0 & 98,7 & 97,3 \\
+\midrule
+CLADDER, 440 câu & 91,1 & 91,4 & 90,2 \\
+Hơn engine cùng bộ đọc & $+2{,}5$ \ci{-1{,}5}{6{,}1} & $+2{,}7$ \ci{-3{,}2}{7{,}6} & $+10{,}7$ \ci{5{,}9}{14{,}4} \\
+Câu bỏ phần tìm kiếm, trên 400 & 68 & 13 & 6 \\
 \bottomrule
 \end{tabularx}
-\vspace{6pt}
+\vspace{5pt}
 
 \normalsize
-\textbf{Quy tắc đã ghi trước.} Phần tìm kiếm chỉ được gọi là đóng góp có nhân bản khi cả ba lần chạy cùng hơn nêu thẳng công thức ít nhất 10 điểm với cận dưới trên 0, và cùng đạt ít nhất 70\% trên tập kiểm soát.
+Quy tắc ghi trước đòi hỏi mức hơn ít nhất 10 điểm với cận dưới trên 0 và ít nhất 70\% trên tập kiểm soát ở cả ba lần chạy. Vì vậy phần tìm kiếm được gọi là đóng góp có nhân bản trên tập phát triển.
 \vspace{4pt}
 
-\textbf{Nếu cả ba đạt.} Dựng một tập niêm phong mới cho loại cặp này, đăng ký một lần đo duy nhất, rồi chuyển sang dữ liệu thật.
+Lỗi bỏ phần tìm kiếm phụ thuộc vào seed và gần như biến mất ở Llama. Mức hơn engine của Llama không được đăng ký trước nên phải đo lại trên câu hỏi khác.
+\end{frame}
+
+\begin{frame}{Vòng 116 đo một lần duy nhất trên tập niêm phong, có thêm tập khó}
+Điều kiện mở tập đã đạt nên hai kernel đánh giá được chạy lúc 11 giờ 51 UTC ngày 25/12. Không huấn luyện thêm, giữ nguyên trọng số của Qwen3-8B seed 0 và Llama-3.1-8B.
 \vspace{4pt}
 
-\textbf{Nếu một lần không đạt.} Báo cáo nguyên trạng theo từng mô hình và không tuyên bố tổng quát.
+\small
+\begin{tabularx}{\textwidth}{@{}P{3.7cm}X@{}}
+\toprule
+Tập & Ngưỡng ghi trước, cần đạt ở cả hai mô hình \\
+\midrule
+100 cặp chính & Tìm kiếm hơn nêu thẳng công thức ít nhất 10 điểm, cận dưới trên 0, kiểm soát từ 70\% \\
+100 cặp khó & Tìm kiếm hơn nêu thẳng công thức, cận dưới trên 0 \\
+100 cặp khó & Hơn quy tắc lấy biến xuất hiện đầu tiên trong đề, cận dưới trên 0 \\
+660 câu CLADDER khác & Llama hơn engine cùng bộ đọc ít nhất 5 điểm, cận dưới trên 0; Qwen có cận dưới trên $-5$ \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+
+\normalsize
+Quy tắc lấy một cha của $Y$ không phải hậu duệ của $X$ giải được 60,2\% cặp chính. Tập khó chỉ giữ những cặp mà quy tắc này sai, nên quy tắc tốt nhất còn lại chỉ đạt 39,0\%.
+\vspace{4pt}
+
+Trước khi mở tập, chương trình trả lời lại 20 câu phát triển và chỉ đi tiếp khi ít nhất 17 câu khớp đáp án đã lưu. Không câu nào của tập niêm phong có trong dữ liệu huấn luyện.
+\chot{Kết quả được báo cáo nguyên trạng, kể cả khi một giả thuyết không đạt.}
 \end{frame}
 
 \section{Đánh giá và kế hoạch}
@@ -599,31 +627,31 @@ Qwen3-8B seed 1 & \hl{đang chạy} & 2,5 \ci{0{,}5}{4{,}5} & Chờ tối 25/12 
 \midrule
 Mô hình tự suy luận, không engine & Engine vắng mặt lúc trả lời; đáp án khớp phán quyết tự viết ở 300 trên 300 câu & Đạt \\
 Đồ thị lớn hơn và hai mô hình & 86,0; 91,3; 92,0\% trên tập phát triển & Đạt \\
-Hơn baseline mạnh & Vòng 114: Llama $+34{,}7$, Qwen $+13{,}3$ dưới ngưỡng. Vòng 115: $+60{,}0$ & Chờ nhân bản \\
-Nhiều loại câu hỏi nhân quả & 91,1\% trên 440 câu CLADDER đủ mười loại, ngang engine & Đạt ở một seed \\
+Hơn baseline mạnh & Vòng 114: Llama $+34{,}7$, Qwen $+13{,}3$ dưới ngưỡng. Vòng 115: từ $+60{,}0$ đến $+75{,}5$ so với nêu thẳng công thức & Đạt ở vòng 115 \\
+Nhiều loại câu hỏi nhân quả & 91,1; 91,4 và 90,2\% trên 440 câu CLADDER đủ mười loại, ngang hoặc hơn engine & Đạt \\
 Dữ liệu thật & Hướng chọn đặc tả không nhân bản; hướng tự suy luận chưa thử & Chưa đạt \\
 \bottomrule
 \end{tabularx}
 \vspace{5pt}
 
 \normalsize
-\textbf{Tính mới.} Dạy mô hình bằng lời giải từng bước và chia nhỏ bước đều đã có tiền lệ, trong đó có CauGym và RLCausal cho suy luận nhân quả. Phần có thể là đóng góp là thước đo cặp cùng phân phối khác một mũi tên, cùng bằng chứng rằng viết ra phần tìm kiếm là điều kiện để mô hình dùng được đồ thị ở cỡ chưa học. Phần thứ hai còn chờ nhân bản.
+\textbf{Tính mới.} Dạy mô hình bằng lời giải từng bước và chia nhỏ bước đều đã có tiền lệ, trong đó có CauGym và RLCausal cho suy luận nhân quả. Phần có thể là đóng góp là thước đo cặp cùng phân phối khác một mũi tên, cùng bằng chứng rằng viết ra phần tìm kiếm là điều kiện để mô hình dùng được đồ thị ở cỡ chưa học. Phần thứ hai đã nhân bản ở hai mô hình trên tập phát triển.
 \end{frame}
 
 \begin{frame}{Giới hạn cần nêu cùng với mọi con số}
 \textbf{Dữ liệu tổng hợp.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã cho sẵn, engine giải rẻ và chính xác hơn. Giá trị thực tế của hướng này chỉ xuất hiện khi đề không nêu đồ thị.
 \vspace{5pt}
 
-\textbf{Tập phát triển.} Mọi số của vòng 110 đến 115 đo trên tập phát triển. Tập niêm phong 300 cặp chưa mở.
+\textbf{Tập phát triển.} Mọi số của vòng 110 đến 115 đo trên tập phát triển. Tập niêm phong 300 cặp chưa mở. Tập niêm phong riêng của vòng 116 đang được đo.
 \vspace{5pt}
 
 \textbf{Đường tắt trong thước đo.} Trên E4a, một quy tắc chỉ nhìn cha của $X$ giải được 71,3\% cặp và một quy tắc dài hơn giải được 88,0\%. Trên đồ thị lớn hai con số là 57,3 và 56,0\%. Vì vậy điểm E4a cao chưa chứng minh mô hình theo được collider.
 \vspace{5pt}
 
-\textbf{Số lần lặp.} Vòng 110, 111 và nhánh chính của vòng 115 mới có một mô hình và một seed. Với Llama, cả nhánh suy dẫn lẫn baseline đều chỉ có một seed, nên con số 34,7 so một seed với một seed.
+\textbf{Số lần lặp.} Vòng 110 và 111 mới có một mô hình và một seed. Vòng 115 có hai seed cho Qwen3-8B và một seed cho Llama. Ở vòng 114 của Llama, cả nhánh suy dẫn lẫn baseline đều chỉ có một seed, nên con số 34,7 so một seed với một seed.
 \vspace{5pt}
 
-\textbf{Chất lượng lời giải.} Chưa tới 60\% lời giải trên đồ thị lớn hoàn toàn không có dòng sai, riêng cặp chính của vòng 115 chỉ 14,5\%.
+\textbf{Chất lượng lời giải.} Chưa tới 60\% lời giải trên đồ thị lớn hoàn toàn không có dòng sai, riêng cặp chính của vòng 115 ở Qwen3-8B seed 0 chỉ 14,5\%.
 \vspace{5pt}
 
 \textbf{Công suất thống kê.} Với 200 cặp, nửa độ rộng khoảng tin cậy khoảng 8 đến 9 điểm. Một mức tăng thật đúng 10 điểm có khoảng một nửa khả năng bị bỏ lỡ.
@@ -646,7 +674,7 @@ Bảng vai trò của biến & Mô hình đọc mô tả nghiên cứu, viết v
 
 \normalsize
 Cả hai phương án phải qua một cổng đo trần trên CPU trước khi dùng GPU. Ngân sách từ nay là 60 giờ GPU mỗi tuần, chia sẻ với nhánh nghiên cứu song song.
-\chot{Thứ tự: đọc hai lần lặp, dựng tập niêm phong mới, viết cổng CPU cho dữ liệu thật.}
+\chot{Thứ tự: đọc vòng 116, rồi viết cổng CPU cho dữ liệu thật.}
 \end{frame}
 
 \appendix
@@ -674,6 +702,7 @@ Vòng & Giả thuyết và ngưỡng & Kết quả & Đạt \\
 114b, c & Llama hơn baseline mạnh $+15$; hơn thinking $+15$ & $+34{,}7$; $+77{,}0$ & Có \\
 115a, b & Suy dẫn đầy đủ hơn nêu công thức $+10$, kiểm soát từ 70; hơn chỉ đáp án $+15$ & $+60{,}0$, 92,0; $+65{,}0$ & Có \\
 115c & Hơn mô hình chưa huấn luyện $+5$ trên CLADDER, không loại nào giảm quá 10 & $+17{,}3$ & Có \\
+115 lặp & Như 115a ở cả ba lần chạy & $+60{,}0$; $+75{,}5$; $+67{,}5$ & Có \\
 \bottomrule
 \end{tabularx}
 \end{frame}
