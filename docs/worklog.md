@@ -449,7 +449,7 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Phân tích hậu nghiệm trên đầu ra đã lưu của Round 112 đến 114: quy tắc "X có cha thì hiệu chỉnh" giải đúng 57,3 phần trăm cặp lớn và 71,3 phần trăm cặp E4a. Trên 64 cặp lớn mà quy tắc này sai, chuỗi suy luận hơn baseline chỉ đáp án +34,4 [21,1; 46,9] với Qwen3-8B và +71,9 [59,4; 84,4] với Llama; trên 86 cặp còn lại chỉ +3,5 và +7,0. Chưa phải kết luận: cách tách được chọn sau khi có kết quả, cần đăng ký riêng trên cặp mới. Verdict H-114a giữ nguyên là không đạt.
 - File: `results/synth/pair_shortcuts_r110.txt`, `results/synth/shortcut_use_r114.txt`.
 
-## 25/12/2026 (03:20 UTC): Round 115 lần chạy đầu, chưa kết luận được
+## 25/12/2026 (02:59 UTC): Round 115 lần chạy đầu, chưa kết luận được
 - Arm `local` không có kết quả: train dừng ở 194/263 bước do giới hạn 1,8 giờ, sau đó tràn bộ nhớ GPU ở lô đánh giá đầu tiên (24 câu, tối đa 2200 token). Lỗi ước lượng giờ và bộ nhớ khi chuỗi dài hơn các round trước.
 - Các arm đã xong, độ chính xác theo cặp trên 200 cặp 7 đến 9 biến: direct 5,0; chỉ đáp án 2,5; thinking chưa huấn luyện 2,0 (50 cặp). Trên tập agree, arm chỉ đáp án đúng 98,7, tức là hành xử như luôn lấy hiệu thô. CLADDER 440 câu: direct 85,9, chỉ đáp án 74,3, chưa huấn luyện 73,9.
 - direct bỏ trống 116/400 câu lớn vì dừng ngay sau phần số. Đã đăng ký quy tắc nối tiếp giống nhau cho hai arm trước khi có kết quả của local.
