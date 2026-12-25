@@ -3023,3 +3023,11 @@ What it does not allow, stated with it:
 - Llama `local` loses 13.3 points to `direct` on `agree` (84.0 and 97.3); it had 97.3 on development. 4 of its 12 errors there have no answer (post hoc).
 - Qwen3-8B writes no complete search on 33 of 200 main and 26 of 200 hard questions; about half of its errors there (18 of 37, 14 of 35) are among them (post hoc).
 - One seed per model. Nothing on real data; gates 3a and 3b are both not met.
+
+## Gate 3c (CPU only, registered 25/12/2026 15:35 UTC, before any count): is the choice of the study design worth training?
+Question for a later round: does a model that writes the checks first (how treatment was assigned, timing, cutoff, instrument) choose the design more often than the same model that names it at once? All 171 scorable CausalReasoningBenchmark questions have been opened, so they are development data from here on. Endpoint of the later round: accuracy of the design; the full specification is secondary. All four conditions are needed.
+- **G3c-1, room.** On the 171 questions the majority of the 8 saved candidates names the design right at most 80% of the time in both models, and keeping only the candidates with the right design raises the full specification by at least 5 points in both (a question with no such candidate counts as wrong).
+- **G3c-2, no cheap rule.** A keyword rule written on the 47 development questions, a bag-of-words classifier trained on the same 47, and the most frequent class are scored on the other 124. The best of them is at most 80% and at most 5 points above the better model's majority.
+- **G3c-3, the text decides.** 15 questions drawn at random from those where both models name the wrong design are read without the label and without the models' answers, from the text the model saw. The blind reading agrees with the label on at least 10.
+- **G3c-4, a second real set.** The real-data part of CauSciBench has at least 100 questions with a design label that maps to the same classes, from papers that are not in CausalReasoningBenchmark, and no model of this project has answered them. Only labels and paper names are read here.
+Any condition not met: the direction is closed before any GPU, and the thesis states real data as an open limit.
