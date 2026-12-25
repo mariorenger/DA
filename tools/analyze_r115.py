@@ -7,7 +7,7 @@ rng = np.random.default_rng(115); ROOT = sys.argv[1] if len(sys.argv) > 1 else "
 def ci(v, cl):
     v = np.asarray(v, float); _, c = np.unique(cl, return_inverse=True); s = np.bincount(c, v); m = np.bincount(c); i = rng.integers(0, len(s), (4000, len(s))); r = s[i].sum(1) / m[i].sum(1)
     return f"{100 * v.mean():+.1f} [{100 * np.quantile(r, .025):.1f}, {100 * np.quantile(r, .975):.1f}]"
-A = {k: f"{ROOT}/alltrace_at_{'llama' if k.startswith('ll_') else 'q3'}_{k.removeprefix('ll_')}" for k in ("local", "direct", "ans", "ll_local", "ll_direct", "ll_ans")}; A = {k: p for k, p in A.items() if os.path.exists(p)}; E = {**A, **({"direct": A["direct"] + "_c"} if os.path.exists(A["direct"] + "_c") else {})}      # direct_c: the same adapter, evaluated with the continuation rule
+A = {k: f"{ROOT}/alltrace_at_{'llama' if k.startswith('ll_') else 'q3'}_{k.removeprefix('ll_')}" for k in ("local", "direct", "ans", "ll_local", "ll_direct", "ll_ans")}; A = {k: p for k, p in A.items() if os.path.exists(p)}; E = {**A, **({"direct": A["direct"] + "_c"} if os.path.exists(A.get("direct", "") + "_c") else {})}      # direct_c: the same adapter, evaluated with the continuation rule
 uses = lambda t: (re.findall(r"^Use .*$", str(t), re.M) or [""])[-1].strip(); pr = {}
 for s, v in EVAL.items():
     if s == "agree": continue

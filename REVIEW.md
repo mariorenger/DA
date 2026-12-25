@@ -2909,3 +2909,22 @@ Kernel R115_c on nguyenpn, estimate 5.0 h (`local` training 2.4 h and evaluation
 The reading rules of Round 115 start Llama-3.1-8B and a second seed only after H-115a is met. They are started now instead, because the weekly quota of mario123475 and m81extend expires at 00:00 UTC tonight and the user has allowed the use of both accounts. This changes when they run, not how anything is read.
 Runs, same data, targets, evaluation sets, step count and continuation rule as R115_c. R115_d (mario123475): Llama-3.1-8B, `local` and `direct`, seed 0. R115_e (m81extend): Qwen3-8B, `local` and `direct`, seed 1; the training questions are the same, the order differs. R115_f (mario123475): `ans` for Llama-3.1-8B seed 0 and for Qwen3-8B seed 1, as in R115_b.
 Reading. The verdict of H-115a, H-115b and H-115c comes from Qwen3-8B seed 0 only. The search is called a replicated contribution only if `local - direct` is at least +10 with a lower bound above 0, and `local` at least 70 on `agree`, in all three runs. If H-115a is not met on seed 0, a good result in a replication does not rescue it; the replications are then reported as they are. All runs are reported, including failed ones. The sealed 300 pairs stay closed.
+
+### Round 115, verdict (25/12/2026, R115_c, Qwen3-8B seed 0)
+Run. `local` trained all 263 steps (131 minutes) and both jobs ended without a memory fault. The continuation rule was used on 118 main outputs of `direct` and on none of `local`. Analysis: `tools/analyze_r115.py`, saved outputs in `results/alltrace_r115`.
+
+| Arm | 200 main pairs | `agree`, 75 questions | 60 small pairs | CLADDER, 440 |
+|---|---|---|---|---|
+| local | **67.5 [60.5, 73.5]** | 92.0 [85.3, 97.3] | 85.0 [76.6, 93.3] | **91.1 [87.2, 94.1]** |
+| direct, continued | 7.5 [4.0, 11.5] | 96.0 [90.7, 100.0] | 8.3 [1.7, 16.7] | 85.9 [80.6, 89.9] |
+| direct, not continued | 4.5 [2.0, 7.5] | | 6.7 [1.7, 13.3] | |
+| ans | 2.5 [0.5, 5.0] | 98.7 [96.0, 100.0] | 3.3 [0.0, 8.3] | 74.3 [68.9, 79.1] |
+| thinking, untrained, 50 pairs | 2.0 [0.0, 6.0] | | | |
+
+- H-115a **met**: `local` minus `direct` +60.0 [52.5, 67.0] (threshold 10); +63.0 [56.0, 70.0] without the continuation; `local` 92.0 on `agree` (threshold 70).
+- H-115b **met**: `local` minus `ans` +65.0 [58.0, 72.0] (threshold 15).
+- H-115c **met**: +17.3 [12.4, 21.7] over untrained plain chain of thought (threshold 5), +17.0 [11.6, 21.5] without ett on confounding; no type with 15 or more questions falls by more than 10 points (largest fall: correlation, 95.5 to 92.4).
+
+Descriptive, after the verdict (`tools/r115_errors.py`, `tools/r115_cladder.py`). (1) `local` is not the best one-look rule in disguise: that rule gets 59 on the main pairs, `local` is +8.3 [0.7, 16.3] above it, and gets 66.7 where the rule always solves the pair, 72.8 where the rule depends on a random choice and 50.0 [32.1, 67.9] where it never does (28 pairs; `direct` 14.3). The margin over the rule is small and must be reported with the +60. (2) The first wrong part of the 69 wrong main answers is the names or edges in 27, the numbers in 36, the tables in 3 and the search in 3. Reading limits the model, not the search. Only 14.5 percent of the main derivations have no wrong line. (3) By size 76.1, 64.2 and 62.1 at 7, 8 and 9 variables. (4) On CLADDER `local` is +5.2 [2.6, 8.6] over `direct`, and all of it is backadj (100.0 against 53.4); without backadj -1.0 [-4.3, 2.7]. The search therefore helps where a set must be chosen and nowhere else on CLADDER. (5) Model alone against engine plus reader (88.6) on the same 440: +2.5 [-1.5, 6.1], no measurable difference. (6) `local` writes about 1.6 times the characters of `direct`; the arms are equal in questions and steps, not in tokens.
+
+Reading, as registered. The written search is what lets the model use the graph at sizes where it has not seen a solution. Whether this is replicated waits for R115_d (Llama-3.1-8B) and R115_e (Qwen3-8B seed 1), which are running. After that a new sealed set of this kind of pair. The replications of `ans` are done (R115_f): main pairs 4.0 [1.5, 7.0] for Llama and 2.5 [0.5, 4.5] for Qwen3-8B seed 1. All of this is synthetic text with a stated graph and development data.
