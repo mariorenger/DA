@@ -4,7 +4,7 @@
 \usepackage[T5]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[vietnamese]{babel}
-\usepackage[margin=2.25cm]{geometry}
+\usepackage[margin=2.1cm]{geometry}
 \usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,pgfplots,caption,microtype,enumitem}
 \usepackage[hidelinks]{hyperref}
 \pgfplotsset{compat=1.17}
@@ -36,7 +36,7 @@
 \input{../../slides/figs/fig_td_macros}
 \title{Dạy mô hình ngôn ngữ tự suy luận nhân quả trên đồ thị\\[4pt]\large Báo cáo tiến độ từ 22 đến 25 tháng 12 năm 2026}
 \author{Học viên: Nguyễn Nam Hán\\ Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Kim Anh}
-\date{Số liệu chốt lúc 17 giờ ngày 25/12/2026}
+\date{Số liệu chốt lúc 16 giờ 30 ngày 25/12/2026}
 \begin{document}
 \maketitle
 
@@ -209,13 +209,15 @@ Engine kèm bộ đọc & & & 88,6 \\
 \end{tabularx}
 \end{table}
 
-Cả ba giả thuyết đạt. Suy dẫn đầy đủ hơn nêu thẳng công thức 60,0 điểm \cih{52,5}{67,0} trên cặp chính và đạt 92,0\% trên tập kiểm soát. Nó hơn chỉ đáp án 65,0 điểm \cih{58,0}{72,0} và hơn mô hình chưa huấn luyện 17,3 điểm trên CLADDER \cih{12,4}{21,7}. Loại câu hỏi giảm nhiều nhất trong các loại có từ 15 câu là tương quan, từ 95,5 xuống 92,4. Độ đúng cặp giảm theo cỡ đồ thị: 76,1, 64,2 và 62,1\% ở 7, 8 và 9 biến. Trên 60 cặp nhỏ, suy dẫn đầy đủ đạt 85,0\% và nêu thẳng công thức 8,3\%.
+Cả ba giả thuyết đạt. Suy dẫn đầy đủ hơn nêu thẳng công thức 60,0 điểm \cih{52,5}{67,0} trên cặp chính và đạt 92,0\% trên tập kiểm soát. Nó hơn chỉ đáp án 65,0 điểm \cih{58,0}{72,0} và hơn mô hình chưa huấn luyện 17,3 điểm trên CLADDER \cih{12,4}{21,7}. Loại câu hỏi giảm nhiều nhất trong các loại có từ 15 câu là tương quan, từ 95,5 xuống 92,4. Độ đúng cặp giảm theo cỡ đồ thị: 76,1, 64,2 và 62,1\% ở 7, 8 và 9 biến. 
+
+Trên 60 cặp 5 và 6 biến, cỡ đã học lời giải, suy dẫn đầy đủ đạt 85,0\% và nêu thẳng công thức 8,3\%. Đối chứng thất bại ngay ở cỡ đã học. Mức hơn 60 điểm vì vậy đo lợi ích của việc viết phần tìm kiếm, không đo khả năng sang cỡ mới. Bằng chứng về cỡ mới là nhánh đầy đủ còn 67,5 từ 85,0\%.
 
 Hai đối chứng đúng từ 96\% trên tập kiểm soát và dưới 8\% trên cặp chính, giống hành vi luôn lấy hiệu thô. Ở lần đo đầu, nhánh nêu thẳng công thức viết công thức ở 279 trên 400 câu và chọn hiệu thô 110 lần ở câu thứ nhất, 117 lần ở câu thứ hai của cặp, nên lựa chọn gần như không đổi theo đồ thị. Khi công thức đúng, phép tính của nhánh này đúng 95,0\%. Khó khăn nằm ở việc chọn công thức theo đồ thị, không ở số học.
 
 \paragraph{So với quy tắc đơn giản.} Quy tắc luôn đảo dấu hiệu thô giải được 100\% cặp chính nhưng được 0\% trên tập kiểm soát, nên bị loại bởi ngưỡng 70\%. Ngoài quy tắc đó, quy tắc tốt nhất đã thử giải được 59\% cặp chính khi được cho sẵn đồ thị đúng. Suy dẫn đầy đủ hơn quy tắc này 8,3 điểm \cih{0,7}{16,3}. Ở 28 cặp mà quy tắc luôn sai, mô hình đúng 50,0\% \cih{32,1}{67,9}. Mức hơn này nhỏ và phải được nêu cùng với mức hơn 60 điểm.
 
-\paragraph{Mô hình sai ở đâu.} Bảng~\ref{tab:stage} đối chiếu từng khâu với phần mà chính mô hình vừa viết trước đó. Ở 68 trên 400 câu, mô hình không có phần tìm kiếm hoàn chỉnh, thường nêu ngay kết luận sau phần số liệu, và chỉ đúng 45,6\%. Ở 332 câu có tìm kiếm, công thức đúng 89,5\% và đáp án đúng 90,4\%. Nguyên nhân có thể là lời giải mẫu ở 7 đến 9 biến dừng sau phần số liệu, nhưng điều này chưa được kiểm tra. Đây là phân tích hậu nghiệm.
+\paragraph{Mô hình sai ở đâu.} Bảng~\ref{tab:stage} đối chiếu từng khâu với phần mà chính mô hình vừa viết trước đó. Ở 68 trên 400 câu, mô hình không có phần tìm kiếm hoàn chỉnh, thường nêu ngay kết luận sau phần số liệu, và chỉ đúng 45,6\%. Ở 332 câu có tìm kiếm, công thức đúng 89,5\% và đáp án đúng 90,4\%. Tính cả 60 cặp nhỏ, tỷ lệ bỏ tìm kiếm là 10,0, 11,7, 14,2, 23,1 và 13,6\% ở 5, 6, 7, 8 và 9 biến. Tỷ lệ không nhảy vọt giữa cỡ đã học và chưa học, nên không thể quy riêng cho việc lời giải mẫu cỡ lớn dừng sau phần số liệu. Nguyên nhân chưa rõ. Đây là phân tích hậu nghiệm.
 
 \begin{table}[h]\centering\small
 \caption{Khâu hỏng đầu tiên trong 69 câu trả lời sai của nhánh suy dẫn đầy đủ, tập chính.}\label{tab:stage}
@@ -232,7 +234,7 @@ Công thức đúng, sai số liệu hoặc phép tính & 7 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Trên CLADDER.} Suy dẫn đầy đủ hơn nêu thẳng công thức 5,2 điểm \cih{2,6}{8,6}. Toàn bộ phần này đến từ loại chọn tập back-door, nơi hai nhánh đạt 100,0 và 53,4\%. Bỏ loại đó, chênh lệch là $-1,0$ điểm \cih{$-$4,3}{2,7}. CLADDER thường chỉ cho đúng những số mà công thức cần, nên phần lớn câu hỏi ở đây không đòi hỏi chọn công thức. ETT tăng từ 38,8 lên 91,8, nhưng nhánh chỉ đáp án cũng đạt 89,8, nên phần tăng này đến từ việc được huấn luyện. So với engine kèm bộ đọc, mô hình một mình chênh 2,5 điểm \cih{$-$1,5}{6,1}, tức chưa đo được khác biệt.
+\paragraph{Trên CLADDER.} Suy dẫn đầy đủ hơn nêu thẳng công thức 5,2 điểm \cih{2,6}{8,6}. Toàn bộ phần này đến từ loại chọn tập back-door, nơi hai nhánh đạt 100,0 và 53,4\%. Bỏ loại đó, chênh lệch là $-1{,}0$ điểm \cih{$-$4,3}{2,7}. CLADDER thường chỉ cho đúng những số mà công thức cần, nên phần lớn câu hỏi ở đây không đòi hỏi chọn công thức. ETT tăng từ 38,8 lên 91,8, nhưng nhánh chỉ đáp án cũng đạt 89,8, nên phần tăng này đến từ việc được huấn luyện. So với engine kèm bộ đọc, mô hình một mình chênh 2,5 điểm \cih{$-$1,5}{6,1}, tức chưa đo được khác biệt.
 
 \subsection{Sự cố và cách xử lý}
 Ở lần chạy đầu, phần huấn luyện của nhánh suy dẫn đầy đủ bị cắt ở bước 194 trên 263 do giới hạn thời gian. Sau đó lô đánh giá đầu tiên làm tràn bộ nhớ GPU, nên nhánh này không có số liệu nào và phải chạy lại đủ 263 bước. Cùng lúc phát hiện nhánh nêu thẳng công thức bỏ trống 116 trên 400 câu, dừng ở đúng chỗ lời giải mẫu cỡ lớn dừng lại. Đây là bất lợi do thiết kế.
@@ -247,10 +249,10 @@ Phán quyết trên lấy từ Qwen3-8B seed 0. Hai lần lặp trên Llama-3.1-
 
 \textbf{Với hội nghị hạng A*.} Chưa đủ. Vai trò của phần tìm kiếm trong bài toán có tính số mới được xác nhận ở một mô hình và một seed, chưa đo trên tập niêm phong, và chưa có kết quả tốt nào trên dữ liệu thật. Dạy bằng lời giải từng bước và chia nhỏ bước đã có tiền lệ, trong đó có CauGym và RLCausal cho suy luận nhân quả. Phần có thể là đóng góp là thước đo cặp cùng phân phối khác một mũi tên, cùng bằng chứng rằng viết ra phần tìm kiếm là điều kiện để mô hình dùng được đồ thị ở cỡ chưa học. Phần thứ hai còn chờ nhân bản.
 
-\textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 115 nằm trên tập phát triển. Vòng 110, 111, nhánh chính của vòng 115 và cả hai nhánh của Llama ở vòng 114 chỉ có một seed, nên con số 34,7 so một seed với một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai, riêng tập chính của vòng 115 chỉ có 14,5\%.
+\textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 115 nằm trên tập phát triển. Vòng 110, 111, nhánh chính của vòng 115 và cả hai nhánh của Llama ở vòng 114 chỉ có một seed, nên con số 34,7 so một seed với một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai, riêng tập chính của vòng 115 chỉ có 14,5\%. Nhánh nêu thẳng công thức có cùng câu hỏi và cùng số bước huấn luyện, nhưng có thể cần nhiều dữ liệu hơn mới học được cách chọn công thức. Nhánh chỉ đáp án với 6000 câu cũng gần 0, điều này làm giảm chứ không loại bỏ khả năng đó.
 
 \section{Kế hoạch}
-Việc đầu tiên là đọc hai lần lặp của vòng 115. Nếu cả ba lần chạy cùng đạt, một tập niêm phong mới cho loại cặp này được dựng và đăng ký cho một lần đo duy nhất. Chỗ cải tiến rõ nhất là buộc mô hình luôn viết phần tìm kiếm ở đồ thị lớn. Việc tiếp theo là nối hướng tự suy luận với dữ liệu thật. Trong 47 câu phát triển của CausalReasoningBenchmark, không câu nào nêu sẵn đồ thị, nên mô hình hiện tại chưa áp dụng trực tiếp được.
+Việc đầu tiên là đọc hai lần lặp của vòng 115. Nếu cả ba lần chạy cùng đạt, một tập niêm phong mới cho loại cặp này được dựng và đăng ký cho một lần đo duy nhất. Chỗ cải tiến rõ nhất là buộc mô hình luôn viết phần tìm kiếm, ở mọi cỡ. Việc tiếp theo là nối hướng tự suy luận với dữ liệu thật. Trong 47 câu phát triển của CausalReasoningBenchmark, không câu nào nêu sẵn đồ thị, nên mô hình hiện tại chưa áp dụng trực tiếp được.
 
 Có hai phương án. Phương án thứ nhất lấy đồ thị nhân quả đã công bố, giữ tên biến thật và diễn đạt tự do; rủi ro là mô hình đã nhớ đồ thị nổi tiếng. Phương án thứ hai để mô hình đọc mô tả nghiên cứu, viết bảng vai trò và thời điểm của từng biến, rồi suy luận trên bảng đó; rủi ro là sai ở bước dựng bảng làm hỏng mọi bước sau. Cả hai phải qua một cổng đo trần trên CPU trước khi dùng GPU.
 

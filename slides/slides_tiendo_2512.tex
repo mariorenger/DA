@@ -74,7 +74,7 @@
 \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
 \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
 \end{tabular}}
-\date{Số liệu chốt lúc 17 giờ ngày 25/12/2026}
+\date{Số liệu chốt lúc 16 giờ 30 ngày 25/12/2026}
 \begin{document}
 \begin{frame}[plain,noframenumbering]\titlepage\end{frame}
 
@@ -473,7 +473,9 @@ Cả ba giả thuyết đạt. Suy dẫn đầy đủ hơn nêu thẳng công th
 \vspace{4pt}
 
 Hai đối chứng đúng trên 96\% tập kiểm soát và dưới 8\% trên cặp chính, giống hành vi luôn lấy hiệu thô. Suy dẫn đầy đủ ngang engine kèm bộ đọc trên CLADDER, chênh $+2{,}5$ \ci{-1{,}5}{6{,}1}.
-\chot{Mô hình chỉ học lời giải ở 3 đến 6 biến. Đây là kết quả của một mô hình và một seed.}
+\vspace{4pt}
+
+Trên cặp 5 và 6 biến, cỡ đã học lời giải, hai nhánh đạt 85,0 và 8,3\%. Đối chứng thất bại ngay ở cỡ này, nên mức hơn 60 điểm đo lợi ích của việc viết tìm kiếm. Khả năng sang cỡ mới nằm ở chỗ nhánh đầy đủ còn 67,5 từ 85,0. Tất cả đo trên \textbf{một mô hình và một seed}.
 \end{frame}
 
 \begin{frame}{Hơn nửa số câu sai là do mô hình bỏ phần tìm kiếm rồi đoán}
@@ -509,11 +511,11 @@ Tất cả & 400 & 82,8 \\
 \vspace{6pt}
 
 \normalsize
-Ở 68 câu, mô hình không có tìm kiếm hoàn chỉnh, thường nêu ngay kết luận sau phần số liệu, và chỉ đúng ngang mức đoán. Nguyên nhân có thể là lời giải mẫu ở 7 đến 9 biến dừng sau phần số liệu. Điều này chưa được kiểm tra.
+Ở 68 câu, mô hình không có tìm kiếm hoàn chỉnh, thường nêu ngay kết luận sau phần số liệu, và chỉ đúng ngang mức đoán. Tính cả tập nhỏ, tỷ lệ này là 10,0, 11,7, 14,2, 23,1 và 13,6\% ở 5, 6, 7, 8 và 9 biến. Nó không nhảy vọt giữa cỡ đã học và chưa học, nên nguyên nhân chưa rõ.
 \vspace{4pt}
 
 Quy tắc đơn giản tốt nhất, viết tay và được cho sẵn đồ thị đúng, giải được 59\% cặp. Mô hình hơn quy tắc này 8,3 điểm \ci{0{,}7}{16{,}3}. Ở 28 cặp mà quy tắc luôn sai, mô hình đúng 50,0\% \ci{32{,}1}{67{,}9}.
-\chot{Cải tiến kế tiếp là buộc mô hình luôn bắt đầu tìm kiếm ở cỡ lớn. Phân tích này làm sau phán quyết.}
+\chot{Cải tiến kế tiếp là buộc mô hình luôn viết phần tìm kiếm, ở mọi cỡ. Phân tích này làm sau phán quyết.}
 \end{frame}
 
 \begin{frame}{Trên CLADDER, tìm kiếm chỉ giúp loại câu phải chọn tập hiệu chỉnh}
@@ -621,7 +623,7 @@ Dữ liệu thật & Hướng chọn đặc tả không nhân bản; hướng t�
 \textbf{Số lần lặp.} Vòng 110, 111 và nhánh chính của vòng 115 mới có một mô hình và một seed. Với Llama, cả nhánh suy dẫn lẫn baseline đều chỉ có một seed, nên con số 34,7 so một seed với một seed.
 \vspace{5pt}
 
-\textbf{Chất lượng lời giải.} Chưa tới 60\% lời giải trên đồ thị lớn hoàn toàn không có dòng sai.
+\textbf{Chất lượng lời giải.} Chưa tới 60\% lời giải trên đồ thị lớn hoàn toàn không có dòng sai, riêng cặp chính của vòng 115 chỉ 14,5\%.
 \vspace{5pt}
 
 \textbf{Công suất thống kê.} Với 200 cặp, nửa độ rộng khoảng tin cậy khoảng 8 đến 9 điểm. Một mức tăng thật đúng 10 điểm có khoảng một nửa khả năng bị bỏ lỡ.
