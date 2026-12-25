@@ -454,3 +454,7 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Các arm đã xong, độ chính xác theo cặp trên 200 cặp 7 đến 9 biến: direct 5,0; chỉ đáp án 2,5; thinking chưa huấn luyện 2,0 (50 cặp). Trên tập agree, arm chỉ đáp án đúng 98,7, tức là hành xử như luôn lấy hiệu thô. CLADDER 440 câu: direct 85,9, chỉ đáp án 74,3, chưa huấn luyện 73,9.
 - direct bỏ trống 116/400 câu lớn vì dừng ngay sau phần số. Đã đăng ký quy tắc nối tiếp giống nhau cho hai arm trước khi có kết quả của local.
 - Dữ liệu: `results/alltrace_r115/`.
+
+## 25/12/2026 (05:35 UTC): người dùng cho dùng mario123475 và m81extend
+- Quota còn lại trước khi đẩy: mario 12,9 giờ, m81 13,6 giờ, ngpnguyen 15,6 giờ, nguyenpn 5,5 giờ; làm mới lúc 00:00 UTC 26/12. Không có kernel nào khác đang chạy trên hai tài khoản mới.
+- Đẩy sớm ba kernel lặp lại của Round 115 (Llama-3.1-8B, Qwen seed 1, và arm chỉ đáp án của cả hai). Đăng ký trong REVIEW.md trước khi đẩy; verdict vẫn chỉ đọc từ Qwen seed 0.
