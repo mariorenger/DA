@@ -91,7 +91,7 @@ Câu hỏi & Kết quả đo được & Trạng thái \\
 Mô hình có tự suy luận trên đồ thị lớn hơn lúc học không? & Qwen3-8B đạt 86,0 và 91,3\%, Llama-3.1-8B đạt 92,0\% trên cặp 7 đến 10 biến, dù chỉ học suy luận ở 4 đến 6 biến & Có, trên tập phát triển \\
 Cách viết lời giải có quan trọng không? & Tìm kiếm từng bước hơn liệt kê đường 29,3 điểm \ci{20{,}0}{38{,}7} & Có, một seed \\
 Có hơn mô hình chỉ học đáp án không? & Llama hơn 34,7 điểm; Qwen hơn 13,3 điểm, dưới ngưỡng 15 đã đăng ký & Đạt ở một trên hai mô hình \\
-Tìm kiếm có cần khi phải chọn công thức và tính số không? & Các đối chứng chỉ đạt 2 đến 5\%; nhánh chính đang chạy lại & \hl{Chưa có kết quả} \\
+Tìm kiếm có cần khi phải chọn công thức và tính số không? & Chỉ đáp án 2,5\%; nêu thẳng công thức 5,0\%, số tạm; nhánh chính đang chạy lại & \hl{Chưa có kết quả} \\
 Có dùng được trên dữ liệu thật không? & Hướng thử ngày 22/12 không nhân bản ở mô hình thứ hai & Chưa \\
 \bottomrule
 \end{tabularx}
@@ -174,7 +174,7 @@ Số câu & 89 & 56 & 40 & 8 & 5 \\
 \end{tabularx}
 \vspace{4pt}
 
-\normalsize Trong 199 câu tổng hợp, 56 lời giải có ít nhất một bước sai nhưng chỉ 7 đáp án sai. Lọc hay thưởng theo đáp án sẽ để lọt phần lớn lời giải sai.
+\normalsize Bảng gồm 198 trong 199 câu tổng hợp đã chấm. Trên 199 câu này, 56 lời giải có ít nhất một bước sai nhưng chỉ 7 đáp án sai. Lọc hay thưởng theo đáp án sẽ để lọt phần lớn lời giải sai.
 \chot{Giả thuyết: một dòng phải tóm cả đồ thị thì mô hình đoán theo khuôn quen. Nếu mỗi dòng chỉ cần vài dòng ngay trước nó, mô hình có thể thật sự tính.}
 \end{frame}
 
@@ -308,7 +308,7 @@ Ba ngưỡng về mức không đạt với khoảng cách nhỏ: đọc đúng 
 \chot{Đây là bằng chứng rõ nhất rằng cách viết lời giải quyết định khả năng suy luận ở cỡ chưa học. Hạn chế: một mô hình, một seed.}
 \end{frame}
 
-\begin{frame}{Vòng 112 và 113: đọc từng câu đưa cả hai mô hình qua mốc 80\% trên đồ thị lớn}
+\begin{frame}{Vòng 112 và 113: kết quả trên đồ thị lớn lặp lại ở hai mô hình và hai seed}
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
 \toprule
@@ -345,7 +345,7 @@ Cả hai phán quyết đúng với đồ thị thật & 259 / 300 \\
 \vspace{5pt}
 
 \normalsize
-Hai dòng đầu cho thấy đáp án phụ thuộc vào lời giải đã viết. Dòng cuối là mặt trái: gần một nửa số đáp án đúng đi kèm một dòng sai không ảnh hưởng tới kết luận, trong đó 40 lời giải ghi sai đồ thị.
+Hai dòng đầu phù hợp với việc đáp án được rút ra từ lời giải đã viết. Dòng cuối là mặt trái: gần một nửa số đáp án đúng đi kèm một dòng sai không ảnh hưởng tới kết luận, trong đó 40 lời giải ghi sai đồ thị.
 \chot{Đây là quan sát sau khi có kết quả và mang tính tương quan. Muốn khẳng định quan hệ nhân quả cần can thiệp trực tiếp vào dòng đồ thị lúc mô hình đang trả lời.}
 \end{frame}
 
@@ -421,7 +421,7 @@ Nơi quy tắc đúng, hai nhánh gần như ngang nhau. Nơi quy tắc sai, nh�
 nên đảo cạnh giữ nguyên phân phối đồng thời, trong khi hiệu ứng can thiệp đổi dấu.
 \vspace{2pt}
 
-\textbf{Biến đánh lạc hướng.} Đề còn cho số liệu theo $V$. Hiệu chỉnh theo $V$ ở câu thứ hai cho $0{,}19\cdot0{,}04+0{,}81\cdot(-0{,}28)=-0{,}22$, tức là sai dấu.
+Cặp trong hình có 6 biến, thuộc tập phụ cỡ nhỏ. \textbf{Biến đánh lạc hướng.} Đề còn cho số liệu theo $V$. Hiệu chỉnh theo $V$ ở câu thứ hai cho $0{,}19\cdot0{,}04+0{,}81\cdot(-0{,}28)=-0{,}22$, tức là sai dấu.
 \end{frame}
 
 \begin{frame}{So với nêu thẳng công thức mới biết phần tìm kiếm có đóng góp hay không}
@@ -449,10 +449,10 @@ Phụ thứ hai & Hơn mô hình chưa huấn luyện ít nhất 5 điểm trên
 \end{tabularx}
 \vspace{4pt}
 
-\normalsize Tập kiểm soát gồm 75 câu mà hiệu thô và hiệu đã hiệu chỉnh cùng dấu. Nó bắt được mô hình thắng cặp chỉ bằng cách đảo dấu. Quy tắc đơn giản tốt nhất đã thử giải được 60\% cặp chính.
+\normalsize Tập kiểm soát gồm 75 câu mà hiệu thô và hiệu đã hiệu chỉnh cùng dấu. Quy tắc luôn đảo dấu hiệu thô được 100\% trên cặp chính và 0\% trên tập kiểm soát. Ngoài quy tắc đó, quy tắc đơn giản tốt nhất được 60\% cặp chính.
 \end{frame}
 
-\begin{frame}{Ba đối chứng đã xong gần như không giải được cặp nào}
+\begin{frame}{Các đối chứng gần như không giải được cặp nào, số của một nhánh còn tạm thời}
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}
 \toprule
@@ -469,11 +469,11 @@ Engine kèm bộ đọc & & & 88,6 \\
 \vspace{5pt}
 
 \normalsize
-Nhánh chỉ đáp án đúng 98,7\% trên tập kiểm soát và gần 0 trên cặp chính. Đó đúng là hành vi của quy tắc luôn lấy hiệu thô. Nhánh nêu thẳng công thức tính đúng 96,4\% khi công thức đúng, nhưng chỉ chọn đúng công thức ở 34,8\% số câu.
+Nhánh chỉ đáp án đúng 98,7\% trên tập kiểm soát và gần 0 trên cặp chính. Đó đúng là hành vi của quy tắc luôn lấy hiệu thô. Nhánh nêu thẳng công thức viết công thức ở 279 trên 400 câu và chỉ đúng 49,8\% trong số đó. Nó chọn hiệu thô 110 lần ở câu thứ nhất và 117 lần ở câu thứ hai của cặp, tức là lựa chọn gần như không đổi theo đồ thị. Khi công thức đúng, phép tính đúng 96,4\%. Trên tập kiểm soát, nhánh này chỉ trả lời 60\% số câu.
 \vspace{4pt}
 
-Trên CLADDER, nêu thẳng công thức hơn mô hình chưa huấn luyện 12,0 điểm \ci{5{,}6}{17{,}0}. Mức tăng này không cần tới phần tìm kiếm, nên không phải bằng chứng cho ý tưởng chính.
-\chot{Số học không phải nút thắt. Chỗ khó là chọn đúng công thức từ đồ thị.}
+Trên CLADDER, nêu thẳng công thức hơn mô hình chưa huấn luyện 12,0 điểm \ci{5{,}6}{17{,}0}. Mức tăng này không cần phần tìm kiếm nên không phải bằng chứng cho ý tưởng chính.
+\chot{Số học không phải nút thắt. Chỗ khó là chọn công thức theo đồ thị.}
 \end{frame}
 
 \begin{frame}{Trên CLADDER, mức tăng tập trung ở ETT và phản thực tất định}
@@ -497,7 +497,7 @@ Collider bias & 4 & 25,0 & 25,0 & 100,0 \\
 \vspace{4pt}
 
 \normalsize
-Chọn tập back-door vẫn ở 53,4\%, gần mức đoán, vì loại câu này cần phần tìm kiếm mà nhánh nêu thẳng công thức không có. Hiệu ứng trực tiếp và explaining away giảm 13,3 điểm, mỗi loại chỉ có 15 câu.
+ETT góp 5,7 và phản thực tất định góp 4,1 trong 12,0 điểm tăng. Nhánh chỉ đáp án cũng đạt 89,8\% ở ETT, nên phần tăng này đến từ việc được huấn luyện chứ không từ lời giải. Chọn tập back-door vẫn ở 53,4\%, gần mức đoán. Hiệu ứng trực tiếp và explaining away giảm 13,3 điểm, mỗi loại chỉ có 15 câu.
 \end{frame}
 
 \begin{frame}{Nhánh chính lỗi vì ước lượng sai tài nguyên, thay đổi được ghi trước khi chạy lại}
@@ -573,7 +573,7 @@ Dữ liệu thật & Hướng chọn đặc tả không nhân bản; hướng t�
 \textbf{Đường tắt trong thước đo.} Trên E4a, một quy tắc chỉ nhìn cha của $X$ giải được 71,3\% cặp và một quy tắc dài hơn giải được 88,0\%. Trên đồ thị lớn hai con số là 57,3 và 56,0\%. Vì vậy điểm E4a cao chưa chứng minh mô hình theo được collider.
 \vspace{5pt}
 
-\textbf{Số lần lặp.} Vòng 110 và 111 chỉ có một mô hình và một seed. Baseline của Llama có một seed.
+\textbf{Số lần lặp.} Vòng 110 và 111 chỉ có một mô hình và một seed. Với Llama, cả nhánh suy dẫn lẫn baseline đều chỉ có một seed, nên con số 34,7 so một seed với một seed.
 \vspace{5pt}
 
 \textbf{Chất lượng lời giải.} Chưa tới 60\% lời giải trên đồ thị lớn hoàn toàn không có dòng sai.

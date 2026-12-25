@@ -461,4 +461,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 
 ## 25/12/2026 (05:37 UTC): ngừng dùng nguyenpn và ngpnguyen
 - Người dùng yêu cầu chỉ chạy nốt lượt hiện tại (R115_c). Các kernel sau chỉ dùng mario123475 và m81extend.
-- 2026-12-25 07:00 UTC: viết slide tiến độ `slides/slides_tiendo_2512.pdf` (29 trang) và báo cáo `docs/bao_cao_tien_do/bao_cao_tien_do_2512.pdf` (8 trang) cho Round 107 đến 115, hình dùng chung `slides/figs/fig_td_*.tex`. Số lấy từ REVIEW.md; Round 115 ghi rõ là chưa có phán quyết, cần cập nhật khi R115_c xong.
+- 2026-12-25 06:50 UTC: viết slide tiến độ `slides/slides_tiendo_2512.pdf` (29 trang) và báo cáo `docs/bao_cao_tien_do/bao_cao_tien_do_2512.pdf` (8 trang) cho Round 107 đến 115, hình dùng chung `slides/figs/fig_td_*.tex`. Số lấy từ REVIEW.md; Round 115 ghi rõ là chưa có phán quyết, cần cập nhật khi R115_c xong.
+- 2026-12-25, mô tả thêm cho Round 115 (`tools/r115_formula_choice.py`, chỉ dùng đầu ra đã lưu, không đổi phán quyết): nhánh direct viết công thức ở 279/400 câu của tập chính, đúng 139 (49,8% trên câu có công thức, 34,8% trên tất cả); chọn hiệu thô 110 lần ở câu a và 117 lần ở câu b, tức là gần như không đổi theo đồ thị. Trong +12,0 trên CLADDER, ett góp 5,7 và det-counterfactual góp 4,1; nhánh ans cũng đạt 89,8 ở ett.
