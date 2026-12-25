@@ -549,12 +549,12 @@ def main(a):
         if name in ("big", "small", "main", "hard", "check"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     if a.pairs_file:                 # Round 116: a sealed file instead of the development sets, opened only when the adapter reproduces its saved answers
-        import gzip
+        import glob; one = lambda p: (lambda g: g[0] if len(g) == 1 else (_ for _ in ()).throw(AssertionError((p, g))))(sorted(glob.glob(p, recursive=True)))
         P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
-        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(a.saved_items).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
-        raw = gzip.open(a.pairs_file, "rt").read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
+        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
+        raw = open(one(a.pairs_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
         for name in ("main", "agree", "hard"): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], 2200)
-    for name, v in ({} if a.pairs_file else EVAL).items():
+    for name, v in ({} if a.pairs_file or a.cladder_from else EVAL).items():
         P = twins(*v)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P if name != "agree" or p[k]["rule"] == "back-door"], 1300 if name == "small" else 2200)      # agree: only the questions that need an adjustment
     if not a.cladder_n: return
     rec = inputs()["llama"]; f = load("full_v1.5_default.csv"); f["id"] = f["id"].astype(str); f = f.set_index("id"); ids = list(rec); random.Random(115).shuffle(ids)
