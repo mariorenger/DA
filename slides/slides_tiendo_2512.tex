@@ -74,7 +74,7 @@
 \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
 \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
 \end{tabular}}
-\date{Số liệu chốt lúc 22 giờ 35 ngày 25/12/2026}
+\date{Số liệu chốt lúc 22 giờ 38 ngày 25/12/2026}
 \begin{document}
 \begin{frame}[plain,noframenumbering]\titlepage\end{frame}
 
@@ -92,7 +92,7 @@ Cách viết lời giải có quan trọng không? & Tìm kiếm từng bước 
 Có hơn mô hình chỉ học đáp án không? & Llama hơn 34,7 điểm; Qwen hơn 13,3, dưới ngưỡng 15 & Một trên hai mô hình \\
 Tìm kiếm có cần khi phải chọn công thức và tính số không? & Có tìm kiếm đúng 67,5; 80,5 và 89,0\% cặp ở ba lần chạy; nêu thẳng công thức 7,5; 5,0 và 21,5\% & Có, nhân bản ở hai mô hình \\
 Kết quả đó có đứng trên tập niêm phong không? & Tìm kiếm hơn 58,0 điểm ở cả Qwen3-8B và Llama trên cặp chính; hơn 54,0 và 49,0 điểm trên cặp khó & Có, bốn giả thuyết đạt \\
-Có dùng được trên dữ liệu thật không? & Chọn đặc tả không nhân bản; hai cách nối mới không qua cổng CPU & Chưa \\
+Có dùng được trên dữ liệu thật không? & Chọn đặc tả không nhân bản; ba cách nối mới không qua cổng CPU & Chưa \\
 \bottomrule
 \end{tabularx}
 \chot{Kết quả đứng vững trên tập niêm phong tổng hợp ở hai mô hình. Còn thiếu dữ liệu thật.}
@@ -669,7 +669,7 @@ Mô hình tự suy luận, không engine & Engine vắng mặt lúc trả lời;
 Đồ thị lớn hơn và hai mô hình & 86,0; 91,3; 92,0\% trên tập phát triển; vòng 116 đạt trên tập niêm phong & Đạt \\
 Hơn baseline mạnh & Vòng 114: Llama $+34{,}7$, Qwen $+13{,}3$ dưới ngưỡng. Tập niêm phong: $+58{,}0$ ở cả hai so với nêu thẳng công thức; Qwen chưa hơn quy tắc đơn giản mạnh nhất trên cặp chính & Đạt một phần \\
 Nhiều loại câu hỏi nhân quả & 88,9 và 90,3\% trên 660 câu CLADDER mới; chín loại không thấp hơn lúc chưa huấn luyện, riêng collider bias kém đi & Đạt một phần \\
-Dữ liệu thật & Chọn đặc tả không nhân bản; hai cổng CPU của hướng tự suy luận không đạt & Chưa đạt \\
+Dữ liệu thật & Chọn đặc tả không nhân bản; ba cổng CPU của hướng tự suy luận không đạt & Chưa đạt \\
 \bottomrule
 \end{tabularx}
 \vspace{2pt}
@@ -697,8 +697,8 @@ Dữ liệu thật & Chọn đặc tả không nhân bản; hai cổng CPU của
 \textbf{Công suất thống kê.} Với 200 cặp, nửa độ rộng khoảng tin cậy khoảng 8 đến 9 điểm. Một mức tăng thật đúng 10 điểm có khoảng một nửa khả năng bị bỏ lỡ.
 \end{frame}
 
-\begin{frame}{Hai cách nối với dữ liệu thật đều dừng ở cổng CPU, không tốn giờ GPU}
-Mỗi cách có một cổng với ngưỡng ghi trước. Cả hai đều không đạt.
+\begin{frame}{Ba cách nối với dữ liệu thật đều dừng ở cổng CPU, không tốn giờ GPU}
+Mỗi cách có một cổng với ngưỡng ghi trước. Cả ba đều không đạt.
 \vspace{1pt}
 
 \small
@@ -708,37 +708,38 @@ Cổng & Ngưỡng & Kết quả \\
 \midrule
 Bảng vai trò của biến trên 47 câu CausalReasoning\-Benchmark & Thay tập hiệu chỉnh bằng tập đúng phải tăng ít nhất 10 điểm ở cả hai mô hình & Qwen3-8B $+8{,}5$ \ci{0{,}0}{19{,}1}, Llama $0{,}0$ \\
 Mạng nhân quả đã công bố, tên biến thật & Ít nhất 15 họ mạng có cặp câu đảo đáp án & 1 họ mạng \\
+Chọn thiết kế nghiên cứu, 171 câu & Cho sẵn thiết kế đúng phải tăng 5 điểm ở cả hai; quy tắc rẻ không hơn mô hình quá 5 điểm & Qwen3-8B $+12{,}3$, Llama $+2{,}3$; bộ đếm từ đúng 75,0\%, mô hình tốt nhất 59,7\% \\
 \bottomrule
 \end{tabularx}
 \vspace{2pt}
 
 \normalsize
-\textbf{Nghiên cứu thật hỏng ở bước sớm hơn.} Trường sai đầu tiên thường là loại thiết kế nghiên cứu, 16 trên 47 câu ở Qwen3-8B và 17 ở Llama. Ở 38 câu thật sự cần chọn tập hiệu chỉnh, quy tắc lấy mọi cột còn lại đã đúng cả 38, nên phần tìm kiếm đường back-door không còn gì để thêm.
+\textbf{Nghiên cứu thật hỏng ở bước sớm hơn tập hiệu chỉnh.} Trường sai đầu tiên thường là loại thiết kế nghiên cứu. Ở 38 câu thật sự cần chọn tập hiệu chỉnh, quy tắc lấy mọi cột còn lại đã đúng cả 38.
 \vspace{1pt}
 
-\textbf{Đảo dấu hiếm trong mạng công bố.} Điều kiện đồ thị và cỡ thỏa ở 12 họ mạng, nhưng hiệu thô và hiệu đã hiệu chỉnh hầu như luôn cùng dấu. Cổng này chưa xét độ lớn của sai lệch.
+\textbf{Bước chọn thiết kế lại giải được bằng đếm từ.} Bộ phân loại đếm từ chỉ học 47 câu mà hơn mô hình 8B 15,3 điểm, nên một mức tăng sau huấn luyện không chứng minh được suy luận nhân quả.
 \end{frame}
 
-\begin{frame}{Bước tiếp theo là dạy mô hình chọn thiết kế nghiên cứu, qua cổng CPU trước}
-Câu hỏi mới giữ nguyên ý của vòng 115: viết ra các bước kiểm tra rồi mới gọi tên thiết kế, so với gọi tên ngay. Các bước gồm quy tắc phân bổ can thiệp, thời điểm đo, ngưỡng cắt và biến công cụ.
-\vspace{5pt}
+\begin{frame}{Đề xuất chốt phạm vi luận văn và chạy một vòng củng cố cuối}
+Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Luận văn nên trình bày kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính và nêu dữ liệu thật là giới hạn mở, kèm ba cổng âm làm bằng chứng.
+\vspace{6pt}
+
+Còn hai câu hỏi mà người phản biện sẽ hỏi và một vòng thí nghiệm trả lời được.
+\vspace{4pt}
 
 \small
-\begin{tabularx}{\textwidth}{@{}P{4.2cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}XXP{4.6cm}@{}}
 \toprule
-Kiểm tra trên CPU & Dừng khi \\
+Câu hỏi & Cách trả lời & Kết quả làm yếu luận điểm \\
 \midrule
-Cho sẵn thiết kế đúng & Đặc tả đúng hoàn toàn không tăng đủ ngưỡng \\
-Quy tắc từ khóa và lớp đa số & Quy tắc rẻ đã gần bằng trần \\
-Đọc các câu sai thiết kế & Bản mô tả không đủ thông tin để xác định thiết kế \\
-Bộ dữ liệu thật thứ hai & Không tìm được bộ có nhãn thiết kế và chưa mở \\
+Nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu? & Cho nhánh đó nhiều câu huấn luyện hơn với cùng tổng số token & Khoảng cách 58 điểm thu hẹp mạnh \\
+Collider bias kém đi có phải do dữ liệu lệch? & Cân bằng hai kết luận trong dữ liệu huấn luyện & Loại này vẫn kém lúc chưa huấn luyện \\
 \bottomrule
 \end{tabularx}
-\vspace{5pt}
+\vspace{4pt}
 
 \normalsize
-Toàn bộ CausalReasoningBenchmark đã được mở ở các vòng trước nên từ nay chỉ dùng để phát triển. Kết luận về dữ liệu thật cần một bộ thứ hai.
-\chot{Nếu cổng không đạt, luận văn trình bày kết quả niêm phong trên dữ liệu tổng hợp và nêu dữ liệu thật là giới hạn mở.}
+Vòng này cần tập niêm phong mới vì tập của vòng 116 đã mở. Ngưỡng được ghi trước khi chạy như các vòng khác.
 \end{frame}
 
 \appendix

@@ -36,12 +36,12 @@
 \input{../../slides/figs/fig_td_macros}
 \title{Dạy mô hình ngôn ngữ tự suy luận nhân quả trên đồ thị\\[4pt]\large Báo cáo tiến độ từ 22 đến 25 tháng 12 năm 2026}
 \author{Học viên: Nguyễn Nam Hán\\ Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Kim Anh}
-\date{Số liệu chốt lúc 22 giờ 35 ngày 25/12/2026}
+\date{Số liệu chốt lúc 22 giờ 38 ngày 25/12/2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}\noindent
-Giai đoạn này chuyển từ hệ thống dùng engine nhân quả sang mô hình ngôn ngữ tự suy luận. Mô hình 8 tỷ tham số được dạy bằng lời giải viết thành các bước tìm kiếm nhỏ trên đồ thị. Phần suy luận chỉ được dạy ở đồ thị 4 đến 6 biến. Trên 150 cặp đồ thị 7 đến 10 biến, Qwen3-8B đạt 86,0 và 91,3\% ở hai seed, Llama-3.1-8B đạt 92,0\%. So với baseline học thẳng đáp án từ 6000 câu, Llama hơn 34,7 điểm và Qwen3-8B hơn 13,3 điểm, thấp hơn ngưỡng 15 điểm đã đăng ký. Vòng 115 kiểm tra liệu phần tìm kiếm có thật sự cần thiết khi hai câu có số liệu giống hệt nhau. Nhánh viết đầy đủ phần tìm kiếm đúng 67,5\% cặp, nhánh nêu thẳng công thức 7,5\%, nhánh chỉ đáp án 2,5\%. Trên 440 câu CLADDER đủ mười loại, nhánh đầy đủ đạt 91,1\%, hơn mô hình chưa huấn luyện 17,3 điểm. Các số trên thuộc Qwen3-8B seed 0. Hai lần lặp cho cùng kết luận: nhánh tìm kiếm đúng 80,5\% ở Qwen3-8B seed 1 và 89,0\% ở Llama-3.1-8B, so với 5,0 và 21,5\% của nhánh nêu thẳng công thức. Trên tập niêm phong của vòng 116, viết tìm kiếm hơn nêu thẳng công thức 58,0 điểm ở cả Qwen3-8B và Llama-3.1-8B, và cả bốn giả thuyết đã đăng ký đều đạt. Mô hình không suy luận tốt hơn engine, và loại câu collider bias kém đi sau khi huấn luyện. Toàn bộ kết quả của hướng mới nằm trên dữ liệu tổng hợp. Hướng thử trên nghiên cứu thật ngày 22/12 không nhân bản ở mô hình thứ hai, và hai cách nối mới với dữ liệu thật không qua cổng kiểm tra trên CPU.
+Giai đoạn này chuyển từ hệ thống dùng engine nhân quả sang mô hình ngôn ngữ tự suy luận. Mô hình 8 tỷ tham số được dạy bằng lời giải viết thành các bước tìm kiếm nhỏ trên đồ thị. Phần suy luận chỉ được dạy ở đồ thị 4 đến 6 biến. Trên 150 cặp đồ thị 7 đến 10 biến, Qwen3-8B đạt 86,0 và 91,3\% ở hai seed, Llama-3.1-8B đạt 92,0\%. So với baseline học thẳng đáp án từ 6000 câu, Llama hơn 34,7 điểm và Qwen3-8B hơn 13,3 điểm, thấp hơn ngưỡng 15 điểm đã đăng ký. Vòng 115 kiểm tra liệu phần tìm kiếm có thật sự cần thiết khi hai câu có số liệu giống hệt nhau. Nhánh viết đầy đủ phần tìm kiếm đúng 67,5\% cặp, nhánh nêu thẳng công thức 7,5\%, nhánh chỉ đáp án 2,5\%. Trên 440 câu CLADDER đủ mười loại, nhánh đầy đủ đạt 91,1\%, hơn mô hình chưa huấn luyện 17,3 điểm. Các số trên thuộc Qwen3-8B seed 0. Hai lần lặp cho cùng kết luận: nhánh tìm kiếm đúng 80,5\% ở Qwen3-8B seed 1 và 89,0\% ở Llama-3.1-8B, so với 5,0 và 21,5\% của nhánh nêu thẳng công thức. Trên tập niêm phong của vòng 116, viết tìm kiếm hơn nêu thẳng công thức 58,0 điểm ở cả Qwen3-8B và Llama-3.1-8B, và cả bốn giả thuyết đã đăng ký đều đạt. Mô hình không suy luận tốt hơn engine, và loại câu collider bias kém đi sau khi huấn luyện. Toàn bộ kết quả của hướng mới nằm trên dữ liệu tổng hợp. Hướng thử trên nghiên cứu thật ngày 22/12 không nhân bản ở mô hình thứ hai, và ba cách nối mới với dữ liệu thật không qua cổng kiểm tra trên CPU.
 \end{abstract}
 
 \section{Câu hỏi và cách làm việc}
@@ -302,12 +302,14 @@ Kết luận được phép rút ra là: trên câu hỏi tổng hợp có nêu 
 
 \paragraph{Cái giá của phần tìm kiếm.} Trên tập kiểm soát, Llama thấp hơn nhánh nêu thẳng công thức 13,3 điểm, và 4 trong 12 câu sai không ra được đáp án. Qwen3-8B không viết phần tìm kiếm hoàn chỉnh ở 33 trên 200 câu của cặp chính, chiếm 18 trong 37 câu sai. Cả hai nhận xét là hậu nghiệm.
 
-\section{Hai cổng kiểm tra cho dữ liệu thật}
-Trước khi dùng GPU cho dữ liệu thật, hai cách nối được đo trần trên CPU với ngưỡng ghi trước. Cả hai không đạt và đã đóng.
+\section{Ba cổng kiểm tra cho dữ liệu thật}
+Trước khi dùng GPU cho dữ liệu thật, ba cách nối được đo trần trên CPU với ngưỡng ghi trước. Cả ba không đạt và đã đóng.
 
 \paragraph{Bảng vai trò của biến.} Ý tưởng là để mô hình viết vai trò của từng biến trong nghiên cứu rồi tìm tập hiệu chỉnh. Cổng thay tập hiệu chỉnh trong các đặc tả đã lưu bằng tập đúng và đòi hỏi mức tăng ít nhất 10 điểm ở cả hai mô hình. Trên 47 câu phát triển, Qwen3-8B tăng 8,5 điểm \cih{0,0}{19,1} và Llama tăng 0,0. Trường sai đầu tiên thường là loại thiết kế nghiên cứu, 16 câu ở Qwen3-8B và 17 câu ở Llama. Ở 38 câu thật sự cần chọn tập hiệu chỉnh, quy tắc lấy mọi cột còn lại đã đúng cả 38.
 
 \paragraph{Mạng nhân quả đã công bố.} Cổng đếm số họ mạng có cặp câu cùng số liệu, khác một mũi tên và đáp án ngược nhau. Cần 15 họ, chỉ có 1. Điều kiện đồ thị và cỡ thỏa ở 12 họ, nhưng hiệu thô và hiệu đã hiệu chỉnh hầu như luôn cùng dấu. Cổng chỉ xét câu hỏi có hay không, nên không kết luận gì về độ lớn của sai lệch khi chọn sai công thức.
+
+\paragraph{Chọn thiết kế nghiên cứu.} Vì bước này sai trước, cổng thứ ba hỏi liệu có đáng dạy riêng nó hay không. Trên 171 câu, bầu đa số chọn đúng thiết kế ở 59,6\% \cih{51,2}{67,6} với Qwen3-8B và 60,8\% \cih{53,0}{68,6} với Llama. Khi chỉ giữ các đặc tả có thiết kế đúng, đặc tả đúng hoàn toàn tăng 12,3 điểm \cih{7,5}{17,5} ở Qwen3-8B nhưng chỉ 2,3 điểm \cih{0,6}{4,8} ở Llama, trong khi cần 5 điểm ở cả hai. Một bộ phân loại đếm từ học trên 47 câu đúng 75,0\% \cih{65,4}{84,0} ở 124 câu còn lại, còn mô hình 8B tốt nhất đúng 59,7\%. Một mức tăng sau huấn luyện ở đây vì vậy không chứng minh được suy luận nhân quả.
 
 \section{Đánh giá}
 \textbf{Với luận văn.} Kết quả hiện có đủ làm một chương. Mô hình tự suy luận không cần engine, kết quả lặp lại trên hai mô hình và đứng trên tập niêm phong, có đối chứng về cách viết lời giải và có baseline mạnh.
@@ -317,9 +319,9 @@ Trước khi dùng GPU cho dữ liệu thật, hai cách nối được đo tr�
 \textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 115 nằm trên tập phát triển; chỉ vòng 116 đo trên tập niêm phong, với một seed cho mỗi mô hình. Cặp câu đảo đáp án là phép thử tự tạo và hiếm gặp trong mạng nhân quả đã công bố. Vòng 110, 111 và cả hai nhánh của Llama ở vòng 114 chỉ có một seed, nên con số 34,7 so một seed với một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai, riêng tập chính của vòng 115 ở Qwen3-8B seed 0 chỉ có 14,5\%. Nhánh nêu thẳng công thức có cùng câu hỏi và cùng số bước huấn luyện, nhưng có thể cần nhiều dữ liệu hơn mới học được cách chọn công thức. Nhánh chỉ đáp án với 6000 câu cũng gần 0, điều này làm giảm chứ không loại bỏ khả năng đó.
 
 \section{Kế hoạch}
-Bước hỏng đầu tiên trên nghiên cứu thật là chọn thiết kế nghiên cứu, nên câu hỏi tiếp theo giữ nguyên ý của vòng 115 ở bước đó: viết ra các bước kiểm tra trước khi gọi tên thiết kế có hơn gọi tên ngay hay không. Các bước kiểm tra gồm quy tắc phân bổ can thiệp, thời điểm đo, ngưỡng cắt và biến công cụ.
+Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Đề xuất là chốt phạm vi luận văn: kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính, dữ liệu thật là giới hạn mở, ba cổng âm là bằng chứng cho giới hạn đó.
 
-Hướng này phải qua cổng trên CPU trước. Cổng đo mức tăng khi cho sẵn thiết kế đúng, điểm của quy tắc từ khóa và của lớp đa số, và đọc các câu sai để xem bản mô tả có đủ thông tin hay không. Toàn bộ CausalReasoningBenchmark đã được mở nên từ nay chỉ dùng để phát triển. Kết luận về dữ liệu thật cần một bộ thứ hai có nhãn thiết kế và chưa mở. Nếu cổng không đạt, luận văn trình bày kết quả niêm phong trên dữ liệu tổng hợp và nêu dữ liệu thật là giới hạn mở.
+Còn hai câu hỏi mà một vòng thí nghiệm trả lời được. Câu thứ nhất là nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu; cách trả lời là cho nhánh đó nhiều câu huấn luyện hơn với cùng tổng số token. Câu thứ hai là collider bias kém đi có phải do dữ liệu lệch; cách trả lời là cân bằng hai kết luận trong dữ liệu huấn luyện. Vòng này cần tập niêm phong mới vì tập của vòng 116 đã mở.
 
 \section*{Nơi lưu}
 \sloppy Mã nguồn, đầu ra nguyên văn của mô hình và nhật ký nằm trên nhánh \texttt{claude/crb-spec-selection}. Đăng ký và phán quyết ở \texttt{REVIEW.md}, mục Round 107 đến 116. Các bảng tính lại được trên CPU bằng các script \texttt{analyze\_r110.py} đến \texttt{analyze\_r116.py} trong thư mục \texttt{tools}.

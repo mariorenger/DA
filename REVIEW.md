@@ -3031,3 +3031,10 @@ Question for a later round: does a model that writes the checks first (how treat
 - **G3c-3, the text decides.** 15 questions drawn at random from those where both models name the wrong design are read without the label and without the models' answers, from the text the model saw. The blind reading agrees with the label on at least 10.
 - **G3c-4, a second real set.** The real-data part of CauSciBench has at least 100 questions with a design label that maps to the same classes, from papers that are not in CausalReasoningBenchmark, and no model of this project has answered them. Only labels and paper names are read here.
 Any condition not met: the direction is closed before any GPU, and the thesis states real data as an open limit.
+
+### Gate 3c verdict: NOT MET (G3c-1 and G3c-2), the direction is closed before any GPU (`tools/case_study/gate3c.py`)
+- **G3c-1 not met.** The majority names the design right on 59.6 [51.2, 67.6] (Qwen3-8B) and 60.8 [53.0, 68.6] (Llama) of the 171 questions, so there is room there; but keeping only candidates with the right design raises the full specification by 12.3 [7.5, 17.5] for Qwen3-8B and by 2.3 [0.6, 4.8] for Llama, below the 5 points needed in both.
+- **G3c-2 not met.** On the other 124 questions a bag-of-words classifier trained on 47 examples is right on 75.0 [65.4, 84.0] and the keyword rule on 70.2 [60.8, 79.4], against 59.7 for the better 8B model. Most of what an 8B model gets wrong here is recovered by word counts, so a gain after training would not show causal reasoning.
+- The largest confusion is conditional exogeneity answered as a randomised trial: 25 (Qwen3-8B) and 29 (Llama) of 38 questions, although no text among these questions mentions randomisation or an experiment (keyword check).
+- G3c-3 was not read and G3c-4 was not counted beyond the file size (175 items), since the verdict no longer depends on them. The real-data part of CauSciBench stays unanswered by any model of this project.
+- With gates 3a, 3b and 3c, no route from the written graph search to real data has passed. Per the registration the thesis states real data as an open limit.
