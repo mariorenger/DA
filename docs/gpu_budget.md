@@ -202,5 +202,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 24/12 | ngpnguyen | llm-causal-r115b (R115_b) | 2,8 | 3,0 | Round 115: baseline chỉ đáp án 6000 câu; Qwen3-8B chưa huấn luyện, thinking 6000 token, 50 cặp |
 | 25/12 | nguyenpn | llm-causal-r115c (R115_c) | 5,0 | 6,1 | Round 115 chạy bù: train lại local đủ 263 bước (lần đầu bị cắt giờ và tràn bộ nhớ), đánh giá lại adapter direct với quy tắc nối tiếp (hai GPU) |
 | 25/12 | mario123475 | llm-causal-r115d (R115_d) | 5,5 | 5,1 | Round 115 lặp lại: Llama-3.1-8B, local và direct (hai GPU); quota tuần hết hạn 00:00 UTC 26/12 |
-| 25/12 | m81extend | llm-causal-r115e (R115_e) | 5,5 | | Round 115 lặp lại: Qwen3-8B seed 1, local và direct (hai GPU) |
+| 25/12 | m81extend | llm-causal-r115e (R115_e) | 5,5 | 6,0 | Round 115 lặp lại: Qwen3-8B seed 1, local và direct (hai GPU) |
 | 25/12 | mario123475 | llm-causal-r115f (R115_f) | 3,0 | 2,5 | Round 115 lặp lại: chỉ đáp án, Llama-3.1-8B và Qwen3-8B seed 1 (hai GPU) |

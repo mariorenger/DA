@@ -2946,7 +2946,19 @@ Reading rule: `local` minus `direct` +67.5 [61.0, 74.0] and `local` 97.3 on `agr
 
 Descriptive. `local` is +29.8 [23.1, 36.2] above the best one-look rule (Qwen3-8B seed 0: +8.3) and gets 92.9 [82.1, 100.0] of the 28 pairs that the rule never solves. A search is missing in 6 of 400 questions (Qwen3-8B seed 0: 68), which is most of the gap between the two models. CLADDER: +23.2 [16.2, 29.1] over the untrained model, +7.0 [2.8, 11.0] over `direct`, all of it backadj again (+1.0 [-3.1, 4.3] without), and +10.7 [5.9, 14.4] over the engine with the same Llama as the reader (79.5). This last comparison was not registered.
 
-### Round 116, sealed test of the written search, registered 25/12/2026, 11:55 UTC (R115_e still running, none of its output seen; no model has seen the new set)
+### Round 115 replications, verdict (R115_e, Qwen3-8B seed 1, read 25/12/2026, after the registration of Round 116 was pushed at 11:43 UTC)
+Both arms trained all 263 steps; the continuation rule was used on one main output of `direct` and none of `local`.
+
+| `local` minus `direct`, 200 main pairs | local | direct | ans | difference | local on `agree` | rule met |
+|---|---|---|---|---|---|---|
+| Qwen3-8B seed 0 | 67.5 [60.5, 73.5] | 7.5 [4.0, 11.5] | 2.5 | +60.0 [52.5, 67.0] | 92.0 | yes |
+| Qwen3-8B seed 1 | 80.5 [75.0, 86.0] | 5.0 [2.5, 8.0] | 2.5 | +75.5 [69.5, 81.5] | 98.7 | yes |
+| Llama-3.1-8B | 89.0 [84.5, 93.0] | 21.5 [16.0, 27.5] | 4.0 | +67.5 [61.0, 74.0] | 97.3 | yes |
+
+All three runs meet the registered rule, so **the written search is a replicated contribution** on this kind of question, on development data. The set of Round 116 may be opened.
+Descriptive. Above the best one-look rule: +8.3 [0.7, 16.3], +21.3 [14.2, 28.3], +29.8 [23.1, 36.2]. On the 28 pairs this rule never solves: 50.0, 78.6 [64.3, 92.9], 92.9. Seed 1 leaves the search out in 13 of 400 questions (seed 0: 68), so the skipping depends on the seed. CLADDER 440, seed 1: 91.4 [85.2, 95.3], +17.5 [10.6, 22.9] over the untrained model, +2.7 [-3.2, 7.6] over the engine with the same model as the reader, +5.5 [0.7, 10.4] over `direct` and +0.5 [-4.9, 4.7] without backadj. Small pairs 96.7 against 8.3.
+
+### Round 116, sealed test of the written search, registered 25/12/2026, 11:43 UTC (R115_e still running, none of its output seen; no model has seen the new set)
 Opened only if R115_e meets the reading rule of the Round 115 replications. If it does not, the set stays closed and Round 115 is reported per model. No training: the adapters are fixed now, Qwen3-8B seed 0 (`local` from R115_c with all 263 steps, `direct` from R115_a) and Llama-3.1-8B seed 0 (R115_d). One measurement.
 
 Set: `results/synth/twin_sealed_r116.jsonl.gz`, sha256 of the text a6eb1b33830fd48dbacde59db769e8bbd4fa730d21089f3f2ed0c323d7d3e323, built by `tools/sealed_r116.py`. (i) 100 main pairs with the settings of Round 115, new seed. (ii) 100 hard pairs, the same settings, kept only when the best one-look rule ("X without parents: raw; else a parent of Y, not a descendant of X") fails whatever variable it picks; 100 of 3095 built pairs. (iii) 75 `agree` questions. No prompt is in training or development. Every rule of `tools/twin_shortcuts.py` was run on the set first: apart from the sign flip (100 on pairs, 0 on `agree`), the strongest rule gets 60.2 on the main pairs and 39.0 on the hard pairs ("first variable in the text").
