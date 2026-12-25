@@ -1,6 +1,8 @@
 # Ngân sách GPU Kaggle và sổ ghi chạy
 
 ## Quy tắc (người dùng yêu cầu ngày 05/12/2026)
+**Hiệu lực từ 25/12/2026, 05:37 UTC (người dùng yêu cầu):** không đẩy thêm kernel nào lên nguyenpn và ngpnguyen. Kernel llm-causal-r115c đang chạy trên nguyenpn được chạy nốt và tải kết quả về. Từ đó chỉ dùng mario123475 và m81extend, tổng 60 giờ mỗi tuần. Quy định này thay cho phần nói về bốn tài khoản bên dưới và ở CLAUDE.md mục 5.
+
 1. Mỗi tài khoản có 30 giờ GPU mỗi tuần và 2 phiên song song. Bốn tài khoản cho tổng 120 giờ mỗi tuần; m81extend và mario123475 dùng trước (60 giờ), nguyenpn và ngpnguyen sau. Ngày làm mới quota phải kiểm tra lại bằng lỗi khi push; khi viết file này giả định tuần chạy từ thứ Bảy 05/12 đến thứ Sáu 11/12.
 2. Trước mỗi lần push: ước lượng số giờ kernel, ghi một dòng vào bảng dưới; sau khi kernel xong, ghi số giờ thật.
 3. Hạn mức mỗi ngày bằng phần quota còn lại chia cho số ngày còn lại của tuần, giữ lại 20% dự phòng cho chạy lại khi lỗi. Không đốt quota vào thí nghiệm chỉ để xác nhận hiện tượng đã có.

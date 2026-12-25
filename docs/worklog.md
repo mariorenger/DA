@@ -458,3 +458,6 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 ## 25/12/2026 (05:35 UTC): người dùng cho dùng mario123475 và m81extend
 - Quota còn lại trước khi đẩy: mario 12,9 giờ, m81 13,6 giờ, ngpnguyen 15,6 giờ, nguyenpn 5,5 giờ; làm mới lúc 00:00 UTC 26/12. Không có kernel nào khác đang chạy trên hai tài khoản mới.
 - Đẩy sớm ba kernel lặp lại của Round 115 (Llama-3.1-8B, Qwen seed 1, và arm chỉ đáp án của cả hai). Đăng ký trong REVIEW.md trước khi đẩy; verdict vẫn chỉ đọc từ Qwen seed 0.
+
+## 25/12/2026 (05:37 UTC): ngừng dùng nguyenpn và ngpnguyen
+- Người dùng yêu cầu chỉ chạy nốt lượt hiện tại (R115_c). Các kernel sau chỉ dùng mario123475 và m81extend.
