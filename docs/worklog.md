@@ -484,3 +484,4 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Cân bằng `collider_bias` tách thành nhánh riêng `localbal`: thay 30 câu cũ bằng 80 câu cân bằng bốn ô. Trong dữ liệu 1x ô "không gây ra, trả lời no" chỉ có 1 câu. Mọi câu CLADDER loại này đều có kết luận "không gây ra", nên thêm hai nửa tổng hợp để phân biệt sửa được với học vẹt.
 - Tập niêm phong mới (`tools/sealed_r117.py`): 100 cặp chính, 100 cặp khó, 75 câu `agree`, 131 câu collider CLADDER chưa dùng, 100 câu collider tổng hợp; 550 câu cặp không trùng câu nào trong huấn luyện, phát triển hay Round 116.
 - Kiểm tra CPU với mô hình giả: năm job của mỗi mô hình chạy hết đường mã, script phân tích đọc được đầu ra.
+- 00:51 UTC: đã push llm-causal-r117a (m81extend, Qwen3-8B) và llm-causal-r117b (mario123475, Llama). Đến 00:58 UTC chưa xác nhận được trạng thái chạy vì Kaggle giới hạn số lần hỏi. Sửa slide và báo cáo: thay "cùng tổng số token" bằng gấp ba số câu.

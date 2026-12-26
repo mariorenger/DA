@@ -136,3 +136,7 @@ Với baseline chỉ đáp án được huấn luyện đủ, Qwen3-8B chỉ cò
 - Cửa 2 đang được thử bằng Round 115. Đối thủ quyết định là chuỗi nêu thẳng công thức mà không viết tìm kiếm (`direct`), không phải baseline chỉ đáp án. Phép đo là cặp câu có số liệu giống hệt nhau, khác một mũi tên và đáp án ngược nhau. Không đạt H-115a thì bỏ tuyên bố rằng tìm kiếm cục bộ là đóng góp và chuyển sang cửa 3.
 - Trong nde và nie, chuỗi huấn luyện chỉ kiểm biến trung gian là con của X, không kiểm nhiễu. Câu "công thức chỉ được nêu sau khi bước tìm kiếm cho phép" không áp dụng cho hai loại này.
 - Giả thuyết ứng viên, chưa đăng ký: mô hình chỉ học đáp án dựa vào một dấu hiệu gần với quy tắc "X có cha hay không", còn chuỗi suy luận giúp tránh dấu hiệu đó. Bằng chứng hiện có là hậu nghiệm, trên 64 cặp lớn mà quy tắc sai: +34,4 với Qwen3-8B, +71,9 với Llama. Muốn dùng phải đăng ký trước trên cặp mới, với cách tách cố định.
+
+## Cập nhật 26/12/2026 (00:55 UTC): Round 117 đang chạy, vòng củng cố, chạy một lần
+- Hai câu hỏi còn lại của Round 116: nhánh nêu thẳng công thức có thua vì thiếu dữ liệu không (cho nó gấp ba số câu), và `collider_bias` kém đi có phải do dữ liệu lệch không (cân bằng bốn ô rồi huấn luyện lại). Tập niêm phong mới, hai mô hình, ngưỡng ở REVIEW.md.
+- Kết quả nào cũng chỉ chốt phạm vi của kết luận trên dữ liệu tổng hợp. Khoảng cách tới A* không đổi: chưa có kết quả dương trên dữ liệu thật.

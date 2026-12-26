@@ -321,7 +321,7 @@ Trước khi dùng GPU cho dữ liệu thật, ba cách nối được đo trầ
 \section{Kế hoạch}
 Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Đề xuất là chốt phạm vi luận văn: kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính, dữ liệu thật là giới hạn mở, ba cổng âm là bằng chứng cho giới hạn đó.
 
-Còn hai câu hỏi mà một vòng thí nghiệm trả lời được. Câu thứ nhất là nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu; cách trả lời là cho nhánh đó nhiều câu huấn luyện hơn với cùng tổng số token. Câu thứ hai là collider bias kém đi có phải do dữ liệu lệch; cách trả lời là cân bằng hai kết luận trong dữ liệu huấn luyện. Vòng này cần tập niêm phong mới vì tập của vòng 116 đã mở.
+Còn hai câu hỏi mà một vòng thí nghiệm trả lời được. Câu thứ nhất là nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu; cách trả lời là cho nhánh đó gấp ba số câu huấn luyện, tức 6300 câu và 2,4 lần lượng chữ của nhánh viết tìm kiếm. Câu thứ hai là collider bias kém đi có phải do dữ liệu lệch; cách trả lời là cân bằng hai kết luận trong dữ liệu huấn luyện. Vòng 117 dùng tập niêm phong mới vì tập của vòng 116 đã mở; ngưỡng đã được đăng ký và vòng này bắt đầu chạy ngày 26/12, chưa có kết quả.
 
 \section*{Nơi lưu}
 \sloppy Mã nguồn, đầu ra nguyên văn của mô hình và nhật ký nằm trên nhánh \texttt{claude/crb-spec-selection}. Đăng ký và phán quyết ở \texttt{REVIEW.md}, mục Round 107 đến 116. Các bảng tính lại được trên CPU bằng các script \texttt{analyze\_r110.py} đến \texttt{analyze\_r116.py} trong thư mục \texttt{tools}.
