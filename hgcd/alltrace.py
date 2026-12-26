@@ -500,12 +500,28 @@ def build(n, seed, sizes=None, step=150) -> List[dict]:
 EVAL = dict(big=(200, 9115, (7, 8, 9), True, 2, True), agree=(75, 9117, (7, 8, 9), True, 2, False), small=(60, 9116, (5, 6), True, 1, True))      # n, seed, sizes, deep, extra, flip; development data
 
 
+def colliders(n, seed, skip=()) -> List[dict]:
+    """collider_bias questions in equal numbers over the four cells X causes Y or not, answer yes or no (Round 117; the generator above balances only the answer)."""
+    rng = random.Random(seed); out = []; seen = set(skip)
+    while len(out) < n:
+        c = len(out) % 4; r = observed(rng, "collider_bias")
+        if r and r["prompt"] not in seen and (r["value"] > 0, r["label"] == "yes") == (c // 2 == 1, c % 2 == 1): seen.add(r["prompt"]); out.append(dict(r, twin=False))
+    return out
+
+
 def training(a) -> List[dict]:
     """local and direct: the same questions, full target up to 6 variables, names, graph and numbers only at 7 to 9. ans: more questions, answers at both sizes."""
-    I = build(a.n_train, 11) + methods(a.n_methods, 100); H = build(a.header_n, 12, (7, 8, 9)); ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v) for k in "ab"}
+    I = build(a.n_train, 11) + methods(a.n_methods, 100) + (methods(a.methods_add, 101) if getattr(a, "methods_add", 0) else []); H = build(a.header_n, 12, (7, 8, 9)); k = getattr(a, "collider_n", 0)
+    if k: I = [x for x in I if x["qtype"] != "collider_bias"] + colliders(k, 117)      # Round 117: only these questions change
+    ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v) for k in "ab"}
     if a.fmt == "ans": out = [dict(prompt=x["prompt"], trace="", label=x["label"], aux=[-1] * 5) for x in I + H]
     else: out = [dict(prompt=x["prompt"], trace=x[a.fmt], label=x["label"], aux=[-1] * 5) for x in I] + [dict(prompt=x["prompt"], trace=x["open"], label=x["label"], aux=[-1] * 5, open=True) for x in H]
     return [x for x in out if x["prompt"] not in ev]
+
+
+def one_file(p):
+    import glob
+    g = sorted(glob.glob(p, recursive=True)); assert len(g) == 1, (p, g); return g[0]
 
 
 def main(a):
@@ -549,11 +565,13 @@ def main(a):
         if name in ("big", "small", "main", "hard", "check"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     if a.pairs_file:                 # Round 116: a sealed file instead of the development sets, opened only when the adapter reproduces its saved answers
-        import glob; one = lambda p: (lambda g: g[0] if len(g) == 1 else (_ for _ in ()).throw(AssertionError((p, g))))(sorted(glob.glob(p, recursive=True)))
         P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
-        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
-        raw = open(one(a.pairs_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
+        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one_file(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
+        raw = open(one_file(a.pairs_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
         for name in ("main", "agree", "hard"): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], 2200)
+    if a.extra_file:                 # Round 117: further questions with their own answers, one set after the other
+        raw = open(one_file(a.extra_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.extra_sha; R = [json.loads(l) for l in raw.splitlines()]
+        for name in dict.fromkeys(r["set"] for r in R): ev(name, [(r["key"], r["qtype"], r["prompt"], r["label"]) for r in R if r["set"] == name], 900)
     for name, v in ({} if a.pairs_file or a.cladder_from else EVAL).items():
         P = twins(*v)[:a.eval_n]; ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P if name != "agree" or p[k]["rule"] == "back-door"], 1300 if name == "small" else 2200)      # agree: only the questions that need an adjustment
     if not a.cladder_n: return
@@ -565,7 +583,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
     ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
-    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
+    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
     if a.outdir: main(a)
     else:

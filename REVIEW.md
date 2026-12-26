@@ -3038,3 +3038,21 @@ Any condition not met: the direction is closed before any GPU, and the thesis st
 - The largest confusion is conditional exogeneity answered as a randomised trial: 25 (Qwen3-8B) and 29 (Llama) of 38 questions, although no text among these questions mentions randomisation or an experiment (keyword check).
 - G3c-3 was not read and G3c-4 was not counted beyond the file size (175 items), since the verdict no longer depends on them. The real-data part of CauSciBench stays unanswered by any model of this project.
 - With gates 3a, 3b and 3c, no route from the written graph search to real data has passed. Per the registration the thesis states real data as an open limit.
+
+## Round 117, the consolidation round (registered 26/12/2026 00:50 UTC, before any GPU run): does `direct` lose for lack of data, and is the `collider_bias` drop due to the training data?
+Two questions that Round 116 left open. The run is done once: no further seed or dose afterwards, whatever the result. Models: Qwen3-8B (m81extend) and Llama-3.1-8B (mario123475). New sealed files, built by `tools/sealed_r117.py`, seeds 117001 to 117004, no prompt shared with training, development or Round 116.
+
+**Part 1, the dose.** `direct3` states the formula as `direct` does, trained on three times the questions (6300, of which the 2100 of Round 115 are all part), one epoch, so also three times the steps and 1.8 times the target text of `local` (2.4 times with the prompts). Only the dose changes; its `collider_bias` questions are not balanced. It is compared with the saved seed-0 `local` and `direct` adapters of Round 115, all three on the same 100 main pairs, 100 hard pairs and 75 `agree` questions.
+- **H-117a:** on main pairs `local` minus `direct3` is at least +10 points with the lower bound above 0, and `local` has at least 70% on `agree`. Both models.
+- **H-117b:** on hard pairs the lower bound of the same difference is above 0. Both models.
+- Reading fixed now: if `direct3` closes at least half of the gap between `local` and `direct` on the main pairs, the claim for that model becomes "writing the search needs less data", not "stating the formula does not learn the choice". Below half: three times the questions do not replace the written search. A dose above three is not tested in either case.
+- Also reported: `direct3` on the 60 development pairs with 5 and 6 variables, a size at which it saw complete solutions. This separates not learning the choice from not transferring it to larger graphs.
+
+**Part 2, the balance.** In the training set of `local` 20 of the 30 `collider_bias` questions have X causing Y, and only 1 is the case "does not cause, answer no", which is half of these questions in CLADDER. `localbal` is `local` retrained with these 30 replaced by 80 in equal numbers over cause or not and yes or no; every other question is the same. CLADDER alone cannot test the repair, because X never causes Y there and "always does not cause" scores 100, hence two synthetic halves.
+- **H-117c:** `localbal` has at least 80% on each of three sets: 131 unused CLADDER questions of this type (`cl_collider`; the 19 already answered and repeated texts are left out), 50 synthetic questions where X causes Y, 50 where it does not. Both models.
+- Descriptive: the saved `local` on the same three sets; `localbal` on the first 50 development pairs and on 440 CLADDER questions. No threshold there, since two seeds of Qwen3-8B already differ by 13 points on pairs.
+- `localbal` is a new adapter trained once; it does not replace `local` in H-116.
+
+Validity: a training that stops before its planned steps gives no verdict for the hypotheses that use it. Each saved or new adapter must reproduce at least 17 of 20 saved development answers before a sealed pair file is opened. Analysis: `tools/analyze_r117.py`, written before any output. Estimate: 9.6 h (Qwen3-8B) and 8.8 h (Llama), below the 24 h that leave a 20% reserve in each account.
+
+What it cannot do, stated now: whatever the outcome, this settles the scope of the synthetic claim. It adds nothing on real data, which stays an open limit after gates 3a, 3b and 3c.
