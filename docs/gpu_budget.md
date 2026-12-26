@@ -206,5 +206,5 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 25/12 | mario123475 | llm-causal-r115f (R115_f) | 3,0 | 2,5 | Round 115 lặp lại: chỉ đáp án, Llama-3.1-8B và Qwen3-8B seed 1 (hai GPU) |
 | 25/12 | m81extend | llm-causal-r116a (R116_q3) | 3,6 | 3,1 | Round 116 niêm phong, chỉ đánh giá: Qwen3-8B seed 0 local và direct, thêm 660 câu CLADDER cho local |
 | 25/12 | mario123475 | llm-causal-r116b (R116_llama) | 3,0 | 2,75 | Round 116 niêm phong, chỉ đánh giá: Llama-3.1-8B local và direct, thêm 660 câu CLADDER cho local |
-| 26/12 | m81extend | llm-causal-r117a (R117_q3) | 9,6 |  | Round 117: Qwen3-8B direct với gấp ba số câu, local cân bằng collider_bias, đánh giá trên tập niêm phong mới (local, direct, direct3) |
-| 26/12 | mario123475 | llm-causal-r117b (R117_llama) | 8,8 |  | Round 117: như trên với Llama-3.1-8B |
+| 26/12 | m81extend | llm-causal-r117a (R117_q3) | 9,6 | 9,2 | Round 117: Qwen3-8B direct với gấp ba số câu, local cân bằng collider_bias, đánh giá trên tập niêm phong mới (local, direct, direct3) |
+| 26/12 | mario123475 | llm-causal-r117b (R117_llama) | 8,8 | 8,0 | Round 117: như trên với Llama-3.1-8B |

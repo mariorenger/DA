@@ -3056,3 +3056,30 @@ Two questions that Round 116 left open. The run is done once: no further seed or
 Validity: a training that stops before its planned steps gives no verdict for the hypotheses that use it. Each saved or new adapter must reproduce at least 17 of 20 saved development answers before a sealed pair file is opened. Analysis: `tools/analyze_r117.py`, written before any output. Estimate: 9.6 h (Qwen3-8B) and 8.8 h (Llama), below the 24 h that leave a 20% reserve in each account.
 
 What it cannot do, stated now: whatever the outcome, this settles the scope of the synthetic claim. It adds nothing on real data, which stays an open limit after gates 3a, 3b and 3c.
+
+### Round 117 verdict (26/12/2026 13:35 UTC)
+Run. All four trainings ended at their planned steps (788 of 788 for `direct3`, 269 of 269 for `localbal`). The gate on 20 saved development answers gave 19 or 20 in all six evaluations. 9.2 h (Qwen3-8B) and 8.0 h (Llama). Analysis: `tools/analyze_r117.py`, unchanged since before the outputs; data in `results/r117`. Cluster bootstrap over pairs, 95 percent.
+
+| | Qwen3-8B | Llama-3.1-8B |
+|---|---|---|
+| main 100 pairs, `local` | 67.0 [57.0, 76.0] | 87.0 [80.0, 93.0] |
+| main, `direct` (2100 questions) | 7.0 [2.0, 12.0] | 24.0 [16.0, 33.0] |
+| main, `direct3` (6300 questions) | 24.0 [16.0, 33.0] | 28.0 [19.0, 37.0] |
+| **main, `local` minus `direct3`** | **+43.0 [31.0, 55.0]** | **+59.0 [48.0, 69.0]** |
+| hard 100 pairs, `local` | 64.0 [55.0, 73.0] | 90.0 [84.0, 95.0] |
+| hard, `direct` / `direct3` | 14.0 / 22.0 | 18.0 / 24.0 |
+| **hard, `local` minus `direct3`** | **+42.0 [30.0, 54.0]** | **+66.0 [56.0, 76.0]** |
+| `agree` 75, `local` / `direct3` | 94.7 / 97.3 | 97.3 / 97.3 |
+| share of the `local`-`direct` gap closed on main | 28% | 6% |
+| `localbal`: cl_collider 131 (saved `local`) | 100.0 (25.2) | 100.0 (34.4) |
+| `localbal`: X causes Y, 50 (saved `local`) | 98.0 (90.0) | 100.0 (54.0) |
+| `localbal`: X does not cause Y, 50 (saved `local`) | 100.0 (58.0) | 84.0 [74.0, 94.0] (36.0) |
+
+- H-117a **met** by both models. H-117b **met** by both. H-117c **met** by both; for Llama the 84.0 has a lower bound of 74.0, below the threshold, and its "yes" half is at 72.
+- Registered reading: less than half of the gap is closed, so three times the questions do not replace the written search. This is the second sealed set on which `local` beats the formula-only arm in both models. Nothing is said about doses above three.
+- The dose is not without effect. For Qwen3-8B `direct3` gains 17.0 [8.0, 26.0] over `direct` on main pairs; for Llama 4.0 [−7.0, 15.0]. On the 60 development pairs with 5 and 6 variables, sizes at which `direct3` saw complete solutions, it reaches 46.7 in both models (`direct`: 6.7 and 25.0; saved `local`: 85.0 and 91.7). So it learns part of the choice at trained sizes, stays 38.3 [21.7, 53.3] and 45.0 [30.0, 60.0] behind `local` there, and loses half of that on larger graphs. Both not learning and not transferring are present.
+- `collider_bias`: the drop reported in Round 116 is repaired by balancing the training questions, which supports the data explanation. CLADDER alone would not show it, since "always does not cause" scores 100 there; the two synthetic halves do. The other scores of `localbal` stay close to the saved `local`: first 50 development pairs 76.0 and 84.0, CLADDER 440 questions −0.5 [−3.6, 2.5] and −0.5 [−3.2, 2.3].
+
+Checks after the verdict. The continuation rule was used on 193 of 200 main outputs of `direct3` for Qwen3-8B and on none of `local`; it helps only `direct3`, because without it `direct3` answers 4 percent of the questions and the difference is +67.0. `direct3` gives both twins the same answer in 71 percent (Qwen3-8B) and 64 percent (Llama) of the main pairs, against 31 and 12 for `local`.
+
+Still true. Qwen3-8B is not shown to beat the strongest simple rule on main pairs (+8.5 [−2.5, 19.4]; Llama +28.5 [18.8, 37.7]); its evidence is on the hard pairs. One seed per model for `direct3` and `localbal`. Synthetic questions that state the graph. Round 117 is closed, no further seed or dose. The 300 pairs of `big_sealed_r110` stay closed.

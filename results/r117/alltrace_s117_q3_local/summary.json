@@ -1,0 +1,67 @@
+{
+ "fmt": "local",
+ "adapter": "/kaggle/input/datasets/m81extend/llm-causal-r117-q3/alltrace_at_q3_local/adapter/adapter_config.json",
+ "check": {
+  "n": 20,
+  "acc": 0.9,
+  "by_type": {
+   "ate": 0.929,
+   "ett": 0.833
+  },
+  "answered": 1.0,
+  "pair": 0.8
+ },
+ "main": {
+  "n": 200,
+  "acc": 0.825,
+  "by_type": {
+   "ate": 0.881,
+   "ett": 0.712
+  },
+  "answered": 1.0,
+  "pair": 0.67
+ },
+ "agree": {
+  "n": 75,
+  "acc": 0.9466666666666667,
+  "by_type": {
+   "ate": 0.96,
+   "ett": 0.92
+  },
+  "answered": 1.0
+ },
+ "hard": {
+  "n": 200,
+  "acc": 0.815,
+  "by_type": {
+   "ate": 0.821,
+   "ett": 0.803
+  },
+  "answered": 1.0,
+  "pair": 0.64
+ },
+ "cl_collider": {
+  "n": 131,
+  "acc": 0.25190839694656486,
+  "by_type": {
+   "collider_bias": 0.252
+  },
+  "answered": 1.0
+ },
+ "syn_causes": {
+  "n": 50,
+  "acc": 0.9,
+  "by_type": {
+   "collider_bias": 0.9
+  },
+  "answered": 1.0
+ },
+ "syn_not": {
+  "n": 50,
+  "acc": 0.58,
+  "by_type": {
+   "collider_bias": 0.58
+  },
+  "answered": 1.0
+ }
+}
