@@ -1,4 +1,4 @@
-%% Slide báo cáo tiến độ 22 đến 25/12/2026, Rounds 107 đến 115. Số liệu: REVIEW.md, tính lại bằng tools/analyze_r109.py đến analyze_r115.py.
+%% Slide báo cáo tiến độ 22 đến 26/12/2026, Rounds 107 đến 117. Số liệu: REVIEW.md, tính lại bằng tools/analyze_r109.py đến analyze_r117.py.
 %% Biên dịch: pdflatex hai lần trong thư mục slides.
 \documentclass[aspectratio=169,t,9pt]{beamer}
 \usepackage[utf8]{inputenc}
@@ -82,7 +82,7 @@
 \begin{frame}{Dạy mô hình viết ra phần tìm kiếm là thứ giúp nó dùng được đồ thị}
 Mô hình 8 tỷ tham số tự đọc đồ thị, tự tìm đường và tự kết luận. Engine nhân quả chỉ viết lời giải mẫu để huấn luyện và đóng vai trò baseline.
 
-\small\renewcommand{\arraystretch}{0.95}
+\footnotesize\renewcommand{\arraystretch}{0.95}
 \begin{tabularx}{\textwidth}{@{}P{4.4cm}XP{2.9cm}@{}}
 \toprule
 Câu hỏi & Kết quả đo được & Trạng thái \\
@@ -92,14 +92,15 @@ Cách viết lời giải có quan trọng không? & Tìm kiếm từng bước 
 Có hơn mô hình chỉ học đáp án không? & Llama hơn 34,7 điểm; Qwen hơn 13,3, dưới ngưỡng 15 & Một trên hai mô hình \\
 Tìm kiếm có cần khi phải chọn công thức và tính số không? & Có tìm kiếm đúng 67,5; 80,5 và 89,0\% cặp ở ba lần chạy; nêu thẳng công thức 7,5; 5,0 và 21,5\% & Có, nhân bản ở hai mô hình \\
 Kết quả đó có đứng trên tập niêm phong không? & Tìm kiếm hơn 58,0 điểm ở cả Qwen3-8B và Llama trên cặp chính; hơn 54,0 và 49,0 điểm trên cặp khó & Có, bốn giả thuyết đạt \\
+Nhánh nêu công thức có thua chỉ vì thiếu dữ liệu không? & Học gấp ba số câu vẫn kém 43,0 và 59,0 điểm trên tập niêm phong mới & Không, tới mức gấp ba \\
 Có dùng được trên dữ liệu thật không? & Chọn đặc tả không nhân bản; ba cách nối mới không qua cổng CPU & Chưa \\
 \bottomrule
 \end{tabularx}
 \chot{Kết quả đứng vững trên tập niêm phong tổng hợp ở hai mô hình. Còn thiếu dữ liệu thật.}
 \end{frame}
 
-\begin{frame}{Mười vòng thí nghiệm trong bốn ngày, mỗi vòng có ngưỡng ghi trước khi chạy}
-\small
+\begin{frame}{Mười một vòng thí nghiệm trong năm ngày, mỗi vòng có ngưỡng ghi trước khi chạy}
+\footnotesize
 \begin{tabularx}{\textwidth}{@{}rlXP{4.6cm}@{}}
 \toprule
 Vòng & Ngày & Nội dung & Phán quyết \\
@@ -112,11 +113,12 @@ Vòng & Ngày & Nội dung & Phán quyết \\
 114 & 24/12 & Huấn luyện lại baseline cho đủ mạnh, thêm thinking & Llama đạt, Qwen không đạt \\
 115 & 25/12 & Cặp cùng số liệu, khác một mũi tên & Cả ba giả thuyết đạt; lặp lại ở Qwen3-8B seed 1 và Llama \\
 116 & 25/12 & Đo một lần trên tập niêm phong, thêm tập khó & Cả bốn giả thuyết đạt ở hai mô hình \\
+117 & 26/12 & Cho nhánh đối chứng gấp ba số câu; cân bằng collider bias & Cả ba giả thuyết đạt ở hai mô hình \\
 \bottomrule
 \end{tabularx}
-\vspace{4pt}
+\vspace{2pt}
 
-\normalsize Ngưỡng và quy tắc đọc kết quả được commit lên git trước khi có số liệu. Vì vậy các kết quả âm được giữ nguyên trong báo cáo. Tập niêm phong 300 cặp của vòng 110 vẫn đóng và khác với tập của vòng 116.
+\small Ngưỡng và quy tắc đọc kết quả được commit lên git trước khi có số liệu. Vì vậy các kết quả âm được giữ nguyên trong báo cáo. Tập niêm phong 300 cặp của vòng 110 vẫn đóng và khác với tập của vòng 116 và 117.
 \end{frame}
 
 \section{Dữ liệu thật và văn bản tự do}
@@ -642,14 +644,14 @@ Hơn mô hình chưa huấn luyện & $+15{,}3$ \ci{11{,}7}{18{,}8} & $+27{,}9$ 
 \vspace{4pt}
 
 \normalsize
-Với cùng câu hỏi và cùng số bước huấn luyện, mô hình viết tìm kiếm chọn được công thức theo đồ thị, còn mô hình nêu thẳng công thức phần lớn không chọn được. Kết luận này đứng trên dữ liệu chưa từng mở, ở hai họ mô hình. Chưa loại trừ khả năng nhánh nêu thẳng công thức cần nhiều dữ liệu hơn.
+Với cùng câu hỏi và cùng số bước huấn luyện, mô hình viết tìm kiếm chọn được công thức theo đồ thị, còn mô hình nêu thẳng công thức phần lớn không chọn được. Kết luận này đứng trên dữ liệu chưa từng mở, ở hai họ mô hình. Khả năng nhánh nêu thẳng công thức chỉ thiếu dữ liệu được đo ở vòng 117.
 \end{frame}
 
 \begin{frame}{Bốn điều phải nói cùng với kết quả vòng 116}
 \textbf{Qwen3-8B không hơn quy tắc đơn giản mạnh nhất trên cặp chính.} Quy tắc lấy một cha của $Y$ không phải hậu duệ của $X$ đúng 60,2\%. Qwen3-8B hơn 3,8 điểm \ci{-7{,}6}{14{,}8}, Llama hơn 25,8 điểm \ci{15{,}8}{35{,}8}. Bằng chứng rằng Qwen3-8B làm được nhiều hơn quy tắc này nằm ở tập khó.
 \vspace{5pt}
 
-\textbf{Collider bias kém đi sau khi huấn luyện.} Gộp 19 câu trong 1100 câu CLADDER, Qwen3-8B còn 26,3 từ 52,6\% và Llama còn 31,6 từ 47,4\%. Mô hình viết đúng danh sách hậu duệ của $X$ rồi vẫn kết luận $X$ gây ra $Y$. Đây là lỗi suy luận. Nguyên nhân có khả năng nhất là dữ liệu huấn luyện: chỉ 30 trên 2100 câu thuộc loại này và 20 câu có kết luận $X$ gây ra $Y$. Vòng 115 chỉ có 4 câu loại này nên chưa thấy.
+\textbf{Collider bias kém đi sau khi huấn luyện.} Gộp 19 câu trong 1100 câu CLADDER, Qwen3-8B còn 26,3 từ 52,6\% và Llama còn 31,6 từ 47,4\%. Mô hình viết đúng danh sách hậu duệ của $X$ rồi vẫn kết luận $X$ gây ra $Y$. Đây là lỗi suy luận. Nguyên nhân có khả năng nhất là dữ liệu huấn luyện: chỉ 30 trên 2100 câu thuộc loại này và 20 câu có kết luận $X$ gây ra $Y$. Vòng 117 kiểm tra nguyên nhân này.
 \vspace{5pt}
 
 \textbf{Mô hình không suy luận giỏi hơn engine.} Cho engine chạy trên đúng đồ thị và số liệu mà mô hình viết ra, ở những câu engine chạy được, engine đúng 91,7 và 93,1\%, mô hình đúng 88,3 và 90,1\%. Mức hơn 11,4 điểm của Llama đến từ khâu đọc đề.
@@ -666,9 +668,9 @@ Với cùng câu hỏi và cùng số bước huấn luyện, mô hình viết t
 Điều kiện & Bằng chứng hiện có & Mức \\
 \midrule
 Mô hình tự suy luận, không engine & Engine vắng mặt lúc trả lời; đáp án khớp phán quyết tự viết ở 300 trên 300 câu & Đạt \\
-Đồ thị lớn hơn và hai mô hình & 86,0; 91,3; 92,0\% trên tập phát triển; vòng 116 đạt trên tập niêm phong & Đạt \\
-Hơn baseline mạnh & Vòng 114: Llama $+34{,}7$, Qwen $+13{,}3$ dưới ngưỡng. Tập niêm phong: $+58{,}0$ ở cả hai so với nêu thẳng công thức; Qwen chưa hơn quy tắc đơn giản mạnh nhất trên cặp chính & Đạt một phần \\
-Nhiều loại câu hỏi nhân quả & 88,9 và 90,3\% trên 660 câu CLADDER mới; chín loại không thấp hơn lúc chưa huấn luyện, riêng collider bias kém đi & Đạt một phần \\
+Đồ thị lớn hơn và hai mô hình & 86,0; 91,3; 92,0\% trên tập phát triển; vòng 116 và 117 đạt trên hai tập niêm phong & Đạt \\
+Hơn baseline mạnh & Vòng 114: Llama $+34{,}7$, Qwen $+13{,}3$ dưới ngưỡng. Tập niêm phong: $+58{,}0$ ở cả hai so với nêu thẳng công thức, còn $+43{,}0$ và $+59{,}0$ khi nhánh đó học gấp ba; Qwen chưa hơn quy tắc đơn giản mạnh nhất trên cặp chính & Đạt một phần \\
+Nhiều loại câu hỏi nhân quả & 88,9 và 90,3\% trên 660 câu CLADDER mới; chín loại không thấp hơn lúc chưa huấn luyện, collider bias kém đi và sửa được bằng cân bằng dữ liệu & Đạt một phần \\
 Dữ liệu thật & Chọn đặc tả không nhân bản; ba cổng CPU của hướng tự suy luận không đạt & Chưa đạt \\
 \bottomrule
 \end{tabularx}
@@ -682,7 +684,7 @@ Dữ liệu thật & Chọn đặc tả không nhân bản; ba cổng CPU của 
 \textbf{Dữ liệu tổng hợp.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã cho sẵn, engine giải rẻ và chính xác hơn. Giá trị thực tế của hướng này chỉ xuất hiện khi đề không nêu đồ thị.
 \vspace{3pt}
 
-\textbf{Tập phát triển.} Mọi số của vòng 110 đến 115 đo trên tập phát triển. Chỉ vòng 116 đo trên tập niêm phong, với một seed cho mỗi mô hình. Cặp câu đảo đáp án là phép thử tự tạo và hiếm gặp trong mạng nhân quả đã công bố.
+\textbf{Tập phát triển.} Mọi số của vòng 110 đến 115 đo trên tập phát triển. Chỉ vòng 116 và 117 đo trên tập niêm phong, với một seed cho mỗi mô hình. Cặp câu đảo đáp án là phép thử tự tạo và hiếm gặp trong mạng nhân quả đã công bố.
 \vspace{3pt}
 
 \textbf{Đường tắt trong thước đo.} Trên E4a, một quy tắc chỉ nhìn cha của $X$ giải được 71,3\% cặp và một quy tắc dài hơn giải được 88,0\%. Trên đồ thị lớn hai con số là 57,3 và 56,0\%. Vì vậy điểm E4a cao chưa chứng minh mô hình theo được collider.
@@ -720,33 +722,46 @@ Chọn thiết kế nghiên cứu, 171 câu & Cho sẵn thiết kế đúng ph�
 \textbf{Bước chọn thiết kế lại giải được bằng đếm từ.} Bộ phân loại đếm từ chỉ học 47 câu mà hơn mô hình 8B 15,3 điểm, nên một mức tăng sau huấn luyện không chứng minh được suy luận nhân quả.
 \end{frame}
 
-\begin{frame}{Đề xuất chốt phạm vi luận văn và chạy một vòng củng cố cuối}
-Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Luận văn nên trình bày kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính và nêu dữ liệu thật là giới hạn mở, kèm ba cổng âm làm bằng chứng.
-\vspace{6pt}
-
-Còn hai câu hỏi mà người phản biện sẽ hỏi và một vòng thí nghiệm trả lời được.
+\begin{frame}{Vòng 117: gấp ba dữ liệu không thay được phần tìm kiếm, ở cả hai mô hình}
+Kết quả niêm phong để ngỏ hai câu hỏi. Nhánh nêu thẳng công thức có thể chỉ thiếu dữ liệu, nên nó được học 6300 câu, chứa trọn 2100 câu cũ. Collider bias có thể kém đi do dữ liệu lệch, nên mô hình được huấn luyện lại với 80 câu cân bằng. Vòng này chạy một lần, trên tập niêm phong mới.
 \vspace{4pt}
 
 \small
-\begin{tabularx}{\textwidth}{@{}XXP{4.6cm}@{}}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
 \toprule
-Câu hỏi & Cách trả lời & Kết quả làm yếu luận điểm \\
+Phần trăm & Qwen3-8B & Llama-3.1-8B \\
 \midrule
-Nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu? & Cho nhánh đó gấp ba số câu huấn luyện, tức 6300 câu và 2,4 lần lượng chữ & Khép được ít nhất một nửa khoảng cách \\
-Collider bias kém đi có phải do dữ liệu lệch? & Cân bằng hai kết luận trong dữ liệu huấn luyện & Loại này vẫn kém lúc chưa huấn luyện \\
+100 cặp chính, viết tìm kiếm & \textbf{67,0} \ci{57{,}0}{76{,}0} & \textbf{87,0} \ci{80{,}0}{93{,}0} \\
+100 cặp chính, nêu công thức, 2100 câu rồi 6300 câu & 7,0 rồi 24,0 & 24,0 rồi 28,0 \\
+Chênh lệch với bản 6300 câu, ngưỡng $+10$ & \textbf{$+$43,0} \ci{31{,}0}{55{,}0} & \textbf{$+$59,0} \ci{48{,}0}{69{,}0} \\
+100 cặp khó, chênh lệch với bản 6300 câu & $+$42,0 \ci{30{,}0}{54{,}0} & $+$66,0 \ci{56{,}0}{76{,}0} \\
+\midrule
+Collider bias, 131 câu CLadder, trước rồi sau cân bằng & 25,2 rồi 100,0 & 34,4 rồi 100,0 \\
+50 câu tổng hợp $X$ gây ra $Y$, trước rồi sau & 90,0 rồi 98,0 & 54,0 rồi 100,0 \\
+50 câu tổng hợp $X$ không gây ra $Y$, trước rồi sau & 58,0 rồi 100,0 & 36,0 rồi 84,0 \\
 \bottomrule
 \end{tabularx}
 \vspace{4pt}
 
 \normalsize
-Vòng 117 dùng tập niêm phong mới vì tập của vòng 116 đã mở. Ngưỡng đã được đăng ký và vòng này bắt đầu chạy ngày 26/12, chưa có kết quả.
+Cả ba giả thuyết đạt ở cả hai mô hình. Dữ liệu gấp ba chỉ khép 28 và 6\% khoảng cách trên cặp chính. Ở 5 và 6 biến, cỡ mà nhánh này đã thấy lời giải đầy đủ, nó đạt 46,7\% ở cả hai mô hình, còn viết tìm kiếm đạt 85,0 và 91,7\%.
+\end{frame}
+
+\begin{frame}{Đề xuất chốt phạm vi luận văn ở kết quả niêm phong}
+Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Luận văn nên trình bày kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính và nêu dữ liệu thật là giới hạn mở, kèm ba cổng âm làm bằng chứng.
+\vspace{8pt}
+
+Vòng 117 đã trả lời hai câu hỏi mà người phản biện sẽ hỏi. Thứ nhất, nhánh nêu thẳng công thức không bắt kịp khi được học gấp ba số câu. Thứ hai, collider bias kém đi do dữ liệu huấn luyện lệch và sửa được bằng cân bằng. Lượng dữ liệu lớn hơn gấp ba chưa được đo.
+\vspace{8pt}
+
+Không cần thêm vòng nào trên cặp tổng hợp. Việc còn lại phụ thuộc quyết định về phạm vi: hoàn thiện luận văn với kết quả hiện có, hoặc tìm tiếp một bộ dữ liệu thật mà đáp án phụ thuộc cấu trúc đồ thị.
 \end{frame}
 
 \appendix
 \section*{Phụ lục}
-\begin{frame}{Phụ lục: sổ giả thuyết từ vòng 107 đến 116}
-\scriptsize\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rXXl@{}}
+\begin{frame}{Phụ lục: sổ giả thuyết từ vòng 107 đến 117}
+\fontsize{6.4}{7.6}\selectfont\renewcommand{\arraystretch}{0.9}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\begin{tabularx}{\textwidth}{@{}rP{8.3cm}Xl@{}}
 \toprule
 Vòng & Giả thuyết và ngưỡng & Kết quả & Đạt \\
 \midrule
@@ -770,6 +785,8 @@ Vòng & Giả thuyết và ngưỡng & Kết quả & Đạt \\
 115 lặp & Như 115a ở cả ba lần chạy & $+60{,}0$; $+75{,}5$; $+67{,}5$ & Có \\
 116a, b & Tập niêm phong: cặp chính $+10$, kiểm soát từ 70; cặp khó cận dưới trên 0 & $+58{,}0$ và $+58{,}0$; $+54{,}0$ và $+49{,}0$ & Có \\
 116c, d & Cặp khó hơn quy tắc biến đầu tiên; 660 câu so với engine & $+27{,}0$ và $+38{,}0$; $+0{,}3$ và $+11{,}4$ & Có \\
+117a, b & Hơn nêu công thức học gấp ba $+10$; cặp khó & $+43$ và $+59$; $+42$ và $+66$ & Có \\
+117c & Collider bias từ 80 trên ba tập sau khi cân bằng & 100; 98; 100 và 100; 100; 84 & Có \\
 \bottomrule
 \end{tabularx}
 \end{frame}
@@ -823,12 +840,12 @@ Mọi thứ nằm trên nhánh \texttt{claude/crb-spec-selection}. Đầu ra ngu
 \toprule
 Nội dung & File & Lệnh hoặc dữ liệu \\
 \midrule
-Đăng ký và phán quyết & \texttt{REVIEW.md} & Các mục Round 107 đến 116 \\
+Đăng ký và phán quyết & \texttt{REVIEW.md} & Các mục Round 107 đến 117 \\
 Lời giải back-door & \texttt{hgcd/localtrace.py} & \texttt{tools/analyze\_r110.py} đến \texttt{r114.py} \\
-Lời giải nhiều loại câu & \texttt{hgcd/alltrace.py} & \texttt{tools/analyze\_r115.py}, \texttt{analyze\_r116.py} \\
+Lời giải nhiều loại câu & \texttt{hgcd/alltrace.py} & \texttt{tools/analyze\_r115.py}, \texttt{analyze\_r117.py} \\
 Chọn đặc tả & \texttt{hgcd/specselect.py} & \texttt{results/reader/r107.json} \\
 Quy tắc đơn giản & \texttt{tools/shortcut\_use\_r114.py} & \texttt{results/synth/}, file cùng tên \\
-Đầu ra mô hình & \texttt{results/localtrace\_r110} đến \texttt{r114} & \texttt{results/alltrace\_r115}, \texttt{sealed\_r116} \\
+Đầu ra mô hình & \texttt{results/localtrace\_r110} đến \texttt{r114} & \texttt{results/alltrace\_r115}, \texttt{r117} \\
 Nhật ký, ngân sách & \texttt{docs/worklog.md} & \texttt{docs/gpu\_budget.md} \\
 \bottomrule
 \end{tabularx}

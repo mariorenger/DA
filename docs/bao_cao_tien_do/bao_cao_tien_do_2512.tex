@@ -34,14 +34,14 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parskip}{4pt}
 \input{../../slides/figs/fig_td_macros}
-\title{Dạy mô hình ngôn ngữ tự suy luận nhân quả trên đồ thị\\[4pt]\large Báo cáo tiến độ từ 22 đến 25 tháng 12 năm 2026}
+\title{Dạy mô hình ngôn ngữ tự suy luận nhân quả trên đồ thị\\[4pt]\large Báo cáo tiến độ từ 22 đến 26 tháng 12 năm 2026}
 \author{Học viên: Nguyễn Nam Hán\\ Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Kim Anh}
-\date{Số liệu chốt lúc 22 giờ 38 ngày 25/12/2026}
+\date{Số liệu chốt lúc 20 giờ 35 ngày 26/12/2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}\noindent
-Giai đoạn này chuyển từ hệ thống dùng engine nhân quả sang mô hình ngôn ngữ tự suy luận. Mô hình 8 tỷ tham số được dạy bằng lời giải viết thành các bước tìm kiếm nhỏ trên đồ thị. Phần suy luận chỉ được dạy ở đồ thị 4 đến 6 biến. Trên 150 cặp đồ thị 7 đến 10 biến, Qwen3-8B đạt 86,0 và 91,3\% ở hai seed, Llama-3.1-8B đạt 92,0\%. So với baseline học thẳng đáp án từ 6000 câu, Llama hơn 34,7 điểm và Qwen3-8B hơn 13,3 điểm, thấp hơn ngưỡng 15 điểm đã đăng ký. Vòng 115 kiểm tra liệu phần tìm kiếm có thật sự cần thiết khi hai câu có số liệu giống hệt nhau. Nhánh viết đầy đủ phần tìm kiếm đúng 67,5\% cặp, nhánh nêu thẳng công thức 7,5\%, nhánh chỉ đáp án 2,5\%. Trên 440 câu CLADDER đủ mười loại, nhánh đầy đủ đạt 91,1\%, hơn mô hình chưa huấn luyện 17,3 điểm. Các số trên thuộc Qwen3-8B seed 0. Hai lần lặp cho cùng kết luận: nhánh tìm kiếm đúng 80,5\% ở Qwen3-8B seed 1 và 89,0\% ở Llama-3.1-8B, so với 5,0 và 21,5\% của nhánh nêu thẳng công thức. Trên tập niêm phong của vòng 116, viết tìm kiếm hơn nêu thẳng công thức 58,0 điểm ở cả Qwen3-8B và Llama-3.1-8B, và cả bốn giả thuyết đã đăng ký đều đạt. Mô hình không suy luận tốt hơn engine, và loại câu collider bias kém đi sau khi huấn luyện. Toàn bộ kết quả của hướng mới nằm trên dữ liệu tổng hợp. Hướng thử trên nghiên cứu thật ngày 22/12 không nhân bản ở mô hình thứ hai, và ba cách nối mới với dữ liệu thật không qua cổng kiểm tra trên CPU.
+Giai đoạn này chuyển từ hệ thống dùng engine nhân quả sang mô hình ngôn ngữ tự suy luận. Mô hình 8 tỷ tham số được dạy bằng lời giải viết thành các bước tìm kiếm nhỏ trên đồ thị. Phần suy luận chỉ được dạy ở đồ thị 4 đến 6 biến. Trên 150 cặp đồ thị 7 đến 10 biến, Qwen3-8B đạt 86,0 và 91,3\% ở hai seed, Llama-3.1-8B đạt 92,0\%. So với baseline học thẳng đáp án từ 6000 câu, Llama hơn 34,7 điểm và Qwen3-8B hơn 13,3 điểm, thấp hơn ngưỡng 15 điểm đã đăng ký. Vòng 115 kiểm tra liệu phần tìm kiếm có thật sự cần thiết khi hai câu có số liệu giống hệt nhau. Nhánh viết đầy đủ phần tìm kiếm đúng 67,5\% cặp, nhánh nêu thẳng công thức 7,5\%, nhánh chỉ đáp án 2,5\%. Trên 440 câu CLADDER đủ mười loại, nhánh đầy đủ đạt 91,1\%, hơn mô hình chưa huấn luyện 17,3 điểm. Các số trên thuộc Qwen3-8B seed 0. Hai lần lặp cho cùng kết luận: nhánh tìm kiếm đúng 80,5\% ở Qwen3-8B seed 1 và 89,0\% ở Llama-3.1-8B, so với 5,0 và 21,5\% của nhánh nêu thẳng công thức. Trên tập niêm phong của vòng 116, viết tìm kiếm hơn nêu thẳng công thức 58,0 điểm ở cả Qwen3-8B và Llama-3.1-8B, và cả bốn giả thuyết đã đăng ký đều đạt. Vòng 117 cho nhánh nêu thẳng công thức học gấp ba số câu; trên một tập niêm phong mới, nhánh này vẫn kém 43,0 điểm ở Qwen3-8B và 59,0 điểm ở Llama. Mô hình không suy luận tốt hơn engine. Loại câu collider bias kém đi sau khi huấn luyện và sửa được bằng cách cân bằng dữ liệu. Toàn bộ kết quả của hướng mới nằm trên dữ liệu tổng hợp. Hướng thử trên nghiên cứu thật ngày 22/12 không nhân bản ở mô hình thứ hai, và ba cách nối mới với dữ liệu thật không qua cổng kiểm tra trên CPU.
 \end{abstract}
 
 \section{Câu hỏi và cách làm việc}
@@ -50,7 +50,7 @@ Các vòng trước cho thấy một engine nhân quả kèm bộ đọc cấu t
 Mỗi vòng thí nghiệm có giả thuyết, ngưỡng và cách đọc kết quả được ghi vào \texttt{REVIEW.md} và commit trước khi có số liệu. Khoảng tin cậy trong báo cáo là khoảng 95\% từ bootstrap theo cặp hoặc theo cụm câu chuyện. Các phân tích nảy ra sau khi xem kết quả được nói rõ là hậu nghiệm và không đổi phán quyết nào. Bảng~\ref{tab:rounds} tóm tắt mười vòng.
 
 \begin{table}[h]\centering\small
-\caption{Mười vòng thí nghiệm từ 22 đến 25/12.}\label{tab:rounds}
+\caption{Mười một vòng thí nghiệm từ 22 đến 26/12.}\label{tab:rounds}
 \begin{tabularx}{\textwidth}{@{}rlXP{5.4cm}@{}}
 \toprule
 Vòng & Ngày & Nội dung & Phán quyết \\
@@ -63,6 +63,7 @@ Vòng & Ngày & Nội dung & Phán quyết \\
 114 & 24/12 & Baseline mạnh hơn và thinking & Llama đạt, Qwen3-8B không đạt \\
 115 & 25/12 & Cặp cùng số liệu, khác một mũi tên & Cả ba giả thuyết đạt; lặp lại ở Qwen3-8B seed 1 và Llama \\
 116 & 25/12 & Đo một lần trên tập niêm phong, thêm tập khó & Cả bốn giả thuyết đạt ở hai mô hình \\
+117 & 26/12 & Cho nhánh đối chứng gấp ba số câu; cân bằng collider bias & Cả ba giả thuyết đạt ở hai mô hình \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -298,9 +299,36 @@ Kết luận được phép rút ra là: trên câu hỏi tổng hợp có nêu 
 
 \paragraph{So với engine.} Trong phân tích hậu nghiệm, engine được chạy trên đúng đồ thị và số liệu mà mô hình đã viết. Ở những câu engine chạy được, engine đúng 91,7\% và Qwen3-8B đúng 88,3\%; với Llama hai con số là 93,1 và 90,1\%. Như vậy Qwen3-8B ngang engine, còn mức hơn 11,4 điểm của Llama đến từ khâu đọc đề và từ việc không bị dừng khi văn bản sai khuôn.
 
-\paragraph{Collider bias.} Gộp 1100 câu CLADDER có 19 câu loại này. Qwen3-8B đúng 26,3\% so với 52,6\% lúc chưa huấn luyện, Llama đúng 31,6\% so với 47,4\%, trong khi engine đúng 100,0 và 94,7\%. Mô hình viết đúng danh sách hậu duệ của $X$ rồi vẫn kết luận $X$ gây ra $Y$. Đây là lỗi suy luận và là phản ví dụ rõ nhất cho nhận định rằng mô hình luôn dùng đồ thị mà nó viết ra. Nguyên nhân có khả năng nhất nằm ở dữ liệu huấn luyện: chỉ 30 trên 2100 câu thuộc loại này, và 20 câu trong đó có kết luận $X$ gây ra $Y$, còn trong CLADDER kết luận đúng luôn là không. Giả thiết này chưa được kiểm tra. Chín loại còn lại không thấp hơn lúc chưa huấn luyện.
+\paragraph{Collider bias.} Gộp 1100 câu CLADDER có 19 câu loại này. Qwen3-8B đúng 26,3\% so với 52,6\% lúc chưa huấn luyện, Llama đúng 31,6\% so với 47,4\%, trong khi engine đúng 100,0 và 94,7\%. Mô hình viết đúng danh sách hậu duệ của $X$ rồi vẫn kết luận $X$ gây ra $Y$. Đây là lỗi suy luận và là phản ví dụ rõ nhất cho nhận định rằng mô hình luôn dùng đồ thị mà nó viết ra. Nguyên nhân có khả năng nhất nằm ở dữ liệu huấn luyện: chỉ 30 trên 2100 câu thuộc loại này, và 20 câu trong đó có kết luận $X$ gây ra $Y$, còn trong CLADDER kết luận đúng luôn là không. Vòng 117 xác nhận giả thiết này bằng cách cân bằng dữ liệu. Chín loại còn lại không thấp hơn lúc chưa huấn luyện.
 
 \paragraph{Cái giá của phần tìm kiếm.} Trên tập kiểm soát, Llama thấp hơn nhánh nêu thẳng công thức 13,3 điểm, và 4 trong 12 câu sai không ra được đáp án. Qwen3-8B không viết phần tìm kiếm hoàn chỉnh ở 33 trên 200 câu của cặp chính, chiếm 18 trong 37 câu sai. Cả hai nhận xét là hậu nghiệm.
+
+\section{Vòng 117: gấp ba dữ liệu và cân bằng collider bias}
+Kết quả niêm phong để ngỏ hai câu hỏi. Vòng 117 trả lời chúng một lần trên một tập niêm phong mới, với ngưỡng ghi trước. Nhánh nêu thẳng công thức được huấn luyện với 6300 câu, gấp ba, chứa trọn 2100 câu cũ, và lượng chữ gấp 2,4 lần nhánh viết tìm kiếm. Nhánh viết tìm kiếm được huấn luyện lại một bản với 80 câu collider bias cân bằng theo kết luận và đáp án.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+Phần trăm & Qwen3-8B & Llama-3.1-8B \\
+\midrule
+100 cặp chính, viết tìm kiếm & 67,0 \cih{57,0}{76,0} & 87,0 \cih{80,0}{93,0} \\
+100 cặp chính, nêu công thức, 2100 câu & 7,0 \cih{2,0}{12,0} & 24,0 \cih{16,0}{33,0} \\
+100 cặp chính, nêu công thức, 6300 câu & 24,0 \cih{16,0}{33,0} & 28,0 \cih{19,0}{37,0} \\
+Chênh lệch với bản 6300 câu, ngưỡng $+$10 & \textbf{$+$43,0} \cih{31,0}{55,0} & \textbf{$+$59,0} \cih{48,0}{69,0} \\
+100 cặp khó, chênh lệch với bản 6300 câu & $+$42,0 \cih{30,0}{54,0} & $+$66,0 \cih{56,0}{76,0} \\
+\midrule
+Collider bias, 131 câu CLADDER, trước rồi sau cân bằng & 25,2 rồi 100,0 & 34,4 rồi 100,0 \\
+50 câu tổng hợp $X$ gây ra $Y$, trước rồi sau & 90,0 rồi 98,0 & 54,0 rồi 100,0 \\
+50 câu tổng hợp $X$ không gây ra $Y$, trước rồi sau & 58,0 rồi 100,0 & 36,0 rồi 84,0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cả ba giả thuyết đạt ở cả hai mô hình. Gấp ba dữ liệu khép 28\% khoảng cách trên cặp chính ở Qwen3-8B và 6\% ở Llama, dưới mức một nửa đã ghi trước. Kết luận được phép là gấp ba số câu không thay được phần tìm kiếm; lượng dữ liệu lớn hơn chưa được đo.
+
+Dữ liệu thêm không phải vô ích. Trên cặp phát triển có 5 và 6 biến, cỡ mà nhánh này đã thấy lời giải đầy đủ, nó đạt 46,7\% ở cả hai mô hình, so với 6,7 và 25,0\% khi học 2100 câu. Viết tìm kiếm đạt 85,0 và 91,7\% ở cùng cỡ. Như vậy nhánh nêu thẳng công thức vừa học chưa đủ ở cỡ đã thấy, vừa mất thêm một nửa khi đồ thị lớn hơn.
+
+Cân bằng dữ liệu sửa được collider bias mà không làm đổi các loại khác quá mức đo được: trên 440 câu CLADDER chênh lệch là $-$0,5 điểm ở cả hai mô hình. Với Llama, nửa không gây ra đạt 84,0\% \cih{74,0}{94,0}, cận dưới còn dưới ngưỡng 80.
 
 \section{Ba cổng kiểm tra cho dữ liệu thật}
 Trước khi dùng GPU cho dữ liệu thật, ba cách nối được đo trần trên CPU với ngưỡng ghi trước. Cả ba không đạt và đã đóng.
@@ -316,13 +344,13 @@ Trước khi dùng GPU cho dữ liệu thật, ba cách nối được đo trầ
 
 \textbf{Với hội nghị hạng A*.} Chưa đủ. Vai trò của phần tìm kiếm trong bài toán có tính số đã được xác nhận trên tập niêm phong ở hai mô hình, nhưng chưa có kết quả tốt nào trên dữ liệu thật. Dạy bằng lời giải từng bước và chia nhỏ bước đã có tiền lệ, trong đó có CauGym và RLCausal cho suy luận nhân quả. Phần có thể là đóng góp là thước đo cặp cùng phân phối khác một mũi tên, cùng bằng chứng rằng viết ra phần tìm kiếm là điều kiện để mô hình dùng được đồ thị ở cỡ chưa học. Phần thứ hai đã đứng trên tập niêm phong ở hai mô hình.
 
-\textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 115 nằm trên tập phát triển; chỉ vòng 116 đo trên tập niêm phong, với một seed cho mỗi mô hình. Cặp câu đảo đáp án là phép thử tự tạo và hiếm gặp trong mạng nhân quả đã công bố. Vòng 110, 111 và cả hai nhánh của Llama ở vòng 114 chỉ có một seed, nên con số 34,7 so một seed với một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai, riêng tập chính của vòng 115 ở Qwen3-8B seed 0 chỉ có 14,5\%. Nhánh nêu thẳng công thức có cùng câu hỏi và cùng số bước huấn luyện, nhưng có thể cần nhiều dữ liệu hơn mới học được cách chọn công thức. Nhánh chỉ đáp án với 6000 câu cũng gần 0, điều này làm giảm chứ không loại bỏ khả năng đó.
+\textbf{Giới hạn.} Đồ thị được nêu rõ trong đề, tên biến là từ bịa và câu văn theo khuôn. Khi đồ thị đã có sẵn, engine rẻ và chính xác hơn. Mọi số của vòng 110 đến 115 nằm trên tập phát triển; chỉ vòng 116 và 117 đo trên tập niêm phong, với một seed cho mỗi mô hình. Cặp câu đảo đáp án là phép thử tự tạo và hiếm gặp trong mạng nhân quả đã công bố. Vòng 110, 111 và cả hai nhánh của Llama ở vòng 114 chỉ có một seed, nên con số 34,7 so một seed với một seed. Dưới 60\% lời giải ở đồ thị lớn hoàn toàn không có dòng sai, riêng tập chính của vòng 115 ở Qwen3-8B seed 0 chỉ có 14,5\%. Nhánh nêu thẳng công thức vẫn kém xa khi được học gấp ba số câu; lượng dữ liệu lớn hơn nữa chưa được đo.
 
 \section{Kế hoạch}
 Chưa có cách nào đưa phần tìm kiếm trên đồ thị sang nghiên cứu thật qua được cổng kiểm tra. Đề xuất là chốt phạm vi luận văn: kết quả niêm phong trên dữ liệu tổng hợp là đóng góp chính, dữ liệu thật là giới hạn mở, ba cổng âm là bằng chứng cho giới hạn đó.
 
-Còn hai câu hỏi mà một vòng thí nghiệm trả lời được. Câu thứ nhất là nhánh nêu thẳng công thức thua vì thiếu tìm kiếm hay vì thiếu dữ liệu; cách trả lời là cho nhánh đó gấp ba số câu huấn luyện, tức 6300 câu và 2,4 lần lượng chữ của nhánh viết tìm kiếm. Câu thứ hai là collider bias kém đi có phải do dữ liệu lệch; cách trả lời là cân bằng hai kết luận trong dữ liệu huấn luyện. Vòng 117 dùng tập niêm phong mới vì tập của vòng 116 đã mở; ngưỡng đã được đăng ký và vòng này bắt đầu chạy ngày 26/12, chưa có kết quả.
+Hai câu hỏi mà người phản biện sẽ hỏi, về lượng dữ liệu của nhánh đối chứng và về collider bias, đã được vòng 117 trả lời. Không cần thêm vòng nào trên cặp tổng hợp. Việc còn lại phụ thuộc quyết định về phạm vi: hoàn thiện luận văn với kết quả hiện có, hoặc tìm tiếp một bộ dữ liệu thật mà đáp án phụ thuộc cấu trúc đồ thị.
 
 \section*{Nơi lưu}
-\sloppy Mã nguồn, đầu ra nguyên văn của mô hình và nhật ký nằm trên nhánh \texttt{claude/crb-spec-selection}. Đăng ký và phán quyết ở \texttt{REVIEW.md}, mục Round 107 đến 116. Các bảng tính lại được trên CPU bằng các script \texttt{analyze\_r110.py} đến \texttt{analyze\_r116.py} trong thư mục \texttt{tools}.
+\sloppy Mã nguồn, đầu ra nguyên văn của mô hình và nhật ký nằm trên nhánh \texttt{claude/crb-spec-selection}. Đăng ký và phán quyết ở \texttt{REVIEW.md}, mục Round 107 đến 117. Các bảng tính lại được trên CPU bằng các script \texttt{analyze\_r110.py} đến \texttt{analyze\_r117.py} trong thư mục \texttt{tools}.
 \end{document}
