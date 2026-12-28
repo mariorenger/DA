@@ -3178,6 +3178,20 @@ Programs of `pot_demo` that ran without an error, of 200: 167 and 180 (Qwen3-8B,
 **Amendment to H-118c and H-120c, before any `read` output of the 8B models was seen:** the tolerant reader is the one of record for all models, the strict number is printed beside it.
 Kernel time 2.5 h against 4.0 h.
 
+### Round 120_b results (28/12/2026): Qwen3-14B-AWQ, 100 main and 100 hard pairs, untrained
+| | main | hard | agree (questions) |
+|---|---|---|---|
+| `cot`, pairs | 4.0 [1.0, 8.0] | 5.0 [1.0, 9.0] | 88.0 [80.0, 94.7] |
+| `pot`, pairs | 13.0 [7.0, 20.0] | 6.0 [2.0, 11.0] | 80.0 [70.7, 88.0] |
+| `pot_demo`, pairs | 6.0 [2.0, 11.0] | 12.0 [6.0, 19.0] | 73.3 [62.7, 82.7] |
+| `read` with the program, pairs, tolerant reader | 55.0 [45.0, 64.0] | 72.0 [63.0, 80.0] | 72.0 [61.3, 82.7] |
+| the same, strict reader | 12.0 | 13.0 | 18.7 |
+
+**H-120a at 14B: MET** (4.0, 99.5% answered; the same answer to both twins in 89 and 84 of 100 pairs). With R120_c the first link fails at 14B and 32B. **H-120c** is registered for the 8B models; at 14B reader plus program minus the better program arm on main is +42.0 [30.0, 54.0] (descriptive, tolerant reader). The tolerant reader was written after the 32B output was seen and before this output was seen; the strict numbers are printed because the difference is large.
+Interventions, main and hard together: `own` right 68.8 [63.0, 74.2], paired with `swap` 56.8 [50.0, 63.2]; `end_own` right 69.0 [63.5, 74.0], paired with `end_swap` 53.5 [47.0, 59.8].
+Post hoc by type (`tools/r120_types.py q14`): average effect (268 questions) `cot` 49.6, `own` 92.9 [89.9, 95.9], T2 84.7 [79.1, 89.9], `end_own` 88.1, T3 75.0; effect on the treated (132) `cot` 44.7, `own` 19.7 [13.6, 25.8], T2 0.0, `end_own` 30.3, T3 9.8. The pattern of 32B repeats: at 14B and 32B a written formula takes the average-effect questions from a coin to above 90, so there the missing step is the choice of the formula; on the treated the last step, the sign, fails as at 8B.
+Kernel time 4.1 h against 2.5 h.
+
 ## Round 121 registration (28/12/2026, before the run): the same two links in the trained models
 The adapters `local` and `direct3` of Qwen3-8B and Llama-3.1-8B (the ones of the master table) continue from a written start on main and hard: the correct reading of the question, then for `local` the correct search, then the formula line of the question itself (`own`) or of its twin written in the variable names of this question (`swap`). Follow and return as in Round 120. **H-121**: `own` at least 90 in each of the four models; follow in `swap` at least 70 for `direct3`. For `local` no direction is predicted: a high return rate would mean that the written search overrides a contradicting formula line, a high follow rate that only the last line counts; either is reported. Together with the pair accuracy this gives the two links before and after training. Inference only.
 Amendment before the run (28/12/2026, no output read). The start is `written_start` in `hgcd/alltrace.py`, checked on CPU on all 200 pairs: the own start is a prefix of the correct solution, and the twin's formula in the names of this question, evaluated on the stated numbers, gives the twin's answer in 800 of 800 cases. For `local` the swapped formula therefore contradicts the correct search written just above it; for `direct3` it contradicts only the graph. The paired measure of Round 120 (`own` right and `swap` gives the twin's answer) is reported beside. 4-bit, greedy, 300 new tokens, the same adapter check as Round 117. Analysis `tools/analyze_r121.py`, tried on fabricated answers. Kernels R121_a (Qwen3-8B, m81extend) and R121_b (Llama, mario123475), estimate 0.8 h each.

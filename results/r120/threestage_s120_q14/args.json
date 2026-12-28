@@ -1,0 +1,26 @@
+{
+ "model": "Qwen/Qwen3-14B-AWQ",
+ "outdir": "/kaggle/working/results/threestage_s120_q14",
+ "data": "r118_input.json.gz",
+ "arms": [
+  "cot",
+  "own",
+  "swap",
+  "end_own",
+  "end_swap",
+  "read",
+  "pot",
+  "pot_demo"
+ ],
+ "sets": [
+  "main",
+  "hard",
+  "agree"
+ ],
+ "max_len": 10240,
+ "n": 0,
+ "gate": 0.9,
+ "cot_tokens": 4000,
+ "no_dev": false,
+ "timeout": 7200
+}
