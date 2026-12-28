@@ -464,7 +464,7 @@ Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng th
 \ghichu{Mức hơn tính bằng điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \end{table}
 
-\textbf{Cách ghi phép tìm kiếm ảnh hưởng tới khả năng làm trên đồ thị lớn.} Lời giải cũng có thể liệt kê mọi đường gây nhiễu trong một dòng rồi mới kết luận, thay vì ghi từng trạng thái. Hai cách ghi được so trên một dạng câu đơn giản hơn, trong đó mô hình chỉ phải chọn cách hiệu chỉnh đúng mà không phải tính. Cả hai học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến; ở đồ thị 7 đến 10 biến, chúng chỉ được dạy chép lại đồ thị. Khi đồ thị lớn hơn lúc học, mức hơn của cách ghi trạng thái tăng từ 12,0 lên 29,3 điểm (Bảng~\ref{tab:cachghi}).
+\textbf{Cách ghi phép tìm kiếm ảnh hưởng tới khả năng làm trên đồ thị lớn.} Lời giải cũng có thể liệt kê mọi đường gây nhiễu trong một dòng rồi mới kết luận, thay vì ghi từng trạng thái. Hai cách ghi được so trên một dạng câu đơn giản hơn, trong đó mô hình chỉ phải chọn cách hiệu chỉnh đúng mà không phải tính. Cả hai học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến. Ở đồ thị 7 đến 10 biến, chúng chỉ được dạy chép lại đồ thị. Riêng cách ghi trạng thái còn được dạy viết bảng nguyên nhân và hệ quả của từng biến. Khi đồ thị lớn hơn lúc học, mức hơn của cách ghi trạng thái tăng từ 12,0 lên 29,3 điểm (Bảng~\ref{tab:cachghi}).
 
 \begin{table}[!htb]\centering\small
 \caption{Ghi từng trạng thái giữ được kết quả trên đồ thị lớn hơn cách liệt kê đường đi}\label{tab:cachghi}
@@ -480,7 +480,7 @@ Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng th
 \ghichu{Phần trăm cặp đúng cả hai câu của Qwen3-8B trên tập phát triển, một lần huấn luyện. Hai dòng đầu có 150 cặp, dòng cuối có 75 cặp đầu của dòng thứ hai. Hai câu của mỗi cặp khác nhau một mũi tên và không có số liệu.}
 \end{table}
 
-Dòng cuối của bảng loại trừ khả năng mức hơn đến từ việc đọc đề. Khi đồ thị được chép sẵn đúng, cách ghi trạng thái tăng lên 92,0\%, còn cách liệt kê vẫn ở 45,3\%, nên chỗ hỏng của nó là chính bước liệt kê. Kết quả này mới có ở một mô hình với một lần huấn luyện, và chưa được lặp lại trên câu hỏi có tính toán.
+Dòng cuối của bảng loại trừ khả năng mức hơn đến từ việc đọc đề. Khi đồ thị được chép sẵn đúng, cách ghi trạng thái tăng lên 92,0\%, còn cách liệt kê vẫn ở 45,3\%, nên chỗ hỏng của nó nằm sau bước đọc. Tuy nhiên, một phần mức hơn có thể đến từ việc cách ghi trạng thái đã được luyện viết bảng ở đúng cỡ đồ thị đó. Kết quả này cũng mới có ở một mô hình với một lần huấn luyện, và chưa được lặp lại trên câu hỏi có tính toán.
 
 \textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính, vì đối chứng nêu thẳng công thức cũng đạt 84,8\% và 81,2\%. Phép tìm kiếm hơn đối chứng này 9,1 điểm ở Llama-3.1-8B, còn mức hơn 4,1 điểm ở Qwen3-8B chưa đủ để kết luận (Bảng~\ref{tab:ctloai}).
 

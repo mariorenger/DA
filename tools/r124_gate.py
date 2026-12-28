@@ -8,6 +8,7 @@ def both(f):
     finally: A.search = s
     return a, b
 P, Q = both(lambda: A.twins(120, 777, (7, 8, 9), True, 2)); S, U = both(lambda: A.generate(1500, 778)); M, N = both(lambda: A.methods(200, 779))
+assert not any("Queue:" in x["local"] for I in (U, N) for x in I) and not any("Path 1:" in x["local"] for I in (S, M) for x in I)      # no state format left in the paths arm, in any type of question
 one = lambda P: [p[k] for p in P for k in "ab"]
 for name, a, b in (("cặp 7 đến 9 biến", one(P), one(Q)), ("câu huấn luyện", S, U), ("câu chọn phương pháp", M, N)):
     assert len(a) == len(b); same = np.mean([x["prompt"] == y["prompt"] and x["label"] == y["label"] and x["rule"] == y["rule"] and x["direct"] == y["direct"] for x, y in zip(a, b)])

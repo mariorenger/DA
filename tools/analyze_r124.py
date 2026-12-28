@@ -42,6 +42,11 @@ for m in ("q3", "llama"):
     for s in P:
         a, _ = pairs(f"results/r117/alltrace_s117_{m}_local", s, P[s]); b, _ = pairs(f"{ROOT}/alltrace_s124_{m}_paths", s, P[s]); A.append(a); B.append(b); print(f"  {s}: states {100*a.mean():.1f}, paths {T(boot(b))}, states minus paths {T(boot(a * 1. - b))}")
     a, b = np.concatenate(A) * 1., np.concatenate(B) * 1.; d = boot(a - b); print(f"  200 pairs: states minus paths {T(d)}"); V[m] = [valid and d[0] >= 10 and d[1] > 0]
+    # every further run of the state format scored in Round 123, none left out; the sets of one run may lie in the folders a and b
+    for sd in (1, 2):
+        D = [next((d for d in (f"results/r123/alltrace_s123_{m}_local_s{sd}{x}" for x in ("", "a", "b")) if os.path.exists(f"{d}/items_{s}.csv.gz")), None) for s in P]
+        if None in D: print(f"  run {sd} of the state format: MISSING"); V[m][0] = None if V[m][0] else False; continue
+        c = np.concatenate([pairs(d, s, P[s])[0] for d, s in zip(D, P)]) * 1.; e = boot(c - b); print(f"  run {sd} of the state format {100*c.mean():.1f}, minus paths {T(e)}"); V[m][0] = V[m][0] and e[0] > 0
     sa, xa = pairs(f"results/alltrace_r115/alltrace_at_{m}_local", "small"); sb, xb = pairs(f"{ROOT}/alltrace_at_{m}_paths", "small"); assert list(xa.key) == list(xb.key)
     print(f"  5 and 6 variables, 60 pairs: states {100*sa.mean():.1f}, paths {100*sb.mean():.1f}, difference {T(boot(sa * 1. - sb))}"); e = boot(a - b, sa * 1. - sb); print(f"  growth with size {T(e)}"); V[m].append(valid and e[1] > 0)
     hi = NP >= 4; e = boot((a - b)[hi], (a - b)[~hi]); print(f"  4 or more paths {T(boot((a - b)[hi]))}, fewer {T(boot((a - b)[~hi]))}, difference {T(e)}"); V[m].append(valid and e[1] > 0)
@@ -59,4 +64,4 @@ for m in ("q3", "llama"):
             u = g.to_undirected(); full = {"".join([p[0]] + [("->" if g.has_edge(p[i], p[i+1]) else "<-") + p[i+1] for i in range(len(p)-1)]) for p in nx.all_simple_paths(u, "X", "Y") if g.has_edge(p[1], "X")} if "X" in g and "Y" in g else set()
             c["complete"] += full <= set(w); c["invented"] += bool(set(w) - full)
     print(f"  lists: {c}")
-for i, h in enumerate(("H-124a", "H-124b", "H-124c")): print(h, "met" if all(v[i] for v in V.values()) else "NOT met", {m: v[i] for m, v in V.items()})
+for i, h in enumerate(("H-124a", "H-124b", "H-124c")): print(h, "NOT met" if any(v[i] is not None and not v[i] for v in V.values()) else "undecided, runs missing" if any(v[i] is None for v in V.values()) else "met", {m: v[i] for m, v in V.items()})

@@ -461,13 +461,26 @@ def logic(rng, n=None):
     return item(tx.head(), num, [], sub + [f"Y is {val['Y']}. Asked {y}, so {'yes' if lab else 'no'}."], lab, "det-counterfactual", "logic", text, value=1.0, truth=1.0, n=len(g))
 
 
+def _methods_paths(L, s, v) -> str:
+    """Round 124: the queue of each method replaced by the list of paths, every other line kept."""
+    g = nx.DiGraph(); order = [k for k, _ in s["names"]]; g.add_nodes_from(order); g.add_edges_from(s["edges"]); pa, ch = tables(g, order); out = []; k = 0; skip = False
+    for l in L:
+        m = re.match(r"Method (\d) adjusts for .*Opened as colliders", l)
+        if m: k = int(m[1])
+        if l.startswith("Go up from X. Queue:"): bad = path_list(pa, ch, [(p, "up") for p in pa["X"]], "X", "Y", s["z"][k - 1], out, "Go up from X."); assert bad != v[str(k)]; skip = True; continue
+        if skip and re.match(r"Method \d is ", l): skip = False
+        if not skip: out.append(l)
+    return "\n".join(out)
+
+
 def methods(n, seed) -> List[dict]:
     """Back-door choice between two methods (Rounds 110 to 114), edge-swap partners included. direct keeps the verdict on each method and drops the tables and the searches."""
     from .localtrace import derive, spec_of, train_items, verdicts_of
     out = []
     for it in train_items(n, seed, True, "read"):
         L = it["trace"].split("\n"); s = spec_of(it["prompt"]); h = len(_reading(s)) + 1; v = verdicts_of(it["trace"]); D = [f"Method {k} is {'valid' if v[k] else 'not valid'}." for k in ("1", "2")]
-        out.append(dict(prompt=it["prompt"], label=it["label"], qtype="backadj", rule="methods", local=it["trace"], direct="\n".join(L[:h] + D + L[-1:]), open="\n".join(L[:h]) + "\n", ans=f"\nAnswer: {it['label']}", value=1.0, truth=1.0, n=len(s["names"])))
+        t = it["trace"] if search is not path_list else _methods_paths(L, s, v)
+        out.append(dict(prompt=it["prompt"], label=it["label"], qtype="backadj", rule="methods", local=t, direct="\n".join(L[:h] + D + L[-1:]), open="\n".join(L[:h]) + "\n", ans=f"\nAnswer: {it['label']}", value=1.0, truth=1.0, n=len(s["names"])))
     return out
 
 
