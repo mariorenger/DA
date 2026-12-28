@@ -180,3 +180,51 @@ def twins3(n, seed, sizes, stat=None):
         while not r or r[0]["prompt"] in seen: r = twin3(rng, "ett" if len(out) % 3 == 2 else "ate", sizes[len(out) % len(sizes)], stat)
         seen.add(r[0]["prompt"]); out.append(dict(id=f"three{seed}_{len(out)}", a=r[0], b=r[1]))
     return out
+
+
+def walk(g, rng, steps=25):
+    """A Markov equivalent graph reached by random covered reversals: every probability of the variables stays possible unchanged."""
+    h = g.copy()
+    for _ in range(steps):
+        E = [(u, v) for u, v in h.edges if set(h.predecessors(u)) == set(h.predecessors(v)) - {u}]
+        if not E: break
+        u, v = rng.choice(E); h.remove_edge(u, v); h.add_edge(v, u)
+    return h
+
+
+def effect(M, h, q):
+    """Effect of X on Y in graph h for the joint of M, by the direct causes of X in h (always a valid set)."""
+    P = sorted(h.predecessors("X")); s = 0.0
+    for b in cells(len(P)):
+        c = dict(zip(P, b)); w = M.p(c, {} if q == "ate" else {"X": 1}) if P else 1.0; s += w * (M.p({"Y": 1}, {"X": 1, **c}) - M.p({"Y": 1}, {"X": 0, **c})) if w > 1e-12 else 0.0
+    return s
+
+
+def twin4(rng, q, n, stat=None, hard=True, two=False):
+    """Round 122, third version. The second graph is reached by several covered reversals. With hard, no listed set holds every direct cause of X in either graph, so that a valid set cannot be read off the arrows into X.
+    With two, the listed valid set has two variables in at least one of the two questions. Six sets, one valid per question."""
+    tick = lambda k: stat.__setitem__(k, stat.get(k, 0) + 1) if stat is not None else None
+    g = random_dag(rng, n); ok = lambda x: "Y" not in x.predecessors("X") and "X" in nx.ancestors(x, "Y") and not is_cladder_like(x)
+    if g is None or not ok(g) or (hard and not g.in_degree("X")): return None
+    h = walk(g, rng)
+    if not ok(h) or set(g.predecessors("X")) == set(h.predecessors("X")) or (hard and not h.in_degree("X")): return None
+    V = [v for v in g if v not in ("X", "Y")]; P = [()] + [(v,) for v in V] + [(a, b) for i, a in enumerate(V) for b in V[i + 1:]]; vg, vh = {S: valid(g, S) for S in P}, {S: valid(h, S) for S in P}
+    if any(vg[S] and vh[S] for S in P): return None
+    full = lambda S: set(g.predecessors("X")) <= set(S) or set(h.predecessors("X")) <= set(S); keep = [S for S in P if not (hard and full(S))]; A, B = [S for S in keep if vg[S]], [S for S in keep if vh[S]]
+    if not A or not B: tick("no such set"); return None
+    least = lambda L: [S for S in L if len(S) < 2 or not any((v,) in L for v in S)]; A, B = least(A), least(B); w = rng.choice([S for S in A if len(S) == 2] or A); e = rng.choice([S for S in B if len(S) == 2] or B); w, e = () if () in A else w, () if () in B else e      # adjusting for nothing is always listed
+    if two and max(len(w), len(e)) < 2: tick("one variable is enough"); return None
+    D = [S for S in keep if not vg[S] and not vh[S]]; dg, dh = nx.descendants(g, "X"), nx.descendants(h, "X"); clean = [S for S in D if len(S) == 2 and not set(S) & (dg | dh)]; rng.shuffle(clean); rng.shuffle(D)
+    tx = Text(g, rng); ty = Text(h, rng, tx); k = tx.order.index; L = [tuple(sorted(S, key=k)) for S in dict.fromkeys([w, e, (), *clean[:2], *D])][:6]
+    if len(L) < 6: tick("too few sets"); return None
+    rng.shuffle(L); K = list(dict.fromkeys(b for S in L for b in blocks(q, S)))
+    for _ in range(60):
+        M = Model.draw(g, rng); a, b = effect(M, g, q), effect(M, h, q)
+        if min(abs(a), abs(b)) < .035 or a * b > 0: continue
+        T = {x: round(M.p({x[0]: 1}, dict(x[1])), 2) for x in K}
+        if all(0 < t < 1 for t in T.values()): break
+    else: tick("no numbers"); return None
+    up = rng.random() < .5; r = [question(q, tx, T, L, up, a), question(q, ty, T, L, up, b)]
+    if None in r or r[0]["label"] == r[1]["label"]: tick("rounding"); return None
+    if rng.random() < .5: r.reverse()
+    return r

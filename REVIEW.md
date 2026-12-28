@@ -3228,3 +3228,14 @@ Reading. The formula line agrees with the model's own verdicts almost always, wh
 3. Gate on 290 such pairs with six listed sets, structure only, `tools/r122_walk_gate.py`. With all features the learned chooser is right on 93.4% of pairs: **the registered gate (at most 60%) fails again.** With counts of single arrows only it is right on 24.8% when fitted on ordinary pairs, and on 50.3 and 51.0% when fitted on the hard pairs themselves in two halves.
 4. Decision. The features that make the difference are ancestors, descendants and distances, which are themselves results of a search over the graph. The gate is redefined as: a chooser with counts of single arrows is right on at most 60% of pairs. This change was made after seeing the results above and must be stated wherever Round 122 is reported; the full-feature chooser is reported next to the model as a reference. Consequence for claims: beating the single-arrow chooser shows use of paths, it does not show that no cheaper procedure than the written search exists.
 5. Limit: only 10 of the 290 pairs need two variables in both questions. The generator still lacks numbers, text and the token count, so Round 122 is not registered yet.
+
+### Round 122 gate on full questions, with numbers and text (28/12/2026)
+`hgcd/twopair.py: twin4`, `tools/r122_make.py --two`, `tools/r122_learned.py`. 191 pairs on 7 to 9 variables; six listed sets, always including "adjust for nothing"; no listed set holds every direct cause of X in either graph; at least one of the two questions needs two variables (132 pairs none and two, 58 one and two, 1 two and two).
+
+| chooser, % of hard pairs right on both | all features | counts of single arrows |
+|---|---|---|
+| logistic, fitted on 2200 ordinary pairs | 96.9 | 25.1 |
+| boosted trees, fitted on 2200 ordinary pairs | 100.0 | 8.4 |
+| boosted trees, fitted on the hard pairs, two halves | 89.0 | 51.3 |
+
+A random listed set is right on 20.5% of pairs. **The redefined gate (counts of single arrows, at most 60%) is met in all three fits; the original gate is not.** Longest prompt 6195 characters, longest `local` solution 6149, both below the second version (6982 and 7582). Still open before registration: token count with the two tokenizers, training data at 5 to 6 variables, and the choice of control. These 191 pairs are development data and will not be the sealed set.

@@ -159,3 +159,8 @@ Thứ tự, mỗi việc đăng ký trong REVIEW.md trước khi chạy:
 3. Đối chứng học theo đáp án cuối. GRPO trên hai T4 cần pilot để biết có chạy được không. Phương án rẻ hơn là huấn luyện trên chính các lời giải mô hình tự viết mà đáp án đúng; phương án này phải gọi đúng tên, không được gọi là so sánh với Lu et al. (2026).
 4. Mô hình suy luận lớn hơn: 14B và 32B chưa huấn luyện (R120_b, R120_c đã đẩy), thêm chế độ suy nghĩ của Qwen3-8B (trong R118_a; tập phát triển trước đây 2,0 cặp [0,0; 6,0] trên 50 cặp).
 5. Dạng viết của phép tìm kiếm: so trạng thái từng dòng với cách liệt kê đường đi, cùng câu hỏi. Mệnh đề 2 chỉ chặn độ dài lời giải, chưa giải thích vì sao học ở 3 đến 6 biến lại dùng được ở 7 đến 9 biến; không được viết như một giải thích khi chưa có ablation này.
+
+## Cập nhật 28/12/2026, 08:05 UTC
+- Round 121 đạt ở cả bốn mô hình đã huấn luyện: đáp án đi theo dòng công thức ở 96,5 đến 100,0% số câu. Dòng công thức khớp với kết luận của phần tìm kiếm mà mô hình tự viết ở 96,0% (Qwen3-8B) và 98,7% (Llama), đây là tương quan chứ chưa phải can thiệp.
+- Điểm yếu mới biết: mô hình không phát hiện công thức mâu thuẫn với phần tìm kiếm; Qwen3-8B bỏ phần tìm kiếm ở 73 trên 400 câu. Cho mô hình tự đối chiếu công thức với phần tìm kiếm là một thành phần có thể thêm vào phương pháp.
+- Round 122 đã có bộ sinh qua cổng mới. Định nghĩa cổng được đổi sau khi cổng đầu trượt, phải nêu khi báo cáo.

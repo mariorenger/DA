@@ -1,5 +1,5 @@
 """Three steps on saved outputs of the twin questions: read (names, edges, numbers), choose (formula right), compute (the arithmetic of the formula the model itself chose).
-Every written step is judged against the stated question, compute against the formula the model wrote. CPU only. Usage: python3 tools/r118_steps.py"""
+Every written step is judged against the stated question, compute against the formula the model wrote. CPU only. Usage: python3 tools/r118_steps.py [items.csv.gz ...]"""
 import gzip, json, re, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
 R = [json.loads(l) for l in gzip.open("results/synth/twin_sealed_r117.jsonl.gz", "rt")]; Q = {p["id"] + k: p[k] for p in R for k in "ab"}
@@ -31,11 +31,16 @@ def rows(path):
     for r in x.itertuples():
         q = Q[r.key]; t, g = str(r.raw), q["direct"]; f, gf = formula(t), formula(g); up = "above 0" in g.split("Asked:")[1].split("\n")[0]
         v = value(t, f, g) if f and f[0] != "other" else None; said = None if v is None else ("yes" if (v > 0) == up else "no")
-        o.append(dict(id=r.key[:-1], ok=bool(r.ok), graph=edges(t) == edges(g), num=numbers(t) == numbers(g), has=f is not None, choose=f == gf, comp=None if said is None else said == r.pred, raw=f == ("raw", None)))
+        o.append(dict(id=r.key[:-1], ok=bool(r.ok), graph=edges(t) == edges(g), num=numbers(t) == numbers(g), has=f is not None, choose=f == gf, parsed=bool(edges(t)) and bool(numbers(t)) and f is not None and f[0] != "other", comp=None if said is None else said == r.pred, raw=f == ("raw", None)))
     return pd.DataFrame(o)
 def ci(v, c, rng=np.random.default_rng(7)):
     v = np.asarray(v, float); c = pd.factorize(c)[0]; a, n = np.bincount(c, v), np.bincount(c); i = rng.integers(0, len(a), (4000, len(a))); b = a[i].sum(1) / np.maximum(n[i].sum(1), 1); return f"{100*v.mean():5.1f} [{100*np.quantile(b,.025):.1f}, {100*np.quantile(b,.975):.1f}]"
+def extra(files):                # any saved run on the same questions, e.g. icl_direct of Round 118; an answer whose steps cannot be read is counted as unread, not as wrong
+    for f in files:
+        d = rows(f); r = d[d.parsed]; rd = r.graph & r.num; c = r[r.comp.notna()]; e = lambda v, i: ci(v, i) if len(v) else "-"
+        print(f"{f}\n  all three steps readable {100 * d.parsed.mean():.1f}% of {len(d)}; among these graph right {e(r.graph, r.id)}, numbers right {e(r.num, r.id)}, formula given both right {e(r.choose[rd], r.id[rd])} (n {rd.sum()}), arithmetic {e(c.comp.astype(bool), c.id)} (n {len(c)}); states a formula {100 * d.has.mean():.1f}%")
 if __name__ == "__main__":
+    if sys.argv[1:]: extra(sys.argv[1:]); sys.exit()
     for s in ("main", "hard"):
         print(f"\n{s}, 200 questions of 100 pairs"); print(f"{'':20s}{'graph right':>20s}{'numbers right':>20s}{'formula | read right':>24s}{'arith | own formula':>24s}{'answer':>20s}  pair")
         for m in ("q3", "llama"):
