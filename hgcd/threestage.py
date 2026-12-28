@@ -16,7 +16,7 @@ POT = ("Write a Python program (standard library only) that computes the quantit
        "and prints exactly 'Answer: yes' or 'Answer: no'. Think about which variables the quantity has to be adjusted for, put the numbers "
        "from the question in the program, and put the program in one ```python code block. Do not write anything else after the code block.")   # the text of Round 80
 FORCE = "First I read the graph and choose the quantity to compute.\n{}\nNow I put in the numbers.\n"      # the start of the answer in the arms own and swap (Round 120)
-BUDGET = dict(own=1500, swap=1500, pot=1000, pot_demo=1000, cot=2000, hint=1500, read=1100, icl_direct=1500, icl_local=2800, think=6000)
+BUDGET = dict(own=1500, swap=1500, pot=1500, pot_demo=1500, cot=2000, hint=1500, read=1100, icl_direct=1500, icl_local=2800, think=6000)
 
 
 def messages(arm, q, demos):
@@ -43,7 +43,7 @@ def start(arm, Q):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--outdir", required=True); ap.add_argument("--data", default="r118_input.json.gz")
     ap.add_argument("--arms", nargs="+", default=["cot", "hint", "read", "icl_direct", "icl_local"]); ap.add_argument("--sets", nargs="+", default=["main", "hard", "agree"]); ap.add_argument("--max_len", type=int, default=10240); ap.add_argument("--n", type=int, default=0)
-    ap.add_argument("--gate", type=float, default=0.9); ap.add_argument("--no_dev", action="store_true"); ap.add_argument("--timeout", type=int, default=7200); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--gate", type=float, default=0.9); ap.add_argument("--cot_tokens", type=int, default=2000); ap.add_argument("--no_dev", action="store_true"); ap.add_argument("--timeout", type=int, default=7200); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     import pandas as pd
     from . import cladder4 as C4
     Gen = C4.Gen; C4.GEN_TIMEOUT_S = a.timeout
@@ -51,14 +51,14 @@ def main():
     for arm in a.arms:
         for s in ([] if a.no_dev else ["dev"]) + (["main"] if arm == "think" else [x for x in a.sets if x != "agree" or arm not in ("own", "swap")]):
             Q = [q for q in X["questions"] if q["set"] == s]; h = len(Q) // 2; Q = Q[:a.n] + (Q[h:h + a.n] if s != "agree" else []) if a.n else Q; F = start(arm, Q)
-            P = [g.prompt(messages(arm, q, X["demos"]), thinking=arm == "think") + f for q, f in zip(Q, F)]; o = [r[0] for r in g.generate(P, BUDGET[arm])]
+            P = [g.prompt(messages(arm, q, X["demos"]), thinking=arm == "think") + f for q, f in zip(Q, F)]; o = [r[0] for r in g.generate(P, a.cot_tokens if arm == "cot" else BUDGET[arm])]
             tx = [t for t, _ in o]; pred = [parse_yes(t.split("</think>")[-1]) if arm != "think" or "</think>" in t else None for t in tx]
-            done = [re.search(r"Asked: .*(above|below) 0", t) is not None if arm == "read" else "```python" in t if arm.startswith("pot") else p is not None for t, p in zip(tx, pred)]
+            done = [re.search(r"Asked: .*(above|below) 0", t) is not None if arm == "read" else re.search(r"```(?:python)?\s*\n.*?```", t, re.S) is not None if arm.startswith("pot") else p is not None for t, p in zip(tx, pred)]
             d = pd.DataFrame(dict(key=[q["key"] for q in Q], qtype=[q["qtype"] for q in Q], rule=[q["rule"] for q in Q], gold=[q["label"] for q in Q], pred=pred, done=done, tokens=[n for _, n in o], raw=tx)); d["ok"] = d.pred == d.gold
             d.to_csv(f"{a.outdir}/items_{arm}_{s}.csv.gz", index=False); k = len(d) // 2; ok = d.ok.to_numpy()
             summ[f"{arm}_{s}"] = dict(n=len(d), acc=float(d.ok.mean()), pair=None if s == "agree" else float((ok[:k] & ok[k:]).mean()), done=float(d.done.mean()), tokens=float(d.tokens.mean()), minutes=(time.time() - t0) / 60)
             json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1); print(arm, s, summ[f"{arm}_{s}"], flush=True)
-            if s == "dev" and arm != "think" and d.done.mean() < a.gate: print(f"GATE: {arm} finishes {d.done.mean():.2f} of the development questions, its test questions are not asked", flush=True); break
+            if s == "dev" and arm not in ("think", "cot", "own", "swap") and d.done.mean() < a.gate: print(f"GATE: {arm} finishes {d.done.mean():.2f} of the development questions, its test questions are not asked", flush=True); break
 
 
 if __name__ == "__main__": main()

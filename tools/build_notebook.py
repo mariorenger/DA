@@ -1436,10 +1436,10 @@ NOTEBOOKS = {
                   ("s120_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "own", "swap", "pot", "pot_demo"))]},
 }""",
     "R120_b": """{
-    "g": {"0,1": [("s120_q14", "Qwen/Qwen3-14B-AWQ", "threestage", ("--arms", "cot", "own", "swap", "read", "pot", "pot_demo"))]},
+    "g": {"0,1": [("s120_q14", "Qwen/Qwen3-14B-AWQ", "threestage", ("--arms", "cot", "own", "swap", "read", "pot", "pot_demo", "--cot_tokens", "4000"))]},
 }""",
     "R120_c": """{
-    "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "read", "--sets", "main", "--no_dev", "--max_len", "7168", "--timeout", "14400"))]},
+    "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "read", "--sets", "main", "--no_dev", "--cot_tokens", "4000", "--max_len", "8192", "--timeout", "14400"))]},
 }""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),

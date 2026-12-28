@@ -20,10 +20,11 @@ Cả luận văn xét một chuỗi nhân quả ba mắt xích trong chính mô 
 
 | Mắt xích | Can thiệp | Đo gì | Mã thí nghiệm |
 |---|---|---|---|
-| Công thức -> đáp án | Thay công thức mô hình sắp dùng bằng công thức của câu song sinh | Đáp án đi theo công thức bị thay (propagate) hay quay về đúng theo đồ thị (repair) | `own`, `swap` |
-| Đồ thị -> công thức | Đảo một mũi tên trong đề, giữ nguyên mọi con số | Đáp án có đổi theo hay không, tức tỷ lệ cặp đúng | `cot` |
+| Công thức -> đáp án | Thay công thức mô hình sắp dùng bằng công thức của câu song sinh | Cùng đồ thị, hai công thức: tỷ lệ câu mà đáp án đổi đúng theo công thức (đoán ngẫu nhiên 25%, luôn trả lời một kiểu 0%) | `own`, `swap` |
+| Đồ thị -> công thức | Đảo một mũi tên trong đề, giữ nguyên mọi con số | Công thức viết ra có đổi theo hay không, đọc bằng bộ phân tích `tools/r118_steps.py` | `icl_direct`, `direct3`, `local` |
+| Đồ thị -> đáp án, cả hai mắt xích | Như trên | Tỷ lệ cặp đúng | `cot` và mọi hàng của ma trận |
 
-Phần 1 đo hai mắt xích này trên mô hình chưa huấn luyện. Luận điểm dự kiến: mắt xích sau còn nguyên, mắt xích đầu bị đứt. Đây là ý tưởng can thiệp của phần 1 cũ, chuyển nguyên phương pháp sang đúng câu hỏi nhân quả và mô hình từ 8B.
+Phần 1 đo các mắt xích này trên mô hình chưa huấn luyện. Luận điểm dự kiến, chưa phải kết quả: mắt xích sau còn nguyên, mắt xích đầu bị đứt. Đây là ý tưởng can thiệp của phần 1 cũ, chuyển nguyên phương pháp sang đúng câu hỏi nhân quả và mô hình từ 8B.
 
 Từ đó phần 2 và phần 3 là hai cách nối lại mắt xích bị đứt. Phần 2 để chương trình chọn công thức. Phần 3 huấn luyện mô hình viết ra phép tìm kiếm trên đồ thị, và vì đáp án đi theo chuỗi nên viết đúng chuỗi sẽ kéo theo đáp án đúng. Đo lại đúng hai mắt xích trên mô hình đã huấn luyện để khép vòng.
 
@@ -44,7 +45,7 @@ Hai mô hình chính Qwen3-8B và Llama-3.1-8B; Qwen3-14B và Qwen3-32B kiểm t
 
 ## 4. Số phận các kết quả cũ
 
-1. Phần 1 cũ trên GSM8K: một đoạn trong phần công trình liên quan của chính luận văn, nêu hai số ở Qwen2.5-7B và 14B (propagate 78,6 và 68,8). Các bảng dưới 7B chuyển vào phụ lục.
+1. Phần 1 cũ trên GSM8K: một đoạn trong phần công trình liên quan của chính luận văn, nêu hai số ở Qwen2.5-7B và 14B (propagate 78,6 và 68,8). Số liệu dưới 7B chỉ được nhắc bằng một câu, không có bảng.
 2. Slide Hướng 2 cũ (câu nhắc, bộ phát hiện, bỏ phiếu): không vào mạch chính, một bảng kết quả âm trong phụ lục.
 3. E4a và CaLM: bằng chứng bổ trợ của phần 1, bộ dữ liệu độc lập, có 14B và 32B.
 4. CauSciBench và CRB: mục ứng dụng của phần 2, có độ đo riêng. Round 119_c thêm Llama để cùng hai mô hình.
@@ -52,7 +53,7 @@ Hai mô hình chính Qwen3-8B và Llama-3.1-8B; Qwen3-14B và Qwen3-32B kiểm t
 ## 5. Trình tự
 
 1. Round 118, 119, 120 chạy song song trên bốn tài khoản, tất cả chỉ suy luận.
-2. Round 121 thay công thức trên mô hình đã huấn luyện.
+2. Round 121 thay công thức trên mô hình đã huấn luyện, thêm vào nếu kịp, không chặn việc viết báo cáo.
 3. Chạy `tools/master_table.py`, không còn ô trống, ghi verdict.
 4. Viết lại báo cáo và slide một lần theo mục 6.
 5. Tiếp hướng mô hình tự suy luận: bài cần hiệu chỉnh hai biến cùng lúc, bộ sinh `hgcd/twopair.py` đã có, đánh giá theo cùng quy trình.
