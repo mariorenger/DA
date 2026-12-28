@@ -1,17 +1,18 @@
 % sinh bởi tools/tab_stage1.py, không sửa tay
-\multicolumn{3}{@{}l}{\textbf{T1. Đảo một mũi tên, mô hình tự suy luận từng bước}} \\
-Đúng cả hai câu, 100 cặp chính & chưa có & chưa có \\
-Đúng cả hai câu, 100 cặp khó & chưa có & chưa có \\
-Trả lời hai câu giống nhau & chưa có & chưa có \\
+ & Qwen3-8B & Llama-3.1-8B & Qwen3-32B \\ \midrule
+\multicolumn{4}{@{}l}{\textbf{T1. Đảo một mũi tên, mô hình tự suy luận}} \\
+Đúng cả hai câu, cặp chính & chưa có & chưa có & 6,0 \cih{2,0}{11,0} \\
+Đúng cả hai câu, cặp khó & chưa có & chưa có & không đo \\
+Trả lời hai câu giống nhau & chưa có & chưa có & 85,0 \cih{78,0}{92,0} \\
 \addlinespace
-\multicolumn{3}{@{}l}{\textbf{T2. Viết sẵn dòng công thức}} \\
-Đúng khi công thức là của chính câu hỏi & 62,7 \cih{57,8}{67,5} & 48,5 \cih{44,0}{53,0} \\
-Đúng, rồi đổi theo công thức của câu song sinh & 42,0 \cih{36,0}{47,8} & 21,8 \cih{17,5}{26,2} \\
-\quad câu hỏi tác động trung bình & 59,3 \cih{52,6}{65,7} & 20,5 \cih{15,3}{26,1} \\
-\quad câu hỏi tác động trên nhóm đã nhận & 6,8 \cih{2,3}{12,1} & 24,2 \cih{16,7}{31,8} \\
+\multicolumn{4}{@{}l}{\textbf{T2. Viết sẵn dòng công thức}} \\
+Đúng khi công thức là của chính câu hỏi & 62,7 \cih{57,8}{67,5} & 48,5 \cih{44,0}{53,0} & 67,0 \cih{59,0}{75,0} \\
+\quad tác động trung bình & 77,2 \cih{72,0}{82,1} & 47,0 \cih{41,4}{52,6} & 94,8 \cih{91,0}{98,5} \\
+\quad tác động trên nhóm đã nhận & 33,3 \cih{26,5}{40,2} & 51,5 \cih{43,2}{59,8} & 10,6 \cih{4,5}{18,2} \\
+Đúng, rồi đổi theo công thức của câu kia & 42,0 \cih{36,0}{47,8} & 21,8 \cih{17,5}{26,2} & 60,5 \cih{51,5}{69,0} \\
 \addlinespace
-\multicolumn{3}{@{}l}{\textbf{T3. Viết sẵn kết quả tính}} \\
-Đúng khi kết quả là của chính câu hỏi & 76,2 \cih{71,2}{81,0} & 51,5 \cih{46,8}{56,0} \\
-Đúng, rồi đổi theo kết quả của câu song sinh & 62,7 \cih{56,2}{69,0} & 28,7 \cih{24,2}{33,2} \\
-\quad câu hỏi tác động trung bình & 92,5 \cih{89,6}{95,5} & 40,3 \cih{35,1}{45,5} \\
-\quad câu hỏi tác động trên nhóm đã nhận & 2,3 \cih{0,0}{5,3} & 5,3 \cih{1,5}{9,8} \\
+\multicolumn{4}{@{}l}{\textbf{T3. Viết sẵn công thức và kết quả}} \\
+Đúng khi kết quả là của chính câu hỏi & 76,2 \cih{71,2}{81,0} & 51,5 \cih{46,8}{56,0} & 64,0 \cih{55,5}{72,0} \\
+\quad tác động trung bình & 97,8 \cih{95,9}{99,3} & 61,6 \cih{56,3}{66,8} & 88,8 \cih{82,8}{94,0} \\
+\quad tác động trên nhóm đã nhận & 32,6 \cih{26,5}{39,4} & 31,1 \cih{24,2}{37,9} & 13,6 \cih{6,1}{21,2} \\
+Đúng, rồi đổi theo kết quả của câu kia & 62,7 \cih{56,2}{69,0} & 28,7 \cih{24,2}{33,2} & 57,0 \cih{48,0}{66,0} \\

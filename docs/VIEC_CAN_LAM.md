@@ -4,6 +4,7 @@ Người dùng giao ngày 28/12/2026: chạy liên tục, không hỏi lại; vi
 
 ## A. Hoàn thiện báo cáo và slide
 Điều kiện để chốt là đủ số liệu của hai mô hình 8B: R118_a, R120_a, R119_c, R119_d, R121 (hai lượt). Không chờ R120_b và R120_c; hai mô hình 14B và 32B thêm vào sau như phần kiểm tra theo cỡ mô hình.
+0. [ ] 28/12 10:30 UTC: R118_a chạy chậm và có thể chạm 12 giờ, nên `cot`, `read`, `icl_direct` được tách thành R118_b (ngpnguyen) và R118_c (m81extend). Kernel nào xong trước thì dùng kernel đó. R120_a và R120_c đã có verdict: cho sẵn công thức đúng, mô hình 8B chưa huấn luyện vẫn sai một phần ba đến một nửa, nên mục 4.3 không được viết rằng chỉ có bước chọn công thức bị hỏng.
 1. [x] R119_d xong, đã vào báo cáo và slide mục 6.3 (28/12). R121 đã có verdict, đạt.
 2. [ ] Tải kết quả, chạy bộ phân tích viết sẵn, ghi verdict vào REVIEW.md.
 3. [ ] Mục 4.2 và 4.3: T1, T2, T3 (H-120d không đạt, nêu rõ), thêm mắt xích từ kết quả tới đáp án, tách theo loại câu.
