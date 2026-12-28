@@ -1,0 +1,32 @@
+%% BẢN NHÁP, chưa đưa vào bao_cao.tex. Chỗ @@ chờ read và cot của hai mô hình 8B (Round 118).
+%% MUC 5.2, đoạn thêm sau Bảng tab:cladder
+Khoảng cách giữa hai cách rộng hơn nhiều trên cặp song sinh, nơi đáp án buộc phải theo đồ thị. Khi mô hình tự viết chương trình với bốn ví dụ, nó chỉ đúng 12 cặp chính ở Qwen3-8B và 14 cặp ở Llama-3.1-8B, tức không hơn mức đoán. Khi mô hình chỉ đọc đề còn chương trình chọn công thức, hai con số này là @@ và @@. Phép tính trong hai cách đều do máy làm, nên khác biệt nằm ở bước chọn công thức. Chỗ sai còn lại của cách thứ hai là việc đọc đề, vì chương trình luôn tính đúng khi nhận đúng đồ thị và số liệu.
+
+Cách làm này có hai giới hạn. Mô hình không tự suy luận, và chương trình chỉ giải được loại câu hỏi mà người viết đã nghĩ tới trước. Luận văn vì vậy dùng nó làm đường cơ sở cho giai đoạn 3.
+
+%% MUC 7.1
+\subsection{Ba giai đoạn trên cùng một thước đo}\label{sec:tonghop}
+Đặt cạnh nhau trên cùng các câu hỏi, ba giai đoạn cho thấy bước chọn công thức quyết định kết quả. Trong Bảng~\ref{tab:master}, mọi cách để bước này diễn ra ngầm đều ở dưới hoặc quanh mức đoán ngẫu nhiên 25\% trên cặp song sinh, kể cả khi mô hình được viết chương trình để tính hoặc được học hàng nghìn đáp án đúng. Hai cách vượt xa mức đó là hai cách khiến bước này được làm một cách tường minh, bởi chương trình ở giai đoạn 2 hoặc bởi chính mô hình ở giai đoạn 3.
+
+\begin{table}[!htb]\centering\small
+\caption{Chỉ hai cách làm rõ bước chọn công thức vượt mức đoán trên cặp song sinh}\label{tab:master}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\
+\midrule
+\input{tab_master}
+\bottomrule
+\end{tabular}}
+\ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Hai cột đầu tính cặp đúng cả hai câu, mức đoán ngẫu nhiên là 25\%. Hai cột sau tính theo câu, mức đoán là 50\%. Ba cách huấn luyện học 6000 câu chỉ có đáp án, 6300 câu nêu thẳng công thức và 2100 câu viết tìm kiếm. Llama-3.1-8B viết chương trình không có ví dụ thường không viết xong nên không được chấm trên ba bộ câu hỏi đầu.}
+\end{table}
+
+@@ câu so giai đoạn 3 với giai đoạn 2 trên cặp chính: hiệu ghép cặp local - tool.
+
+%% MUC 8.2
+\section*{Khai báo}
+Mã nguồn, dữ liệu sinh ra, câu trả lời nguyên văn của các mô hình và nhật ký đăng ký giả thuyết được lưu trong kho mã đi kèm luận văn. Mọi bảng tổng hợp được sinh tự động từ các tệp kết quả này. Trợ lý AI được dùng để viết mã, chạy thí nghiệm và biên tập văn bản; học viên chịu trách nhiệm về nội dung và kết quả.
+
+%% MUC 0.1
+\begin{abstract}
+Mô hình ngôn ngữ lớn đạt điểm cao trên câu hỏi nhân quả, nhưng điểm này chưa cho biết mô hình có dùng đồ thị nhân quả hay không. Luận văn khảo sát điều đó bằng những cặp câu hỏi có cùng mọi con số, chỉ khác chiều một mũi tên và có đáp án ngược nhau. Ở giai đoạn 1, bốn mô hình chưa huấn luyện từ 8 đến 32 tỷ tham số chỉ đúng cả hai câu ở nhiều nhất @@ trên 100 cặp. Các phép can thiệp lên lời giải cho thấy chúng thiếu bước đi từ đồ thị tới công thức, và mô hình nhỏ còn tính sai khi đã có công thức. Ở giai đoạn 2, bước chọn công thức được giao cho chương trình, nhờ đó số cặp đúng tăng lên @@ và @@. Ở giai đoạn 3, mô hình được dạy viết ra phép tìm kiếm trên đồ thị thành những dòng ngắn rồi tự trả lời, không dùng công cụ. Mô hình đúng 67 và 87 trên 100 cặp, hơn đối chứng học gấp ba số câu nhưng không thấy phép tìm kiếm 43,0 điểm \cih{31,0}{54,0} ở Qwen3-8B và 59,0 điểm \cih{48,0}{69,0} ở Llama-3.1-8B. Giới hạn lớn nhất là câu hỏi do máy sinh, có nêu sẵn đồ thị và chỉ cần chia nhóm theo một biến.
+\end{abstract}
