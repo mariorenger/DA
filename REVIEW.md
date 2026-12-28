@@ -3333,3 +3333,19 @@ The split was found after the results were read, so it is a hypothesis and Round
 - Descriptive: how often the written list is complete and free of invented paths for the graph the model itself wrote; the agree set.
 **Reading.** a met: the form of the search matters, beyond writing it out, and the report may say so for these questions. a not met with an interval that excludes +10: the form does not matter much here, the gain of Round 111 came from its single-line list, and the sentence in section 6.1 and 6.3 is changed accordingly. Otherwise: undecided, said as such. There is one run of `paths` per model, so a met H-124a still needs a second one before it is called stable.
 **Validity.** A run that stops before its planned steps gives no verdict. Analysis `tools/analyze_r124.py`, written before any output. ngpnguyen, estimated 4.8 h, two GPUs.
+
+## What untrained models do instead of adjusting: they compare the two raw probabilities (CPU, 28/12/2026)
+Found on saved outputs while preparing the control that learns from its own right answers (`tools/raw_comparison.py`, detector in `tools/r125_gate.py`). Not registered for 14B and 32B, so exploratory there. Twin pairs of Round 117, main set, 100 pairs, resampled by pair. "Raw" is the sign of P(Y | X=1) - P(Y | X=0), both stated in the question. In every pair one question needs no adjustment and raw is right, the other needs one and raw is wrong, by construction. A model that always answers by raw has 100, 0 and 100 in the three columns, a model that always reasons right has 50, 100 and 100.
+
+| Model | Same as raw | Adjustment needed, right | No adjustment needed, right | Weighted sum tried where needed | Answer and number right where needed |
+|---|---|---|---|---|---|
+| Qwen3-14B, free reasoning | 79.5 [72.0, 86.5] | 19.0 [12.0, 27.0] | 79.0 [71.0, 87.0] | 13 | 0 |
+| Qwen3-32B, free reasoning | 79.5 [72.0, 86.5] | 19.0 [12.0, 27.0] | 78.0 [69.0, 86.0] | 6 | 0 |
+| Qwen3-8B, `direct3` | 81.5 [76.0, 87.0] | 28.0 [20.0, 37.0] | 91.0 [85.0, 96.0] | 43 | 28 |
+| Qwen3-8B, `local` | 64.5 [60.0, 69.0] | 68.0 [59.0, 77.0] | 97.0 [93.0, 100.0] | 73 | 64 |
+| Llama-3.1-8B, `direct3` | 70.0 [63.0, 76.5] | 40.0 [31.0, 50.0] | 80.0 [72.0, 88.0] | 59 | 39 |
+| Llama-3.1-8B, `local` | 56.0 [53.0, 59.5] | 87.0 [80.0, 93.0] | 100.0 [100.0, 100.0] | 94 | 83 |
+
+Reading. The untrained models are wrong in a systematic way, 19% where chance is 50%, because they take the association as the effect. The right answers they do give where an adjustment is needed never come with the right number. The detector is not the cause of the zero: on `local` it finds the number in 83 of 87 and 64 of 68 right answers.
+**H-118e, registered before the free-reasoning outputs of the two 8B models on main and hard are read** (the kernels are finished, nothing is downloaded): on the main set, for each model, answers agree with raw in at least 65% with the lower bound above 50, and where an adjustment is needed at most 35% are right with the upper bound below 50. Descriptive for the hard set.
+**Consequence for the control that learns from the final answer.** Of 200 back-door answers by the 14B model (main and hard), 40 have the right yes or no and none the right number, so a filter on the final answer over free solutions keeps mostly solutions that are not valid. This does not show that reinforcement learning from the final answer fails, since training can find solutions that the start model rarely writes. The control will therefore sample with the definitions in the prompt (`CHOOSE`, Llama gets answer and number right on 7% there), keep all candidates, and compare two filters on the same candidates: yes or no only, and yes or no with the number.

@@ -18,6 +18,25 @@ Khi dòng công thức đúng được viết sẵn, ba mô hình Qwen3 trả l�
 
 Phép thử T3 cho thấy đáp án phụ thuộc vào con số cuối nhiều đến đâu. Qwen3-8B đúng 97,8\% số câu về tác động trung bình khi kết quả đúng được ghi sẵn, và chuyển sang đáp án sai ở 94,8\% khi kết quả ghi sẵn là của câu song sinh, dù công thức đúng và mọi con số vẫn nằm trong đề. Ở mô hình này, đáp án được đọc từ kết quả chứ không được kiểm lại với đồ thị. Llama-3.1-8B không cho thấy điều đó rõ như vậy, vì nó sai nhiều cả khi kết quả ghi sẵn là đúng.
 
+%% Thêm 28/12, nguồn tools/raw_comparison.py, chờ cot 8B (H-118e). Nếu 8B không theo cùng hướng thì sửa câu văn.
+Khi thiếu công thức, các mô hình thay phép hiệu chỉnh bằng phép so sánh thô, tức so $P(Y\mid X=1)$ với $P(Y\mid X=0)$, hai con số có sẵn trong đề. Trong mỗi cặp, phép so sánh này đúng ở câu không cần hiệu chỉnh và sai ở câu còn lại. Bảng~\ref{tab:tho} cho thấy đáp án của Qwen3-14B và Qwen3-32B trùng với nó ở 79,5\% số câu. Vì vậy, hai mô hình chỉ đúng 19,0\% ở câu cần hiệu chỉnh, thấp hơn cả đoán, và không câu nào trong số đó có con số đúng. Nói cách khác, chúng lấy mối liên hệ quan sát được làm tác động nhân quả.
+
+\begin{table}[!htb]\centering\small
+\caption{Đáp án của mô hình chưa huấn luyện phần lớn trùng với phép so sánh thô}\label{tab:tho}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mô hình & Trùng so sánh thô & Đúng, câu cần hiệu chỉnh & Đúng, câu không cần \\\midrule
+Qwen3-8B, chưa huấn luyện & @@ & @@ & @@ \\
+Llama-3.1-8B, chưa huấn luyện & @@ & @@ & @@ \\
+Qwen3-14B, chưa huấn luyện & 79,5 \cih{72,0}{86,5} & 19,0 \cih{12,0}{27,0} & 79,0 \cih{71,0}{87,0} \\
+Qwen3-32B, chưa huấn luyện & 79,5 \cih{72,0}{86,5} & 19,0 \cih{12,0}{27,0} & 78,0 \cih{69,0}{86,0} \\\midrule
+Qwen3-8B, học viết tìm kiếm & 64,5 \cih{60,0}{69,0} & 68,0 \cih{59,0}{77,0} & 97,0 \cih{93,0}{100,0} \\
+Llama-3.1-8B, học viết tìm kiếm & 56,0 \cih{53,0}{59,5} & 87,0 \cih{80,0}{93,0} & 100,0 \cih{100,0}{100,0} \\
+\bottomrule
+\end{tabular}
+\ghichu{Đơn vị là phần trăm trên 100 cặp chính, trong ngoặc vuông là khoảng tin cậy 95\%, lấy mẫu lại theo cặp. Suy luận đúng hoàn toàn cho 50, 100 và 100; luôn dùng so sánh thô cho 100, 0 và 100. Phép đo được đặt ra sau khi đã có kết quả của 14B và 32B, và được đăng ký trước cho hai mô hình 8B.}
+\end{table}
+
 %% MUC 4.3
 \subsection{Ba bước bị hỏng và bước quyết định}\label{sec:buoc}
 Chọn công thức chưa phải là chỗ hỏng duy nhất. Bảng~\ref{tab:gd1} cho thấy khi đã có công thức đúng, Qwen3-8B vẫn sai 37,3\% số câu và Llama-3.1-8B sai hơn một nửa. Bảng~\ref{tab:gd1buoc} tách lời giải của hai mô hình này thành từng bước.
