@@ -150,3 +150,12 @@ Với baseline chỉ đáp án được huấn luyện đủ, Qwen3-8B chỉ cò
 - Huấn luyện chỉ đáp án: đúng 1 đến 4 trên 100 cặp song sinh nhưng 98,7% câu đồng thuận. Đây là bằng chứng mạnh nhất cho luận điểm điểm cao không đồng nghĩa với dùng đồ thị.
 - Câu cần hai biến là bước nâng độ khó kế tiếp. Cặp ngẫu nhiên không dùng được vì một quy tắc đơn giản đúng 94%; phải lọc cặp khó và mở rộng danh sách quy tắc trước khi đăng ký.
 - R119_b: trên toàn CLADDER phép tìm kiếm không hơn rõ đối chứng nêu thẳng công thức (+4,1 [−0,7; 11,0]); nó chỉ hơn ở loại câu phải chọn biến chia nhóm (+47,7). Phạm vi tuyên bố phải thu về đúng loại câu này.
+
+## Sau nhận xét chéo thứ hai (28/12/2026): việc cần cho một bài báo từ giai đoạn 3
+Vai trò: giai đoạn 2 chỉ là baseline và ứng dụng trong luận văn, không đưa vào bài báo như một đóng góp. Bài báo, nếu viết, chỉ gồm thước đo cặp song sinh và phép tìm kiếm viết ra.
+Thứ tự, mỗi việc đăng ký trong REVIEW.md trước khi chạy:
+1. Nhiều lần huấn luyện: `local` và `direct`, ba seed cho mỗi mô hình 8B, chấm trên bộ cặp Round 117 đã mở, báo cáo mọi seed, không chọn. Đã có Qwen3-8B seed 0 và 1, Llama seed 0. Còn thiếu một lần huấn luyện Qwen3-8B và hai lần Llama, khoảng 2 giờ huấn luyện cho mỗi nhánh (số đo ở Round 115), chưa kể chấm.
+2. Hai biến: `twins3` phải qua cổng CPU trước (quy tắc mạnh nhất hiện còn 76,2 cặp).
+3. Đối chứng học theo đáp án cuối. GRPO trên hai T4 cần pilot để biết có chạy được không. Phương án rẻ hơn là huấn luyện trên chính các lời giải mô hình tự viết mà đáp án đúng; phương án này phải gọi đúng tên, không được gọi là so sánh với Lu et al. (2026).
+4. Mô hình suy luận lớn hơn: 14B và 32B chưa huấn luyện (R120_b, R120_c đã đẩy), thêm chế độ suy nghĩ của Qwen3-8B (trong R118_a; tập phát triển trước đây 2,0 cặp [0,0; 6,0] trên 50 cặp).
+5. Dạng viết của phép tìm kiếm: so trạng thái từng dòng với cách liệt kê đường đi, cùng câu hỏi. Mệnh đề 2 chỉ chặn độ dài lời giải, chưa giải thích vì sao học ở 3 đến 6 biến lại dùng được ở 7 đến 9 biến; không được viết như một giải thích khi chưa có ablation này.
