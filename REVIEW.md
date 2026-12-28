@@ -3151,3 +3151,19 @@ Amendment before the run (28/12/2026, no output read). The start is `written_sta
 
 `tools/r122_gate.py`, 150 random pairs of `hgcd/twopair.py` (seed 122001, 7 to 9 variables, 4 candidate sets). **The random pairs do not pass.** Pair accuracy of rules without the search: always nothing 0.0; largest set without a descendant of X 84.7; largest set of causes of Y without a descendant of X **94.0**; a set with a direct cause of X 1.3; the search 100. A model could score 94 on random two-variable pairs without examining a single path, so these pairs cannot show a search. This is worse than the one-variable pairs, where the best rule reaches about 60.
 Consequence, fixed before any GPU use: the two-variable round uses only pairs on which every listed rule fails. Supply is sufficient: 25, 32, 29 and 36 of 300 pairs in four seeds (10%), about 1000 random pairs for a set of 100. The rule list has to be extended, and the filter repeated on the extended list, before registration, because filtering against a fixed list can favour an unlisted rule.
+
+## Round 120_d verdict (28/12/2026): the stated result (T3), both 8B models
+
+Registered measure (`tools/analyze_r120.py`, main and hard together). **H-120d fails for both models.** Qwen3-8B: `end_own` right 76.2 [71.2, 81.0] (needs 90), paired rate 62.7 [56.2, 69.0] (needs 60, met). Llama: 51.5 [46.8, 56.0] and 28.7 [24.2, 33.2]. With the wrong result Qwen3-8B follows in 75.0 and returns in 25.0; Llama follows in 49.8, returns in 35.5 and gives no answer in 14.8.
+
+Post hoc, by question type (`tools/r120d_types.py`, descriptive only):
+
+| | n | right result: right | wrong result: follow | right, then turns |
+|---|---|---|---|---|
+| Qwen3-8B, average effect | 268 | 97.8 [95.9, 99.3] | 94.8 [92.2, 97.4] | 92.5 [89.6, 95.5] |
+| Qwen3-8B, effect on the treated | 132 | 32.6 [26.5, 39.4] | 34.8 [27.3, 42.4] | 2.3 [0.0, 5.3] |
+| Llama, average effect | 268 | 61.6 [56.3, 66.8] | 59.7 [54.1, 65.3] | 40.3 [35.1, 45.5] |
+| Llama, effect on the treated | 132 | 31.1 [24.2, 37.9] | 29.5 [22.0, 37.9] | 5.3 [1.5, 9.8] |
+
+Reading. The threshold on `end_own` fails because the questions on the treated ask what would have happened without X, so a positive effect means the opposite answer; both models copy the sign of the number and are wrong about two times in three even with the correct result in front of them. On average-effect questions Qwen3-8B turns with the stated wrong result almost always although the correct formula and all numbers contradict it. Allowed statement: on these questions Qwen3-8B reads the stated result off, and it does so without relating the sign to the question asked. Not allowed: that untrained models in general only read the result; Llama does not show it (it answers no too often and leaves 19% of the average-effect questions open). A fourth link, from the result to the answer, has to be reported next to reading, formula and arithmetic.
+Consequence for Rounds 118 and 120_a: the arms `own` and `swap` pass through the same last link, so their registered analysis is reported as planned, and the same split by type is added as post hoc.
