@@ -11,7 +11,13 @@ NOI = ["tuy nhiên", "tuy vậy", "vì vậy", "do đó", "bên cạnh đó", "n
 def clean(t):
     t = re.sub(r"(?<!\\)%.*", "", t)
     t = t.split(r"\begin{document}")[-1].split(r"\section*{Tài liệu")[0]
-    for env in ("table", "figure", "thuattoan", "equation", "tabularx", "tabular"):
+    t = re.sub(r"\\begin\{frame\}(\[[^\]]*\])?\{Tài liệu.*?\\end\{frame\}", "\n\n", t, flags=re.S)
+    t = re.sub(r"\\begin\{frame\}(\[[^\]]*\])?\{[^\n]*|\\end\{frame\}", "\n\n", t)
+    t = re.sub(r"\\\[.*?\\\]", "\n\n", t, flags=re.S)
+    t = re.sub(r"\\(hinh|bang)\{[^\n]*", "\n\n", t)
+    t = re.sub(r"\\vspace\*?\{[^}]*\}", "\n\n", t)
+    t = re.sub(r"\\(ghichu|chot|y)\{", "\n\n{", t)
+    for env in ("table", "figure", "thuattoan", "equation", "tikzpicture", "tabularx", "tabular"):
         t = re.sub(r"\\begin\{%s\}.*?\\end\{%s\}" % (env, env), "\n\n", t, flags=re.S)
     t = re.sub(r"\\(sub)*section\*?\{[^\n]*", "\n\n", t)
     t = re.sub(r"\\cih?\{[^}]*\}\{[^}]*\}", "", t)
