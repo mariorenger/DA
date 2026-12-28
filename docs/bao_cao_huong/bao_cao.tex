@@ -403,4 +403,104 @@ Với những bài toán có nêu đồ thị, kết quả này gợi ý rằng 
 \tl Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., \& Zhou, D. (2023). Self-consistency improves chain of thought reasoning in language models. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2203.11171}
 \tl Zečević, M., Willig, M., Dhami, D. S., \& Kersting, K. (2023). Causal parrots: Large language models may talk causality but are not causal. \textit{Transactions on Machine Learning Research}. \url{https://arxiv.org/abs/2308.13067}
 }
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+%% MUC 9.1
+\section{Ký hiệu và chứng minh}\label{pl:cm}
+\textbf{Ký hiệu.} Đồ thị nhân quả $G=(V,E)$ có hướng và không có chu trình. Với một biến $v$, ký hiệu $\Pa(v)$, $\Ch(v)$, $\An(v)$ và $\De(v)$ lần lượt là tập nguyên nhân trực tiếp, hệ quả trực tiếp, mọi nguyên nhân và mọi hệ quả của $v$, không kể $v$. Phân phối của các biến phân rã theo đồ thị:
+\begin{equation}\label{eq:fact}
+P(V)=\prod_{v\in V}P\bigl(v\mid \Pa(v)\bigr).
+\end{equation}
+Can thiệp $\dop(X{=}x)$ bỏ thừa số $P(x\mid\Pa(X))$ khỏi tích này. Ký hiệu $\Gx$ là đồ thị thu được từ $G$ khi bỏ mọi mũi tên đi ra khỏi $X$. Điều kiện chặn đường trong Định nghĩa~\ref{dn:bd} tương đương với việc $S$ d-tách $X$ khỏi $Y$ trong $\Gx$.
+
+\textbf{Chứng minh Mệnh đề~\ref{md:twin}.} Giả sử $\Pa(X)=\Pa(Z)\cup\{Z\}$. Gọi $H$ là đồ thị sau khi đảo mũi tên $Z\to X$. Đồ thị $H$ không có chu trình theo Chickering (1995). Đặt $A=\Pa(Z)$. Tích hai thừa số ứng với $Z$ và $X$ trong công thức~\eqref{eq:fact} là
+\[P(Z\mid A)\,P(X\mid A,Z)=P(X,Z\mid A)=P(X\mid A)\,P(Z\mid A,X).\]
+Vế phải là hai thừa số tương ứng của $H$, còn các thừa số khác không đổi. Mọi phân phối biểu diễn được bằng $G$ vì vậy cũng biểu diễn được bằng $H$, và lập luận ngược lại cũng đúng.\hfill$\square$
+
+\textbf{Chứng minh Mệnh đề~\ref{md:search}.} Dòng 1 của Thuật toán 2 kiểm tra điều kiện thứ nhất của Định nghĩa~\ref{dn:bd}. Hàng đợi bắt đầu từ các nguyên nhân trực tiếp của $X$ và không bao giờ quay lại $X$, nên phép dò diễn ra trong $\Gx$. Dòng 5 và 6 cho đi qua một biến không phải nơi hai mũi tên gặp nhau đúng khi biến đó nằm ngoài $S$. Dòng 7 cho đi qua một biến nơi hai mũi tên gặp nhau đúng khi biến đó hoặc một hệ quả của nó thuộc $S$. Đây là các luật di chuyển của Bayes-ball, vì vậy $Y$ được chạm tới khi và chỉ khi $S$ không d-tách $X$ khỏi $Y$ trong $\Gx$ (Shachter, 1998). Mỗi biến khác $X$ có nhiều nhất hai trạng thái và mỗi trạng thái vào hàng đợi nhiều nhất một lần, nên có không quá $2(|V|-1)$ trạng thái.\hfill$\square$
+
+\section{Cách sinh cặp câu song sinh}\label{pl:sinh}
+Mỗi câu bắt đầu từ một đồ thị ngẫu nhiên liên thông. Mỗi biến nhận hai giá trị, và mỗi phần tử của bảng xác suất có điều kiện được lấy theo phân phối hỗn hợp
+\begin{equation}
+\tfrac12\,\mathcal U(0{,}03;\,0{,}97)+\tfrac14\,\mathcal U(0{,}03;\,0{,}20)+\tfrac14\,\mathcal U(0{,}80;\,0{,}97),
+\end{equation}
+nhờ đó dữ liệu có cả quan hệ yếu và quan hệ mạnh. Các xác suất nêu trong đề được tính chính xác từ phân phối đồng thời rồi làm tròn hai chữ số. Câu có đáp án tính từ số đã làm tròn khác dấu với tác động thật bị loại.
+
+Để hai câu có đáp án trái ngược, đồ thị $G$ của câu A và đồ thị $H$ của câu B phải thỏa ba điều kiện. Trong $G$, so trực tiếp không hợp lệ còn chia nhóm theo một biến $W$ thì hợp lệ. Trong $H$, so trực tiếp hợp lệ còn $W$ là hệ quả của $X$. Cuối cùng, gọi $\Delta_0$ là kết quả so trực tiếp và $\Delta_W$ là kết quả của công thức~\eqref{eq:adj} với $S=\{W\}$, ta cần
+\begin{equation}
+\Delta_0\cdot\Delta_W<0,\qquad \min\bigl(|\Delta_0|,|\Delta_W|\bigr)\ge 0{,}035 .
+\end{equation}
+Hai ràng buộc nữa làm bài khó hơn. Biến $W$ phải khác $Z$, nên không thể nhận ra $W$ chỉ bằng cách nhìn mũi tên bị đảo. Đề còn nêu số liệu của hai biến gây rối, mà trong câu A việc chia nhóm theo chúng cho kết quả sai dấu.
+
+\section{Công thức tính ở giai đoạn 2}\label{pl:est}
+Phiếu đặc tả $s=(m,T,Y,C,Z,R,P,U)$ gồm phương pháp $m$ và tên các cột: can thiệp $T$, kết quả $Y$, biến kiểm soát $C$, biến công cụ $Z$, biến ngưỡng $R$, thời điểm $P$ và mã đơn vị $U$. Bảng~\ref{tab:est} ghi công thức ứng với từng phương pháp.
+
+\begin{table}[!htb]\centering\small
+\caption{Công thức ước lượng ứng với từng phương pháp}\label{tab:est}
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}P{6.9cm}X@{}}
+\toprule
+Phương pháp & Mô hình hồi quy & Tác động ước lượng \\
+\midrule
+Hồi quy tuyến tính, ghép cặp & $Y=\alpha+\beta T+\gamma^\top C+\varepsilon$ & $\hat\beta$ \\
+Biến công cụ & $T=\pi_0+\pi_1Z+\pi_2^\top C+u$, sau đó $Y=\alpha+\beta\hat T+\gamma^\top C+\varepsilon$ & $\hat\beta$ của giai đoạn hai \\
+Khác biệt kép, hai thời điểm & $Y=\alpha+\beta_1T+\beta_2P+\delta\,TP+\gamma^\top C+\varepsilon$ & $\hat\delta$ \\
+Khác biệt kép, nhiều thời điểm & $\ddot Y=\beta\ddot T+\gamma^\top\ddot C+\varepsilon$, với $\ddot{\ }$ là phép trừ trung bình theo đơn vị rồi theo thời điểm & $\hat\beta$ \\
+Hồi quy gián đoạn & $Y=\alpha+\beta T+\eta_1\tilde R+\eta_2T\tilde R+\gamma^\top C+\varepsilon$ trên $|\tilde R|\le h$, với $\tilde R=R-c$ & $\hat\beta$ tại ngưỡng \\
+\bottomrule
+\end{tabularx}
+\ghichu{Ngưỡng $c$ là giá trị $R$ nhỏ nhất trong nhóm được can thiệp, độ rộng $h$ là trung vị của $|R-c|$. Ghép cặp dùng chung công thức hồi quy tuyến tính có kiểm soát.}
+\end{table}
+
+\section{Dữ liệu và cấu hình huấn luyện}\label{pl:cfg}
+Bảng~\ref{tab:train} ghi thành phần của tập huấn luyện 2100 câu. Nhóm 400 câu có 7 đến 9 biến dừng ở phần đọc đề nên chỉ dạy mô hình đọc đồ thị lớn. Các cặp dùng để chấm điểm đều có 7 đến 9 biến, tức lớn hơn mọi câu mà mô hình từng thấy lời giải đầy đủ. Đồ thị nào có cùng hình dạng với một đồ thị của CLADDER bị loại khỏi dữ liệu huấn luyện, nhờ đó điểm trên CLADDER không đến từ việc nhớ lại đồ thị.
+
+\begin{table}[!htb]\centering\small
+\caption{Thành phần của tập huấn luyện 2100 câu}\label{tab:train}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+Loại câu & Số câu & Số biến \\
+\midrule
+Cặp song sinh, tác động trung bình & 450 & 3 đến 6 \\
+Cặp song sinh, tác động trên nhóm đã can thiệp & 280 & 3 đến 6 \\
+Câu đơn, tác động trung bình & 170 & 3 đến 6 \\
+Câu đơn, tác động trên nhóm đã can thiệp & 120 & 3 đến 6 \\
+Tác động trực tiếp và gián tiếp tự nhiên & 220 & 3 đến 6 \\
+Xác suất biên, tương quan, giải thích loại trừ, thiên lệch chọn mẫu & 170 & 3 đến 6 \\
+Phản thực tất định & 90 & 3 đến 6 \\
+So sánh hai phương án hiệu chỉnh & 200 & 3 đến 6 \\
+Chỉ đọc đồ thị và số liệu & 400 & 7 đến 9 \\
+\midrule
+Tổng & 2100 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trọng số gốc $W_0$ được lượng tử hóa 4 bit và giữ cố định. Mỗi lớp tuyến tính được cộng thêm một phần hạng thấp (Dettmers et al., 2023; Hu et al., 2021):
+\begin{equation}
+W=W_0+\frac{\alpha}{r}\,BA,\qquad A\in\mathbb R^{r\times d_{\mathrm{in}}},\ B\in\mathbb R^{d_{\mathrm{out}}\times r}.
+\end{equation}
+Chỉ $A$ và $B$ được cập nhật. Bảng~\ref{tab:cfg} ghi cấu hình, giống nhau cho phương pháp và đối chứng.
+
+\begin{table}[!htb]\centering\small
+\caption{Cấu hình huấn luyện và sinh ở giai đoạn 3}\label{tab:cfg}
+\begin{tabularx}{\textwidth}{@{}P{4.6cm}X@{}}
+\toprule
+Thành phần & Giá trị \\
+\midrule
+Mô hình gốc & Qwen3-8B và Llama-3.1-8B-Instruct \\
+Lượng tử hóa & 4 bit kiểu NF4, lượng tử hóa kép \\
+LoRA & $r=16$, $\alpha=32$, dropout 0,05, đặt ở các phép chiếu của khối chú ý và khối truyền thẳng \\
+Tối ưu & AdamW, tốc độ học $10^{-4}$, không suy giảm trọng số, chuẩn gradient tối đa bằng 1 \\
+Lịch tốc độ học & tăng tuyến tính trong 5\% số bước đầu, sau đó giảm theo cosin \\
+Lô & mỗi bước cập nhật tích lũy gradient của 8 mẫu, độ dài tối đa 2400 token \\
+Số lượt qua dữ liệu & 1 lượt, 263 bước với 2100 câu, 788 bước với 6300 câu \\
+Sinh câu trả lời & giải mã tham lam, tối đa 2200 token cho cặp câu, 900 token cho CLADDER \\
+\bottomrule
+\end{tabularx}
+\ghichu{Với 2100 câu, huấn luyện mô hình viết tìm kiếm mất 131 phút ở Qwen3-8B và 110 phút ở Llama-3.1-8B trên một phiên Kaggle có GPU.}
+\end{table}
+
+Khi trả lời, hệ thống gọi mô hình một lần và không dùng công cụ. Có một quy tắc chung cho cả hai cách dạy: bài làm dừng ngay sau phần số liệu được viết tiếp bằng vài từ mở đầu của dòng kế tiếp. Ở Qwen3-8B, quy tắc này được dùng cho 193 trong 200 bài làm của đối chứng trên cặp chính và không lần nào cho mô hình viết tìm kiếm, tức chỉ có lợi cho đối chứng. Nếu bỏ quy tắc, mức hơn sẽ là 67,0 điểm thay vì 43,0 điểm.
 \end{document}
