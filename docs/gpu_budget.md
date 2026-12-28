@@ -226,3 +226,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 28/12 | m81extend | llm-causal-r118c (R118_c) | 2,5 | 1,8 | Như R118_b, cho Llama-3.1-8B |
 | 28/12 | ngpnguyen | llm-causal-r118d (R118_d) | 2,0 | | Llama-3.1-8B: `cot`, `hint`, `pot` trên ba bộ câu hỏi, sau khi sửa bộ đọc đáp án |
 | 28/12 | ngpnguyen | llm-causal-r122q (R122_pilot2) | 2,2 | | Round 122 pilot 2: như pilot 1, tập huấn luyện được chọn để phủ đủ 11 loại bước tìm kiếm, 40 cặp phát triển mới (hai GPU) |
+| 28/12 | ngpnguyen | llm-causal-r124 (R124_paths) | 4,8 | | Round 124: huấn luyện dạng liệt kê đường (`paths`) cho Qwen3-8B và Llama-3.1-8B, chấm 200 cặp Round 117 đã mở và 60 cặp nhỏ (hai GPU). Tài khoản này đã dùng nhiều nhất 22,5 giờ trong tuần, ước lượng thực tế 15 giờ |

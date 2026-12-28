@@ -167,3 +167,5 @@ Thứ tự, mỗi việc đăng ký trong REVIEW.md trước khi chạy:
 
 ## Cập nhật 28/12/2026, 19:20 UTC: cách ghi phép tìm kiếm
 Mục 5 của danh sách việc cho bài báo đã có phép so đăng ký trước ở Round 111 (H-111c), bị bỏ sót khi viết danh sách. Tính lại theo đúng dữ liệu gốc (`tools/r111_path_vs_state.py`): ghi trạng thái hơn liệt kê đường 12,0 điểm [4,7; 18,2] ở cỡ đã học, 29,3 [20,0; 38,7] ở đồ thị 7 đến 10 biến, và 46,7 [34,7; 58,7] khi đồ thị được chép sẵn đúng. Vì vậy lợi thế nằm ở bước suy luận chứ không ở bước đọc. Giới hạn: Qwen3-8B, một lần huấn luyện, tập phát triển, câu chọn phương pháp không có số liệu.
+
+Đính chính cùng ngày: Round 111 không khớp hoàn toàn giữa hai cách ghi. Ở đồ thị 7 đến 10 biến, cách ghi trạng thái còn được dạy viết hai bảng nguyên nhân và hệ quả, cách liệt kê thì không, nên chưa thể quy toàn bộ mức hơn cho bước suy luận. Round 124 bỏ khác biệt này: hai cách ghi có cùng câu hỏi, phần mở đầu, công thức, phép tính và độ dài, chỉ khác phép tìm kiếm. Nếu H-124a không đạt thì đóng góp phải thu hẹp thành việc viết phép tìm kiếm ra, không phải cách ghi từng trạng thái.
