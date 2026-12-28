@@ -27,7 +27,7 @@ def check(src, name="", known=None):
     n = len(re.findall(r"—|–|(?<!-)---?(?!-)", re.sub(r"\\(?:cmidrule|draw|node|url)[^\n]*", "", prose)))
     if n: E.append(("3", f"{n} chỗ có gạch ngang dài"))
     if not re.search(r"\\input\{[^}]*tab_master", text): E.append(("4", "chưa lấy bảng ma trận từ tab_master.tex"))
-    known = numbers() if known is None else known; num = re.compile(r"(?<![\d.,])\d{1,3}\{?,\}?\d(?![\d,])|(?<![\d.,])\d{1,3}\.\d(?![\d.])"); parts = re.sub(r"\\(?:hspace|vspace|setlength|begin\{tabularx?\}|linespread|resizebox|includegraphics|addplot|Q|P)[^\n]*|\\dg\{[\d.]+\}|Llama-3\.1", "", prose)
+    known = numbers() if known is None else known; num = re.compile(r"(?<![\d.,])\d{1,3}\{?,\}?\d(?![\d,])|(?<![\d.,])\d{1,3}\.\d(?![\d.])"); parts = re.sub(r"\\(?:hspace|vspace|setlength|begin\{tabularx?\}|linespread|resizebox|includegraphics|addplot|Q|P)[^\n]*|\\dg\{[\d.]+\}|\\renewcommand\{\\arraystretch\}\{[\d.]+\}|Llama-3\.1", "", prose)
     bad = sorted({v for v in (re.sub(r"[{}]", "", x).replace(",", ".") for x in num.findall(parts)) if v not in known}, key=float)
     if bad: E.append(("5", f"{len(bad)} số chưa có nguồn: " + " ".join(bad[:40]) + (" ..." if len(bad) > 40 else "")))
     for m in re.finditer(r"\\begin\{tabular[x]?\}.*?\\end\{tabular[x]?\}", text, re.S):

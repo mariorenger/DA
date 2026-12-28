@@ -65,6 +65,7 @@ Trong file `.tex`, đầu mỗi mục đặt dòng chú thích `%% MUC <mã>`. C
 | 7.1 | Tổng hợp ba giai đoạn | Một bảng ma trận duy nhất, sinh tự động | có |
 | 7.2 | Giới hạn | Dữ liệu tổng hợp, một lần huấn luyện trên tập niêm phong, mẹo đơn giản, điểm không đồng nhất | có |
 | 7.3 | Hướng tiếp theo | Hiệu chỉnh hai biến, dữ liệu thật | có |
+| 7.4 | Kết luận | Điều đã biết thêm, bước hỏng và hai cách sửa, hệ quả; không lặp lại bảng số | có |
 | 8.1 | Tài liệu tham khảo | APA 7, lấy từ `docs/bao_cao_huong/tai_lieu.tex` đã đối chiếu | không |
 | 8.2 | Khai báo | Nơi lưu mã nguồn và dữ liệu; mức độ dùng công cụ AI theo quy định của trường | không |
 | 9.1 | Phụ lục | Chứng minh, công thức, cấu hình, kết quả âm | không |
@@ -114,6 +115,15 @@ Lấy từ thống kê các bài được giải ở CVPR, ICCV và NeurIPS, ch�
 - Kết quả viết thành khẳng định trước, số liệu đi kèm sau. Không mở câu bằng "Bảng k trình bày".
 - Không theo: ẩn giới hạn khỏi phần mở đầu và tóm tắt, giọng quảng bá, tên hình đặt dưới hình. Luận văn phải nêu giới hạn và theo APA 7.
 
+### 5d. Đặt vấn đề, trình bày phương pháp, rút kết luận
+
+- **Đặt vấn đề** theo năm bước: ví dụ cụ thể, công trình trước đã làm được gì kèm một con số, chỗ điểm số đó chưa cho biết, nguyên nhân nằm trong cách làm hiện có, nhận xét dẫn tới phương pháp. Mâu thuẫn phải có số liệu: đúng 97,3% câu thường nhưng chỉ đúng 24 trên 100 cặp.
+- **Vị trí so với công trình gần nhất** nêu ở mục 2.2 bằng một khác biệt kiểm tra được, không nói chung chung rằng bài trước còn hạn chế.
+- **Phương pháp** mở bằng đầu vào và đầu ra, nêu cách làm tự nhiên và vì sao chưa đủ, rồi tới cơ chế, công thức và tính chất mà cơ chế bảo đảm. Không đưa kết quả vào mục phương pháp.
+- **Kết quả** theo thứ tự: khẳng định, số liệu kèm khoảng tin cậy, lý do gắn với cơ chế. Mỗi khẳng định có một phép so sánh riêng, và các cách giải thích khác được loại trừ bằng một bảng.
+- **Mức chắc chắn của câu kết luận** theo bằng chứng: có chứng minh thì viết là bảo đảm; có đối chứng và lặp lại ở hai mô hình thì viết là giúp, làm tăng; chỉ thấy ở một mô hình thì viết là ở mô hình đó; chưa kiểm tra trực tiếp thì viết là gợi ý. Khoảng tin cậy chứa 0 thì viết là chưa đủ để kết luận.
+- **Kết luận** nêu điều đã biết thêm, chỗ hỏng, cách sửa và hệ quả, không chép lại bảng số. Giới hạn đứng ngay trước kết luận, mỗi giới hạn kèm nguyên nhân hoặc hệ quả cụ thể.
+
 ## 6. Cách phát biểu được phép
 
 | Được viết khi số liệu đạt | Không được viết |
@@ -144,3 +154,4 @@ Tiền lệ bắt buộc nêu ở mục 2.2: Lanham et al. (2023) đã can thi�
 
 - 28/12/2026: thêm mục 8.2, quy tắc 9, 14, 15 và bảng lập luận, sau khi đọc bộ skill Academic Research Skills (Wu, 2026, giấy phép CC BY-NC 4.0). Chỉ lấy cách làm, không chép nội dung.
 - 28/12/2026: thêm quy tắc 16, mục 5b và 5c, sau khi đọc Best-Paper-Writing-Skill (CC BY 4.0). Bản báo cáo đang viết là `docs/bao_cao_huong/bao_cao.tex`; mục chờ số liệu đánh dấu `%% MUC <mã> CHO` và công cụ kiểm tính là còn thiếu.
+- 28/12/2026: thêm mục 5d và mã 7.4 Kết luận. Slide mới là `slides/slides_bao_cao.tex`, cùng dàn ý với báo cáo; `slides/slides_hai_huong.tex` và `bao_cao_hai_huong.tex` là bản cũ, chỉ giữ để tra cứu.

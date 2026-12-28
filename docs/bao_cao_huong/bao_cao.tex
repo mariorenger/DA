@@ -96,47 +96,101 @@ Hình~\ref{fig:cap} cho thấy sự phụ thuộc này ở dạng gọn nhất. 
 
 %% MUC 1.2
 \subsection{Câu hỏi nghiên cứu và chuỗi suy luận}
-Mô hình ngôn ngữ lớn ngày nay viết được lời giải nhiều bước cho câu hỏi nhân quả và đạt điểm khá trên các bộ đánh giá (Jin et al., 2023). Điểm số đó chưa cho biết mô hình đã dùng đồ thị hay chưa. Zečević et al. (2023) lập luận rằng mô hình có thể chỉ lặp lại các phát biểu nhân quả đã gặp khi huấn luyện, còn Lanham et al. (2023) và Turpin et al. (2023) cho thấy lời giải mà mô hình viết ra không phải lúc nào cũng phản ánh cách nó đi tới đáp án. Luận văn vì vậy hỏi một câu cụ thể hơn: đáp án có thay đổi đúng theo đồ thị hay không, và nếu không thì phần nào của lời giải bị hỏng.
+Mô hình ngôn ngữ lớn đã đạt điểm cao trên những câu hỏi như vậy. Jin et al. (2023) xây dựng CLADDER, bộ mười nghìn câu hỏi nhân quả có đáp án do một chương trình suy luận tính ra. Chen và cộng sự huấn luyện một mô hình 14 tỷ tham số đạt 93,5\% trên bộ CaLM, trong khi OpenAI o3 đạt 55,4\% (J. Chen et al., 2026). Điểm số này chưa cho biết mô hình có dùng đồ thị hay không, vì ở nhiều câu hỏi chỉ cần so trực tiếp hai con số cũng ra đúng đáp án. Một mô hình đối chứng trong luận văn trả lời đúng 97,3\% số câu thuộc loại đó, nhưng khi gặp cặp câu ở Hình~\ref{fig:cap} thì chỉ đúng cả hai câu ở 24 trên 100 cặp.
 
-Một lời giải đúng cho câu hỏi ở Hình~\ref{fig:cap} đi qua bốn mắt xích: đồ thị trong đề, công thức viết ra, kết quả tính và đáp án. Cách nhìn này cho phép kiểm tra từng bước nối riêng rẽ và cũng là khung chung của ba giai đoạn nghiên cứu ở Hình~\ref{fig:khung}. Giai đoạn thứ nhất tìm bước nối bị hỏng. Giai đoạn thứ hai giao phần chọn công thức và tính toán cho chương trình. Giai đoạn thứ ba đưa phần đó trở lại bên trong mô hình bằng cách dạy nó viết ra phép tìm kiếm trên đồ thị.
+Nguyên nhân có thể tìm thấy ngay trong cách viết lời giải. Bước khó nhất là từ đồ thị suy ra phải chia nhóm theo biến nào, nhưng lời giải mẫu thường ghi bước này bằng một dòng kết luận, chẳng hạn lời giải trong bài của J. Chen et al. (2026) viết rằng tập hiệu chỉnh hợp lệ là tập rỗng rồi chuyển sang tính. Mô hình học từ lời giải như vậy biết kết luận nhưng không thấy kết luận đến từ đâu. Trong khi đó, chọn biến chia nhóm thực chất là một phép tìm kiếm trên đồ thị, và phép tìm kiếm này viết ra được thành những dòng ngắn.
+
+Từ nhận xét này, luận văn chia lời giải thành bốn mắt xích là đồ thị trong đề, công thức viết ra, kết quả tính và đáp án, rồi khảo sát ai nên thực hiện từng bước nối. Đây là khung chung của ba giai đoạn ở Hình~\ref{fig:khung}. Giai đoạn 1 can thiệp vào từng mắt xích để tìm bước bị hỏng. Giai đoạn 2 giao bước chọn công thức cho chương trình, qua đó cho biết bài toán giải được đến đâu khi bước này luôn đúng. Giai đoạn 3 trả bước này về cho mô hình bằng cách dạy nó viết ra phép tìm kiếm.
 
 \begin{figure}[!htb]\caption{Ba giai đoạn khác nhau ở chỗ ai thực hiện từng bước nối}\label{fig:khung}
 \hinhve{fig_c_khung}
 \ghichu{Hàng trên cùng là bốn mắt xích với nội dung của câu A ở Hình~\ref{fig:cap}, trong đó $\Delta_w$ là chênh lệch trong nhóm $W=w$. Ô nền đậm là thành phần mới của giai đoạn ba. Các chấm T1, T2, T3 đánh dấu mắt xích mà phép thử ở mục~\ref{sec:canthiep} can thiệp vào.}
 \end{figure}
 
+Khi học lời giải có viết phép tìm kiếm, mô hình 8 tỷ tham số trả lời đúng 67 và 87 trên 100 cặp câu, trong khi đối chứng học gấp ba số câu nhưng không thấy phép tìm kiếm chỉ đúng 24 và 28 cặp. Các đồ thị dùng để chấm đều lớn hơn mọi đồ thị mà mô hình từng thấy lời giải đầy đủ.
+
 %% MUC 1.3
 \subsection{Đóng góp}
-Thuật toán tìm kiếm trên đồ thị, kỹ thuật tinh chỉnh mô hình và cách can thiệp lên chuỗi suy luận đều đã có. Luận văn đóng góp ba điểm.
+Thuật toán tìm kiếm trên đồ thị, kỹ thuật tinh chỉnh mô hình và cách can thiệp lên chuỗi suy luận đều đã có. Phần mới của luận văn gồm ba điểm.
 \begin{enumerate}[leftmargin=*, itemsep=2pt]
-\item Bộ kiểm tra bằng cặp câu song sinh, trong đó mọi cách giải tất định chỉ nhìn con số đều được 0 điểm. Cách dựng ở mục~\ref{sec:cap}.
-\item Dạng lời giải viết phép tìm kiếm trên đồ thị thành những dòng ngắn, mỗi dòng suy ra được từ dòng trước, để mô hình ngôn ngữ học được. Thuật toán ở mục~\ref{sec:tk}.
-\item Bằng chứng có đối chứng rằng chính phần tìm kiếm này giúp mô hình dùng được đồ thị, lặp lại ở hai mô hình và hai tập câu hỏi giữ kín. Số liệu ở mục~\ref{sec:kq3}.
+\item Bộ kiểm tra bằng cặp câu song sinh, trên đó mọi cách giải tất định chỉ nhìn con số đều được 0 điểm, trình bày ở mục~\ref{sec:cap}.
+\item Dạng lời giải viết phép tìm kiếm trên đồ thị thành những dòng ngắn, mỗi dòng suy ra được từ các dòng trước, trình bày ở mục~\ref{sec:tk}.
+\item Thí nghiệm có đối chứng xác định rằng mức cải thiện đến từ chính phần tìm kiếm chứ không từ lượng dữ liệu, trình bày ở mục~\ref{sec:kq3}.
 \end{enumerate}
 
-%% MUC 2.1 CHO
-%% MUC 2.2 CHO
+\section{Cơ sở lý thuyết và công trình liên quan}
+%% MUC 2.1
+\subsection{Đồ thị nhân quả và tiêu chuẩn cửa sau}
+Mục này định nghĩa thế nào là chia nhóm đúng, để các mục sau có căn cứ chấm một lời giải. Quan hệ nhân quả được biểu diễn bằng một đồ thị có hướng không chu trình, trong đó mũi tên $A\to B$ nghĩa là $A$ tác động trực tiếp lên $B$. Với một biến $v$, tập $\Pa(v)$ gồm các nguyên nhân trực tiếp của nó và tập $\De(v)$ gồm mọi hệ quả trực tiếp hay gián tiếp. Phân phối chung của các biến tách được theo đồ thị thành $P(V)=\prod_{v}P(v\mid\Pa(v))$.
+
+Hỏi về tác động của $X$ là hỏi điều gì xảy ra nếu ta chủ động đặt $X$ bằng một giá trị, thay vì chỉ quan sát những người tình cờ có giá trị đó. Pearl (2009) ký hiệu việc này là $\dop(X{=}x)$, và tác động trung bình của $X$ lên $Y$ là
+\begin{equation}\label{eq:ate}
+\tau=P\bigl(Y{=}1\mid\dop(X{=}1)\bigr)-P\bigl(Y{=}1\mid\dop(X{=}0)\bigr).
+\end{equation}
+Đại lượng này không đọc thẳng được từ bảng số liệu. Công thức~\eqref{eq:adj} tính đúng $\tau$ khi tập biến $S$ dùng để chia nhóm thỏa điều kiện sau.
+
+\begin{dn}[Tiêu chuẩn cửa sau, Pearl, 2009]\label{dn:bd}
+Tập $S$ là tập hiệu chỉnh hợp lệ cho cặp $(X,Y)$ nếu $S$ không chứa hệ quả nào của $X$ và $S$ chặn mọi đường nối $X$ với $Y$ bắt đầu bằng một mũi tên đi vào $X$.
+\end{dn}
+
+Ở Hình~\ref{fig:cap}, câu A có đường $X\leftarrow Z\to W\to Y$ bắt đầu bằng mũi tên đi vào $X$. Biến $W$ nằm giữa đường này và không phải hệ quả của $X$, nên chia nhóm theo $W$ là hợp lệ. Ở câu B, mũi tên đảo chiều làm $W$ trở thành hệ quả của $X$ và không còn đường nào đi vào $X$, vì vậy phải so trực tiếp.
+
+%% MUC 2.2
+\subsection{Công trình liên quan}
+\textbf{Đánh giá suy luận nhân quả.} CLADDER đo mô hình trên câu hỏi có đáp án do chương trình tính (Jin et al., 2023), còn Corr2Cause cho thấy 17 mô hình gần như đoán ngẫu nhiên khi phải suy ra quan hệ nhân quả từ các phát biểu tương quan (Jin et al., 2024). Zečević et al. (2023) lập luận rằng mô hình có thể chỉ lặp lại các phát biểu nhân quả đã gặp khi huấn luyện. Những bộ đánh giá này chấm từng câu riêng lẻ. Bộ kiểm tra của luận văn chấm theo cặp có cùng số liệu, nhờ đó một đáp án đúng do may mắn từ con số không được tính.
+
+\textbf{Độ trung thực của lời giải.} Turpin et al. (2023) chỉ ra rằng lời giải mà mô hình viết ra có thể không phản ánh lý do thật của đáp án. Lanham et al. (2023) kiểm tra điều này bằng cách cắt bớt hoặc thêm lỗi vào chuỗi suy luận rồi xem đáp án có đổi hay không. Giai đoạn 1 dùng lại cách làm đó cho câu hỏi nhân quả, với chỗ sửa được chọn sao cho biết trước đáp án phải đổi thành gì.
+
+\textbf{Huấn luyện mô hình trên câu hỏi nhân quả.} Hai công trình gần luận văn nhất đều cho mô hình đọc đồ thị trong đề. Lu et al. (2026) huấn luyện bằng học tăng cường, thưởng theo đáp án cuối, và thấy rằng cách này kém hiệu quả khi mô hình ban đầu suy luận còn yếu. J. Chen et al. (2026) so sánh năm cách huấn luyện, trong đó lời giải mẫu gốc nêu thẳng tập hiệu chỉnh. Khác với hai công trình này, luận văn giám sát từng bước tìm ra tập hiệu chỉnh và đo phần đóng góp riêng của các bước đó. Đối chứng ở mục~\ref{sec:hl} chính là dạng lời giải nêu thẳng công thức.
+
+\textbf{Giao phép tính cho công cụ.} Cho mô hình viết chương trình thay vì tự tính giúp tránh lỗi số học (W. Chen et al., 2023). Tuy vậy, chương trình do mô hình viết vẫn dùng công thức do mô hình chọn. Giai đoạn 2 vì vậy giao cho chương trình cả việc chọn và kiểm tra công thức.
+
 \section{Dữ liệu và cách kiểm tra}
 %% MUC 3.1
 \subsection{Cặp câu song sinh}\label{sec:cap}
-Để biết mô hình có dùng đồ thị hay không, cần một bài kiểm tra mà nhìn vào con số không giúp được gì. Mỗi cặp câu song sinh gồm hai đề giống hệt nhau về số liệu, chỉ khác chiều một mũi tên và có đáp án ngược nhau. Sự giống nhau này được bảo đảm bằng cách dựng chứ không phải chọn lọc.
+Muốn biết mô hình có dùng đồ thị hay không, bài kiểm tra phải làm cho con số trở nên vô ích nếu thiếu đồ thị. Mỗi cặp câu song sinh gồm hai đề giống hệt nhau về số liệu, chỉ khác chiều một mũi tên và có đáp án ngược nhau. Tính chất sau bảo đảm rằng hai đồ thị thật sự cùng khớp với một bảng số liệu.
 
 \begin{md}\label{md:twin}
 Giả sử cạnh $Z\to X$ được phủ, tức $\Pa(X)\setminus\{Z\}=\Pa(Z)$. Khi đó đồ thị có cạnh $Z\to X$ và đồ thị có cạnh $X\to Z$ biểu diễn cùng một họ phân phối quan sát được. Một cách giải tất định chỉ dựa vào con số vì vậy trả lời hai câu như nhau và đúng nhiều nhất một câu trong mỗi cặp.
 \end{md}
 
-Mệnh đề dựa trên kết quả của Chickering (1995). Mô hình chỉ được điểm khi trả lời đúng cả hai câu của một cặp, nên cách giải chỉ nhìn con số được 0 điểm còn đoán ngẫu nhiên được khoảng 25\%. Tập giữ kín gồm 100 cặp chính và 100 cặp khó. Cặp khó là những cặp mà quy tắc đơn giản mạnh nhất được biết, chia nhóm theo một nguyên nhân của $Y$ không phải hệ quả của $X$, luôn trả lời sai.
+Mệnh đề dựa trên kết quả của Chickering (1995). Ý nghĩa của nó là thông tin phân biệt hai câu chỉ nằm ở mũi tên. Mô hình chỉ được điểm khi trả lời đúng cả hai câu của một cặp, nên cách giải chỉ nhìn con số được 0 điểm còn đoán ngẫu nhiên được khoảng 25\%. Tập giữ kín gồm 100 cặp chính và 100 cặp khó. Cặp khó là những cặp mà quy tắc đơn giản mạnh nhất được biết, chia nhóm theo một nguyên nhân của $Y$ không phải hệ quả của $X$, luôn trả lời sai.
 
-%% MUC 3.2 CHO
-%% MUC 3.3 CHO
+%% MUC 3.2
+\subsection{Bộ dữ liệu và mô hình}\label{sec:dl}
+Cả ba giai đoạn được chấm trên cùng các bộ dữ liệu ở Bảng~\ref{tab:dl}, nhờ vậy kết quả của các giai đoạn so sánh được với nhau. Cặp chính và cặp khó là thước đo chính. Câu đồng thuận kiểm tra khả năng ngược lại: một mô hình luôn trả lời trái với con số sẽ được điểm cao trên cặp khó nhưng sai ở đây. CLADDER kiểm tra kết quả với câu chữ và loại câu hỏi do người khác xây dựng.
+
+\begin{table}[!htb]\centering\small
+\caption{Bốn bộ dữ liệu trả lời bốn vấn đề khác nhau}\label{tab:dl}
+\begin{tabularx}{\textwidth}{@{}Q{3.4cm}Q{2.3cm}Q{3.6cm}X@{}}
+\toprule
+Bộ dữ liệu & Cỡ mẫu & Độ đo & Điều kiểm tra được \\
+\midrule
+Cặp song sinh chính & 100 cặp & cặp đúng cả hai câu & đáp án có theo đồ thị \\
+Cặp song sinh khó & 100 cặp & cặp đúng cả hai câu & mô hình không dùng quy tắc đơn giản \\
+Câu đồng thuận & 75 câu & câu đúng & mô hình không trả lời ngược con số \\
+CLADDER & 660 câu & câu đúng & câu chữ khác bộ sinh, mười loại câu hỏi \\
+\midrule
+CauSciBench & 111 bài & lệch không quá 5\% & ứng dụng trên bảng số liệu \\
+\bottomrule
+\end{tabularx}
+\ghichu{Câu đồng thuận là câu cần chia nhóm nhưng so trực tiếp vẫn cho đúng dấu. CLADDER gồm phần còn lại của 1100 câu sau khi bỏ 440 câu dùng lúc phát triển (Jin et al., 2023). CauSciBench có 143 bài, trong đó 32 bài dùng lúc phát triển (Acharya et al., 2026).}
+\end{table}
+
+Mô hình ở mọi bảng chính là Qwen3-8B và Llama-3.1-8B-Instruct, hai mô hình có trọng số mở của hai nhóm phát triển khác nhau. Một kết luận chỉ được nêu chung khi nó đúng ở cả hai.
+
+%% MUC 3.3
+\subsection{Thống kê và kiểm soát sai lệch}
+Tập giữ kín chỉ được mở một lần, sau khi giả thuyết và ngưỡng đạt đã được ghi lại. Mọi so sánh giữa hai cách làm đều ghép theo cùng câu hỏi. Khoảng tin cậy 95\% được tính bằng bootstrap 4000 lần, lấy mẫu lại theo cặp ở bộ song sinh và theo câu chuyện ở CLADDER, vì các câu trong cùng một cụm không độc lập với nhau. Câu mà mô hình không đưa ra đáp án được tính là sai.
+
 \section{Giai đoạn 1: tìm bước nối bị hỏng}
 %% MUC 4.1
 \subsection{Can thiệp lên từng mắt xích}\label{sec:canthiep}
-Một đáp án sai chưa cho biết lời giải hỏng ở đâu. Theo cách làm của Lanham et al. (2023), giai đoạn này sửa đúng một mắt xích, giữ nguyên phần còn lại rồi xem đáp án có đổi theo hay không. Hình~\ref{fig:phepthu} minh họa ba phép thử trên câu A.
+Một đáp án sai chưa cho biết lời giải hỏng ở đâu, vì lỗi ở bất kỳ mắt xích nào cũng dẫn đến cùng một đáp án. Giai đoạn này vì vậy sửa đúng một mắt xích, giữ nguyên phần còn lại rồi xem đáp án có đổi theo hay không. Hình~\ref{fig:phepthu} minh họa ba phép thử trên câu A.
 
 \begin{figure}[!htb]\caption{Mỗi phép thử sửa đúng một mắt xích và theo dõi đáp án}\label{fig:phepthu}
 \hinhve{fig_c_phepthu}
-\ghichu{Ô xanh là phần mô hình viết trong một chuỗi đúng. Ô cam là chỗ bị sửa, ô xám là phần cho sẵn, ô nét đứt là phần mô hình viết tiếp. Ở cả ba phép thử, đáp án đi theo chỗ bị sửa khi nó đổi từ Không thành Có.}
+\ghichu{Ô xanh là phần mô hình viết trong một chuỗi đúng. Ô cam là chỗ bị sửa, ô xám là phần cho sẵn, ô nét đứt là phần mô hình viết tiếp. Ở cả ba phép thử, đáp án đổi từ Không thành Có nghĩa là nó đi theo chỗ bị sửa.}
 \end{figure}
 
 Phép thử T1 đảo mũi tên trong đề. Một mô hình suy luận từ đồ thị phải đổi đáp án. Phép thử T2 viết sẵn công thức của câu song sinh rồi để mô hình tính tiếp, qua đó đo xem đáp án có đi theo công thức hay không. Phép thử T3 giữ công thức đúng nhưng ghi sẵn kết quả sai, và mô hình chỉ còn phải trả lời.
@@ -151,14 +205,16 @@ Hai loại bằng chứng này phải đi cùng nhau. Nếu chỉ thấy đáp �
 %% MUC 5.2 CHO (Round 119, 120)
 %% MUC 5.3
 \subsection{Ứng dụng trên bảng số liệu}
-Trong nghiên cứu thật, đề bài thường là một bảng số liệu kèm lời mô tả chứ không nêu sẵn đồ thị. Mô hình ngôn ngữ đọc hiểu lời mô tả khá tốt nhưng hay chọn sai phương pháp phân tích. Khi được giao viết một phiếu nêu phương pháp và vai trò của từng cột, Qwen3-8B điền đúng cột can thiệp ở 99,1\% số bài nhưng chỉ điền đúng phương pháp ở 55,9\%. Hệ thống ở Hình~\ref{fig:congcu} vì vậy để mô hình viết phiếu, còn chương trình đối chiếu phiếu với số liệu trước khi tính.
+Trong phân tích số liệu, đề bài thường là một bảng kèm lời mô tả chứ không nêu sẵn đồ thị. Đầu vào của hệ thống là bảng và lời mô tả đó, đầu ra là một con số ước lượng tác động. Cách tự nhiên là để mô hình viết luôn chương trình phân tích, nhưng khi đó một phương pháp chọn sai vẫn cho ra con số trông hợp lý và không có gì báo lỗi.
+
+Lỗi của mô hình tập trung ở một chỗ. Khi được giao viết một phiếu nêu phương pháp và vai trò của từng cột, Qwen3-8B điền đúng cột can thiệp ở 99,1\% số bài nhưng chỉ điền đúng phương pháp ở 55,9\%. Hệ thống ở Hình~\ref{fig:congcu} vì vậy để mô hình viết phiếu, là việc nó làm tốt, còn chương trình đối chiếu phiếu với số liệu trước khi tính.
 
 \begin{figure}[!htb]\caption{Chương trình sửa phiếu của mô hình dựa vào dấu vết trong số liệu}\label{fig:congcu}
 \hinhve{fig_c_congcu}
 \ghichu{Phiếu thật của Qwen3-8B cho một bài của CauSciBench (Acharya et al., 2026). Dòng gạch ngang là mục bị chương trình xóa. Khung viền đậm là thành phần đề xuất. Bảng ở ô đầu dùng số minh họa.}
 \end{figure}
 
-Một số phương pháp để lại dấu vết thấy được trong bảng. Ở \emph{hồi quy gián đoạn}, việc can thiệp do một ngưỡng quyết định, chẳng hạn từ 8,0 điểm trở lên thì được học bổng, nên cột can thiệp đoán được gần như hoàn toàn từ một cột số khác. Với mỗi cột số $R$, chương trình thử mọi mức cắt $c$ và ghi lại tỷ lệ đoán đúng cao nhất
+Việc đối chiếu làm được vì một số phương pháp để lại dấu vết thấy được trong bảng. Ở \emph{hồi quy gián đoạn}, việc can thiệp do một ngưỡng quyết định, chẳng hạn từ 8,0 điểm trở lên thì được học bổng, nên cột can thiệp đoán được gần như hoàn toàn từ một cột số khác. Với mỗi cột số $R$, chương trình thử mọi mức cắt $c$ và ghi lại tỷ lệ đoán đúng cao nhất
 \begin{equation}\label{eq:step}
 a(R)=\max_{c}\ \frac{\text{số dòng mà quy tắc ngưỡng }c\text{ đoán đúng việc can thiệp}}{\text{tổng số dòng}}.
 \end{equation}
@@ -193,16 +249,16 @@ Dòng thứ tư trừ dòng thứ hai & +25,2 \cih{15,1}{35,2} & & +9,9 \cih{0,0
 \ghichu{Tỷ lệ bài ước lượng đúng trên bộ CauSciBench. Token là độ dài trung bình mô hình phải viết cho mỗi bài. Dòng cuối tính bằng điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \end{table}
 
-Việc kiểm phiếu nâng Qwen3-8B từ 60,4\% lên 70,3\% mà không tốn thêm token nào của mô hình, vì toàn bộ phần kiểm do chương trình làm. So với cách tự viết ba chương trình rồi lấy trung vị, hệ thống hơn 25,2 điểm và chỉ dùng khoảng một phần bảy số token. Với Qwen3-14B, cận dưới của khoảng tin cậy đúng bằng 0 nên chưa thể kết luận chắc chắn.
+Kiểm phiếu bằng số liệu làm hệ thống đúng nhiều hơn mà mô hình không phải viết thêm. Với cùng một phiếu, bước kiểm nâng Qwen3-8B từ 60,4\% lên 70,3\% và Qwen3-14B từ 60,4\% lên 66,7\%. So với cách để mô hình viết ba chương trình rồi lấy trung vị, theo ý tưởng tự nhất quán của Wang et al. (2023), hệ thống hơn 25,2 điểm ở Qwen3-8B và chỉ dùng khoảng một phần bảy số token. Lý do là viết lại nhiều lần không sửa được một phương pháp chọn sai một cách có hệ thống, còn dấu vết trong số liệu thì sửa được. Với Qwen3-14B, cận dưới của khoảng tin cậy đúng bằng 0 nên mức hơn này chưa chắc chắn.
 
-Chương trình giải được phần khó, nhưng suy luận nhân quả khi đó nằm ngoài mô hình. Giai đoạn cuối hỏi liệu chính mô hình có học được phần này hay không.
+Giai đoạn 2 cho thấy lỗi nằm ở bước chọn phương pháp và sửa được bước đó là đủ để tăng kết quả. Tuy vậy, phần suy luận nhân quả khi ấy nằm ngoài mô hình và chỉ dùng được cho những dạng bài đã có chương trình. Giai đoạn 3 đưa phần này vào trong mô hình.
 
 \section{Giai đoạn 3: dạy mô hình tự tìm kiếm trên đồ thị}
 %% MUC 6.1
 \subsection{Viết phép tìm kiếm thành lời giải}\label{sec:tk}
-Chọn công thức là bước cần nhiều suy luận nhất nhưng lại thường được viết gọn trong một dòng. Trong lời giải nêu thẳng công thức, giữa đồ thị vừa chép ra và dòng công thức không có bước nào để mô hình dựa vào. Ý tưởng của giai đoạn này là viết ra phần còn thiếu, giống như yêu cầu học sinh trình bày lời giải thay vì chỉ ghi đáp số.
+Đầu vào của giai đoạn này là câu hỏi có nêu đồ thị và các xác suất, đầu ra là lời giải kèm đáp án, tất cả do mô hình tự viết trong một lần và không gọi công cụ. Phần cần dạy là bước từ đồ thị tới công thức. Cách tự nhiên là cho mô hình học thật nhiều câu kèm công thức đúng, nhưng giữa đồ thị vừa chép ra và dòng công thức khi đó không có gì để mô hình dựa vào. Luận văn viết ra phần còn thiếu, giống như yêu cầu học sinh trình bày lời giải thay vì chỉ ghi đáp số.
 
-Phần còn thiếu là một phép tìm kiếm. Đường gây nhiễu giữa $X$ và $Y$ luôn bắt đầu bằng một nguyên nhân của $X$, vì vậy phép tìm kiếm xuất phát từ $X$, đi ngược lên các nguyên nhân rồi lần theo các mũi tên để xem có tới được $Y$ hay không. Gặp một biến đang được chia nhóm thì đường bị chặn, vì trong mỗi nhóm biến đó không còn thay đổi. Hình~\ref{fig:tk} áp dụng cách làm này cho câu A: không chia nhóm thì tới được $Y$, còn chia nhóm theo $W$ thì hết đường đi, nên $W$ là biến cần chọn.
+Phần còn thiếu là một phép tìm kiếm suy ra trực tiếp từ Định nghĩa~\ref{dn:bd}. Đường gây nhiễu luôn bắt đầu bằng một nguyên nhân của $X$, vì vậy phép tìm kiếm xuất phát từ $X$, đi ngược lên các nguyên nhân rồi lần theo các mũi tên để xem có tới được $Y$ hay không. Gặp một biến đang được chia nhóm thì đường bị chặn, vì trong mỗi nhóm biến đó không còn thay đổi. Hình~\ref{fig:tk} áp dụng cách làm này cho câu A: không chia nhóm thì tới được $Y$, còn chia nhóm theo $W$ thì hết đường đi, nên $W$ là biến cần chọn.
 
 \begin{figure}[!htb]\caption{Chia nhóm theo $W$ chặn được đường gây nhiễu của câu A}\label{fig:tk}
 \hinhve{fig_c_timkiem}
@@ -230,17 +286,17 @@ Thuật toán~\ref{alg:search} gộp các quy tắc trên. Mỗi trạng thái g
 Thuật toán~\ref{alg:search} trả về hợp lệ khi và chỉ khi $S$ thỏa tiêu chuẩn cửa sau của Pearl (2009). Mỗi lần kiểm tra xét không quá hai lần số biến.
 \end{md}
 
-Thuật toán dựa trên Bayes-ball của Shachter (1998). Vế thứ hai của mệnh đề quyết định việc mô hình có học được hay không: liệt kê mọi đường đi thì lời giải có thể dài theo hàm mũ, còn ghi từng trạng thái thì số dòng chỉ tăng tỷ lệ với số biến.
+Mệnh đề cho hai bảo đảm. Lời giải mẫu luôn đúng, vì thuật toán là một dạng của Bayes-ball (Shachter, 1998). Lời giải mẫu cũng luôn ngắn, vì số dòng chỉ tăng tỷ lệ với số biến. Bảo đảm thứ hai là lý do chọn cách ghi theo trạng thái thay vì liệt kê mọi đường đi, vốn có thể dài theo hàm mũ. Mỗi dòng chỉ cần nhìn lại một trạng thái trước đó và các mũi tên của một biến, nên mô hình có thể học quy tắc của từng dòng trên đồ thị nhỏ rồi áp dụng cho đồ thị lớn hơn.
 
 %% MUC 6.2
-\subsection{Huấn luyện và đối chứng}
-Dữ liệu huấn luyện gồm 2100 câu sinh ngẫu nhiên kèm lời giải mẫu do thuật toán viết. Các câu có lời giải đầy đủ chỉ có 3 đến 6 biến, trong khi câu dùng để chấm có 7 đến 9 biến, nên mô hình không thể chép lại bài đã học. Với đề bài $x$ và lời giải mẫu $t$ gồm $L$ token, quá trình huấn luyện làm nhỏ
+\subsection{Huấn luyện và đối chứng}\label{sec:hl}
+Dữ liệu huấn luyện gồm 2100 câu sinh ngẫu nhiên kèm lời giải mẫu do thuật toán viết. Các câu có lời giải đầy đủ chỉ có 3 đến 6 biến, trong khi câu dùng để chấm có 7 đến 9 biến, nên mô hình không thể chép lại một lời giải đã học. Với đề bài $x$ và lời giải mẫu $t$ gồm $L$ token, quá trình huấn luyện làm nhỏ
 \begin{equation}\label{eq:loss}
 \mathcal L(\theta)=-\frac1L\sum_{j=1}^{L}\log p_\theta\bigl(\underbrace{t^{(j)}}_{\text{token thứ }j}\mid \underbrace{x}_{\text{đề bài}},\ \underbrace{t^{(1)},\dots,t^{(j-1)}}_{\text{phần đã viết}}\bigr).
 \end{equation}
-Trọng số gốc được giữ nguyên, chỉ phần hạng thấp thêm vào được cập nhật theo QLoRA (Dettmers et al., 2023; Hu et al., 2021).
+Hàm này đòi mô hình đoán đúng từng token của lời giải, kể cả các dòng tìm kiếm, chứ không chỉ đáp án cuối. Trọng số gốc được giữ nguyên, chỉ phần hạng thấp thêm vào được cập nhật theo QLoRA (Dettmers et al., 2023; Hu et al., 2021).
 
-Một mô hình đã huấn luyện tốt hơn mô hình chưa huấn luyện không nói lên điều gì về phần tìm kiếm. So sánh chính vì vậy là với hai đối chứng cũng được huấn luyện ở Hình~\ref{fig:hl}. Đối chứng nêu thẳng công thức học cùng phần đọc đề và cùng phần tính, được cho biết công thức đúng của từng câu khi học, và chỉ thiếu phần tìm kiếm. Nó còn được học gấp ba số câu để loại trừ khả năng kém hơn chỉ vì ít dữ liệu.
+Muốn quy mức cải thiện cho phần tìm kiếm, đối chứng phải giống phương pháp ở mọi điểm khác, như Hình~\ref{fig:hl} mô tả. So với mô hình chưa huấn luyện thì không đủ, vì bản thân việc huấn luyện đã có tác dụng. Đối chứng nêu thẳng công thức học cùng phần đọc đề, cùng phần tính, được cho biết công thức đúng của từng câu, và chỉ thiếu phần tìm kiếm. Lời giải của nó ngắn hơn, nên nó được học gấp ba số câu để loại trừ khả năng kém hơn chỉ vì ít dữ liệu.
 
 \begin{figure}[!htb]\caption{Hai mô hình chỉ khác nhau ở phần tìm kiếm trên đồ thị}\label{fig:hl}
 \hinhve{fig_c_huanluyen}
@@ -249,39 +305,102 @@ Một mô hình đã huấn luyện tốt hơn mô hình chưa huấn luyện kh
 
 %% MUC 6.3
 \subsection{Kết quả}\label{sec:kq3}
-Viết ra phép tìm kiếm giúp cả hai mô hình trả lời đúng nhiều cặp hơn hẳn, như Hình~\ref{fig:kq} cho thấy. Trên cặp chính, mức hơn so với đối chứng học gấp ba dữ liệu là 43,0 điểm \cih{31,0}{54,0} ở Qwen3-8B và 59,0 điểm \cih{48,0}{69,0} ở Llama-3.1-8B. Trên cặp khó, mức hơn tương ứng là 42,0 điểm \cih{30,0}{54,0} và 66,0 điểm \cih{56,0}{75,0}. Đối chứng nằm quanh mức đoán ngẫu nhiên, nhưng không phải vì nó đoán: ở 71 và 64 trong 100 cặp chính, nó trả lời hai câu giống hệt nhau, tức không nhận ra mũi tên đã đổi chiều.
+Phần này lần lượt xét ba điểm: phép tìm kiếm có giúp mô hình hay không, nó giúp ở bước nào, và có cách giải thích nào khác hay không.
+
+\textbf{Phép tìm kiếm giúp cả hai mô hình.} Trên cặp chính, mô hình viết tìm kiếm hơn đối chứng 43,0 điểm \cih{31,0}{54,0} ở Qwen3-8B và 59,0 điểm \cih{48,0}{69,0} ở Llama-3.1-8B, như Hình~\ref{fig:kq} cho thấy. Đối chứng nằm quanh mức đoán ngẫu nhiên nhưng không phải vì nó đoán: ở 71 và 64 trong 100 cặp, nó trả lời hai câu giống hệt nhau, tức không nhận ra mũi tên đã đổi chiều. Cũng chính đối chứng này đúng 97,3\% số câu đồng thuận ở cả hai mô hình. Điểm cao trên câu hỏi thường vì vậy không chứng tỏ mô hình đã dùng đồ thị.
 
 \begin{figure}[!htb]\caption{Viết ra phép tìm kiếm giúp mô hình đúng nhiều cặp hơn hẳn}\label{fig:kq}
 \hinhve{fig_c_ketqua}
 \ghichu{Số cặp đúng cả hai câu trên 100 cặp của mỗi tập. Đoạn thẳng là khoảng tin cậy 95\%, đường nét đứt là mức đoán ngẫu nhiên. Đối chứng nêu thẳng công thức học 6300 câu, mô hình viết tìm kiếm học 2100 câu.}
 \end{figure}
 
-Tách lời giải thành ba bước cho biết mức hơn này đến từ đâu. Ở Hình~\ref{fig:babuoc}, hai cách huấn luyện đọc đồ thị và tính toán gần như ngang nhau, đều từ 95\% trở lên. Khác biệt nằm ở bước chọn công thức. Khi đã đọc đúng đề, đối chứng chọn đúng công thức ở khoảng một nửa số câu, còn mô hình viết tìm kiếm chọn đúng ở 77,4\% và 94,7\%.
+\textbf{Mức hơn nằm ở bước chọn công thức.} Hai cách huấn luyện đọc đồ thị và tính toán gần như ngang nhau, đều từ 95\% trở lên ở Hình~\ref{fig:babuoc}. Khi đã đọc đúng đề, đối chứng chọn đúng công thức ở khoảng một nửa số câu, còn mô hình viết tìm kiếm chọn đúng ở 77,4\% và 94,7\%. Kết quả này khớp với thiết kế, vì phần tìm kiếm là thứ duy nhất đối chứng không có. Bảng~\ref{tab:bailam} cho thấy khác biệt đó trên câu A: đối chứng tính không sai nhưng tính sai đại lượng.
+
+\begin{table}[!htb]\centering\small
+\caption{Thiếu phép tìm kiếm thì tính đúng nhưng chọn sai công thức}\label{tab:bailam}
+\begin{tabularx}{\textwidth}{@{}P{9.3cm}X@{}}\toprule
+Mô hình viết & Nghĩa là \\\midrule
+\multicolumn{2}{@{}l}{\textbf{Mô hình có viết phần tìm kiếm}} \\
+\texttt{taph V2 -> phri X, tavo V3} & Ngủ đủ tác động lên tập thể dục và tỉnh táo \\
+\texttt{Adjusting for V3: not a descendant of X.} & Thử chia nhóm theo tỉnh táo \\
+\texttt{Go up from X. Queue: V2 up} & Từ việc tập đi ngược lên ngủ đủ \\
+\texttt{V2 up: free. Next V3 down.} & Qua ngủ đủ, đi xuống tỉnh táo \\
+\texttt{V3 down: collider open, adjusted. Next V2 up. Queue: empty} & Bị chặn tại tỉnh táo, hết đường \\
+\texttt{Adjusting for V3 is valid, Y is not reached.} & Chia nhóm theo tỉnh táo là đúng \\
+\texttt{0.48*0.24 = 0.1152; 0.52*-0.32 = -0.1664; sum -0.0512} & Tính trung bình theo nhóm \\
+\texttt{Answer: no} & \textbf{Đúng} \\\midrule
+\multicolumn{2}{@{}l}{\textbf{Mô hình đối chứng, nêu thẳng công thức}} \\
+\texttt{Use P(Y | X=1) - P(Y | X=0).} & So trực tiếp, bỏ qua ngủ đủ \\
+\texttt{0.44 - 0.40 = 0.04} & Phép tính đúng, chọn sai công thức \\
+\texttt{Answer: yes} & \textbf{Sai} \\\bottomrule
+\end{tabularx}
+\ghichu{Hai bài làm của Qwen3-8B cho câu A, trong đó $V_2$ là ngủ đủ và $V_3$ là tỉnh táo. Lược phần chép số liệu và hai cách chia nhóm bị loại trước đó. Cặp này được chọn để minh họa.}
+\end{table}
 
 \begin{figure}[!htb]\caption{Khác biệt nằm ở bước chọn công thức, không ở bước đọc hay bước tính}\label{fig:babuoc}
 \hinhve{fig_c_babuoc}
 \ghichu{Tỷ lệ đúng của từng bước, tính bằng phần trăm trên 200 câu của các cặp chính. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đồ thị và số liệu. Bước tính được chấm theo công thức mà mô hình đã chọn. Trục tung bắt đầu từ 40. Đoạn thẳng là khoảng tin cậy 95\%.}
 \end{figure}
 
-Một phản biện mạnh là mô hình có thể đã học quy tắc đơn giản nêu ở mục~\ref{sec:cap} thay vì tìm kiếm thật. Trên cặp chính, Llama-3.1-8B hơn quy tắc này 28,5 điểm \cih{18,8}{37,7}, còn Qwen3-8B chỉ hơn 8,5 điểm \cih{$-$2,5}{19,4}, chưa đủ để kết luận. Bằng chứng cho Qwen3-8B nằm ở cặp khó, nơi quy tắc này luôn sai mà mô hình vẫn đúng 64 trên 100 cặp. Các kết quả này đo trên câu hỏi do máy sinh và có nêu sẵn đồ thị.
+\textbf{Ba cách giải thích khác đã được kiểm tra.} Bảng~\ref{tab:loaitru} nêu từng cách giải thích cùng phép so sánh dùng để loại trừ. Cách đáng ngại nhất là mô hình chỉ học được quy tắc đơn giản nêu ở mục~\ref{sec:cap}. Trên cặp khó, quy tắc này luôn sai trong khi hai mô hình vẫn đúng 64 và 90 cặp, vì vậy quy tắc đó không giải thích được kết quả. Riêng trên cặp chính, Llama-3.1-8B hơn quy tắc này rõ rệt, còn mức hơn của Qwen3-8B chưa đủ để kết luận.
 
+\begin{table}[!htb]\centering\small
+\caption{Mỗi cách giải thích khác được kiểm tra bằng một phép so sánh riêng}\label{tab:loaitru}
+\begin{tabularx}{\textwidth}{@{}Q{3.9cm}Q{5.2cm}XX@{}}
+\toprule
+Cách giải thích khác & Phép so sánh & Qwen3-8B & Llama-3.1-8B \\
+\midrule
+Đối chứng học ít dữ liệu hơn & Hơn đối chứng học gấp ba số câu, cặp khó & +42,0 \cih{30,0}{54,0} & +66,0 \cih{56,0}{75,0} \\
+Mô hình chỉ theo quy tắc đơn giản & Số cặp khó làm đúng, quy tắc này được 0 & 64 \cih{55,0}{73,0} & 90 \cih{84,0}{95,0} \\
+ & Hơn quy tắc này trên cặp chính & +8,5 \cih{$-$2,5}{19,4} & +28,5 \cih{18,8}{37,7} \\
+Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng thuận & 94,7\% & 97,3\% \\
+\bottomrule
+\end{tabularx}
+\ghichu{Mức hơn tính bằng điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\end{table}
+
+\section{Tổng hợp và kết luận}
 %% MUC 7.1 CHO tab_master
-%% MUC 7.2 CHO
-%% MUC 7.3 CHO
+%% MUC 7.2
+\subsection{Giới hạn}
+\textbf{Câu hỏi do máy sinh và có nêu sẵn đồ thị.} Trong thực tế, đồ thị phải được rút ra từ hiểu biết chuyên môn, và phương pháp ở giai đoạn 3 chưa giải phần này. Trên 124 câu lấy từ các nghiên cứu đã công bố (Sawarni et al., 2026), cách kiểm phiếu của giai đoạn 2 hơn bỏ phiếu đa số 12,1 điểm \cih{0,9}{25,4} ở Qwen3-8B nhưng chưa lặp lại rõ ràng ở Llama-3.1-8B. Ở hơn một nửa số câu, mọi phiếu của mô hình đều sai nên không có gì để chọn.
+
+\textbf{Mỗi câu chỉ cần chia nhóm theo nhiều nhất một biến.} Khi phải chọn nhiều biến cùng lúc, số tập cần thử tăng nhanh và lời giải dài hơn. Kết quả hiện tại chưa cho biết mô hình có giữ được độ chính xác trong trường hợp đó.
+
+\textbf{Quy mô thí nghiệm còn nhỏ.} Trên tập giữ kín này, mỗi mô hình được đo với một lần huấn luyện, và giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số. Khoảng tin cậy trong báo cáo phản ánh sai số do chọn câu hỏi, chưa phản ánh sai số giữa các lần huấn luyện.
+
+%% MUC 7.3
+\subsection{Hướng tiếp theo}
+Bước kế tiếp là các câu cần chia nhóm theo hai biến. Nếu mô hình vẫn theo được phép tìm kiếm khi số tập cần thử tăng, kết luận sẽ không còn giới hạn ở dạng bài một biến. Bước sau đó là bỏ giả định đồ thị cho sẵn bằng cách ghép phép tìm kiếm của giai đoạn 3 với khả năng đọc lời mô tả của giai đoạn 2.
+
+%% MUC 7.4 CHO: thêm kết luận của giai đoạn 1 khi có Round 118 và 120
+\subsection{Kết luận}
+Điểm cao trên câu hỏi nhân quả không đồng nghĩa với việc mô hình đã dùng đồ thị. Khi hai câu có cùng con số và chỉ khác một mũi tên, mô hình được dạy nêu thẳng công thức trả lời hai câu như nhau ở khoảng hai phần ba số cặp, dù nó gần như không sai trên câu hỏi thường.
+
+Chỗ hỏng của mô hình này là bước đi từ đồ thị tới công thức, vì nó đọc đúng đồ thị và tính đúng. Bước này sửa được theo hai cách. Giao nó cho chương trình thì hệ thống đúng nhiều hơn trên bảng số liệu, nhưng suy luận nằm ngoài mô hình. Viết nó ra thành phép tìm kiếm thì chính mô hình làm được, trên đồ thị lớn hơn lúc học và không cần công cụ khi trả lời.
+
+Với những bài toán có nêu đồ thị, kết quả này gợi ý rằng dạy mô hình cách đi tới công thức quan trọng hơn cho nó xem thêm nhiều công thức đúng.
+
 \section*{Tài liệu tham khảo}
 %% MUC 8.1
 {\footnotesize
 \tl Acharya, S., Zhang, T. J., Kim, A., Shrestha, R. B., Sun, X., Cobben, P., Mordig, M., Emmerson, J. T., Haghighat, A., Danisman, F., Chen, Y., Jose, C., Muresanu, A. I., Cui, J., Liu, J., Qi, Y., Pandey, P. S., Huang, Y., Schölkopf, B., \& Jin, Z. (2026). CauSciBench: Can LLMs automate causal inference in real-world scientific research? \textit{Proceedings of Machine Learning Research}, \textit{306}, 332--384. \url{https://proceedings.mlr.press/v306/acharya26a.html}
 \tl Charig, C. R., Webb, D. R., Payne, S. R., \& Wickham, J. E. (1986). Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. \textit{BMJ}, \textit{292}(6524), 879--882. \url{https://doi.org/10.1136/bmj.292.6524.879}
+\tl Chen, J., Chen, S., \& Lu, C. (2026). Can post-training transform LLMs into causal reasoners? \textit{Findings of the Association for Computational Linguistics: ACL 2026}, 17020--17038. \url{https://doi.org/10.18653/v1/2026.findings-acl.839}
+\tl Chen, W., Ma, X., Wang, X., \& Cohen, W. W. (2023). Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks. \textit{Transactions on Machine Learning Research}. \url{https://arxiv.org/abs/2211.12588}
 \tl Chickering, D. M. (1995). A transformational characterization of equivalent Bayesian network structures. \textit{Proceedings of the Eleventh Conference on Uncertainty in Artificial Intelligence}, 87--98. \url{https://arxiv.org/abs/1302.4938}
 \tl Dettmers, T., Pagnoni, A., Holtzman, A., \& Zettlemoyer, L. (2023). QLoRA: Efficient finetuning of quantized LLMs. \textit{Advances in Neural Information Processing Systems}, \textit{36}. \url{https://arxiv.org/abs/2305.14314}
 \tl Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., \& Chen, W. (2021). \textit{LoRA: Low-rank adaptation of large language models}. arXiv. \url{https://arxiv.org/abs/2106.09685}
 \tl Jin, Z., Chen, Y., Leeb, F., Gresele, L., Kamal, O., Lyu, Z., Blin, K., Gonzalez Adauto, F., Kleiman-Weiner, M., Sachan, M., \& Schölkopf, B. (2023). CLadder: Assessing causal reasoning in language models. \textit{Advances in Neural Information Processing Systems}, \textit{36}. \url{https://arxiv.org/abs/2312.04350}
+\tl Jin, Z., Liu, J., Lyu, Z., Poff, S., Sachan, M., Mihalcea, R., Diab, M., \& Schölkopf, B. (2024). Can large language models infer causation from correlation? \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2306.05836}
 \tl Julious, S. A., \& Mullee, M. A. (1994). Confounding and Simpson's paradox. \textit{BMJ}, \textit{309}(6967), 1480--1481. \url{https://doi.org/10.1136/bmj.309.6967.1480}
 \tl Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C., Hernandez, D., Li, D., Durmus, E., Hubinger, E., Kernion, J., Lukošiūtė, K., Nguyen, K., Cheng, N., Joseph, N., Schiefer, N., Rausch, O., Larson, R., McCandlish, S., Kundu, S., \ldots\ Perez, E. (2023). \textit{Measuring faithfulness in chain-of-thought reasoning}. arXiv. \url{https://arxiv.org/abs/2307.13702}
+\tl Lu, B., Zhao, H., Sun, S., Peng, H., Ding, R., \& Mei, H. (2026). Generalization of RLVR using causal reasoning as a testbed. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2512.20760}
 \tl Pearl, J. (2009). \textit{Causality: Models, reasoning, and inference} (2nd ed.). Cambridge University Press.
+\tl Sawarni, A., Tan, J., \& Syrgkanis, V. (2026). \textit{CausalReasoningBenchmark: A real-world benchmark for disentangled evaluation of causal identification and estimation}. arXiv. \url{https://arxiv.org/abs/2602.20571}
 \tl Shachter, R. D. (1998). Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). \textit{Proceedings of the Fourteenth Conference on Uncertainty in Artificial Intelligence}, 480--487. \url{https://arxiv.org/abs/1301.7412}
 \tl Turpin, M., Michael, J., Perez, E., \& Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. \textit{Advances in Neural Information Processing Systems}, \textit{36}. \url{https://arxiv.org/abs/2305.04388}
+\tl Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., \& Zhou, D. (2023). Self-consistency improves chain of thought reasoning in language models. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2203.11171}
 \tl Zečević, M., Willig, M., Dhami, D. S., \& Kersting, K. (2023). Causal parrots: Large language models may talk causality but are not causal. \textit{Transactions on Machine Learning Research}. \url{https://arxiv.org/abs/2308.13067}
 }
 \end{document}
