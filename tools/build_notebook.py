@@ -1420,6 +1420,12 @@ NOTEBOOKS = {
     "g": {"0": [("at_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
           "1": [("at_q3_ans_s1", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "1", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))]},
 }""",
+    "R124_paths": """{
+    "g": {"0": [("at_q3_paths", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "paths", "--train_hours", "3.6", "--eval_n", "60", "--cladder_n", "0")),
+                ("s124_q3_paths", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "paths", "--adapter_glob", "/kaggle/working/results/alltrace_at_q3_paths/adapter/adapter_config.json", "--saved_items", "/kaggle/working/results/alltrace_at_q3_paths/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--sets", "main,hard,agree", "--cladder_n", "0"))],
+          "1": [("at_llama_paths", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "paths", "--train_hours", "3.6", "--eval_n", "60", "--cladder_n", "0")),
+                ("s124_llama_paths", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "paths", "--adapter_glob", "/kaggle/working/results/alltrace_at_llama_paths/adapter/adapter_config.json", "--saved_items", "/kaggle/working/results/alltrace_at_llama_paths/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--sets", "main,hard,agree", "--cladder_n", "0"))]},
+}""",
     "R123_q3": """{
     "g": {"0": [("s123_q3_local_s1a", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_local_s1/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_local_s1/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--sets", "main,hard", "--cladder_n", "0")),
                 ("at_q3_local_s2", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "2", "--bs", "16", "--fmt", "local", "--train_hours", "3.6", "--eval_n", "10", "--cladder_n", "0")),
@@ -1674,7 +1680,7 @@ def build_one(name, phases):
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
-    if name.startswith(("R119_a", "R121", "R123")):                                    # the opened Round 117 pairs, unpacked next to the package
+    if name.startswith(("R119_a", "R121", "R123", "R124")):                                    # the opened Round 117 pairs, unpacked next to the package
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))

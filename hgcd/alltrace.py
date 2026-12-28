@@ -1,6 +1,7 @@
 """Round 115: derivations in the local format for all CLADDER question types, on random graphs whose numbers come from a real binary causal model.
 
-Formats: local   names, graph, numbers, then the separation searches over the written tables, then the formula and the arithmetic
+Formats: paths   (Round 124) as local, but the search is replaced by the list of all paths, one per line, each judged on its own
+         local   names, graph, numbers, then the separation searches over the written tables, then the formula and the arithmetic
          direct  the same lines without tables and searches: the formula (or the verdict on each method) is stated at once
          ans     the answer only
 Primary measure: twin pairs. Both questions state the same numbers; one arrow Z -> X is turned round. The arrow is a covered edge, so both graphs carry the same joint
@@ -204,6 +205,32 @@ GROUP = ["For those with {}, ", "For people with {}, ", "For cases of {}, ", "Wh
 cap = lambda t: t[0].upper() + t[1:]
 ls = lambda L: L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
 STORY = "Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal relationships: "
+
+
+def path_list(pa, ch, start, src, target, z, out, title) -> bool:
+    """Round 124, the control for search: the same decision reached by writing every simple path from src to target, one per line, and judging each path on its own. Same arguments and result as search."""
+    desc = set()
+    if z: _, desc = _spread(None, z, pa, "<-"); desc = desc | {z}
+    P = []
+    def go(p, D):
+        v = p[-1]
+        if v == target: P.append((list(p), list(D))); return
+        for u, d in [(u, "<-") for u in pa[v]] + [(u, "->") for u in ch[v]]:
+            if u != src and u not in p: go(p + [u], D + [d])
+    for v, d in start: go([src, v], ["<-" if d == "up" else "->"])
+    say = lambda p, D: p[0] + "".join(d + v for v, d in zip(p[1:], D)); T = title.replace("Go up from X to", "Paths that start with an arrow into X, to").replace("Go up from X.", "Paths from X to Y that start with an arrow into X.").replace("go from", "paths from").replace("Go up from", "Paths that start with an arrow into")
+    k = "Path 1: " + say(*P[0]) if P else None; out.append(T if P else f"{T} None.")
+    if not P: return False
+    if k in out: out[-1] = f"{T} The same {len(P)} as above."      # the list is written once, every later set refers to it by number
+    else: out += [f"Path {i}: {say(*x)}" for i, x in enumerate(P, 1)] + [f"No other path, {len(P)} in all."]
+    for i, (p, D) in enumerate(P, 1):
+        w, ok = [], True
+        for j in range(1, len(p) - 1):
+            v = p[j]; col = D[j - 1] == "->" and D[j] == "<-"; free = v in desc if col else v != z; w.append(f"{v} " + (("collider open" if free else "collider closed") if col else ("free" if free else "adjusted, stop")))
+            if not free: ok = False; break
+        out.append(f"Check path {i}: {', '.join(w) or 'no variable between'}. " + (f"Open, {target} is reached." if ok else "Blocked."))
+        if ok: return True
+    return False
 
 
 class Text:
@@ -515,7 +542,7 @@ def training(a) -> List[dict]:
     if k: I = [x for x in I if x["qtype"] != "collider_bias"] + colliders(k, 117)      # Round 117: only these questions change
     ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v) for k in "ab"}
     if a.fmt == "ans": out = [dict(prompt=x["prompt"], trace="", label=x["label"], aux=[-1] * 5) for x in I + H]
-    else: out = [dict(prompt=x["prompt"], trace=x[a.fmt], label=x["label"], aux=[-1] * 5) for x in I] + [dict(prompt=x["prompt"], trace=x["open"], label=x["label"], aux=[-1] * 5, open=True) for x in H]
+    else: out = [dict(prompt=x["prompt"], trace=x["local" if a.fmt == "paths" else a.fmt], label=x["label"], aux=[-1] * 5) for x in I] + [dict(prompt=x["prompt"], trace=x["open"], label=x["label"], aux=[-1] * 5, open=True) for x in H]
     return [x for x in out if x["prompt"] not in ev]
 
 
@@ -549,6 +576,7 @@ def main(a):
     from .cladder4 import ANS
     from .lm import LM
     from .reader import inputs
+    if a.fmt == "paths": globals()["search"] = path_list      # Round 124: the derivation called local below is written with the list of paths
     a.arm = "ans" if a.fmt == "ans" else "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     if a.two_n or not a.adapter_glob: I = training_two(a) if a.two_n else training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
@@ -574,7 +602,7 @@ def main(a):
         L = [len(lm.tok(q[2]).input_ids) for q in qs]; o = sorted(range(len(qs)), key=lambda i: L[i]); outs = [None] * len(qs)
         pt = [lm.prompt([{"role": "user", "content": q[2] + ANS}]) for q in qs]; pt = [x + y for x, y in zip(pt, starts or [""] * len(pt))]; g = gen([pt[i] for i in o], 24 if a.fmt == "ans" else budget, a.bs if budget < 1500 else a.bs_long)
         for i, r in zip(o, g): outs[i] = r
-        first = [parse_yes(r) for r in outs]; cue = {"local": "Numbers allow:", "direct": "Use"}.get(a.fmt)       # an output that ends right after the numbers is continued with the opening words of the next line, the same rule for both formats
+        first = [parse_yes(r) for r in outs]; cue = {"local": "Numbers allow:", "paths": "Numbers allow:", "direct": "Use"}.get(a.fmt)       # an output that ends right after the numbers is continued with the opening words of the next line, the same rule for both formats
         C = [i for i in o if cue and first[i] is None and outs[i].strip().split("\n")[-1].startswith("Asked:") and qs[i][1] in ("ate", "ett")]
         for i, r in zip(C, gen([pt[i] + outs[i].strip() + "\n" + cue for i in C], budget, a.bs if budget < 1500 else a.bs_long)): outs[i] = outs[i].strip() + "\n" + cue + r
         D._log(f"{name}: {len(C)} outputs continued after the numbers")
@@ -604,7 +632,7 @@ def main(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
-    ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
+    ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "paths", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
     ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--two_n", type=int, default=0, help="Round 122: continue the adapter of adapter_glob on this many two-variable questions"); ap.add_argument("--two_file", default=""); ap.add_argument("--two_sha", default=""); ap.add_argument("--two_header", type=int, default=100); ap.add_argument("--replay_n", type=int, default=200); ap.add_argument("--budget", type=int, default=2200); ap.add_argument("--forced", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--sets", default="main,agree,hard"); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
