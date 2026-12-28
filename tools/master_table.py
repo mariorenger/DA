@@ -4,16 +4,18 @@ python3 tools/master_table.py           checks the hashes, prints the matrix, wr
 import csv, glob, hashlib, os, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
 import r116_fair_engine as E
-MAN = "results/manifest.csv"; NAMES = dict(cot="Suy luận từng bước, chưa huấn luyện", tool="Đọc đề kèm chương trình", ans="Huấn luyện chỉ đáp án", direct3="Huấn luyện nêu thẳng công thức", local="Huấn luyện viết tìm kiếm"); MODELS = dict(q3="Qwen3-8B", llama="Llama-3.1-8B"); SETS = ("main", "hard", "agree", "cl660")
+MAN = "results/manifest.csv"; NAMES = dict(cot="Suy luận từng bước, chưa huấn luyện", pot="Tự viết chương trình, chưa huấn luyện", pot_demo="Tự viết chương trình, có bốn ví dụ", tool="Đọc đề kèm chương trình", ans="Huấn luyện chỉ đáp án", direct3="Huấn luyện nêu thẳng công thức", local="Huấn luyện viết tìm kiếm"); MODELS = dict(q3="Qwen3-8B", llama="Llama-3.1-8B"); SETS = ("main", "hard", "agree", "cl660")
 def cells():
     R = []; add = lambda m, a, s, f, rnd, seed, prec, cap, st: R.append(dict(model=m, method=a, dataset=s, file=f, round=rnd, seed=seed, precision=prec, token_cap=cap, status=st))
     for m in MODELS:
         for s in SETS[:3]:
             add(m, "cot", s, f"results/r118/threestage_s118_{m}/items_cot_{s}.csv.gz", 118, "", "half", 2000, "opened 26/12"); add(m, "tool", s, f"results/r118/threestage_s118_{m}/items_read_{s}.csv.gz", 118, "", "half", 1100, "opened 26/12")
             add(m, "ans", s, f"results/r119/alltrace_s119_{m}_ans/items_{s}.csv.gz", 119, 1 if m == "q3" else 0, "4bit", 24, "opened 26/12")
+            for a in ("pot", "pot_demo"): add(m, a, s, f"results/r120/threestage_s120_{m}/items_{a}_{s}.csv.gz", 120, "", "half", 1500, "opened 26/12")
             for a in ("direct3", "local"): add(m, a, s, f"results/r117/alltrace_s117_{m}_{a}/items_{s}.csv.gz", 117, 0, "4bit", 2200, "sealed until scored")
         c = f"results/cladder4/confirm_{'llama' if m == 'llama' else 'q3-8b'}/items.csv"
         add(m, "cot", "cl660", c + "#plain_nothink", 74 if m == "llama" else 69, "", "half", 1500, "held out"); add(m, "tool", "cl660", c + "#ret1", 74 if m == "llama" else 69, "", "half", 700, "held out")
+        for a, k in (("pot", "pot_zero"), ("pot_demo", "pot_demo")): add(m, a, "cl660", f"results/kaggle_out_R80_a/results/potcl_pc_{'llama' if m == 'llama' else 'q3-8b'}/items.csv#{k}", 80, "", "half", 700, "held out")
         add(m, "ans", "cl660", f"results/alltrace_r115{'' if m == 'llama' else '_s1'}/alltrace_at_{m}_ans/items_cladder.csv.gz", 115, 1 if m == "q3" else 0, "4bit", 24, "held out")
         add(m, "direct3", "cl660", f"results/r119/alltrace_cl660_{m}_direct3/items_cladder.csv.gz", 119, 0, "4bit", 900, "held out"); add(m, "local", "cl660", f"results/sealed_r116/cl660_{m}_local/items_cladder.csv.gz", 116, 0, "4bit", 900, "held out")
     return R
@@ -30,6 +32,7 @@ def load(r):
     if col: x["key"] = x["id"].astype(str); x = x.drop_duplicates("key"); x["pred"] = x[col]; x["gold"] = x["label"]; x["tokens"] = x["tok_" + col]
     x["key"] = x.key.astype(str)
     if r["method"] == "tool" and not col: x["pred"] = [tool(q, t) for q, t in zip(x.qtype, x.raw.fillna("").astype(str))]
+    if r["method"].startswith("pot") and not col: from analyze_r120 import programs; x["pred"] = programs(f).pred
     if r["dataset"] == "cl660": x = x.set_index("key").loc[IDS].reset_index(); x["story"] = STORY.loc[IDS].to_numpy()
     x["ok"] = x.pred == x.gold; return x
 STORY = pd.read_csv("results/cladder4/confirm_llama/items.csv").assign(id=lambda d: d["id"].astype(str)).drop_duplicates("id").set_index("id").story_id
@@ -59,7 +62,7 @@ def main():
         L += [f"## {MODELS[m]}", "", "| Phương pháp | " + " | ".join(H.values()) + " |", "|---|" + "---|" * 4]; tex.append(rf"\multicolumn{{5}}{{l}}{{\textit{{{MODELS[m]}}}}} \\")
         for a in NAMES: row = [show(boot(*D[m, a, s][:2])) if (m, a, s) in D else "chưa có" for s in SETS]; L.append(f"| {NAMES[a]} | " + " | ".join(row) + " |"); tex.append(NAMES[a] + " & " + " & ".join(row) + r" \\")
         L += ["", "| Hiệu ghép cặp | " + " | ".join(H.values()) + " |", "|---|" + "---|" * 4]
-        for a, b in (("tool", "cot"), ("local", "cot"), ("local", "ans"), ("local", "direct3"), ("local", "tool")): L.append(f"| {NAMES[a]} trừ {NAMES[b][0].lower() + NAMES[b][1:]} | " + " | ".join(show(boot(D[m, a, s][0] - D[m, b, s][0], D[m, a, s][1])) if (m, a, s) in D and (m, b, s) in D else "chưa có" for s in SETS) + " |")
+        for a, b in (("tool", "cot"), ("tool", "pot"), ("tool", "pot_demo"), ("local", "cot"), ("local", "ans"), ("local", "direct3"), ("local", "tool")): L.append(f"| {NAMES[a]} trừ {NAMES[b][0].lower() + NAMES[b][1:]} | " + " | ".join(show(boot(D[m, a, s][0] - D[m, b, s][0], D[m, a, s][1])) if (m, a, s) in D and (m, b, s) in D else "chưa có" for s in SETS) + " |")
         L.append(""); tex.append(r"\midrule" if m == "q3" else "")
     miss = [f"{m}/{a}/{s}" for m in MODELS for a in NAMES for s in SETS if (m, a, s) not in D]; L += [f"Ô chưa có: {len(miss)} trên {len(M)}." + (" " + ", ".join(miss) if miss else "")]
     open("docs/bang_tong_hop.md", "w").write("\n".join(L) + "\n"); open("docs/bao_cao_huong/tab_master.tex", "w").write("\n".join(t for t in tex if t) + "\n"); print("\n".join(L))

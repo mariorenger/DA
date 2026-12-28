@@ -495,3 +495,10 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - 28/12 05:20 UTC. Phân tích từng bước trên đầu ra đã lưu của Round 117 (`tools/r118_steps.py`, CPU): các mô hình chỉ nêu công thức đọc đúng đồ thị 97 đến 100%, tính đúng 97 đến 100%, nhưng chọn đúng công thức chỉ 34 đến 53%; ít nhất 95% câu sai là sai ở bước chọn công thức. `local` chọn đúng 77,4% (Qwen3-8B) và 94,7% (Llama) trên tập chính. Đây là mối nối giữa ba giai đoạn.
 - 28/12 05:25 UTC. Đăng ký Round 118 (chỉ suy luận): mô hình chưa huấn luyện trên cùng câu hỏi của Round 117, sáu cách hỏi. Module `hgcd/threestage.py`, dữ liệu `tools/r118_data.py`, phân tích `tools/analyze_r118.py` viết trước khi có đầu ra và đã thử trên đầu ra giả.
 - 28/12 05:40 UTC. Người dùng yêu cầu báo cáo liền mạch trên cùng mô hình và cùng bộ dữ liệu. Chốt quy trình ở `docs/quy_trinh_danh_gia.md` trước khi đọc đầu ra Round 118; bản kê `results/manifest.csv`; `tools/master_table.py` sinh mọi số của bảng chính ra `docs/bang_tong_hop.md`. 20 trên 40 ô còn trống, Round 118 lấp 12, Round 119 lấp 8. Advisor đồng ý, dời phần hai biến ra sau.
+
+## 28/12/2026, thống nhất ba phần
+- Đọc lại slide hướng 1, slide hướng 2 cũ và báo cáo hai hướng. Phần 1 cũ đo trên GSM8K và tác vụ tổng hợp, chủ yếu 1.5B đến 4B. Kế hoạch: `docs/KE_HOACH_HOAN_THIEN.md`, mạch chung đồ thị -> công thức -> đáp án.
+- Đăng ký Round 120 (thay công thức, tự viết chương trình; 8B, 14B, 32B) và Round 121 (thay công thức trên mô hình đã huấn luyện). Bộ phân tích `tools/analyze_r120.py` viết trước khi có đầu ra, thử trên đầu ra giả.
+- Đã đẩy R119_b (m81extend), R120_a và R119_c (nguyenpn). R120_b, R120_c (ngpnguyen) đẩy khi thấy module chạy được trên GPU. Lúc ghi, R118_a và R120_a đang xếp hàng trên Kaggle.
+- CLADDER 660, tự viết chương trình, chương trình hỏng tính sai: Qwen3-8B 67,4 và 73,9 (có ví dụ), Llama 55,0 và 59,5.
+- `hgcd/twopair.py`: bộ sinh cặp cần hiệu chỉnh hai biến, chạy được, cổng CPU chưa làm.

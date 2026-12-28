@@ -61,7 +61,8 @@ Mỗi dòng của `results/manifest.csv` là một ô của ma trận: mô hình
 3. Đầu ra dừng ngay sau phần số liệu được nối tiếp bằng cùng một quy tắc cho `local` và `direct3`; quy tắc này chỉ có lợi cho `direct3`.
 4. Trên CLADDER, hàng `cot` được ép trả lời khi chuỗi không có đáp án, còn trên cặp song sinh thì tính sai.
 5. Bộ Round 117 đã mở ngày 26/12, nên các hàng `cot`, `tool`, `ans` là đường cơ sở bổ sung trên tập đã biết.
-6. Hàng `ans` của Qwen3-8B trên cặp song sinh dùng hạt giống 1, các hàng huấn luyện khác dùng hạt giống 0.
+6. Hàng tự viết chương trình trên CLADDER lấy từ Round 80 và chấm lại: chương trình hỏng tính là sai. Báo cáo cũ cho câu hỏng dùng lại đáp án suy luận từng bước nên cao hơn (77,5 ở Qwen3-8B trên 1.100 câu). Báo cáo mới nêu cả hai cách chấm, vì cách chấm mới bất lợi cho đường cơ sở.
+7. Hàng `ans` của Qwen3-8B trên cặp song sinh dùng hạt giống 1, các hàng huấn luyện khác dùng hạt giống 0.
 
 ## 8. Trình tự hoàn thiện
 
