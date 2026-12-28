@@ -504,3 +504,4 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - `hgcd/twopair.py`: bộ sinh cặp cần hiệu chỉnh hai biến, chạy được, cổng CPU chưa làm.
 - Chốt chuẩn báo cáo `docs/CHUAN_BAO_CAO.md` (ba giai đoạn, phép thử T1 đến T6, dàn ý, quy tắc viết) và công cụ `tools/check_report.py`. Báo cáo và slide hiện tại chưa đạt, đúng dự kiến vì viết trước khi có chuẩn.
 - Thêm phép thử T3 ghi sẵn kết quả sai (`end_own`, `end_swap`, H-120d), đưa luận điểm "chỉ đọc kết quả có sẵn" của phần 1 cũ lên cùng bộ câu hỏi. Kernel R120_d đã đẩy lên ngpnguyen. R118_a và R120_a vẫn xếp hàng.
+- Đọc bộ Academic Research Skills theo yêu cầu, không cài. Áp dụng kiểm tra trích dẫn, vai phản biện, bảng lập luận: `docs/bao_cao_huong/phan_bien_noi_bo.md`, `docs/CHUAN_BAO_CAO.md` mục 7, danh mục đã đối chiếu `docs/bao_cao_huong/tai_lieu.tex`. Bộ phân tích T3 thêm phần chỉ tính các câu mô hình tự tính đúng, viết trước khi có đầu ra.

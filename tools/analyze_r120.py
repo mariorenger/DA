@@ -49,6 +49,8 @@ def main():
             if S:
                 o, e = (pd.concat([get(m, k, s).assign(p=lambda d: s + d.key.str[:-1]) for s in S], ignore_index=True) for k in (a, b)); assert list(o.key) == list(e.key)
                 f = e.pred == e.gold.map(dict(yes="no", no="yes")); g = lambda v: T(boot(pd.Series(np.asarray(v, float)).groupby(o.p).mean().to_numpy())); print(f"{w}: right result, answer right {g(o.ok)} | answer turns with the stated result {g(o.ok & f)} | wrong result: follow {g(f)}, return {g(e.ok)}, unanswered {100 * e.pred.isna().mean():.1f}")
+                w = pd.concat([get(m, "own", s) for s in S], ignore_index=True) if all(get(m, "own", s) is not None for s in S) else None
+                if w is not None: k = w.ok.to_numpy(); print(f"   only questions the model computes correctly from the formula (n = {int(k.sum())}): follow {100 * f[k].mean():.1f}, return {100 * e.ok[k].mean():.1f}")
         t, a, b = get(m, "read", "main"), get(m, "pot", "main"), get(m, "pot_demo", "main")
         if t is not None and a is not None and b is not None: c = max((a, b), key=lambda x: both(x).mean()); print(f"H-120c reader plus program minus the better program arm, main: {T(boot(both(t) - both(c)))}")
 if __name__ == "__main__": main()

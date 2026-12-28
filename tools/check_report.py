@@ -37,6 +37,12 @@ def check(src, name="", known=None):
         for m in re.finditer(re.escape(b), prose, re.I): E.append(("7", f"cụm không được dùng: {b}")); break
     for m in re.finditer(r"\\begin\{(table|figure)\}.*?\\end\{\1\}", text, re.S):
         if r"\caption" not in m[0]: E.append(("8", f"dòng {at(m.start())}: {m[1]} không có chú thích"))
+    b = re.search(r"\\input\{[^}]*tai_lieu\}", text); L = re.findall(r"^\\tl (.*)$", text, re.M) or (re.findall(r"^\\tl (.*)$", open(f"{R}/docs/bao_cao_huong/tai_lieu.tex").read(), re.M) if b else [])
+    if L:
+        ref = {(re.match(r"[^,]+", l)[0], re.search(r"\((\d{4})\)", l)[1]) for l in L}; plain = re.sub(r"\\&", "&", main[0] + (main[1][ref_end:] if ref_end >= 0 else ""))
+        cite = {(m[1], m[2]) for m in re.finditer(r"([A-ZŠĐ][\w\-]+)(?: (?:và|&) [A-ZŠĐ][\w\-]+| et al\.| và cộng sự)?,? \(?((?:19|20)\d{2})\)?", plain)}
+        for a, y in sorted(ref - cite): E.append(("9", f"có trong danh mục nhưng không được trích: {a} ({y})"))
+        for a, y in sorted(c for c in cite if c not in ref and re.search(re.escape(c[0]) + r"(?: (?:và|&) [\w\-]+| et al\.| và cộng sự|,| \()", plain) and c[0] not in ("Tháng", "Ngày", "Năm", "Round")): E.append(("9", f"được trích nhưng không có trong danh mục: {a} ({y})"))
     return E
 def numbers():
     K = set(); f = f"{R}/results/master.csv"

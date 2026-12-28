@@ -1,6 +1,6 @@
 # Chuẩn nghiên cứu và báo cáo
 
-Đây là file chuẩn duy nhất cho nội dung báo cáo và slide. Chốt ngày 28/12/2026. Trước khi viết hay sửa báo cáo, đọc file này; viết xong chạy `python3 tools/check_report.py <file.tex>` và chỉ gửi khi không còn lỗi. Cách đánh giá chi tiết: `docs/quy_trinh_danh_gia.md`. Muốn đổi mục nào thì sửa ở đây trước và ghi vào mục 7.
+Đây là file chuẩn duy nhất cho nội dung báo cáo và slide. Chốt ngày 28/12/2026. Trước khi viết hay sửa báo cáo, đọc file này; viết xong chạy `python3 tools/check_report.py <file.tex>` và chỉ gửi khi không còn lỗi. Cách đánh giá chi tiết: `docs/quy_trinh_danh_gia.md`. Muốn đổi mục nào thì sửa ở đây trước và ghi vào mục 8.
 
 ## 1. Câu hỏi và luận điểm
 
@@ -65,7 +65,8 @@ Trong file `.tex`, đầu mỗi mục đặt dòng chú thích `%% MUC <mã>`. C
 | 7.1 | Tổng hợp ba giai đoạn | Một bảng ma trận duy nhất, sinh tự động | có |
 | 7.2 | Giới hạn | Dữ liệu tổng hợp, một lần huấn luyện trên tập niêm phong, mẹo đơn giản, điểm không đồng nhất | có |
 | 7.3 | Hướng tiếp theo | Hiệu chỉnh hai biến, dữ liệu thật | có |
-| 8.1 | Tài liệu tham khảo | APA 7 | không |
+| 8.1 | Tài liệu tham khảo | APA 7, lấy từ `docs/bao_cao_huong/tai_lieu.tex` đã đối chiếu | không |
+| 8.2 | Khai báo | Nơi lưu mã nguồn và dữ liệu; mức độ dùng công cụ AI theo quy định của trường | không |
 | 9.1 | Phụ lục | Chứng minh, công thức, cấu hình, kết quả âm | không |
 
 ## 5. Quy tắc viết
@@ -80,10 +81,14 @@ Quy tắc có dấu (máy) do `tools/check_report.py` kiểm tra, quy tắc còn
 6. (máy) Bảng không chứa mô hình dưới 7B.
 7. (máy) Không dùng các cụm: LLM không nhân quả, LLM không có khả năng nhân quả, đột phá, vượt trội, chứng minh được rằng mô hình.
 8. (máy) Mỗi bảng, hình có chú thích.
-9. Tên phương pháp giống nhau ở mọi chương, theo `docs/quy_trinh_danh_gia.md` mục 4.
-10. Mỗi chương 4 đến 6 mở đầu bằng vấn đề còn lại của chương trước, dùng cùng ví dụ, kết thúc bằng câu nối.
-11. Kết quả âm và ngưỡng không đạt phải nêu, không gộp để che.
-12. Thuật ngữ được giải thích bằng lời thường ở lần đầu, công thức đi sau ví dụ.
+9. (máy) Trích dẫn trong bài và danh mục khớp hai chiều. Tài liệu mới phải đối chiếu tên bài, tác giả, năm với nguồn gốc trước khi thêm.
+10. Tên phương pháp giống nhau ở mọi chương, theo `docs/quy_trinh_danh_gia.md` mục 4.
+11. Mỗi chương 4 đến 6 mở đầu bằng vấn đề còn lại của chương trước, dùng cùng ví dụ, kết thúc bằng câu nối.
+12. Kết quả âm và ngưỡng không đạt phải nêu, không gộp để che.
+13. Thuật ngữ được giải thích bằng lời thường ở lần đầu, công thức đi sau ví dụ.
+
+14. Mức mạnh của một kết luận giữ nguyên ở tóm tắt, chương kết quả và phần tổng hợp. Số và khoảng tin cậy của cùng một đại lượng giống hệt nhau ở mọi chỗ.
+15. Mỗi đoạn phải trả lời được: bỏ đoạn này thì lập luận có hỏng không. Không hỏng thì bỏ.
 
 ## 6. Cách phát biểu được phép
 
@@ -96,6 +101,21 @@ Quy tắc có dấu (máy) do `tools/check_report.py` kiểm tra, quy tắc còn
 
 Nếu một ngưỡng đã đăng ký ở `REVIEW.md` không đạt thì câu tương ứng ở cột trái phải bỏ hoặc thu hẹp, dàn ý giữ nguyên.
 
-## 7. Thay đổi sau khi chốt
+## 7. Bảng lập luận
 
-Chưa có.
+Mỗi luận điểm phải có bằng chứng, phản biện mạnh nhất và câu trả lời. Chương kết quả của mỗi giai đoạn phải nêu phản biện này trong bài, không để riêng ở phần hỏi đáp.
+
+| Luận điểm | Bằng chứng cần có | Phản biện mạnh nhất | Cách trả lời |
+|---|---|---|---|
+| GĐ1. Đáp án của mô hình chưa huấn luyện không theo đồ thị | T1 thấp, kèm tập đồng thuận cao | Mô hình yếu nói chung: đề dài, tên biến lạ, tính sai, chứ không riêng đồ thị | Báo cáo tập đồng thuận (cùng độ dài, cùng phép tính), và hàng đọc đề kèm chương trình: cùng mô hình đọc đúng đồ thị |
+| GĐ1. Đáp án đi theo phần đã viết | T2, T3 với `own` và `end_own` làm đối chứng | Đi theo phần chính nó đã viết là hợp lý, không phải lỗi; hoặc nó không biết tính nên đành theo | Báo cáo T3 riêng trên những câu mà mô hình tự tính đúng khi có công thức; chỉ kết luận rằng nó không kiểm tra lại |
+| GĐ1. Bước hỏng là chọn công thức | T4 trên mô hình chưa huấn luyện | T4 đo ở định dạng có ví dụ mẫu, không phải ở lời giải tự do | Ghi rõ phạm vi định dạng, không suy ra cho lời giải tự do |
+| GĐ2. Giao bước chọn công thức cho chương trình thì giải được | Hơn T5 trên cùng câu | Chương trình được viết sẵn cho đúng loại bài này | Gọi là đường cơ sở, không gọi là mô hình suy luận nhân quả |
+| GĐ3. Viết ra phép tìm kiếm giúp mô hình dùng đồ thị | Hơn hai đối chứng cùng được huấn luyện trên T1 | Học khuôn mẫu của bộ sinh; đối chứng học lời giải ngắn hơn | Đồ thị kiểm tra lớn hơn lúc huấn luyện, tập khó loại mẹo đơn giản, đối chứng được gấp ba dữ liệu; nêu rõ vẫn là dữ liệu tổng hợp |
+| GĐ3. So với mô hình chưa huấn luyện | Hàng `ans` và `direct3` | So mô hình đã huấn luyện với chưa huấn luyện là không công bằng | Kết luận chính luôn dựa trên hai đối chứng đã huấn luyện |
+
+Tiền lệ bắt buộc nêu ở mục 2.2: Lanham et al. (2023) đã can thiệp lên chuỗi suy luận bằng cách thêm lỗi, nên T2 và T3 là áp dụng cách làm đó vào câu hỏi nhân quả, không phải ý tưởng mới. Zečević et al. (2023) đã nêu luận điểm rằng mô hình ngôn ngữ chỉ lặp lại tri thức nhân quả. Lu et al. (2026) và J. Chen et al. (2026) đã huấn luyện mô hình trên câu hỏi nhân quả. Phần mới của luận văn là cặp câu song sinh, lời giải có viết phép tìm kiếm và đối chứng tách riêng phần tìm kiếm đó.
+
+## 8. Thay đổi sau khi chốt
+
+- 28/12/2026: thêm mục 8.2, quy tắc 9, 14, 15 và bảng lập luận, sau khi đọc bộ skill Academic Research Skills (Wu, 2026, giấy phép CC BY-NC 4.0). Chỉ lấy cách làm, không chép nội dung.
