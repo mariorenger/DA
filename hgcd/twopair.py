@@ -131,13 +131,14 @@ def twins2(n, seed, sizes, flip=True):
     return out
 
 
-def twin3(rng, q, n, stat=None, pre=None):
+def twin3(rng, q, n, stat=None, pre=None, deep=False):
     """Harder candidate sets (Round 122, second version). Every question lists six sets in random order. At least two pairs without a descendant of X are NOT valid in both graphs, and in each question one of them gives the wrong sign,
     so that size, position and the absence of a descendant do not single out the valid set."""
     tick = lambda k: stat.__setitem__(k, stat.get(k, 0) + 1) if stat is not None else None
     g = random_dag(rng, n)
     if g is None: return None
     C = [z for z in g if z not in ("X", "Y") and not nx.has_path(g, "X", z)]
+    if deep: C = [z for z in C if g.in_degree(z) >= 1]      # X has a direct cause in the second graph too
     if not C: return None
     z = rng.choice(C); g.remove_edges_from([(u, "X") for u in list(g.predecessors("X"))]); g.add_edges_from([(u, "X") for u in list(g.predecessors(z)) + [z]])
     if "Y" in g.predecessors("X") or "X" not in nx.ancestors(g, "Y") or not nx.is_weakly_connected(g): return None
@@ -145,6 +146,8 @@ def twin3(rng, q, n, stat=None, pre=None):
     if is_cladder_like(g) or is_cladder_like(h) or clear(g, "X", "Y"): return None
     V = [v for v in g if v not in ("X", "Y")]; P = [(a, b) for i, a in enumerate(V) for b in V[i + 1:]]; dh = nx.descendants(h, "X"); one = [v for v in V if valid(g, (v,))]
     W = [S for S in P if valid(g, S) and not set(S) & set(one) and not valid(h, S)]
+    full = lambda S: deep and set(g.predecessors("X")) <= set(S)      # a set with every direct cause of X is always valid; in the second graph every valid set is of this kind (tools/twin_parents.py)
+    W = [S for S in W if not full(S)]
     if not W: tick("no pair needed"); return None
     E = [S for S in [()] + [(v,) for v in V] + P if valid(h, S) and not valid(g, S)]; D = [S for S in P if not set(S) & dh and not valid(g, S) and not valid(h, S)]
     if not E: tick("nothing valid in the second graph"); return None

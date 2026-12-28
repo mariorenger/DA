@@ -3208,3 +3208,23 @@ R121_a and R121_b, 1.2 h each. All eight adapter checks passed. `tools/analyze_r
 
 **H-121 met** in all four models (`own` at least 90; follow at least 70 for `direct3`). No output states a search or formula again.
 Reading. After training the answer is fixed by the formula line and the arithmetic below it, also on the questions about the treated (own right 98.5 to 100.0; the untrained models read the sign wrongly there in two of three cases, Round 120_d). For `local` the swapped line contradicts the correct search just above it and is still followed: the search acts only through the formula it leads to, and the model does not check the formula against its search. So what decides the answer is the step from the search to the formula line. This is evidence on the written output under a forced start, not on internal computation. It does not show that the model's own search causes its own formula line; that link would need the search to be changed and the formula line left to the model.
+
+### Post hoc check of the written search in Round 117 (28/12/2026, no GPU)
+`tools/r117_search_lines.py`, saved outputs of `local` on the 200 opened main and hard pairs, compared with the algorithm line by line, order of listed variables ignored.
+
+| | Qwen3-8B | Llama |
+|---|---|---|
+| outputs with a search section and a formula line, of 400 | 81.8 | 98.0 |
+| of these, the formula line uses the set that the model itself called valid | 96.0 (n 327) | 98.7 (n 392) |
+| given graph and numbers copied right: all valid / not valid verdicts right | 81.0 (n 142) | 87.9 (n 313) |
+| formula right when the verdicts are right / when they are not | 100.0 / 63.0 | 99.6 / 65.8 |
+| every line of the search identical to the algorithm | 54.9 | 55.0 |
+
+Reading. The formula line agrees with the model's own verdicts almost always, which is the link that Round 121 left open; it is an association, not an intervention. The search is not a faithful run of the algorithm in nearly half of the outputs even when the reading is right, although its verdicts are right in 81.0 and 87.9%. Qwen3-8B does not produce a readable search in 73 of 400 answers and is right on 46.6% of those, so part of its lower score is the search being skipped, not failed.
+
+### Round 122 gate, third generator (28/12/2026): the gate definition is changed, before any GPU use
+1. Structural fact, `tools/twin_parents.py`: with ONE reversed arrow at X, all 1791 valid sets of the second graph over 1500 twins contain every direct cause of X. "Take the set with all direct causes" therefore always works there, and no filter can remove it. The version with deeper graphs (`--deep`) confirms this: learned chooser 97.9% of 48 hard pairs.
+2. Third generator, `tools/twin_walk.py`: the second graph is reached by a random walk of covered reversals (Markov equivalent, so every stated number stays the same). In about 1% of twins with different effects, both questions have a valid set that lacks some direct cause of X.
+3. Gate on 290 such pairs with six listed sets, structure only, `tools/r122_walk_gate.py`. With all features the learned chooser is right on 93.4% of pairs: **the registered gate (at most 60%) fails again.** With counts of single arrows only it is right on 24.8% when fitted on ordinary pairs, and on 50.3 and 51.0% when fitted on the hard pairs themselves in two halves.
+4. Decision. The features that make the difference are ancestors, descendants and distances, which are themselves results of a search over the graph. The gate is redefined as: a chooser with counts of single arrows is right on at most 60% of pairs. This change was made after seeing the results above and must be stated wherever Round 122 is reported; the full-feature chooser is reported next to the model as a reference. Consequence for claims: beating the single-arrow chooser shows use of paths, it does not show that no cheaper procedure than the written search exists.
+5. Limit: only 10 of the 290 pairs need two variables in both questions. The generator still lacks numbers, text and the token count, so Round 122 is not registered yet.

@@ -398,6 +398,22 @@ Trên cặp chính, mức hơn là 43,0 điểm \ci{31{,}0}{54{,}0} ở Qwen3-8B
 \chot{Khi đã đọc đúng đề, đối chứng chỉ chọn đúng công thức ở khoảng một nửa số câu.}
 \end{frame}
 
+\begin{frame}{Đáp án đi theo công thức mà mô hình viết ra}
+\bang{Kết quả khi viết sẵn dòng công thức cho mô hình đã huấn luyện}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+ & Công thức của chính câu hỏi & Công thức của câu song sinh \\
+ & Trả lời đúng & Đáp án đổi theo \\\midrule
+Qwen3-8B, viết tìm kiếm & 98,8 \ci{97{,}5}{99{,}8} & 99,5 \ci{98{,}8}{100{,}0} \\
+Llama-3.1-8B, viết tìm kiếm & 98,5 \ci{97{,}2}{99{,}5} & 96,5 \ci{94{,}8}{98{,}2} \\
+Hai đối chứng nêu thẳng công thức & 100,0 & 100,0 \\\bottomrule
+\end{tabularx}
+\ghichu{Phần trăm trên 400 câu của 200 cặp, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\vspace{4pt}\small
+Phần từ công thức tới đáp án không còn là chỗ hỏng sau khi huấn luyện. Khi mô hình tự viết trọn bài, dòng công thức khớp với kết luận của phần tìm kiếm ở 96,0\% và 98,7\% số bài có phần này.
+\chot{Mô hình vẫn tính theo công thức bị thay dù phần tìm kiếm phía trên nói khác, tức nó chưa tự kiểm tra lại.}
+\end{frame}
+
 %% CHO Round 119_d: thêm Llama
 \begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}
 \bang{Tỷ lệ câu đúng của Qwen3-8B trên CLADDER sau huấn luyện}
