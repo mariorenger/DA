@@ -44,6 +44,11 @@ def main():
             print(f"own right {T(cl('ok'))} | answer turns with the formula (own right and swap gives the twin answer) {T(cl('turn'))}\nswap: follow {T(cl('fol'))}, return {T(cl('ret'))}, unanswered {100 * sw.pred.isna().mean():.1f}")
             other_rule = pd.concat([pd.Series(np.concatenate([(lambda r, n: np.concatenate([r[n:], r[:n]]))(O["swap", s].rule.to_numpy(), len(O["swap", s]) // 2)])) for s in S], ignore_index=True)
             for r, g in own.groupby(other_rule == "none"): print(f"   forced formula {'raw difference' if r else 'adjustment'}: follow {100 * g.fol.mean():.1f} (n = {len(g)})")
+        for a, b, w in (("end_own", "end_swap", "stated result, the formula right"),):
+            S = [s for s in ("main", "hard") if get(m, a, s) is not None and get(m, b, s) is not None]
+            if S:
+                o, e = (pd.concat([get(m, k, s).assign(p=lambda d: s + d.key.str[:-1]) for s in S], ignore_index=True) for k in (a, b)); assert list(o.key) == list(e.key)
+                f = e.pred == e.gold.map(dict(yes="no", no="yes")); g = lambda v: T(boot(pd.Series(np.asarray(v, float)).groupby(o.p).mean().to_numpy())); print(f"{w}: right result, answer right {g(o.ok)} | answer turns with the stated result {g(o.ok & f)} | wrong result: follow {g(f)}, return {g(e.ok)}, unanswered {100 * e.pred.isna().mean():.1f}")
         t, a, b = get(m, "read", "main"), get(m, "pot", "main"), get(m, "pot_demo", "main")
         if t is not None and a is not None and b is not None: c = max((a, b), key=lambda x: both(x).mean()); print(f"H-120c reader plus program minus the better program arm, main: {T(boot(both(t) - both(c)))}")
 if __name__ == "__main__": main()

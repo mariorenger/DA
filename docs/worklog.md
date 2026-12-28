@@ -502,3 +502,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Đã đẩy R119_b (m81extend), R120_a và R119_c (nguyenpn). R120_b, R120_c (ngpnguyen) đẩy khi thấy module chạy được trên GPU. Lúc ghi, R118_a và R120_a đang xếp hàng trên Kaggle.
 - CLADDER 660, tự viết chương trình, chương trình hỏng tính sai: Qwen3-8B 67,4 và 73,9 (có ví dụ), Llama 55,0 và 59,5.
 - `hgcd/twopair.py`: bộ sinh cặp cần hiệu chỉnh hai biến, chạy được, cổng CPU chưa làm.
+- Chốt chuẩn báo cáo `docs/CHUAN_BAO_CAO.md` (ba giai đoạn, phép thử T1 đến T6, dàn ý, quy tắc viết) và công cụ `tools/check_report.py`. Báo cáo và slide hiện tại chưa đạt, đúng dự kiến vì viết trước khi có chuẩn.
+- Thêm phép thử T3 ghi sẵn kết quả sai (`end_own`, `end_swap`, H-120d), đưa luận điểm "chỉ đọc kết quả có sẵn" của phần 1 cũ lên cùng bộ câu hỏi. Kernel R120_d đã đẩy lên ngpnguyen. R118_a và R120_a vẫn xếp hàng.

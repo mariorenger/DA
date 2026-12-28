@@ -215,3 +215,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 28/12 | nguyenpn | llm-causal-r120a (R120_a) | 1,5 | | Round 120, chỉ suy luận: thay công thức và tự viết chương trình, Qwen3-8B và Llama-3.1-8B (vLLM, hai GPU) |
 | 28/12 | ngpnguyen | llm-causal-r120b (R120_b) | 2,5 | | Round 120: Qwen3-14B-AWQ, sáu cách hỏi (vLLM, hai GPU) |
 | 28/12 | ngpnguyen | llm-causal-r120c (R120_c) | 4,0 | | Round 120: Qwen3-32B-AWQ, tập chính, bốn cách hỏi (vLLM, hai GPU) |
+| 28/12 | ngpnguyen | llm-causal-r120d (R120_d) | 0,5 | | Round 120: ghi sẵn kết quả, Qwen3-8B và Llama-3.1-8B (vLLM, hai GPU) |

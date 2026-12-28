@@ -1435,11 +1435,15 @@ NOTEBOOKS = {
     "g": {"0,1": [("s120_q3", "Qwen/Qwen3-8B", "threestage", ("--arms", "own", "swap", "pot", "pot_demo")),
                   ("s120_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "own", "swap", "pot", "pot_demo"))]},
 }""",
+    "R120_d": """{
+    "g": {"0,1": [("s120_q3", "Qwen/Qwen3-8B", "threestage", ("--arms", "end_own", "end_swap")),
+                  ("s120_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "end_own", "end_swap"))]},
+}""",
     "R120_b": """{
-    "g": {"0,1": [("s120_q14", "Qwen/Qwen3-14B-AWQ", "threestage", ("--arms", "cot", "own", "swap", "read", "pot", "pot_demo", "--cot_tokens", "4000"))]},
+    "g": {"0,1": [("s120_q14", "Qwen/Qwen3-14B-AWQ", "threestage", ("--arms", "cot", "own", "swap", "end_own", "end_swap", "read", "pot", "pot_demo", "--cot_tokens", "4000"))]},
 }""",
     "R120_c": """{
-    "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "read", "--sets", "main", "--no_dev", "--cot_tokens", "4000", "--max_len", "8192", "--timeout", "14400"))]},
+    "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "end_swap", "end_own", "read", "--sets", "main", "--no_dev", "--cot_tokens", "4000", "--max_len", "8192", "--timeout", "14400"))]},
 }""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
@@ -1634,6 +1638,7 @@ def build_one(name, phases):
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
+        if name.startswith("R120"): cells.append(nbf.v4.new_code_cell("open('r120_end.json', 'w').write(" + repr(open(os.path.join(ROOT, "results", "synth", "r120_end.json")).read()) + ")"))
     cells.append(nbf.v4.new_code_cell("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))

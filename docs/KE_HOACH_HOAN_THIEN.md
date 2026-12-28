@@ -60,12 +60,4 @@ Hai mô hình chính Qwen3-8B và Llama-3.1-8B; Qwen3-14B và Qwen3-32B kiểm t
 
 ## 6. Khung báo cáo
 
-1. Bài toán: ví dụ sỏi thận, công thức hiệu chỉnh, chuỗi ba mắt xích.
-2. Cơ sở và công trình liên quan.
-3. Thiết kế nghiên cứu: cặp song sinh, Mệnh đề 1, bộ dữ liệu, mô hình, độ đo, cách thống kê. Viết một lần, dùng cho cả ba chương sau.
-4. Phần 1, chẩn đoán: hai can thiệp, kết quả ở 8B, 14B, 32B, bước hỏng, bộ bổ trợ.
-5. Phần 2, để chương trình chọn công thức: kiến trúc, so với tự viết chương trình, ứng dụng trên bảng số liệu.
-6. Phần 3, dạy mô hình tự chọn công thức: thuật toán tìm kiếm, huấn luyện, đối chứng, đo lại hai mắt xích.
-7. Tổng hợp: một bảng ma trận duy nhất, bàn luận, giới hạn, hướng tiếp.
-
-Mỗi chương 4 đến 6 mở đầu bằng câu hỏi còn lại của chương trước, dùng cùng ví dụ `twin117001_75`, và kết thúc bằng một dòng của bảng ma trận.
+Dàn ý, phép thử và quy tắc viết bắt buộc nằm ở `docs/CHUAN_BAO_CAO.md`.

@@ -73,4 +73,4 @@ Mỗi dòng của `results/manifest.csv` là một ô của ma trận: mô hình
 
 ## 9. Thay đổi sau khi chốt
 
-28/12/2026, trước khi đọc đầu ra nào của Round 118 đến 120, theo yêu cầu của người dùng về một mặt bằng chung cho cả ba phần. Thêm hàng `pot` (mô hình tự viết chương trình, đường cơ sở mạnh của giai đoạn 2; `pot_demo` ở bảng thành phần). Thêm phép thay công thức `own` và `swap` ở giai đoạn 1 và trên mô hình đã huấn luyện. Qwen3-14B và Qwen3-32B chạy trên tập chính của cặp song sinh thay vì chỉ dựa vào bộ bổ trợ.
+28/12/2026, trước khi đọc đầu ra nào của Round 118 đến 120, theo yêu cầu của người dùng về một mặt bằng chung cho cả ba phần. Thêm hàng `pot` (mô hình tự viết chương trình, đường cơ sở mạnh của giai đoạn 2; `pot_demo` ở bảng thành phần). Thêm phép thay công thức `own` và `swap` ở giai đoạn 1 và trên mô hình đã huấn luyện. Qwen3-14B và Qwen3-32B chạy trên tập chính của cặp song sinh thay vì chỉ dựa vào bộ bổ trợ. Cùng ngày, thêm `end_own` và `end_swap` (công thức đúng, kết quả ghi sẵn đúng hoặc sai).

@@ -43,6 +43,7 @@ Luận văn thạc sĩ của Nguyễn Nam Hán, GVHD PGS.TS. Nguyễn Thị Kim 
 - Số bộ dữ liệu: CLadder là tổng hợp, CRB là thật; chỉ tuyên bố tổng quát khi có bộ thật thứ hai. Phụ thuộc vào chú thích: hệ cần khoảng hai lời giải mẫu có chú thích cấu trúc cho mỗi miền mới (Round 65).
 
 ## 4. Yêu cầu bộ slide cuối
+- Chuẩn bắt buộc cho mọi báo cáo và slide (ba giai đoạn, bộ phép thử, dàn ý, quy tắc viết): `docs/CHUAN_BAO_CAO.md`. Đọc trước khi viết, chạy `python3 tools/check_report.py <file.tex>` trước khi gửi.
 - Trình bày từ đầu tới cuối toàn bộ nghiên cứu, chuẩn báo cáo paper nhưng đủ cho luận văn thạc sĩ.
 - Khoa học và chi tiết kỹ thuật: công thức, định nghĩa can thiệp, hình minh họa can thiệp trên chuỗi, bảng số liệu có khoảng tin cậy.
 - Thuyết phục, có số liệu từ `REVIEW.md`.
