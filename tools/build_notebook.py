@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace", "threestage"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -116,6 +116,8 @@ def run_job(label, model, preset, extra, gpus):
                if preset.startswith("localtrace") else
                [sys.executable, "-m", "hgcd.alltrace", "--model", model, "--outdir", out, *extra]
                if preset.startswith("alltrace") else
+               [sys.executable, "-m", "hgcd.threestage", "--model", model, "--outdir", out, *extra]
+               if preset.startswith("threestage") else
                [sys.executable, "-m", "hgcd.pairs_cot", "--model", model, "--outdir", out, *extra]
                if preset.startswith("pcot") else
                [sys.executable, "-m", "hgcd.iit", "--model", model, "--outdir", out, *extra]
@@ -1418,6 +1420,11 @@ NOTEBOOKS = {
     "g": {"0": [("at_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
           "1": [("at_q3_ans_s1", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "1", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))]},
 }""",
+    "R118_a": """{
+    "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
+                  ("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ()),
+                  ("s118_q3_think", "Qwen/Qwen3-8B", "threestage", ("--arms", "think"))]},
+}""",
     "R117_q3": """{
     "g": {"0": [("at_q3_direct3", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--n_train", "4500", "--methods_add", "400", "--header_n", "1200", "--train_hours", "6.5", "--cladder_n", "0")),
                 ("s117_q3_direct3", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/working/results/alltrace_at_q3_direct3/adapter/adapter_config.json", "--saved_items", "/kaggle/working/results/alltrace_at_q3_direct3/items_big.csv*", "--pairs_file", "/kaggle/input/**/twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "440"))],
@@ -1549,7 +1556,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def module_list():
@@ -1598,6 +1605,10 @@ def build_one(name, phases):
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
+    if name.startswith("R118"):                                      # the opened Round 117 questions and the worked examples (150 kB)
+        import base64
+        blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
+        cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
     cells.append(nbf.v4.new_code_cell("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))

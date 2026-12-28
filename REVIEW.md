@@ -3083,3 +3083,30 @@ Run. All four trainings ended at their planned steps (788 of 788 for `direct3`, 
 Checks after the verdict. The continuation rule was used on 193 of 200 main outputs of `direct3` for Qwen3-8B and on none of `local`; it helps only `direct3`, because without it `direct3` answers 4 percent of the questions and the difference is +67.0. `direct3` gives both twins the same answer in 71 percent (Qwen3-8B) and 64 percent (Llama) of the main pairs, against 31 and 12 for `local`.
 
 Still true. Qwen3-8B is not shown to beat the strongest simple rule on main pairs (+8.5 [−2.5, 19.4]; Llama +28.5 [18.8, 37.7]); its evidence is on the hard pairs. One seed per model for `direct3` and `localbal`. Synthetic questions that state the graph. Round 117 is closed, no further seed or dose. The 300 pairs of `big_sealed_r110` stay closed.
+
+
+## Round 118 (28/12/2026): one frame for the three stages, untrained baselines on the Round 117 questions
+
+Why. The report shows three pieces of work that do not refer to each other. They share one question: does the model use the direction of the arrows to choose the formula, and if not, where should that step be placed. Every chapter can use the same three steps (read the question, choose the formula, compute) and the same score (both twins right). What is missing is the untrained model on the same questions as the trained one, and the answer to "why train instead of prompt".
+
+CPU analysis done before this registration (`tools/r118_steps.py`, saved Round 117 outputs, 550 of 550 gold formulas parsed and their sign equal to the label). In the formula-only models the graph is right in 97 to 100 percent of the questions, the numbers in 96 to 100, the arithmetic in 97 to 100, the formula in 34 to 53. In each of the eight model, dose and set combinations at least 95 percent of the wrong answers have a correct graph and a wrong formula. Main, formula right given a correct reading: `direct` 39.9 and 42.3, `direct3` 53.1 and 51.5, `local` 77.4 and 94.7 (Qwen3-8B, Llama). This is about trained models; Round 118 gives the untrained ones.
+
+Data. The 100 main pairs, 100 hard pairs and 75 agree questions of Round 117. **This set was opened on 26/12**, so the comparison adds baselines to a known set and is not a new sealed test; nothing about the trained models changes. Prompts are not tuned. The first 50 development pairs of Round 115 are asked first, and an arm that finishes fewer than 90 percent of them is reported as not finished and not asked further. Input `results/synth/r118_input.json.gz` (`tools/r118_data.py`), content sha256 9ff45ed7c3eceeac31c806316adf02a3f17eef0ba53bd7ab7793283ab2423f40.
+
+Arms, all untrained, greedy, half precision, vLLM, Qwen3-8B and Llama-3.1-8B-Instruct:
+1. `cot`: the question and "think step by step", 2000 tokens.
+2. `hint`: as `cot`, with variable names, states and the correct formula given. Tests whether choosing is the missing step.
+3. `read`: four worked examples (5 and 6 variables, new seed) of the reading only; the program chooses and computes from what the model wrote. This is stage 2.
+4. `icl_direct`: the validity condition in words and the four examples solved in the `direct` format.
+5. `icl_local`: the search procedure in words and the four examples solved in the `local` format, 2800 tokens. Same information as the training target, without training.
+6. `think`: Qwen3-8B only, native thinking, 6000 tokens, development and main; an unfinished chain counts as wrong. Not subject to the 90 percent rule.
+
+Hypotheses, each for both models, pair accuracy on main, bootstrap over pairs:
+- H-118a: `cot` at most 25.
+- H-118b: `hint` at least 80 and above `cot` with a 95 percent interval above zero.
+- H-118c: `read` with the program at least 90.
+- H-118d: trained `local` above `icl_local`, interval above zero.
+
+Reading fixed in advance. `read` with the program will probably beat `local`; the claim of stage 3 is then how much of the distance from `cot` to the tool is closed without a tool, never that the model is better than the program. If H-118d fails, the contribution of stage 3 is the written search format and not the training. If H-118b fails, choosing the formula is not the only missing step in untrained models and the frame must say so. `icl_local` minus `icl_direct` shows whether the format helps without training; no threshold.
+
+Analysis `tools/analyze_r118.py`, written before any output and tried on fabricated outputs. Kernel R118_a on mario123475, estimate 3.0 h. After it, one training round on questions whose valid set needs two variables, if its CPU gate is passed.
