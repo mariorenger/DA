@@ -2,7 +2,7 @@
 Tables of sections 4.2 and 4.3 (stage 1) from saved outputs. Usage: python3 tools/tab_stage1.py
 Writes docs/bao_cao_huong/tab_gd1.tex (T1 to T3) and tab_gd1_buoc.tex (T4) and adds every number with its source to so_lieu.csv. A cell whose run is missing is printed as "chưa có" and the script says so."""
 import csv, glob, os, re, sys; sys.path[:0] = [".", "tools"]
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, boxed
 import r118_steps as ST, analyze_r120 as A      # A.boot: the registered interval of Round 120
 MODELS = [("q3", "Qwen3-8B"), ("llama", "Llama-3.1-8B")]; BIG = [("q14", "Qwen3-14B"), ("q32", "Qwen3-32B")]; MISS, SRC = [], {}
 def boot(v, c, seed=2812):
@@ -19,7 +19,7 @@ def load(pats, arm, sets=("main", "hard")):
     for s in sets:
         f = next((g for p in pats for g in sorted(glob.glob(f"{p}/items_{arm}_{s}.csv.gz"))), None)
         if f is None: MISS.append(f"{pats[0]} {arm} {s}"); return None, None
-        x = pd.read_csv(f); o.append(x.assign(p=s + x.key.str[:-1], set=s))
+        x = boxed.fill(pd.read_csv(f)); o.append(x.assign(p=s + x.key.str[:-1], set=s))
     return pd.concat(o, ignore_index=True), f
 def forced(pats, own, swap, sets=("main", "hard")):
     (o, f), (s, _) = load(pats, own, sets), load(pats, swap, sets)

@@ -2,7 +2,7 @@
 python3 tools/master_table.py --write   rewrites the manifest from the list below (with sha256 of the files that exist)
 python3 tools/master_table.py           checks the hashes, prints the matrix, writes docs/bang_tong_hop.md, results/master.csv and docs/bao_cao_huong/tab_master.tex"""
 import csv, glob, hashlib, os, sys; sys.path[:0] = [".", "tools"]
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, boxed
 import r116_fair_engine as E
 MAN = "results/manifest.csv"; NAMES = dict(cot="Suy luận từng bước, chưa huấn luyện", pot="Tự viết chương trình, chưa huấn luyện", pot_demo="Tự viết chương trình, có bốn ví dụ", tool="Đọc đề kèm chương trình", ans="Huấn luyện chỉ đáp án", direct3="Huấn luyện nêu thẳng công thức", local="Huấn luyện viết tìm kiếm"); MODELS = dict(q3="Qwen3-8B", llama="Llama-3.1-8B"); SETS = ("main", "hard", "agree", "cl660")
 def cells():
@@ -34,6 +34,7 @@ def load(r):
     if r["method"] == "tool" and not col: x["pred"] = [tool(q, t) for q, t in zip(x.qtype, x.raw.fillna("").astype(str))]
     if r["method"].startswith("pot") and not col: from analyze_r120 import programs; x["pred"] = programs(f).pred
     if r["dataset"] == "cl660": x = x.set_index("key").loc[IDS].reset_index(); x["story"] = STORY.loc[IDS].to_numpy()
+    if r["method"] == "cot" and not col: x = boxed.fill(x)
     x["ok"] = x.pred == x.gold; return x
 STORY = pd.read_csv("results/cladder4/confirm_llama/items.csv").assign(id=lambda d: d["id"].astype(str)).drop_duplicates("id").set_index("id").story_id
 def unit(x, s):

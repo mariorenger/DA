@@ -1,7 +1,7 @@
 """Round 118 on the registered thresholds, written before any output was seen. Usage: python3 tools/analyze_r118.py [results/r118]"""
 import glob, os, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
-import r116_fair_engine as E
+import r116_fair_engine as E, boxed
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/r118"; rng = np.random.default_rng(118)
 def boot(v): v = np.asarray(v, float); b = v[rng.integers(0, len(v), (4000, len(v)))].mean(1); return 100 * v.mean(), 100 * np.quantile(b, .025), 100 * np.quantile(b, .975)
 T = lambda r: f"{r[0]:.1f} [{r[1]:.1f}, {r[2]:.1f}]"
@@ -18,6 +18,7 @@ for M in ("q3", "llama"):
             f = glob.glob(f"{ROOT}/**/*s118_{M}*/items_{arm}_{s}.csv.gz", recursive=True)
             if not f: continue
             x = pd.read_csv(f[0]); x["raw"] = x.raw.fillna("").astype(str)
+            if arm != "read": x = boxed.fill(x)
             if arm == "read":
                 x["pred"] = [tool(q, t, True) for q, t in zip(x.qtype, x.raw)]; o = (x.pred == x.gold).to_numpy(); print(f"read, strict reader {s}: {T(boot(o.astype(float) if s == 'agree' else pair(o)))} answered {100 * x.pred.notna().mean():.1f}")
                 x["pred"] = [tool(q, t) for q, t in zip(x.qtype, x.raw)]

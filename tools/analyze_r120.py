@@ -1,7 +1,7 @@
 """Round 120 on the registered measures, written before any output was read. Usage: python3 tools/analyze_r120.py [results/r120]
 Programs of pot and pot_demo are run once (stdlib only, isolated, 10 s) and the answers are stored next to the outputs as pred_{arm}_{set}.csv."""
 import concurrent.futures as cf, glob, os, sys; sys.path[:0] = [".", "tools"]
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, boxed
 ROOT = next((a for a in sys.argv[1:] if not a.startswith("-")), "results/r120"); MODELS = ("q3", "llama", "q14", "q32")
 def boot(v, seed=120): v = np.asarray(v, float); b = v[np.random.default_rng(seed).integers(0, len(v), (4000, len(v)))].mean(1); return 100 * v.mean(), 100 * np.quantile(b, .025), 100 * np.quantile(b, .975)
 T = lambda r: f"{r[0]:.1f} [{r[1]:.1f}, {r[2]:.1f}]"
@@ -17,6 +17,7 @@ def get(m, arm, s):
     f = glob.glob(f"{ROOT}/**/*s120_{m}/items_{arm}_{s}.csv.gz", recursive=True) or (glob.glob(f"results/r118/**/*s118_{m}/items_{arm}_{s}.csv.gz", recursive=True))
     if not f: return None
     x = pd.read_csv(f[0]); x["raw"] = x.raw.fillna("").astype(str)
+    if arm in ("cot", "own", "swap", "end_own", "end_swap"): x = boxed.fill(x)
     if arm.startswith("pot"): x["pred"] = programs(f[0]).pred.where(lambda p: p.notna(), None)
     if arm == "read":
         import r116_fair_engine as E

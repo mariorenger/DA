@@ -1482,6 +1482,9 @@ NOTEBOOKS = {
     "R118_c": """{
     "g": {"0,1": [("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "cot", "read", "icl_direct"))]},
 }""",
+    "R118_d": """{
+    "g": {"0,1": [("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "cot", "hint", "pot", "--no_dev", "--gate", "0"))]},
+}""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
                   ("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ()),

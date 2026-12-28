@@ -2,7 +2,11 @@
 usage: python -m hgcd.threestage --model Qwen/Qwen3-8B --outdir out --data r118_input.json.gz"""
 from __future__ import annotations
 import argparse, glob, gzip, json, os, re, time
-from .cladder import parse_yes
+from .cladder import parse_yes as _parse
+
+def parse_yes(t):
+    """The parser of the earlier rounds; where it finds nothing, the last boxed yes or no counts (Llama ends with a box instead of Answer:)."""
+    b = re.findall(r"\\boxed\{\s*(?:\\text\{)?\s*(yes|no)\b", t, re.I); return _parse(t) or (b[-1].lower() if b else None)
 
 ANS = "\nThink step by step, then end with Answer: yes or Answer: no."
 READ = "\nWrite only the graph, the numbers and what is asked, in the format of the examples. Do not answer."
