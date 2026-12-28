@@ -1,0 +1,13 @@
+% Độ đúng cặp trên tập giữ kín thứ hai (REVIEW.md, Round 117), khoảng tin cậy 95 phần trăm.
+\begin{tikzpicture}[x=0.075cm,y=0.44cm]
+\tdaxis{0.7}{-14.2}
+\node[font=\footnotesize\bfseries, anchor=west] at (0,0.95) {Cặp chính};
+\foreach \y/\n in {0/Qwen3-8B,-3.2/Llama-3.1-8B,-8.4/Qwen3-8B,-11.6/Llama-3.1-8B}{\node[font=\footnotesize, anchor=east] at (-42,\y-1) {\n};}
+\fill[white] (-1,-6.2) rectangle (101,-7.6);
+\node[font=\footnotesize\bfseries, anchor=west] at (0,-6.95) {Cặp khó};
+\foreach \y in {0,-3.2,-8.4,-11.6}{\node[font=\scriptsize, anchor=east, text=mid] at (-2,\y) {viết tìm kiếm}; \node[font=\scriptsize, anchor=east, text=mid] at (-2,\y-1) {công thức, 6300 câu}; \node[font=\scriptsize, anchor=east, text=mid] at (-2,\y-2) {công thức, 2100 câu};}
+\tdpt{0}{67}{57}{76}{sA}{67,0} \tdpt{-1}{24}{16}{33}{sB}{24,0} \tdpt{-2}{7}{2}{12}{sC}{7,0}
+\tdpt{-3.2}{87}{80}{93}{sA}{87,0} \tdpt{-4.2}{28}{19}{37}{sB}{28,0} \tdpt{-5.2}{24}{16}{33}{sC}{24,0}
+\tdpt{-8.4}{64}{55}{73}{sA}{64,0} \tdpt{-9.4}{22}{14}{30}{sB}{22,0} \tdpt{-10.4}{14}{7}{21}{sC}{14,0}
+\tdpt{-11.6}{90}{84}{95}{sA}{90,0} \tdpt{-12.6}{24}{16}{33}{sB}{24,0} \tdpt{-13.6}{18}{11}{26}{sC}{18,0}
+\end{tikzpicture}

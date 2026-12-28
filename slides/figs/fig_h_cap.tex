@@ -1,0 +1,13 @@
+% Cặp twin117001_75 của tập kiểm tra giữ kín thứ hai. X=phri, Z=taph, W=tavo, Y=zexe, V=taqi, M=mika, R=ribuph.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{vn/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small}, vg/.style={vn, draw=mid, fill=soft}}
+\foreach \s/\t in {0/a,7.6/b}{\begin{scope}[xshift=\s cm]
+\node[vn] (X\t) at (0,0) {$X$}; \node[vn] (Z\t) at (0,1.7) {$Z$}; \node[vn] (W\t) at (2.2,1.7) {$W$}; \node[vn] (Y\t) at (3.3,0) {$Y$};
+\node[vg] (V\t) at (4.3,1.7) {$V$}; \node[vg] (M\t) at (5.8,1.7) {$M$}; \node[vg] (R\t) at (5.5,0) {$R$};
+\draw[arr] (X\t)--(Y\t); \draw[arr] (Z\t)--(W\t); \draw[arr] (W\t)--(Y\t); \draw[arr, mid] (V\t)--(Y\t); \draw[arr, mid] (M\t)--(V\t); \draw[arr, mid] (R\t)--(Y\t);\end{scope}}
+\draw[-{Latex[length=2.4mm]}, rust, very thick] (Za)--(Xa); \draw[-{Latex[length=2.4mm]}, rust, very thick] (Xb)--(Zb);
+\node[font=\small\bfseries, navy] at (2.8,2.55) {Câu A: $Z$ tác động lên $X$}; \node[font=\small\bfseries, navy] at (10.4,2.55) {Câu B: $X$ tác động lên $Z$};
+\node[font=\footnotesize, align=center, anchor=north] at (2.8,-0.5) {$Z$ là nguyên nhân chung, phải hiệu chỉnh theo $W$:\\$0{,}48\cdot 0{,}24+0{,}52\cdot(-0{,}32)=-0{,}051$};
+\node[font=\footnotesize, align=center, anchor=north] at (10.4,-0.5) {không có gì tác động lên $X$, lấy hiệu trực tiếp:\\$0{,}44-0{,}40=+0{,}04$};
+\node[draw=rust, fill=sand, rounded corners=2pt, font=\small] at (2.8,-2.0) {$X$ có làm tăng $Y$? \textbf{Không}}; \node[draw=leaf, fill=mint, rounded corners=2pt, font=\small] at (10.4,-2.0) {$X$ có làm tăng $Y$? \textbf{Có}};
+\end{tikzpicture}

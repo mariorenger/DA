@@ -1,0 +1,17 @@
+% Hướng thứ hai: chuẩn bị dữ liệu, huấn luyện, suy luận.
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+\node[font=\small\bfseries, text=navy, anchor=west] at (-1.4,1.15) {Chuẩn bị và huấn luyện, làm một lần};
+\node[det, text width=2.4cm] (a) at (0,0) {Sinh đồ thị $G$ và bảng xác suất ngẫu nhiên};
+\node[det, text width=2.4cm] (b) at (3.5,0) {Đảo cạnh $Z\to X$ thành cặp câu song sinh};
+\node[det, text width=2.4cm] (c) at (7.0,0) {Thuật toán~2 viết lời giải mẫu $t$};
+\node[det, text width=2.4cm] (d) at (10.5,0) {QLoRA, cực tiểu hóa $\mathcal L(\theta)$};
+\node[llm, text width=1.9cm] (e) at (13.8,0) {Mô hình $p_\theta$};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\node[font=\small\bfseries, text=navy, anchor=west] at (-1.4,-1.35) {Trả lời một câu hỏi mới, mô hình viết liền một lượt};
+\node[gry, text width=2.4cm] (f) at (0,-2.5) {Câu hỏi $x$ bằng lời văn};
+\node[llm, text width=2.4cm] (g) at (3.5,-2.5) {$t_1$: tên biến, cạnh, các xác suất};
+\node[llm, text width=2.4cm] (h) at (7.0,-2.5) {$t_2$: tìm kiếm, chọn công thức};
+\node[llm, text width=2.4cm] (i) at (10.5,-2.5) {$t_3$: tính từng phép, kết luận};
+\node[gry, text width=1.9cm] (j) at (13.8,-2.5) {có hoặc không};
+\draw[arr] (f)--(g); \draw[arr] (g)--(h); \draw[arr] (h)--(i); \draw[arr] (i)--(j);
+\end{tikzpicture}

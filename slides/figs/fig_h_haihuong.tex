@@ -1,0 +1,19 @@
+% Hai hướng của luận văn: mô hình kết hợp công cụ, và mô hình tự suy luận.
+\begin{tikzpicture}[node distance=6mm, every node/.append style={font=\footnotesize}]
+\node[font=\small\bfseries, text=navy, anchor=west] at (0,1.05) {Hướng thứ nhất: mô hình đọc, công cụ tính trên bảng};
+\node[gry, anchor=west, text width=2.6cm] (a) at (0,0) {Câu hỏi, mô tả cột và bảng số liệu};
+\node[llm, right=of a, text width=2.7cm] (b) {Mô hình viết đặc tả: phương pháp, các biến};
+\node[det, right=of b, text width=2.7cm] (c) {Công cụ kiểm đặc tả bằng dữ liệu};
+\node[det, right=of c, text width=2.5cm] (d) {Công cụ ước lượng hiệu ứng};
+\node[gry, right=of d, text width=1.3cm] (e) {Đáp án};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\node[font=\small\bfseries, text=navy, anchor=west] at (0,-1.55) {Hướng thứ hai: mô hình tự suy luận từ đầu đến cuối};
+\node[gry, anchor=west, text width=2.6cm] (f) at (0,-2.6) {Câu hỏi có nêu quan hệ và xác suất};
+\node[llm, right=of f, text width=2.7cm] (g) {Mô hình viết ra đồ thị và số liệu};
+\node[llm, right=of g, text width=2.7cm] (h) {Mô hình tìm trên đồ thị biến cần hiệu chỉnh};
+\node[llm, right=of h, text width=2.5cm] (i) {Mô hình viết công thức và tính};
+\node[gry, right=of i, text width=1.3cm] (j) {Đáp án};
+\draw[arr] (f)--(g); \draw[arr] (g)--(h); \draw[arr] (h)--(i); \draw[arr] (i)--(j);
+\node[draw=navy, fill=sky, minimum width=4mm, minimum height=3mm, label={[font=\footnotesize]right:mô hình ngôn ngữ}] at (3.2,-3.8) {};
+\node[draw=leaf, fill=mint, minimum width=4mm, minimum height=3mm, label={[font=\footnotesize]right:chương trình cố định}] at (7.4,-3.8) {};
+\end{tikzpicture}

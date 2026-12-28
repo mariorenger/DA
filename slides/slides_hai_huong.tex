@@ -1,0 +1,482 @@
+%% Slide đi kèm báo cáo docs/bao_cao_huong: hai hướng, mô tả kỹ thuật và kết quả. Số liệu: REVIEW.md, Round 66 đến 74, 107, 108, 115 đến 117.
+%% Biên dịch: pdflatex hai lần trong thư mục slides.
+\documentclass[aspectratio=169,t,9pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\graphicspath{{../paper/report/figs/}}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{sky}{HTML}{E6EEF7}
+\definecolor{rust}{HTML}{9A3412}
+\definecolor{leaf}{HTML}{2F6B3A}
+\definecolor{mint}{HTML}{E4F0E6}
+\definecolor{sand}{HTML}{F8EEE2}
+
+\usetheme{default}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}\hspace*{1mm}\usebeamerfont{frametitle}\insertframetitle\par
+  \vspace{1mm}{\color{light}\rule{\textwidth}{0.6pt}}\par\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \hspace*{4mm}{\tiny\color{mid}\insertsectionhead}\hfill{\tiny\color{mid}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}\vspace*{2mm}}
+\setbeamertemplate{title page}{%
+  \vspace*{0.8cm}
+  {\LARGE\bfseries\color{navy}\inserttitle\par}
+  \vspace{0.35cm}
+  {\large\color{mid}\insertsubtitle\par}
+  \vspace{0.8cm}
+  {\small\insertauthor\par}
+  \vspace{0.4cm}
+  {\small\color{mid}\insertdate\par}}
+\beamertemplatenavigationsymbolsempty
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\hl}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\chot}[1]{\par\vspace{6pt}\noindent\colorbox{sky}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}}
+\newcommand{\dop}{\operatorname{do}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ci}[2]{$[#1;\,#2]$}
+\tikzset{
+  box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=sky, font=\small, minimum height=11mm},
+  llm/.style={box, fill=sky},
+  det/.style={box, draw=leaf, fill=mint},
+  gry/.style={box, draw=mid, fill=soft},
+  fb/.style={box, draw=rust, fill=sand},
+  arr/.style={-{Latex[length=2mm]}, navy, thick},
+  node/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small},
+}
+
+\newcommand{\Pa}{\operatorname{Pa}}\newcommand{\Ch}{\operatorname{Ch}}\newcommand{\An}{\operatorname{An}}\newcommand{\De}{\operatorname{De}}
+\newcommand{\Gx}{G_{\underline{X}}}
+%% Bảng và hình theo APA 7: số in đậm, tên in nghiêng, đặt phía trên.
+\newcounter{bang}\newcounter{hinh}
+\newcommand{\bang}[1]{\refstepcounter{bang}{\footnotesize\textbf{Bảng \thebang}\quad\textit{#1}\par}\vspace{2pt}}
+\newcommand{\hinh}[1]{\refstepcounter{hinh}{\footnotesize\textbf{Hình \thehinh}\quad\textit{#1}\par}\vspace{2pt}}
+\newcommand{\ghichu}[1]{\par\vspace{2pt}{\scriptsize\textit{Ghi chú.} #1\par}}
+\newcounter{dongtt}
+\newcommand{\dg}[2]{\stepcounter{dongtt}\thedongtt & \hspace*{#1em}#2 \\}
+\newenvironment{thuattoan}[1]{\setcounter{dongtt}{0}\footnotesize\hrule height 0.8pt\vspace{2pt}#1\par\vspace{2pt}\hrule height 0.4pt\vspace{1pt}\renewcommand{\arraystretch}{1.02}\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.92\linewidth}@{}}}{\end{tabular}\par\vspace{1pt}\hrule height 0.8pt}
+\newcommand{\hoi}[2]{\textbf{\color{navy}#1.} #2\par\vspace{5pt}}
+
+\input{figs/fig_td_macros}
+\title{Suy luận nhân quả với mô hình ngôn ngữ lớn}
+\subtitle{Kết hợp công cụ và tự suy luận từ đầu đến cuối}
+\author{\begin{tabular}{rl}
+\textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
+\textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
+\end{tabular}}
+\date{Ngày 28 tháng 12 năm 2026}
+\begin{document}
+\begin{frame}[plain,noframenumbering]\titlepage\end{frame}
+
+\section{Đặt vấn đề}
+\begin{frame}{Cùng một bảng số liệu có thể dẫn tới hai kết luận trái ngược}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\bang{Tỷ lệ điều trị sỏi thận thành công}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}\toprule
+Nhóm bệnh nhân & Mổ mở & Ít xâm lấn \\\midrule
+Sỏi nhỏ & \textbf{93\%} & 87\% \\
+Sỏi lớn & \textbf{73\%} & 69\% \\\midrule
+Tất cả & 78\% & \textbf{83\%} \\\bottomrule
+\end{tabular}
+\ghichu{Số liệu từ Charig et al. (1986).}
+\end{column}
+\begin{column}{0.54\textwidth}
+\small
+Bệnh nhân sỏi lớn khó chữa hơn và thường được chỉ định mổ mở. Cỡ sỏi tác động lên cả cách điều trị $X$ lẫn kết quả $Y$, nên phải so trong từng nhóm rồi lấy trung bình:
+\[\tau=\sum_{s}P(s)\bigl[P(Y{=}1\mid X{=}1,s)-P(Y{=}1\mid X{=}0,s)\bigr].\]
+Công thức này đã có (Pearl, 2009). Phần khó là chọn đúng tập $S$, vì hiệu chỉnh theo một hệ quả của $X$ lại gây sai.
+\end{column}
+\end{columns}
+\chot{Kết luận nào đúng phụ thuộc vào đồ thị nhân quả, thứ không nằm trong các con số.}
+\end{frame}
+
+\begin{frame}{Hai bài toán được nghiên cứu}
+\small
+\textbf{Ký hiệu.} Đồ thị nhân quả $G=(V,E)$ không có chu trình, $\Pa$, $\Ch$, $\An$ và $\De$ là tập cha, con, tổ tiên và hậu duệ. Tác động trung bình là $\tau=P(Y{=}1\mid\dop(X{=}1))-P(Y{=}1\mid\dop(X{=}0))$.
+
+\vspace{5pt}
+\textbf{Tiêu chuẩn cửa sau} (Pearl, 2009). Tập $S$ hợp lệ khi $S\cap\De(X)=\varnothing$ và $S$ d-tách $X$ khỏi $Y$ trong $\Gx$, là đồ thị $G$ bỏ các cạnh đi ra khỏi $X$.
+
+\vspace{7pt}
+\bang{Phát biểu hai bài toán}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}XX@{}}\toprule
+ & Bài toán 1: ước lượng trên bảng & Bài toán 2: suy luận trên lời văn \\\midrule
+Đầu vào & Câu hỏi và mô tả $q$, bảng $D$ gồm $n$ dòng & Đoạn văn $x$ nêu cạnh của $G$ và một số xác suất \\
+Đầu ra & Số thực $\hat\tau$ & $y\in\{\text{có},\text{không}\}$ \\
+Khó khăn chính & Nhận ra thiết kế nghiên cứu, đồ thị không được cho & Chọn công thức theo $G$, vì đề nêu cả số liệu của công thức sai \\\bottomrule
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{Hai hướng tiếp cận khác nhau ở chủ thể thực hiện suy luận}
+\hinh{Các bước của hai hướng tiếp cận}
+\centering\resizebox{0.93\textwidth}{!}{\input{figs/fig_h_haihuong}}
+\chot{Người dùng không phải dựng đồ thị trước. Lúc trả lời, mỗi hướng chỉ cần một mô hình ngôn ngữ. Hướng thứ hai cần đề bài nêu biến nào tác động lên biến nào.}
+\end{frame}
+
+\section{Hướng thứ nhất: phương pháp}
+\begin{frame}{Kiến trúc của hướng thứ nhất}
+\hinh{Truy hồi, sinh đặc tả, kiểm chứng và ước lượng}
+\centering\resizebox{0.86\textwidth}{!}{\input{figs/fig_h_arch1}}
+\par\raggedright\vspace{4pt}\small
+Toàn hệ là hợp thành $\hat\tau=\mathcal E\bigl(\mathcal V(s,D),D\bigr)$ với $s=f_{\mathrm{LLM}}\bigl(q,\mathcal R(q)\bigr)$. Đặc tả $s=(m,T,Y,C,Z,R,P,U)$ gồm phương pháp $m$, can thiệp $T$, kết quả $Y$, biến kiểm soát $C$, biến công cụ $Z$, biến ngưỡng $R$, thời điểm $P$ và mã đơn vị $U$. Bộ truy hồi $\mathcal R$ lấy hai bài mẫu có độ tương tự cosine TF-IDF lớn nhất.
+\end{frame}
+
+\begin{frame}{Kiểm chứng đặc tả bằng chính dữ liệu}
+\small
+Qwen3-8B khai đúng cột can thiệp ở 99,1\% số bài nhưng chỉ khai đúng tên phương pháp ở 55,9\%. Thiết kế nghiên cứu lại để lại dấu vết trong bảng. Độ khớp của $T$ với một hàm bậc thang theo cột $R$ là
+\[a(R)=\max_{c}\max\Bigl\{\tfrac1n\sum_{i}\mathbf 1\bigl[T_i=\mathbf 1(R_i\ge c)\bigr],\ \tfrac1n\sum_{i}\mathbf 1\bigl[T_i=\mathbf 1(R_i<c)\bigr]\Bigr\}.\]
+\begin{thuattoan}{\textbf{Thuật toán 1.} \textit{Kiểm chứng và sửa đặc tả bằng dữ liệu}}
+\dg{0}{$s'\leftarrow s$}
+\dg{0}{\textbf{nếu} $T$ có đúng hai giá trị \textbf{thì}}
+\dg{1.5}{\textbf{với mỗi} cột số $R_j\notin\{T,Y\}$ có ít nhất 30 giá trị khác nhau: tính $a(R_j)$ bằng sắp xếp và tổng tích lũy}
+\dg{1.5}{$R^\ast\leftarrow\arg\max_ja(R_j)$; \textbf{nếu} $a(R^\ast)\ge0{,}97$ \textbf{thì} $s'.m\leftarrow$ hồi quy gián đoạn, $s'.R\leftarrow R^\ast$}
+\dg{0}{\textbf{nếu} $s'.m=$ khác biệt kép, $s'.U\ne\varnothing$ và $P$ có đúng hai giá trị \textbf{thì} $s'.U\leftarrow\varnothing$}
+\dg{0}{\textbf{trả về} $s'$}
+\end{thuattoan}
+\chot{Thủ tục có độ phức tạp $O(p\,n\log n)$ với $p$ cột, không dùng đáp án, không dựa vào nghĩa của tên cột và không gọi lại mô hình.}
+\end{frame}
+
+\begin{frame}{Bộ ước lượng ứng với từng phương pháp}
+\bang{Công thức ước lượng}
+\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}Xl@{}}\toprule
+Phương pháp & Mô hình hồi quy & Ước lượng \\\midrule
+Hồi quy tuyến tính, ghép cặp & $Y=\alpha+\beta T+\gamma^\top C+\varepsilon$ & $\hat\beta$ \\
+Biến công cụ & $T=\pi_0+\pi_1Z+\pi_2^\top C+u$, sau đó $Y=\alpha+\beta\hat T+\gamma^\top C+\varepsilon$ & $\hat\beta$ \\
+Khác biệt kép, hai thời điểm & $Y=\alpha+\beta_1T+\beta_2P+\delta\,TP+\gamma^\top C+\varepsilon$ & $\hat\delta$ \\
+Khác biệt kép, nhiều thời điểm & $\ddot Y=\beta\ddot T+\gamma^\top\ddot C+\varepsilon$, sau khi trừ trung bình theo đơn vị rồi theo thời điểm & $\hat\beta$ \\
+Hồi quy gián đoạn & $Y=\alpha+\beta T+\eta_1\tilde R+\eta_2T\tilde R+\gamma^\top C+\varepsilon$, $\tilde R=R-c$, $|\tilde R|\le h$ & $\hat\beta$ \\\bottomrule
+\end{tabularx}
+\ghichu{Ngưỡng $c$ là giá trị $R$ nhỏ nhất trong nhóm được can thiệp, độ rộng $h$ là trung vị của $|R-c|$.}
+\vspace{5pt}\small
+Khi đặc tả thiếu trường bắt buộc, phép hồi quy không giải được hoặc phương pháp là cửa trước, hệ thống dùng chương trình do mô hình tự viết và cộng số token của nó vào chi phí.
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa trên một bài toán về điểm lo âu}
+\small Bảng ghi điểm lo âu trước và sau một chương trình trị liệu, của cả người tham gia và người không tham gia (Acharya et al., 2026). Tác động đúng là 5,21 điểm.
+
+\vspace{6pt}
+\bang{Ba cách Qwen3-8B xử lý cùng một bài toán}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}Xr@{}}\toprule
+Cách làm & Điều xảy ra & Kết quả \\\midrule
+Mô hình tự viết chương trình & Hồi quy theo $T$ và $P$ nhưng thiếu số hạng $TP$, nên khác biệt có sẵn giữa hai nhóm bị trộn vào & 1,60 \\
+Mô hình viết đặc tả, công cụ tính & Chọn đúng khác biệt kép nhưng khai thêm mã người $U$, phép hồi quy không giải được & vô nghĩa \\
+Thêm Thuật toán 1 & Chỉ có hai thời điểm nên $U$ bị bỏ, sau đó tính lại $\hat\delta$ & \textbf{5,35} \\\bottomrule
+\end{tabularx}
+\chot{Mô hình hiểu đúng ý định của câu hỏi, còn lỗi kỹ thuật của đặc tả được dữ liệu phát hiện và sửa.}
+\end{frame}
+
+\begin{frame}{Mở rộng cho lời văn và cho nghiên cứu đã công bố}
+\small
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\textbf{Xác suất nêu bằng lời, bộ CLadder (Jin et al., 2023).} Đặc tả là bộ ba gồm đồ thị $G$, đại lượng $Q$ và bảng xác suất $\mathcal T$. Công cụ dùng thuật toán định danh ID (Shpitser \& Pearl, 2008) để đưa $P(Y\mid\dop(X))$ về biểu thức chỉ chứa xác suất quan sát được. Khi không định danh được mà có biến công cụ, nó dùng tỷ số Wald. Xác suất thiếu được suy ra bằng phần bù, phép cộng theo biến cha và phép bỏ biến điều kiện đã bị d-tách.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Nghiên cứu thật, bộ CausalReasoningBenchmark.} Mô hình sinh tám đặc tả. Với mỗi đặc tả, bộ chọn đếm số lỗi $\nu_i$ khi đối chiếu dữ liệu: cột không tồn tại, thống kê $F$ dưới 10, bước nhảy tại ngưỡng dưới 0,2, can thiệp bị hiệu ứng cố định triệt tiêu.
+
+\vspace{4pt}
+Sau khi lấy phương pháp nhiều phiếu nhất còn đặc tả đạt kiểm tra thiết kế, bộ chọn giữ tập $I$ có $\nu_i$ nhỏ nhất rồi lấy
+\[i^\ast=\arg\max_{i\in I}\frac{1}{|I|-1}\sum_{j\in I,\,j\ne i}A(s_i,s_j),\]
+với $A$ là mức trùng khớp trung bình trên sáu phần của đặc tả.
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{Hướng thứ nhất: kết quả}
+\begin{frame}{Kết quả trên bảng số liệu tổng hợp}
+\bang{Tỷ lệ ước lượng đúng trên 111 bài toán của CauSciBench}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Qwen3-14B} \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cách làm & Đúng, \% & Token & Đúng, \% & Token \\\midrule
+Tự viết chương trình, một lần & 49,5 & 184 & 56,8 & 184 \\
+Tự viết chương trình, ba lần, lấy trung vị & 45,0 & 659 & 56,8 & 533 \\
+Viết đặc tả, công cụ tính & 60,4 & 87 & 60,4 & 79 \\
+Viết đặc tả, công cụ kiểm rồi tính & \textbf{70,3} & 87 & \textbf{66,7} & 79 \\\midrule
+Dòng cuối so với cách viết ba lần & +25,2 \ci{15{,}1}{35{,}2} & & +9,9 \ci{0{,}0}{19{,}6} & \\\bottomrule
+\end{tabularx}
+\ghichu{Đúng khi $|\hat\tau-\tau|/|\tau|\le0{,}05$. Khoảng tin cậy 95\% bằng bootstrap theo 84 cụm biến kết quả.}
+\vspace{5pt}\small
+Phần tăng ở Qwen3-8B tập trung ở khác biệt kép, từ 25 lên 88\% và hồi quy gián đoạn, từ 54 lên 92\%. Biến công cụ không cải thiện và cửa trước không giải được bài nào. Các công thức ước lượng được chọn sau khi đã xem toàn bộ 143 bài, nên hướng này có phần lợi thế.
+\end{frame}
+
+\begin{frame}{Kết quả trên lời văn và trên nghiên cứu đã công bố}
+\bang{Tỷ lệ phần trăm trả lời đúng trên 1100 câu CLadder}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
+Cách làm & Qwen3-8B & Llama-3.1-8B & Granite-3.1-8B & Nemo 12B \\\midrule
+Mô hình suy luận từng bước & 73,7 & 64,3 & 66,1 & 63,1 \\
+Mô hình tự viết chương trình & 77,5 & 65,7 & 68,4 & 69,5 \\
+Mô hình đọc, công cụ tính & \textbf{90,3} & \textbf{80,4} & \textbf{79,5} & \textbf{82,1} \\\midrule
+Hai dòng cuối chênh nhau & +12,7 & +14,6 & +11,1 & +12,6 \\
+ & \ci{8{,}3}{16{,}9} & \ci{10{,}5}{20{,}1} & \ci{7{,}1}{15{,}6} & \ci{8{,}9}{16{,}6} \\\bottomrule
+\end{tabularx}
+\ghichu{Mô hình thứ năm là Phi-4 không được lợi, vì nó thường đọc sai đề.}
+\vspace{6pt}\small
+Trên 124 câu giữ kín của CausalReasoningBenchmark (Sawarni et al., 2026), bộ chọn hơn bỏ phiếu đa số 12,1 điểm \ci{0{,}9}{25{,}4} ở Qwen3-8B nhưng chỉ 3,2 điểm \ci{-2{,}4}{9{,}8} ở Llama. Trong 15 câu được sửa của Qwen3-8B có 12 câu thuộc cùng một bộ dữ liệu.
+\chot{Hướng thứ nhất vững trên dữ liệu tổng hợp nhưng chưa lặp lại ở mô hình thứ hai trên nghiên cứu thật.}
+\end{frame}
+
+\section{Hướng thứ hai: phương pháp}
+\begin{frame}{Quy trình của hướng thứ hai}
+\hinh{Chuẩn bị dữ liệu, huấn luyện và trả lời}
+\centering\resizebox{0.90\textwidth}{!}{\input{figs/fig_h_arch2}}
+\par\raggedright\vspace{3pt}\small
+Lời giải gồm ba đoạn viết liền một lượt, xác suất phân rã thành
+\[p_\theta(t_1,t_2,t_3\mid x)=\underbrace{p_\theta(t_1\mid x)}_{\text{đọc đề}}\ \underbrace{p_\theta(t_2\mid x,t_1)}_{\text{chọn công thức}}\ \underbrace{p_\theta(t_3\mid x,t_1,t_2)}_{\text{tính toán}}.\]
+\chot{Giả thuyết trung tâm: đoạn $t_2$ quyết định việc mô hình có dùng đồ thị hay không. Mô hình đối chứng được huấn luyện giống hệt nhưng không có $t_2$.}
+\end{frame}
+
+\begin{frame}{Cặp câu song sinh dựng từ cạnh được phủ}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\small
+\textbf{Mệnh đề 1.} Giả sử $Z\to X$ được phủ trong $G$, tức $\Pa(X)=\Pa(Z)\cup\{Z\}$. Đảo cạnh này được đồ thị $H$ không chu trình và có cùng họ phân phối với $G$ (Chickering, 1995).
+
+\vspace{4pt}
+\textit{Chứng minh.} Đặt $A=\Pa(Z)$. Ta có
+\begin{align*}
+P(Z\mid A)P(X\mid A,Z)&=P(X,Z\mid A)\\&=P(X\mid A)P(Z\mid A,X),
+\end{align*}
+các thừa số khác không đổi.
+
+\vspace{4pt}
+\textbf{Hệ quả.} Bộ giải tất định chỉ dựa vào số liệu trả lời hai câu như nhau, nên được 0 điểm khi hai đáp án trái ngược.
+\end{column}
+\begin{column}{0.53\textwidth}
+\hinh{Một cặp thật trong tập kiểm tra}
+\resizebox{\textwidth}{!}{\input{figs/fig_h_cap}}
+\end{column}
+\end{columns}
+\vspace{4pt}\small
+Bộ sinh giữ lại những cặp có $\Delta_0\cdot\Delta_W<0$ và $\min(|\Delta_0|,|\Delta_W|)\ge0{,}035$, trong đó $\Delta_0$ là hiệu trực tiếp và $\Delta_W$ là hiệu đã hiệu chỉnh theo $W$. Biến $W$ phải khác $Z$. Đề nêu thêm số liệu của hai biến nhiễu.
+\end{frame}
+
+\begin{frame}{Thuật toán tìm kiếm mà mô hình học viết ra}
+\begin{thuattoan}{\textbf{Thuật toán 2.} \textit{Kiểm tra tập hiệu chỉnh $S$ gồm nhiều nhất một biến, dựa trên Bayes-ball (Shachter, 1998)}}
+\dg{0}{\textbf{nếu} $S\cap\De(X)\neq\varnothing$ \textbf{thì trả về} không hợp lệ}
+\dg{0}{$O\leftarrow S\cup\An(S)$, là các collider được mở; $Q\leftarrow[(p,\uparrow):p\in\Pa(X)]$}
+\dg{0}{\textbf{khi} $Q$ còn phần tử: lấy $(v,d)$ ra khỏi đầu $Q$}
+\dg{1.5}{\textbf{nếu} $v=Y$ \textbf{thì trả về} không hợp lệ}
+\dg{1.5}{\textbf{nếu} $d=\mathord{\uparrow}$ và $v\notin S$ \textbf{thì} đi tiếp tới $(u,\uparrow)$ với $u\in\Pa(v)$ và $(u,\downarrow)$ với $u\in\Ch(v)$}
+\dg{1.5}{\textbf{nếu} $d=\mathord{\downarrow}$ và $v\notin S$ \textbf{thì} đi tiếp tới $(u,\downarrow)$ với $u\in\Ch(v)$}
+\dg{1.5}{\textbf{nếu} $d=\mathord{\downarrow}$ và $v\in O$ \textbf{thì} đi tiếp tới $(u,\uparrow)$ với $u\in\Pa(v)$}
+\dg{1.5}{thêm vào cuối $Q$ các trạng thái chưa gặp và có $u\ne X$}
+\dg{0}{\textbf{trả về} hợp lệ}
+\end{thuattoan}
+\vspace{6pt}\small
+Trạng thái $(v,\uparrow)$ nghĩa là đi tới $v$ từ một con của nó, $(v,\downarrow)$ nghĩa là đi tới từ một cha.
+
+\vspace{4pt}
+\textbf{Mệnh đề 2.} Thuật toán 2 trả về hợp lệ khi và chỉ khi $S$ thỏa tiêu chuẩn cửa sau. Mỗi lần gọi duyệt không quá $2(|V|-1)$ trạng thái.
+\chot{Số đường đi có thể tăng theo hàm mũ, còn số dòng của phép duyệt tăng tuyến tính theo số biến. Mỗi dòng suy ra được từ dòng ngay trước nó cùng bảng cha và bảng con.}
+\end{frame}
+
+\begin{frame}{Minh họa hai lần duyệt trên câu A}
+\hinh{Hai lần duyệt của Thuật toán 2 trên câu A}
+\centering\resizebox{0.80\textwidth}{!}{\input{figs/fig_h_search}}
+\ghichu{Nét đứt là đường duyệt, ô vuông đánh dấu biến được hiệu chỉnh. Cạnh nhạt đi ra khỏi $X$ nên không được dùng.}
+\par\raggedright\vspace{5pt}\small
+Không hiệu chỉnh thì đường $X\leftarrow Z\to W\to Y$ còn mở. Hiệu chỉnh theo $W$ chặn đường này và $W\notin\De(X)$, nên công thức đúng là
+\[\Delta_W=\sum_wP(w)\bigl[P(Y{=}1\mid X{=}1,w)-P(Y{=}1\mid X{=}0,w)\bigr]=0{,}48\cdot0{,}24+0{,}52\cdot(-0{,}32)=-0{,}051 .\]
+Đáp án của câu hỏi $X$ có làm tăng $Y$ vì vậy là không.
+\end{frame}
+
+\begin{frame}{Các đại lượng nhân quả được hỗ trợ}
+\bang{Công thức và điều kiện kiểm tra trên đồ thị}
+\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}P{4.3cm}P{5.0cm}X@{}}\toprule
+Đại lượng & Công thức & Điều kiện \\\midrule
+Tác động trung bình & $\mu_1-\mu_0$ & $\varnothing$ hợp lệ theo Thuật toán 2 \\
+Tác động trung bình & $\sum_zP(z)(\mu_{1,z}-\mu_{0,z})$ & $\{z\}$ hợp lệ theo Thuật toán 2 \\
+Tác động trên nhóm đã can thiệp & $\sum_zP(z\mid X{=}1)(\mu_{1,z}-\mu_{0,z})$ & $\{z\}$ hợp lệ theo Thuật toán 2 \\
+Tác động trung bình, cửa trước & $\delta_m\sum_xP(x)(\mu_{x,m=1}-\mu_{x,m=0})$ & $m$ chặn mọi đường có hướng từ $X$ tới $Y$, hai đường cửa sau liên quan đều đóng \\
+Tác động trung bình, biến công cụ & $\frac{P(Y=1\mid z=1)-P(Y=1\mid z=0)}{P(X=1\mid z=1)-P(X=1\mid z=0)}$ & $z\in\Pa(X)$, $z$ không tới được $Y$ khi bỏ cạnh ra khỏi $X$ \\
+Tác động trực tiếp tự nhiên & $\sum_mP(m\mid X{=}0)(\mu_{1,m}-\mu_{0,m})$ & $m\in\Ch(X)$ là biến trung gian \\
+Tác động gián tiếp tự nhiên & $\delta_m(\mu_{0,m=1}-\mu_{0,m=0})$ & $m\in\Ch(X)$ là biến trung gian \\\bottomrule
+\end{tabularx}
+\ghichu{$\mu_{x,v}=P(Y{=}1\mid X{=}x,v)$, $\mu_x=P(Y{=}1\mid X{=}x)$, $\delta_m=P(m{=}1\mid X{=}1)-P(m{=}1\mid X{=}0)$. Công thức từ Pearl (2001, 2009).}
+\end{frame}
+
+\begin{frame}{Dữ liệu và cấu hình huấn luyện}
+\small
+Hàm mất mát là entropy chéo trên $L$ token của lời giải $t$, phần đề $x$ được che. Trọng số gốc $W_0$ cố định ở 4 bit, chỉ hai ma trận hạng thấp $A$ và $B$ được học (Dettmers et al., 2023; Hu et al., 2021):
+\[\mathcal L(\theta)=-\frac1L\sum_{j=1}^{L}\log p_\theta\bigl(t^{(j)}\mid x,t^{(<j)}\bigr),\qquad W=W_0+\frac{\alpha}{r}BA.\]
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\bang{Tập huấn luyện 2100 câu}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Loại câu & Số câu & Số biến \\\midrule
+Cặp song sinh & 730 & 3 đến 6 \\
+Tác động trung bình và trên nhóm đã can thiệp & 290 & 3 đến 6 \\
+Tác động trực tiếp và gián tiếp & 220 & 3 đến 6 \\
+Quan sát và phản thực tất định & 260 & 3 đến 6 \\
+So sánh hai phương án hiệu chỉnh & 200 & 3 đến 6 \\
+Chỉ đọc đồ thị và số liệu & 400 & 7 đến 9 \\\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.50\textwidth}
+\bang{Cấu hình}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}P{1.9cm}X@{}}\toprule
+Thành phần & Giá trị \\\midrule
+Mô hình & Qwen3-8B, Llama-3.1-8B-Instruct \\
+LoRA & $r=16$, $\alpha=32$, dropout 0,05 \\
+Tối ưu & AdamW, $10^{-4}$, tăng dần 5\% bước đầu rồi giảm cosin \\
+Lô & tích lũy 8 mẫu, tối đa 2400 token \\
+Thời lượng & 1 lượt, 263 bước, 110 đến 131 phút \\
+Sinh & tham lam, tối đa 2200 token \\\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lời giải tìm kiếm và lời giải đối chứng trên cùng một câu}
+\bang{Bài làm thật của Qwen3-8B trên câu A}
+\footnotesize\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}P{8.0cm}X@{}}\toprule
+Mô hình viết & Ý nghĩa \\\midrule
+\multicolumn{2}{@{}l}{\textbf{Cách viết ra phần tìm kiếm}} \\
+\texttt{taph V2 -> phri X, tavo V3} & Đọc đề: $Z$ tác động lên $X$ và $W$ \\
+\texttt{Adjusting for V3: not a descendant of X.} & Dòng 1 của Thuật toán 2 \\
+\texttt{Go up from X. Queue: V2 up} & Khởi tạo $Q$ bằng $(Z,\uparrow)$ \\
+\texttt{V2 up: free. Next V3 down.} & Qua $Z$, tới $(W,\downarrow)$ \\
+\texttt{V3 down: collider open, adjusted. Next V2 up. Queue: empty} & $W\in S$ nên không xuống $Y$, hàng đợi rỗng \\
+\texttt{Adjusting for V3 is valid, Y is not reached.} & Kết luận hợp lệ \\
+\texttt{0.48*0.24 = 0.1152; 0.52*-0.32 = -0.1664; sum -0.0512} & Tính $\Delta_W$ \\
+\texttt{Answer: no} & \textbf{Đúng} \\\midrule
+\multicolumn{2}{@{}l}{\textbf{Cách nêu thẳng công thức}} \\
+\texttt{Use P(Y | X=1) - P(Y | X=0).} & Chọn hiệu trực tiếp, bỏ qua $Z$ \\
+\texttt{0.44 - 0.40 = 0.04} & Phép tính đúng, công thức sai \\
+\texttt{Answer: yes} & \textbf{Sai} \\\bottomrule
+\end{tabularx}
+\ghichu{Lược bớt phần đọc số liệu và hai phương án bị loại trước đó. $V_2$ và $V_3$ là $Z$ và $W$.}
+\end{frame}
+
+\section{Hướng thứ hai: kết quả}
+\begin{frame}{Thước đo và quy trình đánh giá}
+\small
+Độ đúng cặp chỉ tính điểm khi mô hình đúng cả hai câu:
+\[\mathrm{PairAcc}=\frac1N\sum_{i=1}^{N}\mathbf 1\bigl[\hat y_i^{G}=y_i^{G}\bigr]\cdot\mathbf 1\bigl[\hat y_i^{H}=y_i^{H}\bigr].\]
+Bộ giải tất định chỉ dựa vào số liệu đạt 0\%, đoán ngẫu nhiên đạt khoảng 25\%.
+
+\vspace{6pt}
+\bang{Các tập giữ kín của vòng đánh giá thứ hai}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}rX@{}}\toprule
+Tập & Kích thước & Vai trò \\\midrule
+Cặp chính & 100 cặp & Đồ thị 7 đến 9 biến, lớn hơn mọi câu có lời giải đầy đủ khi huấn luyện \\
+Cặp khó & 100 cặp & Chọn sao cho quy tắc đơn giản mạnh nhất đã biết luôn trả lời sai \\
+Câu đối chiếu & 75 câu & Hiệu trực tiếp vẫn đúng dấu, dùng để phát hiện việc trả lời ngược một cách máy móc \\\bottomrule
+\end{tabularx}
+\par\vspace{6pt}\small
+Mã băm của tập, giả thuyết và ngưỡng được ghi trước khi chạy, mỗi tập chỉ mở một lần. Mô hình phải tái lập ít nhất 17 trong 20 câu trả lời đã lưu trước khi mở tập. Khoảng tin cậy 95\% tính bằng bootstrap trên cặp câu.
+\end{frame}
+
+\begin{frame}{Viết ra phần tìm kiếm hơn hẳn nêu thẳng công thức}
+\hinh{Tỷ lệ phần trăm số cặp đúng cả hai câu trên tập giữ kín thứ hai}
+\centering\resizebox{0.60\textwidth}{!}{\input{figs/fig_h_e2e}}
+\par\raggedright\small\vspace{2pt}
+So với đối chứng học 6300 câu, mức hơn trên cặp chính là 43,0 điểm \ci{31{,}0}{55{,}0} ở Qwen3-8B và 59,0 điểm \ci{48{,}0}{69{,}0} ở Llama. Trên cặp khó là 42,0 điểm \ci{30{,}0}{54{,}0} và 66,0 điểm \ci{56{,}0}{76{,}0}.
+\chot{Đối chứng cho cùng một đáp án ở hai câu trong 71 và 64\% số cặp, tức phần lớn không phản ứng với mũi tên bị đổi chiều.}
+\end{frame}
+
+\section{So sánh và giới hạn}
+\begin{frame}{So sánh hai hướng trên cùng 660 câu CLadder}
+\bang{Tỷ lệ phần trăm trả lời đúng}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+ & Qwen3-8B & Llama-3.1-8B \\\midrule
+Mô hình chưa huấn luyện, suy luận từng bước & 73,6 & 62,4 \\
+Hướng thứ nhất: mô hình đọc, công cụ tính & 88,6 & 78,9 \\
+Hướng thứ hai: mô hình tự suy luận & \textbf{88,9} & \textbf{90,3} \\\midrule
+Hướng thứ hai trừ hướng thứ nhất & +0,3 \ci{-4{,}7}{5{,}0} & +11,4 \ci{7{,}2}{14{,}6} \\\bottomrule
+\end{tabularx}\par\vspace{7pt}\small
+Mức hơn ở Llama đến từ việc mô hình đã huấn luyện đọc đề tốt hơn. Khi công cụ tính trên đúng đồ thị và số liệu mà mô hình của hướng thứ hai viết ra, công cụ đúng 91,7 và 93,1\%, còn mô hình đúng 88,3 và 90,1\%.
+\vspace{5pt}\par
+Hướng thứ nhất hợp với bảng số liệu nhiều dòng và cần kết quả kiểm tra lại được. Hướng thứ hai chỉ cần một mô hình, mỗi bước suy luận đều đọc được, nhưng không tính trên bảng nhiều dòng.
+\chot{Hướng thứ nhất là ứng dụng và mốc so sánh mạnh. Hướng thứ hai là đóng góp khoa học chính. Kết quả không cho phép nói mô hình suy luận giỏi hơn công cụ.}
+\end{frame}
+
+\begin{frame}{Đóng góp và giới hạn}
+\small
+\textbf{Đóng góp.} Thứ nhất là thước đo bằng cặp câu song sinh dựng từ cạnh được phủ. Thứ hai là dạng lời giải viết phép duyệt trạng thái thành các dòng suy ra được từ dòng trước. Thứ ba là bằng chứng có đối chứng rằng phần tìm kiếm giúp mô hình dùng được đồ thị, lặp lại ở hai mô hình và hai tập giữ kín. Huấn luyện mô hình ngôn ngữ trên câu hỏi nhân quả, Bayes-ball và QLoRA đều đã có trước (J. Chen et al., 2026; Lu et al., 2026).
+
+\vspace{7pt}
+\textbf{Dữ liệu thật.} Các kết quả tốt đều đo trên dữ liệu do máy sinh. Ba phương án đưa hướng thứ hai sang dữ liệu thật đều dừng ở bước kiểm tra sơ bộ.
+
+\vspace{7pt}
+\textbf{Bằng chứng ở Qwen3-8B yếu hơn ở Llama.} Trên cặp chính, Llama hơn quy tắc đơn giản mạnh nhất 28,5 điểm \ci{18{,}8}{37{,}7}, còn Qwen3-8B chỉ hơn 8,5 điểm \ci{-2{,}5}{19{,}4}. Bằng chứng của Qwen3-8B nằm ở tập cặp khó.
+
+\vspace{7pt}
+\textbf{Thiên lệch chọn mẫu.} Loại câu này kém đi sau huấn luyện vì dữ liệu lệch. Huấn luyện lại với dữ liệu cân bằng nâng tỷ lệ đúng trên 131 câu từ 25,2 và 34,4\% lên 100\% ở cả hai mô hình.
+
+\vspace{7pt}
+\textbf{Số lần chạy.} Trên hai tập giữ kín, mỗi mô hình mới được đo với một lần huấn luyện, ở cỡ 8 tỷ tham số.
+\end{frame}
+
+\section{Trao đổi}
+\begin{frame}{Giải đáp các vấn đề thường gặp khi phản biện}
+\small
+\hoi{Lý do không dùng luôn công cụ khi đề đã cho đồ thị}{Nếu chỉ cần đáp án thì nên dùng công cụ. Hướng thứ hai kiểm tra một điều khác là mô hình có học được cách suy luận hay chỉ bắt chước câu chữ.}
+\hoi{Khả năng mô hình học thuộc đáp án}{Hai câu trong cặp có cùng số liệu và đáp án trái ngược. Cặp để chấm có nhiều biến hơn mọi câu có lời giải đầy đủ khi huấn luyện. Đồ thị trùng với CLadder đã bị loại.}
+\hoi{Tính công bằng khi lời giải tìm kiếm dài hơn}{Phần dài hơn 1,6 lần chính là nội dung cần kiểm chứng. Chỉ suy nghĩ dài hơn thì không đủ: Qwen3-8B chưa huấn luyện được viết tới 6000 token vẫn chỉ đúng 2\% trên 50 cặp phát triển.}
+\hoi{Khả năng đối chứng chỉ thiếu dữ liệu}{Tăng gấp ba số câu chỉ thu hẹp 28\% khoảng cách ở Qwen3-8B và 6\% ở Llama. Mức dữ liệu lớn hơn chưa được thử, nên luận văn không khẳng định cách này không bao giờ học được.}
+\hoi{Phạm vi của bộ kiểm chứng}{Hai quy tắc dựa vào đặc điểm rất rõ của dữ liệu tổng hợp, nên chưa chắc đúng với dữ liệu thật.}
+\end{frame}
+
+\begin{frame}{Nội dung xin ý kiến giảng viên hướng dẫn}
+\small
+\hoi{Đóng góp chính của luận văn}{Em đề xuất lấy hướng mô hình tự suy luận làm đóng góp chính, còn hướng dùng bảng với công cụ làm ứng dụng và mốc so sánh. Cách chia này có phù hợp không ạ?}
+\hoi{Phạm vi dữ liệu}{Em đề xuất chốt ở dữ liệu tổng hợp và trình bày dữ liệu thật như một giới hạn có số liệu đi kèm. Em có nên dành thêm thời gian tìm một bộ dữ liệu thật mà đáp án phụ thuộc vào quan hệ nhân quả không ạ?}
+\hoi{Khả năng nối hai hướng}{Mô hình tự suy luận có thể chọn biến và phương pháp, còn công cụ chỉ tính trên bảng. Phần này nên nằm trong luận văn hay để lại hướng phát triển ạ?}
+\hoi{Miền ứng dụng}{Có bộ dữ liệu y tế, giáo dục hoặc chính sách nào kèm kết luận của chuyên gia mà em có thể tiếp cận không ạ?}
+\hoi{Quy mô thực nghiệm}{Hội đồng có thể yêu cầu thêm một mô hình 14 tỷ tham số hoặc lần huấn luyện thứ hai trên tập giữ kín không ạ?}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Tài liệu tham khảo}
+\scriptsize\setlength{\parskip}{2.5pt}\raggedright
+\newcommand{\tl}{\par\hangindent=0.8cm\hangafter=1 }
+\tl Acharya, S., Zhang, T. J., Kim, A., Shrestha, R. B., Sun, X., Cobben, P., Mordig, M., Emmerson, J. T., Haghighat, A., Danisman, F., Chen, Y., Jose, C., Muresanu, A. I., Cui, J., Liu, J., Qi, Y., Pandey, P. S., Huang, Y., Schölkopf, B., \& Jin, Z. (2026). CauSciBench: Can LLMs automate causal inference in real-world scientific research? \textit{Proceedings of Machine Learning Research}, \textit{306}, 332--384. \url{https://proceedings.mlr.press/v306/acharya26a.html}
+\tl Charig, C. R., Webb, D. R., Payne, S. R., \& Wickham, J. E. (1986). Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. \textit{BMJ}, \textit{292}(6524), 879--882. \url{https://doi.org/10.1136/bmj.292.6524.879}
+\tl Chen, J., Chen, S., \& Lu, C. (2026). Can post-training transform LLMs into causal reasoners? \textit{Findings of the Association for Computational Linguistics: ACL 2026}, 17020--17038. \url{https://doi.org/10.18653/v1/2026.findings-acl.839}
+\tl Chickering, D. M. (1995). A transformational characterization of equivalent Bayesian network structures. \textit{Proceedings of the Eleventh Conference on Uncertainty in Artificial Intelligence}, 87--98. \url{https://arxiv.org/abs/1302.4938}
+\tl Dettmers, T., Pagnoni, A., Holtzman, A., \& Zettlemoyer, L. (2023). \textit{QLoRA: Efficient finetuning of quantized LLMs}. arXiv. \url{https://arxiv.org/abs/2305.14314}
+\tl Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., \& Chen, W. (2021). \textit{LoRA: Low-rank adaptation of large language models}. arXiv. \url{https://arxiv.org/abs/2106.09685}
+\tl Jin, Z., Chen, Y., Leeb, F., Gresele, L., Kamal, O., Lyu, Z., Blin, K., Gonzalez Adauto, F., Kleiman-Weiner, M., Sachan, M., \& Schölkopf, B. (2023). CLadder: Assessing causal reasoning in language models. \textit{Advances in Neural Information Processing Systems}, \textit{36}. \url{https://arxiv.org/abs/2312.04350}
+\tl Lu, B., Zhao, H., Sun, S., Peng, H., Ding, R., \& Mei, H. (2026). Generalization of RLVR using causal reasoning as a testbed. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2512.20760}
+\tl Pearl, J. (2001). Direct and indirect effects. \textit{Proceedings of the Seventeenth Conference on Uncertainty in Artificial Intelligence}, 411--420. \url{https://arxiv.org/abs/1301.2300}
+\tl Pearl, J. (2009). \textit{Causality: Models, reasoning, and inference} (2nd ed.). Cambridge University Press.
+\tl Sawarni, A., Tan, J., \& Syrgkanis, V. (2026). \textit{CausalReasoningBenchmark: A real-world benchmark for disentangled evaluation of causal identification and estimation}. arXiv. \url{https://arxiv.org/abs/2602.20571}
+\tl Shachter, R. D. (1998). Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). \textit{Proceedings of the Fourteenth Conference on Uncertainty in Artificial Intelligence}, 480--487. \url{https://arxiv.org/abs/1301.7412}
+\tl Shpitser, I., \& Pearl, J. (2008). Complete identification methods for the causal hierarchy. \textit{Journal of Machine Learning Research}, \textit{9}(64), 1941--1979. \url{http://jmlr.org/papers/v9/shpitser08a.html}
+\par
+\end{frame}
+\end{document}
