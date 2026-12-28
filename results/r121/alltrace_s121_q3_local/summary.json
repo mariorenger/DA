@@ -1,0 +1,50 @@
+{
+ "fmt": "local",
+ "adapter": "/kaggle/input/llm-causal-r117-q3/alltrace_at_q3_local/adapter/adapter_config.json",
+ "check": {
+  "n": 20,
+  "acc": 0.9,
+  "by_type": {
+   "ate": 0.929,
+   "ett": 0.833
+  },
+  "answered": 1.0,
+  "pair": 0.8
+ },
+ "own_main": {
+  "n": 200,
+  "acc": 0.99,
+  "by_type": {
+   "ate": 0.985,
+   "ett": 1.0
+  },
+  "answered": 1.0
+ },
+ "swap_main": {
+  "n": 200,
+  "acc": 0.01,
+  "by_type": {
+   "ate": 0.007,
+   "ett": 0.015
+  },
+  "answered": 1.0
+ },
+ "own_hard": {
+  "n": 200,
+  "acc": 0.985,
+  "by_type": {
+   "ate": 0.993,
+   "ett": 0.97
+  },
+  "answered": 1.0
+ },
+ "swap_hard": {
+  "n": 200,
+  "acc": 0.0,
+  "by_type": {
+   "ate": 0.0,
+   "ett": 0.0
+  },
+  "answered": 1.0
+ }
+}

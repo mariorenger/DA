@@ -3195,3 +3195,16 @@ Consequences. H-117a and H-117b concern `local` against `direct3` and are unchan
 
 ### Round 122, second generator with a learned chooser: the gate fails
 Hard pairs of `twins3` on which all 16 filter rules fail (60 pairs, 1.3 percent of the unfiltered): held-out rules 0.0 except "last set without a descendant" 43.3, but the learned chooser, fitted on 1915 unfiltered pairs, is right on **96.7** (counts on direct arrows only: 91.7). The reason is a theorem: a set that holds every direct cause of X is always valid, and with X having few causes one of the listed sets does. The gate of Round 122 is from now on **the learned chooser**, not a list of rules: at most 60 percent of pairs, with the chooser fitted on pairs from the same generator. Next generator: X keeps at least three direct causes in the first graph and two in the second, and no listed set holds all of them.
+
+## Round 121 verdict (28/12/2026, 07:55 UTC): in the trained models the answer follows the formula line
+R121_a and R121_b, 1.2 h each. All eight adapter checks passed. `tools/analyze_r121.py`, unchanged. 400 questions of 200 pairs per model, cluster bootstrap over pairs.
+
+| | own formula: right | twin's formula: follows it | returns to the right answer | right, then turns |
+|---|---|---|---|---|
+| Qwen3-8B `local` | 98.8 [97.5, 99.8] | 99.5 [98.8, 100.0] | 0.5 | 98.2 [96.8, 99.5] |
+| Qwen3-8B `direct3` | 100.0 | 100.0 | 0.0 | 100.0 |
+| Llama `local` | 98.5 [97.2, 99.5] | 96.5 [94.8, 98.2] | 3.5 [1.8, 5.2] | 95.0 [92.2, 97.5] |
+| Llama `direct3` | 100.0 | 100.0 | 0.0 | 100.0 |
+
+**H-121 met** in all four models (`own` at least 90; follow at least 70 for `direct3`). No output states a search or formula again.
+Reading. After training the answer is fixed by the formula line and the arithmetic below it, also on the questions about the treated (own right 98.5 to 100.0; the untrained models read the sign wrongly there in two of three cases, Round 120_d). For `local` the swapped line contradicts the correct search just above it and is still followed: the search acts only through the formula it leads to, and the model does not check the formula against its search. So what decides the answer is the step from the search to the formula line. This is evidence on the written output under a forced start, not on internal computation. It does not show that the model's own search causes its own formula line; that link would need the search to be changed and the formula line left to the model.

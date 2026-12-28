@@ -216,8 +216,8 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 28/12 | ngpnguyen | llm-causal-r120b (R120_b) | 2,5 | | Round 120: Qwen3-14B-AWQ, sáu cách hỏi (vLLM, hai GPU) |
 | 28/12 | ngpnguyen | llm-causal-r120c (R120_c) | 4,0 | | Round 120: Qwen3-32B-AWQ, tập chính, bốn cách hỏi (vLLM, hai GPU) |
 | 28/12 | ngpnguyen | llm-causal-r120d (R120_d) | 0,5 | 0,6 | Round 120: ghi sẵn kết quả, Qwen3-8B và Llama-3.1-8B (vLLM, hai GPU) |
-| 28/12 | m81extend | llm-causal-r121a (R121_q3) | 0,8 | | Round 121, chỉ suy luận: thay công thức trong lời giải của Qwen3-8B đã huấn luyện, `local` và `direct3` (hai GPU) |
-| 28/12 | mario123475 | llm-causal-r121b (R121_llama) | 0,8 | | Round 121: như trên với Llama-3.1-8B |
+| 28/12 | m81extend | llm-causal-r121a (R121_q3) | 0,8 | 1,2 | Round 121, chỉ suy luận: thay công thức trong lời giải của Qwen3-8B đã huấn luyện, `local` và `direct3` (hai GPU) |
+| 28/12 | mario123475 | llm-causal-r121b (R121_llama) | 0,8 | 1,2 | Round 121: như trên với Llama-3.1-8B |
 | 28/12 | mario123475 | llm-causal-r119d (R119_d) | 1,2 | | Chạy lại `direct3` của Llama trên 660 câu CLADDER, bản đầu hỏng vì lỗi mạng khi nạp mô hình. Chờ chỗ trống |
 | 28/12 | m81extend | llm-causal-r123q (R123_q3) | 9,5 | | Round 123: Qwen3-8B, `local` seed 1 (chấm) và seed 2 (huấn luyện, chấm), `direct3` seed 1 (huấn luyện, chấm), hai GPU |
 | 28/12 | nguyenpn | llm-causal-r123l (R123_llama) | 9,9 | | Round 123: Llama-3.1-8B, `local` seed 1 và 2, `direct3` seed 1, hai GPU. Chờ chỗ trống |
