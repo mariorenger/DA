@@ -13,7 +13,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace", "threestage"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace", "twopair", "threestage"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -1443,6 +1443,10 @@ NOTEBOOKS = {
     "g": {"0": [("s121_q3_local", "Qwen/Qwen3-8B", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_local/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_local/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
           "1": [("s121_q3_direct3", "Qwen/Qwen3-8B", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_direct3/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_direct3/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))]},
 }""",
+    "R122_pilot": """{
+    "g": {"0": [("s122p_llama_local", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_local/adapter/adapter_config.json", "--two_n", "400", "--two_header", "60", "--replay_n", "100", "--max_len", "3000", "--train_hours", "1.8", "--pairs_file", "r122_pilot.jsonl", "--pairs_sha", "6d7818174d948340b21d8f310e0752b31f6755158c19f49478003d15f948abd1", "--sets", "two", "--budget", "2600", "--cladder_n", "0"))],
+          "1": [("s122p_llama_direct", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_direct3/adapter/adapter_config.json", "--two_n", "800", "--two_header", "120", "--replay_n", "200", "--max_len", "3000", "--train_hours", "1.8", "--pairs_file", "r122_pilot.jsonl", "--pairs_sha", "6d7818174d948340b21d8f310e0752b31f6755158c19f49478003d15f948abd1", "--sets", "two", "--budget", "2600", "--cladder_n", "0"))]},
+}""",
     "R121_llama": """{
     "g": {"0": [("s121_llama_local", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_local/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_local/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
           "1": [("s121_llama_direct3", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_direct3/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_direct3/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))]},
@@ -1661,6 +1665,10 @@ def build_one(name, phases):
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
+    if name.startswith("R122"):                                                # pairs that need two adjustment variables
+        import base64
+        blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r122_pilot.jsonl.gz"), "rb").read()).decode()
+        cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('r122_pilot.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
     if name.startswith(("R118", "R120")):                                      # the opened Round 117 questions and the worked examples (150 kB)
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()

@@ -52,7 +52,7 @@ def identify(g, order, sets):
         bad = [v for v in S if v in desc]; t = cap(say(S))
         if bad: out.append(f"{t}: {J(bad)} {'is a descendant' if len(bad) == 1 else 'are descendants'} of X, not valid."); continue
         if S:
-            A = [(v, *_spread(None, v, pa, "<-")) for v in S]; opened = set(S).union(*(a for _, _, a in A)); out.append(f"{t}: no descendant of X. " + " ".join(f"Ancestors of {v}: {x}." for v, x, _ in A) + f" Opened as colliders: {J(sorted(opened))}.")
+            A = [(v, *_spread(None, v, pa, "<-")) for v in S]; opened = set(S).union(*(a for _, _, a in A)); out.append(f"{t}: " + ("not a descendant of X. " if len(S) == 1 else "no descendant of X. ") + " ".join(f"Ancestors of {v}: {x}." for v, x, _ in A) + f" Opened as colliders: {J(sorted(opened))}.")
         else: out.append(f"{t}. Opened as colliders: none.")
         r = search(pa, ch, S, out); out.append(f"{t} is " + ("not valid." if r else "valid, Y is not reached."))
         if not r: return out, S
@@ -200,9 +200,19 @@ def effect(M, h, q):
     return s
 
 
-def twin4(rng, q, n, stat=None, hard=True, two=False):
+def twins4(n, seed, sizes, hard=False, two=None, m=4, skip=()):
+    """n pairs. two=None: every other pair needs two variables in at least one question, the others are free (training); two=True: all of them (evaluation)."""
+    rng = random.Random(seed); out = []; seen = set(skip)
+    while len(out) < n:
+        r = None; t = len(out) % 2 == 0 if two is None else two
+        while not r or r[0]["prompt"] in seen or r[1]["prompt"] in seen: r = twin4(rng, "ett" if len(out) % 3 == 2 else "ate", rng.choice(sizes), None, hard, t, m)
+        seen |= {r[0]["prompt"], r[1]["prompt"]}; out.append(dict(id=f"two{seed}_{len(out)}", set="two", a=r[0], b=r[1]))
+    return out
+
+
+def twin4(rng, q, n, stat=None, hard=True, two=False, m=4):
     """Round 122, third version. The second graph is reached by several covered reversals. With hard, no listed set holds every direct cause of X in either graph, so that a valid set cannot be read off the arrows into X.
-    With two, the listed valid set has two variables in at least one of the two questions. Six sets, one valid per question."""
+    With two, the listed valid set has two variables in at least one of the two questions. m listed sets, one valid per question."""
     tick = lambda k: stat.__setitem__(k, stat.get(k, 0) + 1) if stat is not None else None
     g = random_dag(rng, n); ok = lambda x: "Y" not in x.predecessors("X") and "X" in nx.ancestors(x, "Y") and not is_cladder_like(x)
     if g is None or not ok(g) or (hard and not g.in_degree("X")): return None
@@ -215,8 +225,8 @@ def twin4(rng, q, n, stat=None, hard=True, two=False):
     least = lambda L: [S for S in L if len(S) < 2 or not any((v,) in L for v in S)]; A, B = least(A), least(B); w = rng.choice([S for S in A if len(S) == 2] or A); e = rng.choice([S for S in B if len(S) == 2] or B); w, e = () if () in A else w, () if () in B else e      # adjusting for nothing is always listed
     if two and max(len(w), len(e)) < 2: tick("one variable is enough"); return None
     D = [S for S in keep if not vg[S] and not vh[S]]; dg, dh = nx.descendants(g, "X"), nx.descendants(h, "X"); clean = [S for S in D if len(S) == 2 and not set(S) & (dg | dh)]; rng.shuffle(clean); rng.shuffle(D)
-    tx = Text(g, rng); ty = Text(h, rng, tx); k = tx.order.index; L = [tuple(sorted(S, key=k)) for S in dict.fromkeys([w, e, (), *clean[:2], *D])][:6]
-    if len(L) < 6: tick("too few sets"); return None
+    tx = Text(g, rng); ty = Text(h, rng, tx); k = tx.order.index; L = [tuple(sorted(S, key=k)) for S in dict.fromkeys([w, e, (), *clean[:2], *D])][:m]
+    if len(L) < m: tick("too few sets"); return None
     rng.shuffle(L); K = list(dict.fromkeys(b for S in L for b in blocks(q, S)))
     for _ in range(60):
         M = Model.draw(g, rng); a, b = effect(M, g, q), effect(M, h, q)

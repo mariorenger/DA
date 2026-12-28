@@ -519,6 +519,14 @@ def training(a) -> List[dict]:
     return [x for x in out if x["prompt"] not in ev]
 
 
+def training_two(a) -> List[dict]:
+    """Round 122: questions with sets of up to two variables at 5 and 6 variables, their opening part only at 7 to 9, and a replay of the earlier questions. local and direct draw from the same streams, direct takes more of them."""
+    from .twopair import twins4
+    P = twins4(a.two_n // 2, 12201, (5, 6)); H = twins4(a.two_header // 2, 12202, (7, 8, 9)); one = lambda P: [p[k] for p in P for k in "ab"]; R = build(a.replay_n, 13) if a.replay_n else []; ev = {p[k]["prompt"] for v in EVAL.values() for p in twins(*v) for k in "ab"}
+    out = [dict(prompt=x["prompt"], trace=x[a.fmt], label=x["label"], aux=[-1] * 5) for x in one(P) + R] + [dict(prompt=x["prompt"], trace=x["open"], label=x["label"], aux=[-1] * 5, open=True) for x in one(H)]
+    return [x for x in out if x["prompt"] not in ev]
+
+
 def one_file(p):
     import glob
     g = sorted(glob.glob(p, recursive=True)); assert len(g) == 1, (p, g); return g[0]
@@ -541,14 +549,14 @@ def main(a):
     from .reader import inputs
     a.arm = "ans" if a.fmt == "ans" else "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
-    if not a.adapter_glob: I = training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
+    if a.two_n or not a.adapter_glob: I = training_two(a) if a.two_n else training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); summ = dict(fmt=a.fmt)
     if a.adapter_glob:
         import glob
         from peft import PeftModel
         g = sorted(glob.glob(a.adapter_glob, recursive=True)); assert len(g) == 1, g
-        lm.model = PeftModel.from_pretrained(lm.model, os.path.dirname(g[0])); lm.model.eval(); summ["adapter"] = g[0]
-    else: summ["train"] = D.train(lm, I, a)
+        lm.model = PeftModel.from_pretrained(lm.model, os.path.dirname(g[0]), is_trainable=bool(a.two_n)); lm.model.eval(); summ["adapter"] = g[0]
+    if a.two_n or not a.adapter_glob: summ["train"] = D.train(lm, I, a)
     D._log(str(summ))
 
     def gen(ps, budget, bs):         # halves the batch when the GPU is full
@@ -570,17 +578,18 @@ def main(a):
         D._log(f"{name}: {len(C)} outputs continued after the numbers")
         d = pd.DataFrame(dict(pred_first=first, continued=[i in set(C) for i in range(len(qs))], key=[q[0] for q in qs], qtype=[q[1] for q in qs], gold=[q[3] for q in qs], pred=[parse_yes(r) for r in outs], raw=outs)); d["ok"] = d.pred == d.gold; d.to_csv(f"{a.outdir}/items_{name}.csv.gz", index=False)
         s = dict(n=len(d), acc=float(d.ok.mean()), by_type=d.groupby("qtype").ok.mean().round(3).to_dict(), answered=float(d.pred.notna().mean()))
-        if name in ("big", "small", "main", "hard", "check"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
+        if name in ("big", "small", "main", "hard", "check", "two"): k = len(d) // 2; ok = d.ok.to_numpy(); s["pair"] = float((ok[:k] & ok[k:]).mean())
         summ[name] = s; json.dump(summ, open(f"{a.outdir}/summary.json", "w"), indent=1, default=str); D._log(f"{name} {s}")
     if a.pairs_file:                 # Round 116: a sealed file instead of the development sets, opened only when the adapter reproduces its saved answers
-        P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
-        x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one_file(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
+        if not a.two_n:              # Round 122 trains the adapter further, so there is nothing saved to compare with
+            P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
+            x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one_file(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
         raw = open(one_file(a.pairs_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
         if a.forced:
             for name in ("main", "hard"):
                 for arm in ("own", "swap"): K = [(p, k) for k in "ab" for p in R if p["set"] == name]; ev(f"{arm}_{name}", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for p, k in K], 300, [written_start(p, k, a.fmt, arm == "swap") for p, k in K])
             return
-        for name in a.sets.split(","): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], 2200)
+        for name in a.sets.split(","): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], a.budget)
     if a.extra_file:                 # Round 117: further questions with their own answers, one set after the other
         raw = open(one_file(a.extra_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.extra_sha; R = [json.loads(l) for l in raw.splitlines()]
         for name in dict.fromkeys(r["set"] for r in R): ev(name, [(r["key"], r["qtype"], r["prompt"], r["label"]) for r in R if r["set"] == name], 900)
@@ -595,7 +604,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
     ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
-    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--forced", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--sets", default="main,agree,hard"); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
+    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--two_n", type=int, default=0, help="Round 122: continue the adapter of adapter_glob on this many two-variable questions"); ap.add_argument("--two_header", type=int, default=100); ap.add_argument("--replay_n", type=int, default=200); ap.add_argument("--budget", type=int, default=2200); ap.add_argument("--forced", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--sets", default="main,agree,hard"); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
     if a.outdir: main(a)
     else:

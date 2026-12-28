@@ -13,7 +13,7 @@ Người dùng giao ngày 28/12/2026: chạy liên tục, không hỏi lại; vi
 
 ## B. Hướng mô hình tự suy luận
 1. [ ] Round 123: thêm seed cho `local` và `direct3` ở hai mô hình 8B. Qwen3-8B đã đẩy (m81extend); Llama chờ chỗ trống ở nguyenpn (`scratchpad/k123l`).
-2. [ ] Round 122: bộ sinh đảo nhiều cạnh (`tools/twin_walk.py`). Cổng mới, đổi sau khi cổng cũ trượt: bộ chọn chỉ dùng số đếm mũi tên trực tiếp đúng tối đa 60% số cặp, đã đạt trên 191 cặp đủ số liệu và câu chữ (8,4 đến 51,3). Còn phải đếm token, dựng dữ liệu huấn luyện 5 đến 6 biến, chọn đối chứng, rồi mới đăng ký.
+2. [ ] Round 122: đã đăng ký pilot (Llama-3.1-8B, 30 cặp, `scratchpad/k122p`, mario123475 khi có chỗ trống). Từ 50% số cặp trở lên thì đăng ký vòng đầy đủ. Cổng đã đổi định nghĩa sau khi trượt, phải nêu khi báo cáo.
 3. [ ] So hai cách viết phép tìm kiếm: trạng thái từng dòng và liệt kê đường đi.
 4. [ ] Đối chứng học theo đáp án cuối: thử GRPO trên hai T4; nếu không được thì huấn luyện trên lời giải đúng do mô hình tự viết, và không gọi đó là so sánh với Lu et al. (2026).
 5. [ ] Đọc đồ thị từ mô tả bằng lời, rồi dữ liệu thật.
