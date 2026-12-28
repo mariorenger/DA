@@ -371,10 +371,29 @@ Mô hình viết & Nghĩa là \\\midrule
 
 \textbf{Ba cách giải thích khác đã được kiểm tra.} Bảng~\ref{tab:loaitru} nêu từng cách giải thích cùng phép so sánh dùng để loại trừ. Cách đáng ngại nhất là mô hình chỉ học được quy tắc đơn giản nêu ở mục~\ref{sec:cap}. Trên cặp khó, quy tắc này luôn sai trong khi hai mô hình vẫn đúng 64 và 90 cặp, vì vậy quy tắc đó không giải thích được kết quả. Riêng trên cặp chính, Llama-3.1-8B hơn quy tắc này rõ rệt, còn mức hơn của Qwen3-8B chưa đủ để kết luận. Một phép kiểm chặt hơn được làm sau khi đã có kết quả. Một bộ phân loại được huấn luyện để chọn tập biến chỉ từ các số đếm trên đồ thị, chẳng hạn số nguyên nhân và số hệ quả của mỗi biến, mà không tìm kiếm. Bộ phân loại này đọc đề và tính toán không bao giờ sai, và đạt 74 cặp chính, 61 cặp khó. Llama-3.1-8B vẫn hơn bộ phân loại này 13,0 điểm \cih{3,0}{23,0} trên cặp chính và 29,0 điểm \cih{17,0}{41,0} trên cặp khó. Qwen3-8B chỉ ở mức ngang, với chênh lệch $-$7,0 điểm \cih{$-$19,0}{5,0} và 3,0 điểm \cih{$-$10,0}{16,0}. Vì vậy, kết quả cho thấy viết tìm kiếm giúp mô hình chọn đúng hơn đối chứng, nhưng riêng với Qwen3-8B thì điểm số chưa đủ để loại trừ khả năng mô hình dựa vào các đặc điểm đếm được.
 
-\textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính: ở Qwen3-8B, đối chứng nêu thẳng công thức cũng đạt 84,8\% \cih{78,6}{89,3}, và mức hơn 4,1 điểm \cih{$-$0,7}{11,0} của phép tìm kiếm chưa đủ để kết luận.
+\textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính, vì đối chứng nêu thẳng công thức cũng đạt 84,8\% và 81,2\%. Bảng~\ref{tab:ctloai} cho thấy phép tìm kiếm hơn đối chứng này 9,1 điểm ở Llama-3.1-8B, còn mức hơn 4,1 điểm ở Qwen3-8B chưa đủ để kết luận.
 
-Lý do lộ ra khi tách theo loại câu, một phân tích được làm thêm sau khi có kết quả. Có 107 câu hỏi thẳng rằng nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Ở nhóm này, Qwen3-8B viết tìm kiếm đúng cả 107 câu, còn đối chứng nêu thẳng công thức đúng 52,3\%, tức kém 47,7 điểm \cih{34,5}{63,2}. Ở 553 câu còn lại, dạng câu hỏi thường đã đủ để biết công thức nên phép tìm kiếm không giúp thêm, với mức chênh $-$4,3 điểm \cih{$-$8,7}{0,8}. Điểm yếu rõ nhất nằm ở 15 câu về sai lệch do biến va chạm, nơi nó chỉ đúng 4 câu. Điểm trung bình trên một bộ câu hỏi chung vì vậy có thể che mất phần suy luận trên đồ thị, và đây là lý do luận văn lấy cặp song sinh làm thước đo chính.
-%% CHO Round 119_d: thêm đối chứng nêu thẳng công thức của Llama trên CLADDER
+\begin{table}[!htb]\centering\small
+\caption{Mức hơn của phép tìm kiếm trên CLADDER nằm ở nhóm câu hỏi về việc chọn biến}\label{tab:ctloai}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Mô hình và cách huấn luyện & Cả 660 câu & 107 câu chọn biến & 553 câu còn lại \\
+\midrule
+\textbf{Qwen3-8B} & & & \\
+\quad Nêu thẳng công thức & 84,8 \cih{78,6}{89,3} & 52,3 \cih{36,8}{65,5} & 91,1 \cih{86,8}{94,3} \\
+\quad Viết tìm kiếm & 88,9 \cih{85,3}{92,1} & 100,0 \cih{100,0}{100,0} & 86,8 \cih{82,4}{90,6} \\
+\quad Mức hơn & 4,1 \cih{$-$0,7}{11,0} & \textbf{47,7} \cih{34,5}{63,2} & $-$4,3 \cih{$-$8,7}{0,8} \\
+\addlinespace
+\textbf{Llama-3.1-8B} & & & \\
+\quad Nêu thẳng công thức & 81,2 \cih{76,5}{85,0} & 45,8 \cih{34,0}{58,5} & 88,1 \cih{82,9}{91,7} \\
+\quad Viết tìm kiếm & 90,3 \cih{87,7}{92,5} & 99,1 \cih{96,4}{100,0} & 88,6 \cih{85,4}{91,2} \\
+\quad Mức hơn & \textbf{9,1} \cih{5,6}{13,4} & \textbf{53,3} \cih{40,7}{65,2} & 0,5 \cih{$-$3,2}{5,7} \\
+\bottomrule
+\end{tabularx}
+\ghichu{Các dòng ``Mức hơn'' tính bằng điểm phần trăm, các dòng khác là phần trăm câu đúng, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
+\end{table}
+
+Khi tách theo loại câu, toàn bộ mức hơn nằm ở 107 câu hỏi thẳng rằng nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Ở nhóm này, đối chứng nêu thẳng công thức chỉ đúng khoảng một nửa số câu, còn mô hình viết tìm kiếm đúng gần như tất cả, và điều này lặp lại ở cả hai mô hình. Ở 553 câu còn lại, dạng câu hỏi thường đã đủ để biết công thức nên không có mức hơn rõ rệt. Điểm yếu rõ nhất nằm ở 15 câu về sai lệch do biến va chạm, nơi mô hình viết tìm kiếm chỉ đúng 4 câu ở Qwen3-8B và 3 câu ở Llama-3.1-8B. Điểm trung bình trên một bộ câu hỏi chung vì vậy có thể che mất phần suy luận trên đồ thị, và đây là lý do luận văn lấy cặp song sinh làm thước đo chính.
 
 \begin{table}[!htb]\centering\small
 \caption{Mỗi cách giải thích khác được kiểm tra bằng một phép so sánh riêng}\label{tab:loaitru}

@@ -414,17 +414,21 @@ Phần từ công thức tới đáp án không còn là chỗ hỏng sau khi hu
 \chot{Mô hình vẫn tính theo công thức bị thay dù phần tìm kiếm phía trên nói khác, tức nó chưa tự kiểm tra lại.}
 \end{frame}
 
-%% CHO Round 119_d: thêm Llama
 \begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}
-\bang{Tỷ lệ câu đúng của Qwen3-8B trên CLADDER sau huấn luyện}
-\footnotesize
+\bang{Mức hơn của phép tìm kiếm nằm ở nhóm câu hỏi về việc chọn biến}
+\scriptsize\renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
  & Cả 660 câu & 107 câu chọn biến & 553 câu còn lại \\\midrule
-Nêu thẳng công thức, 6300 câu & 84,8 \ci{78{,}6}{89{,}3} & 52,3 \ci{36{,}8}{65{,}5} & 91,1 \ci{86{,}8}{94{,}3} \\
-Viết tìm kiếm, 2100 câu & 88,9 \ci{85{,}3}{92{,}1} & \textbf{100,0} & 86,8 \ci{82{,}4}{90{,}6} \\\midrule
-Mức hơn & +4,1 \ci{$-$0{,}7}{11{,}0} & \textbf{+47,7} \ci{34{,}5}{63{,}2} & $-$4,3 \ci{$-$8{,}7}{0{,}8} \\\bottomrule
+\textbf{Qwen3-8B} & & & \\
+\quad Nêu thẳng công thức & 84,8 \ci{78{,}6}{89{,}3} & 52,3 \ci{36{,}8}{65{,}5} & 91,1 \ci{86{,}8}{94{,}3} \\
+\quad Viết tìm kiếm & 88,9 \ci{85{,}3}{92{,}1} & 100,0 \ci{100{,}0}{100{,}0} & 86,8 \ci{82{,}4}{90{,}6} \\
+\quad Mức hơn & +4,1 \ci{$-$0{,}7}{11{,}0} & \textbf{+47,7} \ci{34{,}5}{63{,}2} & $-$4,3 \ci{$-$8{,}7}{0{,}8} \\\midrule
+\textbf{Llama-3.1-8B} & & & \\
+\quad Nêu thẳng công thức & 81,2 \ci{76{,}5}{85{,}0} & 45,8 \ci{34{,}0}{58{,}5} & 88,1 \ci{82{,}9}{91{,}7} \\
+\quad Viết tìm kiếm & 90,3 \ci{87{,}7}{92{,}5} & 99,1 \ci{96{,}4}{100{,}0} & 88,6 \ci{85{,}4}{91{,}2} \\
+\quad Mức hơn & \textbf{+9,1} \ci{5{,}6}{13{,}4} & \textbf{+53,3} \ci{40{,}7}{65{,}2} & +0,5 \ci{$-$3{,}2}{5{,}7} \\\bottomrule
 \end{tabularx}
-\ghichu{Hai dòng đầu là phần trăm, dòng cuối là điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
+\ghichu{Các dòng ``Mức hơn'' tính bằng điểm phần trăm, các dòng khác là phần trăm câu đúng, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
 \vspace{4pt}\small
 Mô hình chỉ học đáp án kém mô hình viết tìm kiếm 15,6 điểm \ci{11{,}2}{20{,}2} ở Qwen3-8B và 19,7 điểm \ci{15{,}2}{24{,}9} ở Llama-3.1-8B.
 \chot{Điểm trung bình trên bộ câu hỏi chung che mất phần suy luận trên đồ thị, nên cặp song sinh mới là thước đo chính.}

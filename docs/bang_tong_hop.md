@@ -33,7 +33,7 @@ Sinh tự động bởi `tools/master_table.py`, không sửa tay. Tập chính 
 | Tự viết chương trình, có bốn ví dụ | chưa có | chưa có | chưa có | 59,5 [55,2; 63,1] |
 | Đọc đề kèm chương trình | chưa có | chưa có | chưa có | 78,9 [75,7; 82,8] |
 | Huấn luyện chỉ đáp án | 2,0 [0,0; 5,0] | 4,0 [1,0; 8,0] | 98,7 [96,0; 100,0] | 70,6 [65,1; 75,2] |
-| Huấn luyện nêu thẳng công thức | 28,0 [20,0; 37,0] | 24,0 [16,0; 33,0] | 97,3 [93,3; 100,0] | chưa có |
+| Huấn luyện nêu thẳng công thức | 28,0 [20,0; 37,0] | 24,0 [16,0; 33,0] | 97,3 [93,3; 100,0] | 81,2 [76,5; 85,0] |
 | Huấn luyện viết tìm kiếm | 87,0 [80,0; 93,0] | 90,0 [84,0; 95,0] | 97,3 [93,3; 100,0] | 90,3 [87,7; 92,5] |
 
 | Hiệu ghép cặp | Tập chính | Tập khó | Đồng thuận | CLADDER 660 |
@@ -43,7 +43,7 @@ Sinh tự động bởi `tools/master_table.py`, không sửa tay. Tập chính 
 | Đọc đề kèm chương trình trừ tự viết chương trình, có bốn ví dụ | chưa có | chưa có | chưa có | 19,4 [14,8; 25,1] |
 | Huấn luyện viết tìm kiếm trừ suy luận từng bước, chưa huấn luyện | chưa có | chưa có | chưa có | 27,9 [23,2; 32,1] |
 | Huấn luyện viết tìm kiếm trừ huấn luyện chỉ đáp án | 85,0 [78,0; 92,0] | 86,0 [79,0; 92,0] | −1,3 [−5,3; 2,7] | 19,7 [15,2; 24,9] |
-| Huấn luyện viết tìm kiếm trừ huấn luyện nêu thẳng công thức | 59,0 [48,0; 69,0] | 66,0 [56,0; 75,0] | 0,0 [−5,3; 5,3] | chưa có |
+| Huấn luyện viết tìm kiếm trừ huấn luyện nêu thẳng công thức | 59,0 [48,0; 69,0] | 66,0 [56,0; 75,0] | 0,0 [−5,3; 5,3] | 9,1 [5,6; 13,4] |
 | Huấn luyện viết tìm kiếm trừ đọc đề kèm chương trình | chưa có | chưa có | chưa có | 11,4 [7,3; 14,8] |
 
-Ô chưa có: 25 trên 56. q3/cot/main, q3/cot/hard, q3/cot/agree, q3/pot/main, q3/pot/hard, q3/pot/agree, q3/pot_demo/main, q3/pot_demo/hard, q3/pot_demo/agree, q3/tool/main, q3/tool/hard, q3/tool/agree, llama/cot/main, llama/cot/hard, llama/cot/agree, llama/pot/main, llama/pot/hard, llama/pot/agree, llama/pot_demo/main, llama/pot_demo/hard, llama/pot_demo/agree, llama/tool/main, llama/tool/hard, llama/tool/agree, llama/direct3/cl660
+Ô chưa có: 24 trên 56. q3/cot/main, q3/cot/hard, q3/cot/agree, q3/pot/main, q3/pot/hard, q3/pot/agree, q3/pot_demo/main, q3/pot_demo/hard, q3/pot_demo/agree, q3/tool/main, q3/tool/hard, q3/tool/agree, llama/cot/main, llama/cot/hard, llama/cot/agree, llama/pot/main, llama/pot/hard, llama/pot/agree, llama/pot_demo/main, llama/pot_demo/hard, llama/pot_demo/agree, llama/tool/main, llama/tool/hard, llama/tool/agree

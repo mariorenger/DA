@@ -4,7 +4,7 @@ Người dùng giao ngày 28/12/2026: chạy liên tục, không hỏi lại; vi
 
 ## A. Hoàn thiện báo cáo và slide
 Điều kiện để chốt là đủ số liệu của hai mô hình 8B: R118_a, R120_a, R119_c, R119_d, R121 (hai lượt). Không chờ R120_b và R120_c; hai mô hình 14B và 32B thêm vào sau như phần kiểm tra theo cỡ mô hình.
-1. [x] Đẩy R119_d (mario123475, 28/12). R121 đã có verdict, đạt.
+1. [x] R119_d xong, đã vào báo cáo và slide mục 6.3 (28/12). R121 đã có verdict, đạt.
 2. [ ] Tải kết quả, chạy bộ phân tích viết sẵn, ghi verdict vào REVIEW.md.
 3. [ ] Mục 4.2 và 4.3: T1, T2, T3 (H-120d không đạt, nêu rõ), thêm mắt xích từ kết quả tới đáp án, tách theo loại câu.
 4. [ ] Mục 5.2 thêm cặp song sinh; 6.3 thêm Llama trên CLADDER; 7.1 bảng chung; 7.4, 8.2 và 0.1 viết sau cùng.
