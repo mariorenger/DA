@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen3-32B-AWQ",
+ "outdir": "/kaggle/working/results/threestage_s120_q32",
+ "data": "r118_input.json.gz",
+ "arms": [
+  "cot",
+  "swap",
+  "own",
+  "end_swap",
+  "end_own",
+  "read"
+ ],
+ "sets": [
+  "main"
+ ],
+ "max_len": 8192,
+ "n": 0,
+ "gate": 0.9,
+ "cot_tokens": 4000,
+ "no_dev": true,
+ "timeout": 14400
+}

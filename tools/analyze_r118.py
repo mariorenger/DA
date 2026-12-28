@@ -6,9 +6,9 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/r118"; rng = np.random.def
 def boot(v): v = np.asarray(v, float); b = v[rng.integers(0, len(v), (4000, len(v)))].mean(1); return 100 * v.mean(), 100 * np.quantile(b, .025), 100 * np.quantile(b, .975)
 T = lambda r: f"{r[0]:.1f} [{r[1]:.1f}, {r[2]:.1f}]"
 pair = lambda ok: (lambda o, n: (o[:n] & o[n:]).astype(float))(np.asarray(ok, bool), len(ok) // 2)
-def tool(q, t):
+def tool(q, t, strict=False):
     m = t.find("Let X"); t = t[max(m, 0):]
-    try: return E.solve(q, t)
+    try: return E.solve(q, t, strict)
     except Exception: return None
 H = {}
 for M in ("q3", "llama"):
@@ -18,7 +18,9 @@ for M in ("q3", "llama"):
             f = glob.glob(f"{ROOT}/**/*s118_{M}*/items_{arm}_{s}.csv.gz", recursive=True)
             if not f: continue
             x = pd.read_csv(f[0]); x["raw"] = x.raw.fillna("").astype(str)
-            if arm == "read": x["pred"] = [tool(q, t) for q, t in zip(x.qtype, x.raw)]
+            if arm == "read":
+                x["pred"] = [tool(q, t, True) for q, t in zip(x.qtype, x.raw)]; o = (x.pred == x.gold).to_numpy(); print(f"read, strict reader {s}: {T(boot(o.astype(float) if s == 'agree' else pair(o)))} answered {100 * x.pred.notna().mean():.1f}")
+                x["pred"] = [tool(q, t) for q, t in zip(x.qtype, x.raw)]
             ok = (x.pred == x.gold).to_numpy(); D[arm, s] = ok.astype(float) if s == "agree" else pair(ok); O[arm, s] = x
             print(f"{arm:11s}{s:6s} {'question' if s == 'agree' else 'pair'} {T(boot(D[arm, s]))} | question {100 * ok.mean():.1f} answered {100 * x.pred.notna().mean():.1f} tokens {x.tokens.mean():.0f} | same answer to both twins {'' if s == 'agree' else round(100 * np.mean(x.pred.to_numpy()[:len(x) // 2] == x.pred.to_numpy()[len(x) // 2:]), 1)}")
     for f in ("local", "direct3"):

@@ -11,7 +11,28 @@ def head(t):
     h = re.search(r"^Unobserved: (.*)\.$", t, re.M); T = {}
     for e, c, p in re.findall(r"^P\((\w+)(?: \| ([^)]*))?\) = ([\d.]+)$", t.split("Asked:")[0], re.M): T[e, F((a.split("=")[0], int(a.split("=")[1])) for a in c.split(", ") if a)] = float(p)
     return order, g, tuple(h[1].split(", ")) if h else (), T, re.search(r"^Asked: (.*)$", t, re.M)[1]
-def solve(q, t):
+def rename(t):
+    """The same reading with the naming scheme of the examples. Only names change, no edge or number: the outcome that the model calls V8 (or lists twice) becomes Y, an arrow end written without its code gets it, a variable that appears only in an arrow gets a free code."""
+    m = re.search(r"^Let (.*?)\.?$", t, re.M); H = [p.split(" = ", 1) for p in m[1].split("; ") if " = " in p]; H = [(c.strip(), re.sub(r"\s*\(.*\)$", "", n.strip())) for c, n in H]; ask = re.search(r"^Asked: (.*)$", t, re.M)[1]
+    y = next((n for c, n in H if c == "Y"), None); k = re.search(r"effect of X on (V\d+)", ask); old = [c for c, n in H if c != "Y" and (n == y or (y is None and k and c == k[1]))]
+    for c in old: t = re.sub(rf"\b{c}\b", "Y", t)
+    H = {("Y" if c in old else c): n for c, n in H}; code = {n: c for c, n in H.items()}; pre, _, post = t.partition("States:"); L = []
+    def end(x):
+        x = x.strip()
+        if x.split()[-1] in H: return x
+        n = x if x in code else " ".join(x.split()[:-1]) if " ".join(x.split()[:-1]) in code else x
+        if n not in code: c = next(f"V{i}" for i in range(1, 99) if f"V{i}" not in H); H[c] = n; code[n] = c
+        return f"{n} {code[n]}"
+    for l in pre.split("\n"):
+        if " -> " in l: a, b = l.split(" -> ", 1); L.append(end(a) + " -> " + ", ".join(end(c) for c in b.rstrip(".").split(", ")))
+    return "Let " + "; ".join(f"{c} = {n}" for c, n in H.items()) + ".\n" + "\n".join(L) + "\nStates:" + post
+def solve(q, t, strict=False):
+    try: return solve_strict(q, t)
+    except Exception:
+        if strict: raise
+        return solve_strict(q, rename(re.sub(r"[ \t]+$", "", t, flags=re.M)))
+def solve_strict(q, t):
+    t = re.sub(r"[ \t]+$", "", t, flags=re.M)      # markdown line breaks (two spaces) are not content
     order, g, hid, T, ask = head(t); de = nx.descendants(g, "X"); yn = lambda v, c=0: "yes" if (v > c) == ("above" in ask) else "no"
     num = lambda k: float(re.search(r"^" + re.escape(k) + r" = ([\d.]+)$", t, re.M)[1])
     if q in ("ate", "ett", "nde", "nie"):

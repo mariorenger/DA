@@ -29,7 +29,7 @@ def value(t, f, gold):           # value of the formula the model chose, on the 
 def rows(path):
     x = pd.read_csv(path); o = []
     for r in x.itertuples():
-        q = Q[r.key]; t, g = str(r.raw), q["direct"]; f, gf = formula(t), formula(g); up = "above 0" in g.split("Asked:")[1].split("\n")[0]
+        q = Q[r.key]; t, g = re.sub(r"[ \t]+$", "", str(r.raw), flags=re.M), q["direct"]; f, gf = formula(t), formula(g); up = "above 0" in g.split("Asked:")[1].split("\n")[0]
         v = value(t, f, g) if f and f[0] != "other" else None; said = None if v is None else ("yes" if (v > 0) == up else "no")
         o.append(dict(id=r.key[:-1], ok=bool(r.ok), graph=edges(t) == edges(g), num=numbers(t) == numbers(g), has=f is not None, choose=f == gf, parsed=bool(edges(t)) and bool(numbers(t)) and f is not None and f[0] != "other", comp=None if said is None else said == r.pred, raw=f == ("raw", None)))
     return pd.DataFrame(o)
