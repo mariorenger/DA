@@ -15,7 +15,7 @@ HELD = {   # never used to filter
  "held out: smallest set without a variable that has two causes": lambda g, L: min([S for S in nd(g, L) if S and all(g.in_degree(v) < 2 for v in S)] or [L[0]], key=len),
  "held out: most direct neighbours of X or Y": lambda g, L: max(nd(g, L), key=lambda S: len(set(S) & (set(g.predecessors("X")) | set(g.predecessors("Y")) | set(g.successors("Y"))))),
  "held out: fewest variables with two causes, then largest": lambda g, L: max(nd(g, L), key=lambda S: (-sum(g.in_degree(v) > 1 for v in S), len(S))),
- "held out: highest total degree": lambda g, L: max(nd(g, L), key=lambda S: sum(g.degree(v) for v in S)),
+ "held out: highest total degree (in the filter from the second set on)": lambda g, L: max(nd(g, L), key=lambda S: sum(g.degree(v) for v in S)),
  "held out: last set without a descendant": lambda g, L: nd(g, L)[-1]}
 def score(p):
     r = {}

@@ -367,7 +367,7 @@ Mô hình viết & Nghĩa là \\\midrule
 \ghichu{Tỷ lệ đúng của từng bước, tính bằng phần trăm trên 200 câu của các cặp chính. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đồ thị và số liệu. Bước tính được chấm theo công thức mà mô hình đã chọn. Trục tung bắt đầu từ 40. Đoạn thẳng là khoảng tin cậy 95\%.}
 \end{figure}
 
-\textbf{Ba cách giải thích khác đã được kiểm tra.} Bảng~\ref{tab:loaitru} nêu từng cách giải thích cùng phép so sánh dùng để loại trừ. Cách đáng ngại nhất là mô hình chỉ học được quy tắc đơn giản nêu ở mục~\ref{sec:cap}. Trên cặp khó, quy tắc này luôn sai trong khi hai mô hình vẫn đúng 64 và 90 cặp, vì vậy quy tắc đó không giải thích được kết quả. Riêng trên cặp chính, Llama-3.1-8B hơn quy tắc này rõ rệt, còn mức hơn của Qwen3-8B chưa đủ để kết luận.
+\textbf{Ba cách giải thích khác đã được kiểm tra.} Bảng~\ref{tab:loaitru} nêu từng cách giải thích cùng phép so sánh dùng để loại trừ. Cách đáng ngại nhất là mô hình chỉ học được quy tắc đơn giản nêu ở mục~\ref{sec:cap}. Trên cặp khó, quy tắc này luôn sai trong khi hai mô hình vẫn đúng 64 và 90 cặp, vì vậy quy tắc đó không giải thích được kết quả. Riêng trên cặp chính, Llama-3.1-8B hơn quy tắc này rõ rệt, còn mức hơn của Qwen3-8B chưa đủ để kết luận. Một phép kiểm chặt hơn được làm sau khi đã có kết quả. Một bộ phân loại được huấn luyện để chọn tập biến chỉ từ các số đếm trên đồ thị, chẳng hạn số nguyên nhân và số hệ quả của mỗi biến, mà không tìm kiếm. Bộ phân loại này đọc đề và tính toán không bao giờ sai, và đạt 74 cặp chính, 61 cặp khó. Llama-3.1-8B vẫn hơn bộ phân loại này 13,0 điểm \cih{3,0}{23,0} trên cặp chính và 29,0 điểm \cih{17,0}{41,0} trên cặp khó. Qwen3-8B chỉ ở mức ngang, với chênh lệch $-$7,0 điểm \cih{$-$19,0}{5,0} và 3,0 điểm \cih{$-$10,0}{16,0}. Vì vậy, kết quả cho thấy viết tìm kiếm giúp mô hình chọn đúng hơn đối chứng, nhưng riêng với Qwen3-8B thì điểm số chưa đủ để loại trừ khả năng mô hình dựa vào các đặc điểm đếm được.
 
 \textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính: ở Qwen3-8B, đối chứng nêu thẳng công thức cũng đạt 84,8\% \cih{78,6}{89,3}, và mức hơn 4,1 điểm \cih{$-$0,7}{11,0} của phép tìm kiếm chưa đủ để kết luận.
 
@@ -383,6 +383,7 @@ Cách giải thích khác & Phép so sánh & Qwen3-8B & Llama-3.1-8B \\
 Đối chứng học ít dữ liệu hơn & Hơn đối chứng học gấp ba số câu, cặp khó & +42,0 \cih{30,0}{54,0} & +66,0 \cih{56,0}{75,0} \\
 Mô hình chỉ theo quy tắc đơn giản & Số cặp khó làm đúng, quy tắc này được 0 & 64 \cih{55,0}{73,0} & 90 \cih{84,0}{95,0} \\
  & Hơn quy tắc này trên cặp chính & +8,5 \cih{$-$2,5}{19,4} & +28,5 \cih{18,8}{37,7} \\
+ & Hơn bộ phân loại đếm trên cặp khó & +3,0 \cih{$-$10,0}{16,0} & +29,0 \cih{17,0}{41,0} \\
 Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng thuận & 94,7\% & 97,3\% \\
 \bottomrule
 \end{tabularx}

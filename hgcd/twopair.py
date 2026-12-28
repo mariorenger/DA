@@ -131,7 +131,7 @@ def twins2(n, seed, sizes, flip=True):
     return out
 
 
-def twin3(rng, q, n, stat=None):
+def twin3(rng, q, n, stat=None, pre=None):
     """Harder candidate sets (Round 122, second version). Every question lists six sets in random order. At least two pairs without a descendant of X are NOT valid in both graphs, and in each question one of them gives the wrong sign,
     so that size, position and the absence of a descendant do not single out the valid set."""
     tick = lambda k: stat.__setitem__(k, stat.get(k, 0) + 1) if stat is not None else None
@@ -153,14 +153,16 @@ def twin3(rng, q, n, stat=None):
     A = [sort(S) for S in dict.fromkeys([(), w, e, *d])]; more = [(v,) for v in V if not valid(g, (v,)) and not valid(h, (v,))] + [S for S in D if S not in d]; rng.shuffle(more)
     A += [sort(S) for S in more if sort(S) not in A][:6 - len(A)]
     if len(A) < 6: tick("too few sets"); return None
-    rng.shuffle(A); K = list(dict.fromkeys(b for S in A for b in blocks(q, S))); nd = [S for S in A if len(S) == 2 and not set(S) & dh and not valid(g, S) and not valid(h, S)]
+    rng.shuffle(A)
+    if pre and pre(g, h, A): tick("a simple rule picks a valid set in both graphs"); return None      # hard subset only, before the numbers are drawn
+    K = list(dict.fromkeys(b for S in A for b in blocks(q, S))); nd = [S for S in A if len(S) == 2 and not set(S) & dh and not valid(g, S) and not valid(h, S)]
     for _ in range(60):
         M = Model.draw(g, rng); N = M.turned(z); a, b = (M.ate(), N.ate()) if q == "ate" else (M.ett(), N.ett())
         if min(abs(a), abs(b)) < .035 or a * b > 0: continue
         T = {x: round(M.p({x[0]: 1}, dict(x[1])), 2) for x in K}
         if any(not 0 < t < 1 for t in T.values()): continue
         o = [compute(q, S, T, []) for S in nd]
-        if min(map(abs, o)) >= .02 and min(o) < 0 < max(o): break
+        if min(map(abs, o)) >= .02 and (pre or min(o) < 0 < max(o)): break      # with pre the caller checks every rule on the finished pair
     else: tick("no numbers"); return None
     up = rng.random() < .5; r = [question(q, tx, T, A, up, a), question(q, ty, T, A, up, b)]
     if None in r or r[0]["label"] == r[1]["label"] or len(r[0]["used"]) != 2: tick("rounding"); return None

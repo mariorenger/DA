@@ -12,8 +12,8 @@ Người dùng giao ngày 28/12/2026: chạy liên tục, không hỏi lại; vi
 6. [ ] `tools/check_report.py` sạch, xem từng trang, hỏi advisor, gửi hai PDF.
 
 ## B. Hướng mô hình tự suy luận
-1. [ ] Round 123: thêm seed cho `local` và `direct3` ở hai mô hình 8B.
-2. [ ] Round 122: câu hỏi cần hai biến. Thêm "tổng bậc cao nhất" vào bộ lọc của `twins3`, sinh vài trăm cặp, thử quy tắc mới trên phần còn lại. Đếm token trước khi đăng ký, vì đề và lời giải có thể vượt 2400.
+1. [ ] Round 123: thêm seed cho `local` và `direct3` ở hai mô hình 8B. Qwen3-8B đã đẩy (m81extend); Llama chờ chỗ trống ở nguyenpn (`scratchpad/k123l`).
+2. [ ] Round 122: câu hỏi cần hai biến. Cổng là bộ phân loại học từ đặc điểm đếm (`tools/r122_learned.py`), tối đa 60% số cặp. Bộ sinh tiếp theo: X có ít nhất ba nguyên nhân trực tiếp ở đồ thị đầu và hai ở đồ thị sau, không tập nào được nêu chứa hết các nguyên nhân đó. Đếm token trước khi đăng ký.
 3. [ ] So hai cách viết phép tìm kiếm: trạng thái từng dòng và liệt kê đường đi.
 4. [ ] Đối chứng học theo đáp án cuối: thử GRPO trên hai T4; nếu không được thì huấn luyện trên lời giải đúng do mô hình tự viết, và không gọi đó là so sánh với Lu et al. (2026).
 5. [ ] Đọc đồ thị từ mô tả bằng lời, rồi dữ liệu thật.

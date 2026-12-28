@@ -2,7 +2,7 @@
 import re, sys; sys.path[:0] = ["."]
 import networkx as nx, numpy as np
 from hgcd.twopair import twins2, valid
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 150
+N = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 150
 def graph(t):
     g = nx.DiGraph()
     for l in t.split("States:")[0].split("\n")[1:]:

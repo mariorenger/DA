@@ -422,11 +422,12 @@ Cách giải thích khác & Phép so sánh & Qwen3-8B & Llama-3.1-8B \\\midrule
 Đối chứng học ít dữ liệu & Hơn đối chứng học gấp ba, cặp khó & +42,0 \ci{30{,}0}{54{,}0} & +66,0 \ci{56{,}0}{75{,}0} \\
 Mô hình theo quy tắc đơn giản & Số cặp khó làm đúng, quy tắc này được 0 & 64 \ci{55{,}0}{73{,}0} & 90 \ci{84{,}0}{95{,}0} \\
  & Hơn quy tắc này trên cặp chính & +8,5 \ci{-2{,}5}{19{,}4} & +28,5 \ci{18{,}8}{37{,}7} \\
+ & Hơn bộ phân loại đếm trên cặp khó & +3,0 \ci{-10{,}0}{16{,}0} & +29,0 \ci{17{,}0}{41{,}0} \\
 Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng thuận & 94,7\% & 97,3\% \\\bottomrule
 \end{tabularx}
 \ghichu{Mức hơn tính bằng điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \vspace{4pt}\small
-Quy tắc đơn giản luôn sai trên cặp khó nên không giải thích được kết quả ở đó. Riêng trên cặp chính, mức hơn của Qwen3-8B so với quy tắc này chưa đủ để kết luận.
+Quy tắc đơn giản luôn sai trên cặp khó nên không giải thích được kết quả ở đó. Riêng trên cặp chính, mức hơn của Qwen3-8B so với quy tắc này chưa đủ để kết luận. Bộ phân loại đếm chọn tập biến từ số nguyên nhân và hệ quả của mỗi biến, không tìm kiếm. Llama-3.1-8B hơn bộ này rõ rệt, Qwen3-8B chỉ ngang.
 \end{frame}
 
 \section{Tổng hợp và kết luận}
