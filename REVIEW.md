@@ -3171,3 +3171,19 @@ Consequence for Rounds 118 and 120_a: the arms `own` and `swap` pass through the
 ### Round 122, CPU gate, continued (28/12/2026): filtering does not work, new candidate sets, still not passed
 
 `tools/r122_filter.py`. (1) With six more rules in the filter only 9 of 1200 random pairs of the first generator remain, and a rule kept out of the filter (the last stated set without a descendant of X) is right on all 9. Filtering is abandoned: four candidate sets leave too little to choose from. (2) `twins3` in `hgcd/twopair.py` lists six sets in random order, with at least two invalid pairs without a descendant of X whose values have opposite signs. On 80 pairs (two of four seeds hit the time limit and are not counted) without any filter: largest set without a descendant 15.0 (84.4 before), largest set of causes of Y 28.7 (90.8 before), most direct causes of Y 67.5, highest total degree **76.2**, the search 100. The gate is **still not passed**: two rules that look at the direct neighbours of Y stay high. Next: decoys matched on the number of direct causes of Y and on degree. Nothing of Round 122 has used a GPU.
+
+## Round 123, spread over training runs (registered 28/12/2026 07:30 UTC, before any GPU run)
+**Conflict stated first.** Round 117 was registered with "no further seed or dose afterwards". Its verdicts stand and are not changed by this round. Round 123 is run because an outside review asked how much the result moves between training runs, and the report says itself that its intervals do not cover this. The Round 117 pairs are open: this is a replication that measures spread, not a sealed test. No setting was chosen on these pairs after they were opened.
+
+Arms, all with the data, step count and settings of Rounds 115 and 117. `local` (2100 questions): Qwen3-8B seed 1 (adapter of Round 115_e, never run on these pairs) and seed 2 (new), Llama-3.1-8B seeds 1 and 2 (new). `direct3` (6300 questions), the strong control: seed 1 for both models (new). Seed 0 of each is known. `direct` with 2100 questions is not repeated, since `direct3` is the stronger control. The seed sets the order of the training questions; the first LoRA weights and dropout are not seeded and also differ. The questions themselves are the same, so the spread does not cover a new draw of questions.
+
+Sets: 100 main pairs, 100 hard pairs, 75 `agree` questions, the 660 CLADDER questions.
+
+- **H-123a:** on main pairs, each new `local` run minus the new `direct3` run of the same model is at least +10 points with the lower bound of the paired cluster bootstrap above 0. All four comparisons.
+- **H-123b:** the same on hard pairs with the lower bound above 0. All four comparisons.
+- Reported for every run, none left out: every score, the minimum and maximum over seeds, and the mean. No confidence interval over two or three seeds is given.
+- Descriptive: `local` minus `direct3` on CLADDER 660 for each run, in total and on the `backadj` questions. A claim that the written search helps on CLADDER as a whole is not made whatever the outcome.
+- A training that stops before its planned steps, or an adapter that does not reproduce 17 of 20 of its own saved answers, gives no verdict and is reported as such.
+- If one of the four comparisons fails, the report says that the gain depends on the training run and gives the failing run.
+
+Cost: Qwen3-8B on m81extend 9.5 h, Llama on nguyenpn 9.9 h when a session is free. The code paths ran in Rounds 115 and 117; the only change is `--sets`, which picks the pair sets to score. Analysis: `tools/analyze_r123.py`, written before any output.
