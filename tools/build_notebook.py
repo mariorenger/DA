@@ -1476,6 +1476,12 @@ NOTEBOOKS = {
     "R120_c": """{
     "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "end_swap", "end_own", "read", "--sets", "main", "--no_dev", "--cot_tokens", "4000", "--max_len", "8192", "--timeout", "14400"))]},
 }""",
+    "R118_b": """{
+    "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ("--arms", "cot", "read", "icl_direct"))]},
+}""",
+    "R118_c": """{
+    "g": {"0,1": [("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "cot", "read", "icl_direct"))]},
+}""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
                   ("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ()),
