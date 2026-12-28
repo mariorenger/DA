@@ -1,85 +1,41 @@
-"""Figures for paper 1 from results/ (CPU only). python tools/make_figs.py"""
-import glob, os
-import numpy as np
-import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-OUT = "docs/figs"
-os.makedirs(OUT, exist_ok=True)
-plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
-
-# ---- Fig 1: pointer task, accuracy vs stride, per model (seed band where several seeds exist)
-fam = {"Qwen2.5-1.5B": ["qwen-1.5b", "qwen-1.5b_s1", "qwen-1.5b_s2", "qwen-1.5b_s3", "qwen-1.5b_s4"],
-       "Qwen2.5-3B": ["qwen-3b", "qwen-3b_s1", "qwen-3b_s2", "qwen-3b_s3", "qwen-3b_s4"],
-       "Qwen2.5-7B": ["qwen-7b", "qwen-7b_s1", "qwen-7b_s2"],
-       "Qwen2.5-14B (4-bit)": ["q25-14b_s4", "q25-14b_s6"],
-       "Qwen3-1.7B": ["qwen3-1.7b", "qwen3-1.7b-ext"], "Qwen3-4B": ["qwen3-4b"]}
-fig, ax = plt.subplots(figsize=(5.4, 3.4))
-cols = plt.cm.tab10.colors
-for i, (name, labs) in enumerate(fam.items()):
-    per = {}
-    for lab in labs:
-        f = f"results/stride/stride_{lab}/stride_eval.csv"
-        if not os.path.exists(f):
-            continue
-        d = pd.read_csv(f)
-        for m, g in d.groupby("stride"):
-            per.setdefault(m, []).append(g.correct.mean())
-    xs = sorted(per)
-    mean = [np.mean(per[x]) for x in xs]
-    ax.plot(xs, mean, "-o", ms=3.5, color=cols[i], label=name)
-    lo = [min(per[x]) for x in xs]; hi = [max(per[x]) for x in xs]
-    if any(h - l > 0.02 for l, h in zip(lo, hi)):
-        ax.fill_between(xs, lo, hi, color=cols[i], alpha=0.15, linewidth=0)
-ax.set_xscale("log", base=2)
-ax.set_xticks([1, 2, 3, 4, 6, 8, 12]); ax.set_xticklabels(["1", "2", "3", "4", "6", "8", "12 (answer only)"], rotation=0, fontsize=7)
-ax.set_xlabel("stride m (lookups composed per written step)"); ax.set_ylabel("mean accuracy over depths")
-ax.set_title("Pointer chasing: accuracy against written stride", fontsize=9)
-ax.legend(fontsize=6.5, frameon=False, loc="lower left"); ax.set_ylim(0, 1.03)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig1_stride_pointer.png", dpi=200); plt.close(fig)
-
-# ---- Fig 2: stride-4 accuracy by seed against model, and cumulative sum (no knee)
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1))
-ax = axs[0]
-for i, (name, labs) in enumerate(list(fam.items())[:4]):
-    vals = []
-    for lab in labs:
-        f = f"results/stride/stride_{lab}/stride_eval.csv"
-        if os.path.exists(f):
-            d = pd.read_csv(f); d = d[d.stride == 4]
-            if len(d):
-                vals.append(d.correct.mean())
-    ax.scatter([i] * len(vals), vals, color=cols[i], s=18, alpha=0.8)
-    ax.hlines(np.mean(vals), i - 0.25, i + 0.25, color="k", lw=1)
-ax.set_xticks(range(4)); ax.set_xticklabels(["1.5B", "3B", "7B", "14B"]); ax.axhline(0.8, ls=":", color="gray")
-ax.set_ylabel("stride-4 mean accuracy"); ax.set_title("Seed dispersion at the knee", fontsize=9); ax.set_ylim(0, 1.03)
-ax = axs[1]
-for i, lab in enumerate(["cumsum_qwen-1.5b", "cumsum_qwen3-1.7b", "cumsum_qwen-3b"]):
-    f = f"results/stride/stride_{lab}/stride_eval.csv"
-    if not os.path.exists(f):
-        continue
-    d = pd.read_csv(f); m = d.groupby("stride").correct.mean()
-    ax.plot([1, 2, 3, 4, 5, 6, 12], [m[s] for s in [1, 2, 3, 4, 5, 6, 12]], "-o", ms=3, color=cols[i + 4], label=lab.replace("cumsum_", ""))
-ax.set_xscale("log", base=2); ax.set_xticks([1, 2, 3, 4, 6, 12]); ax.set_xticklabels(["1", "2", "3", "4", "6", "12"])
-ax.set_xlabel("stride m (additions per written step)"); ax.set_title("Running sum: no knee", fontsize=9); ax.set_ylim(0, 1.03)
-ax.legend(fontsize=6.5, frameon=False, loc="lower left")
-fig.tight_layout(); fig.savefig(f"{OUT}/fig2_seeds_and_cumsum.png", dpi=200); plt.close(fig)
-
-# ---- Fig 3: wrong-result follow rate against model size (Qwen2.5 family) with CI
-rows = []
-for lab, nm in [("q25-0.5b", "0.5B"), ("q25-1.5b", "1.5B"), ("q25-3b", "3B"), ("q25-7b", "7B"), ("q25-14b-4bit", "14B"), ("q25-32b-bnb4", "32B")]:
-    f = f"results/scale/scale_{lab}/copy.csv"
-    if not os.path.exists(f):
-        continue
-    d = pd.read_csv(f); s = d[d["mode"] == "last"].follow.values
-    rng = np.random.default_rng(0); b = [rng.choice(s, len(s)).mean() for _ in range(1000)]
-    rows.append((nm, s.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5)))
-fig, ax = plt.subplots(figsize=(4.4, 3.0))
-x = range(len(rows)); y = [r[1] for r in rows]
-ax.errorbar(x, y, yerr=[[r[1] - r[2] for r in rows], [r[3] - r[1] for r in rows]], fmt="-o", ms=4, capsize=2, color=cols[3])
-ax.set_xticks(list(x)); ax.set_xticklabels([r[0] for r in rows]); ax.set_ylim(0, 1.03)
-ax.set_ylabel("follows a wrong stated result"); ax.set_title("GSM8K, solved questions only (Qwen2.5)", fontsize=9)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig3_copy_scale.png", dpi=200); plt.close(fig)
-print("figures written to", OUT)
+"""Draw the result figures as TikZ from the saved numbers, so that no value is typed by hand.
+fig_c_ketqua: pair accuracy from results/master.csv. fig_c_babuoc: the three steps, from tools/r118_steps.py on the main pairs.
+Usage: python3 tools/make_figs.py"""
+import csv, re, subprocess, sys
+O = "slides/figs/"; M = {"q3": "Qwen3-8B", "llama": "Llama-3.1-8B"}; vn = lambda v, k=0: f"{v:.{k}f}".replace(".", "{,}")
+A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công thức", "hSai"), ("cot", "chưa huấn luyện", "hXam")]
+def dot(x, lo, hi, y, c, X, dy=0): return (f"\\draw[{c}, line width=1.3pt] ({X(lo):.2f},{y})--({X(hi):.2f},{y}); " if lo is not None else "") + f"\\fill[white] ({X(x):.2f},{y}) circle[radius=0.125]; \\fill[{c}] ({X(x):.2f},{y}) circle[radius=0.095]; "
+T = {(r["model"], r["method"], r["dataset"]): r for r in csv.DictReader(open("results/master.csv"))}
+L = ["% Sinh bởi tools/make_figs.py từ results/master.csv. Không sửa tay.", "\\begin{tikzpicture}[hinh]"]
+use = [a for a in A if all(T[m, a[0], d]["value"] for m in M for d in ("main", "hard"))]; step = 0.52; low = 0
+for p, (d, t) in enumerate((("main", "(a) Cặp chính"), ("hard", "(b) Cặp khó"))):
+    x0 = 4.75 + p * 6.15; X = lambda v: x0 + v * 0.0535; y = 0.0; body = []
+    for m in M:
+        if not p: body.append(f"\\node[anchor=west, inner sep=0pt] at (0,{y - step * (len(use) - 1) / 2:.2f}) {{\\textbf{{{M[m]}}}}};")
+        for a, n, c in use:
+            r = T[m, a, d]; v, lo, hi = (float(r[k]) for k in ("value", "low", "high")); body.append(dot(v, lo, hi, round(y, 2), c, X) + f"\\node[anchor=west, font=\\hc\\bfseries, inner sep=2pt] at ({X(hi) + 0.08:.2f},{y:.2f}) {{{vn(v)}}};")
+            if not p: body.append(f"\\node[anchor=east, font=\\hcn, inner sep=0pt] at (4.6,{y:.2f}) {{{n}}};")
+            y -= step
+        y -= 0.42
+    low = y + 0.55
+    L.append(f"\\node[de] at ({x0},0.75) {{{t}}};"); L += [f"\\draw[hNhat, line width=0.7pt] ({X(v):.2f},0.35)--({X(v):.2f},{low:.2f}); \\node[phu, below] at ({X(v):.2f},{low:.2f}) {{{v}}};" for v in (0, 50, 100)]
+    L.append(f"\\draw[hXam, dashed, line width=0.6pt] ({X(25):.2f},0.35)--({X(25):.2f},{low:.2f}); \\node[phu, below] at ({X(25):.2f},{low:.2f}) {{đoán\\\\[-2pt]25}};"); L += body
+open(O + "fig_c_ketqua.tex", "w").write("\n".join(L + ["\\end{tikzpicture}"]) + "\n")
+s = subprocess.run([sys.executable, "tools/r118_steps.py"], capture_output=True, text=True).stdout.split("hard, 200")[0]; F = r"([\d.]+) \[([\d.]+), ([\d.]+)\]"
+G = {}
+for l in s.split("\n"):
+    k = re.match(r"\s*(q3|llama) (direct3|local)\b", l)
+    if k: v = [tuple(map(float, z)) for z in re.findall(F, l)]; G[k[1], k[2]] = (v[0], v[2], v[3])
+L = ["% Sinh bởi tools/make_figs.py từ tools/r118_steps.py, cặp chính. Không sửa tay.", "\\begin{tikzpicture}[hinh]"]; Y = lambda v: (v - 40) * 0.055; use = A[:2]
+for p, m in enumerate(M):
+    x0 = 0.9 + p * 8.4; L.append(f"\\node[de] at ({x0 - 0.9},4.05) {{({'ab'[p]}) {M[m]}}};")
+    L += [f"\\draw[hNhat, line width=0.7pt] ({x0:.2f},{Y(v):.2f})--({x0 + 7.0:.2f},{Y(v):.2f}); \\node[phu, anchor=east] at ({x0:.2f},{Y(v):.2f}) {{{v}}};" for v in (40, 60, 80, 100)]
+    for i, t in enumerate(("đọc đồ thị", "chọn công thức", "tính toán")): L.append(f"\\node[anchor=north] at ({x0 + 1.2 + 2.3 * i:.2f},-0.2) {{{t}}};")
+    for a, n, c in reversed(use):
+        s = -0.16 if a == "local" else 0.16; P = [(x0 + 1.2 + 2.3 * i + s, v) for i, v in enumerate(G[m, a])]
+        for i, (x, v) in enumerate(P):
+            L.append(f"\\draw[{c}, line width=1.3pt] ({x:.2f},{Y(v[1]):.2f})--({x:.2f},{Y(v[2]):.2f}); \\fill[white] ({x:.2f},{Y(v[0]):.2f}) circle[radius=0.125]; \\fill[{c}] ({x:.2f},{Y(v[0]):.2f}) circle[radius=0.095];")
+            L.append(f"\\node[anchor={'east' if a == 'local' else 'west'}, align={'right' if a == 'local' else 'left'}, inner sep=5pt] at ({x:.2f},{Y(v[0]):.2f}) {{\\hcn{'\\bfseries' if i == 1 else ''} {vn(v[0], 1)}}};")
+L.append("\\begin{scope}[shift={(8.35,-1.05)}]" + "".join(f"\\fill[{c}] ({x},0) circle[radius=0.095]; \\node[anchor=west, font=\\hcn] at ({x + 0.12},0) {{{n}}};" for (a, n, c), x in zip(use, (-2.6, 0.3))) + "\\end{scope}")
+open(O + "fig_c_babuoc.tex", "w").write("\n".join(L + ["\\end{tikzpicture}"]) + "\n")
+print(G)

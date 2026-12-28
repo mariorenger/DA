@@ -90,6 +90,30 @@ Quy tắc có dấu (máy) do `tools/check_report.py` kiểm tra, quy tắc còn
 14. Mức mạnh của một kết luận giữ nguyên ở tóm tắt, chương kết quả và phần tổng hợp. Số và khoảng tin cậy của cùng một đại lượng giống hệt nhau ở mọi chỗ.
 15. Mỗi đoạn phải trả lời được: bỏ đoạn này thì lập luận có hỏng không. Không hỏng thì bỏ.
 
+16. (máy) Hình chỉ lấy từ `slides/figs/fig_c_*.tex`, vẽ bằng LaTeX theo mục 5b.
+
+### 5b. Hình vẽ
+
+Kiểu chung nằm ở `slides/figs/kieu_hinh.tex`, hình số liệu sinh bằng `python3 tools/make_figs.py`, không gõ tay số.
+
+- Màu theo vai trò, giống nhau ở mọi hình: xanh dương là mô hình ngôn ngữ, xanh lá là chương trình, xám là dữ kiện cho sẵn, cam là chỗ bị can thiệp hoặc chỗ sai. Nền nhạt là phần có sẵn, nền đậm hoặc viền đậm là phần mới của luận văn. Trong hình số liệu, xanh dương là phương pháp, cam là đối chứng.
+- Mỗi hình nói đúng một điều, và tên hình là chính điều đó, viết ngắn dưới mười lăm chữ. Phần ghi chú giải thích từng phần (a), (b), nghĩa của màu và cách đọc.
+- Sơ đồ phương pháp phải có nội dung thật của ví dụ chạy suốt, không chỉ là ô chữ nối mũi tên. Tên ô trùng với tên mục và ký hiệu trong bài.
+- Vẽ đúng khổ 16,6 cm, một kiểu chữ không chân cỡ 7 đến 8 pt, không phóng to thu nhỏ trong báo cáo. Trong slide hình rộng tối thiểu 0,74 lần bề ngang.
+- Không đổ bóng, không chuyển màu, không viền cho mọi ô, không đường nối bắt chéo. Số ghi thẳng cạnh điểm, có khoảng tin cậy.
+- Dựng xong phải xem ảnh ở cỡ in trước khi gửi.
+
+### 5c. Văn phong
+
+Lấy từ thống kê các bài được giải ở CVPR, ICCV và NeurIPS, chỉ giữ phần hợp với luận văn kỹ thuật tiếng Việt.
+
+- Câu đầu của mỗi đoạn nêu ý của đoạn. Một ý chỉ nói một lần.
+- Câu thường dài 20 đến 30 chữ và mang quan hệ nguyên nhân, tương phản hoặc điều kiện ngay trong câu. Câu ngắn dành cho chỗ then chốt, không đặt ba câu ngắn liền nhau.
+- Phần mở đầu đi từ ví dụ cụ thể, ghi nhận công trình trước đã làm được gì, rồi mới nêu chỗ còn thiếu và lý do.
+- Mục phương pháp đi theo thứ tự: vấn đề cần giải, cơ chế và công thức, rồi vì sao cơ chế đó giải được.
+- Kết quả viết thành khẳng định trước, số liệu đi kèm sau. Không mở câu bằng "Bảng k trình bày".
+- Không theo: ẩn giới hạn khỏi phần mở đầu và tóm tắt, giọng quảng bá, tên hình đặt dưới hình. Luận văn phải nêu giới hạn và theo APA 7.
+
 ## 6. Cách phát biểu được phép
 
 | Được viết khi số liệu đạt | Không được viết |
@@ -119,3 +143,4 @@ Tiền lệ bắt buộc nêu ở mục 2.2: Lanham et al. (2023) đã can thi�
 ## 8. Thay đổi sau khi chốt
 
 - 28/12/2026: thêm mục 8.2, quy tắc 9, 14, 15 và bảng lập luận, sau khi đọc bộ skill Academic Research Skills (Wu, 2026, giấy phép CC BY-NC 4.0). Chỉ lấy cách làm, không chép nội dung.
+- 28/12/2026: thêm quy tắc 16, mục 5b và 5c, sau khi đọc Best-Paper-Writing-Skill (CC BY 4.0). Bản báo cáo đang viết là `docs/bao_cao_huong/bao_cao.tex`; mục chờ số liệu đánh dấu `%% MUC <mã> CHO` và công cụ kiểm tính là còn thiếu.

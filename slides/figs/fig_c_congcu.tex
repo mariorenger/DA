@@ -1,0 +1,27 @@
+% Hình 4. Giai đoạn 2 trên bảng số liệu: phiếu thật của Qwen3-8B cho bài điểm lo âu của CauSciBench.
+\begin{tikzpicture}[hinh]
+\node[de] at (0,2.65) {Đề bài}; \node[de] at (3.5,2.65) {1. Viết phiếu}; \node[de] at (8.55,2.65) {2. Kiểm phiếu bằng số liệu}; \node[de] at (14.4,2.65) {3. Tính};
+\draw[the] (0,-1.55) rectangle (2.8,2.4);
+\node[anchor=north west, align=left, font=\hcn] at (0.05,2.33) {Trị liệu làm điểm lo âu\\thay đổi bao nhiêu?};
+\begin{scope}[shift={(0.13,0.95)}]\foreach \r in {0,...,4} \foreach \k in {0,1,2} \fill[hNhat] (\k*0.86,-\r*0.42) rectangle ++(0.8,0.34);
+\foreach \k/\ten in {0/người,1/kỳ,2/điểm}{\fill[hVien] (\k*0.86,0) rectangle ++(0.8,0.34); \node[font=\hcn, anchor=base] at (\k*0.86+0.4,0.09) {\ten};}
+\foreach \r/\va/\vb/\vd in {1/1/0/20,2/1/1/12,3/2/0/18,4/2/1/15}{\node[font=\hcn] at (0.4,-\r*0.42+0.17) {\va}; \node[font=\hcn] at (1.26,-\r*0.42+0.17) {\vb}; \node[font=\hcn] at (2.12,-\r*0.42+0.17) {\vd};}\end{scope}
+\node[phu] at (1.4,-1.2) {số minh họa};
+\draw[the, draw=hMH!55, fill=hMH!7] (3.5,-1.55) rectangle (7.85,2.4);
+\foreach \y/\va/\vb in {2.0/{phương pháp}/did,1.45/{can thiệp}/{therapy\_enrolled},0.9/{kết quả}/{anxiety\_score},0.35/{thời điểm}/{post\_therapy},-0.2/{kiểm soát}/{stress\_level ...},-0.75/{mã đơn vị}/{participant\_id}} {\phieu{3.62}{\y}{\va}{\vb}}
+\draw[hSai, line width=1pt] (5.27,-0.75)--(7.55,-0.75);
+\node[phu] at (5.675,-1.2) {mô hình chỉ đọc đề, không tính};
+\draw[the, draw=hCT, fill=hCT!7, line width=1.1pt] (8.55,-1.55) rectangle (13.7,2.4);
+\begin{scope}[shift={(8.85,1.12)}]\draw[hVien, line width=0.6pt] (0,0)--(1.5,0); \draw[hXam!60, dashed] (0.75,-0.05)--(0.75,1.0);
+\foreach \x in {0.08,0.2,0.33,0.47,0.6} \fill[hXam] (\x,0.12) circle[radius=0.045]; \foreach \x in {0.88,1.0,1.14,1.28,1.42} \fill[hCT] (\x,0.85) circle[radius=0.045];\end{scope}
+\node[anchor=west, align=left, font=\hcn, inner sep=0pt] at (10.65,1.6) {\textbf{Dấu vết ngưỡng}\\$a(R)\geq 0{,}97$: đổi sang\\hồi quy gián đoạn};
+\begin{scope}[shift={(8.85,-0.75)}]\draw[hVien, line width=0.6pt] (0,0)--(1.5,0); \foreach \x in {0.35,1.15} \draw[hXam!60, dashed] (\x,0)--(\x,1.05);
+\draw[hXam, line width=0.9pt] (0.35,0.72)--(1.15,0.5); \draw[hCT, line width=0.9pt] (0.35,0.95)--(1.15,0.25); \foreach \x/\y/\mau in {0.35/0.72/hXam,1.15/0.5/hXam,0.35/0.95/hCT,1.15/0.25/hCT} \fill[\mau] (\x,\y) circle[radius=0.055];\end{scope}
+\node[anchor=west, align=left, font=\hcn, inner sep=0pt] at (10.65,-0.2) {\textbf{Dấu vết hai thời điểm}\\khác biệt kép có hai kỳ:\\bỏ mã đơn vị};
+\node[phu] at (11.1,-1.2) {không dùng đáp án};
+\draw[the, draw=hCT!55, fill=hCT!7] (14.4,-1.55) rectangle (16.6,2.4);
+\node[align=center, font=\hcn] at (15.5,1.6) {công thức\\khác biệt kép}; \node[font=\fontfamily{qhv}\fontsize{15}{16}\bfseries\selectfont] at (15.5,0.55) {5,35};
+\node[align=center, font=\hcn, text=hXam] at (15.5,-0.35) {đáp án đúng\\5,21};
+\foreach \va/\vb in {2.8/3.5,7.85/8.55,13.7/14.4} \draw[m] (\va,0.4)--(\vb,0.4);
+\node[mh] (dp) at (11.1,-2.25) {dự phòng: mô hình tự viết chương trình}; \draw[m, dashed, hXam] (15.5,-1.55)|-(dp.east); \node[phu, anchor=east, align=right] at (15.42,-1.88) {nếu không\\tính được};
+\end{tikzpicture}

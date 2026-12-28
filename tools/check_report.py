@@ -14,7 +14,7 @@ def arg(s, i):                                # the braced argument that starts 
     return s[i + 1:]
 def check(src, name="", known=None):
     slide = "documentclass" in src and "{beamer}" in src; E = []; body = src.split(r"\begin{document}")[-1]; at = lambda k: src[:src.index(body)].count("\n") + body[:k].count("\n") + 1
-    want = outline(slide); got = re.findall(r"^%% MUC (\d\.\d)", body, re.M); miss = [f"{a} {b}" for a, b in want if a not in got]
+    want = outline(slide); got = re.findall(r"^%% MUC (\d\.\d)(?! CHO)", body, re.M); miss = [f"{a} {b}" for a, b in want if a not in got]
     if miss: E.append(("1", "thiếu mục: " + "; ".join(miss)))
     if [g for g in got] != sorted(got): E.append(("1", "các mục sai thứ tự: " + " ".join(got)))
     text = re.sub(r"(?<!\\)%.*", "", body); at = lambda k: src[:src.index(body)].count("\n") + text[:k].count("\n") + 1
@@ -27,7 +27,7 @@ def check(src, name="", known=None):
     n = len(re.findall(r"—|–|(?<!-)---?(?!-)", re.sub(r"\\(?:cmidrule|draw|node|url)[^\n]*", "", prose)))
     if n: E.append(("3", f"{n} chỗ có gạch ngang dài"))
     if not re.search(r"\\input\{[^}]*tab_master", text): E.append(("4", "chưa lấy bảng ma trận từ tab_master.tex"))
-    known = numbers() if known is None else known; num = re.compile(r"(?<![\d.,])\d{1,3}\{?,\}?\d(?![\d,])|(?<![\d.,])\d{1,3}\.\d(?![\d.])"); parts = re.sub(r"\\(?:hspace|vspace|setlength|begin\{tabularx?\}|linespread|resizebox|includegraphics|addplot|Q|P)[^\n]*", "", prose)
+    known = numbers() if known is None else known; num = re.compile(r"(?<![\d.,])\d{1,3}\{?,\}?\d(?![\d,])|(?<![\d.,])\d{1,3}\.\d(?![\d.])"); parts = re.sub(r"\\(?:hspace|vspace|setlength|begin\{tabularx?\}|linespread|resizebox|includegraphics|addplot|Q|P)[^\n]*|\\dg\{[\d.]+\}|Llama-3\.1", "", prose)
     bad = sorted({v for v in (re.sub(r"[{}]", "", x).replace(",", ".") for x in num.findall(parts)) if v not in known}, key=float)
     if bad: E.append(("5", f"{len(bad)} số chưa có nguồn: " + " ".join(bad[:40]) + (" ..." if len(bad) > 40 else "")))
     for m in re.finditer(r"\\begin\{tabular[x]?\}.*?\\end\{tabular[x]?\}", text, re.S):
@@ -37,6 +37,8 @@ def check(src, name="", known=None):
         for m in re.finditer(re.escape(b), prose, re.I): E.append(("7", f"cụm không được dùng: {b}")); break
     for m in re.finditer(r"\\begin\{(table|figure)\}.*?\\end\{\1\}", text, re.S):
         if r"\caption" not in m[0]: E.append(("8", f"dòng {at(m.start())}: {m[1]} không có chú thích"))
+    old = sorted(set(re.findall(r"fig_(?!c_)\w+", re.sub(r"\\input\{[^}]*fig_td_macros\}", "", text)))) + ["hình vẽ ngay trong bài"] * bool(re.search(r"\\begin\{tikzpicture\}|\\includegraphics", text))
+    if old: E.append(("16", "hình không theo kiểu chung: " + ", ".join(old)))
     b = re.search(r"\\input\{[^}]*tai_lieu\}", text); L = re.findall(r"^\\tl (.*)$", text, re.M) or (re.findall(r"^\\tl (.*)$", open(f"{R}/docs/bao_cao_huong/tai_lieu.tex").read(), re.M) if b else [])
     if L:
         ref = {(re.match(r"[^,]+", l)[0], re.search(r"\((\d{4})\)", l)[1]) for l in L}; plain = re.sub(r"\\&", "&", main[0] + (main[1][ref_end:] if ref_end >= 0 else ""))
@@ -50,7 +52,7 @@ def numbers():
     f = f"{R}/docs/bang_tong_hop.md"
     if os.path.exists(f): K |= {x.replace(",", ".") for x in re.findall(r"\d+,\d", open(f).read())}
     f = f"{R}/docs/bao_cao_huong/so_lieu.csv"
-    if os.path.exists(f): K |= {r["gia_tri"].replace(",", ".") for r in csv.DictReader(open(f)) if r["nguon"].strip()}
+    if os.path.exists(f): K |= {r["gia_tri"].replace(",", ".").lstrip("-") for r in csv.DictReader(open(f)) if r["nguon"].strip()}
     return K
 if __name__ == "__main__":
     bad = 0

@@ -1,0 +1,32 @@
+%% Kiểu chung cho mọi hình của báo cáo và slide. Nạp một lần ở phần đầu tài liệu: \input{.../kieu_hinh}
+%% Quy ước màu, giống nhau ở mọi hình: xanh dương = mô hình ngôn ngữ, xanh lá = chương trình, xám = dữ kiện cho sẵn, cam = chỗ bị can thiệp hoặc chỗ sai.
+%% Nền nhạt = thành phần có sẵn, nền đậm chữ trắng = thành phần mới của luận văn. Bảng màu Okabe và Ito, đã qua kiểm mù màu.
+%% Hình vẽ đúng khổ 16,6 cm, chữ 8 pt, không phóng to thu nhỏ trong báo cáo.
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric}
+\definecolor{hMH}{RGB}{0,114,178}\definecolor{hCT}{RGB}{0,138,100}\definecolor{hSai}{RGB}{213,94,0}
+\definecolor{hXam}{RGB}{107,114,128}\definecolor{hNhat}{RGB}{243,244,246}\definecolor{hVien}{RGB}{203,208,216}\definecolor{hMuc}{RGB}{31,41,55}
+\newcommand{\hc}{\fontfamily{qhv}\fontsize{8}{10}\selectfont}
+\newcommand{\hcn}{\fontfamily{qhv}\fontsize{7}{8.6}\selectfont}
+\newcommand{\hcd}{\fontfamily{qhv}\fontsize{8.6}{10.6}\bfseries\selectfont}
+\newcommand{\hm}{\fontfamily{qcr}\fontsize{7.2}{9.4}\selectfont}
+\tikzset{
+  hinh/.style={x=1cm, y=1cm, every node/.append style={font=\hc, text=hMuc}, line cap=round, line join=round},
+  o/.style={rounded corners=2.2pt, align=center, inner xsep=5pt, inner ysep=4pt, minimum height=0.72cm, line width=0pt},
+  xam/.style={o, fill=hNhat},
+  mh/.style={o, fill=hMH!13},
+  ct/.style={o, fill=hCT!14},
+  sai/.style={o, fill=hSai!15},
+  mhm/.style={o, fill=hMH, text=white},
+  ctm/.style={o, fill=hCT, text=white},
+  trong/.style={o, draw=hVien, dashed, line width=0.6pt, fill=white, text=hXam},
+  the/.style={rounded corners=3pt, draw=hVien, line width=0.6pt, fill=white},
+  bien/.style={circle, fill=white, draw=hMuc!75, line width=0.7pt, minimum size=0.62cm, inner sep=0pt, font=\hc},
+  m/.style={-{Stealth[length=1.9mm,width=1.7mm]}, line width=0.75pt, hMuc!70, shorten >=1.2pt, shorten <=1.2pt},
+  mnhat/.style={m, hVien},
+  mdo/.style={m, hSai, line width=1.5pt, -{Stealth[length=2.6mm,width=2.4mm]}},
+  phu/.style={font=\hcn, text=hXam, align=center},
+  de/.style={font=\hcd, anchor=base west, inner sep=0pt},
+  moc/.style={circle, fill=hSai, text=white, font=\hcn\bfseries, inner sep=0pt, minimum size=0.46cm},
+}
+%% Một dòng của phiếu đặc tả: x, y, tên mục, giá trị
+\newcommand{\phieu}[4]{\node[anchor=west, font=\hcn, text=hXam, inner sep=0pt] at (#1,#2) {#3}; \node[anchor=west, font=\hm, inner sep=0pt] at ($(#1,#2)+(1.7,0)$) {#4};}

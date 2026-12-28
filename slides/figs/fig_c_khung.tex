@@ -1,0 +1,19 @@
+% Hình 2. Khung chung: bốn mắt xích, ba giai đoạn khác nhau ở chỗ ai thực hiện từng bước nối.
+\begin{tikzpicture}[hinh]
+\foreach \x/\t in {4.2/{Đồ thị trong đề},7.9/{Công thức viết ra},11.6/{Kết quả tính},15.1/{Đáp án}} \node[font=\hcd] at (\x,3.15) {\t};
+\begin{scope}[shift={(3.72,2.15)}]\foreach \n/\x/\y in {a/0/0,b/0.95/0,c/0/0.55,d/0.95/0.55} \node[circle, fill=hMuc!75, inner sep=1.5pt] (\n) at (\x,\y) {}; \draw[m] (c)--(a); \draw[m] (c)--(d); \draw[m] (d)--(b); \draw[m] (a)--(b);\end{scope}
+\node at (7.9,2.42) {$\sum_{w} P(w)\,\Delta_w$}; \node at (11.6,2.42) {$-0{,}051$}; \node at (15.1,2.42) {Không};
+\foreach \y in {0.75,-1.05,-2.85} \fill[hNhat, rounded corners=3pt] (0,\y-0.72) rectangle (16.6,\y+0.72);
+\foreach \y/\a/\b in {0.75/{Giai đoạn 1}/{chẩn đoán},-1.05/{Giai đoạn 2}/{công cụ làm hộ},-2.85/{Giai đoạn 3}/{mô hình tự suy luận}} \node[anchor=west, align=left] at (0.12,\y) {\textbf{\a}\\[-1pt]{\hcn\textcolor{hXam}{\b}}};
+\foreach \y in {0.75,-1.05,-2.85} {\foreach \x in {4.2,7.9,11.6,15.1} \fill[hMuc!75] (\x,\y) circle[radius=0.075]; \foreach \a/\b in {4.2/7.9,7.9/11.6,11.6/15.1} \draw[m] (\a+0.1,\y)--(\b-0.1,\y);}
+\node[mh] at (6.0,0.75) {tự chọn}; \node[mh] at (9.7,0.75) {tự tính}; \node[mh] at (13.3,0.75) {trả lời};
+\node[ct] at (6.0,-1.05) {quy tắc đồ thị}; \node[ct] at (9.7,-1.05) {tính}; \node[ct] at (13.3,-1.05) {so dấu};
+\node[mhm] at (6.0,-2.85) {tìm kiếm viết ra}; \node[mh] at (9.7,-2.85) {tự tính}; \node[mh] at (13.3,-2.85) {trả lời};
+\node[mh, minimum height=0.6cm, inner xsep=4pt] (doc) at (3.35,-1.05) {đọc}; \draw[m] (doc)--(4.13,-1.05);
+\foreach \x/\t in {4.2/1,7.9/2,11.6/3} \node[moc] at (\x,1.38) {T\t};
+\begin{scope}[shift={(0.1,-4.0)}]
+\node[mh, minimum height=0.32cm, minimum width=0.55cm] at (0.3,0) {}; \node[anchor=west, font=\hcn] at (0.62,0) {mô hình ngôn ngữ};
+\node[ct, minimum height=0.32cm, minimum width=0.55cm] at (3.75,0) {}; \node[anchor=west, font=\hcn] at (4.07,0) {chương trình};
+\node[mhm, minimum height=0.32cm, minimum width=0.55cm] at (6.6,0) {}; \node[anchor=west, font=\hcn] at (6.92,0) {thành phần mới};
+\node[moc] at (9.75,0) {T}; \node[anchor=west, font=\hcn] at (10.02,0) {chỗ đặt phép thử T1, T2, T3};\end{scope}
+\end{tikzpicture}

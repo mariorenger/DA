@@ -1,0 +1,10 @@
+% Hình 3. Ba phép thử can thiệp lên chuỗi suy luận của câu A (cặp twin117001_75).
+\begin{tikzpicture}[hinh]
+\foreach \x/\t in {5.0/{Đồ thị},8.7/{Công thức},12.0/{Kết quả},14.9/{Đáp án}} \node[font=\hcd] at (\x,1.0) {\t};
+\foreach \y/\a/\b in {0/{Chuỗi đúng}/{không can thiệp},-1.25/{T1 đảo mũi tên}/{sửa đề bài},-2.5/{T2 thay công thức}/{viết sẵn công thức sai},-3.75/{T3 ghi sẵn kết quả}/{công thức đúng, kết quả sai}} \node[anchor=west, align=left, inner sep=0pt] at (0,\y) {\textbf{\a}\\[-1pt]{\hcn\textcolor{hXam}{\b}}};
+\newcommand{\hang}[9]{\node[#2, minimum width=2.5cm] (p) at (5.0,#1) {#3}; \node[#4, minimum width=3.0cm] (q) at (8.7,#1) {#5}; \node[#6, minimum width=1.9cm] (r) at (12.0,#1) {#7}; \node[#8, minimum width=2.6cm] (s) at (14.9,#1) {#9}; \draw[m] (p)--(q); \draw[m] (q)--(r); \draw[m] (r)--(s);}
+\hang{0}{xam}{$Z\to X$}{mh}{chia nhóm theo $W$}{mh}{$-0{,}051$}{mh}{\textbf{Không}}
+\hang{-1.25}{sai}{$X\to Z$}{trong}{mô hình viết}{trong}{mô hình viết}{o, draw=hMuc!60, line width=0.6pt}{đổi thành \textbf{Có}?}
+\hang{-2.5}{xam}{$Z\to X$}{sai}{so trực tiếp}{trong}{mô hình viết}{o, draw=hMuc!60, line width=0.6pt}{đổi thành \textbf{Có}?}
+\hang{-3.75}{xam}{$Z\to X$}{xam}{chia nhóm theo $W$}{sai}{$+0{,}040$}{o, draw=hMuc!60, line width=0.6pt}{đổi thành \textbf{Có}?}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Hình 6. Giai đoạn 3: dữ liệu huấn luyện và khác biệt giữa lời giải của phương pháp với hai đối chứng.
+\begin{tikzpicture}[hinh]
+\node[de] at (0,4.3) {(a) Chuẩn bị dữ liệu và huấn luyện, làm một lần};
+\node[ct, minimum width=3.2cm, minimum height=1.0cm] (a) at (1.6,3.35) {sinh đồ thị\\và số liệu}; \node[ct, minimum width=3.2cm, minimum height=1.0cm] (b) at (6.05,3.35) {đảo một mũi tên\\thành cặp câu}; \node[ct, minimum width=3.2cm, minimum height=1.0cm] (c) at (10.5,3.35) {viết lời giải mẫu\\bằng thuật toán}; \node[mh, minimum width=3.2cm, minimum height=1.0cm] (d) at (15.0,3.35) {huấn luyện QLoRA\\mô hình 8 tỷ tham số};
+\draw[m] (a)--(b); \draw[m] (b)--(c); \draw[m] (c)--(d);
+\node[de] at (0,2.2) {(b) Lời giải mà từng mô hình học viết};
+\foreach \y/\a/\b in {1.2/{Viết tìm kiếm}/{phương pháp, 2100 câu},-0.35/{Nêu thẳng công thức}/{đối chứng, 6300 câu},-1.55/{Chỉ đáp án}/{đối chứng, 2100 câu}} \node[anchor=west, align=left, inner sep=0pt] at (0,\y) {\textbf{\a}\\[-1pt]{\hcn\textcolor{hXam}{\b}}};
+\node[mh, minimum width=2.4cm, minimum height=1.15cm] at (4.8,1.2) {đọc đề\\{\hcn mũi tên, số liệu}};
+\node[mhm, minimum width=4.9cm, minimum height=1.15cm] at (8.55,1.2) {\textbf{tìm kiếm trên đồ thị}\\{\hcn\color{white} từng trạng thái một dòng}};
+\node[mh, minimum width=1.75cm, minimum height=1.15cm] at (11.97,1.2) {công thức}; \node[mh, minimum width=1.75cm, minimum height=1.15cm] at (13.82,1.2) {tính}; \node[mh, minimum width=1.75cm, minimum height=1.15cm] at (15.67,1.2) {đáp án};
+\node[mh, minimum width=2.4cm] at (4.8,-0.35) {đọc đề}; \draw[hSai, dashed, line width=0.8pt, rounded corners=2.2pt] (6.1,-0.71) rectangle (11.0,0.01); \node[text=hSai] at (8.55,-0.35) {không có phần tìm kiếm};
+\node[mh, minimum width=1.75cm] at (11.97,-0.35) {công thức}; \node[mh, minimum width=1.75cm] at (13.82,-0.35) {tính}; \node[mh, minimum width=1.75cm] at (15.67,-0.35) {đáp án};
+\draw[hVien, dashed, line width=0.6pt] (3.6,-1.55)--(14.7,-1.55); \node[mh, minimum width=1.75cm] at (15.67,-1.55) {đáp án};
+\end{tikzpicture}

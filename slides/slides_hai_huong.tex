@@ -11,7 +11,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\input{figs/kieu_hinh}
 \graphicspath{{../paper/report/figs/}}
 
 \definecolor{ink}{HTML}{1F2937}
@@ -144,17 +144,17 @@ Cỡ sỏi là \textbf{biến gây nhiễu}. Muốn công bằng, ta so trong t�
 \chot{Hình vẽ các mũi tên từ nguyên nhân tới kết quả gọi là đồ thị nhân quả. Các con số trong bảng không cho biết chiều của mũi tên.}
 \end{frame}
 
-\begin{frame}{Hai hướng khác nhau ở chỗ ai làm phần suy luận}
-\hinh{Các bước của hai hướng}
-\centering\resizebox{0.90\textwidth}{!}{\input{figs/fig_h_haihuong}}
+\begin{frame}{Các giai đoạn khác nhau ở chỗ ai làm phần suy luận}
+\hinh{Ba giai đoạn khác nhau ở chỗ ai thực hiện từng bước nối}
+\centering\resizebox{0.86\textwidth}{!}{\input{figs/fig_c_khung}}
 \par\raggedright\vspace{3pt}\small
-Hướng thứ nhất dùng khi có bảng số liệu nhiều dòng. Hướng thứ hai dùng khi đề đã nêu bằng lời các quan hệ và xác suất. Người dùng không phải vẽ đồ thị trước. Mỗi lần trả lời chỉ cần một mô hình ngôn ngữ.
+Giai đoạn 1 kiểm tra từng mắt xích của mô hình chưa huấn luyện. Giai đoạn 2 là hướng thứ nhất, giao phần tính nhân quả cho chương trình. Giai đoạn 3 là hướng thứ hai, dạy mô hình tự viết ra phép tìm kiếm.
 \end{frame}
 
 \section{Hướng thứ nhất: mô hình đọc đề, công cụ kiểm và tính}
 \begin{frame}{Ba bước của hướng thứ nhất}
-\hinh{Mô hình viết phiếu, chương trình kiểm phiếu rồi tính}
-\centering\resizebox{0.90\textwidth}{!}{\input{figs/fig_h_arch1}}
+\hinh{Chương trình sửa phiếu của mô hình dựa vào dấu vết trong số liệu}
+\centering\resizebox{\textwidth}{!}{\input{figs/fig_c_congcu}}
 \chot{Mô hình ngôn ngữ đọc đề tốt nhưng hay tính sai hoặc chọn sai công thức. Vì vậy mô hình chỉ ghi ra phiếu đặc tả, còn chương trình kiểm và tính.}
 \end{frame}
 
@@ -248,8 +248,8 @@ Trên 124 câu từ các bài báo thật (Sawarni et al., 2026), mô hình vi�
 
 \section{Hướng thứ hai: mô hình tự suy luận}
 \begin{frame}{Dạy mô hình trình bày lời giải thay vì chỉ ghi công thức}
-\hinh{Quy trình huấn luyện và trả lời}
-\centering\resizebox{0.90\textwidth}{!}{\input{figs/fig_h_arch2}}
+\hinh{Hai mô hình chỉ khác nhau ở phần tìm kiếm trên đồ thị}
+\centering\resizebox{0.83\textwidth}{!}{\input{figs/fig_c_huanluyen}}
 \par\raggedright\vspace{4pt}\small
 Ở hướng này không có công cụ. Mô hình viết lời giải gồm ba phần: đọc đề, tìm kiếm trên đồ thị, tính toán. Phần tìm kiếm là nơi mô hình xét từng mũi tên để quyết định chia nhóm theo biến nào.
 \chot{Điều cần kiểm chứng là phần tìm kiếm có giúp mô hình suy luận nhân quả hay không. Muốn vậy cần một bài kiểm tra mà nhìn vào con số không giúp được gì.}
@@ -278,14 +278,14 @@ Chênh lệch & +24 & $-$32 & \textbf{+4} \\\bottomrule
 \end{frame}
 
 \begin{frame}{Hai câu song sinh chỉ khác nhau ở một mũi tên}
-\hinh{Cùng số liệu, đảo một mũi tên thì đáp án đổi}
-\centering\resizebox{0.68\textwidth}{!}{\input{figs/fig_h_cap}}
+\hinh{Đảo một mũi tên thì đáp án đổi, dù mọi con số giữ nguyên}
+\centering\resizebox{0.74\textwidth}{!}{\input{figs/fig_c_cap}}
 \par\raggedright\vspace{3pt}\small
 Ở câu A, người ngủ đủ vừa chịu tập vừa tỉnh táo, nên phải so trong từng nhóm tỉnh táo. Ở câu B, tỉnh táo là hệ quả của việc tập, nên không được chia nhóm theo nó.
 
 \vspace{4pt}
 \textbf{Mệnh đề 1.} Nếu $Z$ và $X$ có cùng các nguyên nhân trực tiếp khác, đảo mũi tên $Z\to X$ không làm đổi bất kỳ xác suất quan sát nào (Chickering, 1995).
-\chot{Mô hình chỉ được điểm khi đúng cả hai câu. Cách giải chỉ nhìn con số được 0 điểm, đoán ngẫu nhiên được khoảng 25\%.}
+\chot{Chỉ tính điểm khi đúng cả hai câu: chỉ nhìn con số được 0, đoán ngẫu nhiên được khoảng 25\%.}
 \end{frame}
 
 \begin{frame}{Bốn quy tắc dò trên đồ thị}
@@ -306,9 +306,9 @@ Câu hỏi cần trả lời: nếu chia nhóm theo biến $S$, có còn con đ�
 \end{frame}
 
 \begin{frame}{Áp dụng bốn quy tắc cho câu A}
-\hinh{Hai lần dò trên câu A}
-\centering\resizebox{0.88\textwidth}{!}{\input{figs/fig_h_search}}
-\ghichu{Nét đứt là đường dò, khung xanh lá là biến được chọn để chia nhóm. Mũi tên nhạt đi ra khỏi $X$ là tác động cần đo nên không dùng khi dò.}
+\hinh{Chia nhóm theo $W$ chặn được đường gây nhiễu của câu A}
+\centering\resizebox{\textwidth}{!}{\input{figs/fig_c_timkiem}}
+\ghichu{Mũi tên cam đánh số là các bước dò, vòng xanh là biến được chia nhóm. Mũi tên nhạt đi ra khỏi $X$ là tác động cần đo nên không dùng khi dò.}
 \par\raggedright\vspace{6pt}\small
 \textbf{Không chia nhóm.} Từ việc tập đi ngược lên ngủ đủ, xuống tỉnh táo rồi tới thi đạt. Còn đường gây nhiễu, nên so trực tiếp là sai.
 
@@ -375,12 +375,19 @@ Mô hình đối chứng, học 2100 câu và bản học 6300 câu & có & \tex
 \end{frame}
 
 \begin{frame}{Có viết phần tìm kiếm thì đúng nhiều cặp hơn hẳn}
-\hinh{Số cặp đúng cả hai câu trên 100 cặp của mỗi tập giữ kín}
-\centering\resizebox{0.62\textwidth}{!}{\input{figs/fig_h_e2e}}
-\ghichu{Cặp khó là những cặp mà mẹo đơn giản mạnh nhất em biết luôn trả lời sai.}
+\hinh{Viết ra phép tìm kiếm giúp mô hình đúng nhiều cặp hơn hẳn}
+\centering\resizebox{\textwidth}{!}{\input{figs/fig_c_ketqua}}
+\ghichu{Số cặp đúng cả hai câu trên 100 cặp mỗi tập, kèm khoảng tin cậy 95\%. Cặp khó là những cặp mà mẹo đơn giản mạnh nhất em biết luôn trả lời sai.}
 \par\raggedright\small\vspace{2pt}
-So với đối chứng học gấp ba số câu, mức hơn trên cặp chính là 43 điểm \ci{31}{55} ở Qwen3-8B và 59 điểm \ci{48}{69} ở Llama.
+So với đối chứng học gấp ba số câu, mức hơn trên cặp chính là 43 điểm \ci{31}{54} ở Qwen3-8B và 59 điểm \ci{48}{69} ở Llama.
 \chot{Ở 71 và 64 cặp, đối chứng trả lời hai câu giống hệt nhau, tức không nhận ra mũi tên đã đổi chiều.}
+\end{frame}
+
+\begin{frame}{Mức hơn đến từ bước chọn công thức}
+\hinh{Khác biệt nằm ở bước chọn công thức, không ở bước đọc hay bước tính}
+\centering\resizebox{\textwidth}{!}{\input{figs/fig_c_babuoc}}
+\ghichu{Phần trăm trên 200 câu của các cặp chính. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đề. Trục tung bắt đầu từ 40.}
+\chot{Khi đã đọc đúng đề, đối chứng chỉ chọn đúng công thức ở khoảng một nửa số câu.}
 \end{frame}
 
 \section{So sánh và kết luận}
