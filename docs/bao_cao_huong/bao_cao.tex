@@ -382,7 +382,7 @@ Thuật toán~\ref{alg:search} gộp các quy tắc trên. Mỗi trạng thái g
 Thuật toán~\ref{alg:search} trả về hợp lệ khi và chỉ khi $S$ thỏa tiêu chuẩn cửa sau của Pearl (2009). Mỗi lần kiểm tra xét không quá hai lần số biến.
 \end{md}
 
-Mệnh đề cho hai bảo đảm. Lời giải mẫu luôn đúng, vì thuật toán là một dạng của Bayes-ball (Shachter, 1998). Lời giải mẫu cũng luôn ngắn, vì số dòng chỉ tăng tỷ lệ với số biến. Bảo đảm thứ hai là lý do chọn cách ghi theo trạng thái thay vì liệt kê mọi đường đi, vốn có thể dài theo hàm mũ. Mỗi dòng chỉ cần nhìn lại một trạng thái trước đó và các mũi tên của một biến, nên luận văn đặt giả thuyết rằng mô hình học quy tắc của từng dòng trên đồ thị nhỏ rồi áp dụng cho đồ thị lớn hơn. Giả thuyết này chưa được kiểm chứng riêng, vì phép so sánh với lời giải liệt kê mọi đường đi chưa được thực hiện.
+Mệnh đề cho hai bảo đảm. Lời giải mẫu luôn đúng, vì thuật toán là một dạng của Bayes-ball (Shachter, 1998). Lời giải mẫu cũng luôn ngắn, vì số dòng chỉ tăng tỷ lệ với số biến. Bảo đảm thứ hai là lý do chọn cách ghi theo trạng thái thay vì liệt kê mọi đường đi, vốn có thể dài theo hàm mũ. Mỗi dòng chỉ cần nhìn lại một trạng thái trước đó và các mũi tên của một biến, nên luận văn đặt giả thuyết rằng mô hình học quy tắc của từng dòng trên đồ thị nhỏ rồi áp dụng cho đồ thị lớn hơn. Phép so sánh với cách liệt kê đường đi ở mục~\ref{sec:kq3} ủng hộ giả thuyết này.
 
 %% MUC 6.2
 \subsection{Huấn luyện và đối chứng}\label{sec:hl}
@@ -463,6 +463,24 @@ Mô hình trả lời ngược con số & Tỷ lệ đúng trên câu đồng th
 \end{tabularx}
 \ghichu{Mức hơn tính bằng điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \end{table}
+
+\textbf{Cách ghi phép tìm kiếm ảnh hưởng tới khả năng làm trên đồ thị lớn.} Lời giải cũng có thể liệt kê mọi đường gây nhiễu trong một dòng rồi mới kết luận, thay vì ghi từng trạng thái. Hai cách ghi được so trên một dạng câu đơn giản hơn, trong đó mô hình chỉ phải chọn cách hiệu chỉnh đúng mà không phải tính. Cả hai học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến; ở đồ thị 7 đến 10 biến, chúng chỉ được dạy chép lại đồ thị. Khi đồ thị lớn hơn lúc học, mức hơn của cách ghi trạng thái tăng từ 12,0 lên 29,3 điểm (Bảng~\ref{tab:cachghi}).
+
+\begin{table}[!htb]\centering\small
+\caption{Ghi từng trạng thái giữ được kết quả trên đồ thị lớn hơn cách liệt kê đường đi}\label{tab:cachghi}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Đồ thị dùng để chấm & Ghi trạng thái & Liệt kê đường đi & Mức hơn \\
+\midrule
+4 đến 6 biến, bằng lúc học & 95,3 \cih{89,5}{100,0} & 83,3 \cih{74,6}{92,3} & 12,0 \cih{4,7}{18,2} \\
+7 đến 10 biến & 79,3 \cih{72,7}{85,3} & 50,0 \cih{42,0}{58,0} & \textbf{29,3} \cih{20,0}{38,7} \\
+7 đến 10 biến, đồ thị được chép sẵn & 92,0 \cih{85,3}{97,3} & 45,3 \cih{34,7}{56,0} & \textbf{46,7} \cih{34,7}{58,7} \\
+\bottomrule
+\end{tabularx}
+\ghichu{Phần trăm cặp đúng cả hai câu của Qwen3-8B trên tập phát triển, một lần huấn luyện. Hai dòng đầu có 150 cặp, dòng cuối có 75 cặp đầu của dòng thứ hai. Hai câu của mỗi cặp khác nhau một mũi tên và không có số liệu.}
+\end{table}
+
+Dòng cuối của bảng loại trừ khả năng mức hơn đến từ việc đọc đề. Khi đồ thị được chép sẵn đúng, cách ghi trạng thái tăng lên 92,0\%, còn cách liệt kê vẫn ở 45,3\%, nên chỗ hỏng của nó là chính bước liệt kê. Kết quả này mới có ở một mô hình với một lần huấn luyện, và chưa được lặp lại trên câu hỏi có tính toán.
 
 \textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính, vì đối chứng nêu thẳng công thức cũng đạt 84,8\% và 81,2\%. Phép tìm kiếm hơn đối chứng này 9,1 điểm ở Llama-3.1-8B, còn mức hơn 4,1 điểm ở Qwen3-8B chưa đủ để kết luận (Bảng~\ref{tab:ctloai}).
 

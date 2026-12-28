@@ -467,6 +467,21 @@ Phần từ công thức tới đáp án không còn là chỗ hỏng sau khi hu
 \chot{Mô hình vẫn tính theo công thức bị thay dù phần tìm kiếm phía trên nói khác, tức nó chưa tự kiểm tra lại.}
 \end{frame}
 
+\begin{frame}{Ghi từng trạng thái giúp mô hình làm được đồ thị lớn hơn}
+\bang{Hai cách ghi cùng một phép tìm kiếm, Qwen3-8B}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
+Đồ thị dùng để chấm & Ghi trạng thái & Liệt kê đường đi & Mức hơn \\\midrule
+4 đến 6 biến, bằng lúc học & 95,3 \ci{89{,}5}{100{,}0} & 83,3 \ci{74{,}6}{92{,}3} & 12,0 \ci{4{,}7}{18{,}2} \\
+7 đến 10 biến & 79,3 \ci{72{,}7}{85{,}3} & 50,0 \ci{42{,}0}{58{,}0} & \textbf{29,3} \ci{20{,}0}{38{,}7} \\
+7 đến 10 biến, đồ thị được chép sẵn & 92,0 \ci{85{,}3}{97{,}3} & 45,3 \ci{34{,}7}{56{,}0} & \textbf{46,7} \ci{34{,}7}{58{,}7} \\\bottomrule
+\end{tabularx}
+\ghichu{Phần trăm cặp đúng cả hai câu trên tập phát triển, một lần huấn luyện. Hai dòng đầu có 150 cặp, dòng cuối có 75 cặp. Câu hỏi chỉ yêu cầu chọn cách hiệu chỉnh, không có số liệu.}
+\vspace{4pt}\small
+Hai cách ghi học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến. Ở đồ thị lớn hơn, chúng chỉ được dạy chép lại đồ thị. Cho sẵn đồ thị đúng cũng không cứu được cách liệt kê, nên chỗ hỏng của nó là bước liệt kê, không phải bước đọc đề.
+\chot{Ở Qwen3-8B, lời giải gồm những bước nhỏ dùng lại được trên đồ thị lớn hơn lúc học tốt hơn hẳn cách liệt kê.}
+\end{frame}
+
 \begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}
 \bang{Mức hơn của phép tìm kiếm nằm ở nhóm câu hỏi về việc chọn biến}
 \scriptsize\renewcommand{\arraystretch}{1.12}

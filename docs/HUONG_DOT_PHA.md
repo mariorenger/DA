@@ -164,3 +164,6 @@ Thứ tự, mỗi việc đăng ký trong REVIEW.md trước khi chạy:
 - Round 121 đạt ở cả bốn mô hình đã huấn luyện: đáp án đi theo dòng công thức ở 96,5 đến 100,0% số câu. Dòng công thức khớp với kết luận của phần tìm kiếm mà mô hình tự viết ở 96,0% (Qwen3-8B) và 98,7% (Llama), đây là tương quan chứ chưa phải can thiệp.
 - Điểm yếu mới biết: mô hình không phát hiện công thức mâu thuẫn với phần tìm kiếm; Qwen3-8B bỏ phần tìm kiếm ở 73 trên 400 câu. Cho mô hình tự đối chiếu công thức với phần tìm kiếm là một thành phần có thể thêm vào phương pháp.
 - Round 122 đã có bộ sinh qua cổng mới. Định nghĩa cổng được đổi sau khi cổng đầu trượt, phải nêu khi báo cáo.
+
+## Cập nhật 28/12/2026, 19:20 UTC: cách ghi phép tìm kiếm
+Mục 5 của danh sách việc cho bài báo đã có phép so đăng ký trước ở Round 111 (H-111c), bị bỏ sót khi viết danh sách. Tính lại theo đúng dữ liệu gốc (`tools/r111_path_vs_state.py`): ghi trạng thái hơn liệt kê đường 12,0 điểm [4,7; 18,2] ở cỡ đã học, 29,3 [20,0; 38,7] ở đồ thị 7 đến 10 biến, và 46,7 [34,7; 58,7] khi đồ thị được chép sẵn đúng. Vì vậy lợi thế nằm ở bước suy luận chứ không ở bước đọc. Giới hạn: Qwen3-8B, một lần huấn luyện, tập phát triển, câu chọn phương pháp không có số liệu.
