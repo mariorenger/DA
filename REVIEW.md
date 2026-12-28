@@ -3110,3 +3110,13 @@ Hypotheses, each for both models, pair accuracy on main, bootstrap over pairs:
 Reading fixed in advance. `read` with the program will probably beat `local`; the claim of stage 3 is then how much of the distance from `cot` to the tool is closed without a tool, never that the model is better than the program. If H-118d fails, the contribution of stage 3 is the written search format and not the training. If H-118b fails, choosing the formula is not the only missing step in untrained models and the frame must say so. `icl_local` minus `icl_direct` shows whether the format helps without training; no threshold.
 
 Analysis `tools/analyze_r118.py`, written before any output and tried on fabricated outputs. Kernel R118_a on mario123475, estimate 3.0 h. After it, one training round on questions whose valid set needs two variables, if its CPU gate is passed.
+
+## Round 119 (28/12/2026): completing the common matrix, inference only, no new hypothesis
+
+Why. The user asks that the whole report uses the same models and the same data sets. `docs/quy_trinh_danh_gia.md` fixes them, before any Round 118 output was read: two models, five methods, four columns (main, hard, agree, CLADDER 660), one adapter per method and model. `tools/master_table.py` reads `results/manifest.csv` and produces every number of the main tables. 20 of 40 cells were empty; Round 118 fills 12, this round the other 8.
+
+- R119_a, mario123475: answer-only adapters of Round 115 (Llama seed 0, Qwen3-8B seed 1) on the opened Round 117 pairs, with the same check of 20 saved development answers; `direct3` of Llama on the 660 CLADDER questions.
+- R119_b, m81extend: `direct3` of Qwen3-8B on the same 660 questions.
+- R119_c, m81extend: Llama on CauSciBench 111, arms `pot`, `spec`, `pot_sc` as for Qwen3-8B in Rounds 68 and 72. Until now this set had only Qwen models. The verifier is applied on CPU afterwards with the unchanged thresholds. Reported whatever the outcome.
+
+No threshold is set. The results are descriptive and every cell is reported. Estimate 2.0, 1.2 and 1.0 h.

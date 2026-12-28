@@ -1420,6 +1420,17 @@ NOTEBOOKS = {
     "g": {"0": [("at_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
           "1": [("at_q3_ans_s1", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "1", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))]},
 }""",
+    "R119_a": """{
+    "g": {"0": [("s119_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "24", "--fmt", "ans", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_ans/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_ans/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0")),
+                ("s119_q3_ans", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "24", "--fmt", "ans", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_ans_s1/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_ans_s1/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
+          "1": [("cl660_llama_direct3", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_direct3/adapter/adapter_config.json", "--cladder_from", "440", "--cladder_n", "660"))]},
+}""",
+    "R119_b": """{
+    "g": {"0": [("cl660_q3_direct3", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_direct3/adapter/adapter_config.json", "--cladder_from", "440", "--cladder_n", "660"))]},
+}""",
+    "R119_c": """{
+    "g": {"0,1": [("llama_causci", "NousResearch/Meta-Llama-3.1-8B-Instruct", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec", "pot_sc"))]},
+}""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
                   ("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ()),
@@ -1556,7 +1567,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118", "R119_c")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def module_list():
@@ -1601,10 +1612,14 @@ def build_one(name, phases):
     for m in module_list():   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
-    if name.startswith(("R66", "R68", "R72")):                      # the metadata of the tabular items (258 kB) goes along as a data file
+    if name.startswith(("R66", "R68", "R72", "R119_c")):                      # the metadata of the tabular items (258 kB) goes along as a data file
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
+    if name.startswith("R119_a"):                                    # the opened Round 117 pairs, unpacked next to the package
+        import base64
+        blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
+        cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
     if name.startswith("R118"):                                      # the opened Round 117 questions and the worked examples (150 kB)
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()

@@ -209,3 +209,6 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 26/12 | m81extend | llm-causal-r117a (R117_q3) | 9,6 | 9,2 | Round 117: Qwen3-8B direct với gấp ba số câu, local cân bằng collider_bias, đánh giá trên tập niêm phong mới (local, direct, direct3) |
 | 26/12 | mario123475 | llm-causal-r117b (R117_llama) | 8,8 | 8,0 | Round 117: như trên với Llama-3.1-8B |
 | 28/12 | mario123475 | llm-causal-r118a (R118_a) | 3,0 | | Round 118, chỉ suy luận: Qwen3-8B và Llama-3.1-8B chưa huấn luyện trên câu hỏi của Round 117, năm cách hỏi, thêm thinking cho Qwen3-8B (vLLM, hai GPU) |
+| 28/12 | mario123475 | llm-causal-r119a (R119_a) | 2,0 | | Round 119, chỉ suy luận: huấn luyện chỉ đáp án trên cặp Round 117, `direct3` của Llama trên 660 câu CLADDER |
+| 28/12 | m81extend | llm-causal-r119b (R119_b) | 1,2 | | Round 119: `direct3` của Qwen3-8B trên 660 câu CLADDER |
+| 28/12 | m81extend | llm-causal-r119c (R119_c) | 1,0 | | Round 119: Llama trên CauSciBench 111 câu, cùng ba cách làm với Qwen3-8B (vLLM, hai GPU) |
