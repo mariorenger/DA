@@ -398,19 +398,20 @@ Trên cặp chính, mức hơn là 43,0 điểm \ci{31{,}0}{54{,}0} ở Qwen3-8B
 \chot{Khi đã đọc đúng đề, đối chứng chỉ chọn đúng công thức ở khoảng một nửa số câu.}
 \end{frame}
 
-\begin{frame}{Mức cải thiện giữ được trên câu hỏi do người khác xây dựng}
-\bang{Tỷ lệ câu đúng trên 660 câu CLADDER sau huấn luyện}
+%% CHO Round 119_d: thêm Llama
+\begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}
+\bang{Tỷ lệ câu đúng của Qwen3-8B trên CLADDER sau huấn luyện}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
-Cách huấn luyện & Qwen3-8B & Llama-3.1-8B \\\midrule
-Chỉ đáp án, 6000 câu & 73,3 \ci{69{,}5}{77{,}2} & 70,6 \ci{65{,}1}{75{,}2} \\
-Viết tìm kiếm, 2100 câu & \textbf{88,9} \ci{85{,}3}{92{,}1} & \textbf{90,3} \ci{87{,}7}{92{,}5} \\\midrule
-Mức hơn & +15,6 \ci{11{,}2}{20{,}2} & +19,7 \ci{15{,}2}{24{,}9} \\\bottomrule
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
+ & Cả 660 câu & 107 câu chọn biến & 553 câu còn lại \\\midrule
+Nêu thẳng công thức, 6300 câu & 84,8 \ci{78{,}6}{89{,}3} & 52,3 \ci{36{,}8}{65{,}5} & 91,1 \ci{86{,}8}{94{,}3} \\
+Viết tìm kiếm, 2100 câu & 88,9 \ci{85{,}3}{92{,}1} & \textbf{100,0} & 86,8 \ci{82{,}4}{90{,}6} \\\midrule
+Mức hơn & +4,1 \ci{$-$0{,}7}{11{,}0} & \textbf{+47,7} \ci{34{,}5}{63{,}2} & $-$4,3 \ci{$-$8{,}7}{0{,}8} \\\bottomrule
 \end{tabularx}
-\ghichu{Hai dòng đầu là phần trăm, dòng cuối là điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\ghichu{Hai dòng đầu là phần trăm, dòng cuối là điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên so trực tiếp hay nên chia nhóm theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
 \vspace{4pt}\small
-Mọi đồ thị có cùng hình dạng với đồ thị của CLADDER đã bị loại khỏi dữ liệu huấn luyện.
-\chot{Học thêm nhiều đáp án đúng không thay được lời giải viết ra từng bước.}
+Mô hình chỉ học đáp án kém mô hình viết tìm kiếm 15,6 điểm \ci{11{,}2}{20{,}2} ở Qwen3-8B và 19,7 điểm \ci{15{,}2}{24{,}9} ở Llama-3.1-8B.
+\chot{Điểm trung bình trên bộ câu hỏi chung che mất phần suy luận trên đồ thị, nên cặp song sinh mới là thước đo chính.}
 \end{frame}
 
 \begin{frame}{Ba cách giải thích khác đã được kiểm tra}

@@ -149,3 +149,4 @@ Với baseline chỉ đáp án được huấn luyện đủ, Qwen3-8B chỉ cò
 ## Round 119_a và cổng Round 122 (28/12/2026)
 - Huấn luyện chỉ đáp án: đúng 1 đến 4 trên 100 cặp song sinh nhưng 98,7% câu đồng thuận. Đây là bằng chứng mạnh nhất cho luận điểm điểm cao không đồng nghĩa với dùng đồ thị.
 - Câu cần hai biến là bước nâng độ khó kế tiếp. Cặp ngẫu nhiên không dùng được vì một quy tắc đơn giản đúng 94%; phải lọc cặp khó và mở rộng danh sách quy tắc trước khi đăng ký.
+- R119_b: trên toàn CLADDER phép tìm kiếm không hơn rõ đối chứng nêu thẳng công thức (+4,1 [−0,7; 11,0]); nó chỉ hơn ở loại câu phải chọn biến chia nhóm (+47,7). Phạm vi tuyên bố phải thu về đúng loại câu này.
