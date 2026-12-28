@@ -1,15 +1,15 @@
-% Kiến trúc hướng thứ nhất: truy hồi, sinh đặc tả, kiểm chứng, ước lượng, dự phòng.
+% Kiến trúc hướng thứ nhất: tìm bài mẫu, viết đặc tả, kiểm chứng, ước lượng, dự phòng.
 \begin{tikzpicture}[every node/.append style={font=\footnotesize}]
-\node[gry, text width=2.3cm] (q) at (0,0) {Khung đầu vào $q$: câu hỏi, mô tả, tên cột, ba dòng đầu};
-\node[det, text width=2.3cm] (r) at (0,-2.3) {Truy hồi TF-IDF, hai lời giải mẫu};
-\node[llm, text width=2.5cm] (m) at (3.7,0) {Mô hình ngôn ngữ sinh đặc tả\\$s=(m,T,Y,C,$\\$Z,R,P,U)$};
-\node[det, text width=2.6cm] (v1) at (7.5,0) {Quy tắc 1: ngưỡng gán can thiệp, $a(R)\ge 0{,}97$};
-\node[det, text width=2.6cm] (v2) at (7.5,-2.3) {Quy tắc 2: chỉ có hai thời điểm thì bỏ $U$};
-\node[det, text width=2.5cm] (e) at (11.4,0) {Bộ ước lượng $\hat\tau=\mathcal E(s',D)$};
-\node[gry, text width=1.3cm] (o) at (14.4,0) {Đáp án $\hat\tau$};
-\node[fb, text width=2.5cm] (f) at (11.4,-2.3) {Dự phòng: mô hình tự viết chương trình};
-\node[gry, text width=2.5cm] (d) at (7.5,1.9) {Bảng số liệu $D$};
+\node[gry, text width=2.4cm] (q) at (0,0) {Câu hỏi, mô tả, tên cột, ba dòng đầu};
+\node[det, text width=2.4cm] (r) at (0,-2.2) {Tìm hai bài mẫu giống nhất};
+\node[llm, text width=2.5cm] (m) at (3.8,0) {\textbf{Bước 1.} Mô hình viết đặc tả};
+\node[det, text width=2.8cm] (v1) at (7.7,0) {\textbf{Bước 2.} Kiểm: can thiệp có theo một ngưỡng không};
+\node[det, text width=2.8cm] (v2) at (7.7,-2.2) {Kiểm: dữ liệu có đúng hai thời điểm không};
+\node[det, text width=2.5cm] (e) at (11.7,0) {\textbf{Bước 3.} Tính theo công thức của phương pháp};
+\node[gry, text width=1.3cm] (o) at (14.7,0) {Đáp án};
+\node[fb, text width=2.5cm] (f) at (11.7,-2.2) {Dự phòng: mô hình tự viết chương trình};
+\node[gry, text width=2.8cm] (d) at (7.7,1.8) {Toàn bộ bảng số liệu};
 \draw[arr] (q)--(m); \draw[arr] (q)--(r); \draw[arr] (r.east)-|(m.south); \draw[arr] (m)--(v1); \draw[arr] (v1)--(v2);
-\draw[arr] (v2.east)--++(0.55,0)|-(e.west); \draw[arr] (e)--(o); \draw[arr] (d)--(v1); \draw[arr] (d.east)-|(e.north);
+\draw[arr] (v2.east)--++(0.5,0)|-(e.west); \draw[arr] (e)--(o); \draw[arr] (d)--(v1); \draw[arr] (d.east)-|(e.north);
 \draw[arr, rust] (e)--node[right, font=\scriptsize, text=rust]{không tính được}(f); \draw[arr, rust] (f.east)-|(o.south);
 \end{tikzpicture}

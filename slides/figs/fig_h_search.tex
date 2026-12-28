@@ -1,14 +1,14 @@
 % Hai lượt tìm kiếm trên đồ thị của câu A: không hiệu chỉnh, và hiệu chỉnh theo W.
 \begin{tikzpicture}[x=1cm,y=1cm]
-\tikzset{vn/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small}, bd/.style={-{Latex[length=2.4mm]}, rust, very thick, dashed}, st/.style={font=\footnotesize, text=rust, inner sep=2pt}}
-\foreach \s/\t in {0/a,8.6/b}{\begin{scope}[xshift=\s cm]
-\node[vn] (X\t) at (0,0) {$X$}; \node[vn] (Z\t) at (0,1.9) {$Z$}; \node[vn] (W\t) at (3.2,1.9) {$W$}; \node[vn] (Y\t) at (3.2,0) {$Y$};
+\tikzset{vn/.style={draw=navy, fill=sky, rounded corners=3pt, minimum width=2.0cm, minimum height=8mm, align=center, font=\small, inner sep=2pt}, bd/.style={-{Latex[length=2.4mm]}, rust, very thick, dashed}, st/.style={font=\footnotesize, text=rust, inner sep=2pt}}
+\foreach \s/\t in {0/a,9.2/b}{\begin{scope}[xshift=\s cm]
+\node[vn] (X\t) at (0,0) {Tập thể dục $X$}; \node[vn] (Z\t) at (0,1.9) {Ngủ đủ $Z$}; \node[vn] (W\t) at (4.0,1.9) {Tỉnh táo $W$}; \node[vn] (Y\t) at (4.0,0) {Thi đạt $Y$};
 \draw[arr, light] (X\t)--(Y\t); \draw[arr] (Z\t)--(X\t); \draw[arr] (Z\t)--(W\t); \draw[arr] (W\t)--(Y\t);
-\draw[bd] (-0.55,0.1)--(-0.55,1.8); \node[st, anchor=east] at (-0.65,0.95) {1. lên $Z$};
-\draw[bd] (0.3,2.45)--(2.9,2.45); \node[st, anchor=south] at (1.6,2.5) {2. xuống $W$};\end{scope}}
-\node[draw=leaf, very thick, minimum size=9.5mm] at (Wb) {};
-\draw[bd] (3.75,1.8)--(3.75,0.1); \node[st, anchor=west] at (3.85,0.95) {3. xuống $Y$};
-\node[st, anchor=west] at (12.4,1.9) {3. dừng};
-\node[font=\small, align=center, anchor=north] at (1.6,-0.5) {$S=\varnothing$: tới được $Y$, không hợp lệ};
-\node[font=\small, align=center, anchor=north] at (10.2,-0.5) {$S=\{W\}$: hàng đợi rỗng, hợp lệ};
+\draw[bd] (-0.4,0.5)--(-0.4,1.4); \node[st, anchor=east] at (-0.5,0.95) {bước 1};
+\draw[bd] (0.4,2.5)--(3.4,2.5); \node[st, anchor=south] at (1.9,2.55) {bước 2};\end{scope}}
+\node[draw=leaf, very thick, minimum width=2.4cm, minimum height=1.05cm] at (Wb) {};
+\draw[bd] (4.4,1.4)--(4.4,0.5); \node[st, anchor=west] at (4.5,0.95) {bước 3};
+\node[st, anchor=west, align=left] at (13.45,0.95) {bị chặn\\tại $W$};
+\node[font=\small, align=center, anchor=north] at (2.0,-0.6) {Không chia nhóm: đi tới được $Y$,\\còn gây nhiễu, không hợp lệ};
+\node[font=\small, align=center, anchor=north] at (11.2,-0.6) {Chia nhóm theo $W$: hết đường,\\không còn gây nhiễu, hợp lệ};
 \end{tikzpicture}
