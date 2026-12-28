@@ -1431,6 +1431,16 @@ NOTEBOOKS = {
     "R119_c": """{
     "g": {"0,1": [("llama_causci", "NousResearch/Meta-Llama-3.1-8B-Instruct", "causci", ("--set", "report", "--backend", "vllm", "--arms", "pot", "spec", "pot_sc"))]},
 }""",
+    "R120_a": """{
+    "g": {"0,1": [("s120_q3", "Qwen/Qwen3-8B", "threestage", ("--arms", "own", "swap", "pot", "pot_demo")),
+                  ("s120_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ("--arms", "own", "swap", "pot", "pot_demo"))]},
+}""",
+    "R120_b": """{
+    "g": {"0,1": [("s120_q14", "Qwen/Qwen3-14B-AWQ", "threestage", ("--arms", "cot", "own", "swap", "read", "pot", "pot_demo"))]},
+}""",
+    "R120_c": """{
+    "g": {"0,1": [("s120_q32", "Qwen/Qwen3-32B-AWQ", "threestage", ("--arms", "cot", "swap", "own", "read", "--sets", "main", "--no_dev", "--max_len", "7168", "--timeout", "14400"))]},
+}""",
     "R118_a": """{
     "g": {"0,1": [("s118_q3", "Qwen/Qwen3-8B", "threestage", ()),
                   ("s118_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "threestage", ()),
@@ -1567,7 +1577,7 @@ NOTEBOOKS = {
 }"""
 }
 
-VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118", "R119_c")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
+VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118", "R119_c", "R120")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
 def module_list():
@@ -1620,7 +1630,7 @@ def build_one(name, phases):
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
-    if name.startswith("R118"):                                      # the opened Round 117 questions and the worked examples (150 kB)
+    if name.startswith(("R118", "R120")):                                      # the opened Round 117 questions and the worked examples (150 kB)
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
