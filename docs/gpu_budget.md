@@ -225,3 +225,4 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 28/12 | ngpnguyen | llm-causal-r118b (R118_b) | 2,5 | | Ba cách hỏi `cot`, `read`, `icl_direct` của Qwen3-8B tách khỏi R118_a, để có sớm và phòng khi R118_a chạm 12 giờ |
 | 28/12 | m81extend | llm-causal-r118c (R118_c) | 2,5 | 1,8 | Như R118_b, cho Llama-3.1-8B |
 | 28/12 | ngpnguyen | llm-causal-r118d (R118_d) | 2,0 | | Llama-3.1-8B: `cot`, `hint`, `pot` trên ba bộ câu hỏi, sau khi sửa bộ đọc đáp án |
+| 28/12 | ngpnguyen | llm-causal-r122q (R122_pilot2) | 2,2 | | Round 122 pilot 2: như pilot 1, tập huấn luyện được chọn để phủ đủ 11 loại bước tìm kiếm, 40 cặp phát triển mới (hai GPU) |
