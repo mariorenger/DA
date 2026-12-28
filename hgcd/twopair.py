@@ -129,3 +129,49 @@ def twins2(n, seed, sizes, flip=True):
         while not r or r[0]["prompt"] in seen: r = twin2(rng, "ett" if len(out) % 3 == 2 else "ate", sizes[len(out) % len(sizes)], flip)
         seen.add(r[0]["prompt"]); out.append(dict(id=f"two{seed}_{len(out)}", a=r[0], b=r[1]))
     return out
+
+
+def twin3(rng, q, n, stat=None):
+    """Harder candidate sets (Round 122, second version). Every question lists six sets in random order. At least two pairs without a descendant of X are NOT valid in both graphs, and in each question one of them gives the wrong sign,
+    so that size, position and the absence of a descendant do not single out the valid set."""
+    tick = lambda k: stat.__setitem__(k, stat.get(k, 0) + 1) if stat is not None else None
+    g = random_dag(rng, n)
+    if g is None: return None
+    C = [z for z in g if z not in ("X", "Y") and not nx.has_path(g, "X", z)]
+    if not C: return None
+    z = rng.choice(C); g.remove_edges_from([(u, "X") for u in list(g.predecessors("X"))]); g.add_edges_from([(u, "X") for u in list(g.predecessors(z)) + [z]])
+    if "Y" in g.predecessors("X") or "X" not in nx.ancestors(g, "Y") or not nx.is_weakly_connected(g): return None
+    h = g.copy(); h.remove_edge(z, "X"); h.add_edge("X", z)
+    if is_cladder_like(g) or is_cladder_like(h) or clear(g, "X", "Y"): return None
+    V = [v for v in g if v not in ("X", "Y")]; P = [(a, b) for i, a in enumerate(V) for b in V[i + 1:]]; dh = nx.descendants(h, "X"); one = [v for v in V if valid(g, (v,))]
+    W = [S for S in P if valid(g, S) and not set(S) & set(one) and not valid(h, S)]
+    if not W: tick("no pair needed"); return None
+    E = [S for S in [()] + [(v,) for v in V] + P if valid(h, S) and not valid(g, S)]; D = [S for S in P if not set(S) & dh and not valid(g, S) and not valid(h, S)]
+    if not E: tick("nothing valid in the second graph"); return None
+    if len(D) < 2: tick("too few decoys"); return None
+    tx = Text(g, rng); ty = Text(h, rng, tx); k = tx.order.index; sort = lambda S: tuple(sorted(S, key=k)); w = rng.choice(W); big = [S for S in E if len(S) == 2]; e = rng.choice(big if big and rng.random() < .6 else E); d = rng.sample(D, 2)
+    A = [sort(S) for S in dict.fromkeys([(), w, e, *d])]; more = [(v,) for v in V if not valid(g, (v,)) and not valid(h, (v,))] + [S for S in D if S not in d]; rng.shuffle(more)
+    A += [sort(S) for S in more if sort(S) not in A][:6 - len(A)]
+    if len(A) < 6: tick("too few sets"); return None
+    rng.shuffle(A); K = list(dict.fromkeys(b for S in A for b in blocks(q, S))); nd = [S for S in A if len(S) == 2 and not set(S) & dh and not valid(g, S) and not valid(h, S)]
+    for _ in range(60):
+        M = Model.draw(g, rng); N = M.turned(z); a, b = (M.ate(), N.ate()) if q == "ate" else (M.ett(), N.ett())
+        if min(abs(a), abs(b)) < .035 or a * b > 0: continue
+        T = {x: round(M.p({x[0]: 1}, dict(x[1])), 2) for x in K}
+        if any(not 0 < t < 1 for t in T.values()): continue
+        o = [compute(q, S, T, []) for S in nd]
+        if min(map(abs, o)) >= .02 and min(o) < 0 < max(o): break
+    else: tick("no numbers"); return None
+    up = rng.random() < .5; r = [question(q, tx, T, A, up, a), question(q, ty, T, A, up, b)]
+    if None in r or r[0]["label"] == r[1]["label"] or len(r[0]["used"]) != 2: tick("rounding"); return None
+    if rng.random() < .5: r.reverse()
+    return r
+
+
+def twins3(n, seed, sizes, stat=None):
+    rng = random.Random(seed); out = []; seen = set()
+    while len(out) < n:
+        r = None
+        while not r or r[0]["prompt"] in seen: r = twin3(rng, "ett" if len(out) % 3 == 2 else "ate", sizes[len(out) % len(sizes)], stat)
+        seen.add(r[0]["prompt"]); out.append(dict(id=f"three{seed}_{len(out)}", a=r[0], b=r[1]))
+    return out
