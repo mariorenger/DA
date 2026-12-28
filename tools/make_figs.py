@@ -3,7 +3,7 @@ fig_c_ketqua: pair accuracy from results/master.csv. fig_c_babuoc: the three ste
 Usage: python3 tools/make_figs.py"""
 import csv, re, subprocess, sys
 O = "slides/figs/"; M = {"q3": "Qwen3-8B", "llama": "Llama-3.1-8B"}; vn = lambda v, k=0: f"{v:.{k}f}".replace(".", "{,}")
-A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công thức", "hSai"), ("cot", "chưa huấn luyện", "hXam")]
+A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công thức", "hSai"), ("ans", "chỉ đáp án", "hXam"), ("cot", "chưa huấn luyện", "hMuc")]
 def dot(x, lo, hi, y, c, X, dy=0): return (f"\\draw[{c}, line width=1.3pt] ({X(lo):.2f},{y})--({X(hi):.2f},{y}); " if lo is not None else "") + f"\\fill[white] ({X(x):.2f},{y}) circle[radius=0.125]; \\fill[{c}] ({X(x):.2f},{y}) circle[radius=0.095]; "
 T = {(r["model"], r["method"], r["dataset"]): r for r in csv.DictReader(open("results/master.csv"))}
 L = ["% Sinh bởi tools/make_figs.py từ results/master.csv. Không sửa tay.", "\\begin{tikzpicture}[hinh]"]

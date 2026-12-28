@@ -34,7 +34,13 @@ class LM:
             device_map = kw["device_map"]
         major_minor = tuple(int(x) for x in transformers.__version__.split(".")[:2])
         kw["dtype" if major_minor >= (4, 56) else "torch_dtype"] = dtype
-        self.model = AutoModelForCausalLM.from_pretrained(name, **kw)
+        for attempt in range(4):   # Round 119_a lost one arm to a network error while transformers fetched an optional library
+            try:
+                self.model = AutoModelForCausalLM.from_pretrained(name, **kw); break
+            except Exception as e:
+                if attempt == 3: raise
+                import gc, time
+                print(f"loading failed ({type(e).__name__}: {str(e)[:120]}), trying again", flush=True); gc.collect(); torch.cuda.empty_cache() if cuda else None; time.sleep(60)
         if not load_in_4bit and next(self.model.parameters()).dtype != dtype:  # never silently fall back to fp32
             self.model.to(dtype)
         if not device_map:

@@ -249,8 +249,31 @@ Nếu đáp án không đổi theo đồ thị ở T1 mà lại đổi theo kế
 %% MUC 4.3 CHO
 
 \section{Giai đoạn 2: giao phần tính nhân quả cho chương trình}
-%% MUC 5.1 CHO
-%% MUC 5.2 CHO
+%% MUC 5.1
+\begin{frame}{Mô hình đọc đề, chương trình chọn công thức từ đồ thị}
+\small
+\y{Mô hình làm phần đọc}{Nó chép lại từ đề các mũi tên, các xác suất và đại lượng được hỏi theo một mẫu cố định.}
+\y{Chương trình làm phần còn lại}{Thuật toán định danh ID (Shpitser \& Pearl, 2008) biến đại lượng được hỏi thành biểu thức chỉ gồm các xác suất quan sát được, sau đó chương trình thay số và so dấu.}
+\y{Đối chứng}{Mô hình tự viết chương trình (W. Chen et al., 2023). Cách này sửa được lỗi tính toán nhưng mô hình vẫn phải tự chọn công thức.}
+\chot{So hai cách này tách được lợi ích của việc giao bước chọn công thức khỏi lợi ích của việc giao phép tính.}
+\end{frame}
+
+%% MUC 5.2 CHO: thêm cặp song sinh khi có Round 118 đến 120
+\begin{frame}{Giao bước chọn công thức có ích, chỉ giao phép tính thì không}
+\bang{Tỷ lệ câu đúng trên 660 câu CLADDER, mô hình chưa huấn luyện}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Cách làm & Qwen3-8B & Llama-3.1-8B \\\midrule
+Suy luận từng bước & 73,6 \ci{70{,}7}{76{,}9} & 62,4 \ci{58{,}9}{66{,}5} \\
+Mô hình tự viết chương trình & 67,4 \ci{62{,}9}{73{,}5} & 55,0 \ci{51{,}3}{60{,}8} \\
+Mô hình tự viết chương trình, có bốn ví dụ & 73,9 \ci{70{,}8}{77{,}3} & 59,5 \ci{55{,}2}{63{,}1} \\
+Mô hình đọc đề, chương trình chọn công thức và tính & \textbf{88,6} \ci{85{,}5}{91{,}8} & \textbf{78,9} \ci{75{,}7}{82{,}8} \\\bottomrule
+\end{tabularx}
+\ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Dòng cuối cũng dùng bốn ví dụ. Câu nào chương trình không tính được thì lấy đáp án suy luận từng bước.}
+\vspace{4pt}\small
+Với cùng bốn ví dụ, chương trình chọn công thức hơn cách tự viết chương trình 14,7 điểm \ci{9{,}6}{19{,}6} ở Qwen3-8B và 19,4 điểm \ci{14{,}8}{25{,}1} ở Llama-3.1-8B.
+\end{frame}
+
 %% MUC 5.3
 \begin{frame}{Chương trình kiểm lại phần mô hình hay làm sai}
 \hinh{Chương trình sửa phiếu của mô hình dựa vào dấu vết trong số liệu}
@@ -286,7 +309,7 @@ Mô hình viết phiếu, công cụ tính & 60,4 & 87 & 60,4 & 79 \\
 Mô hình viết phiếu, công cụ kiểm rồi tính & \textbf{70,3} & 87 & \textbf{66,7} & 79 \\\midrule
 Dòng thứ tư trừ dòng thứ hai & +25,2 \ci{15{,}1}{35{,}2} & & +9,9 \ci{0{,}0}{19{,}6} & \\\bottomrule
 \end{tabularx}
-\ghichu{Đúng nghĩa là lệch không quá 5\%. Trong ngoặc vuông là khoảng tin cậy 95\%, tính bằng điểm phần trăm (Acharya et al., 2026).}
+\ghichu{Đúng nghĩa là lệch không quá 5\%. Trong ngoặc vuông là khoảng tin cậy 95\%, tính bằng điểm phần trăm (Acharya et al., 2026). Công thức tính của công cụ được chọn sau khi đã xem cả 143 bài, nên hai cách dùng phiếu có phần lợi thế.}
 \vspace{4pt}\small
 Viết lại nhiều lần không sửa được một phương pháp chọn sai một cách có hệ thống, còn dấu vết trong số liệu thì sửa được. Ở Qwen3-14B, cận dưới bằng 0 nên mức hơn này chưa chắc chắn.
 \chot{Sửa đúng bước chọn phương pháp là đủ để tăng kết quả. Tuy vậy, phần suy luận nhân quả khi đó nằm ngoài mô hình.}
@@ -362,10 +385,10 @@ Mô hình viết & Nghĩa là \\\midrule
 \begin{frame}{Viết ra phép tìm kiếm giúp cả hai mô hình}
 \hinh{Mô hình viết tìm kiếm đúng nhiều cặp hơn hẳn đối chứng}
 \centering\resizebox{0.97\textwidth}{!}{\input{figs/fig_c_ketqua}}\par\raggedright
-\ghichu{Số cặp đúng cả hai câu trên 100 cặp mỗi tập, kèm khoảng tin cậy 95\%. Đối chứng học 6300 câu, mô hình viết tìm kiếm học 2100 câu.}
+\ghichu{Số cặp đúng cả hai câu trên 100 cặp mỗi tập, kèm khoảng tin cậy 95\%. Viết tìm kiếm học 2100 câu, nêu thẳng công thức học 6300 câu, chỉ đáp án học 6000 câu.}
 \vspace{2pt}\small
 Trên cặp chính, mức hơn là 43,0 điểm \ci{31{,}0}{54{,}0} ở Qwen3-8B và 59,0 điểm \ci{48{,}0}{69{,}0} ở Llama-3.1-8B.
-\chot{Ở 71 và 64 cặp, đối chứng trả lời hai câu giống hệt nhau, tức không nhận ra mũi tên đã đổi chiều.}
+\chot{Mô hình chỉ học đáp án trả lời hai câu như nhau ở 97 và 96 cặp, dù đúng 98,7\% số câu đồng thuận.}
 \end{frame}
 
 \begin{frame}{Mức hơn nằm ở bước chọn công thức}
@@ -373,6 +396,21 @@ Trên cặp chính, mức hơn là 43,0 điểm \ci{31{,}0}{54{,}0} ở Qwen3-8B
 \centering\resizebox{0.95\textwidth}{!}{\input{figs/fig_c_babuoc}}\par\raggedright
 \ghichu{Phần trăm trên 200 câu của các cặp chính. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đề. Trục tung bắt đầu từ 40.}
 \chot{Khi đã đọc đúng đề, đối chứng chỉ chọn đúng công thức ở khoảng một nửa số câu.}
+\end{frame}
+
+\begin{frame}{Mức cải thiện giữ được trên câu hỏi do người khác xây dựng}
+\bang{Tỷ lệ câu đúng trên 660 câu CLADDER sau huấn luyện}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Cách huấn luyện & Qwen3-8B & Llama-3.1-8B \\\midrule
+Chỉ đáp án, 6000 câu & 73,3 \ci{69{,}5}{77{,}2} & 70,6 \ci{65{,}1}{75{,}2} \\
+Viết tìm kiếm, 2100 câu & \textbf{88,9} \ci{85{,}3}{92{,}1} & \textbf{90,3} \ci{87{,}7}{92{,}5} \\\midrule
+Mức hơn & +15,6 \ci{11{,}2}{20{,}2} & +19,7 \ci{15{,}2}{24{,}9} \\\bottomrule
+\end{tabularx}
+\ghichu{Hai dòng đầu là phần trăm, dòng cuối là điểm phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\vspace{4pt}\small
+Mọi đồ thị có cùng hình dạng với đồ thị của CLADDER đã bị loại khỏi dữ liệu huấn luyện.
+\chot{Học thêm nhiều đáp án đúng không thay được lời giải viết ra từng bước.}
 \end{frame}
 
 \begin{frame}{Ba cách giải thích khác đã được kiểm tra}
@@ -397,7 +435,8 @@ Quy tắc đơn giản luôn sai trên cặp khó nên không giải thích đư
 \small
 \y{Đồ thị cho sẵn}{Trong thực tế, đồ thị phải rút ra từ hiểu biết chuyên môn, và giai đoạn 3 chưa giải phần này. Trên 124 câu từ nghiên cứu đã công bố (Sawarni et al., 2026), kiểm phiếu hơn bỏ phiếu đa số 12,1 điểm \ci{0{,}9}{25{,}4} ở Qwen3-8B nhưng chưa lặp lại rõ ràng ở Llama-3.1-8B.}
 \y{Một biến chia nhóm}{Mỗi câu chỉ cần chia nhóm theo nhiều nhất một biến. Kết quả chưa cho biết mô hình còn chính xác hay không khi phải chọn nhiều biến cùng lúc.}
-\y{Quy mô thí nghiệm}{Trên tập giữ kín này, mỗi mô hình được đo với một lần huấn luyện và chỉ ở cỡ 8 tỷ tham số.}
+\y{Bảng số liệu}{Công thức tính ở giai đoạn 2 được chọn sau khi đã xem cả 143 bài của CauSciBench, nên kết quả đó là minh họa, chưa phải bằng chứng cho số liệu thật.}
+\y{Quy mô thí nghiệm}{Trên tập giữ kín, mỗi mô hình được đo với một lần huấn luyện. Trên 200 cặp phát triển, hai lần huấn luyện Qwen3-8B đúng 67,5\% và 80,5\%, nên sai số giữa các lần không nhỏ.}
 \end{frame}
 
 %% MUC 7.3
@@ -433,6 +472,7 @@ Quy tắc đơn giản luôn sai trên cặp khó nên không giải thích đư
 \par\hangindent=1.2em\hangafter=1\noindent Pearl, J. (2009). \textit{Causality: Models, reasoning, and inference} (2nd ed.). Cambridge University Press.
 \par\hangindent=1.2em\hangafter=1\noindent Sawarni, A., Tan, J., \& Syrgkanis, V. (2026). \textit{CausalReasoningBenchmark: A real-world benchmark for disentangled evaluation of causal identification and estimation}. arXiv. \url{https://arxiv.org/abs/2602.20571}
 \par\hangindent=1.2em\hangafter=1\noindent Shachter, R. D. (1998). Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). \textit{Proceedings of the Fourteenth Conference on Uncertainty in Artificial Intelligence}, 480--487. \url{https://arxiv.org/abs/1301.7412}
+\par\hangindent=1.2em\hangafter=1\noindent Shpitser, I., \& Pearl, J. (2008). Complete identification methods for the causal hierarchy. \textit{Journal of Machine Learning Research}, \textit{9}(64), 1941--1979. \url{http://jmlr.org/papers/v9/shpitser08a.html}
 \par\hangindent=1.2em\hangafter=1\noindent Turpin, M., Michael, J., Perez, E., \& Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. \textit{Advances in Neural Information Processing Systems}, \textit{36}. \url{https://arxiv.org/abs/2305.04388}
 \par\hangindent=1.2em\hangafter=1\noindent Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., \& Zhou, D. (2023). Self-consistency improves chain of thought reasoning in language models. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/2203.11171}
 \par\hangindent=1.2em\hangafter=1\noindent Zečević, M., Willig, M., Dhami, D. S., \& Kersting, K. (2023). Causal parrots: Large language models may talk causality but are not causal. \textit{Transactions on Machine Learning Research}. \url{https://arxiv.org/abs/2308.13067}
