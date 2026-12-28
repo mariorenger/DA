@@ -8,7 +8,7 @@ distribution, the right formula changes and so does the answer: a solver that ig
 Usage: python3 -m hgcd.alltrace --selftest [--seed S] | --model M --outdir D --fmt local"""
 from __future__ import annotations
 
-import argparse, collections, hashlib, itertools, json, os, random
+import argparse, re, collections, hashlib, itertools, json, os, random
 from typing import Dict, List, Optional
 
 import networkx as nx
@@ -524,6 +524,14 @@ def one_file(p):
     g = sorted(glob.glob(p, recursive=True)); assert len(g) == 1, (p, g); return g[0]
 
 
+def written_start(p, k, fmt, swap):
+    """Round 121: the correct solution of question k of a pair up to and including the formula line; with swap that line is the one of the twin, in the variable names of this question."""
+    t, o = p[k][fmt], p["b" if k == "a" else "a"][fmt]; cut = t.rindex("\nUse ") + 1; names = lambda x: dict(e.split(" = ") for e in re.search(r"^Let (.*)\.$", x, re.M)[1].split("; "))
+    line = lambda x: x[x.rindex("\nUse ") + 1:].split("\n")[0]; new = line(t)
+    if swap: a, b = names(o), {v: v_ for v_, v in names(t).items()}; new = re.sub(r"\bV\d+\b", lambda m: b[a[m[0]]], line(o))
+    return t[:cut] + new + "\n"
+
+
 def main(a):
     import pandas as pd
     from . import distill as D
@@ -552,9 +560,9 @@ def main(a):
             torch.cuda.empty_cache(); bs = max(1, bs // 2); D._log(f"out of memory, batch {bs}")
         return out
 
-    def ev(name, qs, budget):        # qs: (key, type, prompt, gold)
+    def ev(name, qs, budget, starts=None):        # qs: (key, type, prompt, gold)
         L = [len(lm.tok(q[2]).input_ids) for q in qs]; o = sorted(range(len(qs)), key=lambda i: L[i]); outs = [None] * len(qs)
-        pt = [lm.prompt([{"role": "user", "content": q[2] + ANS}]) for q in qs]; g = gen([pt[i] for i in o], 24 if a.fmt == "ans" else budget, a.bs if budget < 1500 else a.bs_long)
+        pt = [lm.prompt([{"role": "user", "content": q[2] + ANS}]) for q in qs]; pt = [x + y for x, y in zip(pt, starts or [""] * len(pt))]; g = gen([pt[i] for i in o], 24 if a.fmt == "ans" else budget, a.bs if budget < 1500 else a.bs_long)
         for i, r in zip(o, g): outs[i] = r
         first = [parse_yes(r) for r in outs]; cue = {"local": "Numbers allow:", "direct": "Use"}.get(a.fmt)       # an output that ends right after the numbers is continued with the opening words of the next line, the same rule for both formats
         C = [i for i in o if cue and first[i] is None and outs[i].strip().split("\n")[-1].startswith("Asked:") and qs[i][1] in ("ate", "ett")]
@@ -568,6 +576,10 @@ def main(a):
         P = twins(*EVAL["big"])[:10]; ev("check", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in P], 2200)
         x, y = pd.read_csv(f"{a.outdir}/items_check.csv.gz"), pd.read_csv(one_file(a.saved_items)).set_index("key"); same = int((x.pred.fillna("") == y.loc[x.key, "pred"].fillna("").to_numpy()).sum()); D._log(f"check: {same} of {len(x)} answers as saved"); assert same >= a.check_min, "wrong adapter or setting"
         raw = open(one_file(a.pairs_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.pairs_sha; R = [json.loads(l) for l in raw.splitlines()]
+        if a.forced:
+            for name in ("main", "hard"):
+                for arm in ("own", "swap"): K = [(p, k) for k in "ab" for p in R if p["set"] == name]; ev(f"{arm}_{name}", [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for p, k in K], 300, [written_start(p, k, a.fmt, arm == "swap") for p, k in K])
+            return
         for name in ("main", "agree", "hard"): ev(name, [(p["id"] + k, p[k]["qtype"], p[k]["prompt"], p[k]["label"]) for k in "ab" for p in R if p["set"] == name and (name != "agree" or p[k]["rule"] == "back-door")], 2200)
     if a.extra_file:                 # Round 117: further questions with their own answers, one set after the other
         raw = open(one_file(a.extra_file)).read(); assert hashlib.sha256(raw.encode()).hexdigest() == a.extra_sha; R = [json.loads(l) for l in raw.splitlines()]
@@ -583,7 +595,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
     ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "direct", "ans")); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
-    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
+    ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--forced", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()
     if a.outdir: main(a)
     else:

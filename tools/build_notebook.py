@@ -1420,6 +1420,14 @@ NOTEBOOKS = {
     "g": {"0": [("at_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "0", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))],
           "1": [("at_q3_ans_s1", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--fmt", "ans", "--seed", "1", "--n_train", "4400", "--n_methods", "600", "--header_n", "1000", "--train_hours", "2.4", "--cladder_n", "1100", "--bs", "24"))]},
 }""",
+    "R121_q3": """{
+    "g": {"0": [("s121_q3_local", "Qwen/Qwen3-8B", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_local/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_local/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
+          "1": [("s121_q3_direct3", "Qwen/Qwen3-8B", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_direct3/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_direct3/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))]},
+}""",
+    "R121_llama": """{
+    "g": {"0": [("s121_llama_local", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "local", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_local/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_local/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
+          "1": [("s121_llama_direct3", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--forced", "--load_in_4bit", "--seed", "0", "--bs", "16", "--fmt", "direct", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_direct3/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_direct3/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))]},
+}""",
     "R119_a": """{
     "g": {"0": [("s119_llama_ans", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "24", "--fmt", "ans", "--adapter_glob", "/kaggle/input/**/alltrace_at_llama_ans/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_llama_ans/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0")),
                 ("s119_q3_ans", "Qwen/Qwen3-8B", "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "24", "--fmt", "ans", "--adapter_glob", "/kaggle/input/**/alltrace_at_q3_ans_s1/adapter/adapter_config.json", "--saved_items", "/kaggle/input/**/alltrace_at_q3_ans_s1/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", "a895987105affd5f286960d109d18e09400ddcb4778477b2152a1608f8bad205", "--cladder_n", "0"))],
@@ -1630,7 +1638,7 @@ def build_one(name, phases):
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
-    if name.startswith("R119_a"):                                    # the opened Round 117 pairs, unpacked next to the package
+    if name.startswith(("R119_a", "R121")):                                    # the opened Round 117 pairs, unpacked next to the package
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
