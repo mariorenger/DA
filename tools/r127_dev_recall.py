@@ -1,10 +1,10 @@
 """How often does a corrected Round 126 model (no cut token) see that the variable of a set is a descendant of X? Development data of Round 126 stage A, CPU only. The verdict is judged against the edge lines the model wrote.
-usage: python3 tools/r127_dev_recall.py"""
-import sys; sys.path[:0] = [".", "tools"]
+usage: python3 tools/r127_dev_recall.py [q3|llama]"""
+import sys; M = sys.argv[1] if len(sys.argv) > 1 else "q3"; sys.path[:0] = [".", "tools"]
 import glob, re, pandas as pd, networkx as nx
 import r127_first_fault as F
 rows = []
-for f in sorted(glob.glob("results/r126/alltrace_at126_q3_local_s*/items_*.csv.gz")):
+for f in sorted(glob.glob(f"results/r126/alltrace_at126_{M}_local_s*/items_*.csv.gz")):
     x = pd.read_csv(f); s = f.split("_s")[-1][0]; k = re.search(r"items_(\w+)\.", f)[1]
     for r in x.itertuples():
         t = re.sub(r"[ \t]+$", "", str(r.raw), flags=re.M); G = nx.DiGraph(F.own(t))
