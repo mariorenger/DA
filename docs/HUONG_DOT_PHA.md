@@ -176,5 +176,5 @@ Qwen3-14B và Qwen3-32B trả lời trùng phép so P(Y | X=1) với P(Y | X=0) 
 ## Cập nhật 29/12/2026: sau Round 118, 122 và 123
 - Mức hơn của lời giải viết tìm kiếm lặp lại ở cả sáu lần huấn luyện của hai mô hình (nhỏ nhất +27,0 [14; 40] cặp chính so với lần đối chứng tốt nhất). Độ lớn chưa ổn định: Llama từ 55 đến 87.
 - Lỗi cắt ký tự xuống dòng trong dữ liệu huấn luyện ảnh hưởng mọi lần chạy từ Round 111. Trước khi nói về độ lớn, phải huấn luyện lại (Round 126, từ 02/01).
-- Câu hai biến: 40,0% số cặp sau pilot 2, dưới ngưỡng 50, dừng. Cơ chế đúng: bước nào được xem khi học thì làm được (20 trên 22 câu).
+- Câu hai biến: 40,0% số cặp sau pilot 2, dưới ngưỡng 50, dừng. Ở loại bước từng gần như vắng mặt trong dữ liệu, độ đúng là 4 trên 17 trước và 20 trên 22 sau khi dữ liệu có đủ ví dụ, trên hai bộ cặp khác nhau.
 - Mức sẵn sàng cho bài A*: chưa đủ. Còn thiếu lần chạy đã sửa lỗi, đối chứng học từ đáp án cuối, câu hai biến và dữ liệu thật. Bộ phân loại đếm vẫn ngang hoặc hơn ở ba trong sáu lần trên cặp khó.

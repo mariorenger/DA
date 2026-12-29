@@ -307,7 +307,7 @@ Llama-3.1-8B, học viết tìm kiếm & 56,0 \ci{53{,}0}{59{,}5} & 87,0 \ci{80{
 \end{tabularx}
 \ghichu{Đơn vị là phần trăm trên 100 cặp chính. Suy luận đúng hoàn toàn cho 50, 100 và 100. Luôn so sánh thô cho 100, 0 và 100. Hai dòng cuối là lần huấn luyện thứ nhất.}
 \vspace{3pt}\small
-\chot{Trong số các câu cần hiệu chỉnh mà mô hình chưa huấn luyện trả lời đúng, không câu nào có con số đúng.}
+\chot{Trên cặp chính, các câu cần hiệu chỉnh mà mô hình chưa huấn luyện trả lời đúng đều không có con số đúng.}
 \end{frame}
 
 %% MUC 4.3
@@ -371,16 +371,17 @@ Với cùng bốn ví dụ, chương trình chọn công thức hơn cách tự 
 \end{frame}
 
 \begin{frame}{Trên cặp song sinh, kết quả phụ thuộc vào việc đọc đúng đề}
-\bang{Chương trình chỉ có ích khi mô hình đọc đúng cả đồ thị lẫn câu hỏi}
+\bang{Chép sai đồ thị làm mất nhiều cặp hơn chép sai con số}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
 Phép đo & Qwen3-8B & Llama-3.1-8B & Qwen3-14B \\\midrule
 Tự viết chương trình, có bốn ví dụ, cặp chính & 12 & 14 & 6 \\
-Đọc đề, chương trình chọn công thức và tính & 50 \ci{40}{60} & 19 \ci{12}{27} & 55 \ci{45}{64} \\\midrule
-Chép đúng toàn bộ đồ thị & 32,5\% & 30,5\% & 47,2\% \\
-Ghi đúng chiều ở câu nhóm đã nhận & 64,9\% & 6,9\% & 63,6\% \\\bottomrule
+Đọc đề, chương trình chọn công thức và tính & 50 \ci{40}{60} & 19 \ci{11}{27} & 55 \ci{45}{64} \\\midrule
+Như dòng trên, chiều câu hỏi được sửa đúng & 54 \ci{44}{64} & 24 \ci{16}{33} & 66 \ci{57}{75} \\
+Chỉ đồ thị lấy từ mô hình, phần khác chép đúng & 74 \ci{65}{82} & 61 \ci{51}{71} & 86 \ci{79}{93} \\
+Chỉ con số lấy từ mô hình, phần khác chép đúng & 90 \ci{84}{95} & 77 \ci{69}{85} & 95 \ci{90}{99} \\\bottomrule
 \end{tabularx}
-\ghichu{Hai dòng đầu là số cặp đúng cả hai câu trên 100 cặp chính, mức đoán là 25. Hai dòng cuối tính trên các câu của cả cặp chính và cặp khó. Ngưỡng đăng ký trước cho cách này là 90 cặp.}
+\ghichu{Số cặp đúng cả hai câu trên 100 cặp chính, mức đoán là 25, ngưỡng đăng ký trước là 90. Ba dòng cuối được đo sau khi có kết quả.}
 \vspace{4pt}\small
 Ở Qwen3-8B, chương trình hơn cách tự viết chương trình 38,0 điểm \ci{26{,}0}{50{,}0}. Ở Llama-3.1-8B, hiệu 5,0 điểm \ci{-6{,}0}{16{,}0} chưa đủ để kết luận.
 \chot{Chương trình tính đúng khi nhận đúng đề, nên giới hạn của giai đoạn 2 là bước đọc đề và việc mô hình không tự suy luận.}
@@ -576,34 +577,51 @@ Llama-3.1-8B, lần 3 & \textbf{25,0} \ci{12{,}0}{38{,}0} & $-$4,2 \ci{-14{,}3}{
 \end{tabularx}
 \ghichu{Số in đậm có cận dưới lớn hơn 0. Quy tắc đơn giản luôn sai trên cặp khó. Bộ phân loại đếm chọn tập biến từ số nguyên nhân và hệ quả của mỗi biến, không tìm kiếm, và đọc đề không bao giờ sai.}
 \vspace{2pt}\small
-\chot{Đối chứng học ít dữ liệu hơn hoặc quy tắc đơn giản không giải thích được kết quả. Chưa loại trừ được khả năng một phần mức tăng dựa vào đặc điểm đếm được.}
+\chot{Đối chứng học gấp ba số câu, 6300 so với 2100, vẫn thấp hơn ở cả sáu lần. Chưa loại trừ được khả năng một phần mức tăng dựa vào đặc điểm đếm được.}
 \end{frame}
 
-\begin{frame}{Một lỗi dữ liệu làm độ lớn của mức hơn chưa chắc chắn}
+\begin{frame}{Độ lớn của mức hơn chưa chắc chắn vì một lỗi dữ liệu}
 \small
 \y{Lỗi}{400 câu chỉ dạy đọc đề bị cắt mất ký tự xuống dòng ở cuối. Lỗi này có ở cả phương pháp lẫn đối chứng, và được phát hiện sau khi chấm xong.}
-\y{Hệ quả}{Trên đồ thị lớn, mô hình có lúc viết tiếp một câu thừa ngay sau phần đọc đề rồi bỏ qua phép tìm kiếm. Ở lần thứ ba của Llama-3.1-8B, 64,5\% số bài có câu thừa. Những bài đó đúng 64,3\%, các bài còn lại đúng 93,0\%.}
-\y{Phạm vi}{Mức hơn không chỉ do lỗi này, vì lần đối chứng tốt nhất của Qwen3-8B gần như không có câu thừa mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó.}
+\y{Dấu hiệu đi kèm}{Trên đồ thị lớn, mô hình có lúc viết tiếp một câu thừa ngay sau phần đọc đề rồi bỏ qua phép tìm kiếm. Ở lần thứ ba của Llama-3.1-8B, bài có câu thừa đúng 70,4\% so với 86,2\% trên đồ thị 7 biến, và 81,3\% so với 92,7\% trên đồ thị 8 biến. Lỗi này có thể là một nguyên nhân làm lần đó thấp.}
+\y{Phạm vi}{Mức hơn không chỉ do lỗi này. Lần đối chứng tốt nhất của Qwen3-8B chỉ có câu thừa ở 5,0\% số câu của cặp chính và 8,5\% của cặp khó, mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó.}
 \chot{Độ lớn của mức hơn chỉ được biết chắc sau khi cả hai cách được huấn luyện lại với dữ liệu đã sửa.}
 \end{frame}
 
 \section{Tổng hợp và kết luận}
 %% MUC 7.1
-\begin{frame}{Ba giai đoạn trên cùng bốn bộ câu hỏi}
-\bang{Kết quả của mọi cách làm}
-\centering\resizebox*{!}{0.70\textheight}{\begin{tabular}{@{}lrrrr@{}}\toprule
+\begin{frame}{Ở Qwen3-8B, chỉ hai cách làm vượt mức đoán trên cặp song sinh}
+\bang{Mọi cách làm của Qwen3-8B trên cùng bốn bộ câu hỏi}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
 Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midrule
-\dongbang\input{../docs/bao_cao_huong/tab_master}
-\bottomrule\end{tabular}}\par\raggedright
+\dongbang\input{figs/tab_master_q3}
+\bottomrule
+\end{tabularx}
 \ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Mức đoán là 25\% ở hai cột đầu và 50\% ở hai cột sau.}
+\vspace{4pt}\small
+\chot{Các cách để bước chọn công thức diễn ra ngầm đều ở dưới hoặc quanh mức đoán.}
+\end{frame}
+
+\begin{frame}{Ở Llama-3.1-8B, chỉ cách viết tìm kiếm vượt rõ mức đoán}
+\bang{Mọi cách làm của Llama-3.1-8B trên cùng bốn bộ câu hỏi}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
+Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midrule
+\dongbang\input{figs/tab_master_llama}
+\bottomrule
+\end{tabularx}
+\ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Mức đoán là 25\% ở hai cột đầu và 50\% ở hai cột sau.}
+\vspace{4pt}\small
+\chot{Đọc đề kèm chương trình tốt trên CLADDER nhưng thấp trên cặp song sinh, nơi bản chép đồ thị còn nhiều lỗi.}
 \end{frame}
 
 \begin{frame}{Chương trình vẫn là mức trần khi đồ thị có sẵn trong đề}
 \small
 \y{Để bước chọn công thức diễn ra ngầm}{Kết quả trên cặp song sinh ở dưới hoặc quanh mức đoán, kể cả khi mô hình viết chương trình để tính hoặc học hàng nghìn đáp án đúng.}
-\y{Giao bước đó cho chương trình}{Kết quả tăng lên 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, vì mô hình chưa huấn luyện chép đề sai nhiều.}
+\y{Giao bước đó cho chương trình}{Kết quả tăng lên 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, vì bản chép đề của mô hình chưa huấn luyện còn nhiều lỗi, nhất là ở đồ thị.}
 \y{Dạy mô hình tự viết phép tìm kiếm}{Cả sáu lần huấn luyện đều vượt mức đoán và cao hơn giai đoạn 2 của cùng mô hình trên cặp chính.}
-\chot{Khi chương trình chạy trên phần đọc đề của mô hình đã huấn luyện, nó đúng 95 đến 98 cặp chính. Khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức.}
+\chot{Khi chương trình chạy trên phần đọc đề của mô hình đã huấn luyện, nó đúng 95 đến 98 cặp chính, theo phép đo làm sau khi có kết quả. Khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức.}
 \end{frame}
 
 %% MUC 7.2
@@ -614,7 +632,7 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 \y{Quy mô thí nghiệm}{Giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số. Cùng một dữ liệu, Llama-3.1-8B đúng từ 55 đến 87 cặp chính tùy lần huấn luyện.}
 \end{frame}
 
-\begin{frame}{Mô hình chỉ làm được những bước đã thấy khi học}
+\begin{frame}{Phương pháp chưa mở rộng được sang câu cần hai biến}
 \bang{Hai thử nghiệm sơ bộ của Llama-3.1-8B với câu cần chia nhóm theo hai biến}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
@@ -625,8 +643,8 @@ Câu đúng khi phép tìm kiếm có bước hiếm gặp & 4 trên 17 & 20 tr�
 \end{tabularx}
 \ghichu{Cặp phát triển, ngưỡng đăng ký trước là 50\%. Bước hiếm gặp là đi qua một nguyên nhân chỉ tác động lên $X$. Ở lần thứ hai, dữ liệu huấn luyện được chọn để bước nào cũng xuất hiện đủ nhiều.}
 \vspace{6pt}\small
-Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng được sang câu hai biến. Mô hình học được bước mới khi được xem, nhưng không tự suy ra bước chưa thấy.
-\chot{Kết quả của giai đoạn 3 vì vậy chỉ nói về đồ thị mà loại bước nào cũng đã xuất hiện khi huấn luyện.}
+Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng được sang câu hai biến. Ở bước hiếm gặp, độ đúng cao hơn hẳn sau khi dữ liệu có đủ ví dụ, dù hai lần đo dùng hai bộ cặp khác nhau.
+\chot{Kết quả của giai đoạn 3 vì vậy chưa cho biết mô hình có xử lý được loại bước chưa gặp hay không.}
 \end{frame}
 
 %% MUC 7.3

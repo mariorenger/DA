@@ -67,5 +67,8 @@ def main():
         for a, b in (("tool", "cot"), ("tool", "pot"), ("tool", "pot_demo"), ("local", "cot"), ("local", "ans"), ("local", "direct3"), ("local_s1", "direct3"), ("local_s2", "direct3"), ("local", "tool"), ("local_s1", "tool"), ("local_s2", "tool")): L.append(f"| {NAMES[a]} trừ {NAMES[b][0].lower() + NAMES[b][1:]} | " + " | ".join(show(boot(D[m, a, s][0] - D[m, b, s][0], D[m, a, s][1])) if (m, a, s) in D and (m, b, s) in D else "chưa có" for s in SETS) + " |")
         L.append(""); tex.append(r"\midrule" if m == "q3" else "")
     miss = [f"{m}/{a}/{s}" for m in MODELS for a in NAMES for s in SETS if (m, a, s) not in D]; L += [f"Ô chưa có: {len(miss)} trên {len(M)}." + (" " + ", ".join(miss) if miss else "")]
-    open("docs/bang_tong_hop.md", "w").write("\n".join(L) + "\n"); open("docs/bao_cao_huong/tab_master.tex", "w").write("\n".join(t for t in tex if t) + "\n"); print("\n".join(L))
+    open("docs/bang_tong_hop.md", "w").write("\n".join(L) + "\n"); open("docs/bao_cao_huong/tab_master.tex", "w").write("\n".join(t for t in tex if t) + "\n")
+    t = "\n".join(x for x in tex if x).split("\\midrule")      # one table per model for the slides, without the row that names the model
+    for m, x in zip(MODELS, t): open(f"slides/figs/tab_master_{m}.tex", "w").write("\n".join(l for l in x.strip().split("\n") if "multicolumn" not in l) + "\n")
+    print("\n".join(L))
 if __name__ == "__main__": main()

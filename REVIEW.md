@@ -3397,3 +3397,16 @@ Every run finished its planned steps and passed the adapter check. Pairs right, 
 **Is the gain over the formula-only control only this error?** Two controls that are almost free of it say no: Qwen3-8B `direct3` seed 0 has it in 5.0 and 8.5% of the questions and scores 24 and 22; Llama `direct` with 2100 questions has it in none and scores 24 and 18. Both `direct3` seed 1 runs have it in 97 to 100% and score 10 to 17, and the Llama one states a formula in only 47% of the main questions. How much the gain changes when both arms are trained without the error has to be measured.
 
 **Amendment to Round 124, written before any of its output was opened (29/12/2026).** `paths` was trained with the same cut token, and the seed 0 `local` runs it is compared with have the invented text in about 45% (Qwen3-8B) and 4.5% (Llama) of the questions, so H-124a could be met or missed by this alone. Added to the analysis: (1) the share of outputs with such text in each arm; (2) the paired difference on the pairs where no output of either arm has it, with the number of pairs. The registered verdict is still printed. If the shares differ by more than 10 points in a model, or if the difference on clean pairs disagrees with the registered one in sign or by more than 10 points, no claim about the form of the search is made for that model until both arms are trained again without the error.
+
+## Which part of the reading costs stage 2 its pairs (29/12/2026, post hoc, saved outputs, `tools/read_by_type.py`)
+The reference reading with one part taken from the untrained model, then the program. With the reference itself as input the test gives 200 of 200 for both parts. Main pairs right, Qwen3-8B / Llama / Qwen3-14B:
+
+| part taken from the model | Qwen3-8B | Llama | Qwen3-14B |
+|---|---|---|---|
+| everything | 50.0 [40, 60] | 19.0 [11, 27] | 55.0 [45, 64] |
+| everything but the direction | 54.0 [44, 64] | 24.0 [16, 33] | 66.0 [57, 75] |
+| only the graph | 74.0 [65, 82] | 61.0 [51, 71] | 86.0 [79, 93] |
+| only the numbers | 90.0 [84, 95] | 77.0 [69, 85] | 95.0 [90, 99] |
+
+Copying the graph costs the most pairs in every model. Llama is lower in both parts; on the hard pairs the two 8B models are close when only one part is theirs (74 and 68, 87 and 87). The direction of the treated-group questions is not the main reason for the gap: on average-effect pairs alone it is 38.8 [23.9, 52.2]. The earlier explanation by the share of exact copies was wrong as an explanation of the gap, since those shares are nearly equal (32.5 and 30.5).
+**Extra text, compared at one graph size** (Llama `local` seed 2, main and hard): 7 variables 70.4 with, 86.2 without; 8 variables 81.3 and 92.7; 9 variables not comparable (3 questions without). Consistent with an effect, not a proof of one. Qwen3-8B seed 2 shows none at 7 and 8 variables.

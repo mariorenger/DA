@@ -250,7 +250,7 @@ Cả bốn mô hình chưa huấn luyện hầu như không phân biệt đượ
 \ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. T1 tính trên 100 cặp chính và 100 cặp khó, T2 và T3 gộp hai tập nên có 400 câu, gồm 268 câu về tác động trung bình và 132 câu về nhóm đã nhận. Qwen3-32B chỉ chạy trên cặp chính. Trả lời ngẫu nhiên đạt 50\% ở các dòng tính theo câu và 25\% ở các dòng tính theo cặp hoặc theo hai lần hỏi.}
 \end{table}
 
-Lỗi này không có nghĩa là mô hình trả lời bừa. Khi thiếu công thức, các mô hình thay phép hiệu chỉnh bằng phép so sánh thô, tức so $P(Y\mid X=1)$ với $P(Y\mid X=0)$, hai con số có sẵn trong đề. Trong mỗi cặp, phép so sánh này đúng ở câu không cần hiệu chỉnh và sai ở câu còn lại. Đáp án của bốn mô hình trùng với nó ở 71,0\% đến 79,5\% số câu, như Bảng~\ref{tab:tho} cho thấy. Vì vậy, chúng đúng nhiều nhất 24,0\% số câu cần hiệu chỉnh, thấp hơn cả đoán, và không câu nào trong số đó có con số đúng. Nói cách khác, chúng lấy mối liên hệ quan sát được làm tác động nhân quả.
+Lỗi này không có nghĩa là mô hình trả lời bừa. Khi thiếu công thức, các mô hình thay phép hiệu chỉnh bằng phép so sánh thô, tức so $P(Y\mid X=1)$ với $P(Y\mid X=0)$, hai con số có sẵn trong đề. Trong mỗi cặp, phép so sánh này đúng ở câu không cần hiệu chỉnh và sai ở câu còn lại. Đáp án của bốn mô hình trùng với nó ở 71,0\% đến 79,5\% số câu, như Bảng~\ref{tab:tho} cho thấy. Vì vậy, chúng đúng nhiều nhất 24,0\% số câu cần hiệu chỉnh, thấp hơn cả đoán, và không câu nào trong số đó có con số đúng khi xét trên cặp chính. Nói cách khác, chúng lấy mối liên hệ quan sát được làm tác động nhân quả.
 
 \begin{table}[!htb]\centering\small
 \caption{Đáp án của mô hình chưa huấn luyện phần lớn trùng với phép so sánh thô}\label{tab:tho}
@@ -360,6 +360,23 @@ Mô hình đọc đề, chương trình chọn công thức và tính & \textbf{
 Trên cặp song sinh, cách làm này tốt đến đâu là do mô hình đọc đề đúng đến đâu. Chương trình trả lời đúng 50,0 trên 100 cặp chính ở Qwen3-8B \cih{40,0}{60,0}, hơn cách tự viết chương trình có ví dụ 38,0 điểm \cih{26,0}{50,0}. Ở Qwen3-14B, nó đúng 55,0 cặp \cih{45,0}{64,0}, còn chương trình do chính mô hình viết chỉ đúng 13 cặp. Tuy nhiên, ở Llama-3.1-8B hai con số là 19,0 và 14,0, và hiệu 5,0 điểm \cih{$-$6,0}{16,0} chưa đủ để kết luận. Không mô hình nào đạt ngưỡng 90 cặp đã đăng ký.
 
 Chương trình luôn tính đúng khi nhận đúng đồ thị, số liệu và câu hỏi, nên phần còn sai nằm hết ở bước đọc đề. Qwen3-8B chỉ chép đúng toàn bộ đồ thị ở 32,5\% số câu và đúng toàn bộ số liệu ở 39,0\%, còn Llama-3.1-8B là 30,5\% và 40,0\%. Câu hỏi về nhóm đã nhận còn vướng thêm một chỗ. Đề hỏi điều gì xảy ra nếu nhóm này không nhận can thiệp, nên khi viết lại thành tác động thì chiều phải đảo. Llama-3.1-8B ghi đúng chiều ở 6,9\% số câu loại này, Qwen3-8B ở 64,9\%.
+
+Lỗi chép đồ thị làm mất nhiều cặp nhất. Bảng~\ref{tab:phanchep} đo điều đó bằng cách chỉ lấy một phần từ bản chép của mô hình, còn các phần khác được chép đúng theo đề. Nếu chỉ đồ thị là của mô hình, chương trình đúng 74,0 cặp ở Qwen3-8B và 61,0 cặp ở Llama-3.1-8B. Nếu chỉ các con số là của mô hình, kết quả là 90,0 và 77,0 cặp. Llama-3.1-8B thấp hơn ở cả hai phần và ở chiều câu hỏi, nên khoảng cách 31 cặp giữa hai mô hình không đến từ một lỗi riêng lẻ. Tỷ lệ chép đúng toàn bộ không cho thấy điều này, vì nó tính một mũi tên sai như cả đồ thị sai.
+
+\begin{table}[!htb]\centering\small
+\caption{Chép sai đồ thị làm mất nhiều cặp hơn chép sai con số}\label{tab:phanchep}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Phần lấy từ bản chép của mô hình & Qwen3-8B & Llama-3.1-8B & Qwen3-14B \\
+\midrule
+Mọi phần & 50,0 \cih{40,0}{60,0} & 19,0 \cih{11,0}{27,0} & 55,0 \cih{45,0}{64,0} \\
+Mọi phần trừ chiều câu hỏi & 54,0 \cih{44,0}{64,0} & 24,0 \cih{16,0}{33,0} & 66,0 \cih{57,0}{75,0} \\
+Chỉ đồ thị & 74,0 \cih{65,0}{82,0} & 61,0 \cih{51,0}{71,0} & 86,0 \cih{79,0}{93,0} \\
+Chỉ con số & 90,0 \cih{84,0}{95,0} & 77,0 \cih{69,0}{85,0} & 95,0 \cih{90,0}{99,0} \\
+\bottomrule
+\end{tabularx}
+\ghichu{Số cặp chính đúng cả hai câu trên 100 cặp, trong ngoặc vuông là khoảng tin cậy 95\%. Phần không lấy từ mô hình được chép đúng theo đề. Phép đo được làm sau khi có kết quả, trên đầu ra đã lưu.}
+\end{table}
 
 Ngoài việc phụ thuộc vào bước đọc đề, cách làm này có hai giới hạn. Mô hình không tự suy luận, và chương trình chỉ giải được loại câu hỏi mà người viết đã nghĩ tới trước. Luận văn vì vậy dùng nó làm đường cơ sở cho giai đoạn 3.
 
@@ -532,7 +549,9 @@ Llama-3.1-8B, lần 3 & \textbf{25,0} \cih{12,0}{38,0} & $-$4,2 \cih{$-$14,3}{5,
 \ghichu{Hiệu số cặp đúng, trong ngoặc vuông là khoảng tin cậy 95\%. Số in đậm có cận dưới lớn hơn 0. Đối chứng tốt nhất là lần huấn luyện thứ nhất của cách nêu thẳng công thức, học gấp ba số câu. Quy tắc đơn giản đạt 59,2 cặp chính và 0 cặp khó. Trên câu đồng thuận, sáu lần huấn luyện đúng từ 89,3\% đến 97,3\%, nên chúng không trả lời ngược với con số.}
 \end{table}
 
-\textbf{Một lỗi trong dữ liệu huấn luyện làm mức hơn chưa được đo chính xác.} Sau khi chấm xong, luận văn phát hiện 400 câu chỉ dạy đọc đề bị cắt mất ký tự xuống dòng ở cuối. Hệ quả là trên đồ thị lớn, mô hình có lúc viết tiếp một câu thừa ngay sau phần đọc đề, rồi thường bỏ qua phép tìm kiếm. Lỗi này có ở cả phương pháp lẫn đối chứng. Ở lần thứ ba của Llama-3.1-8B, câu thừa xuất hiện trong 64,5\% số bài, và những bài đó đúng 64,3\% so với 93,0\% ở các bài còn lại. Mức hơn không chỉ do lỗi này, vì lần đối chứng tốt nhất của Qwen3-8B gần như không có câu thừa mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó. Tuy vậy, độ lớn của mức hơn chỉ được biết chắc sau khi cả hai cách được huấn luyện lại với dữ liệu đã sửa.
+\textbf{Một lỗi trong dữ liệu huấn luyện làm mức hơn chưa được đo chính xác.} Sau khi chấm xong, luận văn phát hiện 400 câu chỉ dạy đọc đề bị cắt mất ký tự xuống dòng ở cuối. Trên đồ thị lớn, mô hình có lúc viết tiếp một câu thừa ngay sau phần đọc đề, rồi thường bỏ qua phép tìm kiếm. Lỗi này có ở cả phương pháp lẫn đối chứng. Ở lần thứ ba của Llama-3.1-8B, câu thừa xuất hiện trong 64,5\% số bài của cặp chính. Đồ thị càng lớn thì câu thừa càng nhiều, nên hai nhóm bài phải được so ở cùng cỡ đồ thị. Gộp cặp chính và cặp khó, bài có câu thừa đúng 70,4\% so với 86,2\% ở đồ thị 7 biến, và 81,3\% so với 92,7\% ở đồ thị 8 biến. Ở đồ thị 9 biến gần như bài nào cũng có câu thừa nên không so được. Lỗi này vì vậy có thể là một nguyên nhân làm lần thứ ba thấp, nhưng chưa được chứng minh.
+
+Mức hơn không chỉ do lỗi này, vì lần đối chứng tốt nhất của Qwen3-8B chỉ có câu thừa ở 5,0\% số câu của cặp chính và 8,5\% của cặp khó mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó. Tuy vậy, độ lớn của mức hơn chỉ được biết chắc sau khi cả hai cách được huấn luyện lại với dữ liệu đã sửa.
 
 \textbf{Cách ghi phép tìm kiếm ảnh hưởng tới khả năng làm trên đồ thị lớn.} Lời giải cũng có thể liệt kê mọi đường gây nhiễu trong một dòng rồi mới kết luận, thay vì ghi từng trạng thái. Hai cách ghi được so trên một dạng câu đơn giản hơn, trong đó mô hình chỉ phải chọn cách hiệu chỉnh đúng mà không phải tính. Cả hai học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến. Ở đồ thị 7 đến 10 biến, chúng chỉ được dạy chép lại đồ thị. Riêng cách ghi trạng thái còn được dạy viết bảng nguyên nhân và hệ quả của từng biến. Khi đồ thị lớn hơn lúc học, mức hơn của cách ghi trạng thái tăng từ 12,0 lên 29,3 điểm (Bảng~\ref{tab:cachghi}).
 
@@ -579,7 +598,7 @@ Khi tách theo loại câu, toàn bộ mức hơn nằm ở 107 câu hỏi thẳ
 \section{Tổng hợp và kết luận}
 %% MUC 7.1
 \subsection{Ba giai đoạn trên cùng một thước đo}\label{sec:tonghop}
-Đặt cạnh nhau trên cùng các câu hỏi, ba giai đoạn cho thấy bước chọn công thức quyết định kết quả. Trong Bảng~\ref{tab:master}, mọi cách để bước này diễn ra ngầm đều ở dưới hoặc quanh mức đoán ngẫu nhiên 25\% trên cặp song sinh, kể cả khi mô hình được viết chương trình để tính hoặc được học hàng nghìn đáp án đúng. Khi bước này được giao cho chương trình ở giai đoạn 2, kết quả tăng lên 50,0 cặp ở Qwen3-8B nhưng chỉ 19,0 cặp ở Llama-3.1-8B, vì mô hình chưa huấn luyện chép đề sai nhiều. Khi mô hình tự viết ra phép tìm kiếm ở giai đoạn 3, cả sáu lần huấn luyện đều vượt mức đoán và cao hơn giai đoạn 2 của cùng mô hình trên cặp chính.
+Đặt cạnh nhau trên cùng các câu hỏi, ba giai đoạn cho thấy bước chọn công thức quyết định kết quả. Trong Bảng~\ref{tab:master}, mọi cách để bước này diễn ra ngầm đều ở dưới hoặc quanh mức đoán ngẫu nhiên 25\% trên cặp song sinh, kể cả khi mô hình được viết chương trình để tính hoặc được học hàng nghìn đáp án đúng. Khi bước này được giao cho chương trình ở giai đoạn 2, kết quả tăng lên 50,0 cặp ở Qwen3-8B nhưng chỉ 19,0 cặp ở Llama-3.1-8B, vì bản chép đề của mô hình chưa huấn luyện còn nhiều lỗi, nhất là ở đồ thị. Khi mô hình tự viết ra phép tìm kiếm ở giai đoạn 3, cả sáu lần huấn luyện đều vượt mức đoán và cao hơn giai đoạn 2 của cùng mô hình trên cặp chính.
 
 \begin{table}[!htb]\centering\small
 \caption{Kết quả của mọi cách làm trên cùng bốn bộ câu hỏi}\label{tab:master}
@@ -603,7 +622,7 @@ Tuy vậy, so sánh trên không có nghĩa là mô hình suy luận giỏi hơn
 
 \textbf{Mỗi câu chỉ cần chia nhóm theo nhiều nhất một biến.} Khi phải chọn hai biến cùng lúc, số tập cần thử tăng nhanh và lời giải dài hơn. Sau hai thử nghiệm sơ bộ, Llama-3.1-8B viết tìm kiếm đúng 40,0\% trong 40 cặp phát triển \cih{25,0}{55,0}, so với 12,5\% \cih{2,5}{22,5} của đối chứng. Con số này dưới ngưỡng 50\% đã đăng ký, nên phương pháp chưa mở rộng được sang dạng câu này và tập giữ kín của nó không được mở.
 
-\textbf{Mô hình chỉ làm được những bước đã thấy khi học.} Trong thử nghiệm hai biến thứ nhất, có một bước hiếm gặp trong dữ liệu huấn luyện là đi qua một nguyên nhân chỉ tác động lên $X$, và mô hình chỉ đúng 4 trên 17 câu có bước này. Khi dữ liệu huấn luyện được chọn lại để bước nào cũng xuất hiện đủ nhiều, nó đúng 20 trên 22 câu. Mô hình vì vậy học được bước mới khi được xem, nhưng không tự suy ra bước chưa thấy. Các câu hỏi giữ kín ở mục~\ref{sec:kq3} không có câu nào chứa bước đó, nên kết quả ở đấy chỉ nói về những đồ thị mà loại bước nào cũng đã xuất hiện trong dữ liệu huấn luyện.
+\textbf{Mô hình làm kém ở loại bước ít gặp khi học.} Trong thử nghiệm hai biến thứ nhất, có một bước hiếm gặp trong dữ liệu huấn luyện là đi qua một nguyên nhân chỉ tác động lên $X$, và mô hình chỉ đúng 4 trên 17 câu có bước này. Khi dữ liệu huấn luyện được chọn lại để bước nào cũng xuất hiện đủ nhiều, nó đúng 20 trên 22 câu. Độ đúng ở bước này vì vậy cao hơn hẳn sau khi dữ liệu có đủ ví dụ. Hai lần đo dùng hai bộ cặp khác nhau và số câu nhỏ, nên đây là dấu hiệu chứ chưa phải phép so sánh chặt. Các câu hỏi giữ kín ở mục~\ref{sec:kq3} không có câu nào chứa bước đó, nên kết quả ở đấy chưa cho biết mô hình có xử lý được loại bước chưa gặp hay không.
 
 \textbf{Kết quả không đều giữa các lần huấn luyện và loại câu hỏi.} Cùng một dữ liệu, Llama-3.1-8B đúng từ 55 đến 87 cặp chính tùy lần huấn luyện. Khoảng tin cậy trong các bảng chỉ phản ánh sai số do chọn câu hỏi, chưa phản ánh dao động này. Lỗi cắt ký tự xuống dòng nêu ở mục~\ref{sec:kq3} có thể là một nguyên nhân. Cả hai mô hình cũng sai phần lớn 15 câu CLADDER về sai lệch do biến va chạm.
 
