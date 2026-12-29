@@ -543,3 +543,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - 2026-12-29. Tra uy tín của các bộ dữ liệu công khai cho email báo cáo tiến độ, nguồn OpenAlex và trang kỷ yếu: CLADDER NeurIPS 2023, 409 trích dẫn; CauSciBench ICML 2026 PMLR 306, 4 trích dẫn; CausalReasoningBenchmark arXiv 2602.20571, 12 trích dẫn; ReCITE ACL 2026, 19 trích dẫn. Bản email đầy đủ ở `docs/email_tien_do.md`.
 
 - 2026-12-29 04:10 UTC. Round 126 giai đoạn A, Qwen3-8B, tải xong (`results/r126`, không lưu adapter). Hai lần huấn luyện đủ 263 bước. Bộ đếm chữ thừa báo 5 trên 120 câu, 4,2%; xem từng câu thì không câu nào có chữ thừa, chỉ là mô hình gọi biến kết quả bằng tên khác Y. Sửa bộ đếm trong `tools/r126_artifact.py`: 0 trên 120. Tính lại mọi lần chạy cũ, tỷ lệ giảm nhiều nhất 3 điểm, verdict Round 124 và các số trong báo cáo, slide không đổi. Ghi bổ sung vào REVIEW.md trước khi có giai đoạn B. Llama giai đoạn A không đẩy tuần này vì ngpnguyen đã dùng 21,2 giờ, cộng 3,5 vượt 24.
+
+- 2026-12-29. Chưa có phép đo nào về ảnh hưởng của fine-tune tới năng lực ngoài câu hỏi nhân quả. Thêm hạn chế này vào email và thêm phép đo vào `docs/VIEC_CAN_LAM.md` mục C.5.

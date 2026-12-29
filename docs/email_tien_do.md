@@ -122,6 +122,8 @@ Phần này em chưa thực hiện, vì em ưu tiên dữ liệu có đáp án k
 
 Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em cũng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3 nên đang huấn luyện lại. Hai dòng cuối của bảng vì vậy là số tạm thời, em dự kiến có số chính thức khoảng ngày 4/1. Sau đó em sẽ thử dựng đồ thị từ bài báo IT.
 
+Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Em chưa đo xem việc fine-tune ảnh hưởng thế nào tới các năng lực khác, chẳng hạn kiến thức chung, làm toán hay viết văn. Phần học thêm nằm trong một adapter LoRA tách rời nên mô hình gốc không bị thay đổi, và có thể tắt adapter khi dùng cho việc khác. Em dự định đo mô hình trước và sau fine-tune trên các bộ đánh giá chung để xác định phạm vi sử dụng.
+
 Em xin ý kiến Giáo sư hai điểm:
 
 1. Với dữ liệu bài báo IT, Giáo sư có gợi ý bộ dữ liệu hoặc chủ đề cụ thể nào không ạ?
