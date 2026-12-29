@@ -1,6 +1,6 @@
 # Kernel Kaggle của đề tài và nơi lưu mã trong repo
 
-Lập ngày 29/12/2026, trước khi dọn bốn tài khoản. Cột cuối là file notebook có mã trùng với bản đã chạy trên Kaggle, so theo nội dung các ô mã. Thư mục `notebooks/kaggle_as_run/` chứa những bản đã chạy mà git chưa có; bốn bản `tpu-look-*` dùng chung một file vì mã giống nhau. Kết quả nằm trong `results/`, sổ chạy ở `docs/gpu_budget.md`.
+Lập ngày 29/12/2026, trước khi dọn bốn tài khoản. Cột cuối là file notebook có mã trùng với bản đã chạy trên Kaggle, so theo nội dung các ô mã với mọi phiên bản của file đó trong lịch sử git, nên phiên bản hiện tại của file có thể đã đổi. Thư mục `notebooks/kaggle_as_run/` chứa những bản đã chạy mà git chưa có; năm bản `tpu-look-*` dùng chung một file vì mã giống nhau. Kết quả nằm trong `results/`, sổ chạy ở `docs/gpu_budget.md`.
 
 | Kernel | Xử lý | Mã đã lưu |
 |---|---|---|
