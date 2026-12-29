@@ -62,7 +62,7 @@
 
 %% MUC 0.1
 \begin{abstract}
-Mô hình ngôn ngữ lớn đạt điểm cao trên câu hỏi nhân quả, nhưng điểm này chưa cho biết mô hình có dùng đồ thị nhân quả hay không. Luận văn khảo sát điều đó bằng những cặp câu hỏi có cùng mọi con số, chỉ khác chiều một mũi tên và có đáp án ngược nhau. Ở giai đoạn 1, bốn mô hình chưa huấn luyện từ 8 đến 32 tỷ tham số chỉ đúng cả hai câu ở nhiều nhất 10 trên 100 cặp, vì chúng thường so trực tiếp hai tỷ lệ có sẵn trong đề. Ở giai đoạn 2, bước chọn công thức được giao cho chương trình. Cách này đúng 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, do mô hình đọc sai đề. Ở giai đoạn 3, mô hình được dạy viết phép tìm kiếm trên đồ thị thành những dòng ngắn rồi tự trả lời, không dùng công cụ. Qua ba lần huấn luyện mỗi mô hình, cách này đúng trung bình 75 cặp, hơn đối chứng học gấp ba số câu nhưng không thấy phép tìm kiếm ít nhất 27 điểm. Kết quả còn dao động giữa các lần huấn luyện, và mới có trên câu hỏi do máy sinh, có nêu sẵn đồ thị.
+Mô hình ngôn ngữ lớn đạt điểm cao trên câu hỏi nhân quả, nhưng điểm này chưa cho biết mô hình có dùng đồ thị nhân quả hay không. Luận văn khảo sát điều đó bằng những cặp câu hỏi có cùng mọi con số, chỉ khác chiều một mũi tên và có đáp án ngược nhau. Ở giai đoạn 1, bốn mô hình chưa huấn luyện từ 8 đến 32 tỷ tham số chỉ đúng cả hai câu ở nhiều nhất 10 trên 100 cặp, vì chúng thường so trực tiếp hai tỷ lệ có sẵn trong đề. Ở giai đoạn 2, bước chọn công thức được giao cho chương trình. Cách này đúng 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, do mô hình đọc sai đề. Ở giai đoạn 3, mô hình được dạy viết phép tìm kiếm trên đồ thị thành những dòng ngắn rồi tự trả lời, không dùng công cụ. Qua ba lần huấn luyện mỗi mô hình, cách này đúng trung bình 75 cặp, hơn đối chứng học gấp ba số câu nhưng không thấy phép tìm kiếm ít nhất 27 điểm. Độ lớn của mức hơn này chưa phải con số cuối, vì dữ liệu huấn luyện của cả hai cách có một lỗi nhỏ được phát hiện sau khi chấm và phép đo đang được làm lại. Kết quả còn dao động giữa các lần huấn luyện, và mới có trên câu hỏi do máy sinh, có nêu sẵn đồ thị.
 \end{abstract}
 
 \section{Mở đầu}
@@ -465,7 +465,7 @@ Thuật toán~\ref{alg:search} gộp các quy tắc trên. Mỗi trạng thái g
 Thuật toán~\ref{alg:search} trả về hợp lệ khi và chỉ khi $S$ thỏa tiêu chuẩn cửa sau của Pearl (2009). Mỗi lần kiểm tra xét không quá hai lần số biến.
 \end{md}
 
-Mệnh đề cho hai bảo đảm. Lời giải mẫu luôn đúng, vì thuật toán là một dạng của Bayes-ball (Shachter, 1998). Lời giải mẫu cũng luôn ngắn, vì số dòng chỉ tăng tỷ lệ với số biến. Bảo đảm thứ hai là lý do chọn cách ghi theo trạng thái thay vì liệt kê mọi đường đi, vốn có thể dài theo hàm mũ. Mỗi dòng chỉ cần nhìn lại một trạng thái trước đó và các mũi tên của một biến, nên luận văn đặt giả thuyết rằng mô hình học quy tắc của từng dòng trên đồ thị nhỏ rồi áp dụng cho đồ thị lớn hơn. Phép so sánh với cách liệt kê đường đi ở mục~\ref{sec:kq3} ủng hộ giả thuyết này.
+Mệnh đề cho hai bảo đảm. Lời giải mẫu luôn đúng, vì thuật toán là một dạng của Bayes-ball (Shachter, 1998). Lời giải mẫu cũng luôn ngắn, vì số dòng chỉ tăng tỷ lệ với số biến. Bảo đảm thứ hai là lý do chọn cách ghi theo trạng thái thay vì liệt kê mọi đường đi, vốn có thể dài theo hàm mũ. Mỗi dòng chỉ cần nhìn lại một trạng thái trước đó và các mũi tên của một biến, nên luận văn đặt giả thuyết rằng mô hình học quy tắc của từng dòng trên đồ thị nhỏ rồi áp dụng cho đồ thị lớn hơn. Kết quả ở mục~\ref{sec:kq3} phù hợp với giả thuyết này, nhưng cách liệt kê từng đường cũng làm được điều đó khi đồ thị chỉ có ít đường.
 
 %% MUC 6.2
 \subsection{Huấn luyện và đối chứng}\label{sec:hl}
@@ -553,23 +553,25 @@ Llama-3.1-8B, lần 3 & \textbf{25,0} \cih{12,0}{38,0} & $-$4,2 \cih{$-$14,3}{5,
 
 Mức hơn không chỉ do lỗi này, vì lần đối chứng tốt nhất của Qwen3-8B chỉ có câu thừa ở 5,0\% số câu của cặp chính và 8,5\% của cặp khó mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó. Tuy vậy, độ lớn của mức hơn chỉ được biết chắc sau khi cả hai cách được huấn luyện lại với dữ liệu đã sửa.
 
-\textbf{Cách ghi phép tìm kiếm ảnh hưởng tới khả năng làm trên đồ thị lớn.} Lời giải cũng có thể liệt kê mọi đường gây nhiễu trong một dòng rồi mới kết luận, thay vì ghi từng trạng thái. Hai cách ghi được so trên một dạng câu đơn giản hơn, trong đó mô hình chỉ phải chọn cách hiệu chỉnh đúng mà không phải tính. Cả hai học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến. Ở đồ thị 7 đến 10 biến, chúng chỉ được dạy chép lại đồ thị. Riêng cách ghi trạng thái còn được dạy viết bảng nguyên nhân và hệ quả của từng biến. Khi đồ thị lớn hơn lúc học, mức hơn của cách ghi trạng thái tăng từ 12,0 lên 29,3 điểm (Bảng~\ref{tab:cachghi}).
+\textbf{Hai cách ghi phép tìm kiếm đều hơn hẳn việc nêu thẳng công thức.} Lời giải cũng có thể liệt kê từng đường gây nhiễu, mỗi đường một dòng kèm kết luận đường đó có bị chặn hay không, thay vì ghi từng trạng thái. Để biết cách ghi có quan trọng không, một bản dữ liệu huấn luyện thứ hai được tạo ra bằng cách chỉ thay đúng phần tìm kiếm. Câu hỏi, phần đọc đề, công thức, phép tính, số bước và độ dài lời giải được giữ như nhau. Bảng~\ref{tab:cachghi} cho thấy cách liệt kê cũng đúng 84 cặp chính ở cả hai mô hình, hơn lần đối chứng tốt hơn 60,0 điểm \cih{48,0}{71,0} ở Qwen3-8B và 56,0 điểm \cih{46,0}{66,0} ở Llama-3.1-8B. Mức cải thiện vì vậy lặp lại khi phép tìm kiếm được viết theo một cách khác.
 
 \begin{table}[!htb]\centering\small
-\caption{Ghi từng trạng thái giữ được kết quả trên đồ thị lớn hơn cách liệt kê đường đi}\label{tab:cachghi}
-\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\caption{Viết phép tìm kiếm theo cách nào cũng hơn nêu thẳng công thức}\label{tab:cachghi}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
 \toprule
-Đồ thị dùng để chấm & Ghi trạng thái & Liệt kê đường đi & Mức hơn \\
+& \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Lời giải dùng để huấn luyện & Cặp chính & Cặp khó & Cặp chính & Cặp khó \\
 \midrule
-4 đến 6 biến, bằng lúc học & 95,3 \cih{89,5}{100,0} & 83,3 \cih{74,6}{92,3} & 12,0 \cih{4,7}{18,2} \\
-7 đến 10 biến & 79,3 \cih{72,7}{85,3} & 50,0 \cih{42,0}{58,0} & \textbf{29,3} \cih{20,0}{38,7} \\
-7 đến 10 biến, đồ thị được chép sẵn & 92,0 \cih{85,3}{97,3} & 45,3 \cih{34,7}{56,0} & \textbf{46,7} \cih{34,7}{58,7} \\
+Nêu thẳng công thức, lần tốt hơn & 24,0 & 22,0 & 28,0 & 24,0 \\
+Ghi từng trạng thái, trung bình ba lần & 75,3 & 69,3 & 75,3 & 74,0 \\
+Liệt kê từng đường, một lần & 84,0 \cih{77,0}{91,0} & 68,0 \cih{59,0}{77,0} & 84,0 \cih{77,0}{91,0} & 77,0 \cih{68,0}{85,0} \\
 \bottomrule
 \end{tabularx}
-\ghichu{Phần trăm cặp đúng cả hai câu của Qwen3-8B trên tập phát triển, một lần huấn luyện. Hai dòng đầu có 150 cặp, dòng cuối có 75 cặp đầu của dòng thứ hai. Hai câu của mỗi cặp khác nhau một mũi tên và không có số liệu.}
+\ghichu{Số cặp đúng cả hai câu trên 100 cặp. Cách liệt kê được chấm sau khi các cặp câu này đã được mở để chấm hai cách còn lại.}
 \end{table}
 
-Dòng cuối của bảng loại trừ khả năng mức hơn đến từ việc đọc đề. Khi đồ thị được chép sẵn đúng, cách ghi trạng thái tăng lên 92,0\%, còn cách liệt kê vẫn ở 45,3\%, nên chỗ hỏng của nó nằm sau bước đọc. Tuy nhiên, một phần mức hơn có thể đến từ việc cách ghi trạng thái đã được luyện viết bảng ở đúng cỡ đồ thị đó. Kết quả này cũng mới có ở một mô hình với một lần huấn luyện, và chưa được lặp lại trên câu hỏi có tính toán.
+Phép so này không cho thấy ghi từng trạng thái tốt hơn liệt kê từng đường. Ngưỡng ghi trước khi chạy là hơn ít nhất 10 điểm ở cả hai mô hình, tính gộp cặp chính và cặp khó, và ngưỡng này không đạt. Ở lần huấn luyện dùng để so, cách ghi trạng thái kém 10,5 điểm \cih{2,5}{18,5} ở Qwen3-8B và hơn 8,0 điểm \cih{1,5}{14,5} ở Llama-3.1-8B. Một thí nghiệm trước đó của luận văn từng cho thấy ghi trạng thái hơn 29,3 điểm \cih{20,0}{38,7} trên đồ thị lớn. Thí nghiệm ấy dùng câu hỏi không có số liệu, chỉ có một mô hình, dồn mọi đường vào một dòng, và chỉ cách ghi trạng thái được luyện viết bảng nguyên nhân và hệ quả ở cỡ đồ thị lớn. Mức hơn đó không lặp lại khi các khác biệt này được bỏ đi. Cả hai cách ở đây đều được huấn luyện khi dữ liệu còn lỗi cắt ký tự, nên kết luận cuối về cách ghi phải chờ lần huấn luyện lại.
 
 \textbf{Trên câu hỏi do người khác xây dựng, phép tìm kiếm có ích ở đúng loại câu cần nó.} Trên 660 câu CLADDER, mô hình viết tìm kiếm ở lần huấn luyện thứ nhất đúng 88,9\% \cih{85,3}{92,1} ở Qwen3-8B và 90,3\% \cih{87,7}{92,5} ở Llama-3.1-8B. Đối chứng chỉ học đáp án kém hơn 15,6 điểm \cih{11,2}{20,2} và 19,7 điểm \cih{15,2}{24,9}. Tuy vậy, phần lớn mức tăng này đến từ việc viết ra công thức và phép tính, vì đối chứng nêu thẳng công thức cũng đạt 84,8\% và 81,2\%. Phép tìm kiếm hơn đối chứng này 9,1 điểm ở Llama-3.1-8B, còn mức hơn 4,1 điểm ở Qwen3-8B chưa đủ để kết luận (Bảng~\ref{tab:ctloai}).
 

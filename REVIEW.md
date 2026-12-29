@@ -3448,3 +3448,20 @@ The gate asked for 25% and for a lower bound above the floor. Neither model has 
 **Check that the detector is not the reason** (post hoc, `tools/r125_detector.py`). With any number anywhere in the solution, with or without the percent sign and with the sign ignored, the share of questions hit is above its floor by 8.1 [-4.2, 19.4] and 3.4 [-14.0, 20.4]; without asking for the right yes or no, 7.6 [-2.5, 16.7] and -4.4 [-22.0, 13.5]. Some Llama solutions do adjust correctly (question 44: 0.498 - 0.374 = 0.124, true 0.120), so the rate is low, not zero. 284 finished Llama solutions have no "Answer:" line and count as not kept.
 **Consequence.** By the registered rule only the `answer` filter can be trained. Its items are solutions whose yes or no is right, while the computed number is right in at most the few percent above. A gain from it is not expected, and a null result there would only say that this filter does not teach the search. At the speeds measured, 8 solutions for 1700 questions need 7.5 h (Llama) and 12.8 h (Qwen3-8B), above the limit of 6, so 4 solutions would be drawn. Whether that is worth the hours is decided after Round 126.
 **What may be said.** Given the definitions and eight tries, untrained 8B models do not reach the right effect on questions that need an adjustment more often than chance shows, on 56 and 28 training questions. Sampling and keeping the model's own right solutions therefore does not provide examples of the search. This is no statement about reinforcement learning, which was not run.
+
+## Round 124 verdict (29/12/2026, kernel llm-causal-r124, 7.8 h, `results/r124`, `tools/analyze_r124.py`). H-124a, H-124b and H-124c NOT MET
+Both trainings finished 263 of 263 steps. Pairs right on both questions, the opened Round 117 pairs, seed 0 against seed 0.
+
+| | Qwen3-8B | Llama-3.1-8B |
+|---|---|---|
+| `paths`, main / hard | 84.0 [77, 91] / 68.0 [59, 77] | 84.0 [77, 91] / 77.0 [68, 85] |
+| states minus paths, 200 pairs | -10.5 [-18.5, -2.5] | +8.0 [1.5, 14.5] |
+| against state runs 1 and 2 | -1.5 [-9.5, 6.5], +1.0 [-6.5, 8.5] | +3.0 [-3.5, 10.0], -28.5 [-37.0, -20.5] |
+| growth from 5 and 6 to 7 to 9 variables | +1.2 [-11.0, 14.0] | +6.3 [-4.3, 16.8] |
+| 4 or more paths minus fewer | -2.7 [-20.7, 14.9] | +1.8 [-14.1, 17.8] |
+| extra text, states / paths | 45.2% / 28.0% | 4.5% / 0.5% |
+| clean pairs only | 70 pairs, +5.7 [-5.7, 17.1] | 186 pairs, +7.0 [0.0, 13.4] |
+
+**Verdict by the registered reading.** Qwen3-8B: the interval excludes +10, but by the amendment (shares of extra text 17 points apart, sign turned on clean pairs) no claim about the form of the search is made. Llama: the interval does not exclude +10, so undecided. The state format is not shown to be better in either model. The +29.3 of Round 111 (one model, questions without numbers, the list in a single line, extra tables trained only in the state arm) did not repeat once these differences were removed.
+**What does hold, post hoc (`tools/r124_controls.py`).** `paths` minus the better formula-only control (`direct3` seed 0): main +60.0 [48, 71] and +56.0 [46, 66], hard +46.0 [34, 58] and +53.0 [42, 63]. Writing the search out helps in two different forms. One run per model, pairs already open, training data with the cut token.
+**Consequence.** The contribution is narrowed to writing the search out. Report 6.1, 6.3 and the slide on the two formats are changed. Written lists: 396 and 399 of 400 outputs hold a list, 296 and 290 of them complete, 95 and 116 with invented paths.

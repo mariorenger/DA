@@ -527,19 +527,21 @@ Phần từ công thức tới đáp án không còn là chỗ hỏng sau khi hu
 \chot{Mô hình vẫn tính theo công thức bị thay dù phần tìm kiếm phía trên nói khác, tức nó chưa tự kiểm tra lại.}
 \end{frame}
 
-\begin{frame}{Ghi từng trạng thái giúp mô hình làm được đồ thị lớn hơn}
-\bang{Hai cách ghi cùng một phép tìm kiếm, Qwen3-8B}
+\begin{frame}{Viết phép tìm kiếm theo cách nào cũng hơn nêu thẳng công thức}
+\bang{Số cặp đúng trên 100 khi chỉ thay phần tìm kiếm trong lời giải huấn luyện}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
-Đồ thị dùng để chấm & Ghi trạng thái & Liệt kê đường đi & Mức hơn \\\midrule
-4 đến 6 biến, bằng lúc học & 95,3 \ci{89{,}5}{100{,}0} & 83,3 \ci{74{,}6}{92{,}3} & 12,0 \ci{4{,}7}{18{,}2} \\
-7 đến 10 biến & 79,3 \ci{72{,}7}{85{,}3} & 50,0 \ci{42{,}0}{58{,}0} & \textbf{29,3} \ci{20{,}0}{38{,}7} \\
-7 đến 10 biến, đồ thị được chép sẵn & 92,0 \ci{85{,}3}{97{,}3} & 45,3 \ci{34{,}7}{56{,}0} & \textbf{46,7} \ci{34{,}7}{58{,}7} \\\bottomrule
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
+& \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Lời giải huấn luyện & Cặp chính & Cặp khó & Cặp chính & Cặp khó \\\midrule
+Nêu thẳng công thức, lần tốt hơn & 24,0 & 22,0 & 28,0 & 24,0 \\
+Ghi từng trạng thái, trung bình ba lần & 75,3 & 69,3 & 75,3 & 74,0 \\
+Liệt kê từng đường, một lần & 84,0 \ci{77{,}0}{91{,}0} & 68,0 \ci{59{,}0}{77{,}0} & 84,0 \ci{77{,}0}{91{,}0} & 77,0 \ci{68{,}0}{85{,}0} \\\bottomrule
 \end{tabularx}
-\ghichu{Phần trăm cặp đúng cả hai câu trên tập phát triển, một lần huấn luyện. Hai dòng đầu có 150 cặp, dòng cuối có 75 cặp. Câu hỏi chỉ yêu cầu chọn cách hiệu chỉnh, không có số liệu.}
+\ghichu{Hai cách ghi học cùng câu hỏi, phần đọc đề, công thức, phép tính, số bước và độ dài lời giải.}
 \vspace{4pt}\small
-Hai cách ghi học cùng số câu và cùng số bước, với lời giải đầy đủ chỉ có ở đồ thị 4 đến 6 biến. Ở đồ thị lớn hơn, chúng chỉ được dạy chép lại đồ thị, riêng cách ghi trạng thái còn được dạy viết bảng nguyên nhân và hệ quả. Cho sẵn đồ thị đúng cũng không cứu được cách liệt kê, nên chỗ hỏng của nó nằm sau bước đọc đề.
-\chot{Ở Qwen3-8B, lời giải gồm những bước nhỏ dùng lại được trên đồ thị lớn hơn lúc học tốt hơn hẳn cách liệt kê.}
+Trên cặp chính, cách liệt kê hơn lần đối chứng tốt hơn 60,0 điểm \ci{48{,}0}{71{,}0} ở Qwen3-8B và 56,0 điểm \ci{46{,}0}{66{,}0} ở Llama-3.1-8B. Ngưỡng ghi trước là ghi trạng thái phải hơn liệt kê ít nhất 10 điểm ở cả hai mô hình, và ngưỡng này không đạt.
+\chot{Điều có ích là viết phép tìm kiếm ra. Chưa có bằng chứng cách ghi trạng thái tốt hơn cách liệt kê từng đường.}
 \end{frame}
 
 \begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}

@@ -181,3 +181,5 @@ Qwen3-14B và Qwen3-32B trả lời trùng phép so P(Y | X=1) với P(Y | X=0) 
 
 ## Cập nhật 29/12/2026, 03:15 UTC: mô hình không tự viết ra được ví dụ về phép tìm kiếm
 Cho sẵn định nghĩa và tám lần thử, hai mô hình 8B chưa huấn luyện không tìm ra đúng độ lớn của tác động ở câu cần hiệu chỉnh nhiều hơn mức ngẫu nhiên (Llama 19,6% số câu so với mức sàn 12,6; Qwen3-8B 3,6% so với 7,9), dù đáp án có hoặc không thì đúng 39,5% và 57,1% số lời giải. Đây là lý do cho việc dạy bằng lời giải có phép tìm kiếm viết sẵn: chọn lời giải đúng do chính mô hình viết không cung cấp ví dụ nào về bước này. Giới hạn: 56 và 28 câu, 8 lần thử, chưa chạy học tăng cường nên không nói gì về phương pháp đó.
+
+Cập nhật 29/12/2026 sau Round 124: H-124a, b, c không đạt. Đóng góp của giai đoạn 3 thu hẹp thành việc viết phép tìm kiếm ra, không phải cách ghi theo trạng thái. Liệt kê từng đường đạt 84,0 cặp chính ở cả hai mô hình, hơn đối chứng tốt hơn 60,0 [48; 71] và 56,0 [46; 66]. Kết quả tạm thời cho tới khi huấn luyện lại không có lỗi cắt ký tự (Round 126).
