@@ -7,17 +7,20 @@ A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công th�
 def dot(x, lo, hi, y, c, X, dy=0): return (f"\\draw[{c}, line width=1.3pt] ({X(lo):.2f},{y})--({X(hi):.2f},{y}); " if lo is not None else "") + f"\\fill[white] ({X(x):.2f},{y}) circle[radius=0.125]; \\fill[{c}] ({X(x):.2f},{y}) circle[radius=0.095]; "
 T = {(r["model"], r["method"], r["dataset"]): r for r in csv.DictReader(open("results/master.csv"))}
 L = ["% Sinh bởi tools/make_figs.py từ results/master.csv. Không sửa tay.", "\\begin{tikzpicture}[hinh]"]
-use = [a for a in A if all(T[m, a[0], d]["value"] for m in M for d in ("main", "hard"))]; step = 0.52; low = 0
+use = A; RUNS = dict(local=("local", "local_s1", "local_s2"), direct3=("direct3", "direct3_s1")); low = 0; inner, gap = 0.31, 0.5   # one line per training run
 for p, (d, t) in enumerate((("main", "(a) Cặp chính"), ("hard", "(b) Cặp khó"))):
     x0 = 4.75 + p * 6.15; X = lambda v: x0 + v * 0.0535; y = 0.0; body = []
     for m in M:
-        if not p: body.append(f"\\node[anchor=west, inner sep=0pt] at (0,{y - step * (len(use) - 1) / 2:.2f}) {{\\textbf{{{M[m]}}}}};")
+        if not p: body.append(f"\\node[anchor=west, inner sep=0pt] at (0,{y - 1.7:.2f}) {{\\textbf{{{M[m]}}}}};")
         for a, n, c in use:
-            r = T[m, a, d]; v, lo, hi = (float(r[k]) for k in ("value", "low", "high")); body.append(dot(v, lo, hi, round(y, 2), c, X) + f"\\node[anchor=west, font=\\hc\\bfseries, inner sep=2pt] at ({X(hi) + 0.08:.2f},{y:.2f}) {{{vn(v)}}};")
-            if not p: body.append(f"\\node[anchor=east, font=\\hcn, inner sep=0pt] at (4.6,{y:.2f}) {{{n}}};")
-            y -= step
+            K = RUNS.get(a, (a,)); y0 = y
+            for i, k in enumerate(K):
+                r = T[m, k, d]; v, lo, hi = (float(r[q]) for q in ("value", "low", "high")); y = y0 - inner * i
+                body.append(dot(v, lo, hi, round(y, 2), c, X) + f"\\node[anchor=west, font=\\hc\\bfseries, inner sep=1.5pt, fill=white] at ({X(hi) + 0.08:.2f},{y:.2f}) {{{vn(v)}}};")
+            if not p: body.append(f"\\node[anchor=east, font=\\hcn, inner sep=0pt] at (4.6,{(y0 + y) / 2:.2f}) {{{n}}};")
+            y -= gap
         y -= 0.42
-    low = y + 0.55
+    low = y + 0.6
     L.append(f"\\node[de] at ({x0},0.75) {{{t}}};"); L += [f"\\draw[hNhat, line width=0.7pt] ({X(v):.2f},0.35)--({X(v):.2f},{low:.2f}); \\node[phu, below] at ({X(v):.2f},{low:.2f}) {{{v}}};" for v in (0, 50, 100)]
     L.append(f"\\draw[hXam, dashed, line width=0.6pt] ({X(25):.2f},0.35)--({X(25):.2f},{low:.2f}); \\node[phu, below] at ({X(25):.2f},{low:.2f}) {{đoán\\\\[-2pt]25}};"); L += body
 open(O + "fig_c_ketqua.tex", "w").write("\n".join(L + ["\\end{tikzpicture}"]) + "\n")

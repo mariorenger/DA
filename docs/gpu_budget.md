@@ -208,7 +208,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 25/12 | mario123475 | llm-causal-r116b (R116_llama) | 3,0 | 2,75 | Round 116 niêm phong, chỉ đánh giá: Llama-3.1-8B local và direct, thêm 660 câu CLADDER cho local |
 | 26/12 | m81extend | llm-causal-r117a (R117_q3) | 9,6 | 9,2 | Round 117: Qwen3-8B direct với gấp ba số câu, local cân bằng collider_bias, đánh giá trên tập niêm phong mới (local, direct, direct3) |
 | 26/12 | mario123475 | llm-causal-r117b (R117_llama) | 8,8 | 8,0 | Round 117: như trên với Llama-3.1-8B |
-| 28/12 | mario123475 | llm-causal-r118a (R118_a) | 3,0 | | Round 118, chỉ suy luận: Qwen3-8B và Llama-3.1-8B chưa huấn luyện trên câu hỏi của Round 117, năm cách hỏi, thêm thinking cho Qwen3-8B (vLLM, hai GPU) |
+| 28/12 | mario123475 | llm-causal-r118a (R118_a) | 3,0 | 9,5 | Round 118, chỉ suy luận: Qwen3-8B và Llama-3.1-8B chưa huấn luyện trên câu hỏi của Round 117, năm cách hỏi, thêm thinking cho Qwen3-8B (vLLM, hai GPU) |
 | 28/12 | mario123475 | llm-causal-r119a (R119_a) | 2,0 | 0,3 | Round 119, chỉ suy luận: huấn luyện chỉ đáp án trên cặp Round 117, `direct3` của Llama trên 660 câu CLADDER |
 | 28/12 | m81extend | llm-causal-r119b (R119_b) | 1,2 | 0,6 | Round 119: `direct3` của Qwen3-8B trên 660 câu CLADDER. Lỡ đẩy hai lần do lệnh đầu bị chuyển sang chạy nền, có thể tốn gấp đôi |
 | 28/12 | nguyenpn | llm-causal-r119c (R119_c) | 1,0 | 6,9 | Round 119: Llama trên CauSciBench 111 câu, cùng ba cách làm với Qwen3-8B (vLLM, hai GPU) |
@@ -219,11 +219,11 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 28/12 | m81extend | llm-causal-r121a (R121_q3) | 0,8 | 1,2 | Round 121, chỉ suy luận: thay công thức trong lời giải của Qwen3-8B đã huấn luyện, `local` và `direct3` (hai GPU) |
 | 28/12 | mario123475 | llm-causal-r121b (R121_llama) | 0,8 | 1,2 | Round 121: như trên với Llama-3.1-8B |
 | 28/12 | mario123475 | llm-causal-r119d (R119_d) | 1,2 | 0,5 | Chạy lại `direct3` của Llama trên 660 câu CLADDER, bản đầu hỏng vì lỗi mạng khi nạp mô hình. Xong 28/12 |
-| 28/12 | m81extend | llm-causal-r123q (R123_q3) | 9,5 | | Round 123: Qwen3-8B, `local` seed 1 (chấm) và seed 2 (huấn luyện, chấm), `direct3` seed 1 (huấn luyện, chấm), hai GPU |
-| 28/12 | nguyenpn | llm-causal-r123l (R123_llama) | 9,9 | | Round 123: Llama-3.1-8B, `local` seed 1 và 2, `direct3` seed 1, hai GPU. Đẩy 28/12 10:20 UTC |
+| 28/12 | m81extend | llm-causal-r123q (R123_q3) | 9,5 | 8,6 | Round 123: Qwen3-8B, `local` seed 1 (chấm) và seed 2 (huấn luyện, chấm), `direct3` seed 1 (huấn luyện, chấm), hai GPU |
+| 28/12 | nguyenpn | llm-causal-r123l (R123_llama) | 9,9 | 9,4 | Round 123: Llama-3.1-8B, `local` seed 1 và 2, `direct3` seed 1, hai GPU. Đẩy 28/12 10:20 UTC |
 | 28/12 | mario123475 | llm-causal-r122p (R122_pilot) | 2,0 | 2,1 | Round 122 pilot: Llama-3.1-8B học tiếp câu cần hai biến, `local` và `direct3`, 30 cặp phát triển (hai GPU). Đẩy 28/12 09:46 UTC |
-| 28/12 | ngpnguyen | llm-causal-r118b (R118_b) | 2,5 | | Ba cách hỏi `cot`, `read`, `icl_direct` của Qwen3-8B tách khỏi R118_a, để có sớm và phòng khi R118_a chạm 12 giờ |
+| 28/12 | ngpnguyen | llm-causal-r118b (R118_b) | 2,5 | 2,8 | Ba cách hỏi `cot`, `read`, `icl_direct` của Qwen3-8B tách khỏi R118_a, để có sớm và phòng khi R118_a chạm 12 giờ |
 | 28/12 | m81extend | llm-causal-r118c (R118_c) | 2,5 | 1,8 | Như R118_b, cho Llama-3.1-8B |
-| 28/12 | ngpnguyen | llm-causal-r118d (R118_d) | 2,0 | | Llama-3.1-8B: `cot`, `hint`, `pot` trên ba bộ câu hỏi, sau khi sửa bộ đọc đáp án |
-| 28/12 | ngpnguyen | llm-causal-r122q (R122_pilot2) | 2,2 | | Round 122 pilot 2: như pilot 1, tập huấn luyện được chọn để phủ đủ 11 loại bước tìm kiếm, 40 cặp phát triển mới (hai GPU) |
+| 28/12 | ngpnguyen | llm-causal-r118d (R118_d) | 2,0 | 1,4 | Llama-3.1-8B: `cot`, `hint`, `pot` trên ba bộ câu hỏi, sau khi sửa bộ đọc đáp án |
+| 28/12 | ngpnguyen | llm-causal-r122q (R122_pilot2) | 2,2 | 2,0 | Round 122 pilot 2: như pilot 1, tập huấn luyện được chọn để phủ đủ 11 loại bước tìm kiếm, 40 cặp phát triển mới (hai GPU) |
 | 28/12 | ngpnguyen | llm-causal-r124 (R124_paths) | 4,8 | | Round 124: huấn luyện dạng liệt kê đường (`paths`) cho Qwen3-8B và Llama-3.1-8B, chấm 200 cặp Round 117 đã mở và 60 cặp nhỏ (hai GPU). Tài khoản này đã dùng nhiều nhất 22,5 giờ trong tuần, ước lượng thực tế 15 giờ |

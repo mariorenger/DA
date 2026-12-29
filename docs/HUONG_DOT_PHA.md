@@ -172,3 +172,9 @@ Mục 5 của danh sách việc cho bài báo đã có phép so đăng ký trư�
 
 ## Cập nhật 28/12/2026, 21:10 UTC: mô hình chưa huấn luyện lấy tương quan làm tác động
 Qwen3-14B và Qwen3-32B trả lời trùng phép so P(Y | X=1) với P(Y | X=0) ở 79,5% số câu và chỉ đúng 19,0% ở câu cần hiệu chỉnh. Học viết tìm kiếm kéo tỉ lệ trùng về 56,0% ở Llama (đúng hoàn toàn là 50) và 64,5% ở Qwen3-8B. Đây là một thước đo chung cho giai đoạn 1 và giai đoạn 3, đọc được mà không cần kiến thức AI. Giới hạn: phép đo đặt ra sau khi có số liệu 14B và 32B; H-118e đăng ký cho 8B.
+
+## Cập nhật 29/12/2026: sau Round 118, 122 và 123
+- Mức hơn của lời giải viết tìm kiếm lặp lại ở cả sáu lần huấn luyện của hai mô hình (nhỏ nhất +27,0 [14; 40] cặp chính so với lần đối chứng tốt nhất). Độ lớn chưa ổn định: Llama từ 55 đến 87.
+- Lỗi cắt ký tự xuống dòng trong dữ liệu huấn luyện ảnh hưởng mọi lần chạy từ Round 111. Trước khi nói về độ lớn, phải huấn luyện lại (Round 126, từ 02/01).
+- Câu hai biến: 40,0% số cặp sau pilot 2, dưới ngưỡng 50, dừng. Cơ chế đúng: bước nào được xem khi học thì làm được (20 trên 22 câu).
+- Mức sẵn sàng cho bài A*: chưa đủ. Còn thiếu lần chạy đã sửa lỗi, đối chứng học từ đáp án cuối, câu hai biến và dữ liệu thật. Bộ phân loại đếm vẫn ngang hoặc hơn ở ba trong sáu lần trên cặp khó.
