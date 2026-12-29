@@ -178,3 +178,6 @@ Qwen3-14B và Qwen3-32B trả lời trùng phép so P(Y | X=1) với P(Y | X=0) 
 - Lỗi cắt ký tự xuống dòng trong dữ liệu huấn luyện ảnh hưởng mọi lần chạy từ Round 111. Trước khi nói về độ lớn, phải huấn luyện lại (Round 126, từ 02/01).
 - Câu hai biến: 40,0% số cặp sau pilot 2, dưới ngưỡng 50, dừng. Ở loại bước từng gần như vắng mặt trong dữ liệu, độ đúng là 4 trên 17 trước và 20 trên 22 sau khi dữ liệu có đủ ví dụ, trên hai bộ cặp khác nhau.
 - Mức sẵn sàng cho bài A*: chưa đủ. Còn thiếu lần chạy đã sửa lỗi, đối chứng học từ đáp án cuối, câu hai biến và dữ liệu thật. Bộ phân loại đếm vẫn ngang hoặc hơn ở ba trong sáu lần trên cặp khó.
+
+## Cập nhật 29/12/2026, 03:15 UTC: mô hình không tự viết ra được ví dụ về phép tìm kiếm
+Cho sẵn định nghĩa và tám lần thử, hai mô hình 8B chưa huấn luyện không tìm ra đúng độ lớn của tác động ở câu cần hiệu chỉnh nhiều hơn mức ngẫu nhiên (Llama 19,6% số câu so với mức sàn 12,6; Qwen3-8B 3,6% so với 7,9), dù đáp án có hoặc không thì đúng 39,5% và 57,1% số lời giải. Đây là lý do cho việc dạy bằng lời giải có phép tìm kiếm viết sẵn: chọn lời giải đúng do chính mô hình viết không cung cấp ví dụ nào về bước này. Giới hạn: 56 và 28 câu, 8 lần thử, chưa chạy học tăng cường nên không nói gì về phương pháp đó.
