@@ -1,0 +1,66 @@
+%% Phần khai báo chung, lấy từ docs/bao_cao_huong/bao_cao.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,array,xcolor,tikz,pgfplots,caption,microtype,enumitem}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{mid}{HTML}{6B7280}
+\definecolor{light}{HTML}{D1D5DB}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{sky}{HTML}{E6EEF7}
+\definecolor{rust}{HTML}{9A3412}
+\definecolor{leaf}{HTML}{2F6B3A}
+\definecolor{mint}{HTML}{E4F0E6}
+\definecolor{sand}{HTML}{F8EEE2}
+\newcommand{\dop}{\operatorname{do}}
+\newcommand{\Pa}{\operatorname{Pa}}\newcommand{\Ch}{\operatorname{Ch}}\newcommand{\An}{\operatorname{An}}\newcommand{\De}{\operatorname{De}}
+\newcommand{\Gx}{G_{\underline{X}}}
+\tikzset{
+  box/.style={draw=navy, rounded corners=2pt, inner sep=4pt, align=center, fill=sky, font=\small, minimum height=11mm},
+  llm/.style={box, fill=sky},
+  det/.style={box, draw=leaf, fill=mint},
+  gry/.style={box, draw=mid, fill=soft},
+  fb/.style={box, draw=rust, fill=sand},
+  arr/.style={-{Latex[length=2mm]}, navy, thick},
+  node/.style={circle, draw=navy, fill=sky, minimum size=7mm, inner sep=0pt, font=\small},
+}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+%% \input trong bảng phải là lệnh nguyên thủy, nếu không \multicolumn và \bottomrule báo lỗi.
+\makeatletter\newcommand{\dongbang}{\expandafter\@dongbang\@gobble}\newcommand{\@dongbang}[1]{\@@input #1.tex }\makeatother
+\newcommand{\cih}[2]{[#1;\,#2]}
+%% Bảng và hình theo APA 7: số in đậm, tên in nghiêng ở dòng dưới, đặt phía trên; ghi chú đặt phía dưới.
+\captionsetup{font=small,labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false,position=top,skip=4pt}
+\newcommand{\ghichu}[1]{\par\vspace{3pt}{\footnotesize\raggedright\noindent\textit{Ghi chú.} #1\par}}
+\setlength{\parskip}{4pt}
+\input{../../slides/figs/kieu_hinh}
+\newcommand{\hinhve}[1]{\vspace{3pt}\noindent\input{../../slides/figs/#1}}
+\newcommand{\tl}{\par\hangindent=1.2em\hangafter=1\noindent}
+\emergencystretch=1.5em
+\newcommand{\ychinh}[1]{\par\smallskip\noindent\colorbox{sky}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Ý chính.} #1}}\par\smallskip}
+\newtheoremstyle{vn}{5pt}{5pt}{\itshape}{0pt}{\bfseries}{.}{0.5em}{}
+\theoremstyle{vn}
+\newtheorem{md}{Mệnh đề}
+\newtheorem{dn}{Định nghĩa}
+%% Thuật toán: khung ba đường kẻ, dòng đánh số.
+\newcounter{thuattoan}\newcounter{dongtt}
+\newcommand{\dg}[2]{\stepcounter{dongtt}\thedongtt & \hspace*{#1em}#2 \\}
+\newenvironment{thuattoan}[2]{\par\medskip\noindent\begin{minipage}{\textwidth}\small\refstepcounter{thuattoan}\setcounter{dongtt}{0}\label{#2}\hrule height 0.8pt\vspace{3pt}\textbf{Thuật toán \thethuattoan.} \textit{#1}\par\vspace{3pt}\hrule height 0.4pt\vspace{2pt}\begin{tabular}{@{}r@{\hspace{0.8em}}p{0.93\textwidth}@{}}}{\end{tabular}\par\vspace{2pt}\hrule height 0.8pt\end{minipage}\par\medskip}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hoi}[2]{\par\smallskip\noindent\textbf{\color{navy}#1}\par\nopagebreak\noindent #2\par}
+
+%% Khung chữ thật: xám là dữ liệu đưa vào, xanh dương là mô hình viết, xanh lá là chương trình viết, cam là chỗ sai.
+\fvset{breaklines,breaksymbolleft={},breakindent=0pt,fontsize=\footnotesize,frame=leftline,framerule=2pt,framesep=7pt}
+\DefineVerbatimEnvironment{vao}{Verbatim}{rulecolor=\color{mid}}
+\DefineVerbatimEnvironment{ra}{Verbatim}{rulecolor=\color{navy}}
+\DefineVerbatimEnvironment{ct}{Verbatim}{rulecolor=\color{leaf}}
+\DefineVerbatimEnvironment{sai}{Verbatim}{rulecolor=\color{rust}}
+\newcommand{\nhan}[1]{\par\Needspace{7\baselineskip}\medskip\noindent{\small\textbf{#1}}\par\nopagebreak\vspace{-2pt}}
+\newcommand{\choso}[1]{\par\smallskip\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Số đang chờ đo lại.} #1}}\par\smallskip}

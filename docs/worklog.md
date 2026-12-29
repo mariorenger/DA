@@ -566,3 +566,8 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - 2026-12-29 10:47 UTC. Dọn kernel Kaggle theo yêu cầu người dùng. Trong 118 kernel của đề tài, 81 kernel không giữ trọng số, mã và kết quả đã có trong git, được đưa vào danh sách xóa; 30 kernel còn adapter đã huấn luyện (không có trong git), 2 kernel `r126a` (giai đoạn B cần), 4 kernel `ecav-*` do agent khác tạo và `tpu-look-b` đang xếp hàng được giữ. 22 notebook đã chạy mà git chưa có được lưu ở `notebooks/kaggle_as_run/`, danh sách ở `docs/kaggle_kernels.md`. Kaggle đang giới hạn tốc độ nên việc xóa chạy nền; chưa xóa kernel nào lúc ghi dòng này.
 - 2026-12-29 10:52 UTC. Người dùng quyết định giữ 30 kernel còn trọng số và 4 kernel `ecav-*`.
 - 2026-12-29 11:05 UTC. Đã xóa 81 kernel: m81extend 26, mario123475 21, nguyenpn 16, ngpnguyen 18. So danh sách trước và sau trên cả bốn tài khoản: mất đúng 81 kernel trong danh sách, không kernel nào khác bị ảnh hưởng, 37 kernel được giữ vẫn còn.
+
+### 29/12/2026 — Tài liệu giải thích cho người viết luận văn
+- `docs/giai_thich/giai_thich.pdf`, 20 trang: đi theo cặp `twin117001_75` qua cả ba giai đoạn, trích nguyên văn đầu vào và đầu ra của từng mô hình, thêm ví dụ ATT (2a), lỗi đọc đề (58a), lỗi tra bảng (16a), bỏ qua tìm kiếm (43a), hai bài CauSciBench (52, 124), câu CLADDER 20859.
+- `docs/giai_thich/kiem_so.py` tính lại 19 phép tính (khớp hết) và dò các dòng trích trong file kết quả. 12 dòng không dò được là lời nhắc và đặc tả được xuống dòng lại, đã đối chiếu tay.
+- Số giai đoạn 3 trong tài liệu là số cũ, cần thay sau Round 126 cùng lúc với báo cáo và slide.
