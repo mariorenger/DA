@@ -2,7 +2,7 @@
 usage: python3 tools/analyze_r126.py [results/r126]"""
 import glob, gzip, json, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
-from r126_artifact import extra
+from r126_artifact import extra, renamed      # counter corrected after stage A of Qwen3-8B, before any stage B run (REVIEW.md); the first version is printed beside it
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/r126"; RUNS = dict(local=(0, 1, 2), direct3=(0, 1)); rng = np.random.default_rng(126)
 P = [json.loads(l) for l in gzip.open("results/synth/twin_sealed_r126.jsonl.gz", "rt")]; BEFORE = dict(q3=dict(main=56.3, hard=49.8), llama=dict(main=56.3, hard=56.5))      # mean local minus mean direct3 of the uncorrected runs, Rounds 117 and 123, other pairs
 def ci(v): v = np.asarray(v, float); b = v[rng.integers(0, len(v), (10000, len(v)))].mean(1); return 100 * v.mean(), 100 * np.quantile(b, .025), 100 * np.quantile(b, .975)
@@ -17,7 +17,7 @@ def pairs(x): ok = (x.pred == x.gold).to_numpy(); n = len(ok) // 2; assert [k[:-
 if __name__ == "__main__":
     for m in ("q3", "llama"):          # stage A: extra text on the development pairs of local seeds 0 and 1, more than 5% stops the model
         g = [glob.glob(f"{ROOT}/alltrace_at126_{m}_local_s{s}/items_big.csv*") for s in (0, 1)]
-        if all(g): e = pd.concat([pd.read_csv(x[0]) for x in g]); e = extra(e.raw.astype(str)); print(f"stage A {m}: extra text in {100 * e.mean():.1f}% of {len(e)} development outputs -> {'STOP' if e.mean() > .05 else 'go on'}")
+        if all(g): e = pd.concat([pd.read_csv(x[0]) for x in g]); w = renamed(e.raw.astype(str)); e = extra(e.raw.astype(str)); print(f"stage A {m}: extra text in {100 * e.mean():.1f}% ({100 * (e | w).mean():.1f}% by the first counter) of {len(e)} development outputs -> {'STOP' if e.mean() > .05 else 'go on'}")
     V = {}; REF = json.load(open("results/synth/r126_refs.json"))
     for m in ("q3", "llama"):
         D, share = {}, {}
@@ -28,7 +28,7 @@ if __name__ == "__main__":
                 for n in ("main", "hard"):
                     x = read(m, a, s, n)
                     if x is None: continue
-                    assert [k[:-1] for k in x.key[: len(x) // 2]] == [p["id"] for p in P if p["set"] == n]; D[n, a, s] = pairs(x); share[n, a, s] = 100 * float(extra(x.raw).mean()); o.append(f"{n} {T(ci(D[n, a, s]))}, extra text {share[n, a, s]:.1f}%")
+                    assert [k[:-1] for k in x.key[: len(x) // 2]] == [p["id"] for p in P if p["set"] == n]; D[n, a, s] = pairs(x); share[n, a, s] = 100 * float(extra(x.raw).mean()); o.append(f"{n} {T(ci(D[n, a, s]))}, extra text {share[n, a, s]:.1f}% ({100 * float((extra(x.raw) | renamed(x.raw)).mean()):.1f}% by the first counter)")
                 x = read(m, a, s, "agree"); o += [f"agree {100 * (x.pred == x.gold).mean():.1f}"] if x is not None else []; x = read(m, a, s, "main", "o126"); o += [f"Round 117 main pairs {T(ci(pairs(x)))}"] if x is not None else []; print(m, a, f"seed {s}:", "; ".join(o))
         for n, h in (("main", "a"), ("hard", "b")):
             if sum((n, a, s) in D for a, S in RUNS.items() for s in S) < 5: V[m, h] = None; continue

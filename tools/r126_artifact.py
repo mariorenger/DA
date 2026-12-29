@@ -2,8 +2,10 @@
 At those sizes the model is therefore taught to go on without a new line. This script measures it on saved outputs: how often text follows the sentence on the Asked line, and the scores with and without it. usage: python3 tools/r126_artifact.py"""
 import glob, re, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
-CLEAN = r"^effect of X on Y(?: for those with X=1)?, is it (?:above|below) 0\.$"
-def extra(raw): return ~raw.astype(str).str.extract(r"^Asked: ([^\n]*)$", flags=re.M)[0].fillna("none").str.strip().str.match(CLEAN)
+OLD = r"^effect of X on Y(?: for those with X=1)?, is it (?:above|below) 0\.$"      # until 29/12/2026: also counted sentences that call the outcome by another name of the graph, such as V2
+CLEAN = r"^effect of X on \w+(?: for those with X=1)?, is it (?:above|below) 0\.$"
+def extra(raw, pat=CLEAN): return ~raw.astype(str).str.extract(r"^Asked: ([^\n]*)$", flags=re.M)[0].fillna("none").str.strip().str.match(pat)
+def renamed(raw): return extra(raw, OLD) & ~extra(raw)      # the sentence is complete, only the outcome is not called Y
 RUNS = [(f"{n} {a} seed {s}", p) for n, a, s, p in [("Qwen3-8B", "local", 0, "r117/alltrace_s117_q3_local"), ("Qwen3-8B", "local", 1, "r123/alltrace_s123_q3_local_s1*"), ("Qwen3-8B", "local", 2, "r123/alltrace_s123_q3_local_s2*"), ("Qwen3-8B", "direct3", 0, "r117/alltrace_s117_q3_direct3"), ("Qwen3-8B", "direct3", 1, "r123/alltrace_s123_q3_direct3_s1*"),
     ("Llama", "local", 0, "r117/alltrace_s117_llama_local"), ("Llama", "local", 1, "r123/alltrace_s123_llama_local_s1*"), ("Llama", "local", 2, "r123/alltrace_s123_llama_local_s2*"), ("Llama", "direct3", 0, "r117/alltrace_s117_llama_direct3"), ("Llama", "direct3", 1, "r123/alltrace_s123_llama_direct3_s1*")]]
 if __name__ == "__main__":
