@@ -1634,6 +1634,26 @@ NOTEBOOKS = {
 VLLM_NOTEBOOKS = ("R61", "R62", "R65", "R66", "R68", "R69", "R70", "R72", "R73", "R74", "R75", "R76", "R77", "R78", "R79", "R80", "R81", "R82", "R83", "R118", "R119_c", "R120")   # these install vllm (hgcd.cladder4 falls back to transformers when it does not start)
 
 
+def r126():
+    """Round 126: corrected opening-only targets. A = local seeds 0 and 1 with 30 development pairs; B = their scoring, local seed 2; C = direct3 seeds 0 and 1. Stage B reads the adapters of stage A of the same account through kernel_sources."""
+    import hashlib, gzip
+    sha = lambda f: hashlib.sha256(gzip.open(os.path.join(ROOT, "results", "synth", f + ".jsonl.gz"), "rb").read()).hexdigest() if os.path.exists(os.path.join(ROOT, "results", "synth", f + ".jsonl.gz")) else "missing"
+    S, O = sha("twin_sealed_r126"), sha("twin_main_r117"); base = ("--load_in_4bit", "--bs", "16", "--cladder_n", "0"); out = {}
+    for m, name in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct")):
+        def train(arm, s, ev): return (f"at126_{m}_{arm}_s{s}", name, "alltrace", base + ("--seed", str(s), "--eval_n", str(ev), "--fmt") + (("local", "--train_hours", "3.6") if arm == "local" else ("direct", "--n_train", "4500", "--methods_add", "400", "--header_n", "1200", "--train_hours", "6.5")))
+        def score(arm, s, tag, where, sets, old=False):
+            d = f"{where}/alltrace_at126_{m}_{arm}_s{s}"; return (f"{'o126' if old else 's126'}_{m}_{arm}_s{s}{tag}", name, "alltrace", base + ("--seed", "0", "--fmt", "local" if arm == "local" else "direct", "--adapter_glob", d + "/adapter/adapter_config.json", "--saved_items", d + "/items_big.csv*", "--pairs_file", ("twin_main_r117" if old else "twin_sealed_r126") + ".jsonl", "--pairs_sha", O if old else S, "--sets", sets))
+        I, W = "/kaggle/input/**", "/kaggle/working/results"
+        out[f"R126A_{m}"] = {"g": {"0": [train("local", 0, 30)], "1": [train("local", 1, 30)]}}
+        out[f"R126B_{m}"] = {"g": {"0": [score("local", 0, "a", I, "main,hard"), train("local", 2, 10), score("local", 2, "", W, "main,hard,agree"), score("local", 2, "", W, "main", True)],
+                                   "1": [score("local", 1, "", I, "main,hard,agree"), score("local", 0, "b", I, "agree"), score("local", 0, "", I, "main", True), score("local", 1, "", I, "main", True)]}}
+        out[f"R126C_{m}"] = {"g": {str(s): [train("direct3", s, 10), score("direct3", s, "", W, "main,hard,agree"), score("direct3", s, "", W, "main", True)] for s in (0, 1)}}
+    return {k: repr(v) for k, v in out.items()}
+
+
+NOTEBOOKS.update(r126())
+
+
 def module_list():
     """HGCD_MIN=mod1,mod2 builds a notebook with only the modules the entries import at module level (a notebook above about 1.16 MB is refused by Kaggle);
     HGCD_SLIM=1 drops r55_translations; otherwise every module."""
@@ -1684,6 +1704,11 @@ def build_one(name, phases):
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
+    if name.startswith(("R126B", "R126C")):                                    # the new sealed pairs and the opened main pairs of Round 117
+        import base64
+        for f in ("twin_sealed_r126", "twin_main_r117"):
+            blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", f"{f}.jsonl.gz"), "rb").read()).decode()
+            cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('{f}.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
     if name.startswith("R122"):                                                # pairs that need two adjustment variables
         import base64
         for f in (("r122b_train", "r122b_dev") if name == "R122_pilot2" else ("r122_pilot",)):
@@ -1694,7 +1719,7 @@ def build_one(name, phases):
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
         if name.startswith("R120"): cells.append(nbf.v4.new_code_cell("open('r120_end.json', 'w').write(" + repr(open(os.path.join(ROOT, "results", "synth", "r120_end.json")).read()) + ")"))
-    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith("R123") else "MAX_START_HOURS = 8.5")))
+    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith(("R123", "R126")) else "MAX_START_HOURS = 8.5")))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))
     cells.append(nbf.v4.new_markdown_cell("## Results"))

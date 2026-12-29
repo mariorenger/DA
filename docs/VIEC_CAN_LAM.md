@@ -22,5 +22,5 @@ Người dùng giao ngày 28/12/2026: chạy liên tục, không hỏi lại; vi
 ## C. Cập nhật 29/12/2026
 1. [x] Dữ liệu 8B đã đủ, verdict Round 118, 122 (dừng ở pilot), 123 (đạt cả bốn so sánh) đã ghi. Báo cáo và slide đủ mọi mục.
 2. [ ] Round 124: phân tích theo phần bổ sung ghi trước khi mở đầu ra.
-3. [ ] Round 126, chạy từ thứ Bảy 02/01 khi quota mới: sửa lỗi cắt ký tự xuống dòng ở 400 câu chỉ đọc đề, huấn luyện lại `local` và `direct3` cho hai mô hình 8B, chấm trên bộ cặp giữ kín sinh mới. Đăng ký và cổng CPU làm trước. Kết quả nào cũng phải thay vào báo cáo mục 6.3, 7.1, 7.2.
+3. [ ] Round 126, chạy từ thứ Bảy 02/01 khi quota mới: sửa lỗi cắt ký tự xuống dòng ở 400 câu chỉ đọc đề, huấn luyện lại `local` và `direct3` cho hai mô hình 8B, chấm trên bộ cặp giữ kín sinh mới. Đăng ký, cổng CPU, bộ cặp giữ kín, bộ phân tích và sáu notebook đã xong ngày 29/12. Thứ tự đẩy: R126A của Qwen3-8B lên m81extend, R126A của Llama lên mario123475; đạt điều kiện câu thừa dưới 5% thì đẩy R126B lên cùng tài khoản đó (cần kernel_sources là R126A), R126C của Qwen3-8B lên nguyenpn và của Llama lên ngpnguyen. Kết quả nào cũng phải thay vào báo cáo mục 6.3, 7.1, 7.2.
 4. [ ] Round 125 chỉ chạy sau Round 126, với `local` đã sửa làm mốc.

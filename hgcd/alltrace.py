@@ -562,7 +562,7 @@ def training(a) -> List[dict]:
 def from_file(a) -> List[dict]:
     import gzip
     b = gzip.open(one_file(a.items_file), "rb").read(); assert hashlib.sha256(b).hexdigest() == a.items_sha and a.fmt == "self"
-    return [dict(prompt=x["prompt"], trace=x["trace"], label=x["label"], aux=[-1] * 5) for x in map(json.loads, b.decode().splitlines())]
+    return [dict(prompt=x["prompt"], trace=x["trace"], label=x["label"], aux=[-1] * 5, **({"open": True} if x.get("open") else {})) for x in map(json.loads, b.decode().splitlines())]
 
 
 def training_two(a) -> List[dict]:

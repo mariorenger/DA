@@ -1,6 +1,7 @@
 """Round 124 on the registered thresholds, written before any output was seen. Usage: python3 tools/analyze_r124.py [results/r124]"""
 import gzip, json, os, re, sys; sys.path.insert(0, ".")
 import networkx as nx, numpy as np, pandas as pd
+sys.path.insert(0, "tools"); from r126_artifact import extra
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/r124"; rng = np.random.default_rng(124)
 R = [json.loads(l) for l in gzip.open("results/synth/twin_sealed_r117.jsonl.gz", "rt")]; P = {s: [p for p in R if p["set"] == s] for s in ("main", "hard")}
 
@@ -51,6 +52,12 @@ for m in ("q3", "llama"):
     print(f"  5 and 6 variables, 60 pairs: states {100*sa.mean():.1f}, paths {100*sb.mean():.1f}, difference {T(boot(sa * 1. - sb))}"); e = boot(a - b, sa * 1. - sb); print(f"  growth with size {T(e)}"); V[m].append(valid and e[1] > 0)
     hi = NP >= 4; e = boot((a - b)[hi], (a - b)[~hi]); print(f"  4 or more paths {T(boot((a - b)[hi]))}, fewer {T(boot((a - b)[~hi]))}, difference {T(e)}"); V[m].append(valid and e[1] > 0)
     x = pd.read_csv(f"{ROOT}/alltrace_s124_{m}_paths/items_agree.csv.gz"); y = pd.read_csv(f"results/r117/alltrace_s117_{m}_local/items_agree.csv.gz"); print(f"  agree: states {100*(y.pred == y.gold).mean():.1f}, paths {100*(x.pred == x.gold).mean():.1f}")
+    # amendment of 29/12/2026, written before any output was opened: extra text on the Asked line in each arm, and the difference on the pairs where no output of either arm has it
+    E = []; clean = []
+    for s in P:
+        q = [pairs(d, s, P[s])[1] for d in (f"results/r117/alltrace_s117_{m}_local", f"{ROOT}/alltrace_s124_{m}_paths")]; e2 = [extra(x.raw).to_numpy() for x in q]; E.append([z.mean() for z in e2]); k = len(P[s]); z = e2[0] | e2[1]; clean.append(~(z[:k] | z[k:]))
+    E = 100 * np.mean(E, 0); clean = np.concatenate(clean); r = boot((a - b)[clean]) if clean.any() else (np.nan,) * 3; stop = abs(E[0] - E[1]) > 10 or not clean.any() or r[0] * d[0] < 0 or abs(r[0] - d[0]) > 10
+    print(f"  extra text: states {E[0]:.1f}%, paths {E[1]:.1f}%; clean pairs {clean.sum()}, states minus paths {T(r)} -> {'NO CLAIM about the form of the search for this model' if stop else 'the two readings agree'}")
     # where the paths derivation goes wrong: the list against the graph that the model itself wrote
     c = dict(n=0, listed=0, complete=0, invented=0)
     for s in P:

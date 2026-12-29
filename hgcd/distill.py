@@ -53,17 +53,21 @@ def target_of(it, arm):
     return f"Answer: {it['label']}" if arm == "ans" else it["trace"].strip() + f"\nAnswer: {it['label']}"
 
 
+def encode(tok, prompt, it, arm, max_len):
+    """Token ids, labels, prompt length and structural facts of one training question. An opening-only target (`open`) stops in the middle of a solution: it keeps its final newline and gets no end token.
+    Until 29/12/2026 _tok stripped that newline, so the last trained token was "." where a full solution has ".\\n" (REVIEW.md, the cut token; every run from Round 111 to Round 124)."""
+    pt = prompt([{"role": "user", "content": it["prompt"] + ANS}]); n = len(tok(pt, add_special_tokens=False).input_ids)
+    if it.get("open"):
+        pi, ti = tok(pt, add_special_tokens=False).input_ids, tok(it["trace"].strip() + "\n", add_special_tokens=False).input_ids; ids, lab = (pi + ti)[:max_len], ([-100] * len(pi) + ti)[:max_len]
+    else: ids, lab = _tok(tok, pt, target_of(it, arm), max_len)
+    return ids, lab, n, it["aux"]
+
+
 def train(lm: LM, items, a):
     from peft import LoraConfig, get_peft_model
     tok, model, dev = lm.tok, lm.model, lm.device
     cuda = torch.cuda.is_available()
-    enc = []
-    for it in items:
-        pt = lm.prompt([{"role": "user", "content": it["prompt"] + ANS}])
-        ids, lab = _tok(tok, pt, target_of(it, a.arm), a.max_len)
-        if it.get("open") and ids[-1] in (tok.eos_token_id, model.config.eos_token_id): ids, lab = ids[:-1], lab[:-1]
-        n_prompt = len(tok(pt, add_special_tokens=False).input_ids)
-        enc.append((ids, lab, n_prompt, it["aux"]))
+    enc = [encode(tok, lm.prompt, it, a.arm, a.max_len) for it in items]
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
