@@ -116,11 +116,13 @@ Kết hợp LLM dựng đồ thị với chương trình suy luận cho số c�
 
 **8. Thử trên dữ liệu bài báo IT**
 
-Phần này em chưa thực hiện, vì em ưu tiên dữ liệu có đáp án kiểm chứng được trước. Em mới đo sơ bộ trên 292 bài báo của bộ ReCITE nêu ở mục 2, chủ yếu thuộc kinh tế, chính sách và kỹ thuật. Theo kết quả mà nhóm làm bộ dữ liệu công bố, Llama-3.1-8B chỉ tìm lại được khoảng 16% số mũi tên mà tác giả đã vẽ, Qwen2.5-32B khoảng 23%. Em dự định áp dụng bộ đọc đồ thị ở Hướng 1 cho bài báo IT.
+Em đã khảo sát nguồn dữ liệu nhưng chưa chạy mô hình cho phần này. Em chưa tìm thấy bộ dữ liệu công khai nào gồm văn bản IT kèm đồ thị nhân quả nhiều biến do người chú thích. Em cũng tìm các bài báo về kỹ thuật phần mềm tự vẽ đồ thị nhân quả của nghiên cứu. Chỉ có 5 nhóm tác giả có đồ thị đủ điều kiện để kiểm tra bước chọn biến hiệu chỉnh, ít hơn mức 15 nhóm em đặt ra trước khi đếm, nên chưa đủ để đánh giá.
+
+Em có đo sơ bộ trên 292 bài báo của bộ ReCITE nêu ở mục 2, chủ yếu thuộc kinh tế, chính sách và kỹ thuật. Theo kết quả mà nhóm làm bộ dữ liệu công bố, Llama-3.1-8B chỉ tìm lại được khoảng 16% số mũi tên mà tác giả đã vẽ, Qwen2.5-32B khoảng 23%.
 
 **9. Hạn chế và việc tiếp theo**
 
-Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em cũng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3 nên đang huấn luyện lại. Hai dòng cuối của bảng vì vậy là số tạm thời, em dự kiến có số chính thức khoảng ngày 4/1. Sau đó em sẽ thử dựng đồ thị từ bài báo IT.
+Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em cũng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3 nên đang huấn luyện lại. Hai dòng cuối của bảng vì vậy là số tạm thời, em dự kiến có số chính thức khoảng ngày 4/1. Việc dựng đồ thị từ bài báo IT còn chờ nguồn dữ liệu phù hợp.
 
 Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Em đã kiểm tra việc fine-tune có làm giảm năng lực khác hay không bằng cách so điểm MATH-500 trước và sau khi huấn luyện, theo cách làm của J. Chen và cộng sự (2026). Trên 256 câu đầu tiên, Qwen3-8B giảm từ 84,0% xuống 67,2%. Vì vậy mô hình sau fine-tune chỉ nên dùng cho câu hỏi nhân quả, còn câu hỏi khác thì dùng mô hình gốc bằng cách tắt phần tham số học thêm. Em sẽ chấm nốt phần còn lại và mô hình Llama.
 

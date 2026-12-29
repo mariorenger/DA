@@ -561,3 +561,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - Kernel thử TPU ở nguyenpn vẫn trong hàng chờ sau hơn hai giờ. Llama của Round 126 giai đoạn A đang chạy.
 
 - 2026-12-29 08:55 UTC. Round 126 giai đoạn A của Llama xong, được đi tiếp: 0 trên 120 câu có chữ thừa, đủ 263 bước ở cả hai lần, 22 và 24 trên 30 cặp phát triển. Mô hình chỉ nhận ra 10 trên 35 biến hậu duệ của X dù 34 biến có trong danh sách tự viết (Qwen3-8B 6 trên 32). Quota thật: ngpnguyen 23,24 giờ. Adapter seed 0 để ở dataset riêng tư `ngpnguyen/r126-adapter-llama-s0` cho MATH-500. Không chạy thêm GPU tuần này: mỗi tài khoản đều quá 23 giờ, còn 20% dự phòng.
+
+- 2026-12-29 10:15 UTC. Khảo sát dựng đồ thị từ văn bản và bài báo IT (`docs/survey/phase2/N_graph_from_it_papers.md`): chưa tìm thấy bộ dữ liệu văn bản IT kèm đồ thị nhân quả nhiều tầng. Đăng ký rồi đếm cổng 3d, đồ thị do chính bài báo kỹ thuật phần mềm vẽ: 5 nhóm đạt, cần 15, cận trên 10. Đóng, không tốn GPU. Tập hiệu chỉnh tính bằng chương trình trùng tập các tác giả công bố ở ba bài có nêu. `nguyenpn/tpu-look-b` vẫn chờ hàng.

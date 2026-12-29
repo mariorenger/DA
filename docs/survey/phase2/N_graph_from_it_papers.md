@@ -37,3 +37,6 @@ Rủi ro: số bài độc lập có thể ít. Nếu không đủ thì chỉ d�
 7. Bốn truy vấn về DAG, adjustment set và confounder trong nghiên cứu kỹ thuật phần mềm
 
 Phần đã đọc: bản PDF của 2202.00932, 2211.11482, 2501.17026, 2610.29185 ở các đoạn liên quan và bản ghi Zenodo; dữ liệu ReCITE mở trực tiếp. Các bài còn lại mới biết qua kết quả tìm kiếm.
+
+## Kết quả cổng đếm, 29/12/2026
+Không đạt: 5 nhóm nghiên cứu có đồ thị dùng được, cần 15. Năm bài chưa mở được PDF có đạt hết thì cũng chỉ 10. Đồ thị đã đọc ở `data/se_dags.json`, phép kiểm ở `tools/gate3d.py`, lý do loại từng bài ở REVIEW.md mục Gate 3d. Chỉ còn khả năng dùng một ví dụ minh họa, tốt nhất là đồ thị phân công xử lý lỗi ở Ericsson (Borg và cộng sự, arXiv 2209.08955).
