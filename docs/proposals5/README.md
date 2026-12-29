@@ -46,3 +46,6 @@ Mỗi hướng phải đăng ký ngưỡng riêng trong `REVIEW.md` trước khi
 | P5 | `P5_dag_to_weights.md` | `proposals5/p5_dag_to_weights.py` |
 
 Kiểm code: `python3 proposals5/<file>.py --selftest`, mỗi file dưới một phút trên CPU.
+
+## Kết luận về năm hướng, 29/12/2026
+Không hướng nào được chạy trên mô hình 8B, và quyết định là không chạy. Đếm lại dòng sai đầu tiên trên đầu ra sạch của `local` thì nhánh P4 đạt ngưỡng theo câu chữ (68/153, 44%). Tuy vậy, chạy đúng phép tìm trên chính bảng cạnh mô hình viết ra cho công thức đúng ở 53/70 và 49/60 câu chọn sai công thức, nên bảng cạnh không phải nguyên nhân chính. Lỗi nằm ở các nhánh hiếm của phép tìm trong dữ liệu huấn luyện. Chi tiết và Round 127: `REVIEW.md`. Ngoài ra cả năm hướng cần kiến trúc riêng, không nối với ba giai đoạn của báo cáo; người dùng nêu tiêu chí này ngày 29/12.

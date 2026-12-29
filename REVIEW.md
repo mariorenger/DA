@@ -3469,3 +3469,48 @@ Both trainings finished 263 of 263 steps. Pairs right on both questions, the ope
 **Verdict by the registered reading.** Qwen3-8B: the interval excludes +10, but by the amendment (shares of extra text 17 points apart, sign turned on clean pairs) no claim about the form of the search is made. Llama: the interval does not exclude +10, so undecided. The state format is not shown to be better in either model. The +29.3 of Round 111 (one model, questions without numbers, the list in a single line, extra tables trained only in the state arm) did not repeat once these differences were removed.
 **What does hold, post hoc (`tools/r124_controls.py`).** `paths` minus the better formula-only control (`direct3` seed 0): main +60.0 [48, 71] and +56.0 [46, 66], hard +46.0 [34, 58] and +53.0 [42, 63]. Writing the search out helps in two different forms. One run per model, pairs already open, training data with the cut token.
 **Consequence.** The contribution is narrowed to writing the search out. Report 6.1, 6.3 and the slide on the two formats are changed. Written lists: 396 and 399 of 400 outputs hold a list, 296 and 290 of them complete, 95 and 116 with invented paths.
+
+## Where the written search breaks, and the rule of the five surveyed directions applied (29/12/2026, post hoc, no GPU)
+**Data.** Saved outputs of `local`, three seeds, two models, the opened Round 117 pairs. Outputs with the extra text of the cut token are left out: 1719 of 2400 stay, 153 of them wrong. Tools: `tools/r127_first_fault.py`, `r127_replay.py`, `r127_dev_recall.py`, `r127_branches.py`. The line checks find no fault in any of the 550 reference solutions.
+**The rule.** `docs/proposals5/README.md` fixed before Round 110: P4 if at least 40% of the first wrong lines are in the tables or the neighbour lookup. Taken by the letter it is met now: 68 of 153, 44% (Llama 30 of 73, Qwen3-8B 38 of 80). On the corrected runs of Round 126 the count is 9 of 23.
+**Why P4 is not run all the same.** The search was run again without error on the tables that the model wrote and with its own descendant verdicts. This gives the right formula in 53 of the 70 (Llama) and 49 of the 60 (Qwen3-8B) outputs with a wrong formula, and the wrong formula of the model in only 8 and 5. An output whose first fault is in the Parents table is still right in 91 and 85%. Errors in the tables are frequent and mostly harmless. The wrong formula comes from lines written during the search. This reason was found after the count and departs from the rule; it is stated wherever the rule is quoted.
+**What breaks.** Every line judged against what stands above it in the same output, next to how often the branch occurs in the 1500 full training solutions:
+
+| branch of the search | in training | Qwen3-8B right | Llama right |
+|---|---|---|---|
+| node with 4 neighbours | 9 | 47.6 (n 63) | 63.3 (n 60) |
+| opened collider reached from above, search goes on through it | 34 | 39.9 (n 153) | 48.9 (n 184) |
+| node with 3 neighbours | 82 | 73.7 (n 300) | 76.4 (n 407) |
+| the set is a descendant of X | 137 | 15.2 (n 132) | 18.5 (n 151) |
+| node with 2 neighbours | 488 | 88.5 (n 867) | 90.0 (n 1087) |
+| the set is not a descendant of X | 539 | 99.8 (n 520) | 99.1 (n 652) |
+| closed collider | 811 | 99.4 (n 1924) | 99.2 (n 2252) |
+| node with 1 neighbour | 1126 | 98.0 (n 1561) | 97.2 (n 1867) |
+
+The order is not strict: a node with 2 neighbours (488) is done worse than a node with none (357, 99.3 and 98.2), so difficulty counts as well as frequency. "Adjusted, stop" (156 in training) has too few cases to read (n 4 and 13).
+**The clearest case.** The model writes "not a descendant of X" for a variable that stands in its own list of descendants a few lines above. The corrected runs do the same: 6 of 32 true descendants are recognised, 31 of 32 stand in the list. Answers are right in 69.0 and 71.8% with such an error and 95.9 and 94.1% without.
+**Same pattern seen twice before.** Collider questions of Round 117, and the pilot of Round 122, where the nearly absent step went from 4 of 17 to 20 of 22 once the data held enough examples.
+**Limits.** Association only. Rare branches are also the harder ones and belong to larger graphs. The branches were looked at because errors were there.
+
+## Round 127, does the share of a branch in the training data decide whether the model runs it (registered 29/12/2026, before any GPU run; only after Round 126)
+**Place.** Part of stage 3, same models, same written search, same test. It adds no new component. It asks why the remaining errors are where they are.
+**Data**, `tools/r127_make.py`, files `results/synth/r127_train_{branch,length}.jsonl.gz`. Both sets hold 2100 questions with the question types and answers of the set of Round 126, full solutions only up to 6 variables. Only the 1020 questions on the effect of X differ.
+
+| in the 1020 questions | `local` of Round 126 | `branch` | `length` |
+|---|---|---|---|
+| the set is / is not a descendant of X | 137 / 539 | 826 / 1181 | 12 / 1355 |
+| opened collider, search goes on | 34 | 350 | 8 |
+| node with 3 / 4 neighbours | 82 / 9 | 743 / 55 | 5 / 0 |
+| closed collider | 811 | 2241 | 2434 |
+| mean length of the solution, characters | 1332 | 1846 | 1778 |
+
+`length` is the control of the same cost: each question has the type, answer and number of variables of a question in `branch`. sha256 of the texts: ab6612fc... and be4c0c29....
+**Test.** The 200 sealed main and hard pairs of Round 126. They will be open by then, but both training files were fixed before any output on them existed. Gate `tools/r127_gate.py` passes in both tokenizers: no question of a test set in the training files, nothing cut, target tokens of the two arms within 3.1% of each other (1.26 and 1.22 million for Qwen3-8B; `local` 1.03).
+**Condition to start.** On the `local` runs of Round 126, at most 50% of the true descendants are recognised in both models. Otherwise the round is dropped.
+**Runs.** Stage 1: `branch` and `length`, seed 0, both models, one arm on each GPU. Stage 2: seed 1 of both, for a model where H-127a holds.
+**Hypotheses**, per model, cluster bootstrap over pairs.
+- **H-127a, the branch.** `branch` recognises at least 70% of the true descendants, and is at least 20 points above `length` on the opened collider step, lower bound above 0.
+- **H-127b, the answer.** Mean over two seeds, `branch` minus `length` on 200 pairs is at least +5 with the lower bound above 0. From the replay, a search without errors would raise the clean outputs of `local` by 9 to 15 points on pairs, so a gain above about 15 over `local` is not expected.
+- **H-127c, over the present model.** `branch` minus the mean of the three `local` runs has a lower bound above 0.
+**Reading fixed now.** H-127a fails: the share in the data is not the reason, the table above stays a description. H-127a holds and H-127b fails: the errors are repaired and do not decide the score. In every case one paragraph and one table in section 6.3, and no further round on the choice of training data. Not claimed as a new method: choosing data for coverage exists for other units (2602.10388, features of a sparse autoencoder); a narrow search found no work that counts the branches of a written algorithm.
+**Cost, estimated** from 2.2 h per `local` training, solutions longer by a third: stage 1 5.5 kernel hours per model, stage 2 the same, 22 at most.

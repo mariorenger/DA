@@ -547,3 +547,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - 2026-12-29. Chưa có phép đo nào về ảnh hưởng của fine-tune tới năng lực ngoài câu hỏi nhân quả. Thêm hạn chế này vào email và thêm phép đo vào `docs/VIEC_CAN_LAM.md` mục C.5.
 
 - 2026-12-29 05:15 UTC. Xem các bài fine-tune cùng loại có đo năng lực ngoài nhân quả không: J. Chen et al. (2026) đo ba benchmark toán, CDCR-SFT đo HaluEval, sáu bài còn lại không đo. Chọn làm theo J. Chen et al., thu gọn thành MATH-500, chạy sau Round 126. Kế hoạch ở `docs/VIEC_CAN_LAM.md` mục C.5.
+
+- 2026-12-29 06:20 UTC. Áp luật chọn của năm hướng khảo sát lên đầu ra đã lưu của `local` (`tools/r127_*.py`, CPU). P4 đạt 44% theo câu chữ nhưng không chạy, vì chạy lại phép tìm trên bảng mô hình viết cho công thức đúng ở 102 trên 130 câu sai công thức. Độ đúng từng nhánh đi theo số lần nhánh xuất hiện khi huấn luyện. Dựng hai bộ huấn luyện cho Round 127, đăng ký trong `REVIEW.md`, chưa dùng GPU.
