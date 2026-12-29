@@ -16,7 +16,7 @@ Báo cáo chính viết cho người đã quen lĩnh vực nên trình bày cô 
 
 \section{Toàn bộ luận văn trên một cặp câu hỏi}
 \subsection{Câu A là một câu hỏi có hoặc không}\label{sec:cauA}
-Mỗi đơn vị dữ liệu của luận văn là một đoạn văn tiếng Anh gồm ba phần: các câu nói biến nào tác động lên biến nào, các câu cho xác suất, và một câu hỏi. Đáp án là yes hoặc no. Dưới đây là nguyên văn một câu, mã \texttt{twin117001\_75a}, từ đây gọi là câu A.
+Mỗi đơn vị dữ liệu của luận văn là một đoạn văn tiếng Anh gồm ba phần: các câu nói biến nào tác động lên biến nào, các câu cho xác suất, và một câu hỏi. Đáp án là yes hoặc no. Dưới đây là nguyên văn một câu, mã \texttt{twin117001\_75a}, từ đây gọi là câu A. Câu này được chọn để minh họa vì đồ thị nhỏ và dễ kể lại, không phải để đại diện cho kết quả. Tỷ lệ chung trên cả bộ luôn được ghi kèm ở từng giai đoạn.
 
 \nhan{Dữ liệu đưa vào, câu A}
 \begin{vao}
@@ -35,7 +35,7 @@ phri & $X$ & biến can thiệp & người bệnh có uống một loại thuố
 zexe & $Y$ & kết quả & người bệnh có khỏi hay không \\
 taph & $Z$ & biến có cạnh bị đảo & người bệnh có theo một chế độ ăn hay không \\
 tavo & $W$ & biến cần hiệu chỉnh & người bệnh có bị huyết áp cao hay không \\
-taqi, ribuph, mika & không đặt & biến gây nhiễu, tức distractor & các đặc điểm khác, không cần dùng tới \\
+taqi, ribuph, mika & không đặt & biến thừa, tức distractor & các đặc điểm khác, không cần dùng tới \\
 \bottomrule
 \end{tabularx}
 \ghichu{Giá trị 1 ứng với cách nói phri present, zexe approved, having tavo. Giá trị 0 ứng với weak phri, tavo absent.}
@@ -129,7 +129,7 @@ $P(Y{=}1\mid X{=}1)$ là tỷ lệ khỏi bệnh trong số những người \em
 \tau=P(Y{=}1\mid\dop(X{=}1))-P(Y{=}1\mid\dop(X{=}0)).
 \]
 
-\subsection{Ba kiểu nối quyết định khi nào phải hiệu chỉnh}
+\subsection{Ba kiểu nối quyết định khi nào phải hiệu chỉnh}\label{sec:kieu}
 Mọi đường nối trong đồ thị đều ghép từ ba kiểu ở Hình~\ref{fig:bakieu}. Chúng trông gần giống nhau nhưng cần cách xử lý ngược nhau.
 
 \begin{figure}[H]\caption{Ba kiểu nối ba biến}\label{fig:bakieu}
@@ -174,7 +174,7 @@ tavo, tức $W$ & $-0{,}0512$ & \textbf{đúng}, $W$ chặn đường này & sai
 \ghichu{Kết quả tính theo công thức~\eqref{eq:adj} với các xác suất trong đề. Hiệu chỉnh theo $Z$ cũng hợp lệ ở câu A, nhưng đề không cho xác suất theo $Z$ nên không tính được. Ở câu B, ba kết quả hợp lệ lệch nhau 0,0025 do làm tròn.}
 \end{table}
 
-Bảng cho thấy vì sao đề có vẻ rối. Đề cố tình cho đủ số liệu theo cả mika và taqi, và ở câu A hai biến này đều dẫn tới đáp án sai. Mô hình không thể thử bừa rồi may mắn đúng.
+Bảng cho thấy vì sao đề có vẻ rối. Đề cố tình cho đủ số liệu theo cả mika và taqi, và ở câu A hai biến này đều dẫn tới đáp án sai. Mô hình chọn nhầm vẫn tính ra được một con số trọn vẹn, chỉ có điều con số đó sai dấu.
 
 \subsection{Loại câu hỏi thứ hai là ATT, hỏi ở dạng counterfactual}\label{sec:att}
 Hai phần ba số cặp hỏi ATE như trên. Một phần ba còn lại hỏi ATT, tức tác động tính riêng trên những người đã được can thiệp. Cách tính giống công thức~\eqref{eq:adj}, chỉ thay trọng số $P(s)$ bằng $P(s\mid X{=}1)$. Điểm khó là câu hỏi được đặt ngược. Đây là câu hỏi của \texttt{twin117001\_2a}:
@@ -318,25 +318,28 @@ Since the result is positive, phri present increases the chance of zexe approved
 Answer: yes
 \end{sai}
 
-Công thức đúng nằm ngay dòng trên và mọi con số có trong đề, nhưng mô hình không tính lại để phát hiện 0,0400 là sai.
+Công thức đúng nằm ngay dòng trên và mọi con số có trong đề, nhưng mô hình không tính lại để phát hiện 0,0400 là sai. Tính trên 268 câu ATE của cặp chính và cặp khó, Qwen3-8B đi theo kết quả sai ở 94,8\% số câu.
 
 \subsection{Cách đọc bảng kết quả của giai đoạn 1}
-Bảng~\ref{tab:gd1doc} chép lại các dòng quan trọng nhất của bảng 4 trong báo cáo, chỉ tính câu ATE.
+Bảng~\ref{tab:gd1doc} chép lại các dòng quan trọng nhất của bảng 4 trong báo cáo, tách riêng câu ATE và câu ATT.
 
 \begin{table}[H]\centering\small
-\caption{Tỷ lệ đúng trên câu ATE khi được cho sẵn từng phần}\label{tab:gd1doc}
+\caption{Tỷ lệ đúng khi được cho sẵn từng phần}\label{tab:gd1doc}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 & Qwen3-8B & Llama-3.1-8B & Qwen3-14B & Qwen3-32B \\
 \midrule
-Cho sẵn công thức đúng, T2 & 77,2 & 48,5 & 92,9 & 94,8 \\
-Cho sẵn cả kết quả đúng, T3 & 97,8 & 61,9 & 88,1 & 88,8 \\
+ATE, cho sẵn công thức đúng, T2 & 77,2 & 48,5 & 92,9 & 94,8 \\
+ATE, cho sẵn cả kết quả đúng, T3 & 97,8 & 61,9 & 88,1 & 88,8 \\
+\midrule
+ATT, cho sẵn công thức đúng, T2 & 33,3 & 52,3 & 19,7 & 10,6 \\
+ATT, cho sẵn cả kết quả đúng, T3 & 32,6 & 31,1 & 30,3 & 13,6 \\
 \bottomrule
 \end{tabular}
-\ghichu{Đơn vị là phần trăm số câu. Khi tự làm từ đầu, Qwen3-32B đúng 50,7\% và Qwen3-14B đúng 49,6\% số câu ATE.}
+\ghichu{Đơn vị là phần trăm số câu, gộp cặp chính và cặp khó, gồm 268 câu ATE và 132 câu ATT. Qwen3-32B chỉ chạy trên cặp chính, gồm 134 và 66 câu. Khi tự làm từ đầu, Qwen3-32B đúng 50,7\% và Qwen3-14B đúng 49,6\% số câu ATE.}
 \end{table}
 
-Qwen3-32B tự làm thì đúng 50,7\%, tức bằng tung đồng xu. Cho sẵn đúng một dòng công thức thì đúng 94,8\%. Vậy ở mô hình lớn, tính toán không phải vấn đề, vấn đề là không biết dùng công thức nào. Hai mô hình 8B có thêm lỗi khác. Khi đã có công thức đúng, Llama-3.1-8B vẫn chỉ đúng khoảng một nửa, vì nó còn đọc nhầm đề và tính sai.
+Trên câu ATE, Qwen3-32B tự làm thì đúng 50,7\%, tức bằng tung đồng xu. Cho sẵn đúng một dòng công thức thì đúng 94,8\%. Vậy với câu ATE, mô hình lớn tính được, và chỗ hỏng là không biết dùng công thức nào. Câu ATT còn hỏng thêm một chỗ. Kể cả khi đã có kết quả đúng, bốn mô hình vẫn trả lời ngược ở phần lớn số câu, vì câu hỏi đặt ở dạng counterfactual và chúng không đảo chiều so sánh như ở mục~\ref{sec:att}. Hai mô hình 8B có thêm lỗi khác. Phép thử T4 cho hai mô hình này xem bốn ví dụ mẫu, để chúng tự làm, rồi chấm riêng từng bước. Trong các bài viết đúng dạng, Qwen3-8B đọc đúng toàn bộ đề ở 4,2\% số câu và Llama-3.1-8B ở 8,5\%. Trong số ít câu đọc đúng đó, tức 10 và 29 câu, công thức đúng ở 40,0\% và 37,9\%. Với công thức đã viết ra, phép tính đúng ở 67,4\% và 63,8\%. Vì vậy có công thức đúng rồi, Llama-3.1-8B vẫn chỉ đúng khoảng một nửa số câu ATE.
 
 Hai phép thử T1 và T3 phải đi cùng nhau. Riêng T3 chỉ nói rằng đáp án theo kết quả đã viết, mà điều đó cũng là hành vi của người suy luận nhất quán. Phải có thêm T1, tức đáp án \emph{không} đổi khi mũi tên đổi, mới kết luận được rằng đồ thị không tham gia vào quá trình ra đáp án.
 
@@ -392,7 +395,7 @@ juzu V3 -> phho V4
 
 Ribuky biến mất hoàn toàn. Mà ribuky chính là nguyên nhân chung của miho và gizuqi. Trong đồ thị thiếu này không còn mũi tên nào đi vào $X$, nên chương trình kết luận đúng theo những gì nó nhận được rằng không cần hiệu chỉnh, tính $0{,}35-0{,}51=-0{,}16$ và trả lời no. Đáp án đúng là yes, vì hiệu chỉnh theo gizuqi cho $0{,}61\times0{,}21+0{,}39\times(-0{,}06)=0{,}1047$. Chương trình không sai, đồ thị đưa vào sai.
 
-Bỏ sót như vậy xảy ra thường xuyên. Qwen3-8B chép đúng toàn bộ đồ thị ở 32,5\% số câu, Llama-3.1-8B ở 30,5\%. Vì thế trên cặp chính, hệ thống đúng 50 cặp với Qwen3-8B nhưng chỉ 19 cặp với Llama-3.1-8B. Đồ thị ở CLADDER nhỏ hơn nên dễ chép hơn, và kết quả cao hơn: 88,6\% và 78,9\%, so với 73,6\% và 62,4\% khi mô hình tự suy luận.
+Bỏ sót như vậy xảy ra thường xuyên. Qwen3-8B chép đúng toàn bộ đồ thị ở 32,5\% số câu, Llama-3.1-8B ở 30,5\%. Không phải lỗi nào cũng làm sai đáp án: chép nhầm một mũi tên giữa các biến thừa thường không đổi công thức. Trên cặp chính, hệ thống đúng 50 cặp với Qwen3-8B và 19 cặp với Llama-3.1-8B. Để biết phần nào gây hại, luận văn thay từng phần của bản chép bằng phần đúng. Khi chỉ đồ thị là của mô hình, còn số liệu và câu hỏi lấy đúng theo đề, kết quả là 74 và 61 cặp. Khi chỉ số liệu là của mô hình, kết quả là 90 và 77 cặp. Llama-3.1-8B thấp hơn ở cả hai phần. Ngoài ra nó chỉ chép đúng chiều của câu hỏi ATT ở 6,9\% số câu, so với 64,9\% ở Qwen3-8B. Đồ thị ở CLADDER nhỏ hơn nên dễ chép hơn, và kết quả cao hơn: 88,6\% và 78,9\%, so với 73,6\% và 62,4\% khi mô hình tự suy luận.
 
 \subsection{Cùng ý tưởng trên bảng số liệu}\label{sec:gd2bang}
 Với CauSciBench không có đồ thị để chép. Mô hình được yêu cầu điền một đặc tả gồm tên phương pháp và vai trò của từng cột. Đây là đặc tả Qwen3-8B điền cho bài 52 ở mục~\ref{sec:causci}, và phần chương trình sửa lại.
@@ -450,7 +453,7 @@ Trên 111 bài, Qwen3-8B đúng 70,3\% khi có bước kiểm, so với 60,4\% k
 \ychinh{Giai đoạn 2 cho thấy sửa đúng một bước là đủ để tốt hơn. Nhược điểm là phần suy luận nằm trong chương trình, không nằm trong mô hình, và chỉ dùng được cho những loại bài đã lập trình sẵn. Vì vậy luận văn coi nó là baseline mạnh, không phải đóng góp chính.}
 
 \section{Giai đoạn 3: một mô hình tự làm từ đầu tới cuối}
-\choso{Dữ liệu huấn luyện của mọi mô hình ở giai đoạn này có một lỗi nhỏ, mô tả ở mục~\ref{sec:loi}. Cả phương pháp lẫn đối chứng đang được huấn luyện lại. Lần huấn luyện đầu đã xong, phần còn lại chạy tiếp từ ngày 02/01/2027. Các con số dưới đây là của lần đo cũ. Hướng của kết quả lặp lại ở mọi lần huấn luyện, còn độ lớn có thể đổi.}
+\choso{Dữ liệu huấn luyện của phương pháp và của đối chứng nêu thẳng công thức có một lỗi nhỏ, mô tả ở mục~\ref{sec:loi}. Hai cách này đang được huấn luyện lại. Lần huấn luyện đầu đã xong, phần còn lại chạy tiếp từ ngày 02/01/2027. Các con số dưới đây là của lần đo cũ. Hướng của kết quả lặp lại ở mọi lần huấn luyện, còn độ lớn có thể đổi.}
 
 \subsection{Ý tưởng là dạy cách tìm, không chỉ dạy đáp số}
 Cách fine-tune thông thường là cho mô hình xem nhiều đề kèm công thức đúng. Cách đó buộc mô hình phải nghĩ xong toàn bộ việc dò đồ thị ``trong đầu'' trước khi viết dòng công thức. Luận văn cho mô hình xem lời giải có \emph{viết ra từng bước dò}. Mỗi dòng khi đó chỉ cần nhìn lại dòng trước và một mục trong bảng cha con, nên dễ học hơn nhiều. Người dạy là một chương trình viết lời giải mẫu. Khi mô hình đi thi, chương trình không còn ở đó.
@@ -458,6 +461,7 @@ Cách fine-tune thông thường là cho mô hình xem nhiều đề kèm công 
 \subsection{Bài làm thật của mô hình trên câu A}\label{sec:trace}
 Đây là phần chính trong lời giải của Qwen3-8B sau khi huấn luyện, lần huấn luyện thứ nhất. Mô hình chỉ nhận đề câu A, không nhận ví dụ mẫu hay gợi ý nào. Phần chép xác suất được lược. Trong bài này taqi là V1, taph là V2, tavo là V3, ribuph là V4 và mika là V5. Số dòng bên trái được thêm vào để tiện giải thích.
 
+\Needspace{27\baselineskip}
 \nhan{Qwen3-8B đã huấn luyện viết cho câu A}
 \begin{Verbatim}[rulecolor=\color{navy},numbers=left,numbersep=3pt,xleftmargin=1.4em,framesep=5pt]
 Let X = phri; V1 = taqi; V2 = taph; V3 = tavo; V4 = ribuph; V5 = mika; Y = zexe.
@@ -497,7 +501,7 @@ Lời giải gồm năm khối.
 
 \textbf{Dòng 10 đến 15, thử phương án không hiệu chỉnh.} Đây là phép tìm kiếm. Hãy hình dung có người đứng ở $X$ và tìm lối cửa sau để tới $Y$. Lối cửa sau phải bắt đầu bằng việc đi ngược một mũi tên vào $X$, nên người đó bước lên cha của $X$ là V2, tức \texttt{V2 up}. Từ V2 còn trống, tức chưa bị chặn, nên đi tiếp xuống con là V3. Từ V3 đi xuống con là Y. Tới được Y nghĩa là còn lối cửa sau, phương án này hỏng. \texttt{Queue} là danh sách những chỗ còn phải ghé.
 
-\textbf{Dòng 17 đến 21, thử phương án hiệu chỉnh theo V3.} Trước hết mô hình kiểm tra V3 không phải hậu duệ của $X$. Rồi nó đi lại con đường trên: lên V2, xuống V3. Lần này V3 đã được hiệu chỉnh nên chặn đường, không xuống Y được nữa. V3 là collider đang mở nên có thể vòng lên V2, nhưng V2 đã ghé rồi và không được xếp lại. Danh sách rỗng mà chưa tới Y, nên phương án này hợp lệ. Phương án V1 bị thử và loại ở giữa, đã lược khỏi khung.
+\textbf{Dòng 17 đến 21, thử phương án hiệu chỉnh theo V3.} Trước hết mô hình kiểm tra V3 không phải hậu duệ của $X$. Rồi nó đi lại con đường trên: lên V2, xuống V3. Lần này V3 đã được hiệu chỉnh nên chặn đường, không xuống Y được nữa. Theo luật tìm kiếm, khi đi xuống mà gặp một biến đang được hiệu chỉnh thì được phép vòng lên các cha của nó. V3 chỉ có một cha là V2, đã ghé rồi, nên không còn chỗ nào để xếp thêm. Danh sách rỗng mà chưa tới Y, nên phương án này hợp lệ. Lời giải ghi \texttt{collider open} cho mọi trường hợp như vậy, kể cả khi biến chỉ có một cha và do đó không phải collider theo nghĩa ở mục~\ref{sec:kieu}. Phương án V1 bị thử và loại ở giữa, đã lược khỏi khung.
 
 \textbf{Dòng 22 đến 25, tính và trả lời.} Chọn được V3 thì công thức đã xác định, phần còn lại là số học.
 
@@ -511,8 +515,9 @@ Mô hình viết & Nghĩa \\
 \texttt{V3 down} & tới V3 bằng cách đi xuôi một mũi tên, từ cha xuống con \\
 \texttt{free} & biến này không nằm trong tập hiệu chỉnh nên đi qua được \\
 \texttt{adjusted} & biến này đang được hiệu chỉnh nên chặn đường đi thẳng qua nó \\
+\texttt{Opened as colliders} & danh sách biến được phép vòng lên cha, gồm tập hiệu chỉnh và mọi tổ tiên của nó \\
 \texttt{collider closed, chain free} & không vòng lên cha khác của biến này được, nhưng đi tiếp xuống con được \\
-\texttt{collider open} & biến này hoặc hậu duệ của nó đang được hiệu chỉnh, nên có thể vòng lên cha khác \\
+\texttt{collider open} & biến này nằm trong danh sách trên, nên được vòng lên các cha của nó nếu còn cha chưa ghé \\
 \texttt{Queue: empty} & hết chỗ để ghé \\
 \texttt{Y is reached} & tìm thấy lối cửa sau, phương án không hợp lệ \\
 \bottomrule
@@ -595,7 +600,7 @@ Answer: no
 
 Bộ 2100 câu gồm ba phần. Phần thứ nhất là 1500 câu có lời giải đầy đủ, trên đồ thị nhỏ không quá 6 biến. Trong đó 620 câu hỏi ATE và 400 câu hỏi ATT, số còn lại thuộc các loại khác của CLADDER như tác động gián tiếp, xác suất chung hay collider. Phần thứ hai là 200 câu so sánh hai cách chọn biến như ví dụ CLADDER ở mục~\ref{sec:cladder}. Phần thứ ba là 400 câu trên đồ thị 7 đến 9 biến, nhưng lời giải mẫu \emph{chỉ có phần đọc đề} rồi dừng.
 
-Cách chia này có chủ ý. Khi chấm, đồ thị có 7 đến 9 biến, mà mô hình chưa từng thấy một lời giải tìm kiếm nào ở cỡ đó. Nếu nó vẫn tìm đúng thì nó đã học được quy tắc từng bước, không phải thuộc lòng lời giải.
+Cách chia này có chủ ý. Khi chấm, đồ thị có 7 đến 9 biến, mà mô hình chưa từng thấy một lời giải tìm kiếm nào ở cỡ đó. Nếu nó vẫn tìm đúng thì kết quả không thể đến từ việc chép lại một lời giải đã thấy.
 
 \subsection{Huấn luyện là đoán chữ tiếp theo của lời giải mẫu}
 Mô hình đọc đề $x$ rồi lần lượt đoán từng token của lời giải mẫu $t$. Hàm loss đo mức bất ngờ của mô hình trước token đúng:
@@ -675,10 +680,10 @@ Suy luận đúng từ đồ thị & 100\% & 100\% \\
 \ghichu{25\% là tích của 50\% và 50\%.}
 \end{table}
 
-Vì thế 4 đến 10 cặp trên 100 của mô hình chưa huấn luyện \emph{thấp hơn} tung đồng xu. Con số thấp hơn ngẫu nhiên cho thấy mô hình sai có hệ thống, tức luôn trả lời hai câu như nhau.
+Vì thế 4 đến 10 cặp trên 100 của mô hình chưa huấn luyện \emph{thấp hơn} tung đồng xu. Con số thấp hơn ngẫu nhiên cho thấy mô hình sai có hệ thống, tức thường trả lời hai câu như nhau. Đo trực tiếp, bốn mô hình cho cùng một đáp án ở 68,0\% đến 86,5\% số cặp.
 
-\subsection{Khoảng tin cậy trả lời câu hỏi nếu chọn bộ câu khác thì sao}
-Cách viết 67,0 [58,0; 76,0] nghĩa là đúng 67 trên 100 cặp, và nếu bốc một bộ 100 cặp khác cùng kiểu thì con số thường rơi vào khoảng 58 đến 76. Khoảng này được tính bằng bootstrap: bốc lại 100 cặp từ chính 100 cặp đó, cho phép trùng, tính lại điểm, làm 4000 lần rồi lấy khoảng chứa 95\% ở giữa. Khi so hai cách làm, báo cáo tính hiệu trên từng cặp trước rồi mới bốc lại. Hiệu có cận dưới lớn hơn 0 thì được xem là khác biệt rõ.
+\subsection{Khoảng tin cậy đo sai số do chọn câu hỏi}
+Cách viết 67,0 [58,0; 76,0] nghĩa là đúng 67 trên 100 cặp, và tỷ lệ thật tính trên mọi cặp cùng kiểu nhiều khả năng nằm trong khoảng 58\% đến 76\%. Bộ 100 cặp chỉ là một mẫu, nên con số 67 có sai số do chọn mẫu. Khoảng này được tính bằng bootstrap: bốc lại 100 cặp từ chính 100 cặp đó, cho phép trùng, tính lại điểm, làm 4000 lần rồi lấy khoảng chứa 95\% ở giữa. Khi so hai cách làm, báo cáo tính hiệu trên từng cặp trước rồi mới bốc lại. Hiệu có cận dưới lớn hơn 0 thì được xem là khác biệt rõ.
 
 Khoảng tin cậy này không bao gồm dao động giữa các lần huấn luyện. Llama-3.1-8B cho 87, 84 rồi 55 cặp với cùng dữ liệu, chỉ khác số ngẫu nhiên khởi đầu. Do đó báo cáo luôn ghi riêng từng lần huấn luyện.
 
@@ -710,7 +715,7 @@ CauSciBench & phần trăm số bài lệch không quá 5\% & 70,3 nghĩa là đ
 
 \section{Những điểm thầy cô có thể hỏi}
 \hoi{Phần mới của luận văn nằm ở đâu.}{Backdoor criterion, thuật toán dò đồ thị, LoRA và việc huấn luyện trên execution trace đều đã có trước. Phần của luận văn là ba thứ: bộ cặp song sinh cùng phân phối dùng để đo việc sử dụng đồ thị, chuỗi can thiệp định vị bước hỏng, và phép so sánh có đối chứng cho thấy viết ra phép tìm kiếm giúp nhiều hơn học gấp ba số câu có công thức đúng.}
-\hoi{Đã có chương trình giải đúng thì vẫn cần dạy mô hình.}{Chương trình cần đầu vào được chép hoàn hảo, và 58a cho thấy sót một dòng là hỏng. Trên cặp chính, chương trình ghép với mô hình chưa huấn luyện đúng 50 và 19 cặp, thấp hơn mô hình tự làm. Tuy nhiên, nếu cho chương trình nhận bản chép của mô hình đã huấn luyện thì nó đúng 95 đến 98 cặp, cao hơn mô hình tự làm. Vì vậy luận văn không nói mô hình giỏi hơn chương trình. Điều được chứng tỏ là một mô hình ngôn ngữ học được bước suy luận này mà không cần công cụ khi trả lời.}
+\hoi{Đã có chương trình giải đúng thì vẫn cần dạy mô hình.}{Chương trình cần đầu vào được chép hoàn hảo, và 58a cho thấy sót một dòng là hỏng. Trên cặp chính, chương trình ghép với mô hình chưa huấn luyện đúng 50 và 19 cặp, thấp hơn mô hình đã huấn luyện tự làm. Tuy nhiên, nếu cho chương trình nhận bản chép của mô hình đã huấn luyện thì nó đúng 95 đến 98 cặp, cao hơn mô hình tự làm. Vì vậy luận văn không nói mô hình giỏi hơn chương trình. Điều được chứng tỏ là một mô hình ngôn ngữ học được bước suy luận này mà không cần công cụ khi trả lời.}
 \hoi{Mô hình không chỉ thuộc lòng.}{Lời giải tìm kiếm trong tập huấn luyện chỉ có ở đồ thị không quá 6 biến, còn đề thi có 7 đến 9 biến với tên biến khác. Với CLADDER, đồ thị nào có cùng hình dạng với đồ thị trong bộ đó cũng bị loại khỏi dữ liệu huấn luyện.}
 \hoi{Đối chứng thua không phải vì học ít.}{Nó học 6300 câu so với 2100 câu, có cùng phần đọc đề, công thức và phép tính. Ở lần huấn luyện thứ nhất nó còn đúng 97,3\% câu đồng thuận trên cả hai mô hình, nên nó không phải một mô hình huấn luyện hỏng.}
 \hoi{Có hai mô hình vì cần xem kết quả có lặp lại.}{Qwen và Llama do hai nhóm khác nhau phát triển. Kết luận chỉ được nêu chung khi đúng ở cả hai. Mỗi mô hình khi dùng thì hoạt động một mình.}
