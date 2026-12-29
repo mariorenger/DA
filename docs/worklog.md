@@ -545,3 +545,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - 2026-12-29 04:10 UTC. Round 126 giai đoạn A, Qwen3-8B, tải xong (`results/r126`, không lưu adapter). Hai lần huấn luyện đủ 263 bước. Bộ đếm chữ thừa báo 5 trên 120 câu, 4,2%; xem từng câu thì không câu nào có chữ thừa, chỉ là mô hình gọi biến kết quả bằng tên khác Y. Sửa bộ đếm trong `tools/r126_artifact.py`: 0 trên 120. Tính lại mọi lần chạy cũ, tỷ lệ giảm nhiều nhất 3 điểm, verdict Round 124 và các số trong báo cáo, slide không đổi. Ghi bổ sung vào REVIEW.md trước khi có giai đoạn B. Llama giai đoạn A không đẩy tuần này vì ngpnguyen đã dùng 21,2 giờ, cộng 3,5 vượt 24.
 
 - 2026-12-29. Chưa có phép đo nào về ảnh hưởng của fine-tune tới năng lực ngoài câu hỏi nhân quả. Thêm hạn chế này vào email và thêm phép đo vào `docs/VIEC_CAN_LAM.md` mục C.5.
+
+- 2026-12-29 05:15 UTC. Xem các bài fine-tune cùng loại có đo năng lực ngoài nhân quả không: J. Chen et al. (2026) đo ba benchmark toán, CDCR-SFT đo HaluEval, sáu bài còn lại không đo. Chọn làm theo J. Chen et al., thu gọn thành MATH-500, chạy sau Round 126. Kế hoạch ở `docs/VIEC_CAN_LAM.md` mục C.5.
