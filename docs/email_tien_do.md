@@ -55,7 +55,7 @@ CLADDER là bộ được dùng rộng rãi nhất, và nhiều nghiên cứu g�
 | Độ đo | Cách tính | Dùng cho |
 |---|---|---|
 | Số cặp đúng | số cặp mà mô hình trả lời đúng cả hai câu, trên tổng số cặp | cặp câu song sinh |
-| Accuracy | số câu trả lời đúng có hoặc không, trên tổng số câu | CLADDER |
+| Accuracy | số câu trả lời đúng có hoặc không, trên tổng số câu | CLADDER và khảo sát ở mục 3 |
 | Tỷ lệ dựng đúng đồ thị | số câu mà mọi mũi tên đều đúng, không thừa và không thiếu, trên tổng số câu | bước xây đồ thị |
 | Tỷ lệ ước lượng đúng | số bài có kết quả lệch không quá 5% so với đáp án, trên tổng số bài | CauSciBench |
 | Tỷ lệ chọn đúng thiết kế | số câu chọn đúng cả phương pháp phân tích và vai trò của các cột, trên tổng số câu | CausalReasoningBenchmark |
