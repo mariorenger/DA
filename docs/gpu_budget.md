@@ -230,8 +230,10 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 29/12 | nguyenpn | llm-causal-r126a-q3 (R126A_q3) | 3,0 | 3,0 | Round 126 giai đoạn A: Qwen3-8B, `local` seed 0 và 1 huấn luyện lại sau khi sửa lỗi cắt ký tự, 30 cặp phát triển (hai GPU). Tài khoản này đã dùng 20,6 giờ trong tuần |
 | 29/12 | mario123475 | llm-causal-r125p (R125P) | 1,7 | 2,0 | Round 125 bước 0, chỉ suy luận: hai mô hình 8B chưa huấn luyện tự giải 200 câu huấn luyện, 8 lời giải mỗi câu (vLLM, hai GPU). Tài khoản này đã dùng 21,6 giờ trong tuần |
 | 29/12 | ngpnguyen | llm-causal-r126a-llama (R126A_llama) | 3,5 | | Round 126 giai đoạn A: Llama-3.1-8B, `local` seed 0 và 1, 30 cặp phát triển (hai GPU). Số giờ đã dùng theo `kaggle quota` là 20,43, cộng 3,5 vẫn trong 24. Từ nay kiểm quota thật bằng `kaggle quota` trước mỗi lần đẩy |
+| 29/12 | m81extend | math500-r126-q3 | 2,0 | | MATH-500 trước và sau fine-tune, Qwen3-8B, adapter `local` seed 0 của Round 126, chỉ suy luận, hai điều kiện trên hai GPU. Tài khoản này đã dùng 21,86 giờ theo `kaggle quota` |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
 | Ngày | Tài khoản | Kernel | Ước lượng (giờ TPU) | Thực tế | Mục đích |
 |---|---|---|---|---|---|
-| 29/12 | m81extend | tpu-probe-8b | 1,0 | | Thử TPU v5e-8 với vLLM: Qwen3-8B và Llama-3.1-8B có chạy được không, tốc độ sinh trên 64 câu MATH-500. Không dùng điểm số |
+| 29/12 | m81extend | tpu-probe-8b | 1,0 | 0,0 | Thử TPU v5e-8 với vLLM: Qwen3-8B và Llama-3.1-8B có chạy được không, tốc độ sinh trên 64 câu MATH-500. Không dùng điểm số |. Kết quả: Kaggle không cấp TPU, kernel chạy trên máy CPU, nên chưa biết gì về vLLM trên TPU
+| 29/12 | m81extend (3), mario123475 (1), nguyenpn (1) | tpu-look-* | 0,1 | 0,0 | Kernel một ô hỏi `jax.devices()` với năm cách khai báo. Bốn kernel ở m81 và mario đều chỉ có CPU, kernel ở nguyenpn còn chờ hàng |

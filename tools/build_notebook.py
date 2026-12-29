@@ -1,3 +1,4 @@
+import json
 """Build the self-contained Kaggle notebook from the package sources.
 
     python tools/build_notebook.py   ->  notebooks/hgcd_kaggle.ipynb
@@ -13,7 +14,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "data", "chain", "prompts", "lm", "decoding", "experiments", "metrics",
-           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace", "twopair", "threestage", "selfsample"]
+           "report", "pipeline", "causaldec", "cftrain", "egen", "cfrl", "hall", "compress", "blind", "scalecopy", "stride", "waitfix", "loadweight", "intercheck", "cuedistill", "ruleverify", "propagate", "gsmprop", "probedetect", "vote", "causalengine", "cladder", "r55_translations", "cladder_cls", "vote2", "causalengine2", "cladder3", "selftrain", "cladder4", "cltrain", "engine5", "estengine", "designcheck", "causci", "selfgen", "probe_extract", "r76_inputs", "reader", "verbalize", "scbase", "potcl", "synth", "distill", "pairs", "iit", "specread", "pairs_cot", "calm", "calmp", "e4a_slice", "rewrite", "syntax", "synaug_data", "synaug", "localtrace", "alltrace", "twopair", "threestage", "selfsample", "r127data"]
 
 INTRO = """# Read, not reasoned? Kaggle run-all
 
@@ -1654,6 +1655,24 @@ def r126():
 
 
 NOTEBOOKS.update(r126())
+
+
+def r127():
+    """Round 127: the written search trained on questions chosen for its rare branches (`branch`) and on a control of the same cost (`length`), one arm on each GPU. A = seed 0, B = seed 1. Scored on the main and hard pairs of Round 126."""
+    import hashlib, gzip
+    f = lambda n: os.path.join(ROOT, "results", "synth", n + ".jsonl.gz"); out = {}
+    if not all(os.path.exists(f(n)) for n in ("twin_sealed_r126", "r127_train_branch", "r127_train_length")): return out
+    sha = lambda n: hashlib.sha256(gzip.open(f(n), "rb").read()).hexdigest(); base = ("--load_in_4bit", "--bs", "16", "--cladder_n", "0", "--fmt", "local")
+    for m, name in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct")):
+        def jobs(arm, s):
+            d = f"/kaggle/working/results/alltrace_t127_{m}_{arm}_s{s}"
+            return [(f"t127_{m}_{arm}_s{s}", name, "alltrace", base + ("--seed", str(s), "--eval_n", "10", "--train_hours", "5.0", "--items_file", f"r127_train_{arm}.jsonl.gz", "--items_sha", sha(f"r127_train_{arm}"))),
+                    (f"s127_{m}_{arm}_s{s}", name, "alltrace", base + ("--seed", "0", "--adapter_glob", d + "/adapter/adapter_config.json", "--saved_items", d + "/items_big.csv*", "--pairs_file", "twin_sealed_r126.jsonl", "--pairs_sha", sha("twin_sealed_r126"), "--sets", "main,hard"))]
+        for k, s in (("A", 0), ("B", 1)): out[f"R127{k}_{m}"] = {"g": {"0": jobs("branch", s), "1": jobs("length", s)}}
+    return {k: repr(v) for k, v in out.items()}
+
+
+NOTEBOOKS.update(r127())
 NOTEBOOKS["R125P"] = repr({"g": {"0,1": [(f"s125_{m}", n, "selfsample", ("--k", "8", "--first", "200", "--step", "50", "--hours", "0.7")) for m, n in (("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct"), ("q3", "Qwen/Qwen3-8B"))]}})
 
 
@@ -1681,9 +1700,9 @@ def module_list():
     return [x for x in MODULES if x != "r55_translations"] if os.environ.get("HGCD_SLIM") else MODULES
 
 
-def build():
-    for name, phases in NOTEBOOKS.items():
-        build_one(name, phases)
+def build(names):
+    for name in names:          # only the notebooks named: a rebuild of all would replace notebooks that are registered as committed
+        build_one(name, NOTEBOOKS[name])
 
 
 def build_one(name, phases):
@@ -1696,7 +1715,13 @@ def build_one(name, phases):
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]
-    for m in module_list():   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
+    if name.startswith("R127"):                                                # modules and data in one compressed cell, otherwise above the 1.16 MB limit
+        import base64, gzip, lzma
+        rd = lambda f: gzip.open(os.path.join(ROOT, "results", "synth", f), "rt").read()
+        F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r126.jsonl"] = rd("twin_sealed_r126.jsonl.gz"); F["r127_chosen.json"] = lzma.decompress(open(os.path.join(ROOT, "results", "synth", "r127_chosen.json.xz"), "rb").read()).decode()
+        blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
+        cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma, subprocess, sys\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)\nr = subprocess.run([sys.executable, '-m', 'hgcd.r127data', 'r127_chosen.json', '.'], capture_output=True, text=True); print(r.stdout, r.stderr[-2000:]); assert r.returncode == 0"))
+    for m in ([] if name.startswith("R127") else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
     if name.startswith(("R66", "R68", "R72", "R119_c")):                      # the metadata of the tabular items (258 kB) goes along as a data file
@@ -1722,7 +1747,7 @@ def build_one(name, phases):
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
         if name.startswith("R120"): cells.append(nbf.v4.new_code_cell("open('r120_end.json', 'w').write(" + repr(open(os.path.join(ROOT, "results", "synth", "r120_end.json")).read()) + ")"))
-    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith(("R123", "R126")) else "MAX_START_HOURS = 8.5")))
+    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith(("R123", "R126", "R127")) else "MAX_START_HOURS = 8.5")))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))
     cells.append(nbf.v4.new_markdown_cell("## Results"))
@@ -1740,4 +1765,5 @@ def build_one(name, phases):
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    assert sys.argv[1:], "usage: python3 tools/build_notebook.py NAME ..."; build(sys.argv[1:])

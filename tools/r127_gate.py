@@ -13,6 +13,6 @@ for n, I in F.items():
     for m in ("Qwen/Qwen3-8B", "NousResearch/Meta-Llama-3.1-8B-Instruct"):
         tok = AutoTokenizer.from_pretrained(m); pr = lambda x: LM.prompt(types.SimpleNamespace(tok=tok), x); T = cut = bad = 0
         for x in I:
-            ids, lab, *_ = D.encode(tok, pr, dict(x, aux=[-1] * 5), "trace", 2600); t = [i for i in lab if i != -100]; T += len(t); cut += len(ids) >= 2600; bad += (t[-1] == tok.eos_token_id) == bool(x.get("open"))
+            ids, lab, *_ = D.encode(tok, pr, dict(x, aux=[-1] * 5), "trace", 2400); t = [i for i in lab if i != -100]; T += len(t); cut += len(ids) >= 2400; bad += (t[-1] == tok.eos_token_id) == bool(x.get("open"))
         good &= not cut and not bad; print(f"   {m}: target tokens {T}, cut {cut}, wrong end {bad}")
 print("GATE", "PASS" if good else "FAIL"); sys.exit(not good)
