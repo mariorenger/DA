@@ -614,10 +614,11 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 \end{frame}
 
 %% MUC 7.2
-\begin{frame}{Kết quả giới hạn ở dữ liệu tổng hợp có nêu sẵn đồ thị}
+\begin{frame}{Kết quả giới hạn ở dữ liệu tổng hợp và ở câu hỏi nhân quả}
 \small
 \y{Đồ thị cho sẵn}{Trong thực tế, đồ thị phải rút ra từ tri thức chuyên môn, và giai đoạn 3 chưa giải phần này. Trên 124 câu từ nghiên cứu đã công bố (Sawarni et al., 2026), kiểm chứng đặc tả hơn majority vote 12,1 điểm \ci{0{,}9}{25{,}4} ở Qwen3-8B nhưng chưa lặp lại rõ ràng ở Llama-3.1-8B.}
 \y{Bảng số liệu}{Công thức tính ở giai đoạn 2 được chọn sau khi đã xem cả 143 bài của CauSciBench, nên kết quả đó là minh họa, chưa phải bằng chứng cho số liệu thật.}
+\y{Năng lực khác}{Sau fine-tune, Qwen3-8B giảm 16,8 điểm \ci{11{,}3}{22{,}3} trên 256 câu của MATH-500, nên mô hình này chỉ nên dùng cho câu hỏi nhân quả. Tắt LoRA adapter thì mô hình gốc được giữ nguyên.}
 \y{Quy mô thí nghiệm}{Giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số. Cùng một dữ liệu, Llama-3.1-8B đúng từ 55 đến 87 cặp chính tùy lần huấn luyện.}
 \end{frame}
 

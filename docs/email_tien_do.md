@@ -122,7 +122,7 @@ Phần này em chưa thực hiện, vì em ưu tiên dữ liệu có đáp án k
 
 Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em cũng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3 nên đang huấn luyện lại. Hai dòng cuối của bảng vì vậy là số tạm thời, em dự kiến có số chính thức khoảng ngày 4/1. Sau đó em sẽ thử dựng đồ thị từ bài báo IT.
 
-Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Để kiểm tra việc fine-tune có làm giảm năng lực khác hay không, em sẽ so điểm MATH-500 trước và sau khi huấn luyện, theo cách làm của J. Chen và cộng sự (2026).
+Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Em đã kiểm tra việc fine-tune có làm giảm năng lực khác hay không bằng cách so điểm MATH-500 trước và sau khi huấn luyện, theo cách làm của J. Chen và cộng sự (2026). Trên 256 câu đầu tiên, Qwen3-8B giảm từ 84,0% xuống 67,2%. Vì vậy mô hình sau fine-tune chỉ nên dùng cho câu hỏi nhân quả, còn câu hỏi khác thì dùng mô hình gốc bằng cách tắt phần tham số học thêm. Em sẽ chấm nốt phần còn lại và mô hình Llama.
 
 Em xin ý kiến Giáo sư hai điểm:
 

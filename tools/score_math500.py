@@ -12,7 +12,9 @@ def ok(x):          # the last boxed answer against the reference; an output wit
     if not k: return False
     try: return bool(verify(parse("$" + x["gold"] + "$"), parse("$" + k + "$")))
     except Exception: return False
-def load(f): d = json.load(gzip.open(f, "rt")); return {x["id"]: (ok(x), "\\boxed" in x["raw"], x["tokens"]) for x in d["items"]}, d["args"]
+def load(f):          # several files of one condition are joined with a comma
+    D = [json.load(gzip.open(g, "rt")) for g in f.split(",")]; assert len({(d["args"]["model"], d["args"]["budget"], bool(d["args"]["adapter"])) for d in D}) == 1; X = [x for d in D for x in d["items"]]; assert len({x["id"] for x in X}) == len(X)
+    return {x["id"]: (ok(x), "\\boxed" in x["raw"], x["tokens"]) for x in X}, D[0]["args"]
 if __name__ == "__main__":
     B, a = load(sys.argv[1]); print(a["model"])
     for f in sys.argv[2:]:
