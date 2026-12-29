@@ -559,3 +559,5 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 
 - 2026-12-29 08:20 UTC. MATH-500 trước và sau fine-tune, Qwen3-8B, adapter `local` seed 0 đã sửa: 84,0% xuống 67,2% trên 256 câu chung, chênh -16,8 [-22,3; -11,3]. Lượt chạy dừng vì hết giờ (320 câu trước, 256 câu sau), nên là kết quả tạm. Ba cách chấm khác cho -16,0 đến -16,5. Đã ghi vào hạn chế của báo cáo, slide và email. File `results/math500/`. Đồng hồ quota tăng 1,53 giờ. Còn 180 và 244 câu của Qwen, cả 500 câu của Llama, chạy sau 02/01.
 - Kernel thử TPU ở nguyenpn vẫn trong hàng chờ sau hơn hai giờ. Llama của Round 126 giai đoạn A đang chạy.
+
+- 2026-12-29 08:55 UTC. Round 126 giai đoạn A của Llama xong, được đi tiếp: 0 trên 120 câu có chữ thừa, đủ 263 bước ở cả hai lần, 22 và 24 trên 30 cặp phát triển. Mô hình chỉ nhận ra 10 trên 35 biến hậu duệ của X dù 34 biến có trong danh sách tự viết (Qwen3-8B 6 trên 32). Quota thật: ngpnguyen 23,24 giờ. Adapter seed 0 để ở dataset riêng tư `ngpnguyen/r126-adapter-llama-s0` cho MATH-500. Không chạy thêm GPU tuần này: mỗi tài khoản đều quá 23 giờ, còn 20% dự phòng.

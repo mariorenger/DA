@@ -186,3 +186,5 @@ Cập nhật 29/12/2026 sau Round 124: H-124a, b, c không đạt. Đóng góp c
 
 ## Cập nhật 29/12/2026: vì sao mô hình tự suy luận còn sai
 Nhánh nào của phép tìm hiếm trong dữ liệu huấn luyện thì mô hình làm sai nhánh đó, ở cả hai mô hình 8B: đường đi tiếp qua collider đã mở có 34 ví dụ, đúng 39,9% và 48,9%; collider đóng có 811 ví dụ, đúng 99,4% và 99,2%. Mô hình viết biến là "không phải hậu duệ của X" dù biến đó nằm trong danh sách hậu duệ nó vừa viết. Đây mới là tương quan. Round 127 kiểm bằng dữ liệu cân bằng nhánh so với đối chứng cùng độ dài, chỉ chạy sau Round 126 và chỉ là một mục trong 6.3. Năm hướng thay kiến trúc (`docs/proposals5`) đóng lại.
+
+Cập nhật 29/12/2026 sau giai đoạn A của Round 126. Cả hai mô hình 8B huấn luyện bằng dữ liệu đã sửa đều hết chữ thừa, được đi tiếp B và C từ 02/01. Lỗi không nhận ra biến hậu duệ vẫn còn: Llama 10 trên 35, Qwen3-8B 6 trên 32, nên lý do chạy Round 127 còn nguyên. Có thêm một giới hạn mới: Qwen3-8B sau fine-tune giảm 16,8 điểm [11,3; 22,3] trên 256 câu MATH-500, kết quả tạm. Nếu Llama cũng giảm thì phải thử cách giữ năng lực gốc trước khi viết bài, vì J. Chen et al. (2026) chỉ báo cáo dưới 2 điểm.
