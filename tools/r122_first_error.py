@@ -12,7 +12,7 @@ def blocks(t):
 for r in x.itertuples():
     t, g = str(r.raw), Q[r.key]["local"]
     if ST.edges(t) != ST.edges(g) or ST.numbers(t) != ST.numbers(g) or t.split("\n")[0] != g.split("\n")[0]: C["reading differs, skipped"] += 1; continue
-    B, G = blocks(t), blocks(g); kind = None
+    B, G = blocks(t), blocks(g); kind = None; u = v = ""
     for h, L in G.items():
         if h not in B: kind = "set not examined"; break
         for u, v in zip(L, B[h] + [""] * 99):

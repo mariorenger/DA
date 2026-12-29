@@ -3349,3 +3349,46 @@ Found on saved outputs while preparing the control that learns from its own righ
 Reading. The untrained models are wrong in a systematic way, 19% where chance is 50%, because they take the association as the effect. The right answers they do give where an adjustment is needed never come with the right number. The detector is not the cause of the zero: on `local` it finds the number in 83 of 87 and 64 of 68 right answers.
 **H-118e, registered before the free-reasoning outputs of the two 8B models on main and hard are read** (the kernels are finished, nothing is downloaded): on the main set, for each model, answers agree with raw in at least 65% with the lower bound above 50, and where an adjustment is needed at most 35% are right with the upper bound below 50. Descriptive for the hard set.
 **Consequence for the control that learns from the final answer.** Of 200 back-door answers by the 14B model (main and hard), 40 have the right yes or no and none the right number, so a filter on the final answer over free solutions keeps mostly solutions that are not valid. This does not show that reinforcement learning from the final answer fails, since training can find solutions that the start model rarely writes. The control will therefore sample with the definitions in the prompt (`CHOOSE`, Llama gets answer and number right on 7% there), keep all candidates, and compare two filters on the same candidates: yes or no only, and yes or no with the number.
+
+## Round 118 verdict, part 2: both 8B models on the common questions (R118_a, R118_b, R118_d, read 29/12/2026)
+Downloads were blocked by the site from 28/12 15:00 to 23:54 UTC. Record: for `cot`, `read`, `icl_direct` of Qwen3-8B the kernel that finished first is R118_b; R118_a gives the same 1150 outputs word for word. For Llama R118_c stays the record of `read` and `icl_direct`; R118_a repeats them with 88 to 93% identical texts. `cot`, `hint`, `pot` of Llama are from R118_d, `icl_local` and `think` from R118_a. Analysis `tools/analyze_r118.py`, unchanged. Pairs right on both, 100 pairs; a coin gives 25.
+
+| untrained | Qwen3-8B main | hard | agree, questions | Llama main | hard | agree, questions |
+|---|---|---|---|---|---|---|
+| `cot` | 7.0 [2, 12] | 5.0 [1, 10] | 81.3 | 10.0 [5, 16] | 13.0 [7, 20] | 65.3 |
+| `think`, 6000 tokens | 3.0 [0, 7] | not asked | not asked | | | |
+| `icl_direct` | 10.0 [5, 16] | 11.0 [5, 18] | 72.0 | 8.0 [3, 14] | 11.0 [5, 18] | 64.0 |
+| `icl_local` | 14.0 [8, 21] | 14.0 [8, 21] | 80.0 | gate failed, dev 4.0 | | |
+| `read` with the program | 50.0 [41, 60] | 53.0 [43, 63] | 60.0 | 19.0 [12, 27] | 29.0 [20, 38] | 42.7 |
+| `hint` | gate failed, dev 30.0 [18, 42] | | | 20.0 [13, 28] | 23.0 [15, 31] | 45.3 |
+| `pot` (Round 120 for Qwen3-8B) | 10.0 | 2.0 | | 12.0 [6, 19] | 10.0 [5, 16] | 48.0 |
+
+- **H-118a MET in both** (7.0 and 10.0, at most 25; 96.5% answered in both). Native thinking does not help: 3.0.
+- **H-118b NOT MET for Llama** (20.0, 80 needed; the 90% gate was lifted in R118_d and 77% of the questions are answered). For Qwen3-8B the arm stopped at the gate (81% finished) and its development value is 30.0, so it is not met there in the sense of the registration (no value on main). Giving the formula is not enough for an untrained 8B model.
+- **H-118c NOT MET in both** (50.0 and 19.0, 90 needed). The strict reader gives 3.0 and 2.0.
+- **H-118d MET for Qwen3-8B**: trained `local` minus `icl_local` on main +53.0 [41, 65]. Llama stopped at the gate (88% finished, 90 needed), so there is no verdict for it.
+- **H-118e MET in both** (registered before these outputs were read): same as raw 76.0 [69.0, 83.0] and 71.0 [63.5, 78.5]; right where an adjustment is needed 20.0 [13, 28] and 24.0 [16, 33]; the computed number is right in none of the 100 questions in either model. Thinking tries a weighted sum in 50 of 100 and gets no number right either. Hard set, descriptive: 70.5 and 64.5; 23.0 and 32.0.
+- **H-120c MET for Qwen3-8B** (reader with program minus `pot_demo` on main +38.0 [26, 50]), not met for Llama (+5.0 [-6, 16]).
+- `icl_local` minus `icl_direct` +4.0 [-4, 12]: the written format does not help without training.
+- **The reading fixed in advance was wrong in its prediction.** `local` is above `read` with the program (+17.0 [4, 29] main and +11.0 [-3, 24] hard for Qwen3-8B; +68.0 and +61.0 for Llama), because an untrained 8B model copies the graph and the numbers badly. This is not evidence that the model reasons better than a program. The program on the reading that the TRAINED model writes itself gives 93.0 to 98.0 on main and 89.0 to 98.0 on hard over the six `local` runs (post hoc, saved outputs), above every `local` run. The rule stays: the program is the reference, `local` is compared with it and does not beat it.
+
+## Round 122 pilot 2 verdict (29/12/2026, R122_q, `results/r122/alltrace_s122b_llama_{local,direct}`)
+Pairs right on both, 40 development pairs: `local` 40.0 [25.0, 55.0], `direct` 12.5 [2.5, 22.5], difference +27.5 [12.5, 42.5]. **Rule (1): below 50.0, so Round 122 stops at pilots, the sealed pairs stay closed and the report states the limit.** **Rule (2), mechanism: met.** Questions with the step that was missing in pilot 1: 90.9% right (20 of 22) against 23.5% (4 of 17) in pilot 1. The model does learn a search step once the training questions show it.
+What fails now (post hoc): 16 of 80 answers reach no end; those read repeat the list of sets until the 2600 tokens are used. Formula right given a correct reading: 88% when the valid set is empty, 47% when it has two variables. In 19 questions a listed set is skipped.
+
+## Round 123 verdict (29/12/2026, `results/r123`, `tools/analyze_r123.py`; its last line printed False for met because of a type comparison, corrected after the run, the values did not change)
+Every run finished its planned steps and passed the adapter check. Pairs right, main / hard, agree questions:
+
+| | seed 0 | seed 1 | seed 2 | mean main / hard |
+|---|---|---|---|---|
+| Qwen3-8B `local` | 67.0 / 64.0, 94.7 | 78.0 / 71.0, 97.3 | 81.0 / 73.0, 96.0 | 75.3 / 69.3 |
+| Llama `local` | 87.0 / 90.0, 97.3 | 84.0 / 83.0, 94.7 | 55.0 / 49.0, 89.3 | 75.3 / 74.0 |
+| Qwen3-8B `direct3` | 24.0 / 22.0, 97.3 | 14.0 / 17.0, 86.7 | | 19.0 / 19.5 |
+| Llama `direct3` | 28.0 / 24.0, 97.3 | 10.0 / 11.0, 82.7 | | 19.0 / 17.5 |
+
+**H-123a MET, H-123b MET**, four of four comparisons each: main +64.0 [53, 74], +67.0 [56, 77], +74.0 [64, 83], +45.0 [34, 55]; hard +54.0, +56.0, +72.0, +38.0 [26, 49]. The new `direct3` runs are the weaker ones; against seed 0 of `direct3` the smallest gain is Llama seed 2, +27.0 [14, 40] main and +25.0 [12, 38] hard. The gain holds in every run; **its size does not**, 55 to 87 for one model. Reported as a range everywhere from now on.
+
+## An error in the training code that explains most of the spread between runs (found 29/12/2026, post hoc)
+**Fact.** The 400 training questions with 7 to 9 variables hold only the opening part, up to the line "Asked: ...". `_tok` in `hgcd/selftrain.py` strips the target, so the last trained token there is "." while a full solution has ".\n" at this place, one token in both tokenizers (checked). At 7 to 9 variables the model is taught to write a full stop without a new line. Every run since Round 111 that trains on opening parts has this, `direct` and `direct3` too, also `paths` of Round 124 and both pilots of Round 122.
+**What it does** (`tools/r126_artifact.py`). At 5 and 6 variables no output of these runs writes anything after the sentence on that line except one run with 6%. At 7 to 9 variables the share is 0 to 65% for `local` and 5 to 100% for `direct3`. The text is invented ("Asked in terms of the difference, so below 0 is no.") and often replaces the search. Main, questions right without / with such text: Llama seed 2 93.0 / 64.3 (64.5% have it), Qwen3-8B seed 0 94.5 / 68.1, seed 1 89.7 / 85.7, seed 2 96.3 / 80.4. Llama seeds 0 and 1 have it in 4.5 and 0.0%.
+**What it does not show.** These are not matched questions, so the difference is not the size of the effect. The error may also hold down `direct3`; whether the gain changes when both are repaired is open and has to be measured.

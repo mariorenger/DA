@@ -53,4 +53,4 @@ for m in ("q3", "llama"):
         d = c["direct3", 1].set_index("key")
         for i in (1, 2):
             if ("local", i) in c: x = c["local", i]; v = x.ok.to_numpy().astype(float) - d.loc[x.key, "ok"].to_numpy(); b = (x.qtype == "backadj").to_numpy(); print(f"  local s{i} minus direct3 s1 {100 * v.mean():+.1f}, backadj {100 * v[b].mean():+.1f}, other {100 * v[~b].mean():+.1f} (use cl660_types.py for intervals by story)")
-print("\nH-123a", H["a"], "\nH-123b", H["b"], "\nmet:", {k: (len(v) == 4 and all(x is True for x in v.values())) for k, v in H.items()})
+print("\nH-123a", H["a"], "\nH-123b", H["b"], "\nmet:", {k: (len(v) == 4 and all(x is not None and bool(x) for x in v.values())) for k, v in H.items()})
