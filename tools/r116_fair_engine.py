@@ -33,7 +33,8 @@ def solve(q, t, strict=False):
         return solve_strict(q, rename(re.sub(r"[ \t]+$", "", t, flags=re.M)))
 def solve_strict(q, t):
     t = re.sub(r"[ \t]+$", "", t, flags=re.M)      # markdown line breaks (two spaces) are not content
-    order, g, hid, T, ask = head(t); de = nx.descendants(g, "X"); yn = lambda v, c=0: "yes" if (v > c) == ("above" in ask) else "no"
+    order, g, hid, T, ask = head(t); de = nx.descendants(g, "X"); w = re.search(r"is it (above|below)", ask); up = w[1] == "above" if w else "above" in ask      # the first statement counts; text invented after it is not the question
+    yn = lambda v, c=0: "yes" if (v > c) == up else "no"
     num = lambda k: float(re.search(r"^" + re.escape(k) + r" = ([\d.]+)$", t, re.M)[1])
     if q in ("ate", "ett", "nde", "nie"):
         _, r, z = A.identify(q, g, order, T, hid); return yn(A.compute(q, r, z, T, []))
