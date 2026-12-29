@@ -50,13 +50,26 @@ Mô hình chỉ nhìn số liệu sẽ trả lời hai câu như nhau, nên sai 
 
 CLADDER là bộ được dùng rộng rãi nhất, và nhiều nghiên cứu gần đây về suy luận nhân quả của LLM cũng đánh giá trên bộ này. CauSciBench và ReCITE đã qua bình duyệt ở hội nghị lớn nhưng còn mới. CausalReasoningBenchmark hiện là bản arXiv, em dùng thêm vì câu hỏi lấy từ các bài báo có bình duyệt và sách giáo khoa.
 
+*Độ đo.* Mỗi con số trong email thuộc một trong sáu độ đo sau, độ đo nào cũng càng cao càng tốt.
+
+| Độ đo | Cách tính | Dùng cho |
+|---|---|---|
+| Số cặp đúng | số cặp mà mô hình trả lời đúng cả hai câu, trên tổng số cặp | cặp câu song sinh |
+| Accuracy | số câu trả lời đúng có hoặc không, trên tổng số câu | CLADDER |
+| Tỷ lệ dựng đúng đồ thị | số câu mà mọi mũi tên đều đúng, không thừa và không thiếu, trên tổng số câu | bước xây đồ thị |
+| Tỷ lệ ước lượng đúng | số bài có kết quả lệch không quá 5% so với đáp án, trên tổng số bài | CauSciBench |
+| Tỷ lệ chọn đúng thiết kế | số câu chọn đúng cả phương pháp phân tích và vai trò của các cột, trên tổng số câu | CausalReasoningBenchmark |
+| Tỷ lệ tìm lại mũi tên | số mũi tên tìm lại được, trên số mũi tên tác giả đã vẽ, lấy trung bình theo bài | ReCITE |
+
+Nếu đoán ngẫu nhiên, mô hình đạt khoảng 25% ở số cặp đúng và 50% ở accuracy. Khi so sánh hai cách làm, em dùng điểm phần trăm, tức hiệu của hai tỷ lệ. Ví dụ, tăng từ 70% lên 80% là tăng 10 điểm.
+
 *Mô hình.* Hai mô hình chính là Qwen3-8B và Llama-3.1-8B. Em dùng thêm Qwen3-14B và Qwen3-32B để xem tăng cỡ mô hình có khắc phục được lỗi không.
 
 **3. Khảo sát ban đầu: LLM sai ở bước chọn công thức**
 
 *Phương pháp.* Em can thiệp vào từng bước, giữ nguyên các bước còn lại, rồi xem đáp án có thay đổi không.
 
-*Kết quả.* Bốn mô hình từ 8B đến 32B chỉ đúng 4 đến 10 trên 100 cặp. Đáp án của chúng trùng với tương quan thô ở 71 đến 80% số câu. Khi được cho sẵn công thức đúng, Qwen3-32B tăng từ 50,7% lên 94,8% ở nhóm câu hỏi về tác động trung bình. Các mô hình lớn vì vậy tính được, nhưng không tự chọn được công thức từ đồ thị.
+*Kết quả.* Bốn mô hình từ 8B đến 32B chỉ đúng 4 đến 10 trên 100 cặp. Ở 71 đến 80% số câu, đáp án của chúng trùng với kết quả so trực tiếp hai nhóm, tức chỉ dựa vào tương quan. Khi được cho sẵn công thức đúng, accuracy của Qwen3-32B tăng từ 50,7% lên 94,8% ở nhóm câu hỏi về tác động trung bình, trong khi đoán ngẫu nhiên đạt 50%. Các mô hình lớn vì vậy tính được, nhưng không tự chọn được công thức từ đồ thị.
 
 **4. Hướng 1: Xây đồ thị nhân quả từ văn bản**
 
@@ -68,18 +81,18 @@ CLADDER là bộ được dùng rộng rãi nhất, và nhiều nghiên cứu g�
 *Kết quả.*
 
 - **Dùng ví dụ mẫu:** trên đồ thị 7 đến 9 biến, mô hình 8B chỉ dựng đúng hoàn toàn đồ thị ở khoảng 31 đến 33% số câu. Đây là nguồn lỗi lớn nhất của cả hệ thống.
-- **Bộ đọc đã huấn luyện:** trên một bộ 120 cặp riêng, với những câu nêu kết quả trước nguyên nhân, Llama-3.1-8B tăng từ khoảng 72% lên 96% số cặp đúng. Qwen3-8B tăng từ 89% lên 92 đến 98%.
+- **Bộ đọc đã huấn luyện:** trên một bộ 120 cặp song sinh riêng, em để chương trình trả lời dựa trên đồ thị mà bộ đọc dựng rồi đếm số cặp đúng. Với những câu nêu kết quả trước nguyên nhân, tỷ lệ cặp đúng của Llama-3.1-8B tăng từ khoảng 72% lên 96%, của Qwen3-8B tăng từ 89% lên 92 đến 98%.
 - **Văn bản do LLM khác viết lại tự do:** bộ đọc đúng 95 đến 97% số cặp khi Qwen3-14B viết lại, nhưng chỉ 73 đến 77% khi Llama-3.1-8B viết lại, một phần vì bản viết lại đã làm thay đổi quan hệ gốc.
 
 **5. Hướng 2: LLM làm thành phần phụ, chương trình suy luận**
 
 *Phương pháp với câu hỏi văn bản.* LLM dựng đồ thị như ở Hướng 1. Sau đó một chương trình tìm tập biến cần hiệu chỉnh theo backdoor criterion, chọn công thức và tính đáp án.
 
-*Kết quả.* Trên CLADDER, Qwen3-8B tăng từ 73,6% lên 88,6% và Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình đúng 50 và 19 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng 95 đến 98 cặp ở cả hai mô hình.
+*Kết quả.* Trên CLADDER, accuracy của Qwen3-8B tăng từ 73,6% lên 88,6% và của Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình lần lượt đúng 50 và 19 trên 100 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng 95 đến 98 cặp ở cả hai mô hình.
 
 *Phương pháp với bảng số liệu.* LLM mô tả phương pháp phân tích và vai trò của từng cột. Chương trình đối chiếu mô tả đó với số liệu, sửa nếu thấy mâu thuẫn, rồi mới tính.
 
-*Kết quả.* Trên CauSciBench, tỷ lệ đúng tăng từ 45,0% lên 70,3% ở Qwen3-8B và từ 13,5% lên 38,7% ở Llama-3.1-8B, so với để LLM tự viết chương trình. Trên các nghiên cứu thật, Qwen3-8B tăng 12,1 điểm so với bỏ phiếu đa số, còn Llama-3.1-8B chưa có kết quả rõ ràng.
+*Kết quả.* Trên CauSciBench, tỷ lệ ước lượng đúng tăng từ 45,0% lên 70,3% ở Qwen3-8B và từ 13,5% lên 38,7% ở Llama-3.1-8B, so với để LLM tự viết chương trình. Trên CausalReasoningBenchmark, tức các nghiên cứu thật, tỷ lệ chọn đúng thiết kế của Qwen3-8B tăng từ 29,0% lên 41,1% so với cách sinh nhiều lần rồi lấy đáp án xuất hiện nhiều nhất. Llama-3.1-8B chỉ tăng từ 13,7% lên 16,9%, chưa đủ để kết luận.
 
 **6. Hướng 3: LLM tự suy luận trên đồ thị**
 
@@ -89,6 +102,8 @@ CLADDER là bộ được dùng rộng rãi nhất, và nhiều nghiên cứu g�
 
 **7. So sánh các cách làm**
 
+Bảng dưới ghi số cặp đúng cả hai câu trên 100 cặp song sinh, đoán ngẫu nhiên đúng khoảng 25 cặp.
+
 | Cách làm | Số cặp đúng, Qwen3-8B | Số cặp đúng, Llama-3.1-8B |
 |---|---|---|
 | Chain-of-thought | 7 | 10 |
@@ -97,11 +112,11 @@ CLADDER là bộ được dùng rộng rãi nhất, và nhiều nghiên cứu g�
 | LLM tự suy luận sau huấn luyện, ba lần chạy | 67 đến 81 | 55 đến 87 |
 | LLM đã huấn luyện dựng đồ thị, chương trình suy luận | 95 đến 98 | 95 đến 98 |
 
-Kết hợp LLM dựng đồ thị với chương trình suy luận cho độ chính xác cao nhất. LLM tự suy luận không cần chương trình và đã vượt xa mô hình chưa huấn luyện, nhưng vẫn kém cách kết hợp này.
+Kết hợp LLM dựng đồ thị với chương trình suy luận cho số cặp đúng cao nhất. LLM tự suy luận không cần chương trình và đã vượt xa mô hình chưa huấn luyện, nhưng vẫn kém cách kết hợp này.
 
 **8. Thử trên dữ liệu bài báo IT**
 
-Phần này em chưa thực hiện, vì em ưu tiên dữ liệu có đáp án kiểm chứng được trước. Em mới đo sơ bộ trên 292 bài báo của bộ ReCITE nêu ở mục 2, chủ yếu thuộc kinh tế, chính sách và kỹ thuật. Theo kết quả mà nhóm làm bộ dữ liệu công bố, Llama-3.1-8B chỉ tìm lại được khoảng 16% số quan hệ nhân quả, Qwen2.5-32B khoảng 23%. Em dự định áp dụng bộ đọc đồ thị ở Hướng 1 cho bài báo IT.
+Phần này em chưa thực hiện, vì em ưu tiên dữ liệu có đáp án kiểm chứng được trước. Em mới đo sơ bộ trên 292 bài báo của bộ ReCITE nêu ở mục 2, chủ yếu thuộc kinh tế, chính sách và kỹ thuật. Theo kết quả mà nhóm làm bộ dữ liệu công bố, Llama-3.1-8B chỉ tìm lại được khoảng 16% số mũi tên mà tác giả đã vẽ, Qwen2.5-32B khoảng 23%. Em dự định áp dụng bộ đọc đồ thị ở Hướng 1 cho bài báo IT.
 
 **9. Hạn chế và việc tiếp theo**
 
