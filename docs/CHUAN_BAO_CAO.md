@@ -45,11 +45,11 @@ Trong file `.tex`, đầu mỗi mục đặt dòng chú thích `%% MUC <mã>`. C
 | Mã | Mục | Nội dung phải có | Slide |
 |---|---|---|---|
 | 0.1 | Tóm tắt | Vấn đề, ba giai đoạn, hai con số chính kèm khoảng tin cậy, giới hạn lớn nhất | không |
-| 1.1 | Bài toán | Ví dụ sỏi thận, công thức hiệu chỉnh, vì sao phải biết chiều mũi tên | có |
-| 1.2 | Câu hỏi nghiên cứu và chuỗi suy luận | Hình chuỗi đồ thị, công thức, kết quả, đáp án; bảng ba giai đoạn | có |
+| 1.1 | Đặt vấn đề | Bối cảnh LLM và suy luận nhân quả, con số của công trình trước, điều accuracy theo từng câu chưa cho biết, hình cặp song sinh với biến ký hiệu | có |
+| 1.2 | Câu hỏi nghiên cứu và hướng tiếp cận | Hai câu hỏi, nguyên nhân giả định, hình chuỗi đồ thị, công thức, kết quả, đáp án | có |
 | 1.3 | Đóng góp | Ba đóng góp, phần nào có sẵn, phần nào mới | có |
-| 2.1 | Cơ sở lý thuyết | Đồ thị nhân quả, can thiệp, tiêu chuẩn cửa sau | có |
-| 2.2 | Công trình liên quan | Đánh giá suy luận nhân quả của LLM, can thiệp lên chuỗi suy luận, công cụ, huấn luyện | có |
+| 2.1 | Phát biểu bài toán và backdoor criterion | Đầu vào, đầu ra, ATE, ATT, hiệu thô, công thức hiệu chỉnh, định nghĩa | có |
+| 2.2 | Công trình liên quan | Đánh giá suy luận nhân quả của LLM, faithfulness của chain-of-thought, process supervision và execution trace, fine-tune, công cụ | có |
 | 3.1 | Cặp câu song sinh | Cách dựng, mệnh đề cùng phân phối, ví dụ chạy suốt | có |
 | 3.2 | Bộ dữ liệu và mô hình | Bảng bộ dữ liệu, bảng mô hình | có |
 | 3.3 | Phép thử và thống kê | Bảng T1 đến T6, mức đoán ngẫu nhiên, bootstrap, đăng ký trước | có |
@@ -86,7 +86,7 @@ Quy tắc có dấu (máy) do `tools/check_report.py` kiểm tra, quy tắc còn
 10. Tên phương pháp giống nhau ở mọi chương, theo `docs/quy_trinh_danh_gia.md` mục 4.
 11. Mỗi chương 4 đến 6 mở đầu bằng vấn đề còn lại của chương trước, dùng cùng ví dụ, kết thúc bằng câu nối.
 12. Kết quả âm và ngưỡng không đạt phải nêu, không gộp để che.
-13. Thuật ngữ được giải thích bằng lời thường ở lần đầu, công thức đi sau ví dụ.
+13. Người đọc là giáo sư AI. Dùng thuật ngữ chuẩn của lĩnh vực, định nghĩa một lần ở mục 2 bằng ký hiệu, không giải thích bằng ví dụ đời thường. Khái niệm mà người làm AI quen gọi bằng tiếng Anh thì giữ tiếng Anh: backdoor criterion, backdoor path, d-separation, collider, counterfactual, execution trace, fine-tune, accuracy, baseline, held-out, few-shot, process supervision, symbolic solver, instrumental variable, difference-in-differences, regression discontinuity. Từ tiếng Việt đã thông dụng thì giữ: đồ thị, xác suất, tập hiệu chỉnh, biến cha, hậu duệ, khoảng tin cậy, đối chứng, đặc tả.
 
 14. Mức mạnh của một kết luận giữ nguyên ở tóm tắt, chương kết quả và phần tổng hợp. Số và khoảng tin cậy của cùng một đại lượng giống hệt nhau ở mọi chỗ.
 15. Mỗi đoạn phải trả lời được: bỏ đoạn này thì lập luận có hỏng không. Không hỏng thì bỏ.
@@ -110,14 +110,14 @@ Lấy từ thống kê các bài được giải ở CVPR, ICCV và NeurIPS, ch�
 
 - Câu đầu của mỗi đoạn nêu ý của đoạn. Một ý chỉ nói một lần.
 - Câu thường dài 20 đến 30 chữ và mang quan hệ nguyên nhân, tương phản hoặc điều kiện ngay trong câu. Câu ngắn dành cho chỗ then chốt, không đặt ba câu ngắn liền nhau.
-- Phần mở đầu đi từ ví dụ cụ thể, ghi nhận công trình trước đã làm được gì, rồi mới nêu chỗ còn thiếu và lý do.
+- Phần mở đầu đi từ bối cảnh nghiên cứu của LLM và bài toán, ghi nhận công trình trước đã làm được gì, rồi mới nêu chỗ còn thiếu và lý do.
 - Mục phương pháp đi theo thứ tự: vấn đề cần giải, cơ chế và công thức, rồi vì sao cơ chế đó giải được.
 - Kết quả viết thành khẳng định trước, số liệu đi kèm sau. Không mở câu bằng "Bảng k trình bày".
 - Không theo: ẩn giới hạn khỏi phần mở đầu và tóm tắt, giọng quảng bá, tên hình đặt dưới hình. Luận văn phải nêu giới hạn và theo APA 7.
 
 ### 5d. Đặt vấn đề, trình bày phương pháp, rút kết luận
 
-- **Đặt vấn đề** theo năm bước: ví dụ cụ thể, công trình trước đã làm được gì kèm một con số, chỗ điểm số đó chưa cho biết, nguyên nhân nằm trong cách làm hiện có, nhận xét dẫn tới phương pháp. Mâu thuẫn phải có số liệu: đúng 97,3% câu thường nhưng chỉ đúng 24 trên 100 cặp.
+- **Đặt vấn đề** theo năm bước: bài toán và lý do chọn nó, công trình trước đã làm được gì kèm một con số, chỗ điểm số đó chưa cho biết, nguyên nhân nằm trong cách làm hiện có, nhận xét dẫn tới phương pháp. Mâu thuẫn phải có số liệu: đúng 97,3% câu thường nhưng chỉ đúng 24 trên 100 cặp.
 - **Vị trí so với công trình gần nhất** nêu ở mục 2.2 bằng một khác biệt kiểm tra được, không nói chung chung rằng bài trước còn hạn chế.
 - **Phương pháp** mở bằng đầu vào và đầu ra, nêu cách làm tự nhiên và vì sao chưa đủ, rồi tới cơ chế, công thức và tính chất mà cơ chế bảo đảm. Không đưa kết quả vào mục phương pháp.
 - **Kết quả** theo thứ tự: khẳng định, số liệu kèm khoảng tin cậy, lý do gắn với cơ chế. Mỗi khẳng định có một phép so sánh riêng, và các cách giải thích khác được loại trừ bằng một bảng.
@@ -156,3 +156,4 @@ Tiền lệ bắt buộc nêu ở mục 2.2: Lanham et al. (2023) đã can thi�
 - 28/12/2026: thêm quy tắc 16, mục 5b và 5c, sau khi đọc Best-Paper-Writing-Skill (CC BY 4.0). Bản báo cáo đang viết là `docs/bao_cao_huong/bao_cao.tex`; mục chờ số liệu đánh dấu `%% MUC <mã> CHO` và công cụ kiểm tính là còn thiếu.
 - 28/12/2026: thêm mục 5d và mã 7.4 Kết luận. Slide mới là `slides/slides_bao_cao.tex`, cùng dàn ý với báo cáo; `slides/slides_hai_huong.tex` và `bao_cao_hai_huong.tex` là bản cũ, chỉ giữ để tra cứu.
 - 28/12/2026: soát lại toàn bộ báo cáo và slide theo hai skill. Thêm công cụ `tools/style_report.py`, đếm đoạn quá dài, câu quá dài, ba câu ngắn liền nhau và đoạn mở bằng số bảng; chạy cùng `tools/check_report.py` trước khi gửi. Sau mỗi lần dựng PDF phải xem ảnh từng trang mới thêm, vì trang tài liệu tham khảo của slide từng bị trắng mà không có lỗi biên dịch.
+- 29/12/2026: người dùng gửi báo cáo cho giáo sư AI, nên bỏ ví dụ sỏi thận và mọi cách nói đời thường, viết lại 1.1, 1.2, 2.1, 2.2 và quy tắc 13. Các thuật ngữ từng bị dịch gượng được trả về tiếng Anh. Quy tắc này thay cho yêu cầu cũ là viết cho người không làm AI.

@@ -4,7 +4,7 @@ python3 tools/master_table.py           checks the hashes, prints the matrix, wr
 import csv, glob, hashlib, os, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd, boxed
 import r116_fair_engine as E
-MAN = "results/manifest.csv"; NAMES = dict(cot="Suy luận từng bước, chưa huấn luyện", pot="Tự viết chương trình, chưa huấn luyện", pot_demo="Tự viết chương trình, có bốn ví dụ", tool="Đọc đề kèm chương trình", ans="Huấn luyện chỉ đáp án", direct3="Huấn luyện nêu thẳng công thức, lần 1", direct3_s1="Huấn luyện nêu thẳng công thức, lần 2", local="Huấn luyện viết tìm kiếm, lần 1", local_s1="Huấn luyện viết tìm kiếm, lần 2", local_s2="Huấn luyện viết tìm kiếm, lần 3"); MODELS = dict(q3="Qwen3-8B", llama="Llama-3.1-8B"); SETS = ("main", "hard", "agree", "cl660")
+MAN = "results/manifest.csv"; NAMES = dict(cot="Chain-of-thought, chưa fine-tune", pot="Tự viết chương trình, chưa fine-tune", pot_demo="Tự viết chương trình, có bốn ví dụ", tool="Đọc đề kèm chương trình", ans="Huấn luyện chỉ đáp án", direct3="Huấn luyện nêu thẳng công thức, lần 1", direct3_s1="Huấn luyện nêu thẳng công thức, lần 2", local="Huấn luyện viết tìm kiếm, lần 1", local_s1="Huấn luyện viết tìm kiếm, lần 2", local_s2="Huấn luyện viết tìm kiếm, lần 3"); MODELS = dict(q3="Qwen3-8B", llama="Llama-3.1-8B"); SETS = ("main", "hard", "agree", "cl660")
 def cells():
     R = []; add = lambda m, a, s, f, rnd, seed, prec, cap, st: R.append(dict(model=m, method=a, dataset=s, file=f, round=rnd, seed=seed, precision=prec, token_cap=cap, status=st))
     for m in MODELS:

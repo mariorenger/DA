@@ -3,7 +3,7 @@ fig_c_ketqua: pair accuracy from results/master.csv. fig_c_babuoc: the three ste
 Usage: python3 tools/make_figs.py"""
 import csv, re, subprocess, sys
 O = "slides/figs/"; M = {"q3": "Qwen3-8B", "llama": "Llama-3.1-8B"}; vn = lambda v, k=0: f"{v:.{k}f}".replace(".", "{,}")
-A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công thức", "hSai"), ("ans", "chỉ đáp án", "hXam"), ("cot", "chưa huấn luyện", "hMuc")]
+A = [("local", "viết tìm kiếm", "hMH"), ("direct3", "nêu thẳng công thức", "hSai"), ("ans", "chỉ đáp án", "hXam"), ("cot", "chưa fine-tune", "hMuc")]
 def dot(x, lo, hi, y, c, X, dy=0): return (f"\\draw[{c}, line width=1.3pt] ({X(lo):.2f},{y})--({X(hi):.2f},{y}); " if lo is not None else "") + f"\\fill[white] ({X(x):.2f},{y}) circle[radius=0.125]; \\fill[{c}] ({X(x):.2f},{y}) circle[radius=0.095]; "
 T = {(r["model"], r["method"], r["dataset"]): r for r in csv.DictReader(open("results/master.csv"))}
 L = ["% Sinh bởi tools/make_figs.py từ results/master.csv. Không sửa tay.", "\\begin{tikzpicture}[hinh]"]
@@ -22,7 +22,7 @@ for p, (d, t) in enumerate((("main", "(a) Cặp chính"), ("hard", "(b) Cặp kh
         y -= 0.42
     low = y + 0.6
     L.append(f"\\node[de] at ({x0},0.75) {{{t}}};"); L += [f"\\draw[hNhat, line width=0.7pt] ({X(v):.2f},0.35)--({X(v):.2f},{low:.2f}); \\node[phu, below] at ({X(v):.2f},{low:.2f}) {{{v}}};" for v in (0, 50, 100)]
-    L.append(f"\\draw[hXam, dashed, line width=0.6pt] ({X(25):.2f},0.35)--({X(25):.2f},{low:.2f}); \\node[phu, below] at ({X(25):.2f},{low:.2f}) {{đoán\\\\[-2pt]25}};"); L += body
+    L.append(f"\\draw[hXam, dashed, line width=0.6pt] ({X(25):.2f},0.35)--({X(25):.2f},{low:.2f}); \\node[phu, below] at ({X(25):.2f},{low:.2f}) {{ngẫu nhiên\\\\[-2pt]25}};"); L += body
 open(O + "fig_c_ketqua.tex", "w").write("\n".join(L + ["\\end{tikzpicture}"]) + "\n")
 s = subprocess.run([sys.executable, "tools/r118_steps.py"], capture_output=True, text=True).stdout.split("hard, 200")[0]; F = r"([\d.]+) \[([\d.]+), ([\d.]+)\]"
 G = {}

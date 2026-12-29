@@ -30,7 +30,7 @@ def main():
     col = MODELS + [b for b in BIG if glob.glob(f"results/r120/threestage_s120_{b[0]}/items_cot_main.csv.gz")]; n = len(col) + 1
     L = []; row = lambda name, c: L.append(f"{name} & " + " & ".join(c) + r" \\"); head = lambda t: L.append(rf"\multicolumn{{{n}}}{{@{{}}l}}{{\textbf{{{t}}}}} \\")
     L.append(" & " + " & ".join(b for _, b in col) + r" \\ \midrule"); src = lambda m: R18(m) + [f"results/r120/threestage_s120_{m}"]; S = lambda m: ("main",) if m == "q32" else ("main", "hard"); per = lambda g: boot(g.to_numpy(), np.arange(len(g)))
-    head("T1. Đảo một mũi tên, mô hình tự suy luận")
+    head("T1. Đảo chiều một cạnh, mô hình tự suy luận")
     for s, name in (("main", "Đúng cả hai câu, cặp chính"), ("hard", "Đúng cả hai câu, cặp khó")):
         c = []
         for m, _ in col:
@@ -43,7 +43,7 @@ def main():
     row("Trả lời hai câu giống nhau", c)
     for t, a, b, w in (("T2. Viết sẵn dòng công thức", "own", "swap", "công thức"), ("T3. Viết sẵn công thức và kết quả", "end_own", "end_swap", "kết quả")):
         L.append(r"\addlinespace"); head(t); F = [forced(R20(m), a, b, S(m)) for m, _ in col]
-        for k, q, name in (("right", None, f"Đúng khi {w} là của chính câu hỏi"), ("right", "ate", "\\quad tác động trung bình"), ("right", "ett", "\\quad tác động trên nhóm đã nhận"), ("turn", None, f"Đúng, rồi đổi theo {w} của câu kia")):
+        for k, q, name in (("right", None, f"Đúng khi {w} là của chính câu hỏi"), ("right", "ate", "\\quad ATE"), ("right", "ett", "\\quad ATT"), ("turn", None, f"Đúng, rồi đổi theo {w} của câu kia")):
             row(name, [cell(None if f is None else (lambda d: A.boot(d.groupby("p")[k].mean().to_numpy()))(f[0] if q is None else f[0][f[0].qtype == q]), f and f[1]) for f in F])
     open("docs/bao_cao_huong/tab_gd1.tex", "w").write("% sinh bởi tools/tab_stage1.py, không sửa tay\n" + "\n".join(L) + "\n"); print("\n".join(L)); L.clear()
     keep = lambda d: (d.id, d)
