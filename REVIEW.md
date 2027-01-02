@@ -3529,6 +3529,18 @@ Checks made after seeing the result: a lenient score that accepts several boxed 
 **Consequence.** The fine-tuned model is a tool for causal questions and not a better general model. This is now in the limitations of the report, the slides and the email.
 **To finish.** The remaining questions of Qwen3-8B (`--skip 320` before, `--skip 256` after) and the full run of Llama, after the quota renews on 02/01, time limit 3.6 h because the measured speed is 2.8 to 3.5 h for 500 questions, not the 2 h registered.
 
+### MATH-500 verdict (02/01/2027 04:00 UTC, kernels m81extend/math500-r126-q3-2 and ngpnguyen/math500-r126-llama, `results/math500`)
+
+| model | questions | before | after | after minus before | right only before / only after |
+|---|---|---|---|---|---|
+| Qwen3-8B, final | 500 | 82.0 | 63.4 | **-18.6 [-22.6, -14.6]** | 108 / 15 |
+| Llama-3.1-8B, provisional | 384 | 49.5 | 23.2 | **-26.3 [-31.2, -21.1]** | 114 / 13 |
+
+**By the registered reading more than 5 points are lost in both models.** The Llama run with the adapter reached its time limit at 384 of 500 questions, a random part. The remaining 116 are still to be scored; 50 of the 384 outputs before and 93 after were cut at the token limit.
+**Why, looked at after the result.** The outputs take over the form of the training solutions. They open with "Let X" in 338 of 500 (Qwen3-8B) and 279 of 384 (Llama) after fine-tuning and in none before; names like V1 occur in problems of plain algebra. Words of causal reasoning are rare (6 and 2 outputs). Among outputs that are complete and have a boxed answer on both sides the loss is the same, 93.4 to 76.2 (408) and 60.1 to 35.1 (248). In Llama 42 of the 93 cut outputs repeat one line to the end, against 4 of 50 before. The loss grows with the level of the problem: 100.0 to 88.4 at level 1 and 59.7 to 35.8 at level 5 for Qwen3-8B, 86.7 to 60.0 and 19.0 to 4.0 for Llama. Outputs of Qwen3-8B without the training form lose 9.4 points, those with it 23.4; the two groups differ in difficulty, so this is a description and not a test.
+**Consequence.** J. Chen et al. (2026) report less than 2 points. A loss of this size needs an answer inside stage 3 and not only a sentence in the limitations: Round 129.
+
+
 **Round 127, first look at its starting condition, development data of Round 126 only, 29/12.** The corrected Llama runs call 10 of 35 true descendants descendants (3 of 16 on `agree`, 7 of 19 on `big`), Qwen3-8B 6 of 32. The variable stands in the list of descendants the model itself wrote in 34 of 35 and 31 of 32 cases. The correction of the text fault did not remove this error. The condition is still judged on the sealed pairs after stages B and C.
 
 ## Gate 3d (CPU only, registered 29/12/2026 09:45 UTC, before any graph figure is opened): do software engineering papers publish enough causal graphs for a test set?

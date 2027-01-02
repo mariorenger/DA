@@ -235,9 +235,10 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 02/01 | mario123475 | llm-causal-r126c-llama (R126C_llama) | 8,5 |  | Round 126 giai đoạn C: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 | 02/01 | nguyenpn | llm-causal-r126b-q3 (R126B_q3) | 9,5 |  | Round 126 giai đoạn B: Qwen3-8B, chấm `local` seed 0 và 1 của giai đoạn A, huấn luyện và chấm seed 2 (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 | 02/01 | ngpnguyen | llm-causal-r126b-llama (R126B_llama) | 9,5 |  | Round 126 giai đoạn B: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
-| 02/01 | m81extend | math500-r126-q3-2 | 2,0 |  | MATH-500, phần còn lại của Qwen3-8B: 180 câu trước và 244 câu sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126C là 10,5 giờ trong tuần |
-| 02/01 | ngpnguyen | math500-r126-llama | 3,6 |  | MATH-500, Llama-3.1-8B, 500 câu trước và sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126B là 13,1 giờ trong tuần |
+| 02/01 | m81extend | math500-r126-q3-2 | 2,0 | 1,5 | MATH-500, phần còn lại của Qwen3-8B: 180 câu trước và 244 câu sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126C là 10,5 giờ trong tuần |
+| 02/01 | ngpnguyen | math500-r126-llama | 3,6 | 3,2 | MATH-500, Llama-3.1-8B, 500 câu trước và sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126B là 13,1 giờ trong tuần |
 | 02/01 | nguyenpn | llm-causal-r128a-q3 (R128A_q3) | 4,2 |  | Round 128, chỉ suy luận: `local` seed 0 và 1 đã sửa của Qwen3-8B trên cặp khó và câu đồng thuận của Round 117, 660 câu CLADDER, seed 0 thêm phép thay công thức (hai GPU). Cộng R126B là 13,7 giờ trong tuần, còn R128B 2,0 |
+| 02/01 | ngpnguyen | llm-causal-r128a-llama (R128A_llama) | 4,2 |  | Round 128, chỉ suy luận: như R128A_q3 với Llama-3.1-8B (hai GPU). `kaggle quota` trước khi đẩy: đã dùng 6,81 giờ, R126B còn khoảng 6 giờ, cộng 4,2 và R128B 2,0 là khoảng 19 giờ |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
 | Ngày | Tài khoản | Kernel | Ước lượng (giờ TPU) | Thực tế | Mục đích |
