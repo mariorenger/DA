@@ -644,7 +644,7 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 \small
 \y{Đồ thị cho sẵn}{Trong thực tế, đồ thị phải rút ra từ tri thức chuyên môn, và giai đoạn 3 chưa giải phần này. Trên 124 câu từ nghiên cứu đã công bố (Sawarni et al., 2026), kiểm chứng đặc tả hơn majority vote 12,1 điểm \ci{0{,}9}{25{,}4} ở Qwen3-8B nhưng chưa lặp lại rõ ràng ở Llama-3.1-8B.}
 \y{Bảng số liệu}{Công thức tính ở giai đoạn 2 được chọn sau khi đã xem cả 143 bài của CauSciBench, nên kết quả đó là minh họa, chưa phải bằng chứng cho số liệu thật.}
-\y{Năng lực khác}{Trên MATH-500, Qwen3-8B giảm từ 82,0\% xuống 63,4\%, tức 18,6 điểm \ci{14{,}6}{22{,}6}, và Llama-3.1-8B giảm từ 48,0\% xuống 22,2\%, tức 25,8 điểm \ci{21{,}4}{30{,}4}. Mô hình đã fine-tune vì vậy chỉ nên dùng cho câu hỏi nhân quả. Tắt LoRA adapter thì mô hình gốc được giữ nguyên. \cho{Round 129}}
+\y{Năng lực khác}{Trên MATH-500, Qwen3-8B giảm từ 82,0\% xuống 63,4\%, tức 18,6 điểm \ci{14{,}6}{22{,}6}, và Llama-3.1-8B giảm từ 48,0\% xuống 22,2\%, tức 25,8 điểm \ci{21{,}4}{30{,}4}. Mô hình đã fine-tune vì vậy chỉ nên dùng cho câu hỏi nhân quả. Tắt LoRA adapter thì mô hình gốc được giữ nguyên. Một bộ phân loại trên từ ngữ chọn đúng lúc bật adapter ở cả 1560 câu khuôn mẫu và câu toán, nhưng không nhận ra câu nào của hai benchmark từ bài báo thật. \cho{Round 129}}
 \y{Quy mô thí nghiệm}{Giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số, với ba lần huấn luyện cho phương pháp và hai lần cho đối chứng. Kết quả trên cặp khó dao động tới 18 cặp giữa các lần huấn luyện của Llama-3.1-8B.}
 \end{frame}
 
