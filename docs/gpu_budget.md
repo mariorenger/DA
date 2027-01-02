@@ -231,6 +231,10 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 29/12 | mario123475 | llm-causal-r125p (R125P) | 1,7 | 2,0 | Round 125 bước 0, chỉ suy luận: hai mô hình 8B chưa huấn luyện tự giải 200 câu huấn luyện, 8 lời giải mỗi câu (vLLM, hai GPU). Tài khoản này đã dùng 21,6 giờ trong tuần |
 | 29/12 | ngpnguyen | llm-causal-r126a-llama (R126A_llama) | 3,5 | 2,8 | Round 126 giai đoạn A: Llama-3.1-8B, `local` seed 0 và 1, 30 cặp phát triển (hai GPU). Số giờ đã dùng theo `kaggle quota` là 20,43, cộng 3,5 vẫn trong 24. Từ nay kiểm quota thật bằng `kaggle quota` trước mỗi lần đẩy |
 | 29/12 | m81extend | math500-r126-q3 | 2,0 | 1,5 | MATH-500 trước và sau fine-tune, Qwen3-8B, adapter `local` seed 0 của Round 126, chỉ suy luận, hai điều kiện trên hai GPU. Tài khoản này đã dùng 21,86 giờ theo `kaggle quota` |
+| 02/01 | m81extend | llm-causal-r126c-q3 (R126C_q3) | 8,5 |  | Round 126 giai đoạn C: Qwen3-8B, `direct3` seed 0 và 1 huấn luyện lại và chấm trên cặp niêm phong mới (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
+| 02/01 | mario123475 | llm-causal-r126c-llama (R126C_llama) | 8,5 |  | Round 126 giai đoạn C: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
+| 02/01 | nguyenpn | llm-causal-r126b-q3 (R126B_q3) | 9,5 |  | Round 126 giai đoạn B: Qwen3-8B, chấm `local` seed 0 và 1 của giai đoạn A, huấn luyện và chấm seed 2 (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
+| 02/01 | ngpnguyen | llm-causal-r126b-llama (R126B_llama) | 9,5 |  | Round 126 giai đoạn B: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
 | Ngày | Tài khoản | Kernel | Ước lượng (giờ TPU) | Thực tế | Mục đích |
