@@ -29,7 +29,7 @@ if __name__ == "__main__":
                     x = R.read(m, a, s, n)
                     if x is not None and R.steps(m, a, s): P[a, n, s] = R.pairs(x)
         if len(S) == 2:
-            r, n, x, y = diff(S, ["before"]); V["a"] = n >= 400 and r[1] > -5; print(f"  (a) mean mix minus before on {n}: {x:.1f} against {y:.1f}, {R.T(r)} -> {V['a']}"); V["b"] = V["b", 0] and V["b", 1]; avg = lambda a, n: np.mean([P[a, n, s] for s in (S if a == "mix" else R.RUNS[a])], 0)
+            r, n, x, y = diff(S, ["before"]); V["a"] = n >= 400 and r[1] > -5; print(f"  (a) mean mix minus before on {n}: {x:.1f} against {y:.1f}, {R.T(r)} -> {V['a']}" + ("" if V["a"] else ", a loss remains" if r[2] < 0 else ", undecided: no loss shown, a loss of 5 points not ruled out")); V["b"] = V["b", 0] and V["b", 1]; avg = lambda a, n: np.mean([P[a, n, s] for s in (S if a == "mix" else R.RUNS[a])], 0)
             try:
                 c = {n: boot(avg("mix", n) - avg("direct3", n)) for n in ("main", "hard")}; V["c"] = all(r[1] > 0 for r in c.values()); d = boot(np.concatenate([avg("mix", n) - avg("local", n) for n in ("main", "hard")])); V["d"] = d[1] > -10
                 print("  (c) mean mix minus mean direct3: " + ", ".join(f"{n} {R.T(r)}" for n, r in c.items()) + f" -> {V['c']}\n  (d) mean mix minus mean local on 200 pairs {R.T(d)} -> {V['d']}")
