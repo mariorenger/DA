@@ -1703,6 +1703,7 @@ NOTEBOOKS["R125P"] = repr({"g": {"0,1": [(f"s125_{m}", n, "selfsample", ("--k", 
 for _m, _n in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct")):          # Round 129: the model writes its own general conversations
     NOTEBOOKS[f"R129G_{_m}"] = repr({"g": {"0,1": [(f"t129_{_m}", _n, "selftalk", ())]}})
     NOTEBOOKS[f"R129G2_{_m}"] = repr({"g": {"0,1": [(f"t129_{_m}", _n, "selftalk", ("--system", "auto", "--max_ask", "16000") if _m == "llama" else ("--system", "line"))]}})          # the second and last attempt, when the first fails the gate
+NOTEBOOKS["R129G3_llama"] = repr({"g": {"0,1": [("t129_llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "selftalk", ("--saved", "/kaggle/input/**/selftalk_t129_llama/talk.jsonl.gz"))]}})          # the questions of R129G2_llama cut at the first newline, answers written again
 
 
 def r129():

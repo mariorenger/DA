@@ -1,6 +1,6 @@
 # Các bước của Round 129 sau khi có hội thoại
 
-Lần sinh đầu của cả hai mô hình hỏng cổng (kết quả ở `selftalk_t129_{m}_first`). Từ 07:13 UTC 02/01 nguồn là lần thứ hai và cuối: `m81extend/llm-causal-r129g2-q3` và `mario123475/llm-causal-r129g2-llama`. Mọi chỗ dưới đây ghi `r129g-` đọc là `r129g2-`. Công cụ `tools/r129_switch.py` nhận cả hai tệp, nối bằng dấu phẩy.
+Lần sinh đầu của cả hai mô hình hỏng cổng (kết quả ở `selftalk_t129_{m}_first`). Từ 07:13 UTC 02/01 nguồn là lần thứ hai và cuối: `m81extend/llm-causal-r129g2-q3` và `mario123475/llm-causal-r129g3-llama` (câu hỏi của r129g2 cắt ở dòng đầu, câu trả lời sinh lại). R129A_llama chỉ khai báo r129g3 trong `kernel_sources`, không khai báo r129g2. Đọc tay 60 mẫu phải đếm thêm số lượt người dùng chứa lời đáp. Với Llama, bộ phân loại dùng tệp `_first` và tệp của r129g3, không dùng `_second`. Mọi chỗ dưới đây ghi `r129g-` đọc là `r129g2-`. Công cụ `tools/r129_switch.py` nhận cả hai tệp, nối bằng dấu phẩy.
 
 Đăng ký ở `REVIEW.md`, Round 129. Làm đúng thứ tự, `m` là `q3` hoặc `llama`.
 
