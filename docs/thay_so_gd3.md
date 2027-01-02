@@ -68,3 +68,10 @@ Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0
 1. Chạy `stage3_all.sh` (tự sinh `tab_ctloai.tex`, `tab_master.tex`, hình), điền các chỗ `\cho`, bỏ lệnh `\cho` khỏi phần đầu tệp.
 2. `git mv -f bao_cao_moi.tex bao_cao.tex`, biên dịch, `check_report.py`, `style_report.py`, `stale_stage3.py`, xem ảnh từng trang.
 3. Các số mới đã có nguồn ở cuối `so_lieu.csv`.
+
+`slides/slides_moi.tex` là slide tương ứng, cũng dùng `\cho{...}`, nạp `figs/tab_ref`, `figs/tab_ctloai` và `figs/tab_master_*`. Từ giờ sửa thẳng hai tệp `_moi`, không sinh lại bằng script. Khi thay xong: `git mv -f slides/slides_moi.tex slides/slides_bao_cao.tex`.
+
+Ba điều phải xem lại lúc thay số:
+- `master_table.py` phải chạy với `--write` khi đổi `STAGE3`. Từ 02/01 công cụ dừng lại nếu manifest không khớp, vì trước đó nó in số cũ dưới tên của lần huấn luyện mới.
+- Câu "cao nhất là 32,5 cặp chính" (báo cáo 7.1, slide "Chương trình vẫn là mức trần") so với mọi ô của bảng ma trận mới, và câu về mức ngẫu nhiên ở cặp khó khi có điểm của `direct3` Qwen3-8B.
+- Nếu Round 127 vào báo cáo thì bộ xác nhận không còn là bộ "chỉ dùng để kiểm tra lại": nêu ở mục 3.1 và ghi chú của slide bộ dữ liệu rằng nó được dùng lần thứ hai cho Round 127, với hai tệp huấn luyện đã cố định từ 29/12.

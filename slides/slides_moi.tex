@@ -600,7 +600,7 @@ Bộ xác nhận & 60,7 \ci{52{,}2}{69{,}3} & 55,2 \ci{47{,}0}{62{,}7} \\\bottom
 \ghichu{Đơn vị là điểm phần trăm, trung bình trên các lần huấn luyện, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \vspace{4pt}\small
 Trước khi sửa, mức cải thiện trên bộ so sánh là 56,3 điểm ở cả hai mô hình.
-\chot{Mọi kết quả trong phần giai đoạn 3 đều lấy từ các mô hình đã huấn luyện lại.}
+\chot{Đối chứng chỉ học đáp án không có phần đọc đề trong lời giải nên không mắc lỗi này. Các kết quả khác của giai đoạn 3 đều lấy từ mô hình đã huấn luyện lại, trừ hai thử nghiệm với câu cần hai biến.}
 \end{frame}
 
 \section{Tổng hợp và kết luận}
@@ -633,7 +633,7 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 
 \begin{frame}{Chương trình vẫn là mức trần khi đồ thị có sẵn trong đề}
 \small
-\y{Để bước chọn công thức diễn ra ngầm}{Kết quả trên cặp song sinh ở dưới hoặc quanh mức ngẫu nhiên, kể cả khi mô hình viết chương trình để tính hoặc học hàng nghìn đáp án đúng.}
+\y{Để bước chọn công thức diễn ra ngầm}{Kết quả trên cặp song sinh ở dưới hoặc quanh mức ngẫu nhiên, kể cả khi mô hình viết chương trình để tính hoặc học hàng nghìn đáp án đúng. Cao nhất là 32,5 cặp chính, ở đối chứng nêu thẳng công thức của Llama-3.1-8B.}
 \y{Giao bước đó cho chương trình}{Kết quả tăng lên 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, vì bản trích xuất của mô hình chưa fine-tune còn nhiều lỗi, nhất là ở đồ thị.}
 \y{Huấn luyện mô hình viết search trace}{Cả sáu lần huấn luyện đúng từ 80 đến 87 cặp chính của bộ so sánh, cao hơn giai đoạn 2 của cùng mô hình.}
 \chot{Khi chương trình chạy trên phần đọc đề của mô hình đã fine-tune, nó đúng \cho{khoảng cặp chính} cặp chính, theo phép đo làm sau khi có kết quả. Khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức.}
@@ -657,7 +657,7 @@ Cặp đúng cả hai câu, viết tìm kiếm & 30,0\% \ci{13{,}3}{46{,}7} & 40
 Cặp đúng cả hai câu, đối chứng nêu thẳng công thức & 10,0\% \ci{0{,}0}{20{,}0} & 12,5\% \ci{2{,}5}{22{,}5} \\\midrule
 Câu đúng khi phép tìm kiếm có bước hiếm gặp & 4 trên 17 & 20 trên 22 \\\bottomrule
 \end{tabularx}
-\ghichu{Cặp phát triển, ngưỡng đăng ký trước là 50\%. Bước hiếm gặp là đi qua một biến cha của $X$ không có biến con nào khác. Ở lần thứ hai, dữ liệu huấn luyện được chọn để bước nào cũng xuất hiện đủ nhiều.}
+\ghichu{Cặp phát triển, ngưỡng đăng ký trước là 50\%. Hai thử nghiệm này chạy trước khi sửa lỗi dữ liệu. Bước hiếm gặp là đi qua một biến cha của $X$ không có biến con nào khác. Ở lần thứ hai, dữ liệu huấn luyện được chọn để bước nào cũng xuất hiện đủ nhiều.}
 \vspace{6pt}\small
 Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng được sang câu hai biến. Ở bước hiếm gặp, accuracy cao hơn hẳn sau khi dữ liệu có đủ ví dụ, dù hai lần đo dùng hai bộ cặp khác nhau.
 \chot{Kết quả của giai đoạn 3 vì vậy chưa cho biết mô hình có xử lý được loại bước chưa gặp hay không.}
@@ -674,7 +674,7 @@ Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng đ
 %% MUC 7.4
 \begin{frame}{Giám sát quá trình suy ra công thức hiệu quả hơn tăng số mẫu}
 \small
-\y{Accuracy cao không đồng nghĩa với dùng đồ thị}{Mô hình chưa fine-tune thường trả lời hai câu song sinh như nhau, vì nó dùng hiệu thô. Mô hình được fine-tune để nêu thẳng công thức vẫn như vậy ở khoảng hai phần ba số cặp hoặc hơn.}
+\y{Accuracy cao không đồng nghĩa với dùng đồ thị}{Mô hình chưa fine-tune thường trả lời hai câu song sinh như nhau, vì nó dùng hiệu thô. Mô hình được fine-tune để nêu thẳng công thức vẫn như vậy ở 62 đến 81 trên 100 cặp chính của bộ xác nhận.}
 \y{Lỗi khó khắc phục nhất nằm ở bước chọn công thức}{Lỗi đọc đề và lỗi tính của hai mô hình 8 tỷ tham số gần như mất đi sau khi huấn luyện, còn lỗi chọn công thức thì không.}
 \y{Có hai cách khắc phục}{Giao bước đó cho chương trình làm hệ thống đúng hơn khi mô hình trích xuất đúng đề, nhưng suy luận nằm ngoài mô hình. Đưa search trace vào lời giải giúp chính mô hình thực hiện bước đó trên đồ thị lớn hơn đồ thị huấn luyện.}
 \end{frame}

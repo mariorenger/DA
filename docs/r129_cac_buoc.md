@@ -13,3 +13,6 @@ Lần sinh đầu của cả hai mô hình hỏng cổng (kết quả ở `selft
 7. Trước khi R129A_llama xong phải có `results/math500/math500_llama_after_2a.json.gz` và `_2b.json.gz` (116 câu còn lại). Notebook đã dựng ở thư mục `push_math500-llama-3`, đẩy lên ngpnguyen khi có chỗ trống, khoảng nửa giờ.
 8. Khi R129A xong: chép kết quả không kèm adapter vào `results/r129`, chạy `python3 tools/analyze_r129.py` và `python3 tools/r129_switch.py {m} <talk> <math500.jsonl> <causal_queries.json>`, ghi verdict giai đoạn 1.
 9. R129B chỉ chạy khi giai đoạn 1 đạt. Nó vượt giới hạn 24 giờ tuần này trên cả hai tài khoản, nên để sau 09/01 hoặc chuyển adapter sang tài khoản còn giờ.
+
+## Chấm seed 1 của Qwen3-8B sớm hơn (ghi 02/01/2027 12:35 UTC)
+R129B_q3 cần khoảng 3,3 giờ. m81extend sẽ hết phần dùng được trong tuần sau R129A, còn ngpnguyen sẽ ở khoảng 18,3 giờ sau R128B_llama, nên chạy R129B_q3 trên ngpnguyen ngay khi R129A_q3 xong và verdict giai đoạn 1 cho phép đi tiếp (khoảng 21,6 giờ). Kernel không đọc được đầu ra riêng tư của tài khoản khác, nên phải tải adapter seed 1 của R129A_q3 về scratchpad, đưa lên thành dataset riêng tư của ngpnguyen như đã làm ở Round 122, rồi sửa `--adapter_glob` và `dataset_sources`. Không commit adapter.

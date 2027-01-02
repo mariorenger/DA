@@ -57,6 +57,7 @@ def main():
         R = [dict(r, sha256_16=sha(r["file"].split("#")[0])) for r in cells()]
         with open(MAN, "w", newline="") as h: w = csv.DictWriter(h, list(R[0])); w.writeheader(); w.writerows(R)
     M = list(csv.DictReader(open(MAN))); D, out = {}, []
+    if [r["file"] for r in M] != [r["file"] for r in cells()]: raise SystemExit(f"results/manifest.csv lists other files than STAGE3={S3.which()}: run with --write")      # otherwise the old runs would be printed under the names of the new ones
     for r in M:
         if r["sha256_16"] and sha(r["file"].split("#")[0]) != r["sha256_16"]: raise SystemExit(f"changed after the manifest was written: {r['file']}")
         x = load(r); k = (r["model"], r["method"], r["dataset"])
