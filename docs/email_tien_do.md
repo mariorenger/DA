@@ -107,7 +107,7 @@ Nếu đoán ngẫu nhiên, mô hình đạt khoảng 25% ở số cặp đúng 
 
 Cả hai mô hình đều đọc đề và tính gần như đúng hết. Khác biệt nằm ở bước chọn công thức: đối chứng chọn đúng ở khoảng một nửa số câu, còn mô hình học duyệt đồ thị chọn đúng ở khoảng 91%.
 
-Trên CLADDER, phương pháp đạt 89,4% và 90,7% với Llama-3.1-8B, so với 87,2% và 82,5% của đối chứng. Phần cải thiện nằm ở nhóm câu hỏi về việc chọn biến. Ở các loại câu khác, hai cách ngang nhau với Llama-3.1-8B, còn với Qwen3-8B phương pháp kém đối chứng vì đôi khi đọc sai phương trình trong đề.
+Trên 660 câu CLADDER, Qwen3-8B đúng 89,4% và Llama-3.1-8B đúng 90,7%, so với 87,2% và 82,5% của đối chứng. Mức tăng của Llama-3.1-8B là rõ ràng, còn mức tăng của Qwen3-8B chưa đủ để kết luận. Ở nhóm 107 câu hỏi về việc chọn biến, cả hai mô hình tăng mạnh, từ 57,5% lên 96,9% và từ 43,9% lên 98,4%. Ở các loại câu khác, hai cách ngang nhau với Llama-3.1-8B, còn với Qwen3-8B phương pháp kém đối chứng vì đôi khi đọc sai phương trình trong đề.
 
 **7. So sánh các cách làm**
 
