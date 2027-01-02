@@ -1738,14 +1738,19 @@ def build_one(name, phases):
         F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r126.jsonl"] = rd("twin_sealed_r126.jsonl.gz"); F["r127_chosen.json"] = lzma.decompress(open(os.path.join(ROOT, "results", "synth", "r127_chosen.json.xz"), "rb").read()).decode()
         blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma, subprocess, sys\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)\nr = subprocess.run([sys.executable, '-m', 'hgcd.r127data', 'r127_chosen.json', '.'], capture_output=True, text=True); print(r.stdout, r.stderr[-2000:]); assert r.returncode == 0"))
-    for m in ([] if name.startswith("R127") else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
+    if name.startswith("R128"):                                                # same reason: the modules and the pairs of Round 117 in one compressed cell
+        import base64, gzip, lzma
+        F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r117.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rt").read()
+        blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
+        cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)"))
+    for m in ([] if name.startswith(("R127", "R128")) else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
     if name.startswith(("R66", "R68", "R72", "R119_c")):                      # the metadata of the tabular items (258 kB) goes along as a data file
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
-    if name.startswith(("R119_a", "R121", "R123", "R124", "R128")):                                    # the opened Round 117 pairs, unpacked next to the package
+    if name.startswith(("R119_a", "R121", "R123", "R124")):                                    # the opened Round 117 pairs, unpacked next to the package
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))
