@@ -3672,3 +3672,16 @@ New rows for Qwen3-8B `direct3`: hard pairs of Round 117 17 and 23, `agree` 100 
 2100 conversations kept of 2400 answered, all used. Token ids of the causal part equal to Round 126, format checks without an exception, longest conversation 1041 tokens. Of 60 read by hand one is on mathematics (Fibonacci sequences), one asks about a study that links coffee with stroke, one is on an Arduino project without code; counted strictly that is 3, the limit. No user turn of the 60 holds a reply; a word search over all 2400 finds 3 that do, against at least 779 of 2100 in the uncut file. 990,787 target tokens in the causal part, 1,011,265 in the conversations. The uncut file is not used. `R129A_llama` may run.
 
 **Switch for Llama-3.1-8B, final, 14:20 UTC** (fitted on 2100 causal and 15081 ordinary questions of the first and the corrected file). 0 of 500 problems of MATH-500 go to the adapter (0 of 42 on probability or counting), so the system keeps 48.0%; 400 of 400 questions of the pairs and 660 of 660 of CLADDER do; 0 of 174 questions of CausalReasoningBenchmark and 0 of 143 of CauSciBench do. Same reading as for Qwen3-8B: the switch works, shown for template questions only.
+
+### Round 128, verdict on H-128a (02/01/2027 15:03 UTC): PASS in both models, Round 128 is complete
+`R128B_q3` finished (2.1 hours), 92 of 92 output files are in `results/r128`. Every corrected `local` run beats every corrected `direct3` run on the pairs of Round 117 and on the hard pairs, in both models.
+
+| Mean over seeds | Qwen3-8B `local` | `direct3` | Difference | Llama-3.1-8B `local` | `direct3` | Difference |
+|---|---|---|---|---|---|---|
+| CLADDER, 660 | 89.4 [86.2, 91.8] | 87.2 [83.0, 90.4] | 2.2 [-0.8, 5.7] | 90.7 [87.8, 92.8] | 82.5 [77.4, 86.5] | 8.2 [4.8, 11.8] |
+| choice of a variable, 107 | 96.9 [93.8, 99.3] | 57.5 [48.6, 65.4] | 39.4 [30.1, 48.9] | 98.4 | 43.9 | 54.5 [42.1, 66.5] |
+| the other 553 | 87.9 | 92.9 | -5.0 [-7.8, -1.9] | 89.2 | 90.0 | -0.8 [-3.3, 1.8] |
+
+Hard pairs of Round 117: Qwen3-8B 77, 76, 73, Llama-3.1-8B mean 81.3. CLADDER per run of Qwen3-8B 87.9, 88.6, 91.7 against 86.8 and 87.6.
+
+What may be said. The total on CLADDER is not a significant gain in Qwen3-8B; the gain is on the 107 questions that need the search, in both models, and Qwen3-8B loses 5.0 points on the rest. Post hoc (`tools/det_cf_errors.py`): of the 83 deterministic counterfactual questions that the three runs of Qwen3-8B miss, the equations, the observation or the asked value written in the reading part already give the wrong answer in 68 when solved correctly. The control missed 14 in two runs, 8 of them in this way. `direct3` has seen three times as many of these questions, which may be the reason; this was not tested. Collider bias is unstable between seeds (9, 5, 15 and 1, 1, 15 of 15).

@@ -55,6 +55,7 @@
 \newcommand{\dop}{\operatorname{do}}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\E}{\mathbb E}
+\newcommand{\cih}[2]{[#1;\,#2]}
 \newcommand{\ci}[2]{$[#1;\,#2]$}
 \newcommand{\Pa}{\operatorname{Pa}}\newcommand{\Ch}{\operatorname{Ch}}\newcommand{\An}{\operatorname{An}}\newcommand{\De}{\operatorname{De}}
 \newcommand{\Gx}{G_{\underline{X}}}
@@ -74,7 +75,7 @@
 \textbf{Học viên thực hiện:} & Nguyễn Nam Hán \\[0.3em]
 \textbf{Giảng viên hướng dẫn:} & PGS.TS. Nguyễn Thị Kim Anh
 \end{tabular}}
-\date{Ngày 29 tháng 12 năm 2026}
+\date{Tháng 1 năm 2027}
 %% \input trong bảng phải là lệnh nguyên thủy
 \makeatletter\newcommand{\dongbang}{\expandafter\@dongbang\@gobble}\newcommand{\@dongbang}[1]{\@@input #1.tex }\makeatother
 \begin{document}
@@ -105,15 +106,15 @@ Một mô hình 14 tỷ tham số sau fine-tune đạt 93,5\% trên bộ CaLM, t
 \vspace{10pt}
 \begin{columns}[T]
 \begin{column}{0.47\textwidth}\centering
-{\Huge\bfseries\color{hMH}97,3\%}\par\vspace{4pt}
+{\Huge\bfseries\color{hMH}98,7\%}\par\vspace{4pt}
 câu đúng, khi hiệu thô\\ cùng dấu với đáp án
 \end{column}
 \begin{column}{0.47\textwidth}\centering
-{\Huge\bfseries\color{hSai}24 trên 100}\par\vspace{4pt}
+{\Huge\bfseries\color{hSai}23 trên 100}\par\vspace{4pt}
 cặp đúng, khi hai câu có cùng\\ xác suất và khác chiều một cạnh
 \end{column}
 \end{columns}
-\ghichu{Cùng một mô hình Qwen3-8B, đã fine-tune theo cách nêu thẳng công thức. Trả lời ngẫu nhiên đúng khoảng 25 cặp.}
+\ghichu{Cùng một mô hình Qwen3-8B, đã fine-tune theo cách nêu thẳng công thức, lần huấn luyện tốt nhất trên cặp chính. Trả lời ngẫu nhiên đúng khoảng 25 cặp.}
 \vspace{4pt}\small
 Lời giải mẫu thường ghi bước chọn biến hiệu chỉnh bằng một dòng kết luận. Tín hiệu giám sát khi đó không gồm quá trình suy ra kết luận.
 \chot{Kiểm tra một tập hiệu chỉnh là một phép tìm kiếm tuyến tính theo số biến, và execution trace của nó viết ra được thành văn bản.}
@@ -212,7 +213,7 @@ Câu đồng thuận & 75 câu & câu đúng & mô hình không trả lời ngư
 CLADDER & 660 câu & câu đúng & dữ liệu độc lập với bộ sinh, mười loại câu \\\midrule
 CauSciBench & 111 bài & lệch không quá 5\% & ứng dụng trên bảng số liệu \\\bottomrule
 \end{tabularx}
-\ghichu{Cặp khó là những cặp mà heuristic đơn giản mạnh nhất được biết luôn trả lời sai. Heuristic này hiệu chỉnh theo một biến cha của $Y$ không phải hậu duệ của $X$.}
+\ghichu{Bộ so sánh và bộ xác nhận đều gồm 100 cặp chính, 100 cặp khó và 75 câu đồng thuận. Mọi cách làm đều chạy trên bộ so sánh. Bộ xác nhận được sinh sau, chỉ dùng để kiểm tra lại kết quả của giai đoạn 3. Cặp khó là những cặp mà heuristic đơn giản mạnh nhất được biết luôn trả lời sai. Heuristic này hiệu chỉnh theo một biến cha của $Y$ không phải hậu duệ của $X$.}
 \end{frame}
 
 \begin{frame}{Hai mô hình chính có mặt ở cả ba giai đoạn}
@@ -289,8 +290,8 @@ Qwen3-8B, chưa fine-tune & 76,0 \ci{69{,}0}{83{,}0} & 20,0 \ci{13{,}0}{28{,}0} 
 Llama-3.1-8B, chưa fine-tune & 71,0 \ci{63{,}5}{78{,}5} & 24,0 \ci{16{,}0}{33{,}0} & 70,0 \ci{61{,}0}{79{,}0} \\
 Qwen3-14B, chưa fine-tune & 79,5 \ci{72{,}0}{86{,}5} & 19,0 \ci{12{,}0}{27{,}0} & 79,0 \ci{71{,}0}{87{,}0} \\
 Qwen3-32B, chưa fine-tune & 79,5 \ci{72{,}0}{86{,}5} & 19,0 \ci{12{,}0}{27{,}0} & 78,0 \ci{69{,}0}{86{,}0} \\\midrule
-Qwen3-8B, học viết tìm kiếm & 64,5 \ci{60{,}0}{69{,}0} & 68,0 \ci{59{,}0}{77{,}0} & 97,0 \ci{93{,}0}{100{,}0} \\
-Llama-3.1-8B, học viết tìm kiếm & 56,0 \ci{53{,}0}{59{,}5} & 87,0 \ci{80{,}0}{93{,}0} & 100,0 \ci{100{,}0}{100{,}0} \\\bottomrule
+Qwen3-8B, học viết tìm kiếm & 58,5 \ci{55{,}0}{62{,}5} & 83,0 \ci{75{,}0}{90{,}0} & 100,0 \ci{100{,}0}{100{,}0} \\
+Llama-3.1-8B, học viết tìm kiếm & 56,5 \ci{53{,}5}{60{,}0} & 87,0 \ci{80{,}0}{93{,}0} & 100,0 \ci{100{,}0}{100{,}0} \\\bottomrule
 \end{tabularx}
 \ghichu{Đơn vị là phần trăm trên 100 cặp chính. Suy luận đúng hoàn toàn cho 50, 100 và 100. Luôn hiệu thô cho 100, 0 và 100. Hai dòng cuối là lần huấn luyện thứ nhất.}
 \vspace{3pt}\small
@@ -300,7 +301,7 @@ Llama-3.1-8B, học viết tìm kiếm & 56,0 \ci{53{,}0}{59{,}5} & 87,0 \ci{80{
 %% MUC 4.3
 \begin{frame}{Cả ba bước đều có lỗi, và lỗi chọn công thức khó sửa nhất}
 \small
-\y{Chọn công thức}{Tăng cỡ mô hình từ 8 lên 32 tỷ tham số không sửa được lỗi này. Học 6300 câu có nêu công thức cũng chỉ đúng nhiều nhất 28 trên 100 cặp.}
+\y{Chọn công thức}{Tăng cỡ mô hình từ 8 lên 32 tỷ tham số không sửa được lỗi này. Học 6300 câu có nêu công thức vẫn chỉ đúng nhiều nhất 31 trên 100 cặp chính của bộ xác nhận.}
 \y{Đọc đề và tính toán}{Với bốn ví dụ few-shot, hai mô hình 8 tỷ tham số trích xuất đúng cả đồ thị lẫn số liệu ở chưa tới một phần mười số câu. Có công thức đúng, Qwen3-8B vẫn sai 37,3\% số câu. Hai lỗi này gần như mất đi sau khi huấn luyện.}
 \y{Trả lời từ kết quả}{Câu hỏi ATT ở dạng counterfactual nên phải đảo dấu kết quả. Cả bốn mô hình thường bỏ qua phép đảo này và đúng ít hơn mức ngẫu nhiên.}
 \chot{Giai đoạn 2 giao bước chọn công thức cho chương trình, giai đoạn 3 huấn luyện mô hình tự thực hiện bước đó.}
@@ -462,18 +463,38 @@ Backdoor path luôn bắt đầu bằng một biến cha của $X$, nên phép t
 %% MUC 6.3
 \begin{frame}{Viết ra phép tìm kiếm giúp cả hai mô hình}
 \hinh{Mô hình viết tìm kiếm đúng nhiều cặp hơn hẳn đối chứng}
-\centering\resizebox*{!}{0.47\textheight}{\input{figs/fig_c_ketqua}}\par\raggedright
-\ghichu{Số cặp đúng cả hai câu trên 100 cặp mỗi tập, kèm khoảng tin cậy 95\%. Mỗi điểm là một lần huấn luyện.}
+\centering\resizebox*{!}{0.44\textheight}{\input{figs/fig_c_ketqua}}\par\raggedright
+\ghichu{Số cặp đúng cả hai câu trên 100 cặp mỗi tập của bộ xác nhận, kèm khoảng tin cậy 95\%. Mỗi điểm là một lần huấn luyện. Đường nét đứt là mức ngẫu nhiên, đường chấm là bộ chọn dùng số đếm trên đồ thị, không phải mô hình ngôn ngữ.}
 \vspace{2pt}\small
-So với lần đối chứng tốt nhất, mức cải thiện trên cặp chính là 43,0 đến 57,0 điểm ở Qwen3-8B và 27,0 đến 59,0 điểm ở Llama-3.1-8B. Mức nhỏ nhất là 27,0 \ci{14{,}0}{40{,}0}.
-\chot{Mức cải thiện lặp lại ở cả sáu lần huấn luyện, nhưng độ lớn dao động nhiều. Trung bình ba lần là 75,3 cặp ở cả hai mô hình.}
+Mức cải thiện trung bình trên cặp chính là 60,7 điểm \ci{52{,}2}{69{,}3} ở Qwen3-8B và 55,2 điểm \ci{47{,}0}{62{,}7} ở Llama-3.1-8B, trên cặp khó là 65,3 điểm \ci{57{,}7}{72{,}7} và 47,0 điểm \ci{38{,}5}{54{,}8}.
+\chot{Cả sáu lần huấn luyện viết tìm kiếm đều hơn mọi lần đối chứng của cùng mô hình. Hiệu nhỏ nhất giữa hai lần bất kỳ là 51,0 điểm trên cặp chính và 33,0 điểm trên cặp khó.}
+\end{frame}
+
+\begin{frame}{Accuracy trên câu đồng thuận không cho thấy đối chứng bỏ qua đồ thị}
+\bang{Điểm trung bình của ba cách huấn luyện trên bộ xác nhận}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
+Cách huấn luyện & Câu đồng thuận & Cặp chính & Hai câu cùng đáp án \\\midrule
+\textbf{Qwen3-8B} & & & \\
+\quad Chỉ đáp án & 98,7 \ci{96{,}0}{100{,}0} & 1,0 \ci{0{,}0}{3{,}0} & 98 \\
+\quad Nêu thẳng công thức & 98,7 \ci{96{,}0}{100{,}0} & 19,0 \ci{13{,}5}{25{,}0} & 81 và 74 \\
+\quad Viết tìm kiếm & 95,6 \ci{92{,}4}{98{,}2} & 79,7 \ci{73{,}3}{86{,}0} & 19, 15 và 22 \\\midrule
+\textbf{Llama-3.1-8B} & & & \\
+\quad Chỉ đáp án & 100,0 \ci{100{,}0}{100{,}0} & 2,0 \ci{0{,}0}{5{,}0} & 96 \\
+\quad Nêu thẳng công thức & 100,0 \ci{100{,}0}{100{,}0} & 28,5 \ci{21{,}5}{35{,}5} & 74 và 62 \\
+\quad Viết tìm kiếm & 92,9 \ci{88{,}4}{96{,}4} & 83,7 \ci{78{,}3}{88{,}7} & 14, 15 và 17 \\\bottomrule
+\end{tabularx}
+\ghichu{Hai cột đầu là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Cột cuối là số cặp chính trên 100 mà mô hình trả lời hai câu như nhau, ghi theo từng lần huấn luyện. Câu đồng thuận là câu mà hiệu thô cùng dấu với đáp án.}
+\vspace{4pt}\small
+Trên câu đồng thuận, phương pháp kém đối chứng nêu thẳng công thức 7,1 điểm \ci{3{,}6}{11{,}6} ở Llama-3.1-8B, còn mức kém 3,1 điểm \ci{-0{,}9}{6{,}7} ở Qwen3-8B chưa đủ để kết luận. Hiệu thô đã cho sẵn đáp án của các câu này, nên đối chứng chọn sai công thức vẫn không mất điểm.
+\chot{Hai đối chứng đúng gần như mọi câu đồng thuận, nhưng đáp án của chúng thường không đổi khi cạnh đảo chiều.}
 \end{frame}
 
 \begin{frame}{Mức cải thiện nằm ở bước chọn công thức}
 \hinh{Hai cách huấn luyện chỉ khác nhau rõ ở bước chọn công thức}
 \centering\resizebox{0.95\textwidth}{!}{\input{figs/fig_c_babuoc}}\par\raggedright
-\ghichu{Phần trăm trên 200 câu của các cặp chính. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đề. Trục tung bắt đầu từ 40.}
-\chot{Khi đã đọc đúng đề, đối chứng chỉ chọn đúng công thức ở khoảng một nửa số câu.}
+\ghichu{Phần trăm trên 200 câu thuộc các cặp chính của bộ xác nhận, gộp mọi lần huấn luyện. Bước chọn công thức chỉ tính trên những câu đã đọc đúng đề. Trục tung bắt đầu từ 40.}
+\chot{Trong 319 câu mà bốn lần huấn luyện đối chứng trả lời sai, 318 câu có đồ thị được đọc đúng nhưng công thức bị chọn sai.}
 \end{frame}
 
 \begin{frame}{Thiếu phép tìm kiếm thì tính đúng nhưng chọn sai công thức}
@@ -504,31 +525,33 @@ Mô hình viết & Diễn giải \\\midrule
 \begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
  & Công thức của chính câu hỏi & Công thức của câu song sinh \\
  & Trả lời đúng & Đáp án đổi theo \\\midrule
-Qwen3-8B, viết tìm kiếm & 98,8 \ci{97{,}5}{99{,}8} & 99,5 \ci{98{,}8}{100{,}0} \\
-Llama-3.1-8B, viết tìm kiếm & 98,5 \ci{97{,}2}{99{,}5} & 96,5 \ci{94{,}8}{98{,}2} \\
-Hai đối chứng nêu thẳng công thức & 100,0 & 100,0 \\\bottomrule
+Qwen3-8B, viết tìm kiếm & 98,5 & 99,2 \ci{98{,}2}{100{,}0} \\
+Llama-3.1-8B, viết tìm kiếm & 97,8 & 97,0 \ci{95{,}2}{98{,}5} \\
+Qwen3-8B, nêu thẳng công thức & 100,0 & 100,0 \\
+Llama-3.1-8B, nêu thẳng công thức & 100,0 & 100,0 \\\bottomrule
 \end{tabularx}
-\ghichu{Phần trăm trên 400 câu của 200 cặp, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\ghichu{Phần trăm trên 400 câu của 200 cặp thuộc bộ so sánh, lần huấn luyện thứ nhất, trong ngoặc vuông là khoảng tin cậy 95\%.}
 \vspace{4pt}\small
-Phần từ công thức tới đáp án không còn là nguồn lỗi sau khi fine-tune. Khi mô hình tự viết trọn bài, dòng công thức khớp với kết luận của phần tìm kiếm ở 96,0\% và 98,7\% số bài có phần này.
+Phần từ công thức tới đáp án không còn là nguồn lỗi sau khi fine-tune.
 \chot{Mô hình vẫn tính theo công thức bị thay dù phần tìm kiếm phía trên nói khác, tức nó chưa tự kiểm tra lại.}
 \end{frame}
 
-\begin{frame}{Viết phép tìm kiếm theo cách nào cũng hơn nêu thẳng công thức}
-\bang{Số cặp đúng trên 100 khi chỉ thay phần tìm kiếm trong lời giải huấn luyện}
+\begin{frame}{Công thức đúng khi kết luận của phần tìm kiếm đúng}
+\bang{Quan hệ giữa phần tìm kiếm và dòng công thức trong bài làm}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
-& \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Lời giải huấn luyện & Cặp chính & Cặp khó & Cặp chính & Cặp khó \\\midrule
-Nêu thẳng công thức, lần tốt hơn & 24,0 & 22,0 & 28,0 & 24,0 \\
-Ghi từng trạng thái, trung bình ba lần & 75,3 & 69,3 & 75,3 & 74,0 \\
-Liệt kê từng đường, một lần & 84,0 \ci{77{,}0}{91{,}0} & 68,0 \ci{59{,}0}{77{,}0} & 84,0 \ci{77{,}0}{91{,}0} & 77,0 \ci{68{,}0}{85{,}0} \\\bottomrule
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Phép đo trên bài làm & Qwen3-8B & Llama-3.1-8B \\\midrule
+Bài có phần tìm kiếm & 98,9 & 98,7 \\
+Công thức khớp với tập biến mà mô hình kết luận là hợp lệ & 96,8 & 97,9 \\\midrule
+Công thức đúng, khi mọi kết luận về tính hợp lệ đều đúng & 100,0 & 99,8 \\
+Công thức đúng, khi có ít nhất một kết luận sai & 41,2 & 52,7 \\\midrule
+Phần tìm kiếm trùng hoàn toàn với lời giải mẫu & 46,5 & 50,4 \\
+Công thức đúng, khi phần tìm kiếm có dòng lệch & 84,2 & 85,1 \\\bottomrule
 \end{tabularx}
-\ghichu{Hai cách ghi học cùng câu hỏi, phần đọc đề, công thức, phép tính, số bước và độ dài lời giải.}
+\ghichu{Đơn vị là phần trăm, trên 1200 bài làm của mỗi mô hình ở 200 cặp của bộ xác nhận. Bốn dòng cuối chỉ tính những bài có phần đọc đề trùng với lời giải mẫu.}
 \vspace{4pt}\small
-Trên cặp chính, cách liệt kê hơn lần đối chứng tốt hơn 60,0 điểm \ci{48{,}0}{71{,}0} ở Qwen3-8B và 56,0 điểm \ci{46{,}0}{66{,}0} ở Llama-3.1-8B. Ngưỡng ghi trước là ghi trạng thái phải hơn liệt kê ít nhất 10 điểm ở cả hai mô hình, và ngưỡng này không đạt.
-\chot{Điều có ích là viết phép tìm kiếm ra. Chưa có bằng chứng cách ghi trạng thái tốt hơn cách liệt kê từng đường.}
+Khoảng một nửa số bài có ít nhất một dòng khác lời giải mẫu, thường gặp nhất là ở danh sách biến cha. Nhiều chỗ lệch không làm đổi kết luận cuối nên công thức vẫn đúng.
+\chot{Phân tích này không can thiệp vào bài làm, nên chỉ cho biết phần tìm kiếm và công thức đúng sai cùng nhau.}
 \end{frame}
 
 \begin{frame}{Trên CLADDER, phép tìm kiếm có ích ở đúng loại câu cần nó}
@@ -536,45 +559,47 @@ Trên cặp chính, cách liệt kê hơn lần đối chứng tốt hơn 60,0 �
 \scriptsize\renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}\toprule
  & Cả 660 câu & 107 câu chọn biến & 553 câu còn lại \\\midrule
-\textbf{Qwen3-8B} & & & \\
-\quad Nêu thẳng công thức & 84,8 \ci{78{,}6}{89{,}3} & 52,3 \ci{36{,}8}{65{,}5} & 91,1 \ci{86{,}8}{94{,}3} \\
-\quad Viết tìm kiếm & 88,9 \ci{85{,}3}{92{,}1} & 100,0 \ci{100{,}0}{100{,}0} & 86,8 \ci{82{,}4}{90{,}6} \\
-\quad Mức cải thiện & +4,1 \ci{$-$0{,}7}{11{,}0} & \textbf{+47,7} \ci{34{,}5}{63{,}2} & $-$4,3 \ci{$-$8{,}7}{0{,}8} \\\midrule
-\textbf{Llama-3.1-8B} & & & \\
-\quad Nêu thẳng công thức & 81,2 \ci{76{,}5}{85{,}0} & 45,8 \ci{34{,}0}{58{,}5} & 88,1 \ci{82{,}9}{91{,}7} \\
-\quad Viết tìm kiếm & 90,3 \ci{87{,}7}{92{,}5} & 99,1 \ci{96{,}4}{100{,}0} & 88,6 \ci{85{,}4}{91{,}2} \\
-\quad Mức cải thiện & \textbf{+9,1} \ci{5{,}6}{13{,}4} & \textbf{+53,3} \ci{40{,}7}{65{,}2} & +0,5 \ci{$-$3{,}2}{5{,}7} \\\bottomrule
+\dongbang\input{figs/tab_ctloai}
+\bottomrule
 \end{tabularx}
-\ghichu{Các dòng ``Mức cải thiện'' tính bằng điểm phần trăm, các dòng khác là phần trăm câu đúng, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên dùng hiệu thô hay nên hiệu chỉnh theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
+\ghichu{Các dòng ``Mức cải thiện'' tính bằng điểm phần trăm, các dòng khác là phần trăm câu đúng, lấy trung bình trên các lần huấn luyện, trong ngoặc vuông là khoảng tin cậy 95\%. Câu chọn biến hỏi nên dùng hiệu thô hay nên hiệu chỉnh theo một biến cho trước. Việc tách nhóm được làm sau khi có kết quả.}
 \vspace{4pt}\small
-Mô hình chỉ học đáp án kém mô hình viết tìm kiếm 15,6 điểm \ci{11{,}2}{20{,}2} ở Qwen3-8B và 19,7 điểm \ci{15{,}2}{24{,}9} ở Llama-3.1-8B.
+Đối chứng chỉ học đáp án đạt 73,3\% và 70,6\%, nên phần lớn mức tăng so với nó đến từ việc viết ra công thức và phép tính. Ở 553 câu còn lại, Qwen3-8B kém đối chứng chủ yếu ở loại counterfactual xác định, do đọc sai đề ở 68 trên 83 câu trả lời sai.
 \chot{Điểm trung bình trên bộ câu hỏi chung che mất phần suy luận trên đồ thị, nên cặp song sinh mới là thước đo chính.}
 \end{frame}
 
-\begin{frame}{Mức cải thiện so với đối chứng lặp lại, so với bộ đếm thì không}
-\bang{Hiệu số cặp đúng của từng lần huấn luyện viết tìm kiếm}
-\scriptsize
+\begin{frame}{Trên cặp khó, số đếm trên đồ thị không giải thích được kết quả}
+\bang{Mức hơn của phương pháp so với đối chứng và hai cách chọn không cần tìm kiếm}
+\footnotesize
 \begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
- & Đối chứng tốt nhất, & Heuristic đơn giản, & Bộ phân loại đếm, & Bộ phân loại đếm, \\
-Lần huấn luyện & cặp khó & cặp chính & cặp chính & cặp khó \\\midrule
-Qwen3-8B, lần 1 & \textbf{42,0} \ci{30{,}0}{54{,}0} & 7,8 \ci{-2{,}8}{18{,}5} & $-$7,0 \ci{-19{,}0}{5{,}0} & 3,0 \ci{-11{,}0}{17{,}0} \\
-Qwen3-8B, lần 2 & \textbf{49,0} \ci{38{,}0}{60{,}0} & \textbf{18,8} \ci{8{,}6}{29{,}2} & 4,0 \ci{-8{,}0}{16{,}0} & 10,0 \ci{-2{,}0}{23{,}0} \\
-Qwen3-8B, lần 3 & \textbf{51,0} \ci{39{,}0}{62{,}0} & \textbf{21,8} \ci{11{,}9}{31{,}2} & 7,0 \ci{-2{,}0}{17{,}0} & \textbf{12,0} \ci{1{,}0}{24{,}0} \\
-Llama-3.1-8B, lần 1 & \textbf{66,0} \ci{56{,}0}{75{,}0} & \textbf{27,8} \ci{18{,}5}{36{,}6} & \textbf{13,0} \ci{3{,}0}{23{,}0} & \textbf{29,0} \ci{17{,}0}{41{,}0} \\
-Llama-3.1-8B, lần 2 & \textbf{59,0} \ci{48{,}0}{69{,}0} & \textbf{24,8} \ci{15{,}8}{33{,}7} & 10,0 \ci{0{,}0}{20{,}0} & \textbf{22,0} \ci{9{,}0}{35{,}0} \\
-Llama-3.1-8B, lần 3 & \textbf{25,0} \ci{12{,}0}{38{,}0} & $-$4,2 \ci{-14{,}3}{5{,}4} & $-$19,0 \ci{-30{,}0}{-8{,}0} & $-$12,0 \ci{-24{,}0}{-1{,}0} \\\bottomrule
+& \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Viết tìm kiếm hơn & Cặp chính & Cặp khó & Cặp chính & Cặp khó \\\midrule
+\dongbang\input{figs/tab_ref}
+\bottomrule
 \end{tabularx}
-\ghichu{Số in đậm có cận dưới lớn hơn 0. Heuristic đơn giản luôn sai trên cặp khó. Bộ phân loại đếm chọn tập biến từ số biến cha và biến con của mỗi biến, không tìm kiếm, và đọc đề không bao giờ sai.}
-\vspace{2pt}\small
-\chot{Đối chứng học gấp ba số câu, 6300 so với 2100, vẫn thấp hơn ở cả sáu lần. Chưa loại trừ được khả năng một phần mức tăng dựa vào đặc điểm đếm được.}
+\ghichu{Hiệu số cặp đúng trên 100 cặp của bộ xác nhận, trung bình ba lần huấn luyện của phương pháp, trong ngoặc vuông là khoảng tin cậy 95\%. Số in đậm có cận dưới lớn hơn 0. Hai cách ở hai dòng cuối được cho sẵn đồ thị đúng và phép tính đúng, đạt 79 và 71 cặp chính, 64 và 2 cặp khó.}
+\vspace{6pt}\small
+Bộ chọn dùng số đếm được huấn luyện để chọn tập biến từ số biến cha và số biến con của mỗi biến. Ở cặp chính, các số đếm này thường đã đủ để chọn đúng biến, nên phương pháp chỉ ngang bộ chọn.
+\chot{Bằng chứng rằng mô hình dùng cấu trúc đồ thị nằm ở cặp khó, nơi phương pháp hơn bộ chọn 13,3 và 17,0 điểm.}
 \end{frame}
 
-\begin{frame}{Độ lớn của mức cải thiện chưa chắc chắn vì một lỗi dữ liệu}
+\begin{frame}{Kết luận giữ nguyên sau khi sửa lỗi dữ liệu và huấn luyện lại}
 \small
-\y{Lỗi}{400 câu chỉ huấn luyện phần đọc đề bị cắt mất ký tự xuống dòng ở cuối. Lỗi này có ở cả phương pháp lẫn đối chứng, và được phát hiện sau khi chấm xong.}
-\y{Dấu hiệu đi kèm}{Trên đồ thị lớn, mô hình có lúc viết tiếp một câu thừa ngay sau phần đọc đề rồi bỏ qua phép tìm kiếm. Ở lần thứ ba của Llama-3.1-8B, bài có câu thừa đúng 70,4\% so với 86,2\% trên đồ thị 7 biến, và 81,3\% so với 92,7\% trên đồ thị 8 biến. Lỗi này có thể là một nguyên nhân làm lần đó thấp.}
-\y{Phạm vi}{Mức cải thiện không chỉ do lỗi này. Lần đối chứng tốt nhất của Qwen3-8B chỉ có câu thừa ở 5,0\% số câu của cặp chính và 8,5\% của cặp khó, mà vẫn chỉ đúng 24 cặp chính và 22 cặp khó.}
-\chot{Độ lớn của mức cải thiện chỉ được biết chắc sau khi cả hai cách được huấn luyện lại với dữ liệu đã sửa.}
+\y{Lỗi}{Ở lần huấn luyện đầu tiên, 400 câu chỉ dạy phần đọc đề bị cắt mất ký tự xuống dòng ở cuối. Lỗi có ở cả phương pháp lẫn đối chứng, và được phát hiện sau khi chấm xong.}
+\y{Cách xử lý}{Cả phương pháp lẫn đối chứng được huấn luyện lại từ đầu với dữ liệu đã sửa. Giả thuyết và ngưỡng được ghi trước, rồi kết quả được chấm một lần trên bộ xác nhận mới sinh.}
+\vspace{2pt}
+\bang{Mức cải thiện trên cặp chính của các mô hình đã huấn luyện lại}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Viết tìm kiếm hơn nêu thẳng công thức & Qwen3-8B & Llama-3.1-8B \\\midrule
+Bộ so sánh & 65,3 \ci{56{,}8}{73{,}3} & 50,8 \ci{43{,}0}{58{,}8} \\
+Bộ xác nhận & 60,7 \ci{52{,}2}{69{,}3} & 55,2 \ci{47{,}0}{62{,}7} \\\bottomrule
+\end{tabularx}
+\ghichu{Đơn vị là điểm phần trăm, trung bình trên các lần huấn luyện, trong ngoặc vuông là khoảng tin cậy 95\%.}
+\vspace{4pt}\small
+Trước khi sửa, mức cải thiện trên bộ so sánh là 56,3 điểm ở cả hai mô hình.
+\chot{Đối chứng chỉ học đáp án không có phần đọc đề trong lời giải nên không mắc lỗi này. Các kết quả khác của giai đoạn 3 đều lấy từ mô hình đã huấn luyện lại, trừ hai thử nghiệm với câu cần hai biến.}
 \end{frame}
 
 \section{Tổng hợp và kết luận}
@@ -607,10 +632,10 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 
 \begin{frame}{Chương trình vẫn là mức trần khi đồ thị có sẵn trong đề}
 \small
-\y{Để bước chọn công thức diễn ra ngầm}{Kết quả trên cặp song sinh ở dưới hoặc quanh mức ngẫu nhiên, kể cả khi mô hình viết chương trình để tính hoặc học hàng nghìn đáp án đúng.}
+\y{Để bước chọn công thức diễn ra ngầm}{Kết quả trên cặp song sinh ở dưới hoặc quanh mức ngẫu nhiên, kể cả khi mô hình viết chương trình để tính hoặc học hàng nghìn đáp án đúng. Cao nhất là 32,5 cặp chính, ở đối chứng nêu thẳng công thức của Llama-3.1-8B.}
 \y{Giao bước đó cho chương trình}{Kết quả tăng lên 50 cặp ở Qwen3-8B nhưng chỉ 19 cặp ở Llama-3.1-8B, vì bản trích xuất của mô hình chưa fine-tune còn nhiều lỗi, nhất là ở đồ thị.}
-\y{Huấn luyện mô hình viết search trace}{Cả sáu lần huấn luyện đều vượt mức ngẫu nhiên và cao hơn giai đoạn 2 của cùng mô hình trên cặp chính.}
-\chot{Khi chương trình chạy trên phần đọc đề của mô hình đã fine-tune, nó đúng 95 đến 98 cặp chính, theo phép đo làm sau khi có kết quả. Khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức.}
+\y{Huấn luyện mô hình viết search trace}{Cả sáu lần huấn luyện đúng từ 80 đến 87 cặp chính của bộ so sánh, cao hơn giai đoạn 2 của cùng mô hình.}
+\chot{Khi chương trình chạy trên phần đọc đề của mô hình đã fine-tune, nó đúng từ 95 đến 99 cặp chính của bộ so sánh, theo phép đo làm sau khi có kết quả. Khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức.}
 \end{frame}
 
 %% MUC 7.2
@@ -618,8 +643,8 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\\midru
 \small
 \y{Đồ thị cho sẵn}{Trong thực tế, đồ thị phải rút ra từ tri thức chuyên môn, và giai đoạn 3 chưa giải phần này. Trên 124 câu từ nghiên cứu đã công bố (Sawarni et al., 2026), kiểm chứng đặc tả hơn majority vote 12,1 điểm \ci{0{,}9}{25{,}4} ở Qwen3-8B nhưng chưa lặp lại rõ ràng ở Llama-3.1-8B.}
 \y{Bảng số liệu}{Công thức tính ở giai đoạn 2 được chọn sau khi đã xem cả 143 bài của CauSciBench, nên kết quả đó là minh họa, chưa phải bằng chứng cho số liệu thật.}
-\y{Năng lực khác}{Sau fine-tune, Qwen3-8B giảm 16,8 điểm \ci{11{,}3}{22{,}3} trên 256 câu của MATH-500, nên mô hình này chỉ nên dùng cho câu hỏi nhân quả. Tắt LoRA adapter thì mô hình gốc được giữ nguyên.}
-\y{Quy mô thí nghiệm}{Giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số. Cùng một dữ liệu, Llama-3.1-8B đúng từ 55 đến 87 cặp chính tùy lần huấn luyện.}
+\y{Năng lực khác}{Trên MATH-500, Qwen3-8B giảm từ 82,0\% xuống 63,4\%, tức 18,6 điểm \ci{14{,}6}{22{,}6}, và Llama-3.1-8B giảm từ 48,0\% xuống 22,2\%, tức 25,8 điểm \ci{21{,}4}{30{,}4}. Mô hình đã fine-tune vì vậy chỉ nên dùng cho câu hỏi nhân quả. Tắt LoRA adapter thì mô hình gốc được giữ nguyên. Một bộ phân loại trên từ ngữ chọn đúng lúc bật adapter ở cả 1560 câu khuôn mẫu và câu toán, nhưng không nhận ra câu nào của hai benchmark từ bài báo thật.}
+\y{Quy mô thí nghiệm}{Giai đoạn 3 mới chạy ở cỡ 8 tỷ tham số, với ba lần huấn luyện cho phương pháp và hai lần cho đối chứng. Kết quả trên cặp khó dao động tới 18 cặp giữa các lần huấn luyện của Llama-3.1-8B.}
 \end{frame}
 
 \begin{frame}{Phương pháp chưa mở rộng được sang câu cần hai biến}
@@ -631,16 +656,16 @@ Cặp đúng cả hai câu, viết tìm kiếm & 30,0\% \ci{13{,}3}{46{,}7} & 40
 Cặp đúng cả hai câu, đối chứng nêu thẳng công thức & 10,0\% \ci{0{,}0}{20{,}0} & 12,5\% \ci{2{,}5}{22{,}5} \\\midrule
 Câu đúng khi phép tìm kiếm có bước hiếm gặp & 4 trên 17 & 20 trên 22 \\\bottomrule
 \end{tabularx}
-\ghichu{Cặp phát triển, ngưỡng đăng ký trước là 50\%. Bước hiếm gặp là đi qua một biến cha của $X$ không có biến con nào khác. Ở lần thứ hai, dữ liệu huấn luyện được chọn để bước nào cũng xuất hiện đủ nhiều.}
+\ghichu{Cặp phát triển, ngưỡng đăng ký trước là 50\%. Hai thử nghiệm này chạy trước khi sửa lỗi dữ liệu. Bước hiếm gặp là đi qua một biến cha của $X$ không có biến con nào khác. Ở lần thứ hai, dữ liệu huấn luyện được chọn để bước nào cũng xuất hiện đủ nhiều.}
 \vspace{6pt}\small
 Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng được sang câu hai biến. Ở bước hiếm gặp, accuracy cao hơn hẳn sau khi dữ liệu có đủ ví dụ, dù hai lần đo dùng hai bộ cặp khác nhau.
 \chot{Kết quả của giai đoạn 3 vì vậy chưa cho biết mô hình có xử lý được loại bước chưa gặp hay không.}
 \end{frame}
 
 %% MUC 7.3
-\begin{frame}{Bước kế tiếp là huấn luyện lại với dữ liệu đã sửa}
+\begin{frame}{Bước kế tiếp là giữ khả năng chung và mở rộng số biến}
 \small
-\y{Huấn luyện lại cả hai cách}{Phương pháp và đối chứng học dữ liệu đã sửa lỗi cắt ký tự rồi được chấm trên một bộ cặp song sinh mới. Thí nghiệm này cho biết độ lớn thật của mức cải thiện.}
+\y{Giữ khả năng chung}{Trộn vào dữ liệu huấn luyện các hội thoại thông thường do chính mô hình viết trước khi fine-tune (Sun et al., 2026), rồi chấm lại trên MATH-500.}
 \y{Hiệu chỉnh theo hai biến}{Mô hình còn hay liệt kê lặp lại các tập biến đến khi hết độ dài cho phép, nên lời giải cần ngắn và có điểm dừng rõ hơn.}
 \y{Đồ thị rút từ lời mô tả}{Ghép phép tìm kiếm của giai đoạn 3 với khả năng đọc lời mô tả của giai đoạn 2, nhờ đó không cần đồ thị cho sẵn.}
 \end{frame}
@@ -648,7 +673,7 @@ Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng đ
 %% MUC 7.4
 \begin{frame}{Giám sát quá trình suy ra công thức hiệu quả hơn tăng số mẫu}
 \small
-\y{Accuracy cao không đồng nghĩa với dùng đồ thị}{Mô hình chưa fine-tune thường trả lời hai câu song sinh như nhau, vì nó dùng hiệu thô. Mô hình được fine-tune để nêu thẳng công thức vẫn như vậy ở khoảng hai phần ba số cặp hoặc hơn.}
+\y{Accuracy cao không đồng nghĩa với dùng đồ thị}{Mô hình chưa fine-tune thường trả lời hai câu song sinh như nhau, vì nó dùng hiệu thô. Mô hình được fine-tune để nêu thẳng công thức vẫn như vậy ở 62 đến 81 trên 100 cặp chính của bộ xác nhận.}
 \y{Lỗi khó khắc phục nhất nằm ở bước chọn công thức}{Lỗi đọc đề và lỗi tính của hai mô hình 8 tỷ tham số gần như mất đi sau khi huấn luyện, còn lỗi chọn công thức thì không.}
 \y{Có hai cách khắc phục}{Giao bước đó cho chương trình làm hệ thống đúng hơn khi mô hình trích xuất đúng đề, nhưng suy luận nằm ngoài mô hình. Đưa search trace vào lời giải giúp chính mô hình thực hiện bước đó trên đồ thị lớn hơn đồ thị huấn luyện.}
 \end{frame}
@@ -681,6 +706,7 @@ Cả hai lần đều dưới ngưỡng nên phương pháp chưa mở rộng đ
 \par\hangindent=1.2em\hangafter=1\noindent Sawarni, A., Tan, J., \& Syrgkanis, V. (2026). \textit{CausalReasoningBenchmark: A real-world benchmark for disentangled evaluation of causal identification and estimation}. arXiv. \url{https://arxiv.org/abs/2602.20571}
 \par\hangindent=1.2em\hangafter=1\noindent Shachter, R. D. (1998). Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). \textit{Proceedings of the Fourteenth Conference on Uncertainty in Artificial Intelligence}, 480--487. \url{https://arxiv.org/abs/1301.7412}
 \par\hangindent=1.2em\hangafter=1\noindent Shpitser, I., \& Pearl, J. (2008). Complete identification methods for the causal hierarchy. \textit{Journal of Machine Learning Research}, \textit{9}(64), 1941--1979. \url{http://jmlr.org/papers/v9/shpitser08a.html}
+\par\hangindent=1.2em\hangafter=1\noindent Sun, Y., Chen, M., Zhao, T., Miao, P., Zhang, Z., Shen, H., Zhu, R., \& Yin, J. (2026). \textit{Talking to yourself: Defying forgetting in large language models}. arXiv. \url{https://arxiv.org/abs/2602.20162}
 \par\hangindent=1.2em\hangafter=1\noindent Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., Gao, C., Huang, C., Lv, C., Zheng, C., Liu, D., Zhou, F., Huang, F., Hu, F., Ge, H., Wei, H., Lin, H., Tang, J., \ldots\ Qiu, Z. (2025). \textit{Qwen3 technical report}. arXiv. \url{https://arxiv.org/abs/2505.09388}\par
 \end{frame}
 

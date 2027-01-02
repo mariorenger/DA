@@ -88,7 +88,7 @@ Nếu đoán ngẫu nhiên, mô hình đạt khoảng 25% ở số cặp đúng 
 
 *Phương pháp với câu hỏi văn bản.* LLM dựng đồ thị như ở Hướng 1. Sau đó một chương trình tìm tập biến cần hiệu chỉnh theo backdoor criterion, chọn công thức và tính đáp án.
 
-*Kết quả.* Trên CLADDER, accuracy của Qwen3-8B tăng từ 73,6% lên 88,6% và của Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình lần lượt đúng 50 và 19 trên 100 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng 95 đến 98 cặp ở cả hai mô hình.
+*Kết quả.* Trên CLADDER, accuracy của Qwen3-8B tăng từ 73,6% lên 88,6% và của Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình lần lượt đúng 50 và 19 trên 100 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng 95 đến 99 cặp ở cả hai mô hình.
 
 *Phương pháp với bảng số liệu.* LLM mô tả phương pháp phân tích và vai trò của từng cột. Chương trình đối chiếu mô tả đó với số liệu, sửa nếu thấy mâu thuẫn, rồi mới tính.
 
@@ -98,19 +98,28 @@ Nếu đoán ngẫu nhiên, mô hình đạt khoảng 25% ở số cặp đúng 
 
 *Phương pháp.* Em fine-tune mô hình trên 2100 câu có lời giải do thuật toán viết. Trong lời giải, mô hình ghi lại đồ thị, duyệt từng bước để kiểm tra backdoor criterion, chọn công thức rồi tính. Khi trả lời, mô hình làm toàn bộ trong một lần, không cần chương trình. Đối chứng học gấp ba số câu nhưng không có phần duyệt đồ thị.
 
-*Kết quả.* Mô hình chỉ học lời giải trên đồ thị 3 đến 6 biến nhưng đúng trung bình khoảng 75 trên 100 cặp với đồ thị 7 đến 9 biến. Đối chứng đúng nhiều nhất 28 cặp.
+*Kết quả.* Mô hình chỉ học lời giải trên đồ thị 3 đến 6 biến nhưng làm được trên đồ thị 7 đến 9 biến. Em chấm trên 200 cặp mới, sinh riêng để kiểm tra lại, gồm 100 cặp chính và 100 cặp khó. Ở cặp khó, một mẹo chọn biến đơn giản luôn cho đáp án sai. Mỗi số dưới đây là trung bình của ba lần huấn luyện, với đối chứng là hai lần.
+
+| Số cặp đúng trên 100 cặp | Cặp chính, Qwen3-8B | Cặp khó, Qwen3-8B | Cặp chính, Llama-3.1-8B | Cặp khó, Llama-3.1-8B |
+|---|---|---|---|---|
+| Học lời giải có duyệt đồ thị | 79,7 | 77,3 | 83,7 | 81,0 |
+| Đối chứng, không có phần duyệt | 19,0 | 12,0 | 28,5 | 34,0 |
+
+Cả hai mô hình đều đọc đề và tính gần như đúng hết. Khác biệt nằm ở bước chọn công thức: đối chứng chọn đúng ở khoảng một nửa số câu, còn mô hình học duyệt đồ thị chọn đúng ở khoảng 91%.
+
+Trên CLADDER, phương pháp đạt 89,4% và 90,7% với Llama-3.1-8B, so với 87,2% và 82,5% của đối chứng. Phần cải thiện nằm ở nhóm câu hỏi về việc chọn biến. Ở các loại câu khác, hai cách ngang nhau với Llama-3.1-8B, còn với Qwen3-8B phương pháp kém đối chứng vì đôi khi đọc sai phương trình trong đề.
 
 **7. So sánh các cách làm**
 
-Bảng dưới ghi số cặp đúng cả hai câu trên 100 cặp song sinh, đoán ngẫu nhiên đúng khoảng 25 cặp.
+Bảng dưới ghi số cặp đúng cả hai câu trên cùng 100 cặp song sinh, là bộ em dùng để so mọi cách làm. Vì vậy số của Hướng 3 ở đây hơi khác bảng ở mục 6, vốn đo trên các cặp mới. Đoán ngẫu nhiên đúng khoảng 25 cặp.
 
 | Cách làm | Số cặp đúng, Qwen3-8B | Số cặp đúng, Llama-3.1-8B |
 |---|---|---|
 | Chain-of-thought | 7 | 10 |
 | LLM tự viết chương trình, có ví dụ mẫu | 12 | 14 |
 | LLM dựng đồ thị bằng ví dụ mẫu, chương trình suy luận | 50 | 19 |
-| LLM tự suy luận sau huấn luyện, ba lần chạy | 67 đến 81 | 55 đến 87 |
-| LLM đã huấn luyện dựng đồ thị, chương trình suy luận | 95 đến 98 | 95 đến 98 |
+| LLM tự suy luận sau huấn luyện, ba lần chạy | 81 đến 86 | 80 đến 87 |
+| LLM đã huấn luyện dựng đồ thị, chương trình suy luận | 95 đến 98 | 98 đến 99 |
 
 Kết hợp LLM dựng đồ thị với chương trình suy luận cho số cặp đúng cao nhất. LLM tự suy luận không cần chương trình và đã vượt xa mô hình chưa huấn luyện, nhưng vẫn kém cách kết hợp này.
 
@@ -122,9 +131,9 @@ Em có đo sơ bộ trên 292 bài báo của bộ ReCITE nêu ở mục 2, ch�
 
 **9. Hạn chế và việc tiếp theo**
 
-Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em cũng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3 nên đang huấn luyện lại. Hai dòng cuối của bảng vì vậy là số tạm thời, em dự kiến có số chính thức khoảng ngày 4/1. Việc dựng đồ thị từ bài báo IT còn chờ nguồn dữ liệu phù hợp.
+Kết quả chủ yếu dựa trên dữ liệu tổng hợp và đề bài đã nêu sẵn quan hệ nhân quả. Em từng phát hiện một lỗi nhỏ trong dữ liệu huấn luyện của Hướng 3. Em đã sửa, huấn luyện lại toàn bộ rồi chấm trên các cặp mới, và kết luận không đổi. Việc dựng đồ thị từ bài báo IT còn chờ nguồn dữ liệu phù hợp.
 
-Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Em đã kiểm tra việc fine-tune có làm giảm năng lực khác hay không bằng cách so điểm MATH-500 trước và sau khi huấn luyện, theo cách làm của J. Chen và cộng sự (2026). Trên 256 câu đầu tiên, Qwen3-8B giảm từ 84,0% xuống 67,2%. Vì vậy mô hình sau fine-tune chỉ nên dùng cho câu hỏi nhân quả, còn câu hỏi khác thì dùng mô hình gốc bằng cách tắt phần tham số học thêm. Em sẽ chấm nốt phần còn lại và mô hình Llama.
+Mô hình ở Hướng 3 được huấn luyện riêng cho câu hỏi nhân quả. Em đã kiểm tra việc fine-tune có làm giảm năng lực khác hay không bằng cách so điểm MATH-500 trước và sau khi huấn luyện, theo cách làm của J. Chen và cộng sự (2026). Trên 500 câu, Qwen3-8B giảm từ 82,0% xuống 63,4% và Llama-3.1-8B giảm từ 48,0% xuống 22,2%. Vì vậy mô hình sau fine-tune chỉ nên dùng cho câu hỏi nhân quả, còn câu hỏi khác thì dùng mô hình gốc bằng cách tắt phần tham số học thêm. Em đang thử huấn luyện trộn thêm hội thoại thông thường để giảm mức sụt này.
 
 Em xin ý kiến Giáo sư hai điểm:
 

@@ -1,7 +1,7 @@
 \input{mo_dau}
 \title{Giải thích chi tiết luận văn\\qua một cặp câu hỏi thật}
 \author{Tài liệu đọc kèm báo cáo ``Suy luận nhân quả từ đồ thị với mô hình ngôn ngữ lớn''}
-\date{Ngày 29 tháng 12 năm 2026}
+\date{Ngày 2 tháng 1 năm 2027}
 \begin{document}
 \maketitle
 
@@ -219,8 +219,10 @@ Câu đồng thuận & 75 câu & Câu cần hiệu chỉnh nhưng hiệu thô v�
 Cặp phát triển & 50 cặp & Dùng để thử và chỉnh trong lúc làm. Không lấy điểm báo cáo từ nhóm này. \\
 \bottomrule
 \end{tabularx}
-\ghichu{Ba nhóm đầu là held-out, chỉ mở để chấm sau khi giả thuyết và ngưỡng đã được ghi vào \texttt{REVIEW.md}. File dữ liệu là \texttt{results/synth/r118\_input.json.gz}.}
+\ghichu{Ba nhóm đầu chỉ mở để chấm sau khi giả thuyết và ngưỡng đã được ghi vào \texttt{REVIEW.md}. Con số 59,2 tính trên bộ so sánh.}
 \end{table}
+
+Ba nhóm đầu có hai bộ cùng cỡ, sinh bởi cùng một chương trình với hai seed khác nhau. \textbf{Bộ so sánh} được dùng cho mọi phương pháp của cả ba giai đoạn, nên muốn so giai đoạn này với giai đoạn kia thì đọc số ở bộ này. Mọi ví dụ \texttt{twin117001} trong tài liệu lấy từ đây. \textbf{Bộ xác nhận} chỉ dùng để kiểm tra lại kết quả của giai đoạn 3 sau khi huấn luyện lại, và mô hình chưa từng được chấm trên nó trước đó. Hai bộ có điểm hơi khác nhau vì gồm các câu khác nhau.
 
 \subsection{CLADDER là bộ công khai để kiểm tra độc lập}\label{sec:cladder}
 Dùng bộ tự sinh thôi thì có thể bị hỏi rằng bộ đó có lợi cho phương pháp. CLADDER của Jin et al. (2023), công bố tại NeurIPS, trả lời lo ngại này. Bộ có khoảng mười nghìn câu, đáp án do một chương trình suy luận nhân quả tính ra. Luận văn chấm trên 660 câu, gồm mười loại câu hỏi. Đề của luận văn cố ý viết theo giọng văn của CLADDER nên hai bộ trông giống nhau, nhưng CLADDER do nhóm khác xây dựng và hỏi nhiều kiểu hơn. Đây là một câu thuộc loại hỏi về việc chọn biến, mã 20859:
@@ -453,7 +455,7 @@ Trên 111 bài, Qwen3-8B đúng 70,3\% khi có bước kiểm, so với 60,4\% k
 \ychinh{Giai đoạn 2 cho thấy sửa đúng một bước là đủ để tốt hơn. Nhược điểm là phần suy luận nằm trong chương trình, không nằm trong mô hình, và chỉ dùng được cho những loại bài đã lập trình sẵn. Vì vậy luận văn coi nó là baseline mạnh, không phải đóng góp chính.}
 
 \section{Giai đoạn 3: một mô hình tự làm từ đầu tới cuối}
-\choso{Dữ liệu huấn luyện của phương pháp và của đối chứng nêu thẳng công thức có một lỗi nhỏ, mô tả ở mục~\ref{sec:loi}. Hai cách này đang được huấn luyện lại. Lần huấn luyện đầu đã xong, phần còn lại chạy tiếp từ ngày 02/01/2027. Các con số dưới đây là của lần đo cũ. Hướng của kết quả lặp lại ở mọi lần huấn luyện, còn độ lớn có thể đổi.}
+Mọi số liệu dưới đây lấy từ các mô hình đã huấn luyện lại sau khi sửa một lỗi dữ liệu, kể ở mục~\ref{sec:loi}.
 
 \subsection{Ý tưởng là dạy cách tìm, không chỉ dạy đáp số}
 Cách fine-tune thông thường là cho mô hình xem nhiều đề kèm công thức đúng. Cách đó buộc mô hình phải nghĩ xong toàn bộ việc dò đồ thị ``trong đầu'' trước khi viết dòng công thức. Luận văn cho mô hình xem lời giải có \emph{viết ra từng bước dò}. Mỗi dòng khi đó chỉ cần nhìn lại dòng trước và một mục trong bảng cha con, nên dễ học hơn nhiều. Người dạy là một chương trình viết lời giải mẫu. Khi mô hình đi thi, chương trình không còn ở đó.
@@ -609,31 +611,40 @@ Mô hình đọc đề $x$ rồi lần lượt đoán từng token của lời g
 \]
 Loss tính trên mọi token, kể cả các dòng \texttt{Queue}. Nhờ thế mô hình bị sửa ngay khi viết sai một bước dò, chứ không đợi tới đáp án cuối. Đây là điểm khác với reinforcement learning chỉ thưởng theo đáp án.
 
-Trọng số 8 tỷ tham số của mô hình gốc không bị đổi. Kỹ thuật LoRA gắn thêm các ma trận nhỏ bên cạnh trọng số gốc và chỉ học các ma trận đó. Phần học thêm lưu thành một file riêng gọi là adapter, tháo ra thì mô hình trở lại như cũ. Cấu hình là QLoRA 4 bit, hạng 16, learning rate $10^{-4}$, một lượt qua dữ liệu. Với Qwen3-8B, việc này mất 263 bước trong 131 phút trên GPU của Kaggle, và loss cuối còn khoảng 0,004.
+Trọng số 8 tỷ tham số của mô hình gốc không bị đổi. Kỹ thuật LoRA gắn thêm các ma trận nhỏ bên cạnh trọng số gốc và chỉ học các ma trận đó. Phần học thêm lưu thành một file riêng gọi là adapter, tháo ra thì mô hình trở lại như cũ. Cấu hình là QLoRA 4 bit, hạng 16, learning rate $10^{-4}$, một lượt qua dữ liệu. Với Qwen3-8B, việc này mất 263 bước trong 117 phút trên GPU của Kaggle, và loss cuối còn khoảng 0,003.
 
 \subsection{Mô hình vẫn sai theo cách nhận ra được}\label{sec:sai}
-Vì lời giải được viết ra, có thể chỉ đúng dòng bị sai. Câu \texttt{twin117001\_16a} có đáp án yes nhưng lần huấn luyện thứ nhất của Qwen3-8B trả lời no. Trong bài này holoqi là V6.
+Vì lời giải được viết ra, có thể chỉ đúng dòng bị sai. Câu \texttt{hard126002\_30b} thuộc cặp khó, có đáp án no, nhưng lần huấn luyện thứ nhất của Qwen3-8B trả lời yes. Trong bài này nefa là $X$, phdo là V1, kyriho là V2 và dovo là V3.
 
 \nhan{Hai dòng mâu thuẫn trong cùng một lời giải}
 \begin{sai}
-Children: X: V4,Y; V1: V2; V2: none; V3: V1,V2,V4; V4: none; V5: X,V3,V6,V2; V6: Y; Y: none
+Descendants of X: X->V1; V1->Y; Y->none. So V1,Y.
 [...]
-V6 down: collider closed, chain free. Next V2 down. Queue: V2 down, V1 down, V2 down, V4 down
+Adjusting for V1: not a descendant of X. Ancestors of V1: V1<-X,V3; X<-V2; V3<-V2; V2<-none. Opened as colliders: V1,V2,V3,X.
+[...]
+Adjusting for V1 is valid, Y is not reached.
+Use the sum over V1 of P(V1) * (P(Y | X=1, V1) - P(Y | X=0, V1)).
 \end{sai}
 
-Bảng con ghi V6 có con là Y. Đúng ra dòng sau phải là \texttt{Next Y down}, rồi tới Y và loại phương án không hiệu chỉnh. Mô hình chép nhầm thành V2, bỏ lỡ lối cửa sau, kết luận hiệu thô hợp lệ và tính $0{,}39-0{,}74=-0{,}35$. Hiệu chỉnh đúng theo V6 cho $0{,}49\times0{,}10+0{,}51\times(-0{,}02)=0{,}0388$. Một lỗi tra bảng ở một dòng đã làm sai cả bài.
+Mô hình vừa ghi V1 là hậu duệ của $X$, rồi vài dòng sau lại viết V1 không phải hậu duệ. Lời giải mẫu ở chỗ này chỉ có một dòng, \texttt{V1 is a descendant of X, not valid}, rồi chuyển sang V3. Vì bỏ lỡ dòng đó, mô hình hiệu chỉnh theo V1. Phép tính $0{,}69\times0{,}14+0{,}31\times0{,}24$ cho $0{,}171$, mô hình nhân lệch một chút nên viết $0{,}173$, và cả hai đều dương. Hiệu chỉnh đúng theo V3 cho $0{,}62\times(-0{,}10)+0{,}38\times0=-0{,}062$. Hai kết quả trái dấu nên đáp án bị đảo.
+
+Đây là kiểu lỗi có thể gọi tên. Trên bộ xác nhận, công thức cuối hiệu chỉnh theo một hậu duệ của $X$ ở 42 trong 130 câu sai của Qwen3-8B và 28 trong 106 câu sai của Llama-3.1-8B, gộp ba lần huấn luyện. Ở gần như tất cả các câu đó, chính lời giải đã ghi biến ấy trong danh sách hậu duệ. Một kiểu lỗi thường gặp khác là dùng hiệu thô khi vẫn còn backdoor path, với 42 và 29 câu. Một thử nghiệm đang chạy cho mô hình học nhiều hơn các bước tìm kiếm ít gặp trong dữ liệu, trong đó có bước loại một hậu duệ, để xem lỗi thứ nhất có giảm không.
 
 \subsection{Kết quả của giai đoạn 3}
-\begin{figure}[H]\caption{Số cặp đúng cả hai câu của ba kiểu huấn luyện}\label{fig:kq}
+\begin{figure}[H]\caption{Số cặp đúng cả hai câu của ba kiểu huấn luyện trên bộ xác nhận}\label{fig:kq}
 \hinhve{fig_c_ketqua}
-\ghichu{Mỗi điểm là một lần huấn luyện. Đoạn thẳng là khoảng tin cậy 95\%, đường nét đứt là mức đoán ngẫu nhiên. Đây là số của lần đo cũ, đang chờ đo lại.}
+\ghichu{Mỗi điểm là một lần huấn luyện. Đoạn thẳng là khoảng tin cậy 95\%, đường nét đứt là mức đoán ngẫu nhiên, đường chấm là bộ chọn chỉ dùng số đếm trên đồ thị.}
 \end{figure}
 
-Trên cặp chính, mô hình viết tìm kiếm đúng 67, 78 và 81 cặp ở ba lần huấn luyện của Qwen3-8B, và 87, 84 và 55 cặp ở Llama-3.1-8B. Trung bình của cả hai mô hình đều là 75,3. Đối chứng nêu thẳng công thức tốt nhất chỉ đạt 24 và 28 cặp, đối chứng chỉ đáp án đạt 1 và 2 cặp.
+Trên cặp chính của bộ xác nhận, mô hình viết tìm kiếm đúng 80, 84 và 75 cặp ở ba lần huấn luyện của Qwen3-8B, và 86, 83 và 82 cặp ở Llama-3.1-8B. Đối chứng nêu thẳng công thức đúng 15 và 23 cặp ở Qwen3-8B, 26 và 31 cặp ở Llama-3.1-8B. Đối chứng chỉ học đáp án đúng 1 và 2 cặp. Tính trung bình, viết tìm kiếm hơn nêu thẳng công thức 60,7 và 55,2 điểm trên cặp chính, 65,3 và 47,0 điểm trên cặp khó.
 
-Chấm riêng từng bước cho biết lợi ích nằm ở đâu. Cả hai kiểu huấn luyện đều đọc đề và tính đúng từ 95\% trở lên. Khi đã đọc đúng đề, đối chứng chọn đúng công thức ở khoảng một nửa số câu, còn mô hình viết tìm kiếm chọn đúng ở 77,4\% và 94,7\%. Khác biệt nằm đúng ở phần mà đối chứng không được học.
+Chấm riêng từng bước cho biết lợi ích nằm ở đâu. Trên cặp chính, cả hai kiểu huấn luyện đều chép đúng đồ thị ở ít nhất 97,5\% số câu và tính đúng ở ít nhất 98,4\%. Khi đã đọc đúng đề, đối chứng chọn đúng công thức ở 51,3\% và 56,2\% số câu, còn mô hình viết tìm kiếm chọn đúng ở 90,7\% và 91,7\%. Khác biệt nằm đúng ở phần mà đối chứng không được học.
 
-Trên 107 câu CLADDER hỏi về việc chọn biến, mô hình viết tìm kiếm đúng 100\% và 99,1\%, đối chứng đúng 52,3\% và 45,8\%. Với câu 20859 ở mục~\ref{sec:cladder}, hai bài làm của Qwen3-8B như sau.
+Câu đồng thuận cho thấy vì sao phải dùng cặp song sinh. Ở đó hiệu thô đã có cùng dấu với đáp án, và đối chứng đúng 98,7\% với Qwen3-8B, 100\% với Llama-3.1-8B, còn nhỉnh hơn mô hình viết tìm kiếm. Nếu chỉ báo cáo các câu này, người đọc sẽ tưởng đối chứng suy luận rất tốt.
+
+Trên CLADDER cũng phải tách theo loại câu. Ở 107 câu hỏi về việc chọn biến, mô hình viết tìm kiếm đúng từ 94,4\% đến 100,0\%, đối chứng đúng từ 41,1\% đến 57,9\%. Ở 553 câu còn lại, dạng câu hỏi thường đã đủ để biết công thức, nên phép tìm kiếm không giúp thêm. Với Llama-3.1-8B hai cách ngang nhau. Với Qwen3-8B, mô hình viết tìm kiếm kém đối chứng 5,0 điểm, phần lớn do đọc sai đề ở câu counterfactual, chẳng hạn chép phép \emph{và} trong phương trình thành phép \emph{hoặc}. Trong 83 câu loại này mà ba lần huấn luyện trả lời sai, 68 câu đã sai từ phần đọc đề. Đối chứng được học gấp ba số câu nên có thể đọc các dạng này quen hơn. Cộng cả 660 câu, mô hình viết tìm kiếm đúng 89,4\% với Qwen3-8B và 90,7\% với Llama-3.1-8B, đối chứng đúng 87,2\% và 82,5\%. 
+
+Với câu 20859 ở mục~\ref{sec:cladder}, một câu thuộc nhóm thứ nhất, hai bài làm của Qwen3-8B như sau.
 
 \nhan{Mô hình viết tìm kiếm, đúng}
 \begin{ra}
@@ -652,15 +663,17 @@ Method 1 is valid and Method 2 is not.
 Answer: yes
 \end{sai}
 
-\subsection{Lỗi ký tự xuống dòng và lý do phải đo lại}\label{sec:loi}
-Ở 400 câu chỉ học đọc đề, lời giải mẫu phải kết thúc bằng dấu xuống dòng sau câu \texttt{Asked}. Mã huấn luyện cũ cắt mất dấu này và thay bằng tín hiệu kết thúc. Mô hình vì vậy không học được rằng sau câu đó phải xuống dòng để bắt đầu tìm kiếm. Trên đồ thị lớn, nó có lúc viết tiếp ngay trên cùng dòng, như ở câu \texttt{twin117001\_43a}:
+\subsection{Lỗi ký tự xuống dòng và lần huấn luyện lại}\label{sec:loi}
+Lần huấn luyện đầu tiên có một lỗi trong dữ liệu. Ở 400 câu chỉ học đọc đề, lời giải mẫu phải kết thúc bằng dấu xuống dòng sau câu \texttt{Asked}. Mã huấn luyện cũ cắt mất dấu này và thay bằng tín hiệu kết thúc, nên mô hình không học được rằng sau câu đó phải xuống dòng để bắt đầu tìm kiếm. Trên đồ thị lớn, nó có lúc viết tiếp ngay trên cùng dòng, như ở câu \texttt{twin117001\_43a}:
 
 \begin{sai}
 Asked: effect of X on Y, is it below 0. Asked 0.41 - 0.71 = -0.30. -0.30 is below 0. Asked below 0, so yes.
 Answer: yes
 \end{sai}
 
-Phần tìm kiếm bị bỏ qua hoàn toàn và mô hình rơi về hiệu thô. Ở lần huấn luyện thứ nhất của Qwen3-8B, 29 trên 200 câu của cặp chính không có phần tìm kiếm, và chỉ 13 trong 29 câu đó đúng. Ở 171 câu còn lại, mô hình đúng 152 câu. Lỗi này phù hợp với việc thiếu dấu xuống dòng nhưng chưa phải bằng chứng chắc chắn, vì đồ thị lớn vốn cũng khó hơn. Cách duy nhất để biết là huấn luyện lại cả hai cách với dữ liệu đã sửa, rồi chấm trên cặp mới. Hai lần huấn luyện đầu với dữ liệu đã sửa đã xong và đã qua bước kiểm tra trung gian. Phần chấm chính thức chờ quota GPU ngày 02/01/2027.
+Phần tìm kiếm bị bỏ qua hoàn toàn và mô hình rơi về hiệu thô. Lỗi có ở cả phương pháp lẫn đối chứng nêu thẳng công thức, và chỉ được phát hiện sau khi chấm trên bộ so sánh. Cách xử lý gồm ba việc: sửa dữ liệu, huấn luyện lại cả mười mô hình của hai cách này từ đầu, rồi sinh bộ xác nhận mới và ghi giả thuyết trước khi chấm. Đối chứng chỉ học đáp án không có phần đọc đề trong lời giải nên không mắc lỗi và được giữ nguyên.
+
+Kết luận không đổi. Trên cùng các cặp chính của bộ so sánh, viết tìm kiếm hơn nêu thẳng công thức 56,3 điểm ở cả hai mô hình trước khi sửa. Sau khi sửa, mức hơn là 65,3 điểm ở Qwen3-8B và 50,8 điểm ở Llama-3.1-8B. Các lần huấn luyện trên cặp chính cũng gần nhau hơn: trước đó Llama-3.1-8B cho 87, 84 rồi 55 cặp, giờ là 87, 83 và 80.
 
 \section{Cách đọc các con số trong báo cáo}
 \subsection{Cặp đúng là thước đo khắt khe hơn accuracy}
@@ -683,9 +696,9 @@ Suy luận đúng từ đồ thị & 100\% & 100\% \\
 Vì thế 4 đến 10 cặp trên 100 của mô hình chưa huấn luyện \emph{thấp hơn} tung đồng xu. Con số thấp hơn ngẫu nhiên cho thấy mô hình sai có hệ thống, tức thường trả lời hai câu như nhau. Đo trực tiếp, bốn mô hình cho cùng một đáp án ở 68,0\% đến 86,5\% số cặp.
 
 \subsection{Khoảng tin cậy đo sai số do chọn câu hỏi}
-Cách viết 67,0 [58,0; 76,0] nghĩa là đúng 67 trên 100 cặp, và tỷ lệ thật tính trên mọi cặp cùng kiểu nhiều khả năng nằm trong khoảng 58\% đến 76\%. Bộ 100 cặp chỉ là một mẫu, nên con số 67 có sai số do chọn mẫu. Khoảng này được tính bằng bootstrap: bốc lại 100 cặp từ chính 100 cặp đó, cho phép trùng, tính lại điểm, làm 4000 lần rồi lấy khoảng chứa 95\% ở giữa. Khi so hai cách làm, báo cáo tính hiệu trên từng cặp trước rồi mới bốc lại. Hiệu có cận dưới lớn hơn 0 thì được xem là khác biệt rõ.
+Cách viết 80,0 [72,0; 88,0] nghĩa là đúng 80 trên 100 cặp, và tỷ lệ thật tính trên mọi cặp cùng kiểu nhiều khả năng nằm trong khoảng 72\% đến 88\%. Bộ 100 cặp chỉ là một mẫu, nên con số 80 có sai số do chọn mẫu. Khoảng này được tính bằng bootstrap: bốc lại 100 cặp từ chính 100 cặp đó, cho phép trùng, tính lại điểm, làm 4000 lần rồi lấy khoảng chứa 95\% ở giữa. Khi so hai cách làm, báo cáo tính hiệu trên từng cặp trước rồi mới bốc lại. Hiệu có cận dưới lớn hơn 0 thì được xem là khác biệt rõ.
 
-Khoảng tin cậy này không bao gồm dao động giữa các lần huấn luyện. Llama-3.1-8B cho 87, 84 rồi 55 cặp với cùng dữ liệu, chỉ khác số ngẫu nhiên khởi đầu. Do đó báo cáo luôn ghi riêng từng lần huấn luyện.
+Khoảng tin cậy này không bao gồm dao động giữa các lần huấn luyện. Trên cặp khó của bộ xác nhận, Llama-3.1-8B cho 91, 79 rồi 73 cặp với cùng dữ liệu, chỉ khác số ngẫu nhiên khởi đầu. Do đó báo cáo huấn luyện phương pháp ba lần, đối chứng hai lần, rồi ghi cả từng lần lẫn trung bình.
 
 \subsection{Bốn thước đo và đơn vị của chúng}
 \begin{table}[H]\centering\small
@@ -695,7 +708,7 @@ Khoảng tin cậy này không bao gồm dao động giữa các lần huấn lu
 Bộ & Đơn vị & Ví dụ đọc số \\
 \midrule
 Cặp chính, cặp khó & phần trăm số cặp đúng cả hai câu & 50,0 nghĩa là đúng trọn 50 trên 100 cặp \\
-Câu đồng thuận & phần trăm số câu đúng & 97,3 nghĩa là đúng 73 trên 75 câu \\
+Câu đồng thuận & phần trăm số câu đúng & 96,0 nghĩa là đúng 72 trên 75 câu \\
 CLADDER & phần trăm số câu đúng & 88,6 nghĩa là đúng khoảng 585 trên 660 câu \\
 CauSciBench & phần trăm số bài lệch không quá 5\% & 70,3 nghĩa là đúng 78 trên 111 bài \\
 \bottomrule
@@ -707,17 +720,17 @@ CauSciBench & phần trăm số bài lệch không quá 5\% & 70,3 nghĩa là đ
 
 \textbf{Mỗi câu chỉ cần hiệu chỉnh nhiều nhất một biến.} Bản thử với hai biến chưa đạt ngưỡng đã đăng ký.
 
-\textbf{Collider bias vẫn yếu.} Trong 660 câu CLADDER có 15 câu thuộc loại này, và hai mô hình chỉ đúng 4 và 3 câu. Trong 1700 câu có lời giải đầy đủ của tập huấn luyện chỉ có 30 câu loại đó, nên thiếu ví dụ là một nguyên nhân có thể.
+\textbf{Kết quả ở câu collider bias chưa ổn định.} Trong 660 câu CLADDER có 15 câu thuộc loại này, và số câu đúng của mô hình viết tìm kiếm dao động rất mạnh, từ 1 đến 15 câu tùy lần huấn luyện. Trong 1700 câu có lời giải đầy đủ của tập huấn luyện chỉ có 30 câu loại đó, nên thiếu ví dụ là một nguyên nhân có thể.
 
-\textbf{Một phần kết quả có thể đến từ mẹo.} Một bộ phân loại chỉ nhìn số cha, số con của từng biến mà không tìm kiếm cũng đạt 74 cặp chính và 61 cặp khó. Báo cáo vì vậy nói rằng viết tìm kiếm giúp mô hình chọn đúng hơn đối chứng, không nói rằng mô hình chắc chắn đã thực thi thuật toán.
+\textbf{Trên cặp chính, một phần điểm không cần tìm kiếm.} Một bộ chọn chỉ nhìn số cha, số con của từng biến cũng đạt 79 cặp chính, ngang với mô hình viết tìm kiếm. Trên cặp khó nó chỉ đạt 64 cặp, kém mô hình 13,3 điểm ở Qwen3-8B và 17,0 điểm ở Llama-3.1-8B. Khi trình bày, bằng chứng rằng mô hình dùng cấu trúc đồ thị phải lấy từ cặp khó.
 
-\textbf{Fine-tune làm giảm khả năng khác.} Trên 256 câu toán của MATH-500, Qwen3-8B giảm từ 84,0\% xuống 67,2\% sau khi huấn luyện. Phép đo này chưa chạy hết 500 câu. Adapter tháo ra được nên có thể chỉ bật khi gặp câu hỏi nhân quả.
+\textbf{Fine-tune làm giảm khả năng khác.} Trên 500 câu toán của MATH-500, Qwen3-8B giảm từ 82,0\% xuống 63,4\% và Llama-3.1-8B giảm từ 48,0\% xuống 22,2\% sau khi huấn luyện. Khoảng bảy phần mười số lời giải toán mở đầu bằng \texttt{Let X}, tức mô hình áp mẫu lời giải nhân quả vào bài toán thường. Adapter tháo ra được nên có thể chỉ bật khi gặp câu hỏi nhân quả. Hướng đang thử là trộn thêm hội thoại thông thường vào dữ liệu huấn luyện để mức giảm này nhỏ đi.
 
 \section{Những điểm thầy cô có thể hỏi}
 \hoi{Phần mới của luận văn nằm ở đâu.}{Backdoor criterion, thuật toán dò đồ thị, LoRA và việc huấn luyện trên execution trace đều đã có trước. Phần của luận văn là ba thứ: bộ cặp song sinh cùng phân phối dùng để đo việc sử dụng đồ thị, chuỗi can thiệp định vị bước hỏng, và phép so sánh có đối chứng cho thấy viết ra phép tìm kiếm giúp nhiều hơn học gấp ba số câu có công thức đúng.}
-\hoi{Đã có chương trình giải đúng thì vẫn cần dạy mô hình.}{Chương trình cần đầu vào được chép hoàn hảo, và 58a cho thấy sót một dòng là hỏng. Trên cặp chính, chương trình ghép với mô hình chưa huấn luyện đúng 50 và 19 cặp, thấp hơn mô hình đã huấn luyện tự làm. Tuy nhiên, nếu cho chương trình nhận bản chép của mô hình đã huấn luyện thì nó đúng 95 đến 98 cặp, cao hơn mô hình tự làm. Vì vậy luận văn không nói mô hình giỏi hơn chương trình. Điều được chứng tỏ là một mô hình ngôn ngữ học được bước suy luận này mà không cần công cụ khi trả lời.}
+\hoi{Đã có chương trình giải đúng thì vẫn cần dạy mô hình.}{Chương trình cần đầu vào được chép hoàn hảo, và 58a cho thấy sót một dòng là hỏng. Trên cặp chính, chương trình ghép với mô hình chưa huấn luyện đúng 50 và 19 cặp, thấp hơn mô hình đã huấn luyện tự làm. Tuy nhiên, nếu cho chương trình nhận bản chép của mô hình đã huấn luyện thì nó đúng 95 đến 99 cặp, cao hơn mô hình tự làm. Vì vậy luận văn không nói mô hình giỏi hơn chương trình. Điều được chứng tỏ là một mô hình ngôn ngữ học được bước suy luận này mà không cần công cụ khi trả lời.}
 \hoi{Mô hình không chỉ thuộc lòng.}{Lời giải tìm kiếm trong tập huấn luyện chỉ có ở đồ thị không quá 6 biến, còn đề thi có 7 đến 9 biến với tên biến khác. Với CLADDER, đồ thị nào có cùng hình dạng với đồ thị trong bộ đó cũng bị loại khỏi dữ liệu huấn luyện.}
-\hoi{Đối chứng thua không phải vì học ít.}{Nó học 6300 câu so với 2100 câu, có cùng phần đọc đề, công thức và phép tính. Ở lần huấn luyện thứ nhất nó còn đúng 97,3\% câu đồng thuận trên cả hai mô hình, nên nó không phải một mô hình huấn luyện hỏng.}
+\hoi{Đối chứng thua không phải vì học ít.}{Nó học 6300 câu so với 2100 câu, có cùng phần đọc đề, công thức và phép tính. Trên câu đồng thuận của bộ xác nhận, nó còn đúng 98,7\% với Qwen3-8B và 100\% với Llama-3.1-8B, nên nó không phải một mô hình huấn luyện hỏng.}
 \hoi{Có hai mô hình vì cần xem kết quả có lặp lại.}{Qwen và Llama do hai nhóm khác nhau phát triển. Kết luận chỉ được nêu chung khi đúng ở cả hai. Mỗi mô hình khi dùng thì hoạt động một mình.}
 \hoi{Tên biến vô nghĩa là có chủ ý.}{Dùng tên thật như thuốc và bệnh thì mô hình có thể đoán bằng kiến thức có sẵn, và phép đo không còn cho biết nó có đọc đồ thị hay không.}
 
@@ -755,9 +768,10 @@ Sinh cặp song sinh, viết lời giải mẫu & \texttt{hgcd/alltrace.py}, cá
 Huấn luyện & \texttt{hgcd/distill.py} \\
 Phép thử giai đoạn 1 và đọc đề giai đoạn 2 & \texttt{hgcd/threestage.py} \\
 Đặc tả cho bảng số liệu và bước kiểm & \texttt{hgcd/causci.py}, \texttt{hgcd/designcheck.py} \\
-Câu hỏi và đáp án & \texttt{results/synth/r118\_input.json.gz} \\
+Câu hỏi và đáp án của bộ so sánh & \texttt{results/synth/r118\_input.json.gz} \\
+Bộ xác nhận & sinh bằng \texttt{tools/sealed\_r126.py} \\
 Bài làm của mô hình chưa huấn luyện & \texttt{results/r118/}, \texttt{results/r120/} \\
-Bài làm của mô hình đã huấn luyện & \raggedright\texttt{results/r117/}, \texttt{results/r119/}, \texttt{results/r123/}, \texttt{results/sealed\_r116/}\arraybackslash \\
+Bài làm của mô hình đã huấn luyện & \raggedright\texttt{results/r126/}, \texttt{results/r128/}, \texttt{results/r119/}\arraybackslash \\
 Giả thuyết và kết luận từng vòng & \texttt{REVIEW.md} \\
 Tính lại mọi phép tính trong tài liệu này & \texttt{docs/giai\_thich/kiem\_so.py} \\
 \bottomrule

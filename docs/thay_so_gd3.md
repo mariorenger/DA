@@ -1,5 +1,7 @@
 # Thay số giai đoạn 3 sau khi huấn luyện lại
 
+Đã làm xong lúc 15:03 UTC ngày 02/01/2027: bốn bản nháp đã thay vào bản chính, các tệp `_moi` không còn. Phần dưới giữ lại để tra cứu.
+
 Dùng khi `results/r126` và `results/r128` đã đủ. Lập ngày 02/01/2027, trước khi có đầu ra nào. Số dòng theo `docs/bao_cao_huong/bao_cao.tex` ở commit d7371b2.
 
 ## Thứ tự làm

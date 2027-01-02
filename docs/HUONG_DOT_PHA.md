@@ -198,3 +198,8 @@ Huấn luyện lại từ dữ liệu đã sửa lỗi, chấm trên 100 cặp c
 Ba điều phải viết cạnh kết quả này. Ở cặp khó, `local` hơn bộ phân loại dựa trên số đếm của đồ thị 13,3 [2,0; 24,7] và 17,0 [6,3; 27,7], nhưng ở cặp chính thì ngang. Với Qwen3-8B, `local` chưa hơn rõ quy tắc đơn giản tốt nhất ở cặp chính, +8,7 [-1,3; 19,3]. Đồ thị trong các cặp này là tổng hợp và cho sẵn trong đề.
 
 Mức sẵn sàng cho bài A*: lần chạy đã sửa lỗi không còn thiếu. Còn thiếu cách giữ khả năng chung sau fine-tune (Round 129) và dữ liệu thật cho giai đoạn 3.
+
+## Cập nhật 02/01/2027, 15:03 UTC: Round 128 đủ, báo cáo đã dùng số của lần huấn luyện đã sửa
+H-128a và H-128b đạt ở cả hai mô hình. Trên CLADDER, mức hơn nằm đúng ở 107 câu hỏi về việc chọn biến: +39,4 [30,1; 48,9] ở Qwen3-8B và +54,5 [42,1; 66,5] ở Llama-3.1-8B. Tính cả 660 câu thì Llama hơn 8,2 [4,8; 11,8], còn Qwen3-8B hơn 2,2 [−0,8; 5,7], chưa đủ để kết luận, vì kém 5,0 điểm ở 553 câu còn lại. Khi công thức được viết sẵn, mô hình đã fine-tune đi theo công thức ở 97,0% đến 100% số câu, nên chỗ khác nhau giữa phương pháp và đối chứng là bước chọn công thức.
+
+Còn thiếu để thành bài A*: giữ được khả năng chung sau fine-tune (Round 129 đang chạy), và dữ liệu thật cho giai đoạn 3.
