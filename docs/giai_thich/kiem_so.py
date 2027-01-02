@@ -30,6 +30,9 @@ so("58a theo gizuqi", .61 * (.80 - .59) + .39 * (.12 - .18), .1047)
 so("58a hiệu thô", .35 - .51, -.16)
 so("16a theo V6", .49 * (.97 - .87) + .51 * (.21 - .23), .0388)
 so("16a hiệu thô", .39 - .74, -.35)
+so("hard 30b theo V1", hc(.31, .63, .65, .49, .41), .171)
+so("hard 30b theo V3, đúng", hc(.38, .78, .27, .88, .27), -.062)
+so("đồng thuận 96,0% của 75", 72 / 75 * 100, 96.0, .05)
 so("mẫu huấn luyện", hc(.06, .35, .33, .40, .50), -.0572)
 so("52 trung bình hai nhóm", 15.271 - 7.755, 7.516, .001)
 so("52 lệch so với đáp án mẫu, %", (3.953 - 3.786) / 3.953 * 100, 4.2, .05)
@@ -42,7 +45,7 @@ so("đồng thuận 97,3% của 75", 73 / 75 * 100, 97.3, .05)
 # Từng dòng trong khung trích phải có nguyên văn trong dữ liệu đã lưu.
 kho = []
 for f in glob.glob(R + "/results/**/*.gz", recursive=True) + glob.glob(R + "/results/**/*.json*", recursive=True):
-    if any(k in f for k in ("r118", "r120", "r117", "r119", "r123", "r116", "r115", "causci", "cladder", "synth", "r99", "R99")):
+    if any(k in f for k in ("r118", "r120", "r117", "r119", "r123", "r126", "r128", "r116", "r115", "causci", "cladder", "synth", "r99", "R99")):
         try:
             t = (gzip.open(f, "rt") if f.endswith(".gz") else open(f)).read()
         except Exception:
@@ -51,7 +54,7 @@ for f in glob.glob(R + "/results/**/*.gz", recursive=True) + glob.glob(R + "/res
 if len(sys.argv) > 1:
     kho += [open(p).read().replace("\\n", "\n") for p in sys.argv[1:]]
 kho = "\n".join(kho)
-tex = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "giai_thich.tex")).read()
+tex = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("TEX", "giai_thich.tex"))).read()
 n = thieu = 0
 for m in re.finditer(r"\\begin\{(vao|ra|sai|ct|Verbatim)\}(?:\[.*\])?\n(.*?)\\end\{\1\}", tex, re.S):
     for d in m.group(2).split("\n"):
