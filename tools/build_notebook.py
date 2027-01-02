@@ -1673,6 +1673,23 @@ def r127():
 
 
 NOTEBOOKS.update(r127())
+
+
+def r128():
+    """Round 128: the corrected adapters of Round 126 on the question sets that Round 126 does not score, inference only. A = local seeds 0 and 1 (stage A of Round 126), B = local seed 2 (stage B), C = direct3 (stage C)."""
+    import hashlib, gzip
+    f = os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"); S = hashlib.sha256(gzip.open(f, "rb").read()).hexdigest() if os.path.exists(f) else "missing"; out = {}
+    for m, name in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct")):
+        def job(tag, arm, s, *extra):
+            d = f"/kaggle/input/**/alltrace_at126_{m}_{arm}_s{s}"; return (f"{tag}_{m}_{arm}_s{s}", name, "alltrace", ("--load_in_4bit", "--bs", "16", "--seed", "0", "--fmt", "local" if arm == "local" else "direct", "--adapter_glob", d + "/adapter/adapter_config.json") + extra)
+        P = lambda arm, s: ("--saved_items", f"/kaggle/input/**/alltrace_at126_{m}_{arm}_s{s}/items_big.csv*", "--pairs_file", "twin_sealed_r117.jsonl", "--pairs_sha", S); C = ("--cladder_from", "440", "--cladder_n", "660")
+        sets = lambda arm, s: job("s128", arm, s, *P(arm, s), "--sets", "hard,agree", "--cladder_n", "0"); cl = lambda arm, s: job("c128", arm, s, *C); forced = lambda arm, s: job("f128", arm, s, "--forced", *P(arm, s), "--cladder_n", "0")
+        for k, arm in (("A", "local"), ("C", "direct3")): out[f"R128{k}_{m}"] = {"g": {"0": [sets(arm, 0), cl(arm, 0), forced(arm, 0)], "1": [sets(arm, 1), cl(arm, 1)]}}
+        out[f"R128B_{m}"] = {"g": {"0": [sets("local", 2)], "1": [cl("local", 2)]}}
+    return {k: repr(v) for k, v in out.items()}
+
+
+NOTEBOOKS.update(r128())
 NOTEBOOKS["R125P"] = repr({"g": {"0,1": [(f"s125_{m}", n, "selfsample", ("--k", "8", "--first", "200", "--step", "50", "--hours", "0.7")) for m, n in (("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct"), ("q3", "Qwen/Qwen3-8B"))]}})
 
 
@@ -1728,7 +1745,7 @@ def build_one(name, phases):
         meta = open(os.path.join(ROOT, "data", "causci", "synthetic_input.json")).read()
         cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('data/causci', exist_ok=True)\n"
                                           f"open('data/causci/synthetic_input.json', 'w').write({meta!r})"))
-    if name.startswith(("R119_a", "R121", "R123", "R124")):                                    # the opened Round 117 pairs, unpacked next to the package
+    if name.startswith(("R119_a", "R121", "R123", "R124", "R128")):                                    # the opened Round 117 pairs, unpacked next to the package
         import base64
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, gzip\nopen('twin_sealed_r117.jsonl', 'wb').write(gzip.decompress(base64.b64decode('{blob}')))"))

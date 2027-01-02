@@ -571,3 +571,7 @@ Script `tools/case_study/review_antigravity/v2_check.py`, bộ chấm gốc, 47 
 - `docs/giai_thich/giai_thich.pdf`, 20 trang: đi theo cặp `twin117001_75` qua cả ba giai đoạn, trích nguyên văn đầu vào và đầu ra của từng mô hình, thêm ví dụ ATT (2a), lỗi đọc đề (58a), lỗi tra bảng (16a), bỏ qua tìm kiếm (43a), hai bài CauSciBench (52, 124), câu CLADDER 20859.
 - `docs/giai_thich/kiem_so.py` tính lại 19 phép tính (khớp hết) và dò các dòng trích trong file kết quả. 12 dòng không dò được là lời nhắc và đặc tả được xuống dòng lại, đã đối chiếu tay.
 - Số giai đoạn 3 trong tài liệu là số cũ, cần thay sau Round 126 cùng lúc với báo cáo và slide.
+
+### 02/01/2027, quota tuần mới
+- 00:13 UTC. Đẩy bốn kernel Round 126: R126B_q3 (nguyenpn), R126B_llama (ngpnguyen), R126C_q3 (m81extend), R126C_llama (mario123475). Notebook lấy đúng bản ở commit 0022bd3, mã md5 khớp. 00:15 UTC đẩy phần còn lại của MATH-500: `m81extend/math500-r126-q3-2`, `ngpnguyen/math500-r126-llama`. Quota bốn tài khoản trước khi đẩy là 0 giờ đã dùng.
+- Thấy khoảng trống: Round 126 không chấm adapter đã sửa trên cặp khó, câu đồng thuận cũ, CLADDER và phép thay công thức, nên bảng ba giai đoạn sẽ trộn số trước và sau khi sửa. Đăng ký Round 128 (chỉ suy luận, khoảng 9 giờ kernel mỗi mô hình), viết `tools/analyze_r128.py` và sáu notebook. Chạy thử trên CPU bằng mô hình giả từ chính notebook: đúng đường dẫn, đúng bộ câu, 660 câu CLADDER trùng thứ tự Round 116. Bộ phân tích chạy trên đầu ra cũ cho lại đúng các số đang có trong báo cáo.
