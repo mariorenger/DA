@@ -9,6 +9,12 @@ def renamed(raw): return extra(raw, OLD) & ~extra(raw)      # the sentence is co
 RUNS = [(f"{n} {a} seed {s}", p) for n, a, s, p in [("Qwen3-8B", "local", 0, "r117/alltrace_s117_q3_local"), ("Qwen3-8B", "local", 1, "r123/alltrace_s123_q3_local_s1*"), ("Qwen3-8B", "local", 2, "r123/alltrace_s123_q3_local_s2*"), ("Qwen3-8B", "direct3", 0, "r117/alltrace_s117_q3_direct3"), ("Qwen3-8B", "direct3", 1, "r123/alltrace_s123_q3_direct3_s1*"),
     ("Llama", "local", 0, "r117/alltrace_s117_llama_local"), ("Llama", "local", 1, "r123/alltrace_s123_llama_local_s1*"), ("Llama", "local", 2, "r123/alltrace_s123_llama_local_s2*"), ("Llama", "direct3", 0, "r117/alltrace_s117_llama_direct3"), ("Llama", "direct3", 1, "r123/alltrace_s123_llama_direct3_s1*")]]
 if __name__ == "__main__":
+    import stage3_runs as S3
+    if S3.which() == "new":      # corrected runs, all sets
+        for m in ("q3", "llama"):
+            for a, S in S3.RUNS.items():
+                for i in S: print(m, a, i, "; ".join(f"{n} {100 * float(extra(pd.read_csv(S3.path(m, a, i, n)).raw).mean()):.1f}%" for n in ("sealed_main", "sealed_hard", "main", "hard")))
+        sys.exit()
     for n, p in RUNS:
         o = []
         for s in ("main", "hard"):
