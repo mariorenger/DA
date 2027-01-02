@@ -122,3 +122,29 @@ Lập ngày 29/12/2026 khi dọn bốn tài khoản; cột Xử lý đã đối 
 | nguyenpn/llm-causal-r123l | giữ theo quyết định của người dùng 29/12, còn trọng số đã huấn luyện | `notebooks/run_R123_llama.ipynb` |
 | nguyenpn/llm-causal-r126a-q3 | giữ | `notebooks/run_R126A_q3.ipynb` |
 | nguyenpn/tpu-look-b | giữ | `notebooks/kaggle_as_run/m81extend__tpu-look-c.ipynb.gz` |
+
+Kernel đẩy sau ngày 29/12/2026, lấy theo sổ GPU ngày 02/01/2027:
+
+| Kernel | Xử lý | Mã đã lưu |
+|---|---|---|
+| m81extend/llm-causal-r126c-q3 | giữ | `notebooks/run_R126C_q3.ipynb` |
+| mario123475/llm-causal-r126c-llama | giữ | `notebooks/run_R126C_llama.ipynb` |
+| nguyenpn/llm-causal-r126b-q3 | giữ | `notebooks/run_R126B_q3.ipynb` |
+| ngpnguyen/llm-causal-r126b-llama | giữ | `notebooks/run_R126B_llama.ipynb` |
+| m81extend/math500-r126-q3-2 | giữ | ghi trong `docs/gpu_budget.md` |
+| ngpnguyen/math500-r126-llama | giữ | ghi trong `docs/gpu_budget.md` |
+| nguyenpn/llm-causal-r128a-q3 | giữ | `notebooks/run_R128A_q3.ipynb` |
+| ngpnguyen/llm-causal-r128a-llama | giữ | `notebooks/run_R128A_llama.ipynb` |
+| m81extend/llm-causal-r129g-q3 | giữ | `notebooks/run_R129G_q3.ipynb` |
+| mario123475/llm-causal-r129g-llama | giữ | `notebooks/run_R129G_llama.ipynb` |
+| mario123475/llm-causal-r129g2-llama | giữ | `notebooks/run_R129G2_llama.ipynb` |
+| mario123475/llm-causal-r128c-llama | giữ | `notebooks/run_R128C_llama.ipynb` |
+| mario123475/llm-causal-r129g3-llama | giữ | `notebooks/run_R129G3_llama.ipynb` |
+| mario123475/llm-causal-r129a-llama | giữ | `notebooks/run_R129A_llama.ipynb` |
+| ngpnguyen/llm-causal-math500-llama-3 | giữ | ghi trong `docs/gpu_budget.md` |
+| m81extend/llm-causal-r128c-q3 | giữ | `notebooks/run_R128C_q3.ipynb` |
+| ngpnguyen/llm-causal-r128b-llama | giữ | `notebooks/run_R128B_llama.ipynb` |
+| nguyenpn/llm-causal-r128b-q3 | giữ | `notebooks/run_R128B_q3.ipynb` |
+| m81extend/llm-causal-r129g2-q3 | giữ | `notebooks/run_R129G2_q3.ipynb` |
+| m81extend/llm-causal-r129a-q3 | giữ | `notebooks/run_R129A_q3.ipynb` |
+| nguyenpn/llm-causal-r127a-q3 | giữ | `notebooks/run_R127A_q3.ipynb` |
