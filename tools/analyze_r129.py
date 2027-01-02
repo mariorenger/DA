@@ -4,7 +4,7 @@ import glob, gzip, json, os, pickle, re, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd
 import score_math500 as M, analyze_r126 as R
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "results/r129"; R.ROOT = "results/r126"; rng = np.random.default_rng(129); m5 = "results/math500/math500_"
-BEFORE = dict(q3=[m5 + "q3_before.json.gz", m5 + "q3_before_2.json.gz"], llama=[m5 + "llama_before.json.gz"]); LOCAL = dict(q3=[m5 + "q3_after.json.gz", m5 + "q3_after_2.json.gz"], llama=[m5 + "llama_after.json.gz", m5 + "llama_after_2.json.gz"])
+BEFORE = dict(q3=[m5 + "q3_before.json.gz", m5 + "q3_before_2.json.gz"], llama=[m5 + "llama_before.json.gz"]); LOCAL = dict(q3=[m5 + "q3_after.json.gz", m5 + "q3_after_2.json.gz"], llama=[m5 + "llama_after.json.gz", m5 + "llama_after_2a.json.gz", m5 + "llama_after_2b.json.gz"])
 def boot(v): b = v[rng.integers(0, len(v), (10000, len(v)))].mean(1); return 100 * v.mean(), 100 * np.quantile(b, .025), 100 * np.quantile(b, .975)
 def mixed(m, s): g = glob.glob(f"{ROOT}/alltrace_t129_{m}_mix_s{s}/summary.json"); t = json.load(open(g[0]))["train"] if g else None; return bool(t) and t["steps"] == t["planned"]
 def look(F):          # how the outputs are written: opening of the training form, cut at the limit, mean length
