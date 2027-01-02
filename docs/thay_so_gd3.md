@@ -62,3 +62,9 @@ Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0
 
 ## Chạy thử trước khi có Round 128 (02/01/2027, 10:30 UTC)
 `sealed_table.py`, `r123_rule.py`, `r118_steps.py`, `r117_search_lines.py`, `make_figs.py` chạy được trên đầu ra thật của Round 126; hình `fig_c_ketqua`, `fig_c_babuoc` và bảng `tab_sealed` đã biên dịch thử và xem bằng mắt. Sửa hai lỗi: thứ tự 75 câu đồng thuận, và một bài viết tên biến dạng "V8 = y = xerizu" (tính là đọc sai). `r126_artifact.py`, `r123_reference.py`, `cl660_types.py` còn chờ tệp của Round 128. Cặp để khớp bộ chọn đã có sẵn: `L1.jsonl` đến `L4.jsonl`, sinh lại bằng lệnh ở đầu `tools/r126_refs.py`. Bảng được nạp bằng `\dongbang\input{tab_sealed}`. Khi biên dịch thử không chuyển hướng nhật ký vào `<tên>.out`, vì hyperref dùng tên đó.
+
+## Bản nháp đã viết sẵn (02/01/2027)
+`docs/bao_cao_huong/bao_cao_moi.tex` là báo cáo với giai đoạn 3 viết lại theo lần huấn luyện đã sửa. Mọi số của bộ xác nhận, ba bước, phần tìm kiếm, hai cách chọn không cần tìm kiếm và MATH-500 đã là số cuối. Chỗ còn chờ nằm trong lệnh `\cho{...}`, in chữ đỏ; `grep -c 'cho{' bao_cao_moi.tex` cho biết còn bao nhiêu. Từ giờ chỉ sửa `bao_cao_moi.tex`, không sửa `bao_cao.tex`. Khi đủ tệp của Round 128:
+1. Chạy `stage3_all.sh` (tự sinh `tab_ctloai.tex`, `tab_master.tex`, hình), điền các chỗ `\cho`, bỏ lệnh `\cho` khỏi phần đầu tệp.
+2. `git mv -f bao_cao_moi.tex bao_cao.tex`, biên dịch, `check_report.py`, `style_report.py`, `stale_stage3.py`, xem ảnh từng trang.
+3. Các số mới đã có nguồn ở cuối `so_lieu.csv`.
