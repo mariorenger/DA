@@ -5,7 +5,8 @@ import numpy as np, pandas as pd
 import master_table as M, stage3_runs as S3
 P = [json.loads(l) for l in gzip.open("results/synth/twin_sealed_r126.jsonl.gz", "rt")]; REF = json.load(open("results/synth/r126_refs.json")); SETS = ("main", "hard", "agree"); N = {"local": "Viết tìm kiếm", "direct3": "Nêu thẳng công thức", "ans": "Chỉ đáp án"}
 def value(f, s):
-    x = pd.read_csv(f); k = [p["id"] for p in P if p["set"] == s]; assert [q[:-1] for q in x.key[:len(k)]] == k; x["ok"] = x.pred == x.gold; return M.unit(x, s)[0]
+    x = pd.read_csv(f); k = [p["id"] for p in P if p["set"] == s]; x = x if s != "agree" else x.assign(i=[k.index(q[:-1]) for q in x.key]).sort_values("i", ignore_index=True)          # the easy questions are saved by kind of question
+    assert [q[:-1] for q in x.key[:len(k)]] == k; x["ok"] = x.pred == x.gold; return M.unit(x, s)[0]
 if __name__ == "__main__":
     assert S3.which() == "new"; out = []; T = {}
     for m in M.MODELS:

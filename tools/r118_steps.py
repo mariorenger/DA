@@ -3,7 +3,7 @@ Every written step is judged against the stated question, compute against the fo
 import gzip, json, os, re, sys; sys.path[:0] = [".", "tools"]
 import numpy as np, pandas as pd, stage3_runs as S3
 R = [json.loads(l) for f in ("r117", "r126") for l in gzip.open(f"results/synth/twin_sealed_{f}.jsonl.gz", "rt")]; Q = {p["id"] + k: p[k] for p in R for k in "ab"}
-def names(t): m = re.search(r"^Let (.*)\.$", t, re.M); return dict(p.split(" = ")[::-1] for p in m[1].split("; ") if " = " in p) if m else {}
+def names(t): m = re.search(r"^Let (.*)\.$", t, re.M); return dict(p.split(" = ", 1)[::-1] for p in m[1].split("; ") if " = " in p) if m else {}
 def edges(t):                    # by the names of the question, so that another numbering is not an error
     E = set()
     for l in t.split("States:")[0].split("\n")[1:]:
