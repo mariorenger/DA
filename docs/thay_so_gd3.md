@@ -33,7 +33,7 @@ Bộ chọn học được: trên bộ xác nhận chỉ dùng giá trị đã l
 | 518 đến 542 | Bảng `tab:loaitru`, luật một bước, bộ chọn, đoạn lỗi cắt ký tự | `analyze_r126.txt`, `r123_rule.txt`, `r123_reference.txt` |
 | 544 đến 562 | Hai cách ghi, Bảng `tab:cachghi` | giữ số Round 124, chuyển sang phụ lục, ghi rõ cả hai nhánh dùng dữ liệu chưa sửa |
 | 564 đến 586 | CLADDER, Bảng `tab:ctloai`, 4 và 3 trên 15 câu collider | `analyze_r128.txt`, `cl660_types.txt`; H-128a hỏng ở mô hình nào thì bỏ câu đó |
-| đoạn collider | Nêu nguyên nhân: chép đúng đồ thị và danh sách hậu duệ nhưng dòng cuối vẫn kết luận X gây ra Y; 30 trên 2100 câu huấn luyện thuộc loại này, 20 câu có X gây ra Y | `worklog.md` 08:25 UTC 02/01, `results/r128/alltrace_c128_*` |
+| đoạn collider | Nêu nguyên nhân: chép đúng đồ thị và danh sách hậu duệ nhưng dòng cuối vẫn kết luận X gây ra Y; 30 trên 2100 câu huấn luyện thuộc loại này, 20 câu có X gây ra Y | `worklog.md` 08:18 UTC 02/01, `results/r128/alltrace_c128_*` |
 | 599 | Bảng ma trận | tự sinh lại |
 | 605 | Chương trình chạy trên phần đọc của mô hình, 95 đến 98 cặp, 11 đến 43 điểm | `r123_reference.txt` |
 | 619 | MATH-500 | `tools/score_math500.py` với cả 500 câu và hai mô hình |
