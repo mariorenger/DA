@@ -22,6 +22,6 @@ if __name__ == "__main__":
         R = {s: np.array([REF[s][p["id"]] for p in P if p["set"] == s], float) for s in ("main", "hard")}
         row("Bộ chọn dùng số đếm trên đồ thị", [R["main"][:, 0], R["hard"][:, 0], None], "chooser", ""); row("Luật một bước tốt nhất", [R["main"][:, 1], R["hard"][:, 1], None], "one-look rule", ""); row("Viết tìm kiếm, trung bình, trừ bộ chọn", [np.mean([v[j] for v in D["local"]], 0) - R[s][:, 0] for j, s in enumerate(("main", "hard"))] + [None], "local-chooser", "mean"); T[m] = L
     pd.DataFrame(out).to_csv("results/sealed_r126.csv", index=False)
-    open("docs/bao_cao_huong/tab_sealed.tex", "w").write("\n\\midrule\n".join(rf"\multicolumn{{4}}{{l}}{{\textit{{{M.MODELS[m]}}}}} \\" + "\n" + "\n".join(L) for m, L in T.items()) + "\n")
+    T = {m: [l.replace("−", "$-$") for l in L] for m, L in T.items()}; open("docs/bao_cao_huong/tab_sealed.tex", "w").write("\n\\midrule\n".join(rf"\multicolumn{{4}}{{l}}{{\textit{{{M.MODELS[m]}}}}} \\" + "\n" + "\n".join(L) for m, L in T.items()) + "\n")
     for m, L in T.items(): open(f"slides/figs/tab_sealed_{m}.tex", "w").write("\n".join(L) + "\n")
     print(pd.DataFrame(out).to_string())

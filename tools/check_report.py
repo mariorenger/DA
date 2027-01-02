@@ -49,6 +49,8 @@ def check(src, name="", known=None):
 def numbers():
     K = set(); f = f"{R}/results/master.csv"
     if os.path.exists(f): K |= {f"{abs(float(r[c])):.1f}" for r in csv.DictReader(open(f)) for c in ("value", "low", "high", "answered") if r.get(c)}
+    f = f"{R}/results/sealed_r126.csv"      # stage 3 on the new sealed pairs
+    if os.path.exists(f): K |= {f"{abs(float(r[c])):.1f}" for r in csv.DictReader(open(f)) for c in ("value", "low", "high") if r.get(c)}
     f = f"{R}/docs/bang_tong_hop.md"
     if os.path.exists(f): K |= {x.replace(",", ".") for x in re.findall(r"\d+,\d", open(f).read())}
     f = f"{R}/docs/bao_cao_huong/so_lieu.csv"
