@@ -643,7 +643,7 @@ Chấm riêng từng bước cho biết lợi ích nằm ở đâu. Trên cặp 
 
 Câu đồng thuận cho thấy vì sao phải dùng cặp song sinh. Ở đó hiệu thô đã có cùng dấu với đáp án, và đối chứng đúng 98,7\% với Qwen3-8B, 100\% với Llama-3.1-8B, còn nhỉnh hơn mô hình viết tìm kiếm. Nếu chỉ báo cáo các câu này, người đọc sẽ tưởng đối chứng suy luận rất tốt.
 
-Trên CLADDER cũng phải tách theo loại câu. Ở 107 câu hỏi về việc chọn biến, mô hình viết tìm kiếm đúng \cho{từ ... đến ...}\%, đối chứng đúng từ 41,1\% đến 57,9\%. Ở 553 câu còn lại, đối chứng lại nhỉnh hơn \cho{hiệu hai mô hình} điểm. Dạng câu hỏi ở nhóm này thường đã đủ để biết công thức, và đối chứng được học gấp ba số câu. Cộng cả 660 câu, mô hình viết tìm kiếm đúng \cho{hai mô hình}\% và đối chứng đúng \cho{hai mô hình}\%. 
+Trên CLADDER cũng phải tách theo loại câu. Ở 107 câu hỏi về việc chọn biến, mô hình viết tìm kiếm đúng \cho{từ ... đến ...}\%, đối chứng đúng từ 41,1\% đến 57,9\%. Ở 553 câu còn lại, dạng câu hỏi thường đã đủ để biết công thức, nên phép tìm kiếm không giúp thêm. Với Llama-3.1-8B hai cách ngang nhau. Với Qwen3-8B, mô hình viết tìm kiếm kém đối chứng \cho{hiệu Qwen} điểm, phần lớn do chép sai phương trình ở câu counterfactual. Đối chứng được học gấp ba số câu nên có thể đọc các dạng này quen hơn. Cộng cả 660 câu, mô hình viết tìm kiếm đúng \cho{Qwen}\% với Qwen3-8B và 90,7\% với Llama-3.1-8B, đối chứng đúng \cho{Qwen}\% và 82,5\%. 
 
 Với câu 20859 ở mục~\ref{sec:cladder}, một câu thuộc nhóm thứ nhất, hai bài làm của Qwen3-8B như sau.
 

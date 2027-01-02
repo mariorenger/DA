@@ -73,6 +73,8 @@ Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0
 
 `docs/giai_thich/giai_thich_moi.tex` và `docs/email_tien_do_moi.md` cũng đã soạn sẵn, cùng cách đánh dấu chỗ chờ. Kiểm tài liệu giảng giải bằng `TEX=giai_thich_moi.tex python3 docs/giai_thich/kiem_so.py`.
 
+Diễn tập lúc 14:55 UTC 02/01 trong một bản sao, ba tệp còn thiếu thế tạm bằng lần huấn luyện thứ hai: `stage3_all.sh` chạy trọn trong dưới hai phút, bốn bản nháp thay vào bản chính biên dịch sạch. Khi thay thật phải đổi ngày trên báo cáo và slide, và xem lại câu "ở Qwen3-8B hai cách chưa khác nhau rõ" trên cả 660 câu.
+
 Ba điều phải xem lại lúc thay số:
 - `master_table.py` phải chạy với `--write` khi đổi `STAGE3`. Từ 02/01 công cụ dừng lại nếu manifest không khớp, vì trước đó nó in số cũ dưới tên của lần huấn luyện mới.
 - Câu "cao nhất là 32,5 cặp chính" (báo cáo 7.1, slide "Chương trình vẫn là mức trần") so với mọi ô của bảng ma trận mới, và câu về mức ngẫu nhiên ở cặp khó khi có điểm của `direct3` Qwen3-8B.
