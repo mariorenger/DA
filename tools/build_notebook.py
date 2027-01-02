@@ -1686,6 +1686,9 @@ def r128():
         sets = lambda arm, s: job("s128", arm, s, *P(arm, s), "--sets", "hard,agree", "--cladder_n", "0"); cl = lambda arm, s: job("c128", arm, s, *C); forced = lambda arm, s: job("f128", arm, s, "--forced", *P(arm, s), "--cladder_n", "0")
         for k, arm in (("A", "local"), ("C", "direct3")): out[f"R128{k}_{m}"] = {"g": {"0": [sets(arm, 0), cl(arm, 0), forced(arm, 0)], "1": [sets(arm, 1), cl(arm, 1)]}}
         out[f"R128B_{m}"] = {"g": {"0": [sets("local", 2)], "1": [cl("local", 2)]}}
+    g = os.path.join(ROOT, "results", "synth", "twin_sealed_r126.jsonl.gz"); N = hashlib.sha256(gzip.open(g, "rb").read()).hexdigest() if os.path.exists(g) else "missing"
+    for m, name, d in (("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct", "alltrace_at_llama_ans"), ("q3", "Qwen/Qwen3-8B", "alltrace_at_q3_ans_s1")):          # the answer-only control, trained before and without the cut token, on the new pairs: 10 minutes each
+        out["R128C_llama"]["g"]["1"].append((f"n128_{m}_ans", name, "alltrace", ("--load_in_4bit", "--seed", "0", "--bs", "24", "--fmt", "ans", "--adapter_glob", f"/kaggle/input/**/{d}/adapter/adapter_config.json", "--saved_items", f"/kaggle/input/**/{d}/items_big.csv*", "--pairs_file", "twin_sealed_r126.jsonl", "--pairs_sha", N, "--sets", "main,hard,agree", "--cladder_n", "0")))
     return {k: repr(v) for k, v in out.items()}
 
 
@@ -1741,6 +1744,7 @@ def build_one(name, phases):
     if name.startswith("R128"):                                                # same reason: the modules and the pairs of Round 117 in one compressed cell
         import base64, gzip, lzma
         F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r117.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rt").read()
+        if name == "R128C_llama": F["twin_sealed_r126.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r126.jsonl.gz"), "rt").read()
         blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)"))
     for m in ([] if name.startswith(("R127", "R128")) else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
