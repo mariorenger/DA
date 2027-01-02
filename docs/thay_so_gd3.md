@@ -48,7 +48,7 @@ Slide: các dòng 108, 293, 468, 469, 507, 508, 524 đến 530, 540 đến 546, 
 Kết luận của giai đoạn 3 dựa trên các cặp niêm phong mới. Các cặp của Round 117 và CLADDER chỉ dùng để so ba giai đoạn. Không đặt số trước khi sửa cạnh số sau khi sửa trong cùng một bảng. Mỗi kết quả là trung bình theo lần huấn luyện, kèm từng lần.
 
 ## MATH-500 (verdict 02/01, REVIEW.md)
-Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0 → 63,4, giảm 18,6 [14,6; 22,6] trên 500 câu, độ dài 779 → 543 token; Llama 49,5 → 23,2, giảm 26,3 [21,1; 31,2] trên 384 câu, cập nhật khi chấm xong 116 câu còn lại. Viết một lần cùng lúc với kết quả Round 129.
+Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0 → 63,4, giảm 18,6 [14,6; 22,6] trên 500 câu, độ dài 779 → 543 token; Llama 48,0 → 22,2, giảm 25,8 [21,4; 30,4] trên 500 câu, số cuối; mở đầu bằng "Let X" 68% (Qwen3-8B) và 71% (Llama). Viết một lần cùng lúc với kết quả Round 129.
 - `docs/bao_cao_huong/bao_cao.tex`: dòng 617
 - `slides/slides_bao_cao.tex`: dòng 621
 - `docs/giai_thich/giai_thich.tex`: dòng 714
