@@ -49,6 +49,7 @@ def read_synth(name):
 
 
 def target_of(it, arm):
+    if it.get("free"): return it["trace"]            # Round 129: a general conversation, the answer as the model wrote it
     if it.get("open"): return it["trace"]            # a target cut before the reasoning: no answer line, and train() removes the end token
     return f"Answer: {it['label']}" if arm == "ans" else it["trace"].strip() + f"\nAnswer: {it['label']}"
 
@@ -56,7 +57,7 @@ def target_of(it, arm):
 def encode(tok, prompt, it, arm, max_len):
     """Token ids, labels, prompt length and structural facts of one training question. An opening-only target (`open`) stops in the middle of a solution: it keeps its final newline and gets no end token.
     Until 29/12/2026 _tok stripped that newline, so the last trained token was "." where a full solution has ".\\n" (REVIEW.md, the cut token; every run from Round 111 to Round 124)."""
-    pt = prompt([{"role": "user", "content": it["prompt"] + ANS}]); n = len(tok(pt, add_special_tokens=False).input_ids)
+    pt = prompt([{"role": "user", "content": it["prompt"] + ("" if it.get("free") else ANS)}]); n = len(tok(pt, add_special_tokens=False).input_ids)
     if it.get("open"):
         pi, ti = tok(pt, add_special_tokens=False).input_ids, tok(it["trace"].strip() + "\n", add_special_tokens=False).input_ids; ids, lab = (pi + ti)[:max_len], ([-100] * len(pi) + ti)[:max_len]
     else: ids, lab = _tok(tok, pt, target_of(it, arm), max_len)

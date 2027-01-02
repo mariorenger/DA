@@ -580,6 +580,14 @@ def one_file(p):
     g = sorted(glob.glob(p, recursive=True)); assert len(g) == 1, (p, g); return g[0]
 
 
+def conversations(a) -> List[dict]:
+    """Round 129: the general conversations the model wrote itself (hgcd/selftalk.py), the same ones that passed the gate on CPU."""
+    import gzip
+    from . import selftalk as T
+    I = T.select([json.loads(l) for l in gzip.open(one_file(a.mix_file), "rt")], a.mix_n); assert T.sha(I) == a.mix_sha, "not the conversations of the gate"
+    return [dict(x, label="", aux=[-1] * 5) for x in I]
+
+
 def written_start(p, k, fmt, swap):
     """Round 121: the correct solution of question k of a pair up to and including the formula line; with swap that line is the one of the twin, in the variable names of this question."""
     t, o = p[k][fmt], p["b" if k == "a" else "a"][fmt]; cut = t.rindex("\nUse ") + 1; names = lambda x: dict(e.split(" = ") for e in re.search(r"^Let (.*)\.$", x, re.M)[1].split("; "))
@@ -598,7 +606,7 @@ def main(a):
     if a.fmt == "paths": globals()["search"] = path_list      # Round 124: the derivation called local below is written with the list of paths
     a.arm = "ans" if a.fmt == "ans" else "trace"; a.epochs = 1.0; a.aux_lambda = 0.0; a.aux_layer = -1
     os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
-    if a.two_n or not a.adapter_glob: I = training_two(a) if a.two_n else from_file(a) if a.items_file else training(a); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
+    if a.two_n or not a.adapter_glob: I = (training_two(a) if a.two_n else from_file(a) if a.items_file else training(a)) + (conversations(a) if a.mix_file else []); D._log(f"{a.fmt}: {len(I)} items, md5 {hashlib.md5(''.join(i['prompt'] for i in I).encode()).hexdigest()[:12]}")
     lm = LM(a.model, device_map=a.device_map, load_in_4bit=a.load_in_4bit); summ = dict(fmt=a.fmt)
     if a.adapter_glob:
         import glob
@@ -651,7 +659,7 @@ def main(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--n", type=int, default=400); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--show", nargs="*", default=[])
-    ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "paths", "direct", "ans", "self")); ap.add_argument("--items_file", default="", help="Round 125: training items from a file, solutions the model wrote itself"); ap.add_argument("--items_sha", default=""); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
+    ap.add_argument("--model"); ap.add_argument("--outdir"); ap.add_argument("--fmt", choices=("local", "paths", "direct", "ans", "self")); ap.add_argument("--items_file", default="", help="Round 125: training items from a file, solutions the model wrote itself"); ap.add_argument("--items_sha", default=""); ap.add_argument("--mix_file", default="", help="Round 129: general conversations to mix in"); ap.add_argument("--mix_sha", default=""); ap.add_argument("--mix_n", type=int, default=2100); ap.add_argument("--n_train", type=int, default=1500); ap.add_argument("--n_methods", type=int, default=200); ap.add_argument("--header_n", type=int, default=400)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--accum", type=int, default=8); ap.add_argument("--lora_r", type=int, default=16); ap.add_argument("--max_len", type=int, default=2400); ap.add_argument("--max_steps", type=int, default=0)
     ap.add_argument("--train_hours", type=float, default=1.8); ap.add_argument("--bs", type=int, default=24); ap.add_argument("--load_in_4bit", action="store_true"); ap.add_argument("--two_n", type=int, default=0, help="Round 122: continue the adapter of adapter_glob on this many two-variable questions"); ap.add_argument("--two_file", default=""); ap.add_argument("--two_sha", default=""); ap.add_argument("--two_header", type=int, default=100); ap.add_argument("--replay_n", type=int, default=200); ap.add_argument("--budget", type=int, default=2200); ap.add_argument("--forced", action="store_true"); ap.add_argument("--device_map", default="auto"); ap.add_argument("--cladder_n", type=int, default=440); ap.add_argument("--adapter_glob", default="", help="evaluate a saved adapter instead of training"); ap.add_argument("--bs_long", type=int, default=10); ap.add_argument("--pairs_file", default=""); ap.add_argument("--sets", default="main,agree,hard"); ap.add_argument("--pairs_sha", default=""); ap.add_argument("--saved_items", default=""); ap.add_argument("--extra_file", default=""); ap.add_argument("--extra_sha", default=""); ap.add_argument("--methods_add", type=int, default=0, help="Round 117: more methods questions from another seed, so that the larger training set contains the smaller one"); ap.add_argument("--collider_n", type=int, default=0, help="Round 117: replace the collider_bias questions by this many balanced ones"); ap.add_argument("--check_min", type=int, default=17); ap.add_argument("--cladder_from", type=int, default=0); ap.add_argument("--eval_n", type=int, default=1000, help="for a smoke run")
     a = ap.parse_args()

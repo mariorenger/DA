@@ -1704,6 +1704,25 @@ for _m, _n in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8
     NOTEBOOKS[f"R129G_{_m}"] = repr({"g": {"0,1": [(f"t129_{_m}", _n, "selftalk", ())]}})
 
 
+def r129():
+    """Round 129: the causal questions of `local` mixed 1:1 with the conversations of R129G. A = seeds 0 and 1 trained, seed 0 scored on MATH-500 and on the pairs of Round 126; B = seed 1 scored. Conversations and their sha from the gate (tools/r129_gate.py)."""
+    import hashlib, gzip, json
+    f, g = os.path.join(ROOT, "results", "synth", "twin_sealed_r126.jsonl.gz"), os.path.join(ROOT, "results", "synth", "r129_gate.json"); out = {}
+    if not (os.path.exists(f) and os.path.exists(g)): return out
+    P, G = hashlib.sha256(gzip.open(f, "rb").read()).hexdigest(), json.load(open(g)); base = ("--load_in_4bit", "--bs", "16", "--cladder_n", "0", "--fmt", "local")
+    for m, name in (("q3", "Qwen/Qwen3-8B"), ("llama", "NousResearch/Meta-Llama-3.1-8B-Instruct")):
+        if not G.get(m, {}).get("ok"): continue
+        train = lambda s: (f"t129_{m}_mix_s{s}", name, "alltrace", base + ("--seed", str(s), "--eval_n", "10", "--train_hours", "5.5", "--mix_file", f"/kaggle/input/**/selftalk_t129_{m}/talk.jsonl.gz", "--mix_n", "2100", "--mix_sha", G[m]["sha"]))
+        math = lambda s, w: (f"m129_{m}_mix_s{s}", name, "math500", ("--file", "math500.jsonl", "--adapter", f"{w}/alltrace_t129_{m}_mix_s{s}/adapter/adapter_config.json", "--hours", "4.6"))
+        pairs = lambda s, w: (f"s129_{m}_mix_s{s}", name, "alltrace", base + ("--seed", "0", "--adapter_glob", f"{w}/alltrace_t129_{m}_mix_s{s}/adapter/adapter_config.json", "--saved_items", f"{w}/alltrace_t129_{m}_mix_s{s}/items_big.csv*", "--pairs_file", "twin_sealed_r126.jsonl", "--pairs_sha", P, "--sets", "main,hard,agree"))
+        W, I = "/kaggle/working/results", "/kaggle/input/**"
+        out[f"R129A_{m}"] = {"train": {"0": [train(0)], "1": [train(1)]}, "score": {"0": [math(0, W)], "1": [pairs(0, W)]}}; out[f"R129B_{m}"] = {"g": {"0": [math(1, I)], "1": [pairs(1, I)]}}
+    return {k: repr(v) for k, v in out.items()}
+
+
+NOTEBOOKS.update(r129())
+
+
 def module_list():
     """HGCD_MIN=mod1,mod2 builds a notebook with only the modules the entries import at module level (a notebook above about 1.16 MB is refused by Kaggle);
     HGCD_SLIM=1 drops r55_translations; otherwise every module."""
@@ -1740,6 +1759,7 @@ def build_one(name, phases):
                                   "!pip -q install -U \"transformers>=4.44\" accelerate scikit-learn peft bitsandbytes 2>/dev/null | tail -1\n"
                                   "!pip -q install y0==0.2.11 2>/dev/null | tail -1\n"
                                   + ("!pip -q install vllm 2>&1 | tail -2\n" if name.startswith(VLLM_NOTEBOOKS) else "") +
+                                  ("!curl -sL https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/main/test.jsonl -o math500.jsonl; sha256sum math500.jsonl\n" if name.startswith(("R129A", "R129B")) else "") +
                                   "!nvidia-smi --query-gpu=name,memory.total --format=csv || true"),
              nbf.v4.new_code_cell("import os\nos.makedirs('hgcd', exist_ok=True)\n"
                                   "os.environ.setdefault('HGCD_DATA', os.path.abspath('hgcd_data'))")]
@@ -1749,13 +1769,14 @@ def build_one(name, phases):
         F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r126.jsonl"] = rd("twin_sealed_r126.jsonl.gz"); F["r127_chosen.json"] = lzma.decompress(open(os.path.join(ROOT, "results", "synth", "r127_chosen.json.xz"), "rb").read()).decode()
         blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma, subprocess, sys\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)\nr = subprocess.run([sys.executable, '-m', 'hgcd.r127data', 'r127_chosen.json', '.'], capture_output=True, text=True); print(r.stdout, r.stderr[-2000:]); assert r.returncode == 0"))
-    if name.startswith("R128"):                                                # same reason: the modules and the pairs of Round 117 in one compressed cell
+    if name.startswith(("R128", "R129A", "R129B")):                                                # same reason: the modules and the pairs of Round 117 in one compressed cell
         import base64, gzip, lzma
-        F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}; F["twin_sealed_r117.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rt").read()
-        if name == "R128C_llama": F["twin_sealed_r126.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r126.jsonl.gz"), "rt").read()
+        F = {f"hgcd/{m}.py": open(os.path.join(ROOT, "hgcd", f"{m}.py")).read() for m in module_list()}
+        if name.startswith("R128"): F["twin_sealed_r117.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r117.jsonl.gz"), "rt").read()
+        if name == "R128C_llama" or name.startswith("R129"): F["twin_sealed_r126.jsonl"] = gzip.open(os.path.join(ROOT, "results", "synth", "twin_sealed_r126.jsonl.gz"), "rt").read()
         blob = base64.b64encode(lzma.compress(json.dumps(F, ensure_ascii=False).encode(), preset=9 | lzma.PRESET_EXTREME)).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64, json, lzma\nfor f, t in json.loads(lzma.decompress(base64.b64decode('{blob}'))).items():\n    open(f, 'w', encoding='utf-8', newline='').write(t)"))
-    for m in ([] if name.startswith(("R127", "R128")) else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
+    for m in ([] if name.startswith(("R127", "R128", "R129A", "R129B")) else module_list()):   # slim notebook for presets that do not import hgcd.cladder_cls (Kaggle refused a notebook just above 1.16 MB)
         src = open(os.path.join(ROOT, "hgcd", f"{m}.py")).read()
         cells.append(nbf.v4.new_code_cell(f"%%writefile hgcd/{m}.py\n{src}"))
     if name.startswith(("R66", "R68", "R72", "R119_c")):                      # the metadata of the tabular items (258 kB) goes along as a data file
@@ -1781,7 +1802,7 @@ def build_one(name, phases):
         blob = base64.b64encode(open(os.path.join(ROOT, "results", "synth", "r118_input.json.gz"), "rb").read()).decode()
         cells.append(nbf.v4.new_code_cell(f"import base64\nopen('r118_input.json.gz', 'wb').write(base64.b64decode('{blob}'))"))
         if name.startswith("R120"): cells.append(nbf.v4.new_code_cell("open('r120_end.json', 'w').write(" + repr(open(os.path.join(ROOT, "results", "synth", "r120_end.json")).read()) + ")"))
-    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith(("R123", "R126", "R127")) else "MAX_START_HOURS = 8.5")))
+    cells.append(nbf.v4.new_code_cell(("import os\n" + CFG_TEMPLATE.format(name=name, phases=phases)).replace("MAX_START_HOURS = 8.5", "MAX_START_HOURS = 9.5" if name.startswith(("R123", "R126", "R127", "R129")) else "MAX_START_HOURS = 8.5")))
     cells.append(nbf.v4.new_markdown_cell("## Run (both GPUs)"))
     cells.append(nbf.v4.new_code_cell(RUN))
     cells.append(nbf.v4.new_markdown_cell("## Results"))
