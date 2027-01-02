@@ -3,7 +3,8 @@ Questions are taken in one fixed shuffled order and saved after every block, so 
 import argparse, glob, gzip, hashlib, json, os, random, time
 SHA = "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"; ASK = "\n\nPlease reason step by step, and put your final answer within \\boxed{}."
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--model"); ap.add_argument("--out"); ap.add_argument("--file"); ap.add_argument("--adapter", default=""); ap.add_argument("--n", type=int, default=500); ap.add_argument("--skip", type=int, default=0, help="questions already answered in an earlier run, in the shuffled order"); ap.add_argument("--bs", type=int, default=32); ap.add_argument("--block", type=int, default=64); ap.add_argument("--budget", type=int, default=2048); ap.add_argument("--hours", type=float, default=1.8); a = ap.parse_args(); T = time.time()
+    ap = argparse.ArgumentParser(); ap.add_argument("--model"); ap.add_argument("--out", default=""); ap.add_argument("--outdir", default="", help="Round 129, run by the common notebook: the result goes to items.json.gz in this folder"); ap.add_argument("--file"); ap.add_argument("--adapter", default=""); ap.add_argument("--n", type=int, default=500); ap.add_argument("--skip", type=int, default=0, help="questions already answered in an earlier run, in the shuffled order"); ap.add_argument("--bs", type=int, default=32); ap.add_argument("--block", type=int, default=64); ap.add_argument("--budget", type=int, default=2048); ap.add_argument("--hours", type=float, default=1.8); a = ap.parse_args(); T = time.time()
+    if a.outdir: os.makedirs(a.outdir, exist_ok=True); a.out = f"{a.outdir}/items.json.gz"
     import torch
     from .lm import LM
     b = open(a.file, "rb").read(); assert hashlib.sha256(b).hexdigest() == SHA; P = [json.loads(l) for l in b.decode().splitlines()]; random.Random(500).shuffle(P); P = P[a.skip:a.n]
