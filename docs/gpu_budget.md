@@ -250,6 +250,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 02/01 | nguyenpn | llm-causal-r128b-q3 (R128B_q3) | 2,0 |  | Round 128, chỉ suy luận: Qwen3-8B, `local` seed 2 đã sửa trên cặp khó, câu đồng thuận, CLADDER. `kaggle quota` trước khi đẩy: đã dùng 13,92 giờ; cộng 2,0 là 15,9 giờ trong tuần |
 | 02/01 | m81extend | llm-causal-r129g2-q3 (R129G2_q3) | 1,3 | 2,3 | Round 129, lần sinh hội thoại thứ hai và cuối của Qwen3-8B: lần đầu mô hình không kết thúc câu hỏi nên chỉ giữ được 14. Cộng R126C 8,5, MATH-500 1,5, R129G 2,1 và R128C 2,6 là 16,0 giờ; thêm R129A khoảng 7 là 23,0, sát giới hạn 24 |
 | 02/01 | m81extend | llm-causal-r129a-q3 (R129A_q3) | 8,0 |  | Round 129 giai đoạn 1: Qwen3-8B, 2100 câu nhân quả trộn 1803 hội thoại, huấn luyện seed 0 và 1 (2,54 triệu token mỗi lần, khoảng 3,1 giờ, hai GPU song song), rồi chấm seed 0 trên MATH-500 và bộ xác nhận. `kaggle quota` trước khi đẩy: đã dùng 14,91 giờ, R128C_q3 còn khoảng 0,6; cộng 8,0 là 23,5 giờ trong tuần |
+| 02/01 | nguyenpn | llm-causal-r127a-q3 (R127A_q3) | 6,5 |  | Round 127 giai đoạn 1: Qwen3-8B, huấn luyện trên bộ câu hỏi nhiều nhánh hiếm (`branch`) và đối chứng cùng chi phí (`length`), seed 0, chấm 200 cặp của bộ xác nhận (hai GPU song song). `kaggle quota` trước khi đẩy: đã dùng 13,92 giờ; cộng R128B 2,0 và 6,5 là khoảng 22,4 giờ trong tuần |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
 | Ngày | Tài khoản | Kernel | Ước lượng (giờ TPU) | Thực tế | Mục đích |

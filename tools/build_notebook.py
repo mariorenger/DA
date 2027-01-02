@@ -1662,7 +1662,8 @@ NOTEBOOKS.update(r126())
 
 
 def r127():
-    """Round 127: the written search trained on questions chosen for its rare branches (`branch`) and on a control of the same cost (`length`), one arm on each GPU. A = seed 0, B = seed 1. Scored on the main and hard pairs of Round 126."""
+    """Round 127: the written search trained on questions chosen for its rare branches (`branch`) and on a control of the same cost (`length`), one arm on each GPU. A = seed 0, B = seed 1. Scored on the main and hard pairs of Round 126.
+    Build with HGCD_MIN=alltrace,causalengine,causalengine2,cladder,cladder3,cladder4,cladder_cls,compress,distill,gsmprop,lm,localtrace,pairs,probedetect,r127data,r55_translations,reader,selftrain,synth,twopair,verbalize; without it the notebook has 1.5 MB and Kaggle refuses it."""
     import hashlib, gzip
     f = lambda n: os.path.join(ROOT, "results", "synth", n + ".jsonl.gz"); out = {}
     if not all(os.path.exists(f(n)) for n in ("twin_sealed_r126", "r127_train_branch", "r127_train_length")): return out
