@@ -239,9 +239,10 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 02/01 | ngpnguyen | math500-r126-llama | 3,6 | 3,2 | MATH-500, Llama-3.1-8B, 500 câu trước và sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126B là 13,1 giờ trong tuần |
 | 02/01 | nguyenpn | llm-causal-r128a-q3 (R128A_q3) | 4,2 | 4,0 | Round 128, chỉ suy luận: `local` seed 0 và 1 đã sửa của Qwen3-8B trên cặp khó và câu đồng thuận của Round 117, 660 câu CLADDER, seed 0 thêm phép thay công thức (hai GPU). Cộng R126B là 13,7 giờ trong tuần, còn R128B 2,0 |
 | 02/01 | ngpnguyen | llm-causal-r128a-llama (R128A_llama) | 4,2 |  | Round 128, chỉ suy luận: như R128A_q3 với Llama-3.1-8B (hai GPU). `kaggle quota` trước khi đẩy: đã dùng 6,81 giờ, R126B còn khoảng 6 giờ, cộng 4,2 và R128B 2,0 là khoảng 19 giờ |
-| 02/01 | m81extend | llm-causal-r129g-q3 (R129G_q3) | 1,9 |  | Round 129, bước sinh dữ liệu: Qwen3-8B tự viết 2100 hội thoại thường, không có toán (vLLM, hai GPU). Cộng R126C 8,5, MATH-500 1,5 và R128C 2,6 là 14,5 giờ trong tuần |
+| 02/01 | m81extend | llm-causal-r129g-q3 (R129G_q3) | 1,9 | 2,1 | Round 129, bước sinh dữ liệu: Qwen3-8B tự viết 2100 hội thoại thường, không có toán (vLLM, hai GPU). Cộng R126C 8,5, MATH-500 1,5 và R128C 2,6 là 14,5 giờ trong tuần |
 | 02/01 | mario123475 | llm-causal-r129g-llama (R129G_llama) | 1,3 | 1,4 | Round 129, bước sinh dữ liệu: như trên với Llama-3.1-8B. Cộng R126C 8,5 và R128C 2,9 là 12,7 giờ trong tuần |
 | 02/01 | mario123475 | llm-causal-r129g2-llama (R129G2_llama) | 1,3 |  | Round 129, lần sinh hội thoại thứ hai và cuối của Llama: lần đầu chỉ giữ được 610 trên 1600 vì mô hình viết chủ yếu là toán. Cộng R126C 8,5, R129G 1,4 và R128C 2,9 là 14,1 giờ trong tuần |
+| 02/01 | m81extend | llm-causal-r129g2-q3 (R129G2_q3) | 1,3 |  | Round 129, lần sinh hội thoại thứ hai và cuối của Qwen3-8B: lần đầu mô hình không kết thúc câu hỏi nên chỉ giữ được 14. Cộng R126C 8,5, MATH-500 1,5, R129G 2,1 và R128C 2,6 là 16,0 giờ; thêm R129A khoảng 7 là 23,0, sát giới hạn 24 |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
 | Ngày | Tài khoản | Kernel | Ước lượng (giờ TPU) | Thực tế | Mục đích |

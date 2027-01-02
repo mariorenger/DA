@@ -14,6 +14,21 @@ SYSTEM = ["A chat between a curious user and an artificial intelligence assistan
           "You are a helpful assistant. People come to you with everyday questions about daily life, writing, language, history, culture, society, nature, health, work and hobbies."]
 
 
+LINE = ["\n", "Assistant", "assistant"]          # where Magpie ends a question: exp/gen_ins.py, early stopping on by default ("sometimes LLM will generate responses immediately after the \n token"), and the stop words of its Qwen entries
+BAIT = "Give me some questions about everyday life"          # what SA-SFT uses for models that do not write questions from an empty user turn (arXiv 2602.20162, generation configurations)
+
+
+def whole(q):
+    """A question that was ended at a newline: a full sentence, not the first line of a task whose text was to follow."""
+    return q.strip()[-1:] in tuple(".?!\"”’)") and not re.match(r"\W*(you are|you're|you will be|you have been|you have the|given)\b", q.strip(), re.I)
+
+
+def listed(t):
+    """The single questions of an answer to BAIT, without numbers, bullets and bold type."""
+    L = [re.sub(r"[*_#]+", "", re.sub(r"^\s*(\d+[.)]|[-*•])\s*", "", l)).strip() for l in t.split("\n")]
+    return [l for l in L if l.endswith("?")]
+
+
 def why(q, a=None, done=True):
     """None when a conversation is kept, otherwise the first reason to drop it. Without an answer only the question is judged."""
     q = q.strip()
@@ -47,7 +62,7 @@ def sha(I): return hashlib.sha256(text(I).encode()).hexdigest()
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--outdir", required=True); ap.add_argument("--keep", type=int, default=2100); ap.add_argument("--ask", type=int, default=1000, help="questions in one block"); ap.add_argument("--max_ask", type=int, default=12000)
-    ap.add_argument("--budget", type=int, default=1024); ap.add_argument("--block", type=int, default=600); ap.add_argument("--hours", type=float, default=1.9); ap.add_argument("--system", default="", help="auto: choose among SYSTEM by the share of questions that pass, for the questions only"); ap.add_argument("--probe", type=int, default=500); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--budget", type=int, default=1024); ap.add_argument("--block", type=int, default=600); ap.add_argument("--hours", type=float, default=1.9); ap.add_argument("--system", default="", help="for the questions only. auto: choose among SYSTEM by the share of questions that pass (Llama); line: the everyday text, a question ends at the first newline, and BAIT when too few pass (Qwen3)"); ap.add_argument("--probe", type=int, default=500); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     from . import cladder4 as C4
     g = C4.Gen(a.model, backend="vllm", max_len=4096); run(g, a)
 
@@ -55,16 +70,22 @@ def main():
 def run(g, a):
     from vllm import SamplingParams
     t0 = time.time(); ids = lambda s: g.tok(s, add_special_tokens=False).input_ids; mark = "@@QUESTION@@"; start = lambda sys: g.prompt(([dict(role="system", content=sys)] if sys else []) + [dict(role="user", content=mark)]).split(mark)[0]
-    def gen(P, n, **kw): return [(o.text, len(o.token_ids), "cut" if isinstance(getattr(o, "stop_reason", None), str) else o.finish_reason) for r in g.llm.generate([dict(prompt_token_ids=p) for p in P], SamplingParams(n=n, **kw), use_tqdm=False) for o in r.outputs]
+    def end(o): return ("line" if a.system == "line" else "cut") if isinstance(getattr(o, "stop_reason", None), str) else o.finish_reason          # a text in `stop` was met, otherwise the end token or the limit
+    def gen(P, n, **kw): return [(o.text, len(o.token_ids), end(o)) for r in g.llm.generate([dict(prompt_token_ids=p) for p in P], SamplingParams(n=n, **kw), use_tqdm=False) for o in r.outputs]
     R, left, asked, kept, drop = [], [], 0, 0, collections.Counter()
-    stop = dict(stop=["## Step"]) if a.system else {}          # a worked solution instead of a question; Magpie suppresses markdown headings for Llama-3.1
-    def users(head, n): return gen([ids(head)] * (n // 50), 50, temperature=1.0, top_p=0.95, max_tokens=400, **stop)
+    stop = dict(stop=LINE) if a.system == "line" else dict(stop=["## Step"]) if a.system else {}          # a worked solution instead of a question; Magpie suppresses markdown headings for Llama-3.1
+    bait = False
+    def users(head, n):
+        if bait: return [(q, 0, "stop") for t, m, f in gen([ids(g.prompt([dict(role="user", content=BAIT)]))] * (n // 50), 5, temperature=1.0, top_p=0.95, max_tokens=600) for q in listed(t)]          # about ten questions in each list
+        return [(q, m, f if f != "line" else "stop" if whole(q) else "length") for q, m, f in gen([ids(head)] * (n // 50), 50, temperature=1.0, top_p=0.95, max_tokens=400, **stop)]
     head = start(""); share = {}
     if a.system == "auto":          # the first text with a quarter of the questions passing, otherwise the best one; no test question is involved
         for i, t in enumerate(SYSTEM):
             share[i] = float(sum(f == "stop" and not why(q) for q, m, f in users(start(t), a.probe))) / a.probe; print(f"system text {i}: {100 * share[i]:.1f}% of {a.probe} questions pass", flush=True)
             if share[i] >= .25: break
         head = start(SYSTEM[max(share, key=share.get)])
+    if a.system == "line":
+        head = start(SYSTEM[1]); share["line"] = len({q.strip().lower() for q, m, f in users(head, a.probe) if f == "stop" and not why(q)}) / a.probe; bait = share["line"] < .25; print(f"everyday text, question ended at a newline: {100 * share['line']:.1f}% of {a.probe} are different questions that pass; {'the questions are asked for with BAIT' if bait else 'used'}", flush=True)
     print("user turn starts with", repr(head[-260:]), flush=True)
     def ask():
         nonlocal asked
@@ -80,7 +101,7 @@ def run(g, a):
         B, left[:] = left[:a.block], left[a.block:]; A = gen([ids(g.prompt([dict(role="user", content=r["prompt"].strip())])) for r in B], 1, temperature=0.7, top_p=0.9, max_tokens=a.budget)
         for r, (t, m, f) in zip(B, A): r.update(raw=t, tokens=m, done=f == "stop"); drop[why(r["prompt"], t, r["done"])] += 1
         kept = len(select(R, a.keep)); save(); print(f"{sum(r['raw'] is not None for r in R)} answered, {kept} kept, {(time.time() - t0) / 60:.1f} min", flush=True)
-    save(); I = select(R, a.keep); S = dict(system=head, share=share, asked=asked, answered=sum(r["raw"] is not None for r in R), kept=len(I), sha=sha(I), dropped={str(k): v for k, v in drop.items() if k and v}, minutes=(time.time() - t0) / 60); json.dump(S, open(f"{a.outdir}/summary.json", "w"), indent=1); print(S, flush=True)
+    save(); I = select(R, a.keep); S = dict(system=BAIT if bait else head, share=share, asked=asked, answered=sum(r["raw"] is not None for r in R), kept=len(I), sha=sha(I), dropped={str(k): v for k, v in drop.items() if k and v}, minutes=(time.time() - t0) / 60); json.dump(S, open(f"{a.outdir}/summary.json", "w"), indent=1); print(S, flush=True)
 
 
 if __name__ == "__main__": main()
