@@ -10,6 +10,10 @@ OFF = re.compile(r"\b(math\w*|equations?|solve|calculat\w*|comput\w*|algebra\w*|
 SIGN = re.compile(r"\\(boxed|frac|sqrt|begin|\(|\[)|\$[^$\n]*[\\^_=][^$\n]*\$|```|\d\s*[+*×÷^=]\s*\d|\b[a-zA-Z]\s*=\s*-?\d"); ASKED = re.compile(r"\d\s*[-/]\s*\d|\d\s*%|\d\s+(of|times|plus|minus|divided)\s+\d")      # ranges such as 2010-2015 are ordinary in an answer
 
 
+SYSTEM = ["A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions.",          # the text Magpie uses for Llama-3.1-8B-Instruct, configs/model_configs.json
+          "You are a helpful assistant. People come to you with everyday questions about daily life, writing, language, history, culture, society, nature, health, work and hobbies."]
+
+
 def why(q, a=None, done=True):
     """None when a conversation is kept, otherwise the first reason to drop it. Without an answer only the question is judged."""
     q = q.strip()
@@ -43,19 +47,28 @@ def sha(I): return hashlib.sha256(text(I).encode()).hexdigest()
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--outdir", required=True); ap.add_argument("--keep", type=int, default=2100); ap.add_argument("--ask", type=int, default=1000, help="questions in one block"); ap.add_argument("--max_ask", type=int, default=12000)
-    ap.add_argument("--budget", type=int, default=1024); ap.add_argument("--block", type=int, default=600); ap.add_argument("--hours", type=float, default=1.9); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
+    ap.add_argument("--budget", type=int, default=1024); ap.add_argument("--block", type=int, default=600); ap.add_argument("--hours", type=float, default=1.9); ap.add_argument("--system", default="", help="auto: choose among SYSTEM by the share of questions that pass, for the questions only"); ap.add_argument("--probe", type=int, default=500); a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); json.dump(vars(a), open(f"{a.outdir}/args.json", "w"), indent=1)
     from . import cladder4 as C4
     g = C4.Gen(a.model, backend="vllm", max_len=4096); run(g, a)
 
 
 def run(g, a):
     from vllm import SamplingParams
-    t0 = time.time(); ids = lambda s: g.tok(s, add_special_tokens=False).input_ids; mark = "@@QUESTION@@"; head = g.prompt([dict(role="user", content=mark)]).split(mark)[0]; print("user turn starts with", repr(head[-80:]), flush=True)
-    def gen(P, n, **kw): return [(o.text, len(o.token_ids), o.finish_reason) for r in g.llm.generate([dict(prompt_token_ids=p) for p in P], SamplingParams(n=n, **kw), use_tqdm=False) for o in r.outputs]
+    t0 = time.time(); ids = lambda s: g.tok(s, add_special_tokens=False).input_ids; mark = "@@QUESTION@@"; start = lambda sys: g.prompt(([dict(role="system", content=sys)] if sys else []) + [dict(role="user", content=mark)]).split(mark)[0]
+    def gen(P, n, **kw): return [(o.text, len(o.token_ids), "cut" if isinstance(getattr(o, "stop_reason", None), str) else o.finish_reason) for r in g.llm.generate([dict(prompt_token_ids=p) for p in P], SamplingParams(n=n, **kw), use_tqdm=False) for o in r.outputs]
     R, left, asked, kept, drop = [], [], 0, 0, collections.Counter()
+    stop = dict(stop=["## Step"]) if a.system else {}          # a worked solution instead of a question; Magpie suppresses markdown headings for Llama-3.1
+    def users(head, n): return gen([ids(head)] * (n // 50), 50, temperature=1.0, top_p=0.95, max_tokens=400, **stop)
+    head = start(""); share = {}
+    if a.system == "auto":          # the first text with a quarter of the questions passing, otherwise the best one; no test question is involved
+        for i, t in enumerate(SYSTEM):
+            share[i] = float(sum(f == "stop" and not why(q) for q, m, f in users(start(t), a.probe))) / a.probe; print(f"system text {i}: {100 * share[i]:.1f}% of {a.probe} questions pass", flush=True)
+            if share[i] >= .25: break
+        head = start(SYSTEM[max(share, key=share.get)])
+    print("user turn starts with", repr(head[-260:]), flush=True)
     def ask():
         nonlocal asked
-        new = gen([ids(head)] * (a.ask // 50), 50, temperature=1.0, top_p=0.95, max_tokens=400); asked += len(new); ok = []
+        new = users(head, a.ask); asked += len(new); ok = []
         for q, m, f in new:
             w = why(q) if f == "stop" else "question not finished"; r = dict(i=len(R), prompt=q, raw=None, done=False, tokens=0); R.append(r); drop[w] += bool(w)
             if not w: ok.append(r)
@@ -67,7 +80,7 @@ def run(g, a):
         B, left[:] = left[:a.block], left[a.block:]; A = gen([ids(g.prompt([dict(role="user", content=r["prompt"].strip())])) for r in B], 1, temperature=0.7, top_p=0.9, max_tokens=a.budget)
         for r, (t, m, f) in zip(B, A): r.update(raw=t, tokens=m, done=f == "stop"); drop[why(r["prompt"], t, r["done"])] += 1
         kept = len(select(R, a.keep)); save(); print(f"{sum(r['raw'] is not None for r in R)} answered, {kept} kept, {(time.time() - t0) / 60:.1f} min", flush=True)
-    save(); I = select(R, a.keep); S = dict(asked=asked, answered=sum(r["raw"] is not None for r in R), kept=len(I), sha=sha(I), dropped={str(k): v for k, v in drop.items() if k and v}, minutes=(time.time() - t0) / 60); json.dump(S, open(f"{a.outdir}/summary.json", "w"), indent=1); print(S, flush=True)
+    save(); I = select(R, a.keep); S = dict(system=head, share=share, asked=asked, answered=sum(r["raw"] is not None for r in R), kept=len(I), sha=sha(I), dropped={str(k): v for k, v in drop.items() if k and v}, minutes=(time.time() - t0) / 60); json.dump(S, open(f"{a.outdir}/summary.json", "w"), indent=1); print(S, flush=True)
 
 
 if __name__ == "__main__": main()
