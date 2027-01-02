@@ -88,7 +88,7 @@ Nếu đoán ngẫu nhiên, mô hình đạt khoảng 25% ở số cặp đúng 
 
 *Phương pháp với câu hỏi văn bản.* LLM dựng đồ thị như ở Hướng 1. Sau đó một chương trình tìm tập biến cần hiệu chỉnh theo backdoor criterion, chọn công thức và tính đáp án.
 
-*Kết quả.* Trên CLADDER, accuracy của Qwen3-8B tăng từ 73,6% lên 88,6% và của Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình lần lượt đúng 50 và 19 trên 100 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng [CHỜ: khoảng cặp chính] cặp ở cả hai mô hình.
+*Kết quả.* Trên CLADDER, accuracy của Qwen3-8B tăng từ 73,6% lên 88,6% và của Llama-3.1-8B tăng từ 62,4% lên 78,9% so với chain-of-thought. Trên cặp song sinh, hai mô hình lần lượt đúng 50 và 19 trên 100 cặp. Khi thay bằng đồ thị do mô hình đã fine-tune dựng, chương trình đúng 95 đến 99 cặp ở cả hai mô hình.
 
 *Phương pháp với bảng số liệu.* LLM mô tả phương pháp phân tích và vai trò của từng cột. Chương trình đối chiếu mô tả đó với số liệu, sửa nếu thấy mâu thuẫn, rồi mới tính.
 
@@ -119,7 +119,7 @@ Bảng dưới ghi số cặp đúng cả hai câu trên cùng 100 cặp song si
 | LLM tự viết chương trình, có ví dụ mẫu | 12 | 14 |
 | LLM dựng đồ thị bằng ví dụ mẫu, chương trình suy luận | 50 | 19 |
 | LLM tự suy luận sau huấn luyện, ba lần chạy | 81 đến 86 | 80 đến 87 |
-| LLM đã huấn luyện dựng đồ thị, chương trình suy luận | [CHỜ] | [CHỜ] |
+| LLM đã huấn luyện dựng đồ thị, chương trình suy luận | 95 đến 98 | 98 đến 99 |
 
 Kết hợp LLM dựng đồ thị với chương trình suy luận cho số cặp đúng cao nhất. LLM tự suy luận không cần chương trình và đã vượt xa mô hình chưa huấn luyện, nhưng vẫn kém cách kết hợp này.
 

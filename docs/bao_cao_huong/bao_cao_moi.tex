@@ -522,6 +522,8 @@ Mô hình viết & Diễn giải \\\midrule
 
 Phần tìm kiếm không phải lúc nào cũng đúng từng dòng: nó trùng hoàn toàn với lời giải mẫu ở 46,5\% và 50,4\% số bài, và chỗ lệch đầu tiên thường gặp nhất nằm ở danh sách biến cha. Ở những bài có dòng lệch, công thức vẫn đúng ở 84,2\% và 85,1\%, vì nhiều chỗ lệch không làm đổi kết luận cuối. Hai đoạn này phân tích bài làm đã có chứ không can thiệp vào nó, nên chỉ cho biết phần tìm kiếm và công thức đúng sai cùng nhau.
 
+Trong các câu trả lời sai, có một lỗi gọi tên được. Công thức cuối hiệu chỉnh theo một hậu duệ của $X$ ở 42 trên 130 câu sai của Qwen3-8B và 28 trên 106 câu sai của Llama-3.1-8B, gộp cả cặp chính và cặp khó. Ở 42 và 26 câu trong số đó, lời giải đã liệt kê đúng biến ấy trong danh sách hậu duệ, nhưng vài dòng sau lại viết rằng nó không phải hậu duệ. Mô hình vì vậy có đủ thông tin mà không dùng đến, và đây là chỗ có thể cải thiện bằng dữ liệu huấn luyện.
+
 \textbf{Các cách giải thích khác.} Bảng~\ref{tab:loaitru} so phương pháp với hai cách chọn công thức không cần tìm kiếm, được cố định trước khi có bài làm nào trên bộ xác nhận. Cách thứ nhất là một bộ chọn được huấn luyện để chọn tập biến chỉ từ các số đếm trên đồ thị, chẳng hạn số biến cha và số biến con của mỗi biến. Cách thứ hai là quy tắc một bước mạnh nhất trên cặp chính, luôn hiệu chỉnh theo biến gần $Y$ nhất khi $X$ có biến cha. Cả hai được cho sẵn đồ thị đúng và phép tính đúng, nên đạt 79,0 và 71,0 cặp chính, nhưng chỉ đạt 64,0 và 2,0 cặp khó.
 
 \begin{table}[!htb]\centering\small
@@ -573,7 +575,7 @@ Cách làm & Cặp chính & Cặp khó & Câu đồng thuận & CLADDER \\
 \ghichu{Đơn vị là phần trăm, trong ngoặc vuông là khoảng tin cậy 95\%. Hai cột đầu tính cặp đúng cả hai câu, mức ngẫu nhiên là 25\%. Hai cột sau tính theo câu, mức ngẫu nhiên là 50\%. Ba cách huấn luyện học 6000 câu chỉ có đáp án, 6300 câu nêu thẳng công thức và 2100 câu viết tìm kiếm. Điểm của giai đoạn 3 là trung bình trên các lần huấn luyện.}
 \end{table}
 
-Tuy vậy, so sánh trên không có nghĩa là mô hình suy luận giỏi hơn chương trình, vì hai giai đoạn dùng hai mô hình đọc đề khác nhau. Khi chương trình được chạy trên chính phần đọc đề mà mô hình đã fine-tune viết ra, nó đúng \cho{r123\_reference, khoảng cặp chính} ở cả sáu lần, hơn đáp án của mô hình \cho{khoảng điểm}. Phép so sánh này được làm sau khi có kết quả. Nó cho thấy chương trình vẫn là mức trần khi đồ thị có sẵn trong đề, và khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức chứ không ở bước đọc đề.
+Tuy vậy, so sánh trên không có nghĩa là mô hình suy luận giỏi hơn chương trình, vì hai giai đoạn dùng hai mô hình đọc đề khác nhau. Khi chương trình được chạy trên chính phần đọc đề mà mô hình đã fine-tune viết ra, nó đúng từ 95 đến 99 cặp chính của bộ so sánh ở cả sáu lần huấn luyện, hơn đáp án của mô hình từ 10 đến 19 điểm. Phép so sánh này được làm sau khi có kết quả. Nó cho thấy chương trình vẫn là mức trần khi đồ thị có sẵn trong đề, và khoảng cách còn lại của giai đoạn 3 chủ yếu nằm ở bước chọn công thức chứ không ở bước đọc đề.
 
 %% MUC 7.2
 \subsection{Giới hạn}\label{sec:gioihan}
@@ -587,7 +589,7 @@ Tuy vậy, so sánh trên không có nghĩa là mô hình suy luận giỏi hơn
 
 \textbf{Fine-tune làm giảm khả năng giải toán thông thường.} Theo cách kiểm tra của J. Chen et al. (2026), hai mô hình được chấm trên MATH-500, một benchmark toán tiếng Anh, trước và sau khi học viết phép tìm kiếm. Accuracy của Qwen3-8B giảm từ 82,0\% xuống 63,4\%, tức giảm 18,6 điểm \cih{14,6}{22,6}, còn Llama-3.1-8B giảm từ 48,0\% xuống 22,2\%, tức giảm 25,8 điểm \cih{21,4}{30,4}. Sau fine-tune, 68\% lời giải của Qwen3-8B và 71\% lời giải của Llama-3.1-8B mở đầu bằng cụm ``Let X'' của dạng lời giải nhân quả, tức mô hình áp dạng này cho cả bài toán không liên quan. Vì vậy mô hình đã fine-tune chỉ nên dùng cho câu hỏi nhân quả. Phần tham số học thêm nằm trong một LoRA adapter tách rời, nên khi tắt adapter thì mô hình gốc được giữ nguyên. \cho{kết quả Round 129: trộn hội thoại thường khi huấn luyện, và bộ phân loại bật tắt adapter}
 
-\textbf{Câu hỏi về collider bias còn sai nhiều.} Trong 15 câu CLADDER loại này, mô hình viết tìm kiếm đúng từ \cho{khoảng qua sáu lần} câu. Lời giải sai chép đúng đồ thị và đúng danh sách hậu duệ, nhưng dòng cuối vẫn kết luận $X$ gây ra $Y$. Nguyên nhân có thể nằm ở dữ liệu huấn luyện, vì chỉ 30 trong 2100 câu thuộc loại này và ở 20 câu trong số đó $X$ thật sự gây ra $Y$.
+\textbf{Kết quả ở câu hỏi về collider bias chưa ổn định.} Trong 15 câu CLADDER loại này, ba lần huấn luyện viết tìm kiếm đúng 9, 5 và \cho{lần 3} câu ở Qwen3-8B, 1, 1 và 15 câu ở Llama-3.1-8B. Hầu hết lời giải sai chép đúng đồ thị và đúng danh sách hậu duệ, nhưng dòng cuối vẫn kết luận $X$ gây ra $Y$. Nguyên nhân có thể nằm ở dữ liệu huấn luyện, vì chỉ 30 trong 2100 câu thuộc loại này và ở 20 câu trong số đó $X$ thật sự gây ra $Y$.
 
 \textbf{Một phần điểm trên cặp chính không cần tìm kiếm.} Một bộ chọn chỉ dùng số đếm trên đồ thị đạt điểm ngang phương pháp trên cặp chính, như mục~\ref{sec:kq3} đã nêu. Kết luận rằng mô hình dùng cấu trúc đồ thị vì vậy chỉ dựa vào 100 cặp khó của bộ xác nhận.
 
