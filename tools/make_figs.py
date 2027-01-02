@@ -24,7 +24,7 @@ for p, (d, t) in enumerate((("main", "(a) Cặp chính"), ("hard", "(b) Cặp kh
             y -= gap
         y -= 0.42
     low = y + 0.6
-    L.append(f"\\node[de] at ({x0},0.75) {{{t}}};"); L += [f"\\draw[hNhat, line width=0.7pt] ({X(v):.2f},0.35)--({X(v):.2f},{low:.2f}); \\node[phu, below] at ({X(v):.2f},{low:.2f}) {{{v}}};" for v in (0, 50, 100)]
+    L.append(f"\\node[de] at ({x0},0.75) {{{t}{', bộ xác nhận' if NEW else ''}}};"); L += [f"\\draw[hNhat, line width=0.7pt] ({X(v):.2f},0.35)--({X(v):.2f},{low:.2f}); \\node[phu, below] at ({X(v):.2f},{low:.2f}) {{{v}}};" for v in (0, 50, 100)]
     if NEW: c = float(T["q3", "chooser", d]["value"]); L.append(f"\\draw[hMuc, densely dotted, line width=0.9pt] ({X(c):.2f},0.35)--({X(c):.2f},{low:.2f}); \\node[phu, below] at ({X(c):.2f},{low:.2f}) {{bộ chọn\\\\[-2pt]{vn(c)}}};")
     L.append(f"\\draw[hXam, dashed, line width=0.6pt] ({X(25):.2f},0.35)--({X(25):.2f},{low:.2f}); \\node[phu, below] at ({X(25):.2f},{low:.2f}) {{ngẫu nhiên\\\\[-2pt]25}};"); L += body
 open(O + "fig_c_ketqua.tex", "w").write("\n".join(L + ["\\end{tikzpicture}"]) + "\n")

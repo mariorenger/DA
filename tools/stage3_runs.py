@@ -19,8 +19,11 @@ def path(m, a, s, name, which_=None):
     if name[:4] in ("own_", "swap"): return None if s else f"results/r121/alltrace_s121_{m}_{a}/items_{name}.csv.gz"
     if not s: return f"results/r117/alltrace_s117_{m}_{a}/items_{name}.csv.gz"
     return f"results/r123/alltrace_s123_{m}_{a}_s{s}{'' if a == 'direct3' else 'b' if name == 'agree' else 'a'}/items_{name}.csv.gz"
+def ans(m): return f"results/r128/alltrace_n128_{m}_ans/items_{{}}.csv.gz"      # the answer-only control on the sealed pairs of Round 126
 if __name__ == "__main__":
     import sys
+    PAIRS = ("main", "hard", "agree"); T2 = ("own_main", "swap_main", "own_hard", "swap_hard")
     for w in sys.argv[1:] or ("old", "new"):
-        L = [(m, a, s, n, path(m, a, s, n, w)) for m in ("q3", "llama") for a, S in RUNS.items() for s in S for n in ("sealed_main", "sealed_hard", "sealed_agree", "main", "hard", "agree", "cl660", "own_main", "swap_main", "own_hard", "swap_hard")]
-        have = [x for x in L if x[4] and os.path.exists(x[4])]; print(w, len(have), "of", sum(x[4] is not None for x in L), "files;", "missing:", [" ".join(map(str, x[:4])) for x in L if x[4] and not os.path.exists(x[4])][:60])
+        L = [(f"{m} {a} s{s} {n}", path(m, a, s, n, w)) for m in ("q3", "llama") for a, S in RUNS.items() for s in S for n in (*["sealed_" + p for p in PAIRS], *PAIRS, "cl660", *(T2 if s == 0 else ()))]
+        if w == "new": L += [(f"{m} ans sealed_{n}", ans(m).format(n)) for m in ("q3", "llama") for n in PAIRS]
+        L = [x for x in L if x[1]]; miss = [n for n, f in L if not os.path.exists(f)]; print("incomplete" if miss else "complete", w, f"{len(L) - len(miss)} of {len(L)} files", *(["missing:", "; ".join(miss)] if miss else []))

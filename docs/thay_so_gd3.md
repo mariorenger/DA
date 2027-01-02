@@ -3,12 +3,21 @@
 Dùng khi `results/r126` và `results/r128` đã đủ. Lập ngày 02/01/2027, trước khi có đầu ra nào. Số dòng theo `docs/bao_cao_huong/bao_cao.tex` ở commit d7371b2.
 
 ## Thứ tự làm
-1. Chép đầu ra vào `results/r126`, `results/r128`, không chép adapter. `python3 tools/stage3_runs.py new` phải báo đủ 86 tệp (24 tệp T2 của các lần huấn luyện khác lần 1 không có và không cần).
+1. Chép đầu ra vào `results/r126`, `results/r128`, không chép adapter. `python3 tools/stage3_runs.py new` phải in `complete` với 92 tệp, gồm cả đối chứng chỉ đáp án trên cặp mới.
 2. Sinh cặp để khớp bộ chọn học được (lệnh ở đầu `tools/r117_learned.py`), rồi `bash tools/stage3_all.sh <cặp1>,<cặp2>`. Nhật ký nằm ở `results/stage3_new`.
 3. Ghi verdict H-126a, b, c, năm cách đọc đã ghi trước, H-128a, b vào `REVIEW.md`.
 4. `echo new > results/STAGE3` để mọi công cụ mặc định đọc lần huấn luyện đã sửa.
-5. Xóa khỏi `docs/bao_cao_huong/so_lieu.csv` các dòng có nguồn là r117 (trừ giai đoạn 1 và 2), r119 `cl660`, r121, r123, cl660 `local`. Dòng của Round 124 giữ lại cho phụ lục. Chạy `tools/check_report.py`, mỗi số còn cũ sẽ bị báo là chưa có nguồn. Lần thử với số giả báo 78 số ở báo cáo và 76 số ở slide.
-6. Số nguyên không được công cụ kiểm, nên phải rà tay theo bảng dưới.
+5. Xóa khỏi `docs/bao_cao_huong/so_lieu.csv` các dòng có nguồn là r117 (trừ giai đoạn 1 và 2), r119 `cl660`, r121, r123, cl660 `local`. Dòng của Round 124 giữ lại cho phụ lục.
+6. `tools/check_report.py` chỉ hỏi một số có nguồn hay không. Số cũ vẫn lọt nếu một bảng mới tình cờ có cùng giá trị, nên công cụ này không đủ để tìm số cũ. Dùng thêm `python3 tools/stale_stage3.py`: nó in mọi dòng còn chứa một giá trị của lần huấn luyện chưa sửa, kể cả số nguyên, theo danh sách 208 giá trị chốt ngày 02/01 ở `results/stage3_old_values.json`. Hiện có 217 dòng trong bốn văn bản, phần nhiều trùng giá trị với giai đoạn 1 và 2. Phải đối chiếu từng dòng với nhật ký rồi mới coi là xong.
+
+## Tên hai bộ cặp
+Giai đoạn 3 được chấm trên hai bộ cặp, nên cùng một lần huấn luyện có hai điểm "cặp chính". Trong mọi văn bản, bảng và hình dùng hai tên:
+- **bộ so sánh**: 275 mục của Round 117, mọi phương pháp của ba giai đoạn đều có điểm. Dùng cho bảng ma trận và mọi phép so giữa các giai đoạn.
+- **bộ xác nhận**: 275 mục của Round 126, chỉ mở sau khi huấn luyện lại. Dùng cho Bảng `tab_sealed`, Hình `fig:kq` và kết luận của giai đoạn 3.
+
+Hai tên được định nghĩa ở mục 3.1 và Bảng bộ dữ liệu (dòng 155 đến 170), kèm câu cho biết vì sao cần bộ thứ hai. Tiêu đề Bảng ma trận ghi "bộ so sánh".
+
+Bộ chọn học được: trên bộ xác nhận chỉ dùng giá trị đã lưu trước ở `results/synth/r126_refs.json`, không dùng bản khớp lại.
 
 ## Chỗ phải sửa trong báo cáo
 | Dòng | Nội dung | Lấy từ |

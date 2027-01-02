@@ -9,6 +9,8 @@ R = [dict(json.loads(l), set=t + json.loads(l)["set"]) for f, t in [("r117", "")
 X = np.array([f for p in A for q in p for f in q[0]], float); y = np.array([v for p in A for q in p for v in q[1]]); m = GradientBoostingClassifier(random_state=0, n_estimators=80).fit(X, y); print("fit on", len(A), "pairs"); H = {}; SETS = ("main", "hard") + ("sealed_main", "sealed_hard") * (S3.which() == "new"); print(S3.which(), "runs")
 for s in SETS:
     for p, t in zip([p for p in R if p["set"] == s], C.load([p for p in R if p["set"] == s])): H[p["id"]] = all(q[2][int(np.argmax(m.predict_proba(np.array(q[0], float))[:, 1]))] for q in t)
+    if s.startswith("sealed_"):      # the registered reference is the one saved before any output; the refit is only compared with it
+        F = {k: bool(v[0]) for k, v in json.load(open("results/synth/r126_refs.json"))[s[7:]].items()}; print(s, "pairs on which the refit differs from the saved chooser:", sum(F[i] != H[i] for i in F)); H.update(F)
     print(s, "chooser", 100 * np.mean([H[p["id"]] for p in R if p["set"] == s]))
 for n in ("q3", "llama"):
     for s in SETS:
