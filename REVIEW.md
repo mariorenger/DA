@@ -3247,6 +3247,23 @@ Consequences. H-117a and H-117b concern `local` against `direct3` and are unchan
 ### Round 122, second generator with a learned chooser: the gate fails
 Hard pairs of `twins3` on which all 16 filter rules fail (60 pairs, 1.3 percent of the unfiltered): held-out rules 0.0 except "last set without a descendant" 43.3, but the learned chooser, fitted on 1915 unfiltered pairs, is right on **96.7** (counts on direct arrows only: 91.7). The reason is a theorem: a set that holds every direct cause of X is always valid, and with X having few causes one of the listed sets does. The gate of Round 122 is from now on **the learned chooser**, not a list of rules: at most 60 percent of pairs, with the chooser fitted on pairs from the same generator. Next generator: X keeps at least three direct causes in the first graph and two in the second, and no listed set holds all of them.
 
+**Verdict for Llama-3.1-8B, 02/01/2027 09:20 UTC (all five runs in; Qwen3-8B waits for its three `local` runs).** New sealed pairs, both questions right, 95% bootstrap over pairs.
+
+| Run | Main | Hard | `agree` questions |
+|---|---|---|---|
+| `local` seed 0 | 86.0 [79.0, 92.0] | 91.0 [85.0, 96.0] | 93.3 |
+| `local` seed 1 | 83.0 [75.0, 90.0] | 79.0 [71.0, 87.0] | 94.7 |
+| `local` seed 2 | 82.0 [74.0, 89.0] | 73.0 [64.0, 81.0] | 90.7 |
+| `direct3` seed 0 | 26.0 [18.0, 35.0] | 40.0 [31.0, 50.0] | 100.0 |
+| `direct3` seed 1 | 31.0 [22.0, 40.0] | 28.0 [19.0, 37.0] | 100.0 |
+
+- **H-126a PASS:** mean `local` minus mean `direct3` on main pairs +55.2 [47.2, 63.0]. **H-126b PASS:** on hard pairs +47.0 [38.7, 55.0]. **H-126c PASS:** no extra text in any of the ten evaluations by the corrected counter, at most 0.5% by the first one.
+- **Reading (3):** +55.2 and +47.0 against +56.3 and +56.5 before the correction, more than half in both, so the gain did not come from the training error. On the same Round 117 main pairs the difference is +50.8 [43.0, 58.5].
+- **Reading (4):** the three `local` runs span 4 points on main pairs, against 32 before the correction (18 on hard pairs). The large spread of this model went away with the lost newline. The report no longer calls it a property of the method for this model.
+- **Reading (5), for this model only:** mean `local` minus the learned chooser +17.0 [6.3, 27.7] on hard pairs, +4.7 [-3.7, 13.7] on main pairs. The sentence on counts on the graph depends on both models and stays undecided.
+- The smallest of the six single comparisons is +51.0 [41.0, 62.0] on main and +33.0 [21.0, 45.0] on hard pairs.
+- `local` is below `direct3` on the `agree` questions (91 to 95 against 100): the written search costs a few easy questions.
+
 ## Round 121 verdict (28/12/2026, 07:55 UTC): in the trained models the answer follows the formula line
 R121_a and R121_b, 1.2 h each. All eight adapter checks passed. `tools/analyze_r121.py`, unchanged. 400 questions of 200 pairs per model, cluster bootstrap over pairs.
 
