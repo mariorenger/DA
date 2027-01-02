@@ -1,4 +1,4 @@
-"""CLADDER 660 by question type: the search against the formula-only control. Post hoc, descriptive. Usage: python3 tools/cl660_types.py [--write]   (--write: docs/bao_cao_huong/tab_ctloai.tex)"""
+"""CLADDER 660 by question type: the search against the formula-only control. Post hoc, descriptive. Usage: python3 tools/cl660_types.py [--write]   (--write: tab_ctloai.tex in docs/bao_cao_huong and slides/figs; the slides define \\cih)"""
 import os, sys; sys.path[:0] = ["tools", "."]
 import pandas as pd
 import numpy as np, master_table as T, stage3_runs as S3
@@ -15,4 +15,5 @@ for m in ("q3", "llama"):
         C[n] = b
     cell = lambda r, diff: (rf"\textbf{{{T.vn(r[0])}}}" if diff and r[1] > 0 else T.vn(r[0]).replace("−", "$-$")) + r" \cih{%s}{%s}" % tuple(T.vn(v).replace("−", "$-$") for v in r[1:])
     TEX.append(rf"\textbf{{{T.MODELS[m]}}} & & & \\" + "\n" + "\n".join(rf"\quad {h} & " + " & ".join(cell(C[n][a], "-" in a) for n in ("all", "backadj", "rest")) + r" \\" for h, a in (("Nêu thẳng công thức", "direct3"), ("Viết tìm kiếm", "local"), ("Mức cải thiện", "local - direct3"))))
-if "--write" in sys.argv: open("docs/bao_cao_huong/tab_ctloai.tex", "w").write("\n\\addlinespace\n".join(TEX) + "\n")
+if "--write" in sys.argv:
+    for d in ("docs/bao_cao_huong", "slides/figs"): open(f"{d}/tab_ctloai.tex", "w").write("\n\\addlinespace\n".join(TEX) + "\n")
