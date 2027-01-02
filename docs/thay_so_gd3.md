@@ -53,3 +53,8 @@ Thay 84,0 → 67,2, giảm 16,8 trên 256 câu bằng số cuối: Qwen3-8B 82,0
 - `slides/slides_bao_cao.tex`: dòng 621
 - `docs/giai_thich/giai_thich.tex`: dòng 714
 - `docs/email_tien_do.md`: dòng 127
+
+## Câu bắt buộc theo verdict Round 126 (02/01/2027)
+1. Được viết rằng số đếm trên đồ thị không giải thích kết quả của `local`, dựa trên cặp khó (+13,3 [2,0; 24,7] và +17,0 [6,3; 27,7]). Câu liền sau phải nói ở cặp chính bộ chọn ngang `local` (+0,7 và +4,7, hai khoảng đều chứa 0).
+2. Ở cặp chính, `local` hơn quy tắc đơn giản tốt nhất 12,7 [3,0; 22,3] với Llama-3.1-8B, và chưa hơn rõ với Qwen3-8B, 8,7 [-1,3; 19,3].
+3. Hai bộ đếm chữ thừa khác nhau ở một lần chạy của Qwen3-8B, 2,5% theo bộ đếm đầu, 0 theo bộ đếm đã sửa. Ghi ở phụ lục.

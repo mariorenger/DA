@@ -191,3 +191,10 @@ Cập nhật 29/12/2026 sau giai đoạn A của Round 126. Cả hai mô hình 8
 
 ## Cập nhật 02/01/2027: fine-tune làm giảm khả năng chung, và cách sửa đang chạy
 MATH-500 sau khi fine-tune giảm 18,6 điểm [14,6; 22,6] ở Qwen3-8B và 26,3 điểm [21,1; 31,2] ở Llama-3.1-8B (384 câu, còn 116 câu). Nguyên nhân nhìn thấy được: 68% và 73% lời giải toán thường mở đầu theo đúng mẫu lời giải huấn luyện, trước đó không câu nào. Đây là giới hạn thật của `local` và phải ghi trong báo cáo dù cách sửa có tác dụng hay không. Round 129 trộn 1:1 câu nhân quả với hội thoại mô hình tự viết trước khi fine-tune, kỹ thuật của bài SA-SFT, không tuyên bố là mới. Đối chứng không cần huấn luyện là chỉ bật LoRA khi câu hỏi là nhân quả, ý của người dùng ngày 29/12. Kết luận theo cách đọc đã đăng ký trong REVIEW.md. Không đổi đóng góp chính: `local` vẫn là lần chạy dùng để so với `direct3`.
+
+## Cập nhật 02/01/2027, 10:30 UTC: kết quả chính của giai đoạn 3 được xác nhận sau khi huấn luyện lại
+Huấn luyện lại từ dữ liệu đã sửa lỗi, chấm trên 100 cặp chính và 100 cặp khó giữ kín. Trung bình ba lần huấn luyện `local` đúng cả hai câu 79,7 và 77,3 ở Qwen3-8B, 83,7 và 81,0 ở Llama-3.1-8B; đối chứng `direct3` 19,0 và 12,0, 28,5 và 34,0. Hiệu +60,7 [52,3; 69,0] và +65,3 [57,5; 72,8], +55,2 [47,2; 63,0] và +47,0 [38,7; 55,0]. Cả ba giả thuyết đạt ở cả hai mô hình, nên mức tăng không do lỗi dữ liệu. Ba lần huấn luyện chênh nhau tối đa 9 điểm ở cặp chính, trước khi sửa là 32.
+
+Ba điều phải viết cạnh kết quả này. Ở cặp khó, `local` hơn bộ phân loại dựa trên số đếm của đồ thị 13,3 [2,0; 24,7] và 17,0 [6,3; 27,7], nhưng ở cặp chính thì ngang. Với Qwen3-8B, `local` chưa hơn rõ quy tắc đơn giản tốt nhất ở cặp chính, +8,7 [-1,3; 19,3]. Đồ thị trong các cặp này là tổng hợp và cho sẵn trong đề.
+
+Mức sẵn sàng cho bài A*: lần chạy đã sửa lỗi không còn thiếu. Còn thiếu cách giữ khả năng chung sau fine-tune (Round 129) và dữ liệu thật cho giai đoạn 3.
