@@ -3451,6 +3451,27 @@ A training that stops before its planned steps, or an adapter that does not repr
 - The smallest of the six single comparisons is +51.0 [41.0, 62.0] on main and +33.0 [21.0, 45.0] on hard pairs.
 - `local` is below `direct3` on the `agree` questions (91 to 95 against 100): the written search costs a few easy questions.
 
+**Verdict for Qwen3-8B, 02/01/2027 10:30 UTC (all five runs in; every adapter repeats 20 of 20 of its saved answers; seed 2 finished its 263 planned steps).**
+
+| Run | Main | Hard | `agree` questions |
+|---|---|---|---|
+| `local` seed 0 | 80.0 [72.0, 88.0] | 74.0 [65.0, 82.0] | 96.0 |
+| `local` seed 1 | 84.0 [76.0, 91.0] | 76.0 [67.0, 84.0] | 94.7 |
+| `local` seed 2 | 75.0 [66.0, 83.0] | 82.0 [74.0, 89.0] | 96.0 |
+| `direct3` seed 0 | 15.0 [8.0, 22.0] | 12.0 [6.0, 19.0] | 98.7 |
+| `direct3` seed 1 | 23.0 [15.0, 31.0] | 12.0 [6.0, 19.0] | 98.7 |
+
+- **H-126a PASS:** mean `local` minus mean `direct3` on main pairs +60.7 [52.3, 69.0]. **H-126b PASS:** on hard pairs +65.3 [57.5, 72.8]. **H-126c PASS** by the corrected counter, which decides: no extra text in any of the ten evaluations. **The two counters disagree here:** by the first one `local` seed 1 has 2.5% on hard pairs, above the 2%, and H-126c would fail. The first counter also counts renamed variables, the reason for its correction before any stage B run.
+- **Reading (3):** +60.7 and +65.3 against +56.3 and +49.8 before the correction, so the gain did not come from the training error. On the same Round 117 main pairs the difference is +65.3 [56.8, 73.3].
+- **Reading (4):** the three `local` runs span 9 points on main and 8 on hard pairs.
+- The smallest of the six single comparisons is +52.0 [41.0, 62.0] on main and +62.0 [51.0, 72.0] on hard pairs.
+- Against the harder references, on main pairs the gain is not shown for this model: mean `local` minus the best one-look rule +8.7 [-1.3, 19.3], minus the learned chooser +0.7 [-8.3, 9.7].
+- `local` on the `agree` questions 95 to 96, `direct3` 98.7.
+
+**Reading (5), both models:** mean `local` minus the learned chooser on hard pairs +13.3 [2.0, 24.7] for Qwen3-8B and +17.0 [6.3, 27.7] for Llama-3.1-8B, both lower bounds above 0. By the rule the report may now say that counts on the graph do not explain the result of `local`. It rests on the hard pairs alone. On main pairs the chooser is as good as `local` (+0.7 and +4.7, both intervals hold 0), and the report says this next to the sentence.
+
+**Round 126 as a whole.** H-126a, H-126b and H-126c pass in both models. Mean of `local` 79.7 main and 77.3 hard for Qwen3-8B, 83.7 and 81.0 for Llama-3.1-8B; mean of `direct3` 19.0 and 12.0, 28.5 and 34.0. These replace the uncorrected numbers in the report.
+
 ## Round 125, stage 0: how often does an untrained model solve the training questions by itself (registered 29/12/2026 01:07 UTC, before the run)
 **Purpose.** The control that learns from its own right answers (Round 125, only after Round 126) needs solutions written by the model itself. Two filters are to be compared on the same solutions: the yes or no is right (`answer`), and in addition the computed number is right (`number`). Whether the second filter leaves anything to train on is not known. On test pairs, solutions written without the definitions of the adjustment rule never contained the right number, so sampling uses the definitions.
 **Run.** Inference only, `hgcd/selfsample.py`, Qwen3-8B and Llama-3.1-8B untrained, the first 200 training questions of the `local` arm (56 of them need an adjustment), 8 solutions each at temperature 0.8, at most 1500 tokens. No test question is used. Estimated 1.7 kernel hours on mario123475 (21.6 used this week).

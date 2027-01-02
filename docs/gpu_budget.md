@@ -233,7 +233,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 29/12 | m81extend | math500-r126-q3 | 2,0 | 1,5 | MATH-500 trước và sau fine-tune, Qwen3-8B, adapter `local` seed 0 của Round 126, chỉ suy luận, hai điều kiện trên hai GPU. Tài khoản này đã dùng 21,86 giờ theo `kaggle quota` |
 | 02/01 | m81extend | llm-causal-r126c-q3 (R126C_q3) | 8,5 | 7,7 | Round 126 giai đoạn C: Qwen3-8B, `direct3` seed 0 và 1 huấn luyện lại và chấm trên cặp niêm phong mới (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 | 02/01 | mario123475 | llm-causal-r126c-llama (R126C_llama) | 8,5 | 7,0 | Round 126 giai đoạn C: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
-| 02/01 | nguyenpn | llm-causal-r126b-q3 (R126B_q3) | 9,5 |  | Round 126 giai đoạn B: Qwen3-8B, chấm `local` seed 0 và 1 của giai đoạn A, huấn luyện và chấm seed 2 (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
+| 02/01 | nguyenpn | llm-causal-r126b-q3 (R126B_q3) | 9,5 | 9,9 | Round 126 giai đoạn B: Qwen3-8B, chấm `local` seed 0 và 1 của giai đoạn A, huấn luyện và chấm seed 2 (hai GPU). Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 | 02/01 | ngpnguyen | llm-causal-r126b-llama (R126B_llama) | 9,5 | 9,0 | Round 126 giai đoạn B: như trên với Llama-3.1-8B. Quota tuần mới, trước khi đẩy đã dùng 0 giờ |
 | 02/01 | m81extend | math500-r126-q3-2 | 2,0 | 1,5 | MATH-500, phần còn lại của Qwen3-8B: 180 câu trước và 244 câu sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126C là 10,5 giờ trong tuần |
 | 02/01 | ngpnguyen | math500-r126-llama | 3,6 | 3,2 | MATH-500, Llama-3.1-8B, 500 câu trước và sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). Cộng R126B là 13,1 giờ trong tuần |
@@ -247,6 +247,7 @@ Quy ước: mọi thí nghiệm sinh ứng viên lưu K ứng viên kèm prompt 
 | 02/01 | ngpnguyen | llm-causal-math500-llama-3 | 0,6 |  | MATH-500, 116 câu còn lại của Llama-3.1-8B sau fine-tune, adapter `local` seed 0 của Round 126 (hai GPU). `kaggle quota` trước khi đẩy: đã dùng 14,90 giờ; R126B còn khoảng 1,7, R128B 2,0, cộng 0,6 là khoảng 19,2 giờ trong tuần |
 | 02/01 | m81extend | llm-causal-r128c-q3 (R128C_q3) | 2,6 |  | Round 128, chỉ suy luận: Qwen3-8B, `direct3` đã sửa trên cặp khó, câu đồng thuận, CLADDER và khi công thức viết sẵn. `kaggle quota` trước khi đẩy: đã dùng 11,31 giờ; cộng 2,6, R129G2 1,3 và R129A khoảng 7 là khoảng 22,2 giờ trong tuần |
 | 02/01 | ngpnguyen | llm-causal-r128b-llama (R128B_llama) | 2,0 |  | Round 128, chỉ suy luận: Llama-3.1-8B, `local` seed 2 đã sửa trên cặp khó, câu đồng thuận, CLADDER. `kaggle quota` trước khi đẩy: đã dùng 15,86 giờ; cộng 2,0 và MATH-500 0,6 là 18,5 giờ trong tuần |
+| 02/01 | nguyenpn | llm-causal-r128b-q3 (R128B_q3) | 2,0 |  | Round 128, chỉ suy luận: Qwen3-8B, `local` seed 2 đã sửa trên cặp khó, câu đồng thuận, CLADDER. `kaggle quota` trước khi đẩy: đã dùng 13,92 giờ; cộng 2,0 là 15,9 giờ trong tuần |
 | 02/01 | m81extend | llm-causal-r129g2-q3 (R129G2_q3) | 1,3 |  | Round 129, lần sinh hội thoại thứ hai và cuối của Qwen3-8B: lần đầu mô hình không kết thúc câu hỏi nên chỉ giữ được 14. Cộng R126C 8,5, MATH-500 1,5, R129G 2,1 và R128C 2,6 là 16,0 giờ; thêm R129A khoảng 7 là 23,0, sát giới hạn 24 |
 
 Quota TPU là loại riêng, 20 giờ mỗi tài khoản mỗi tuần, không tính vào 24 giờ GPU.
