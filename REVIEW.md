@@ -3653,3 +3653,17 @@ Five groups have a qualifying graph; 15 were needed. They are Torkar and co-auth
 **Gate, Qwen3-8B, second attempt, 02/01/2027 11:27 UTC: PASS.** 1803 conversations kept from 5000 questions, above the 1600 and all used as registered; 88% of the 500 probe questions pass with the rule for the end of a question, so the fallback was not needed. Token ids of the causal part equal to Round 126, format checks without an exception, longest conversation 1214 tokens. Of 60 read by hand one is on statistics (continuous and discrete variables), none on code or causal inference, and no user turn holds a reply. The causal part has 1,026,274 target tokens, the conversations 867,773. Most answers dropped are dropped for a repeated line (1427), which is mostly the separator "---" that this model writes between sections; the rule was registered and is kept, so longer answers with sections are under-represented. `R129A_q3` may run.
 
 **Switch for Qwen3-8B, final, 11:28 UTC** (fitted on 2100 causal and 15713 ordinary questions of both attempts). 0 of 500 problems of MATH-500 go to the adapter (0 of 42 on probability or counting), so the system keeps 82.0%; 400 of 400 questions of the pairs and 660 of 660 of CLADDER do. 0 of 174 questions of CausalReasoningBenchmark and 0 of 143 of CauSciBench do. By the fixed reading the switch works, **shown for template questions only**: a classifier on words recognises the templates of this study and not causal questions in general.
+
+### Round 128, verdict on H-128b (02/01/2027 12:37 UTC)
+`R128C_q3` is complete, so all four seed 0 adapters have been scored with the formula written in advance, 400 questions each, limit 90%.
+
+| Model | Method | Own formula, right | Twin's formula, answer follows it |
+|---|---|---|---|
+| Qwen3-8B | `local` | 98.5 [97.2, 99.5] | 99.2 [98.2, 100.0] |
+| Qwen3-8B | `direct3` | 100.0 | 100.0 |
+| Llama-3.1-8B | `local` | 97.8 [96.2, 99.0] | 97.0 [95.2, 98.5] |
+| Llama-3.1-8B | `direct3` | 100.0 | 100.0 |
+
+**H-128b holds** for all four. After fine-tuning the answer is decided by the formula line, so what separates `local` from `direct3` is the choice of the formula.
+
+New rows for Qwen3-8B `direct3`: hard pairs of Round 117 17 and 23, `agree` 100 and 100, CLADDER 86.8 and 87.6. On CLADDER the total of `local` is about the same as that of `direct3` in Qwen3-8B (87.9 and 88.6 for the two runs scored so far). The gain on the 107 questions on the choice of a variable (97.2 and 94.4 against 57.0 and 57.9) is offset by a loss on the other 553 (86.1 and 87.5 against 92.6 and 93.3), most of it on deterministic counterfactual questions (71.7 and 80.0 against 92.5 and 95.8). Read by hand for seed 0 and counted for seed 1: in these the equations or the asked value are copied wrongly in the reading part, for example `or` for `and`, before any search. Both numbers must be stated together in the report. H-128a waits for `local` seed 2 of both models.
